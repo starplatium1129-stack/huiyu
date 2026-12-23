@@ -1,6 +1,7 @@
 use super::*;
+use rayon::prelude::*;
 use rusqlite::{OptionalExtension, params};
-use std::{collections::BTreeSet, fmt::Write};
+use std::collections::BTreeSet;
 
 mod read;
 pub(super) use read::{Search, Step};
@@ -94,7 +95,7 @@ pub(super) fn anchor(terms: &[String]) -> (&'static str, String) {
 pub(super) fn semantic_anchor(
     groups: &[huiyu_core::search_semantics::TermGroup],
 ) -> Option<(&'static str, String)> {
-    if let Some(group) = groups
+    let trigram_groups: Vec<&huiyu_core::search_semantics::TermGroup> = groups
         .iter()
         .filter(|g| {
             !g.variants.is_empty()
@@ -102,27 +103,31 @@ pub(super) fn semantic_anchor(
                     .iter()
                     .all(|v| !v.contains('\0') && v.chars().nth(2).is_some())
         })
-        .min_by_key(|g| g.variants.len())
-    {
-        let mut alternatives = Vec::with_capacity(group.variants.len());
-        for variant in &group.variants {
-            let chars: Vec<_> = variant.chars().collect();
-            let last = chars.len() - 3;
-            let grams: BTreeSet<String> = (0..8)
-                .map(|index| {
-                    let start = last * index / 7;
-                    let gram: String = chars[start..start + 3].iter().collect();
-                    format!("\"{}\"", gram.replace('"', "\"\""))
-                })
-                .collect();
-            alternatives.push(format!(
-                "({})",
-                grams.into_iter().collect::<Vec<_>>().join(" AND ")
-            ));
+        .collect();
+    if !trigram_groups.is_empty() {
+        let mut group_clauses = Vec::with_capacity(trigram_groups.len());
+        for group in trigram_groups {
+            let mut alternatives = Vec::with_capacity(group.variants.len());
+            for variant in &group.variants {
+                let chars: Vec<_> = variant.chars().collect();
+                let last = chars.len() - 3;
+                let grams: BTreeSet<String> = (0..8)
+                    .map(|index| {
+                        let start = last * index / 7;
+                        let gram: String = chars[start..start + 3].iter().collect();
+                        format!("\"{}\"", gram.replace('"', "\"\""))
+                    })
+                    .collect();
+                alternatives.push(format!(
+                    "({})",
+                    grams.into_iter().collect::<Vec<_>>().join(" AND ")
+                ));
+            }
+            group_clauses.push(format!("({})", alternatives.join(" OR ")));
         }
-        return Some(("artwork_search_fts", alternatives.join(" OR ")));
+        return Some(("artwork_search_fts", group_clauses.join(" AND ")));
     }
-    let group = groups
+    let char_groups: Vec<&huiyu_core::search_semantics::TermGroup> = groups
         .iter()
         .filter(|g| {
             !g.variants.is_empty()
@@ -131,44 +136,75 @@ pub(super) fn semantic_anchor(
                     .iter()
                     .all(|v| !v.is_empty() && !v.contains('\0'))
         })
-        .min_by_key(|g| g.variants.len())?;
-    let mut alternatives = Vec::with_capacity(group.variants.len());
-    for variant in &group.variants {
-        let mut chars = BTreeSet::new();
-        for ch in variant.chars() {
-            chars.insert(ch);
-            if chars.len() > 8 {
-                let _ = chars.pop_first();
-            }
-        }
-        let query = chars
-            .into_iter()
-            .map(|ch| format!("\"u{:x}\"", ch as u32))
-            .collect::<Vec<_>>()
-            .join(" AND ");
-        alternatives.push(format!("({query})"));
+        .collect();
+    if char_groups.is_empty() {
+        return None;
     }
-    Some(("artwork_search_chars", alternatives.join(" OR ")))
+    let mut group_clauses = Vec::with_capacity(char_groups.len());
+    for group in char_groups {
+        let mut alternatives = Vec::with_capacity(group.variants.len());
+        for variant in &group.variants {
+            let mut chars = BTreeSet::new();
+            for ch in variant.chars() {
+                chars.insert(ch);
+                if chars.len() > 8 {
+                    let _ = chars.pop_first();
+                }
+            }
+            let query = chars
+                .into_iter()
+                .map(|ch| format!("\"u{:x}\"", ch as u32))
+                .collect::<Vec<_>>()
+                .join(" AND ");
+            alternatives.push(format!("({query})"));
+        }
+        group_clauses.push(format!("({})", alternatives.join(" OR ")));
+    }
+    Some(("artwork_search_chars", group_clauses.join(" AND ")))
+}
+fn push_hex_token(out: &mut Vec<u8>, code: u32) {
+    const HEX: &[u8; 16] = b"0123456789abcdef";
+    out.push(b'u');
+    if code == 0 {
+        out.push(b'0');
+    } else {
+        let mut buf = [0u8; 8];
+        let mut n = code;
+        let mut len = 0;
+        while n > 0 {
+            buf[len] = HEX[(n & 0xf) as usize];
+            n >>= 4;
+            len += 1;
+        }
+        for i in (0..len).rev() {
+            out.push(buf[i]);
+        }
+    }
+    out.push(b' ');
 }
 fn character_tokens(text: &str) -> String {
     let mut ascii = [false; 128];
-    let mut other = BTreeSet::new();
+    let mut other = Vec::new();
     for ch in text.chars() {
         if ch.is_ascii() {
             ascii[ch as usize] = true;
         } else {
-            other.insert(ch);
+            other.push(ch as u32);
         }
     }
-    let mut tokens = String::new();
-    for ch in (0..128)
-        .filter(|index| ascii[*index])
-        .map(|index| char::from(index as u8))
-        .chain(other)
-    {
-        write!(&mut tokens, "u{:x} ", ch as u32).unwrap();
+    other.sort_unstable();
+    other.dedup();
+    let mut tokens = Vec::with_capacity(other.len().saturating_mul(6) + 128);
+    for (index, &present) in ascii.iter().enumerate() {
+        if present {
+            push_hex_token(&mut tokens, index as u32);
+        }
     }
-    tokens
+    for code in other {
+        push_hex_token(&mut tokens, code);
+    }
+    // SAFETY: `push_hex_token` emits only ASCII bytes ('u', hex digits, ' ').
+    unsafe { String::from_utf8_unchecked(tokens) }
 }
 
 pub(super) fn ready(c: &Context) -> Result<bool> {
@@ -231,39 +267,73 @@ pub(super) fn warm(storage: &Storage) {
 pub(super) fn refresh_chunk(c: &Context) -> Result<bool> {
     c.check_cancel()?;
     let ids =
-        c.db.prepare_cached("SELECT id FROM artwork_search_dirty ORDER BY id LIMIT 128")?
+        c.db.prepare_cached("SELECT id FROM artwork_search_dirty ORDER BY id LIMIT 512")?
             .query_map([], |row| row.get::<_, i64>(0))?
             .collect::<rusqlite::Result<Vec<_>>>()?;
     if ids.is_empty() {
         return Ok(false);
     }
     c.writer()?;
+    let ids_json = serde_json::to_string(&ids)?;
     let transaction = c.db.unchecked_transaction()?;
-    let mut source =
-        c.db.prepare_cached("SELECT search_text FROM artwork_read_index WHERE rowid=?")?;
+    let mut raw_rows: Vec<(i64, String)> = Vec::with_capacity(ids.len());
+    let mut present_ids = std::collections::HashSet::with_capacity(ids.len());
+    {
+        let mut source = c.db.prepare_cached(
+            "SELECT rowid,search_text FROM artwork_read_index WHERE rowid IN (SELECT value FROM json_each(?1))",
+        )?;
+        let mut rows = source.query([&ids_json])?;
+        while let Some(row) = rows.next()? {
+            c.check_cancel()?;
+            let id: i64 = row.get(0)?;
+            present_ids.insert(id);
+            raw_rows.push((id, row.get(1)?));
+        }
+    }
+    c.check_cancel()?;
+    let prepared: Vec<(i64, String, String)> = if raw_rows.len() >= 32 {
+        raw_rows
+            .into_par_iter()
+            .map(|(id, text)| {
+                let tokens = character_tokens(&text);
+                (id, text, tokens)
+            })
+            .collect()
+    } else {
+        raw_rows
+            .into_iter()
+            .map(|(id, text)| {
+                let tokens = character_tokens(&text);
+                (id, text, tokens)
+            })
+            .collect()
+    };
+    c.check_cancel()?;
     let mut insert = c.db.prepare_cached(
         "INSERT OR REPLACE INTO artwork_search_fts(rowid,search_text) VALUES(?1,?2)",
     )?;
     let mut characters = c.db.prepare_cached(
         "INSERT OR REPLACE INTO artwork_search_chars(rowid,tokens) VALUES(?1,?2)",
     )?;
-    for id in ids {
+    for (id, text, tokens) in &prepared {
         c.check_cancel()?;
-        let mut rows = source.query([id])?;
-        if let Some(row) = rows.next()? {
-            let text = text_column(row, 0)?;
-            characters.execute(params![id, character_tokens(text)])?;
-            insert.execute(params![id, text])?;
-        } else {
-            c.db.execute("DELETE FROM artwork_search_fts WHERE rowid=?", [id])?;
-            c.db.execute("DELETE FROM artwork_search_chars WHERE rowid=?", [id])?;
-        }
-        drop(rows);
-        c.db.execute("DELETE FROM artwork_search_dirty WHERE id=?", [id])?;
+        characters.execute(params![id, tokens])?;
+        insert.execute(params![id, text])?;
     }
     drop(insert);
     drop(characters);
-    drop(source);
+    if present_ids.len() < ids.len() {
+        let mut del_fts = c.db.prepare_cached("DELETE FROM artwork_search_fts WHERE rowid=?")?;
+        let mut del_chars = c.db.prepare_cached("DELETE FROM artwork_search_chars WHERE rowid=?")?;
+        for &id in &ids {
+            if !present_ids.contains(&id) {
+                del_fts.execute([id])?;
+                del_chars.execute([id])?;
+            }
+        }
+    }
+    c.db.prepare_cached("DELETE FROM artwork_search_dirty WHERE id IN (SELECT value FROM json_each(?1))")?
+        .execute([&ids_json])?;
     transaction.commit()?;
     Ok(true)
 }

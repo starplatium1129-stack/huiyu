@@ -1,4 +1,5 @@
 mod catalog;
+mod search_index;
 pub(super) use catalog::{CatalogCache, read as catalog};
 
 use super::*;
@@ -6,7 +7,6 @@ use gallery_index::FIELDS;
 use huiyu_core::search_semantics::{TermGroup, expand_query, score_text};
 use rusqlite::{params_from_iter, types::Value as SqlValue};
 
-const FROM: &str = "artwork_gallery_index g JOIN artwork_read_index i USING(id_key)";
 const RANK_WINDOW: usize = 500;
 
 #[derive(Default)]
@@ -15,6 +15,10 @@ struct Filter {
     facets: usize,
     values: Vec<SqlValue>,
     groups: Vec<TermGroup>,
+    literal_terms: Vec<String>,
+    favorite_only: bool,
+    uses_read_index: bool,
+    has_other_clauses: bool,
 }
 impl Filter {
     fn and(&mut self, sql: impl Into<String>) {
@@ -31,9 +35,12 @@ impl Filter {
         }
     }
     fn source(&self) -> String {
-        // Each facet is unique per (kind, value, time, id). Joining on both
-        // time and id preserves one row per artwork even for intersections.
-        let mut from = FROM.to_owned();
+        // Only join `artwork_read_index` when a search clause actually references `i.`.
+        let mut from = if self.uses_read_index {
+            "artwork_gallery_index g JOIN artwork_read_index i USING(id_key)".to_owned()
+        } else {
+            "artwork_gallery_index g".to_owned()
+        };
         for i in 0..self.facets {
             from.push_str(&format!(" JOIN artwork_gallery_facets m{i} USING(id_key,time)"));
         }
@@ -63,6 +70,7 @@ impl Filter {
         if id.is_empty() {
             return;
         }
+        self.has_other_clauses = true;
         // Both subqueries are independent of the gallery row. Read the indexed
         // membership once; never parse a large history_ids array per candidate.
         self.and("g.id_key IN (SELECT artwork_key FROM project_artworks WHERE project_key=?)");
@@ -74,7 +82,12 @@ impl Filter {
         let search = search.to_lowercase();
         let unique: std::collections::BTreeSet<_> = search.split_whitespace().collect();
         let terms: Vec<_> = unique.into_iter().map(str::to_owned).collect();
-        if indexed && !terms.is_empty() {
+        if terms.is_empty() {
+            return;
+        }
+        self.uses_read_index = true;
+        self.literal_terms.extend(terms.iter().cloned());
+        if indexed {
             let (table, anchor) = artwork_search::anchor(&terms);
             self.and(format!(
                 "i.rowid IN (SELECT rowid FROM {table} WHERE {table} MATCH ?)"
@@ -93,6 +106,7 @@ impl Filter {
         }
     }
     fn semantic_search(&mut self, search: &str, indexed: bool) {
+        self.uses_read_index = true;
         let groups = expand_query(search, true);
         if groups.is_empty() {
             self.and("0");
@@ -111,6 +125,7 @@ impl Filter {
         self.groups = groups;
     }
     fn rule(&mut self, rule: &Value, indexed: bool) -> Result<()> {
+        self.has_other_clauses = true;
         let rule = project_commands::normalize_rule(rule)?;
         self.member("characters", rule["characterId"].as_str().unwrap());
         self.manual(rule["projectId"].as_str().unwrap());
@@ -136,6 +151,12 @@ impl Filter {
             }
         }
         Ok(())
+    }
+    fn can_use_memory_search(&self) -> bool {
+        self.uses_read_index
+            && self.facets == 0
+            && !self.has_other_clauses
+            && (!self.groups.is_empty() || !self.literal_terms.is_empty())
     }
 }
 fn filter(c: &Context, query: &Value) -> Result<Filter> {
@@ -179,10 +200,12 @@ fn filter(c: &Context, query: &Value) -> Result<Filter> {
         }
     }
     if query["favoriteOnly"] == true {
+        f.favorite_only = true;
         f.and("json_extract(g.facets,'$.favorite')=1");
     }
     let project = text("projectId")?;
     if !project.is_empty() {
+        f.has_other_clauses = true;
         match records::project_header(c, project)? {
             Some(p) if p.smart => {
                 let record = records::project(c, project)?;
@@ -222,12 +245,16 @@ fn project_version(c: &Context) -> Result<String> {
 fn count(c: &Context, f: &Filter) -> Result<i64> {
     // No dirty rows are visible here: refresh_chunk updates both read
     // indexes and the unique facet memberships in the same transaction.
-    // Count the whole gallery or a single bucket without per-ID lookups.
+    // Count the whole gallery or pure facet intersections without table lookups.
     if f.clauses.is_empty() {
         return Ok(c.db.query_row("SELECT count(*) FROM artwork_gallery_index", [], |r| r.get(0))?);
     }
-    let source = if f.facets == 1 && f.clauses.len() == 1 {
-        "artwork_gallery_facets m0".to_owned()
+    let source = if f.facets > 0 && f.clauses.len() == f.facets {
+        let mut s = "artwork_gallery_facets m0".to_owned();
+        for i in 1..f.facets {
+            s.push_str(&format!(" JOIN artwork_gallery_facets m{i} USING(id_key,time)"));
+        }
+        s
     } else {
         f.source()
     };
@@ -354,6 +381,200 @@ fn load_ranked_page(c: &Context, selected: Vec<(f64, String)>) -> Result<Vec<Gal
     Ok(page)
 }
 
+fn memory_search_page(
+    c: &Context,
+    index: &search_index::GallerySearchIndex,
+    f: &Filter,
+    relevance: bool,
+    cached_total: Option<i64>,
+    cursor: Option<(f64, String)>,
+    offset_opt: Option<u64>,
+    limit: usize,
+) -> Result<(Vec<GalleryItem>, i64, Option<(f64, String)>, Option<usize>)> {
+    let semantic = !f.groups.is_empty();
+    let candidate_ids = if semantic {
+        index.candidates_for_groups(&f.groups)
+    } else {
+        index.candidates_for_terms(&f.literal_terms)
+    };
+    let matches_doc = |doc: &search_index::GalleryDoc| -> Option<Option<f64>> {
+        if f.favorite_only && !doc.favorite {
+            return None;
+        }
+        if semantic {
+            if relevance {
+                score_text(&doc.search_text, Some(&doc.title_lower), &f.groups).map(Some)
+            } else if f.groups.iter().all(|g| {
+                g.variants
+                    .iter()
+                    .any(|v| doc.search_text.contains(v.as_str()))
+            }) {
+                Some(None)
+            } else {
+                None
+            }
+        } else if f
+            .literal_terms
+            .iter()
+            .all(|term| doc.search_text.contains(term.as_str()))
+        {
+            Some(None)
+        } else {
+            None
+        }
+    };
+
+    let want_ranked = relevance && semantic && (cursor.is_none() || offset_opt.is_some());
+    let mut total = 0i64;
+    let mut ranked_hits: Vec<(f64, usize)> = if want_ranked {
+        Vec::with_capacity(RANK_WINDOW)
+    } else {
+        Vec::new()
+    };
+    let mut newest: Option<f64> = None;
+
+    if want_ranked {
+        let stop_early = cached_total.is_some();
+        let mut visit_ranked = |doc_idx: usize| -> bool {
+            let doc = &index.docs[doc_idx];
+            if let Some(Some(score)) = matches_doc(doc) {
+                total += 1;
+                if ranked_hits.len() < RANK_WINDOW {
+                    let age = *newest.get_or_insert(doc.time) - doc.time;
+                    let recency = 0.5 / (1.0 + age / (30.0 * 86_400_000.0));
+                    let favorite = if doc.favorite { 2.0 } else { 0.0 };
+                    ranked_hits.push((score + favorite + recency, doc_idx));
+                }
+            }
+            stop_early && ranked_hits.len() >= RANK_WINDOW
+        };
+        match &candidate_ids {
+            Some(ids) => {
+                for &idx in ids {
+                    if visit_ranked(idx as usize) {
+                        break;
+                    }
+                }
+            }
+            None => {
+                for doc_idx in 0..index.docs.len() {
+                    if visit_ranked(doc_idx) {
+                        break;
+                    }
+                }
+            }
+        }
+        let final_total = cached_total.unwrap_or(total);
+        let offset = offset_opt.unwrap_or(0) as usize;
+        if offset > 0 && offset >= ranked_hits.len() {
+            return Err(invalid("Invalid gallery relevance offset"));
+        }
+        let consumed = (offset + limit).min(ranked_hits.len());
+        let next_offset = (consumed < ranked_hits.len()).then_some(consumed);
+        let position = ranked_hits[..consumed].last().map(|&(_, doc_idx)| {
+            let doc = &index.docs[doc_idx];
+            (doc.time, doc.id_key.to_string())
+        });
+        ranked_hits.sort_by(|a, b| b.0.total_cmp(&a.0));
+        let mut selected: Vec<(f64, String)> = ranked_hits
+            .into_iter()
+            .skip(offset)
+            .take(limit)
+            .map(|(_, doc_idx)| {
+                let doc = &index.docs[doc_idx];
+                (doc.time, doc.id_key.to_string())
+            })
+            .collect();
+        let read_by_time = next_offset.is_none() && final_total > RANK_WINDOW as i64;
+        if read_by_time {
+            let remaining = limit - selected.len();
+            let mut extra_selected: Vec<(f64, String)> = Vec::with_capacity(remaining + 1);
+            let after_ref = position.as_ref();
+            let mut push_after = |doc: &search_index::GalleryDoc| -> bool {
+                if let Some((ct, ck)) = after_ref
+                    && !(doc.time < *ct || (doc.time == *ct && doc.id_key.as_ref() > ck.as_str()))
+                {
+                    return false;
+                }
+                if matches_doc(doc).is_some() {
+                    extra_selected.push((doc.time, doc.id_key.to_string()));
+                    return extra_selected.len() > remaining;
+                }
+                false
+            };
+            match &candidate_ids {
+                Some(ids) => {
+                    for &idx in ids {
+                        if push_after(&index.docs[idx as usize]) {
+                            break;
+                        }
+                    }
+                }
+                None => {
+                    for doc in &index.docs {
+                        if push_after(doc) {
+                            break;
+                        }
+                    }
+                }
+            }
+            let more = extra_selected.len() > remaining;
+            extra_selected.truncate(remaining);
+            let last = extra_selected.last().cloned().or(position);
+            selected.extend(extra_selected);
+            let page = load_ranked_page(c, selected)?;
+            return Ok((page, final_total, last.filter(|_| more), None));
+        }
+        let page = load_ranked_page(c, selected)?;
+        return Ok((page, final_total, position.filter(|_| next_offset.is_some()), next_offset));
+    }
+
+    // Chronological (time DESC, id_key ASC) path.
+    let stop_early = cached_total.is_some();
+    let mut selected: Vec<(f64, String)> = Vec::with_capacity(limit + 1);
+    let after_ref = cursor.as_ref();
+    let mut visit_chrono = |doc: &search_index::GalleryDoc| -> bool {
+        if matches_doc(doc).is_none() {
+            return false;
+        }
+        total += 1;
+        if selected.len() <= limit {
+            let past_cursor = match after_ref {
+                Some((ct, ck)) => {
+                    doc.time < *ct || (doc.time == *ct && doc.id_key.as_ref() > ck.as_str())
+                }
+                None => true,
+            };
+            if past_cursor {
+                selected.push((doc.time, doc.id_key.to_string()));
+            }
+        }
+        stop_early && selected.len() > limit
+    };
+    match &candidate_ids {
+        Some(ids) => {
+            for &idx in ids {
+                if visit_chrono(&index.docs[idx as usize]) {
+                    break;
+                }
+            }
+        }
+        None => {
+            for doc in &index.docs {
+                if visit_chrono(doc) {
+                    break;
+                }
+            }
+        }
+    }
+    let final_total = cached_total.unwrap_or(total);
+    let more = selected.len() > limit;
+    selected.truncate(limit);
+    let last = selected.last().cloned().or(cursor);
+    let page = load_ranked_page(c, selected)?;
+    Ok((page, final_total, last.filter(|_| more), None))
+}
+
 pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
     let limit = command["limit"].as_i64().unwrap_or(24);
     if !(1..=200).contains(&limit) {
@@ -395,6 +616,51 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
         .unwrap_or_else(std::sync::PoisonError::into_inner)
         .get(&cache_key)
         .copied();
+    let offset_opt = if relevance && !f.groups.is_empty() {
+        command["cursor"]
+            .get("offset")
+            .map(|v| {
+                v.as_u64()
+                    .filter(|&n| n > 0 && n < RANK_WINDOW as u64)
+                    .ok_or_else(|| invalid("Invalid gallery relevance offset"))
+            })
+            .transpose()?
+    } else {
+        None
+    };
+
+    if f.can_use_memory_search()
+        && let Some(index) = catalog::get_or_build_search(c, revision)?
+    {
+        let (page, total, position, next_offset) = memory_search_page(
+            c,
+            &index,
+            &f,
+            relevance,
+            cached,
+            cursor,
+            offset_opt,
+            limit as usize,
+        )?;
+        if cached.is_none() {
+            c.gallery_page_count
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .put(cache_key, total);
+        }
+        let next = position.map(|(time, key)| {
+            let mut cursor =
+                json!({"time":time,"key":key,"revision":revision,"projects":projects,"query":query});
+            if let Some(offset) = next_offset {
+                cursor["offset"] = offset.into();
+            }
+            cursor
+        });
+        let mut value = json!({"items":null,"total":total,"nextCursor":next,"revision":revision,"projectsVersion":projects});
+        value["items"] = Value::Array(page.into_iter().map(|item| item.record).collect());
+        return Ok(value);
+    }
+
     let total = match cached {
         Some(total) => total,
         None => {
@@ -413,16 +679,8 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
     if relevance && !f.groups.is_empty() {
         // Existing time/key cursors continue by time. Only a cursor issued for
         // the ranked window carries an offset; beyond that window time resumes.
-        let offset = command["cursor"]
-            .get("offset")
-            .map(|v| {
-                v.as_u64()
-                    .filter(|&n| n > 0 && n < RANK_WINDOW as u64)
-                    .ok_or_else(|| invalid("Invalid gallery relevance offset"))
-            })
-            .transpose()?;
-        if after.is_none() || offset.is_some() {
-            let window = ranked_items(c, &f, offset.unwrap_or(0) as usize, limit as usize)?;
+        if after.is_none() || offset_opt.is_some() {
+            let window = ranked_items(c, &f, offset_opt.unwrap_or(0) as usize, limit as usize)?;
             page = window.page;
             after = window.position;
             next_offset = window.next_offset;

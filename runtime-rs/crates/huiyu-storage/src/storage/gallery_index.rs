@@ -140,17 +140,12 @@ pub(super) fn initialize(db: &Connection) -> Result<()> {
     }
     Ok(())
 }
-pub(super) fn write_facets(
-    db: &Connection,
+pub(super) fn insert_facets_with(
+    insert: &mut rusqlite::CachedStatement<'_>,
     id_key: &str,
     facets: &Value,
     time: f64,
 ) -> Result<()> {
-    db.prepare_cached("DELETE FROM artwork_gallery_facets WHERE id_key=?")?
-        .execute([id_key])?;
-    let mut insert = db.prepare_cached(
-        "INSERT OR IGNORE INTO artwork_gallery_facets VALUES(?,?,?,?)",
-    )?;
     let characters = facets["characters"]
         .as_array()
         .map(Vec::as_slice)
@@ -179,7 +174,15 @@ pub(super) fn write_facets(
         if values.is_empty() {
             insert.execute(rusqlite::params!["generation_missing", field, time, id_key])?;
         } else {
-            let kind = format!("generation.{field}");
+            let kind = match field {
+                "engine" => "generation.engine",
+                "model" => "generation.model",
+                "outfit" => "generation.outfit",
+                "seed" => "generation.seed",
+                "size" => "generation.size",
+                "reviewState" => "generation.reviewState",
+                _ => continue,
+            };
             for value in values {
                 if let Some(s) = value.as_str() {
                     insert.execute(rusqlite::params![kind, s, time, id_key])?;

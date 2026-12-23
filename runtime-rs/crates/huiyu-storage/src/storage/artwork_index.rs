@@ -1,4 +1,5 @@
 use super::*;
+use rayon::prelude::*;
 use rusqlite::{OptionalExtension, params};
 
 // Derived read data. Triggers cover all artwork writers, including migration,
@@ -100,107 +101,197 @@ pub(super) fn refresh(c: &Context) -> Result<()> {
     Ok(())
 }
 
+struct PreparedArtworkIndex {
+    key: String,
+    id_json: String,
+    summary_json: String,
+    timestamp_json: String,
+    numeric_time: Option<f64>,
+    revision: i64,
+    search_text: String,
+    facets: Value,
+    facets_json: String,
+    time: f64,
+}
+
+fn prepare_artwork_row(
+    key: String,
+    id_json: String,
+    revision: i64,
+    body_json: String,
+) -> Result<PreparedArtworkIndex> {
+    let body: Value = serde_json::from_str(&body_json)?;
+    let id_val: Value = serde_json::from_str(&id_json)?;
+    let field_or_null = |name: &str| body.get(name).cloned().unwrap_or(Value::Null);
+    let summary = json!({
+        "id": id_val,
+        "title": field_or_null("title"),
+        "sceneTitle": field_or_null("sceneTitle"),
+        "scene": field_or_null("scene"),
+        "timestamp": field_or_null("timestamp"),
+        "size": field_or_null("size"),
+    });
+    let summary_json = serde_json::to_string(&summary)?;
+    let ts_val = body.get("timestamp").unwrap_or(&Value::Null);
+    let timestamp_json = serde_json::to_string(ts_val)?;
+    let numeric_time = ts_val.as_f64().filter(|v| v.is_finite());
+
+    let facets = super::gallery_index::facets(&body);
+    let facets_json = serde_json::to_string(&facets)?;
+    let time = super::gallery_index::time(&body);
+
+    const TEXT_FIELDS: [&str; 8] = [
+        "title",
+        "sceneTitle",
+        "scene",
+        "character",
+        "characterId",
+        "story",
+        "project",
+        "prompt",
+    ];
+    let tags = facets["tags"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str);
+    let mut parts: Vec<&str> = Vec::with_capacity(12);
+    for field in TEXT_FIELDS {
+        if let Some(s) = body.get(field).and_then(Value::as_str)
+            && !s.is_empty()
+        {
+            parts.push(s);
+        }
+    }
+    for tag in tags {
+        if !tag.is_empty() {
+            parts.push(tag);
+        }
+    }
+    let search_text = parts.join(" ").to_lowercase();
+
+    Ok(PreparedArtworkIndex {
+        key,
+        id_json,
+        summary_json,
+        timestamp_json,
+        numeric_time,
+        revision,
+        search_text,
+        facets,
+        facets_json,
+        time,
+    })
+}
+
 pub(super) fn refresh_chunk(c: &Context) -> Result<bool> {
     // Bound transient memory and retain finished chunks when first-time indexing
     // is cancelled. Derived writes never change workspace/artwork revisions.
     c.check_cancel()?;
     let keys =
-        c.db.prepare_cached("SELECT id_key FROM artwork_read_dirty ORDER BY id_key LIMIT 128")?
+        c.db.prepare_cached("SELECT id_key FROM artwork_read_dirty ORDER BY id_key LIMIT 512")?
             .query_map([], |row| row.get::<_, String>(0))?
             .collect::<rusqlite::Result<Vec<_>>>()?;
     if keys.is_empty() {
         return Ok(false);
     }
     c.writer()?;
+    let keys_json = serde_json::to_string(&keys)?;
     let transaction = c.db.unchecked_transaction()?;
-    let mut source = c.db.prepare_cached(
-            "SELECT id_json,json_object('id',json(id_json),'title',body -> '$.title',
-                'sceneTitle',body -> '$.sceneTitle','scene',body -> '$.scene',
-                'timestamp',body -> '$.timestamp','size',body -> '$.size'),revision,body -> '$.timestamp',
-             CASE WHEN json_type(body,'$.title')='text' THEN json_extract(body,'$.title') END,
-             CASE WHEN json_type(body,'$.sceneTitle')='text' THEN json_extract(body,'$.sceneTitle') END,
-             CASE WHEN json_type(body,'$.scene')='text' THEN json_extract(body,'$.scene') END,
-             CASE WHEN json_type(body,'$.character')='text' THEN json_extract(body,'$.character') END,
-             CASE WHEN json_type(body,'$.characterId')='text' THEN json_extract(body,'$.characterId') END,
-             CASE WHEN json_type(body,'$.story')='text' THEN json_extract(body,'$.story') END,
-             CASE WHEN json_type(body,'$.project')='text' THEN json_extract(body,'$.project') END,
-             CASE WHEN json_type(body,'$.prompt')='text' THEN json_extract(body,'$.prompt') END,
-             json_remove(body,'$.image_data','$.image_url','$.prompt','$.negative','$.negativePrompt','$.negative_prompt','$.generationSnapshot','$.snapshot')
-             FROM artworks WHERE id_key=? AND deleted_at IS NULL",
+    // Strip large inline media and recipes inside SQLite in a single pass,
+    // instead of 15 separate json_extract/json_type scans per artwork row.
+    let mut raw_rows: Vec<(String, String, i64, String)> = Vec::with_capacity(keys.len());
+    let mut present_keys = std::collections::HashSet::with_capacity(keys.len());
+    {
+        let mut source = c.db.prepare_cached(
+            "SELECT id_key,id_json,revision,
+                json_remove(body,'$.image_data','$.image_url','$.negative','$.negativePrompt','$.negative_prompt','$.generationSnapshot','$.snapshot')
+             FROM artworks
+             WHERE id_key IN (SELECT value FROM json_each(?1)) AND deleted_at IS NULL",
         )?;
+        let mut rows = source.query([&keys_json])?;
+        while let Some(row) = rows.next()? {
+            c.check_cancel()?;
+            let key: String = row.get(0)?;
+            present_keys.insert(key.clone());
+            raw_rows.push((key, row.get(1)?, row.get(2)?, row.get(3)?));
+        }
+    }
+    c.check_cancel()?;
+
+    let prepared: Vec<PreparedArtworkIndex> = if raw_rows.len() >= 32 {
+        raw_rows
+            .into_par_iter()
+            .map(|(k, id_json, rev, body_json)| prepare_artwork_row(k, id_json, rev, body_json))
+            .collect::<Result<Vec<_>>>()?
+    } else {
+        raw_rows
+            .into_iter()
+            .map(|(k, id_json, rev, body_json)| prepare_artwork_row(k, id_json, rev, body_json))
+            .collect::<Result<Vec<_>>>()?
+    };
+    c.check_cancel()?;
+
+    // Batch-clear old facets for the entire chunk once, then insert fresh facets.
+    c.db.prepare_cached(
+        "DELETE FROM artwork_gallery_facets WHERE id_key IN (SELECT value FROM json_each(?1))",
+    )?
+    .execute([&keys_json])?;
+
+    let mut upsert_gallery =
+        c.db.prepare_cached("INSERT OR REPLACE INTO artwork_gallery_index VALUES(?1,?2,?3)")?;
+    let mut insert_facet = c.db.prepare_cached(
+        "INSERT OR IGNORE INTO artwork_gallery_facets VALUES(?1,?2,?3,?4)",
+    )?;
     // UPSERT's DO UPDATE forces ABORT even inside the search trigger's
     // INSERT OR IGNORE. A second edit before FTS catches up would then
     // block every gallery read. Keep the rowid and the pending search job.
-    let mut insert = c.db.prepare_cached(
+    let mut insert_read = c.db.prepare_cached(
         "INSERT INTO artwork_read_index VALUES(?1,?2,?3,?4,?5,?6,?7)
          ON CONFLICT(id_key) DO NOTHING",
     )?;
-    let mut update = c.db.prepare_cached(
+    let mut update_read = c.db.prepare_cached(
         "UPDATE artwork_read_index SET id_json=?2,summary=?3,timestamp_json=?4,
          numeric_time=?5,revision=?6,search_text=?7 WHERE id_key=?1",
     )?;
-    for key in keys {
+
+    for item in &prepared {
         c.check_cancel()?;
-        let mut rows = source.query([&key])?;
-        if let Some(row) = rows.next()? {
-            // Project before decoding: legacy inline images and recipes stay
-            // inside SQLite. Borrow text until its normalized copy is ready.
-            let timestamp = row
-                .get::<_, Option<String>>(3)?
-                .unwrap_or_else(|| "null".into());
-            let numeric = serde_json::from_str::<Value>(&timestamp)?
-                .as_f64()
-                .filter(|v| v.is_finite());
-            let mut fields = [""; 8];
-            for (index, field) in fields.iter_mut().enumerate() {
-                if !matches!(row.get_ref(index + 4)?, rusqlite::types::ValueRef::Null) {
-                    *field = text_column(row, index + 4)?;
-                }
-            }
-            let body: Value = serde_json::from_str(text_column(row, 12)?)?;
-            let facets = super::gallery_index::facets(&body);
-            let tags = facets["tags"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter_map(Value::as_str);
-            let text = fields
-                .into_iter()
-                .chain(tags)
-                .filter(|s| !s.is_empty())
-                .collect::<Vec<_>>()
-                .join(" ")
-                .to_lowercase();
-            let time = super::gallery_index::time(&body);
-            c.db.prepare_cached("INSERT OR REPLACE INTO artwork_gallery_index VALUES(?1,?2,?3)")?
-                .execute(params![key, serde_json::to_string(&facets)?, time])?;
-            super::gallery_index::write_facets(&c.db, &key, &facets, time)?;
-            let values = params![
-                key,
-                text_column(row, 0)?,
-                text_column(row, 1)?,
-                timestamp,
-                numeric,
-                row.get::<_, i64>(2)?,
-                text
-            ];
-            if insert.execute(values)? == 0 {
-                update.execute(values)?;
-            }
-        } else {
-            c.db.prepare_cached("DELETE FROM artwork_read_index WHERE id_key=?")?
-                .execute([&key])?;
-            c.db.prepare_cached("DELETE FROM artwork_gallery_index WHERE id_key=?")?
-                .execute([&key])?;
-            c.db.prepare_cached("DELETE FROM artwork_gallery_facets WHERE id_key=?")?
-                .execute([&key])?;
+        upsert_gallery.execute(params![&item.key, &item.facets_json, item.time])?;
+        super::gallery_index::insert_facets_with(&mut insert_facet, &item.key, &item.facets, item.time)?;
+        let values = params![
+            &item.key,
+            &item.id_json,
+            &item.summary_json,
+            &item.timestamp_json,
+            item.numeric_time,
+            item.revision,
+            &item.search_text
+        ];
+        if insert_read.execute(values)? == 0 {
+            update_read.execute(values)?;
         }
-        drop(rows);
-        c.db.execute("DELETE FROM artwork_read_dirty WHERE id_key=?", [&key])?;
     }
-    drop(insert);
-    drop(update);
-    drop(source);
+    drop(upsert_gallery);
+    drop(insert_facet);
+    drop(insert_read);
+    drop(update_read);
+
+    if present_keys.len() < keys.len() {
+        let mut del_read = c.db.prepare_cached("DELETE FROM artwork_read_index WHERE id_key=?")?;
+        let mut del_gallery =
+            c.db.prepare_cached("DELETE FROM artwork_gallery_index WHERE id_key=?")?;
+        for key in &keys {
+            if !present_keys.contains(key) {
+                del_read.execute([key])?;
+                del_gallery.execute([key])?;
+            }
+        }
+    }
+    c.db.prepare_cached(
+        "DELETE FROM artwork_read_dirty WHERE id_key IN (SELECT value FROM json_each(?1))",
+    )?
+    .execute([&keys_json])?;
     transaction.commit()?;
     Ok(true)
 }
