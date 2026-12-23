@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc008",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 6,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc008",
     "title": "银杏叶雨里的蹲身书签",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.93,
-      0.7
+      0.08,
+      0.18,
+      0.94,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "thick carpet of fallen golden ginkgo leaves across the lower foreground path",
+        "caption": "soft-focus golden foliage canopy glowing against crisp blue autumn sky",
         "bbox": [
-          0.7,
-          0.02,
-          0.98,
-          0.27
+          0.04,
+          0.01,
+          0.46,
+          0.17
         ]
       },
       {
         "caption": "sunlit autumn ginkgo tree trunks and drifting fan-shaped yellow leaves",
         "bbox": [
-          0.04,
-          0.72,
-          0.78,
-          0.98
-        ]
-      },
-      {
-        "caption": "soft-focus golden foliage canopy glowing against crisp blue autumn sky",
-        "bbox": [
-          0.02,
-          0.02,
-          0.38,
-          0.26
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

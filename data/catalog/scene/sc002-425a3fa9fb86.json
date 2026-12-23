@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc002",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc002",
     "title": "樱花坡道下的回眸约定",
@@ -44,37 +44,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.2,
-      0.24,
+      0.08,
+      0.18,
       0.94,
-      0.76
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "overhanging cherry blossom boughs heavy with backlit pink petals",
-        "bbox": [
-          0.02,
-          0.02,
-          0.18,
-          0.98
-        ]
-      },
-      {
         "caption": "sun-dappled stone campus slope and low concrete retaining wall",
         "bbox": [
-          0.74,
-          0.02,
-          0.98,
-          0.23
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "drifting foreground sakura petals soft-blurred in warm spring sunlight",
         "bbox": [
-          0.72,
-          0.77,
-          0.97,
-          0.98
+          0.48,
+          0.83,
+          0.94,
+          0.99
         ]
       }
     ]

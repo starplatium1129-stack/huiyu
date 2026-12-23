@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc080",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 14,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc080",
     "title": "盛夏防波堤的按帽海风",
@@ -44,37 +44,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.93,
-      0.7
+      0.08,
+      0.18,
+      0.94,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "sun-bleached white concrete breakwater wall and tetrapods along lower left",
         "bbox": [
-          0.64,
-          0.02,
-          0.97,
-          0.27
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "sparkling deep-blue midsummer ocean horizon and towering cumulus clouds on right",
         "bbox": [
-          0.04,
-          0.72,
-          0.74,
-          0.98
-        ]
-      },
-      {
-        "caption": "glinting stainless safety rail catching crisp afternoon sea glare on upper left",
-        "bbox": [
-          0.18,
-          0.02,
-          0.56,
-          0.25
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

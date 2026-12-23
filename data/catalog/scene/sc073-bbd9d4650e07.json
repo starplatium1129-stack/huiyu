@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc073",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 52,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc073",
     "title": "温泉旅馆缘侧的雪见晚茶",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.93,
-      0.7
+      0.08,
+      0.18,
+      0.94,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "weathered cedar veranda pillar framing the left foreground in warm shoji glow",
         "bbox": [
-          0.02,
-          0.02,
-          0.96,
-          0.25
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "snow-dusted dry landscape rock garden and pine boughs in cool twilight on right",
         "bbox": [
           0.08,
-          0.72,
-          0.78,
-          0.98
-        ]
-      },
-      {
-        "caption": "steaming ceramic matcha bowl and cast-iron teapot resting on wooden veranda edge",
-        "bbox": [
-          0.74,
-          0.72,
-          0.97,
-          0.98
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

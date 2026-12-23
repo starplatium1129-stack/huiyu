@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc001",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 0,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc001",
     "title": "放学后的窗边讲义",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.3,
-      0.93,
-      0.68
+      0.08,
+      0.18,
+      0.94,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "foreground wooden classroom desks and chair backs angled into the aisle",
+        "caption": "shaded green chalkboard and wooden bulletin rail receding along the back wall",
         "bbox": [
-          0.64,
-          0.02,
-          0.96,
-          0.28
+          0.04,
+          0.01,
+          0.46,
+          0.17
         ]
       },
       {
         "caption": "open classroom window with sheer white curtain lifting in golden sunset light",
         "bbox": [
-          0.04,
-          0.71,
-          0.76,
-          0.98
-        ]
-      },
-      {
-        "caption": "shaded green chalkboard and wooden bulletin rail receding along the back wall",
-        "bbox": [
-          0.06,
-          0.02,
-          0.56,
-          0.27
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc016",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 20,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc016",
     "title": "雨夜古堡露台的隐秘换碟",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.23,
+      0.08,
+      0.18,
       0.94,
-      0.77
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "carved wet limestone terrace column framing the left foreground in cool rain",
         "bbox": [
-          0.04,
-          0.02,
+          0.48,
+          0.01,
           0.94,
-          0.21
-        ]
-      },
-      {
-        "caption": "warm amber chandelier light spilling through arched banquet hall French doors",
-        "bbox": [
-          0.14,
-          0.79,
-          0.72,
-          0.98
+          0.17
         ]
       },
       {
         "caption": "rain-slicked stone balustrade glistening with blue night mist",
         "bbox": [
-          0.74,
-          0.79,
-          0.97,
-          0.98
+          0.48,
+          0.83,
+          0.94,
+          0.99
         ]
       }
     ]

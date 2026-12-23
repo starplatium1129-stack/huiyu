@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc009",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 7,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc009",
     "title": "画室午后的松节油与淡紫颜料",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.15,
-      0.24,
+      0.08,
+      0.18,
       0.94,
-      0.76
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "foreground wooden studio easel edge and stretched linen canvas corner",
         "bbox": [
-          0.46,
-          0.02,
-          0.97,
-          0.22
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "oil paint tubes, glass turpentine jars, and wooden stool on the right",
         "bbox": [
-          0.6,
-          0.78,
-          0.97,
-          0.98
-        ]
-      },
-      {
-        "caption": "tall angled studio skylight pouring crisp afternoon sunlight through dust motes",
-        "bbox": [
-          0.02,
-          0.74,
-          0.36,
-          0.98
+          0.48,
+          0.83,
+          0.94,
+          0.99
         ]
       }
     ]

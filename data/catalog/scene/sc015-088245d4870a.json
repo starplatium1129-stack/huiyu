@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc015",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 10,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc015",
     "title": "暗房红灯下的底片显影",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.3,
-      0.93,
-      0.7
+      0.08,
+      0.18,
+      0.94,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "hanging wet photographic film strips clipped to wire in the left foreground",
         "bbox": [
-          0.04,
-          0.02,
-          0.84,
-          0.27
-        ]
-      },
-      {
-        "caption": "darkroom chemical developer trays and stainless steel tongs on lower-right counter",
-        "bbox": [
-          0.64,
-          0.72,
-          0.96,
-          0.98
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "crimson darkroom safelight lamp glowing softly against dark tiled back wall",
         "bbox": [
           0.04,
-          0.74,
-          0.4,
-          0.97
+          0.83,
+          0.46,
+          0.99
         ]
       }
     ]

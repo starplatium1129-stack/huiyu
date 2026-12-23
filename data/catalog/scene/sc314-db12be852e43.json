@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc314",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 93,
   "createdAt": "2026-12-20T06:40:00.000000000+00:00",
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc314",
     "title": "粉彩笔触 · 掌心星芒绘本海报",
@@ -48,28 +48,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.22,
+      0.08,
+      0.18,
       0.94,
-      0.78
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "expressive pastel mint-green and butter-yellow painterly brush strokes on upper left",
         "bbox": [
           0.04,
-          0.02,
-          0.5,
-          0.21
+          0.01,
+          0.46,
+          0.17
         ]
       },
       {
         "caption": "dreamy blossom-pink abstract gouache shapes drifting along the right canvas margin",
         "bbox": [
-          0.18,
-          0.79,
-          0.82,
-          0.98
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

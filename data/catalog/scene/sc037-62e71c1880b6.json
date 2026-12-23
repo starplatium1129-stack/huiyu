@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc037",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 47,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc037",
     "title": "海滨电车夕阳的耳塞分享",
@@ -42,37 +42,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.93,
-      0.68
+      0.08,
+      0.18,
+      0.94,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "wide commuter train window framing blazing golden sunset over elevated coastal sea",
-        "bbox": [
-          0.04,
-          0.7,
-          0.72,
-          0.98
-        ]
-      },
-      {
         "caption": "brushed aluminum train grab pole and sunlit vinyl seat edge on left foreground",
         "bbox": [
-          0.54,
-          0.02,
-          0.96,
-          0.26
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
-        "caption": "hanging white commuter hand straps silhouetted against warm amber cabin glare",
+        "caption": "wide commuter train window framing blazing golden sunset over elevated coastal sea",
         "bbox": [
-          0.02,
-          0.02,
-          0.34,
-          0.26
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

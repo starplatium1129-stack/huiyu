@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc049",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 12,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc049",
     "title": "石阶樱吹雪里的踮脚轻拉",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.22,
+      0.08,
+      0.18,
       0.94,
-      0.78
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "weathered mossy stone shrine stairs blanketed with fallen pink sakura petals",
+        "caption": "drifting backlit cherry blossom petals soft-blurred across upper-left spring sky",
         "bbox": [
-          0.72,
-          0.02,
-          0.98,
-          0.21
+          0.04,
+          0.01,
+          0.46,
+          0.17
         ]
       },
       {
         "caption": "vermilion shrine torii rail and sunlit blooming cherry boughs along upper right",
         "bbox": [
-          0.02,
-          0.78,
-          0.56,
-          0.98
-        ]
-      },
-      {
-        "caption": "drifting backlit cherry blossom petals soft-blurred across upper-left spring sky",
-        "bbox": [
-          0.02,
-          0.02,
-          0.34,
-          0.21
+          0.04,
+          0.83,
+          0.46,
+          0.99
         ]
       }
     ]

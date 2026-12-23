@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc039",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 60,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc039",
     "title": "爵士酒廊丝绒礼服的杯底密信",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.23,
+      0.08,
+      0.18,
       0.94,
-      0.77
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "cut-crystal rocks glass with amber whiskey and folded paper note on bar counter",
+        "caption": "art-deco brass lounge lamp casting moody golden rim light from upper left",
         "bbox": [
-          0.7,
-          0.02,
-          0.97,
-          0.22
+          0.04,
+          0.01,
+          0.46,
+          0.17
         ]
       },
       {
         "caption": "backlit mahogany liquor shelves glowing warm amber in soft bokeh on right",
         "bbox": [
-          0.06,
-          0.79,
-          0.74,
-          0.98
-        ]
-      },
-      {
-        "caption": "art-deco brass lounge lamp casting moody golden rim light from upper left",
-        "bbox": [
-          0.03,
-          0.02,
-          0.32,
-          0.21
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

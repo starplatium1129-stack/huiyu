@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc285",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 70,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc285",
     "title": "储物架间低角仰拍的女仆裙摆",
@@ -43,28 +43,28 @@
       "官方CG"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.22,
+      0.08,
+      0.18,
       0.94,
-      0.78
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall chrome metal pantry shelving stacked with coffee boxes along left edge",
         "bbox": [
-          0.04,
-          0.02,
-          0.94,
-          0.2
+          0.08,
+          0.01,
+          0.84,
+          0.17
         ]
       },
       {
         "caption": "opposite stainless cafe storage rack stocked with white syrup bottles on right",
         "bbox": [
-          0.04,
-          0.8,
-          0.94,
-          0.98
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

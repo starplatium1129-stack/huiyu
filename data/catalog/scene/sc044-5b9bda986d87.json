@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc044",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 65,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc044",
     "title": "安全屋壁炉前的暗黑露背针织",
@@ -43,28 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.22,
+      0.08,
+      0.18,
       0.94,
-      0.78
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "crackling cabin stone fireplace glowing warm ember orange along the left edge",
         "bbox": [
-          0.36,
-          0.02,
-          0.94,
-          0.21
+          0.08,
+          0.01,
+          0.84,
+          0.17
         ]
       },
       {
         "caption": "dark timber cabin wall and frost-rimmed window catching cool blue night light",
         "bbox": [
-          0.04,
-          0.79,
-          0.72,
-          0.98
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc309",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 88,
   "createdAt": "2026-11-28T01:52:58.432894400+00:00",
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc309",
     "title": "Café Stella 雨夜粉笔招牌",
@@ -45,10 +45,10 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.12,
+      0.08,
       0.19,
-      0.93,
-      0.6
+      0.94,
+      0.66
     ],
     "mossObjects": [
       {
@@ -64,9 +64,9 @@
         "caption": "freestanding wooden A-frame chalkboard easel standing on glistening rainy sidewalk on right",
         "bbox": [
           0.18,
-          0.62,
+          0.68,
           0.94,
-          0.98
+          0.99
         ]
       }
     ]

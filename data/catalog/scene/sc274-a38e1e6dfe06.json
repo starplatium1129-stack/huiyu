@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc274",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 57,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc274",
     "title": "枕边醒来的安静目光",
@@ -43,28 +43,28 @@
       "官方CG"
     ],
     "mossCharacterBox": [
-      0.12,
-      0.26,
+      0.08,
+      0.18,
       0.94,
-      0.74
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "crisp white cotton pillow folds and sunlit morning bedsheet edge on left",
         "bbox": [
-          0.52,
-          0.02,
-          0.97,
-          0.25
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "soft morning window glare diffusing pale golden light across the right pillow",
         "bbox": [
-          0.06,
-          0.75,
-          0.72,
-          0.98
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

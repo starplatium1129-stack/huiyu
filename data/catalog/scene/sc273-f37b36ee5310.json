@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc273",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 56,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc273",
     "title": "红金旗袍的木门前回眸",
@@ -44,37 +44,28 @@
       "官方CG"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.23,
+      0.08,
+      0.18,
       0.94,
-      0.77
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "carved dark mahogany paneled door and brass handle framing the left side",
         "bbox": [
-          0.06,
-          0.02,
-          0.94,
-          0.21
+          0.08,
+          0.01,
+          0.84,
+          0.17
         ]
       },
       {
         "caption": "warm vintage wall sconce illuminating the shadowed timber corridor on right",
         "bbox": [
-          0.06,
-          0.79,
-          0.54,
-          0.98
-        ]
-      },
-      {
-        "caption": "polished dark hardwood hallway floor reflecting warm amber glow at lower right",
-        "bbox": [
-          0.74,
-          0.79,
-          0.98,
-          0.98
+          0.04,
+          0.83,
+          0.46,
+          0.99
         ]
       }
     ]

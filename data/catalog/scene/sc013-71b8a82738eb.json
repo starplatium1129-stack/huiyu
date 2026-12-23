@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc013",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 42,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc013",
     "title": "樱花步道落进掌心的花瓣",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.93,
-      0.7
+      0.08,
+      0.18,
+      0.94,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "soft-blurred foreground sakura blossom branch jutting from upper-left frame",
         "bbox": [
-          0.02,
-          0.02,
-          0.42,
-          0.27
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "brick riverside promenade railing and sunlit sparkling river water on the right",
         "bbox": [
-          0.22,
-          0.72,
-          0.9,
-          0.98
-        ]
-      },
-      {
-        "caption": "drifting pink cherry petals scattered along the stone walkway edge",
-        "bbox": [
-          0.68,
-          0.02,
-          0.96,
-          0.26
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

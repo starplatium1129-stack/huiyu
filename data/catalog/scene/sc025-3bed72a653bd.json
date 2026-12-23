@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc025",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 11,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc025",
     "title": "鲸鲨掠过头顶的蓝海隧道",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.22,
-      0.26,
-      0.95,
-      0.74
+      0.08,
+      0.18,
+      0.94,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "massive spotted whale shark gliding overhead through curved deep-blue acrylic tunnel",
-        "bbox": [
-          0.02,
-          0.04,
-          0.21,
-          0.96
-        ]
-      },
-      {
         "caption": "shimmering schools of silver reef fish and blue water caustics along left glass",
         "bbox": [
-          0.24,
-          0.02,
-          0.78,
-          0.23
+          0.08,
+          0.01,
+          0.84,
+          0.17
         ]
       },
       {
         "caption": "curved brushed-steel aquarium handrail reflecting cyan caustic ripples on right",
         "bbox": [
-          0.52,
-          0.77,
-          0.96,
-          0.98
+          0.48,
+          0.83,
+          0.94,
+          0.99
         ]
       }
     ]

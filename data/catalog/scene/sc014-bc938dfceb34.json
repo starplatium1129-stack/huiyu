@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc014",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 9,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc014",
     "title": "夏祭灯影里的捞金鱼水袋",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.19,
-      0.22,
-      0.93,
-      0.78
+      0.08,
+      0.18,
+      0.94,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "wooden festival goldfish tank rippling with warm lantern reflections below",
         "bbox": [
-          0.76,
-          0.02,
-          0.98,
-          0.21
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "glowing red and cream festival paper lanterns strung overhead in dusk sky",
         "bbox": [
-          0.02,
-          0.02,
-          0.17,
-          0.98
-        ]
-      },
-      {
-        "caption": "stacked paper poi scoops and wooden stall beam along the right edge",
-        "bbox": [
-          0.58,
-          0.79,
-          0.96,
-          0.98
+          0.04,
+          0.83,
+          0.46,
+          0.99
         ]
       }
     ]

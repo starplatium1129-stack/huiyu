@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc004",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 3,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc004",
     "title": "高架书脊间的午后偶遇",
@@ -43,28 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.15,
-      0.25,
+      0.08,
+      0.18,
       0.94,
-      0.75
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "foreground tall oak library bookshelf edge lined with clothbound book spines",
         "bbox": [
-          0.04,
-          0.02,
-          0.96,
-          0.22
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "opposite wooden bookshelf stacked with dense academic volumes in warm shade",
         "bbox": [
-          0.04,
-          0.78,
-          0.96,
-          0.98
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

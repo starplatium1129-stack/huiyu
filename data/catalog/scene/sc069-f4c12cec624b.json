@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc069",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 51,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc069",
     "title": "雨夜共伞的半步距离",
@@ -42,37 +42,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
+      0.08,
       0.18,
-      0.22,
       0.94,
-      0.78
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "matte-black umbrella canopy edge glistening with raindrops across top frame",
-        "bbox": [
-          0.02,
-          0.02,
-          0.16,
-          0.98
-        ]
-      },
-      {
         "caption": "rain-slicked midnight street reflecting amber streetlamps and cyan neon bokeh",
         "bbox": [
-          0.24,
-          0.02,
-          0.86,
-          0.21
+          0.08,
+          0.01,
+          0.84,
+          0.17
         ]
       },
       {
         "caption": "blurred glowing vending machine and wet crosswalk stripes along right sidewalk",
         "bbox": [
-          0.3,
-          0.79,
-          0.92,
-          0.98
+          0.48,
+          0.83,
+          0.94,
+          0.99
         ]
       }
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc033",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 44,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc033",
     "title": "玄关门后藏不住的生日惊喜",
@@ -44,37 +44,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.22,
+      0.08,
+      0.18,
       0.94,
-      0.78
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "ajar warm oak apartment doorway frame in the immediate left foreground",
         "bbox": [
-          0.02,
-          0.02,
-          0.96,
-          0.2
-        ]
-      },
-      {
-        "caption": "cozy hallway coat rack and glowing warm amber entryway pendant light behind",
-        "bbox": [
-          0.06,
-          0.79,
-          0.62,
-          0.98
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "neatly paired indoor slippers beside the wooden entryway step at lower right",
         "bbox": [
-          0.74,
-          0.79,
-          0.97,
-          0.98
+          0.48,
+          0.83,
+          0.94,
+          0.99
         ]
       }
     ]

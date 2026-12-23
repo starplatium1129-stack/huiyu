@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc272",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 55,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc272",
     "title": "粉色针织衫下的小声提醒",
@@ -42,28 +42,28 @@
       "官方CG"
     ],
     "mossCharacterBox": [
-      0.12,
-      0.28,
+      0.08,
+      0.18,
       0.94,
-      0.72
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "stacked translucent blue plastic storage bins lining the left utility shelf",
         "bbox": [
-          0.1,
-          0.02,
-          0.92,
-          0.26
+          0.08,
+          0.01,
+          0.84,
+          0.17
         ]
       },
       {
         "caption": "ajar wooden closet door spilling warm hallway light across the right wall",
         "bbox": [
-          0.04,
-          0.74,
+          0.08,
+          0.83,
           0.84,
-          0.98
+          0.99
         ]
       }
     ]

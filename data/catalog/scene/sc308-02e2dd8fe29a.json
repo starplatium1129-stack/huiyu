@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc308",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 87,
   "createdAt": "2026-11-28T01:52:58.432894400+00:00",
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc308",
     "title": "魔女之夜剧场版海报",
@@ -44,27 +44,27 @@
       "展示图"
     ],
     "mossCharacterBox": [
+      0.08,
       0.18,
-      0.19,
-      0.82,
-      0.81
+      0.94,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "rotating luminous cyan arcane magic circle glowing along left starfield edge",
         "bbox": [
-          0.24,
+          0.08,
           0.01,
-          0.68,
+          0.84,
           0.17
         ]
       },
       {
         "caption": "swirling deep violet nebula and drifting luminous stardust particles on right",
         "bbox": [
-          0.24,
+          0.08,
           0.83,
-          0.72,
+          0.84,
           0.99
         ]
       }

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc023",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 26,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc023",
     "title": "午后花房玻璃顶的失衡扶肩",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.24,
+      0.08,
+      0.18,
       0.94,
-      0.76
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "soft-blurred foreground blue hydrangea clusters and trailing ivy vines",
         "bbox": [
-          0.04,
-          0.02,
-          0.52,
-          0.22
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "arched glass conservatory roof mullions diffusing bright sunlit foliage",
         "bbox": [
-          0.02,
-          0.76,
-          0.42,
-          0.98
-        ]
-      },
-      {
-        "caption": "terracotta flowerpots and brass watering can lining the lower-right stone path",
-        "bbox": [
-          0.68,
-          0.78,
-          0.97,
-          0.98
+          0.04,
+          0.83,
+          0.46,
+          0.99
         ]
       }
     ]

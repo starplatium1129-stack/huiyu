@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc286",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 71,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc286",
     "title": "暴雨玄关的透湿黑蕾丝衬衫",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.22,
+      0.08,
+      0.18,
       0.94,
-      0.78
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "rain-streaked dark steel apartment door frame dripping water along left edge",
         "bbox": [
-          0.04,
-          0.02,
-          0.94,
-          0.2
+          0.08,
+          0.01,
+          0.84,
+          0.17
         ]
       },
       {
         "caption": "warm amber entryway wall lamp glowing above wooden shoe rack on right",
         "bbox": [
           0.04,
-          0.8,
-          0.64,
-          0.98
-        ]
-      },
-      {
-        "caption": "wet entryway slate tiles glistening with rainwater droplets at lower right",
-        "bbox": [
-          0.74,
-          0.8,
-          0.98,
-          0.98
+          0.83,
+          0.46,
+          0.99
         ]
       }
     ]

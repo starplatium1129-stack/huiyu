@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc043",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 64,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc043",
     "title": "夏夜泳池池畔的碧蓝水光",
@@ -43,37 +43,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.22,
+      0.08,
+      0.18,
       0.94,
-      0.78
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "glowing turquoise underwater pool ripples casting shimmering caustics below left",
         "bbox": [
-          0.66,
-          0.02,
-          0.98,
-          0.21
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "warm villa terrace lantern glowing beside dark palm fronds on upper right",
         "bbox": [
           0.04,
-          0.79,
-          0.5,
-          0.98
-        ]
-      },
-      {
-        "caption": "wet pale travertine pool coping and folded white towel on lower right",
-        "bbox": [
-          0.7,
-          0.79,
-          0.97,
-          0.98
+          0.83,
+          0.46,
+          0.99
         ]
       }
     ]

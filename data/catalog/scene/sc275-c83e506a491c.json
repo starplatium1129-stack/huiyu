@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc275",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 58,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc275",
     "title": "咖啡馆木架前捧住的微光",
@@ -44,28 +44,28 @@
       "官方CG"
     ],
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.93,
-      0.7
+      0.08,
+      0.18,
+      0.94,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "warm cedar cafe storage shelves lined with neatly stacked white porcelain cups",
         "bbox": [
-          0.06,
-          0.02,
-          0.88,
-          0.26
+          0.08,
+          0.01,
+          0.84,
+          0.17
         ]
       },
       {
         "caption": "glass coffee canister jars and warm under-cabinet sconce glow on right",
         "bbox": [
           0.08,
-          0.72,
+          0.83,
           0.84,
-          0.98
+          0.99
         ]
       }
     ]

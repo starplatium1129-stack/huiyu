@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc263",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 29,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc263",
     "title": "星海中的魔女枪口",
@@ -43,28 +43,28 @@
       "官方CG"
     ],
     "mossCharacterBox": [
-      0.12,
-      0.26,
+      0.08,
+      0.18,
       0.94,
-      0.74
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "rotating luminous cyan and violet arcane magic circle glowing on upper left",
         "bbox": [
           0.04,
-          0.02,
-          0.5,
-          0.25
+          0.01,
+          0.46,
+          0.17
         ]
       },
       {
         "caption": "deep indigo starfield nebula and drifting golden light particles on right",
         "bbox": [
-          0.04,
-          0.75,
-          0.88,
-          0.98
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

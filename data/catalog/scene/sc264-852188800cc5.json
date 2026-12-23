@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc264",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 30,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc264",
     "title": "夕照图书室里的失控一刻",
@@ -43,28 +43,28 @@
       "官方CG"
     ],
     "mossCharacterBox": [
-      0.12,
-      0.28,
+      0.08,
+      0.18,
       0.94,
-      0.72
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "narrow oak library bookshelf edge packed with shadowed volumes on left foreground",
         "bbox": [
-          0.04,
-          0.02,
-          0.95,
-          0.26
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "tall sunlit library window pouring fiery orange sunset beams along right aisle",
         "bbox": [
-          0.04,
-          0.74,
-          0.82,
-          0.98
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

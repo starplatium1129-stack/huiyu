@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc070",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 13,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc070",
     "title": "傍晚落地窗边的金色剪影",
@@ -42,37 +42,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.24,
+      0.08,
+      0.18,
       0.94,
-      0.76
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "floor-to-ceiling high-rise apartment glass blazing with golden-hour sunset sky",
+        "caption": "dark minimalist apartment floor catching long warm sunset reflections below left",
         "bbox": [
-          0.03,
-          0.02,
-          0.72,
-          0.22
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "sheer translucent floor curtain glowing amber along the right window frame",
         "bbox": [
-          0.03,
-          0.78,
+          0.48,
+          0.83,
           0.94,
-          0.98
-        ]
-      },
-      {
-        "caption": "dark minimalist apartment floor catching long warm sunset reflections below left",
-        "bbox": [
-          0.76,
-          0.02,
-          0.98,
-          0.22
+          0.99
         ]
       }
     ]

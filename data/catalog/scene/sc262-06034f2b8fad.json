@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc262",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 19,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc262",
     "title": "星灯舞台前的花束与礼盒",
@@ -44,37 +44,28 @@
       "立绘源"
     ],
     "mossCharacterBox": [
+      0.08,
       0.18,
-      0.22,
       0.94,
-      0.78
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "warm star-shaped festival stage lights and glowing golden bokeh overhead",
-        "bbox": [
-          0.02,
-          0.02,
-          0.16,
-          0.98
-        ]
-      },
-      {
         "caption": "wrapped pastel flower bouquet and ribboned gift boxes resting near stage edge",
         "bbox": [
-          0.7,
-          0.02,
-          0.97,
-          0.21
+          0.48,
+          0.01,
+          0.94,
+          0.17
         ]
       },
       {
         "caption": "velvet stage curtain fold catching warm amber spotlight along the right margin",
         "bbox": [
-          0.18,
-          0.79,
-          0.92,
-          0.98
+          0.08,
+          0.83,
+          0.84,
+          0.99
         ]
       }
     ]

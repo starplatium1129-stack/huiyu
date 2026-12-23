@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc006",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 4,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
   "data": {
     "id": "sc006",
     "title": "平安夜灯串下的手作礼盒",
@@ -45,37 +45,28 @@
       "展示图"
     ],
     "mossCharacterBox": [
-      0.15,
-      0.22,
+      0.08,
+      0.18,
       0.94,
-      0.78
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "softly blurred amber Christmas tree string lights and golden bokeh",
         "bbox": [
-          0.03,
-          0.02,
-          0.42,
-          0.21
+          0.04,
+          0.01,
+          0.46,
+          0.17
         ]
       },
       {
         "caption": "snow-dusted evergreen branches and glowing holiday shopfront lights",
         "bbox": [
-          0.03,
-          0.79,
-          0.48,
-          0.98
-        ]
-      },
-      {
-        "caption": "drifting winter snowflakes over softly lit cobblestone street edge",
-        "bbox": [
-          0.74,
-          0.02,
-          0.97,
-          0.21
+          0.04,
+          0.83,
+          0.46,
+          0.99
         ]
       }
     ]
