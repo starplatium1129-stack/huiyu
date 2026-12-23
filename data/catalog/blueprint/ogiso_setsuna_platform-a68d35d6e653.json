@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_platform",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2375,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "ogiso_setsuna_platform",
     "characterId": "ogiso_setsuna",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "She waits peacefully seated on a station platform bench at sunset, lightly holding a softly lit smartphone while gazing far down the empty tracks toward a glowing signal light. Sweeping steel canopy roofing rises overhead against bright amber clouds melting into twilight purple. A solid concrete pillar frames the left edge, mirrored by receding steel rails on the right. Yellow safety tiles anchor the bottom edge cleanly. Warm golden glow balances cool station shadows in a serene vertical portrait with blurred background.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

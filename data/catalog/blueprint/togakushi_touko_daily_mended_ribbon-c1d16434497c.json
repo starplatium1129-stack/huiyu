@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_daily_mended_ribbon",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1986,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "togakushi_touko_daily_mended_ribbon",
     "title": "户隐憧子 · 桌灯下的夜色缝补",
@@ -44,7 +44,7 @@
     "promptProse": "She sits slightly leaned forward on a wooden desk chair, steadying a delicate curled satin ribbon flat against a stitched cloth mat with one hand while guiding a slender sewing needle carefully with the other, eyes focused downward. Warm amber illumination from a brass gooseneck lamp pools over wooden thread spools, matte scissors, and folded linen squares. A quiet bedroom window above the desk frames dark blue evening sky speckled faintly with distant rooftop lights. Stacked hardcover notebooks and a tiny ceramic trinket tray retreat gently into velvety charcoal shadows beside the plaster wall. Warm golden desk-lamp pools contrast against cool midnight window blue in candid wide horizontal framing with shallow depth of field.",
     "animaCaption": "She sits calmly leaning over a tidy wooden desk, flattening a smooth satin ribbon on a small sewing pad with one hand while guiding a fine needle carefully with the other, gazing downward. Golden light from a small brass desk lamp warms wooden thread spools and neatly arranged scissors. Deep indigo night air rests peacefully outside the quiet bedroom window above the tabletop. Warm amber lamp glow balances cool blue midnight shadows in candid wide framing with shallow depth of field.",
     "camera": "侧面宽幅横构图，暖黄台灯柔化四周，冷蓝夜窗作背景反差",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "warm desk lamp",
     "location": "夜晚静谧温暖的卧室靠窗小书桌",
     "characterId": "togakushi_touko",

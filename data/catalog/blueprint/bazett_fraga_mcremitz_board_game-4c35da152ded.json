@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_board_game",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2403,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_board_game",
     "characterId": "bazett_fraga_mcremitz",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She sits slightly leaned forward at a sunlit wooden table, holding a carved game piece delicately above an intricate checkered board. Paused thoughtfully mid-turn, her sharp gaze studies the far side of the board with quiet strategic intensity. Diagonal afternoon rays gleam softly across the wooden tiles, scattered spare pieces, and a ceramic teacup resting nearby. Dimly lit bookshelves and soft curtains frame the peaceful domestic interior. Crisp wooden textures and warm daylight define the absorbed afternoon pause.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

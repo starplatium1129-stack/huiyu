@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_sanctuary_stained_glass_shaft",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2534,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alpha_shadow_sanctuary_stained_glass_shaft",
     "title": "阿尔法 · 圣域彩窗下的月华",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She sits gracefully on the edge of a carved oak bench, her hands folded quietly as she turns her head toward a bright stream of moonlight. Above her rises a grand arched stained-glass window glowing cool silver and deep cobalt against the night sky. Polished wooden armrests frame the left side, a fluted marble pillar recedes on the right, and checkered stone tiles gleam softly beneath her. Crisp lunar highlights contrast with muted warm interior shadows inside a vertical candid portrait featuring shallow depth of field.",
     "characterId": "alpha_shadow",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

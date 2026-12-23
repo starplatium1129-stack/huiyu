@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_intimate_locker_close_gaze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2012,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "hiuchidani_mei",
     "outfitId": "sport_track",
@@ -12,7 +12,7 @@
     "title": "火打谷爱衣 · 百叶窗下的静谧心跳",
     "category": "私密温存",
     "description": "运动结束后的空旷更衣室内，夕阳透过百叶窗在爱衣微湿的运动背心上投下光栅。两人被困在狭小的储物柜前，近到能感受到彼此胸口的起伏。向来元气直爽的爱衣此刻完全慌了神，双颊红透，双手攥紧毛巾低头不敢对视。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "放学后安静的运动更衣室长凳旁",
     "action": "微缩肩坐在光滑木质长凳上，双手紧张地攥着叠好的洁白软毛巾置在膝前，双颊通红低头不敢抬眼，心绪翻涌",
     "timeOfDay": "sunset",

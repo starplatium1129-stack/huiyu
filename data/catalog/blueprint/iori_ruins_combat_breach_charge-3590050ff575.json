@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iori_ruins_combat_breach_charge",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 924,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "在碎石与硝烟中贴地低姿滑铲突进，侧目锁定前方走廊深处",
     "camera": "低角度动态斜侧广角，前景碎石带速度模糊",
@@ -48,7 +48,7 @@
       "depth of field",
       "tense tactical mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "ruins",
       "smoke",

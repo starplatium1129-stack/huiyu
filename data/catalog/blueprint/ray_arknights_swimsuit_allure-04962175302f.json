@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3127,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "ray_arknights_swimsuit_allure",
     "characterId": "ray_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "潮水悄然退去，红树林根系露出水面。莱伊一身卡其色战术冲浪服，长长的卡特斯双耳警觉地转向不同方位，捕捉着浅滩最微小的声响。她半蹲在浮根上，海水漫过脚踝，目光如鹰隼般扫视着海天交界，低声提醒身侧之人——「保持静止。前方五百米沙洲有热源移动……沙滩度假？等我确认这片海域没有任何感染生物潜伏，再去喝你的冷饮也不迟。」",
     "outfitId": "summer_fa098",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

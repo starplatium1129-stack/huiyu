@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yumiko_library_afternoon_yakisoba_pan_blush",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1783,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yumiko_library_afternoon_yakisoba_pan_blush",
     "title": "榊由美子 · 图书室午后的炒面面包秘密",
@@ -19,7 +19,7 @@
     "lighting": "雕花窗户洒入的斑驳金色阳光漫射与书卷柔和阴影",
     "camera": "竖屏温馨斜侧抓拍，借高耸红木书架营造私密角落感",
     "mood": "羞赧反差",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily",
       "character_featured"

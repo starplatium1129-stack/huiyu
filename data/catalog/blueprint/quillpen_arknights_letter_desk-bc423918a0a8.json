@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_letter_desk",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 620,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "抱着柔软抱枕安稳蜷缩在布艺沙发上沉睡，呼吸均匀平稳，发丝轻落枕畔",
     "camera": "竖屏斜侧低景深温和抓拍，前景未写完信笺柔和虚化",
@@ -53,7 +53,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "sofa",
       "cushion",

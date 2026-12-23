@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_intimate_campfire_fur_blanket",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2044,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "faln_touden",
     "outfitId": "camp_tunic",
@@ -12,7 +12,7 @@
     "title": "法琳 · 迷宫深层火堆旁的毛皮相偎",
     "category": "私密温存",
     "description": "幽暗寒冷的迷宫深层营地里，篝火在石壁上投下温暖的光晕。法琳卸下法杖与厚重斗篷，与少年同裹在一张巨大的厚实兽皮毯下。金色短发轻轻贴着脸颊，法琳微微眯起金色的眼眸，将温暖的脸颊贴在对方肩窝，流露出只有最信任之人才能见到的安详与依赖。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "深夜岩石洞窟营地温暖噼啪的篝火旁",
     "action": "安静裹着厚实毛皮毯坐在石壁边的篝火旁，双手捧着温热石杯，微笑凝视跳跃的暖橙火苗",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_academy_window_talisman",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19152,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hiyuki_wuwa_academy_window_talisman",
     "characterId": "hiyuki_wuwa",
@@ -22,7 +22,7 @@
     "animaStyleHint": "kyotoani_style",
     "description": "冬日午后的星炬学院暖灯长廊里，雪花轻敲高窗玻璃。她倚靠在窗台旁，低头轻托掌心中的白色折纸猫与红绳佑考符，安静温柔。",
     "outfitId": "torch_academy_coat",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

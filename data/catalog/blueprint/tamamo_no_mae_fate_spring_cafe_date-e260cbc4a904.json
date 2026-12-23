@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_spring_cafe_date",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19122,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_spring_cafe_date",
     "characterId": "tamamo_no_mae_fate",
@@ -22,7 +22,7 @@
     "animaStyleHint": "soft_daily_illustration",
     "description": "春意盎然的河畔咖啡馆外樱枝低垂拂水，温暖阳光洒满原木窗台。她坐在靠窗木椅上，双手轻捧温热的樱花抹茶拿铁，侧眸望向飘落樱瓣的河面。",
     "outfitId": "chaldea_spring_casual",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

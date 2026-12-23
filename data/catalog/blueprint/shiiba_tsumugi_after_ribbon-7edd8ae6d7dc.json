@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_ribbon",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2491,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_ribbon",
     "characterId": "shiiba_tsumugi",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She sits happily on a cushioned vanity stool before a lit mirror, admiring pastel paper color swatches held between her fingers. A porcelain tray holds a vase of baby's breath, a closed keepsake box, and a smooth wooden brush. Tiny paper specks rest near the mirror base, a folded receipt curls beside a lamp, and soft sheen coats the wood. Framed watercolor prints line the left wall while sunlit frosted shutters brighten the room on the right. Warm bulb glow merges gently with crisp daylight as dust floats lightly, shot from a candid oblique angle.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_rooftop_drinks",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 635,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "惬意地斜靠在天台木质躺椅上，单手稳稳扶着刚拉开拉环的冰镇汽水易拉罐，另一手轻拍扶手望向远处夜空灯火，笑容爽朗肆意",
     "adult": false,
@@ -57,7 +57,7 @@
       "solo",
       "portrait"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "rooftop",

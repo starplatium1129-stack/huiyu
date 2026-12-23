@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_school_rooftop_confiscated_cigarette",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2246,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shizuka_school_rooftop_confiscated_cigarette",
     "characterId": "shizuka_hiratsuka",
@@ -12,7 +12,7 @@
     "title": "平冢静 · 放学天台的晚风小憩",
     "category": "校园日常",
     "description": "金色夕阳染红放学后的城市天际线，她侧身倚靠在天台铁丝网护栏边的混凝土台座上，低头把玩未点燃的香烟盒，随后抬眼远望晚风中的城市灯海。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "breezy school rooftop against golden afternoon city skyline",
     "action": "倚靠在金色夕阳下的天台铁丝网护栏边，低头把玩未点燃的香烟盒望向城市天际线",
     "timeOfDay": "sunset",

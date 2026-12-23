@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuria_gala_banquet_balcony_wine_infiltrate",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1200,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yuria_gala_banquet_balcony_wine_infiltrate",
     "title": "海滨露台烛光下的晚风小酌",
@@ -66,7 +66,7 @@
     "negativeTokens": [
       "glasses worn"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "nsfwTokens": [],
     "nsfwProse": "",
     "animaCaption": "She leans against a white marble balustrade on a seaside terrace, looking to the side at moonlit water while swirling a wine glass. A bistro table holds a flickering brass candle, small saucer, and glass carafe. A folded menu, resting eyeglasses, and white flowers clutter the table beside fallen petals. Glowing arched doorways line the left, while dark ocean waves stretch out on the right. Warm candlelight meets deep blue night in a candid low-angle wide shot, depth of field.",

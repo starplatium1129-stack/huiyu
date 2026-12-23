@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kisara_school",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 508,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kisara_school",
     "title": "木更 · 阳光走廊的午后笔记",
@@ -59,7 +59,7 @@
       "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "school_uniform",
     "compositionIntent": "group",
     "animaCaption": "She rests relaxed against the sunny windowsill holding open a tidy hardcover notebook with focused eyes angled downward. Bright overhead glass panes guide warm angled rays straight through the quiet school corridor. Neat pale classroom doorframes line the right side while striped amber light washes over polished floorboards along the bottom frame. Warm golden rays balance cool pale teal shadows in a fresh vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",

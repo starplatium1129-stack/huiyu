@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yami_park_overalls_stroll_peaceful",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1223,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "坐在公园木长椅边缘，双手轻扶摊开的精装书页，目光微斜落在随风摇曳的花坛绿叶上",
     "camera": "略微侧视的四分之三宽幅构图，呈现林荫道纵深与树影层次",
@@ -50,7 +50,7 @@
       "depth of field",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "park",
       "tree_canopy",

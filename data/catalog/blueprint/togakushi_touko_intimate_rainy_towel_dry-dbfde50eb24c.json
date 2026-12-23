@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_intimate_rainy_towel_dry",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2006,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "characterId": "togakushi_touko",
     "outfitId": "quiet_silk_robe",
@@ -12,7 +12,7 @@
     "title": "户隐憧子 · 雨夜玄关归来整理暖饮与棉巾",
     "category": "私密温存",
     "description": "雨夜暖灯倾泻的公寓玄关里，她坐在低矮木换鞋凳上低头细致折叠温热干棉巾，身旁雨伞水迹犹湿。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "雨夜暖黄玄关灯照亮、摆有伞架与低木凳的温馨公寓入口",
     "action": "坐在公寓玄关木换鞋凳上，低头双手细致折叠温热干棉巾等候晚归",
     "timeOfDay": "night",

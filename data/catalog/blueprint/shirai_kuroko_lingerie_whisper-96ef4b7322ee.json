@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3413,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shirai_kuroko_lingerie_whisper",
     "characterId": "shirai_kuroko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜常盘台宿舍双人间内，她略显慌乱地半跪在柔软床垫边缘，双手匆忙将散落桌边的道具与折好的布巾收拢，偏头望向紧闭的宿舍门方向。",
     "outfitId": "crimson_garter_lace_set",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_kitchen_tamagoyaki_tasting",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2286,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nanami_kitchen_tamagoyaki_tasting",
     "characterId": "aoyama_nanami",
@@ -12,7 +12,7 @@
     "title": "青山七海 · 灶台旁的厚蛋烧试味",
     "category": "现代日常",
     "description": "午后暖阳照进温馨的宿舍厨房，她靠坐在灶台旁的高凳上，手握木筷夹起一块刚煎好的金黄厚蛋烧，低头轻吹热气。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "温馨热闹的合租宿舍厨房",
     "action": "坐在厨房岛台高凳上，手持竹筷夹起一片温热厚蛋烧轻吹散热，低头满含期待地端详色泽",
     "timeOfDay": "afternoon",

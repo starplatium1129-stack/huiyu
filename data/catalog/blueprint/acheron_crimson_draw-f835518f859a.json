@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_crimson_draw",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2062,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "acheron_crimson_draw",
     "title": "黄泉 · 绯色断阶",
@@ -63,7 +63,7 @@
     ],
     "identityProseOverride": "Adult Acheron from Honkai: Star Rail in her white-haired sword-drawn form, with long white hair and red eyes.",
     "characterId": "acheron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinobu_insect_breathing_butterfly_dance",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1447,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "单膝轻落于宽大木梁之上，一手稳住梁面平衡，侧眸淡笑望向远处晚风流萤。",
     "adult": false,
@@ -58,7 +58,7 @@
       "photo background",
       "vertical composition"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "demon_slayer_uniform",

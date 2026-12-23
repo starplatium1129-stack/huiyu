@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_r18_royal_suite_silk_spread",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 17,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "furina_r18_royal_suite_silk_spread",
     "title": "芙宁娜 · 贵宾套房的深蓝缎榻",
@@ -69,7 +69,7 @@
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",

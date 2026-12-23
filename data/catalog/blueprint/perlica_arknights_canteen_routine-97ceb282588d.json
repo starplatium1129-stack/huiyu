@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_canteen_routine",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 715,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "坐在舰内食堂长桌边端正整理营养餐盘与汤勺",
     "camera": "竖屏偏右整洁抓拍，冷白顶灯凸显金属桌面与餐具秩序感",
@@ -54,7 +54,7 @@
       "bright room",
       "no text"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "cafeteria",
       "ship",

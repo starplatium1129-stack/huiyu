@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroka_tatami_drunken_straddle_lap",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2205,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroka_tatami_drunken_straddle_lap",
     "characterId": "kuroka",
@@ -12,7 +12,7 @@
     "title": "黑歌 · 榻榻米间的微醺夜酌与纸灯笼",
     "category": "私密温存",
     "description": "私密安静的和室榻榻米上，翻倒的小酒杯滚落在漆盘旁，她微斜靠着矮木茶几坐卧，单手托腮，目光微醺地落在摇曳的纸灯笼光影上。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "私密和室榻榻米房间，矮几旁摆放着清酒器皿",
     "action": "侧倚在榻榻米矮木茶几旁，单手支颐放松坐卧，微垂目光望着漆盘旁的清酒杯与暖光",
     "timeOfDay": "night",

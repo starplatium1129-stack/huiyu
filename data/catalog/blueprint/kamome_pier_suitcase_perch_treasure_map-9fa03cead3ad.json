@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_pier_suitcase_perch_treasure_map",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2346,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kamome_pier_suitcase_perch_treasure_map",
     "characterId": "kushima_kamome",
@@ -12,7 +12,7 @@
     "title": "久岛鸥 · 海风码头的旧皮箱与地图",
     "category": "假日出行",
     "description": "阳光明媚的木质码头边缘，她侧坐在旧皮箱顶上，双手展开略微起皱的航海草图，目光兴致盎然地偏望向港湾中缓缓驶近的白色渡轮。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "sunny weathered wooden pier overlooking sparkling island harbor and white ferry",
     "action": "侧坐在绑有皮带的复古行李箱上，双手摊开折痕明显的旧藏宝图，迎着海风偏头望向阳光闪烁的港口与白色渡轮。",
     "timeOfDay": "morning",

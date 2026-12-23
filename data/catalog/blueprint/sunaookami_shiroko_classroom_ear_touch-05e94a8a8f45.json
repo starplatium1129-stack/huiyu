@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_classroom_ear_touch",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2127,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunaookami_shiroko_classroom_ear_touch",
     "characterId": "sunaookami_shiroko",
@@ -12,7 +12,7 @@
     "title": "旧校舍课后的温暖晚霞",
     "category": "治愈甜宠",
     "description": "阿拜多斯旧校舍安静的傍晚教室，金色夕阳将木质地板染上一片温暖光晕。白子坐在课桌前，乖巧地微微歪着脑袋，任由老师的大手轻轻抚摸头顶毛茸茸的灰色狼耳。狼耳随着抚摸轻轻颤动，清冷的少女双颊悄悄泛起好看的绯红，流露出只对老师一人的全心依赖。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "夕阳金光洒满旧校舍课桌椅的温暖空教室",
     "action": "安静坐在靠窗木质课桌旁的座椅上，头顶兽耳轻轻微颤，眼神温柔依赖望向窗外晚霞。",
     "timeOfDay": "sunset",

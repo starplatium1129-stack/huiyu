@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_cultural_maid_serving",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1836,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kita_ikuyo_cultural_maid_serving",
     "characterId": "kita_ikuyo",
@@ -69,7 +69,7 @@
     ],
     "promptProse": "She leans cheerfully beside the wooden cafe counter steadying a serving tray with plated omelet rice while checking the garnish downward. High overhead, cheerful colorful paper bunting pennants hang across clean classroom ceiling tubes above a chalked menu board. Along the left edge, vibrant chalkboard lettering highlights daily cafe specials framed inside dark green painted trim. Down on the lower left, a clear glass bud vase holds a bright yellow daisy resting over a checkered cloth corner. Warm classroom daylight contrasts soft slate shadows in a lively vertical perspective with shallow depth of field and delicate ambient textures across the surrounding room.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

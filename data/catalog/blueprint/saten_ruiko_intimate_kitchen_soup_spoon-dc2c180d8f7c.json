@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_intimate_kitchen_soup_spoon",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2040,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "characterId": "saten_ruiko",
     "outfitId": "weekend_salopette",
@@ -12,7 +12,7 @@
     "title": "佐天泪子 · 宿舍厨房的试喝热汤",
     "category": "私密温存",
     "description": "黄昏温暖的小公寓厨房，灶台炖锅冒着轻柔热气。她轻倚在傍晚厨房灶台旁举起盛满热汤的木勺，低头轻轻吹散热气微笑。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "黄昏暖灯下的温馨小公寓厨房",
     "action": "倚在傍晚小厨房灶台旁举起盛满热汤的木勺，低头轻轻吹散热气微笑。",
     "timeOfDay": "dusk",

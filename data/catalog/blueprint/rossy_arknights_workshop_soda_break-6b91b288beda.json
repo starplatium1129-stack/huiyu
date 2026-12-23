@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_workshop_soda_break",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 757,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rossy_arknights_workshop_soda_break",
     "characterId": "rossy_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "午后",
     "camera": "eye-level side-angled environmental framing, dappled daylight",
     "outfitId": "pioneer_hoodie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "park_bench",
       "soda_bottle",

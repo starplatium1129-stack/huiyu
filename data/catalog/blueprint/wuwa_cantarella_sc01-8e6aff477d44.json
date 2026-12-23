@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc01",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3401,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "斜倚丝绒贵妃榻轻摇银匙，仰望玻璃穹顶下漂浮的发光水母",
     "adult": false,
@@ -57,7 +57,7 @@
       "depth of field",
       "ethereal fantasy mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "reclining",

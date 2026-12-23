@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_lantern_festival",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 571,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "侧倚在石桥雕花护栏上，一手提着散发柔光的描金纸灯笼，目光垂向桥下粼粼河面与飘远的河灯。",
     "camera": "略低角度斜侧广角抓拍，灯笼串构成纵深透视。",
@@ -50,7 +50,7 @@
       "ancient eastern festival",
       "cinematic lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "lantern",
       "festival",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_candlelight_record_reading",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2651,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "ushio_noa_candlelight_record_reading",
     "characterId": "ushio_noa",
@@ -12,7 +12,7 @@
     "title": "生盐诺亚 · 烛光寝榻的备忘手记",
     "category": "私密温存",
     "description": "柔和烛光照亮的卧房床边，她单手托腮斜倚在丝绒靠枕旁，头顶微光光环轻浮，安静翻阅纸质备忘手记。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "温馨微暗现代主卧，丝绒靠枕、原木床头柜与暖色烛火",
     "action": "斜倚在床边丝绒靠枕上，单手托腮，另一手轻翻摊开的纸质备忘手记，视线专注落向字迹。",
     "timeOfDay": "night",

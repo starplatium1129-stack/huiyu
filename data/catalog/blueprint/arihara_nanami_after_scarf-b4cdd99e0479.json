@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_scarf",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2505,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_after_scarf",
     "characterId": "arihara_nanami",
@@ -54,7 +54,7 @@
       "vertical composition"
     ],
     "animaCaption": "Seated comfortably on a soft living room sofa during a calm afternoon, she bows her head slightly over finished handwork. Her fingers smoothly arrange a neatly folded knitted wool piece resting across her lap with a gentle proud smile. Overhead gleams a bright window framed by soft parted cream linen curtains along clean pale walls. Below sits a small wicker basket holding spare wooden knitting needles neatly beside a plump cushion edge. Warm golden afternoon sun balances cool gentle room shadows under shallow depth of field.",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

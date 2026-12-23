@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_morning_braid_domestic",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 234,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "jeanne_morning_braid_domestic",
     "title": "圣女贞德 · 晨间梳辫的居家温存",
@@ -63,7 +63,7 @@
     "negativeTokens": [
       "braided hair"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",

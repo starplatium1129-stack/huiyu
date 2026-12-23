@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc03",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3303,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "蹲在码头石阶双手捧起发光金色海灯，低头准备轻放水面",
     "adult": false,
@@ -61,7 +61,7 @@
       "luminous bokeh",
       "dreamy night"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "crouching",

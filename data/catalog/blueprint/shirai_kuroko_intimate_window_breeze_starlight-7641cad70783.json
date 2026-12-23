@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_intimate_window_breeze_starlight",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2038,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "characterId": "shirai_kuroko",
     "outfitId": "cafe_checks",
@@ -12,7 +12,7 @@
     "title": "白井黑子 · 落地窗晚风里的星夜独倚",
     "category": "私密温存",
     "description": "高层公寓的落地窗前，学园都市璀璨的霓虹地平线在脚下铺展。黑子赤着双足静静伫立在随风翻卷的轻纱窗帘边，身穿轻柔贴身的海军蓝吊带裙。她微微侧身倚着明净的玻璃窗，纤细指尖轻搭在微露的香肩上，夜风撩动茶发双马尾，神情慵懒中带着几分诱人的深情，静静凝望窗外的星夜霓虹。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "高层公寓明净璀璨的落地窗畔",
     "action": "微侧身倚坐在窗边矮榻上，指尖轻搭窗台微凉玻璃，静静俯瞰脚下星河般流动的城市灯海",
     "timeOfDay": "night",

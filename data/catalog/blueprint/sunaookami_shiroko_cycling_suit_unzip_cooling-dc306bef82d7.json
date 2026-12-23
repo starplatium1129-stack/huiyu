@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_cycling_suit_unzip_cooling",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2676,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunaookami_shiroko_cycling_suit_unzip_cooling",
     "characterId": "sunaookami_shiroko",
@@ -13,7 +13,7 @@
     "category": "运动高光",
     "description": "长途公路骑行结束后的海滨防波堤上，海浪拍打着礁石。白子单腿跨在公路自行车大梁上，拉开紧身骑行服的前胸拉链，露出吸汗背心与微热起伏的锁骨。汗水顺着脸颊滑落到修长颈项，狼耳随海风轻微颤动。她拿起水壶喝了一大口清水，转过头来擦了擦嘴角，向你递出明澈坚定的信任目光。",
     "action": "斜坐在矮水泥护栏上握着运动水壶轻抿清水，拭去嘴角水珠后偏望海平线，眼神明澈沉静",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光洒满的蔚蓝海滨混凝土防波堤旁",
     "timeOfDay": "afternoon",
     "lighting": "crisp bright coastal sunlight glinting off ocean waves and bicycle frame",

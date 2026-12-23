@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_archive_margins",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2896,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hoolheyak_arknights_archive_margins",
     "characterId": "hoolheyak_arknights",
@@ -58,7 +58,7 @@
       "refined mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

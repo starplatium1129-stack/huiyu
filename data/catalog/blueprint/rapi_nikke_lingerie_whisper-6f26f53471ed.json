@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_nikke_lingerie_whisper",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 3376,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rapi_nikke_lingerie_whisper",
     "characterId": "rapi_nikke",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "地表作战前夜的休眠周期里，她静坐在野战指挥所的折叠椅上，指尖搭于膝前桌面边缘，低眉望向熄灭的全息战术终端。",
     "outfitId": "counters_carbon_bralette",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

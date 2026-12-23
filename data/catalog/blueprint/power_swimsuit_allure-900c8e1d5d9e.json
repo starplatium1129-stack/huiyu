@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3420,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "power_swimsuit_allure",
     "characterId": "power",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "浪花四溅，帕瓦一脚把海水踢起两米高。血红色的比基尼根本遮挡不住她身上蓬勃奔放的野性，头顶两只猩红血角在烈日下红得发亮。她把一整颗冰镇西瓜像战利品一样举过头顶，金红色的乱发在狂风中倒卷，尖尖的小虎牙在阳光下闪着白光——「哇哈哈哈！人类，快看本大爷抢到了什么！最大的西瓜归本血之恶魔所有！快点拿刀切开，不然本大爷就把你当成西瓜劈成两半！」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

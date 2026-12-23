@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_killer_wife_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3452,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "d_killer_wife_lingerie_whisper",
     "characterId": "d_killer_wife",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "柔和的午后光线穿过百叶窗洒在厨房大理石料理台上，她安静倚靠在台面边缘，手里拿着一小盘刚切好的清脆苹果片，目光微微垂向砧板与泛着冷光的金属水果刀，神情温柔却暗含深沉。",
     "outfitId": "covert_chiffon_apron_chemise",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

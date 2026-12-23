@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc268",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 31,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc268",
     "title": "薄荷睡衣下的清晨目光",
@@ -23,7 +23,7 @@
     "lighting": "柔和窗纱漫射清晨日光",
     "camera": "床沿略俯视斜向近景横幅",
     "emotion": "羞怯试探",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, nene_green_sleepwear, mint green polka-dot short-sleeve nightgown, twin braids, loose neckline slipping off shoulder, bare collarbone, cleavage, kneeling on bed, leaning slightly forward, hands resting on white sheets, shy blush, soft parted lips, looking up at viewer, sunny bedroom, sheer white curtains, morning window light, dutch angle, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",

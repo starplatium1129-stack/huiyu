@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_r18_resort_cabana_bikini_intimacy",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1918,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rapi_r18_resort_cabana_bikini_intimacy",
     "characterId": "rapi_nikke",
@@ -18,7 +18,7 @@
     "timeOfDay": "黄昏",
     "camera": "落日余晖映照的竖屏抓拍，斜向望出木格窗外的海面木栈道，浅景深",
     "outfitId": "crimson_resort_bikini",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "cabana",
       "bikini",

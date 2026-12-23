@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc005",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 40,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc005",
     "title": "夏祭烟花下的藏青浴衣回眸",
@@ -23,7 +23,7 @@
     "lighting": "高空金色烟花逆光与纸灯笼暖光",
     "camera": "低机位仰拍七分身回眸",
     "emotion": "克制心动",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, dark navy goldfish print yukata, crimson brocade obi, red hairpin, hair up in loose bun with long strands, holding candied apple, looking back over shoulder, subtle blush, gentle rare smile, golden eyes reflecting fireworks, shrine stone steps, bursting gold and red fireworks in night sky, warm lantern glow, backlit dark hair, from below, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",

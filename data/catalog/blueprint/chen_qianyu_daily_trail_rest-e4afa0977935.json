@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_trail_rest",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2002,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "chen_qianyu_daily_trail_rest",
     "title": "陈千语 · 山道石墙旁的歇脚时刻",
@@ -44,7 +44,7 @@
     "promptProse": "Taking a quick morning breather along a mountain trail near the hillside outpost, she sits comfortably perched on a low weathered stone retaining wall. Both hands rest near a metal canteen and canvas daypack set beside her, adjusting the strap latch with easy practicality. Her chin lifts toward a painted wooden trail signpost rising beneath overhanging cedar branches farther up the sunlit path. Dappled forest sunlight flickers cleanly across scattered pine needles, dry gravel steps, and bright green hillside foliage. Fresh crisp air and balanced natural contrast evoke an unhurried pause mid-hike.",
     "animaCaption": "She sits on a low weathered stone wall lining a quiet mountain hiking trail on a bright morning. Beside her rest a dented metal canteen and compact trail pack as she adjusts the fastener comfortably between pauses. Looking off-camera up the shaded path, her gaze follows a weathered wooden trail signpost framed by lush pine branches. Dappled sunlight dances across loose gravel steps, forest moss, and crisp morning leaves. A grounded three-quarter composition highlights outdoor clarity and relaxed momentum.",
     "camera": "crisp eye-level three-quarter shot along the sunlit mountain trail wall",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "dappled morning sunlight",
     "location": "基地近郊阳光通透的山间石阶步道",
     "characterId": "chen_qianyu",

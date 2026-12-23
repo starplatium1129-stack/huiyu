@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_hoodie_morning_sofa_bare_legs",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2782,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kotori_hoodie_morning_sofa_bare_legs",
     "characterId": "kotori_itsuka",
@@ -12,7 +12,7 @@
     "title": "五河琴里 · 晨光大沙发上的慵懒小憩",
     "category": "Date A Live",
     "description": "清晨阳光洒在客厅沙发上，琴里裹在宽大的粉红猫耳珊瑚绒长卫衣中，光洁小腿蜷缩在沙发上，揉着惺忪睡眼小口打着哈欠。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "清晨阳光洒满客厅的柔软布艺大沙发",
     "action": "屈膝蜷坐在宽大厚实的沙发坐垫上，双臂轻松环抱曲起的双膝轻打哈欠，睡眼惺忪望向晨光洒落的地板",
     "timeOfDay": "清晨醒来",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_intimate_shower_steam_refresh",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2021,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "chen_qianyu",
     "outfitId": "tea_linen",
@@ -12,7 +12,7 @@
     "title": "陈千语 · 拓荒归来的水汽轻憩",
     "category": "私密温存",
     "description": "高强度拓荒任务结束后，基地浴室的水蒸气弥漫开来。洗去满身风尘的千语披着宽松素雅的墨绿斜襟居家居服，未完全擦干的发丝贴在白皙修长的后颈上。水汽氤氲中她回过头，向来干练锋芒的眼眸此刻泛着罕见的温软水润。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "雾气氤氲、暖灯微亮的前哨基地洗漱间",
     "action": "坐在靠墙长凳上微偏头望向暖雾缭绕的水镜，向来锋芒毕露的眼眸此刻柔和温润",
     "timeOfDay": "night",

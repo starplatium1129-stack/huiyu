@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_rooftop_pigeon",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 618,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "放松地蜷缩在木质条纹躺椅上，一手松弛地搭在粗实的遮阳伞木柄上，微闭双眼安详打盹，任由海风轻拂发梢。",
     "camera": "斜俯近景抓拍，以倾斜的遮阳伞面与饮料杯作为前景层次",
@@ -48,7 +48,7 @@
       "breezy calm atmosphere",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "beach_chair",
       "parasol",

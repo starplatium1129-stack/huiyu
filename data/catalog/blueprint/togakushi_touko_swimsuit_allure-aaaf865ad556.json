@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3395,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "togakushi_touko_swimsuit_allure",
     "characterId": "togakushi_touko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "上午的海滨木质凉棚下，她优雅地坐在遮阳木椅上，轻抵卷起的日程表望向波光粼粼的海面。",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_records",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2377,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "ogiso_setsuna_records",
     "characterId": "ogiso_setsuna",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She sits perched on a swivel stool inside a cozy record shop, looking down while holding one headphone cup to her ear and examining an album cover. A compact turntable, a coiled audio cable, and two leaning vinyl sleeves sit across the wooden counter. Handwritten price tags, a paper receipt, and faint dust flecks mark the glass divider edge. Packed wooden record bins fill the left side, retro posters border the right, and the sunlit entrance blurs behind. Amber overhead spotlights mix with soft daylight haze over glossy sleeves, framed in an elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

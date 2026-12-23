@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_grayrat_kitchen_morning",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 472,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "轻坐在料理岛台旁的高脚木凳上，手持面包刀整理木砧板上的面包片，唇角含笑望向窗外绿意",
     "adult": false,
@@ -52,7 +52,7 @@
       "textured wood",
       "rich highlights"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "kitchen",
       "morning_sunlight",

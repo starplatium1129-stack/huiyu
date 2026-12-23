@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yumiko_dorm_morning_silk_pajamas_tea",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1922,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yumiko_dorm_morning_silk_pajamas_tea",
     "characterId": "sakaki_yumiko",
@@ -18,7 +18,7 @@
     "timeOfDay": "清晨",
     "camera": "竖屏柔美逆光侧影构图，映衬晨光红茶圆桌层次",
     "outfitId": "cozy_silk_pajamas",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "pajamas",

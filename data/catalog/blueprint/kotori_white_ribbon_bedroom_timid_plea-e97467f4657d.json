@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_white_ribbon_bedroom_timid_plea",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2253,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kotori_white_ribbon_bedroom_timid_plea",
     "characterId": "kotori_itsuka",
@@ -12,7 +12,7 @@
     "title": "五河琴里 · 柔粉卧室里抱膝坐着的安静时刻",
     "category": "私密温存",
     "description": "安静的浅粉色夜晚卧室内，柔和床头灯照亮绒毛玩偶与木地板，她轻蜷坐在床沿软垫上，双手轻拢在身前毛绒抱枕上，垂眸望向地面光影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "安静柔和的浅色调卧室，床边摆满毛绒玩偶",
     "action": "微蜷坐在床沿软垫上，双手轻抱一只浅色毛绒玩偶，低头垂眸安静思索",
     "timeOfDay": "night",

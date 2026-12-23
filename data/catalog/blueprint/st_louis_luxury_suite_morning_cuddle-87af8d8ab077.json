@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_luxury_suite_morning_cuddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2165,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "st_louis_luxury_suite_morning_cuddle",
     "characterId": "st_louis_azur",
@@ -12,7 +12,7 @@
     "title": "晨曦顶层 · 丝滑软床的温柔早安",
     "category": "私密温存",
     "description": "阳光洒满的高层套房主卧内，她慵懒坐在蓬松软床边缘，指尖轻拢枕畔温热床单，侧目望向落地窗外被晨光染亮的云海与城市天际。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晨光洒满的顶层豪华套房主卧",
     "action": "坐在床沿轻扶蓬松枕头，微偏头望向落地窗外的明亮晨曦",
     "timeOfDay": "morning",

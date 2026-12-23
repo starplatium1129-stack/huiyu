@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_console",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2440,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_console",
     "characterId": "arihara_nanami",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Seated in a swivel chair before a curved operations console, she looks intently at glowing route lines on a wide display while pressing an illuminated desk communications pad. A translucent slate, metal canteen, and stylus sit next to coordinate sheets. Coiled cables, reminder strips, and light console smudges lend authentic depth. Blinking server racks stand left, status monitors glow right, and dark observation glass stretches behind. Cool cyan screen light cuts through deep steel shadows as tiny LEDs blink in a low diagonal candid frame.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

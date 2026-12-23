@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_hsr_sfw_backstage_pinwheels",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3525,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sparkle_hsr_sfw_backstage_pinwheels",
     "characterId": "sparkle_hsr",
@@ -69,7 +69,7 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",

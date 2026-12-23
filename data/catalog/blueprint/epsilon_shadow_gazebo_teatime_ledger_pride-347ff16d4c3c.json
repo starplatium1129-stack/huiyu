@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_gazebo_teatime_ledger_pride",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2548,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "epsilon_shadow_gazebo_teatime_ledger_pride",
     "title": "顶层花园亭阁的账目呈阅",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She sits on a white wrought-iron chair inside a blooming gazebo, looking down proudly at an ornate open ledger. A round tea table holds a porcelain teapot, two teacups, and citrus tarts on a tiered tray. A brass pen, dried petal, and bookmark clutter the table edge. Cascading wisteria vines drape over left stone railings, while white roses meet blue sky on the right. Warm dappled sunlight illuminates ivory stone in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "characterId": "epsilon_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

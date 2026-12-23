@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_r18_dorm",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 394,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "蜷坐在深色宽大布艺沙发一角，一手轻搭软垫扶手，另手指尖跃动微弱淡蓝静电火花，浅笑望向窗外雨景",
     "adult": false,
@@ -60,7 +60,7 @@
       "crisp focus",
       "gentle contrast"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dorm_room",

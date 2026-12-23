@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_cafe_lost_map_tease",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19144,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "remielle_dan_cafe_lost_map_tease",
     "characterId": "remielle_dan",
@@ -22,7 +22,7 @@
     "animaStyleHint": "kyotoani_style",
     "description": "午后阳光洒满绿植与黑胶唱片的复古露天咖啡馆。她坐在木桌前低头研究拿反了的手绘街区地图，微红着脸抿起双唇。",
     "outfitId": "sixth_street_casual",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

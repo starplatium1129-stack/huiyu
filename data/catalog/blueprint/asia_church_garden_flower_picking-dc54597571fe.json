@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_church_garden_flower_picking",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2232,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "asia_church_garden_flower_picking",
     "characterId": "asia_argento",
@@ -12,7 +12,7 @@
     "title": "爱西亚 · 教堂庭院草坪俯身编织雏菊花环",
     "category": "现代日常",
     "description": "晴朗午后的宁静教堂庭院野花盛开，爱西亚屈膝轻蹲在铺满阳光的三叶草草坪上，低头微笑着双手灵巧地把刚采摘的嫩黄与纯白雏菊编织成一只小巧花环。身旁草地上放着编织藤篮、盛满鲜花的麻布巾与一把小巧花艺剪刀，草叶间散落着几朵零星雏菊、一本合上的袖珍祈祷书与一只旧草帽，左侧斑驳大树洒下摇曳树影，右侧则是沐浴在金色日光中的古老白石小礼拜堂与铁艺栅栏。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阳光斑驳的古老教堂庭院野花草坪",
     "action": "屈膝轻蹲在教堂庭院野花草坪上，低头微笑着将刚采摘的雏菊编织成花环",
     "timeOfDay": "afternoon",

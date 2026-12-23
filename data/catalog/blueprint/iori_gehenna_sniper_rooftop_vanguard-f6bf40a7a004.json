@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iori_gehenna_sniper_rooftop_vanguard",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 923,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "单膝稳稳跪在冷硬的黑石护栏边，肩抵长管狙击步枪精准瞄准远方，恶魔尾巴警觉卷曲，眼神凌厉专注",
     "camera": "竖构图低角度仰拍侧面取景，上方囊括哥特尖顶与午后云天，下方铺展黑石天台砖面",
@@ -53,7 +53,7 @@
       "crisp metal texture",
       "cinematic daylight"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "rooftop",
       "gothic_architecture",

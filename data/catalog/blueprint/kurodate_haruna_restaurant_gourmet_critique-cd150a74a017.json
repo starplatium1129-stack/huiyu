@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_restaurant_gourmet_critique",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2118,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurodate_haruna_restaurant_gourmet_critique",
     "characterId": "kurodate_haruna",
@@ -12,7 +12,7 @@
     "title": "黑馆晴奈 · 深夜餐厅优雅品鉴",
     "category": "名流美馔",
     "description": "灯光雅致的高端餐厅靠窗餐桌旁，她端坐于丝绒座椅间，微侧头审慎欣赏瓷盘中的精致料理与摇曳烛影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "灯光雅致的高端米其林餐厅餐桌旁",
     "action": "端坐在丝绒餐椅上微侧头审视前景精致摆盘，神情优雅满足",
     "timeOfDay": "night",

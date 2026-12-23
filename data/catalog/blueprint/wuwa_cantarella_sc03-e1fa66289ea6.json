@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc03",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3403,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "侧身轻倚洁白大理石廊柱，指尖轻抚垂在身前的温润珍珠链，目光温柔垂落向身旁静谧的海面月影",
     "adult": false,
@@ -57,7 +57,7 @@
       "elegant stone architecture",
       "coastal night haze"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "standing",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_floating_key",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2432,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mitsukasa_ayase_floating_key",
     "characterId": "mitsukasa_ayase",
@@ -49,7 +49,7 @@
       "photo background"
     ],
     "animaCaption": "She crouches beside a narrow wooden cabinet, holding out one open palm while watching a small brass key levitate slightly above her fingertips. The dusty cabinet baseboard, a woven storage basket, and a plain wooden stool sit in the foreground. A stray rubber band, a folded cotton rag, and tiny floor lint ground the everyday scene. Slatted high-window sunlight cuts across from the left, while a door and wall calendar fade rightward. Golden afternoon beams contrast cool floor shadows as dust drifts around the hovering key in a candid angled low shot.",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

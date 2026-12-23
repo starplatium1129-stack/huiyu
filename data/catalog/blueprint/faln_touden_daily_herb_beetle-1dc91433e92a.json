@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_daily_herb_beetle",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2025,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "faln_touden_daily_herb_beetle",
     "title": "法琳 · 叶背上有个小客人",
@@ -46,7 +46,7 @@
     "promptProse": "She crouches lightly beside the mossy forest trail with both cupped palms cradling a broad sunlit leaf still anchored to its supple green stem, tilting her head gently as her serene gaze studies a tiny glossy beetle off-frame. Rich damp woodland soil speckled with fallen pine needles and delicate bracken fronds spreads neatly beneath her steady knees. Across the quiet clearing behind her, slender birch trunks rise unevenly through lush layered undergrowth dappled with bright morning light. Soft patches of wild clover and mossy boulders recede gently into cool emerald shade beneath the high leafy canopy. Warm golden sunbeams highlight the translucent leaf veins against deep forest greens, framed as a candid wide shot with shallow depth of field.",
     "animaCaption": "She kneels gently beside a woodland path, cradling an attached broad green leaf across her open palms while smiling curiously down toward a tiny beetle off-frame. Damp mossy soil covered in slender bracken fronds spreads smoothly around the quiet forest trail. Slender tree trunks weave cleanly through layered woodland bushes dappled by morning sunbeams. Soft emerald shadow fills the distant clearing behind lush clover patches. Warm filtered daylight highlights delicate leaf textures against cool forest shade in candid horizontal framing with soft bokeh.",
     "camera": "横向宽幅自然特写构图，林隙暖阳与树荫冷绿交错，后方林木与野草柔焦虚化",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "dappled forest sunlight",
     "location": "上午林间斑驳阳光洒落的采药小路",
     "characterId": "faln_touden",

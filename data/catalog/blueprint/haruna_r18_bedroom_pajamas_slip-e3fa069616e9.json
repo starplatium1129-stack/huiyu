@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_r18_bedroom_pajamas_slip",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1767,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "haruna_r18_bedroom_pajamas_slip",
     "title": "西连寺春菜 · 暖光卧室的恬静小坐",
@@ -18,7 +18,7 @@
     "location": "深夜暖光柔和的少女卧室浅粉床铺中央",
     "mood": "柔情缱绻",
     "timeOfDay": "深夜",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "bed",

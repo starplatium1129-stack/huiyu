@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_tropical_bikini_deck_chair_tan",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2773,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kei_tropical_bikini_deck_chair_tan",
     "characterId": "karuizawa_kei",
@@ -12,7 +12,7 @@
     "title": "轻井泽惠 · 游轮甲板的盛夏慵懒",
     "category": "Classroom of the Elite",
     "description": "豪华特别考试游轮顶层甲板，惠身穿热带印花亮丽比基尼斜倚在白色躺椅上，戴着心形太阳镜，纤细身材与修长双腿尽显夏日魅力。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "豪华邮轮顶层阳光洒满的柚木甲板躺椅",
     "action": "斜倚在白色木质躺椅上双腿交叠，单手轻搭扶手，侧眸望向湛蓝海面浅笑惬意",
     "timeOfDay": "盛夏上午",

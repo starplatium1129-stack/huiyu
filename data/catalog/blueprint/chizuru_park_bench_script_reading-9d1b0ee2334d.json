@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_park_bench_script_reading",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1879,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "chizuru_park_bench_script_reading",
     "characterId": "mizuhara_chizuru",
@@ -62,7 +62,7 @@
     ],
     "promptProse": "She sits poised on a weathered wooden park bench tucked beneath lush arching maple trees during a tranquil afternoon. One hand cradles a slim open printed script steadily in her lap while her opposite fingers neatly tuck a stray lock of hair behind her ear. Her gaze drops calmly across the annotated lines of dialogue, accompanied by a gentle, focused half-smile. Curved iron bench arms, a quiet gravel walkway, wooden lampposts, and layered emerald park foliage frame her softly in depth. Warm filtered sunlight dances through the swaying overhead leaves, scattering bright dappled gold across the script pages and bench slats.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

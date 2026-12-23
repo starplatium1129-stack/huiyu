@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3172,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "roxy_migurdia_lingerie_whisper",
     "characterId": "roxy_migurdia",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "拉诺亚魔法大学附近的石造公寓卧室，书桌上堆满了古老魔法典籍。怀抱大号水神级魔杖坐在木床沿，尖顶法师帽放在枕边，蓝色麻花双马尾垂在胸前，微红着脸低头，小脚趾局促地蜷起在羊毛毯上。 她微微抬眸轻语——“鲁迪……虽然我是你的师父，但偶尔……也想在你面前表现得像个普通的女孩子呢。”",
     "outfitId": "lingerie_only",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

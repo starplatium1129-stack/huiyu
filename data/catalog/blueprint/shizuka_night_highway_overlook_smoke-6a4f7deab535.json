@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_night_highway_overlook_smoke",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2776,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shizuka_night_highway_overlook_smoke",
     "characterId": "shizuka_hiratsuka",
@@ -12,7 +12,7 @@
     "title": "平冢静 · 沿海公路深夜观景台",
     "category": "Oregairu",
     "description": "深夜沿海观景高台海风微凉，她斜倚在爱车前翼子板旁，微仰头静望海面星火与弯道车灯。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "千叶沿海公路深夜观景高台",
     "action": "舒适斜倚在黑色轿车前翼子板边缘，一手轻扶微温引擎盖，仰首远眺深夜海湾的绵延灯火",
     "timeOfDay": "深夜",

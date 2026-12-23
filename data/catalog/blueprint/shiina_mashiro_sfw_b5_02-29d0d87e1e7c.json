@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_sfw_b5_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1514,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shiina_mashiro_sfw_b5_02",
     "title": "椎名真白 · 午后矮桌前的年轮蛋糕",
@@ -64,7 +64,7 @@
       "slice of life"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

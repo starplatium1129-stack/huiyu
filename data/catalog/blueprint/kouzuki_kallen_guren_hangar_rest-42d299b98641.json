@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_guren_hangar_rest",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1986,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kouzuki_kallen_guren_hangar_rest",
     "characterId": "kouzuki_kallen",
@@ -12,7 +12,7 @@
     "outfitId": "guren_ace_pilot_suit",
     "category": "战斗高光",
     "description": "明亮的机甲整备库内，少女坐在钢制工具箱上微微俯身，擦拭搁在膝上的驾驶员头盔面罩，额角仍留着训练后的细微汗珠。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "Knightmare 机甲整备库平台",
     "action": "坐在机甲整备平台工具箱上，低头擦拭头盔面罩",
     "timeOfDay": "day",

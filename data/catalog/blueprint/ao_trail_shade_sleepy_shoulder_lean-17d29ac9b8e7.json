@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_trail_shade_sleepy_shoulder_lean",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2342,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ao_trail_shade_sleepy_shoulder_lean",
     "characterId": "sorakado_ao",
@@ -12,7 +12,7 @@
     "title": "空门苍 · 后山树荫下的微风小憩",
     "category": "假日出行",
     "description": "漫步在前往灯塔的林荫小道上，走着走着苍的步调就慢了下来。她自然而然地靠上身旁人的肩膀，微热的脸颊贴着衣料，任由海风撩起校服的领结。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "午后葱郁海岛林间通往灯塔的鹅卵石古道石阶旁",
     "action": "困倦放松地坐在青苔点缀的古老石阶上，一手轻托腮边倚靠身旁树干侧旁，双目微眯含笑，安静聆听海风穿过林梢",
     "timeOfDay": "afternoon",

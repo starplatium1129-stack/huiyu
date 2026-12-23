@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_infinity_pool_posing",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2519,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "epsilon_infinity_pool_posing",
     "characterId": "epsilon_shadow",
@@ -12,7 +12,7 @@
     "title": "厄普西隆 · 天际无边泳池的池畔休憩",
     "category": "精雕绝艳",
     "description": "俯瞰阳光王都的高空无边泳池畔，她优雅斜坐于微温白石池沿，单手撑住池阶边缘，目光远眺城市天际线，池面波光闪烁如碎金。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰阳光王都天际线的顶层无边泳池",
     "action": "侧坐在光滑石质池畔台阶上，单手轻支温热池边石面，微抬下颌望向远方都市轮廓",
     "timeOfDay": "afternoon",

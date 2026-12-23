@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_commander_bridge_sunset_command",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2779,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kotori_commander_bridge_sunset_command",
     "characterId": "kotori_itsuka",
@@ -12,7 +12,7 @@
     "title": "五河琴里 · 战舰舰桥的落日余晖",
     "category": "Date A Live",
     "description": "空中战舰佛拉克西纳斯指挥舰桥，琴里扎着标志性黑色发带，身披鲜红军官大衣，坐在高耸舰长席上嘴衔珍宝珠棒棒糖，目光如炬俯瞰云海战场。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "空中战舰全景玻璃舰桥指挥席",
     "action": "从容坐在高背金属指挥椅上双腿轻叠，单手支颌倚住扶手，另一手轻搭椅沿，神态果决凝望窗外燃尽的夕阳云海。",
     "timeOfDay": "日落黄昏",

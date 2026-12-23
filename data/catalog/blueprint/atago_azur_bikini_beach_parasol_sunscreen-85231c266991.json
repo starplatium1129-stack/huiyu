@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "atago_azur_bikini_beach_parasol_sunscreen",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2716,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "atago_azur_bikini_beach_parasol_sunscreen",
     "characterId": "atago_azur",
@@ -13,7 +13,7 @@
     "category": "盛夏海滨",
     "description": "蔚蓝海面闪烁着盛夏日光，她慵懒地斜靠在彩色遮阳伞下的沙滩椅上，手中轻握防晒喷雾瓶，目光惬意地望向起伏的白浪。",
     "action": "斜靠于遮阳伞下木质沙滩椅上轻握喷雾瓶，侧头安静远眺碧绿浪花与天际线",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "碧海白沙与彩色遮阳伞下的热带海滩",
     "timeOfDay": "afternoon",
     "lighting": "明艳午后阳光洒满金色沙滩，遮阳伞下投出清凉温柔的蓝紫阴影",

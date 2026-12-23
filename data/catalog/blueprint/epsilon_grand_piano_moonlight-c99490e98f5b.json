@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_grand_piano_moonlight",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2479,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "epsilon_grand_piano_moonlight",
     "characterId": "epsilon_shadow",
@@ -12,7 +12,7 @@
     "title": "厄普西隆 · 空旷音乐厅的月光独奏",
     "category": "高雅琴韵",
     "description": "巨型花窗透入皎洁月华的演奏大厅内，厄普西隆端坐于三角钢琴前。修长的指尖流转于黑白琴键之上，神情高贵圣洁，侧首回眸的眼神充满柔情。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "巨型玫瑰花窗洒下银白月光的哥特式空旷音乐厅黑檀木舞台",
     "action": "端坐于黑色三角钢琴前的琴凳上，修长指尖轻盈滑过黑白琴键，侧首望向月光洒下的窗棂流露柔情",
     "timeOfDay": "night",

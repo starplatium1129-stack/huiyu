@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_mansion_door_kick_wake",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2558,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "claire_kagenou_mansion_door_kick_wake",
     "title": "克莱尔 · 宅邸清晨的破门催促",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Leaning forward at an open heavy wooden doorway, she pushes the carved panel with one palm while glancing sharply into the bright sunlit room ahead. Above, bright crisp early morning sunbeams sweep across pale stucco ceiling trim. On the right margin, soft curtains sway beside a quiet corner bookshelf above sunlit pine planks. Warm golden daylight contrasts cleanly with cool doorway shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "characterId": "claire_kagenou",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_sticker_notebook",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3063,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ceobe_arknights_sticker_notebook",
     "characterId": "ceobe_arknights",
@@ -62,7 +62,7 @@
       "portrait"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

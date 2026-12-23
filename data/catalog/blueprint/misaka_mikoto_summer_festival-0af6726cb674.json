@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_summer_festival",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 396,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "稳稳蹲在夏日祭典灯笼映照的木质水槽边，一手轻轻扶住膝侧，另一手捏紧纸网小心翼翼潜入水中，眼神炯炯紧盯着灵巧游动的红白金鱼。",
     "camera": "极低角度斜俯近景抓拍，以晃动水纹与纸灯笼倒影作前景焦点",
@@ -50,7 +50,7 @@
       "soft bokeh lights",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "summer_festival",
       "goldfish_scooping",

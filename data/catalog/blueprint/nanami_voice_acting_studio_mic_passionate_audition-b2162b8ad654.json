@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_voice_acting_studio_mic_passionate_audition",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2604,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nanami_voice_acting_studio_mic_passionate_audition",
     "title": "青山七海 · 录音棚麦克风前的全力试音",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "Sitting forward on a tall studio stool in a vocal booth, she looks past a mesh pop filter while gripping an annotated paper script. A suspended condenser microphone hangs before her beside a tilted metal music stand. Highlighter pens, a plastic water bottle, and coiled XLR cables clutter the small corner. Charcoal acoustic foam lines the left wall, while a glass window reveals a dimly lit mixing console on the right. Crisp overhead lighting catches paper edges in the quiet booth, framed in a slightly elevated candid wide shot.",
     "characterId": "aoyama_nanami",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3457,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "la_folia_rihavein_lingerie_whisper",
     "characterId": "la_folia_rihavein",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "皇家飞空艇豪华主卧舱，全景穹顶外繁星璀璨银河倒悬。侧躺在铺着银狐毛皮的长榻上，银长发散落如月光瀑布，修长指尖轻挑起薄纱肩带，碧蓝眼眸含着揶揄笑意，优雅自若地向你倾身。 她微微抬眸轻语——“阿尔迪基亚的王女正毫无防备地躺在你的面前呢，古城……还不打算做出点骑士该有的反应吗？”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_rainy_bus_stop_umbrella_share",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1919,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "haruna_rainy_bus_stop_umbrella_share",
     "characterId": "sairenji_haruna",
@@ -18,7 +18,7 @@
     "timeOfDay": "傍晚",
     "camera": "横向宽幅雨后黄昏构图，暖橙路灯倒影与冷冽青灰雨湿路面对比，街角树影柔焦虚化",
     "outfitId": "casual_summer",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "bus_stop",
       "rain",

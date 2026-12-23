@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3224,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_swimsuit_allure",
     "characterId": "illyasviel_von_einzbern",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "午后三点晴朗的白色珊瑚沙滩上，她欢喜地跪坐在精致的巨型沙雕城堡旁，双手沾着湿润白沙，侧头欣赏自己的作品。",
     "outfitId": "snow_crystal_swimdress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

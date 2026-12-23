@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_intimate_morning_sunlight",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2129,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunaookami_shiroko_intimate_morning_sunlight",
     "characterId": "sunaookami_shiroko",
@@ -12,7 +12,7 @@
     "title": "晨光微澜的卧室浅眠",
     "category": "私密温存",
     "description": "明朗通透的清晨阳光洒满白色床单，她安稳地侧卧在松软枕头旁，柔和呼吸着带着微风的清新晨光。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阳光通透的清晨现代卧室大床",
     "action": "毫无防备地侧卧在铺满洁白亚麻床品的床榻上，一手轻搭枕边，微微眯眼望向窗帘缝隙洒入的柔和晨光。",
     "timeOfDay": "morning",

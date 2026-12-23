@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3225,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_lingerie_whisper",
     "characterId": "illyasviel_von_einzbern",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "城堡客房内烛火与月色柔和，她靠坐在四柱软榻上怀抱巨型白熊玩偶，侧眸望向高窗外的雪夜星空。",
     "outfitId": "lilac_velvet_fur_slip",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

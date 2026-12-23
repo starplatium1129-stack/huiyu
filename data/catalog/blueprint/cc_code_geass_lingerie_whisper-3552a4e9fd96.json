@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_code_geass_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3303,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "cc_code_geass_lingerie_whisper",
     "characterId": "cc_code_geass",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜安静的俱乐部起居室厚绒地毯上，落地暖灯勾勒出散落着纸盒与靠垫的慵懒角落。她俯身趴在软毛地毯上托腮侧望，指尖捏着一块温热披萨，另一手轻搂一只柔软的黄色玩偶，目光淡然停留在电视微光与窗外夜色间。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

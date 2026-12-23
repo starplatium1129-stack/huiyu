@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_oversized_knit_coffee_porch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2713,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "prinz_eugen_oversized_knit_coffee_porch",
     "characterId": "prinz_eugen",
@@ -13,7 +13,7 @@
     "category": "私享时刻",
     "description": "阳光明媚的海边木阳台上，她惬意斜靠在藤编扶手椅里轻晃温热咖啡杯，望向远处波光粼粼的海面。",
     "action": "斜靠在海景木阳台藤椅上轻晃温热咖啡杯眺海",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "点缀热带盆栽的海边公寓阳光木阳台",
     "timeOfDay": "morning",
     "lighting": "清晨清透金色海风阳光洒满木质地板，与遮阳棚阴影层次分明",

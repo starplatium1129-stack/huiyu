@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_spell_notes",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 485,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aisha_greyrat_spell_notes",
     "title": "爱夏 · 页边的术式修订",
@@ -16,7 +16,7 @@
     "mood": "机敏好学",
     "camera": "angled desk view capturing open grimoire, inkwell, and tall shelves，宽画幅",
     "category": "奇幻",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "magic",
       "study",

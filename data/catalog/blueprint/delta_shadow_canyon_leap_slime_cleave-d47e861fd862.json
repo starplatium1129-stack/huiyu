@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_canyon_leap_slime_cleave",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2543,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "delta_shadow_canyon_leap_slime_cleave",
     "title": "德尔塔 · 暖冬午后的绒毯惬意",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She reclines comfortably on a thick cream hearth rug, turning her head calmly toward crackling flames in a stone fireplace. A woven floor cushion supports her arm beside a wooden toy and a ceramic mug on a coaster. Plush rug fibers catch firelight, a rumpled corner bunches near stone, and pine cones rest inside a wicker basket. Brick hearth masonry and stacked logs fill the left while an armchair and frosty winter window appear on the right. Warm orange embers contrast with cool pale window light as tiny sparks float, shot from a candid low angle.",
     "characterId": "delta_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

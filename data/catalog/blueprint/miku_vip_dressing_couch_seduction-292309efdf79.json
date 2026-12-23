@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miku_vip_dressing_couch_seduction",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2217,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "miku_vip_dressing_couch_seduction",
     "characterId": "izayoi_miku",
@@ -12,7 +12,7 @@
     "title": "后台休息室的丝绒长榻",
     "category": "私密温存",
     "description": "私人 VIP 后台休息室内灯光柔和，她斜倚在深紫丝绒长榻上，指尖轻绕发梢，视线含笑望向梳妆镜前排列整齐的暖光灯泡。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "摆放丝绒长榻的私密 VIP 后台休息室",
     "action": "斜倚在深紫丝绒长榻扶手旁，一手轻抚长发发梢，侧目望向亮着灯带的梳妆镜",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemon_track_field_lemonade_share",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2274,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "lemon_track_field_lemonade_share",
     "characterId": "yakishio_lemon",
@@ -12,7 +12,7 @@
     "title": "烧盐柠檬 · 田径看台的夕阳汽水",
     "category": "校园日常",
     "description": "落日余晖洒满的学校田径场看台上，她爽朗地坐在最高一级台阶边缘，举起冒着冷气的冰柠檬汽水罐，微偏头望向金红色的跑道。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰红色塑胶跑道的夕阳田径场看台",
     "action": "屈膝坐在看台台阶上，单手高举凝结水珠的柠檬汽水易拉罐，侧过脸朝跑道方向灿烂微笑",
     "timeOfDay": "sunset",

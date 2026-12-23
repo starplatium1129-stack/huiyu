@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_morning_genkan_guitar_bag_pounce",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2626,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "michiru_morning_genkan_guitar_bag_pounce",
     "title": "清晨玄关的吉他软包整装",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Seated brightly on the raised wooden entryway step, she fastens a padded guitar bag zipper while smiling warmly toward open morning light. A tall frosted door overhead spills luminous golden sunshine diagonally across the narrow foyer. Clean wooden shelving sits tucked calmly inside cool interior shadow on the left. Dark slate entrance tiles anchor the lower edge beside the sunlit raised hardwood step. Bright cheerful dawn light contrasts crisply with cool hallway tones in a vertical shot.",
     "characterId": "hyoudou_michiru",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

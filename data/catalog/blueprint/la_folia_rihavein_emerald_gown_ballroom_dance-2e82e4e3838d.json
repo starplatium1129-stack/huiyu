@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_emerald_gown_ballroom_dance",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2745,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "la_folia_rihavein_emerald_gown_ballroom_dance",
     "characterId": "la_folia_rihavein",
@@ -13,7 +13,7 @@
     "category": "礼服名流",
     "description": "镜厅舞厅金碧辉煌，巨型水晶吊灯将星点暖光折射在巴洛克式拱镜之中。她轻倚在雕花大理石栏柱边，手执绘金折扇，侧目静望头顶璀璨摇曳的灯火。",
     "action": "轻倚在镜厅雕花大理石栏柱边，单手轻执绘金折扇，侧目仰望璀璨的水晶吊灯",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": " gilded 巴洛克镜厅舞厅，宏伟水晶吊灯高悬",
     "timeOfDay": "night",
     "lighting": "dazzling warm sparkle from multi-tiered crystal chandeliers reflecting across gilded mirrors against cool midnight window shadows",

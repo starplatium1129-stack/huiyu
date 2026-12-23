@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_intimate_balcony_stargaze",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2003,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "characterId": "inaba_meguru",
     "outfitId": "night_camisole",
@@ -12,7 +12,7 @@
     "title": "因幡巡 · 夏夜阳台仰望星空",
     "category": "私密温存",
     "description": "宁静夏夜的公寓阳台上，她伏靠于金属护栏上偏头仰望星月交辉的夜空，感受轻柔夜风拂面。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "俯瞰安静街区屋顶的夏夜公寓阳台",
     "action": "坐于折叠椅边缘伏靠阳台铁栏，双手稳扶栏杆偏头望向清朗星空与屋顶轮廓",
     "timeOfDay": "night",

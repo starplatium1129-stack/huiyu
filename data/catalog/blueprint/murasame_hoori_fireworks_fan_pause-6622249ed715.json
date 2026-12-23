@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_hoori_fireworks_fan_pause",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1163,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "characterId": "murasame",
     "outfitId": "summer_yukata",
@@ -49,7 +49,7 @@
     ],
     "camera": "微低角度斜侧广角拍摄，景深层次分明，前景栏杆与灯笼自然虚化，宽画幅",
     "lighting": "暖红纸灯笼映亮栏杆与木纹，远处河面反射幽蓝夜色与初绽金辉",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

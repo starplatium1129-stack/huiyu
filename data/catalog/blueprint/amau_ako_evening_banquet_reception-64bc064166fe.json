@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_evening_banquet_reception",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2096,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amau_ako_evening_banquet_reception",
     "characterId": "amau_ako",
@@ -12,7 +12,7 @@
     "title": "天雨亚子 · 晚宴廊柱的静歇",
     "category": "礼服名流",
     "description": "灯火辉煌的古典宴会厅一侧，她轻倚着洁白的大理石立柱，低头看着手中轻晃的高脚玻璃杯。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "华丽典雅的古典宴会厅侧廊",
     "action": "斜倚大理石廊柱，低头端详杯中泛着微光的香槟气泡",
     "timeOfDay": "night",

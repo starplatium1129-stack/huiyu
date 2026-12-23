@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_apartment_couch",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 632,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "舒舒服服陷坐在柔软布艺沙发中央，双手稳稳托着盛有热腾腾苹果派的白瓷小盘，开朗满足地侧首望向窗边暖光笑出声来",
     "adult": false,
@@ -61,7 +61,7 @@
       "solo",
       "portrait"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "apartment",

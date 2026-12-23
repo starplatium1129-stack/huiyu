@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misuzu_breakwater_azure_flight_run",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2583,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "misuzu_breakwater_azure_flight_run",
     "title": "神尾观铃 · 苍穹长堤上的迎风远眺",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "She sits on the sunlit concrete ledge of a seawall stretching into azure ocean, looking up toward towering summer clouds with both hands braced behind her. A straw object weighted by a white shell sits beside a chilled soda bottle. Salt crusts, small twigs, and sea spray dot the bright concrete ledge below. Turquoise swells hit concrete blocks on the left while an open horizon stretches right. Crisp summer daylight contrasts deep cobalt shadows in steady sea breeze, shot from a low-angle candid wide view.",
     "characterId": "kamio_misuzu",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

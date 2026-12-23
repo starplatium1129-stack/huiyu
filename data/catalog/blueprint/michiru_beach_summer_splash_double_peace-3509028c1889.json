@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_beach_summer_splash_double_peace",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1791,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "michiru_beach_summer_splash_double_peace",
     "title": "松岛满 · 盛夏碧海浪花飞溅",
@@ -19,7 +19,7 @@
     "lighting": "盛夏强烈通透的直射艳阳与蔚蓝海面折射的晶莹璀璨高光",
     "camera": "横向广角海滩景，人物居左活泼侧笑，右侧蔚蓝碧波与金沙白浪开阔",
     "mood": "灿烂元气",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic",
       "character_featured"

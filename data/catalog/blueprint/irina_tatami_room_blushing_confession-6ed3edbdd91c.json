@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_tatami_room_blushing_confession",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2223,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "irina_tatami_room_blushing_confession",
     "characterId": "irina_shidou",
@@ -12,7 +12,7 @@
     "title": "紫藤伊莉娜 · 榻榻米和室的静夜祈愿",
     "category": "私密温存",
     "description": "传统日式榻榻米和室内灯光温黄，她端坐在坐垫上双手紧扣纯银十字架，微红脸颊侧首望向障子纸门。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "铺设榻榻米与障子纸门的传统日式和室",
     "action": "安静跪坐在榻榻米草垫上，双手合十轻扣纯银十字架，脸颊微红地侧首望向透进月色的障子纸门",
     "timeOfDay": "night",

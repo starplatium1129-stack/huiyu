@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3348,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "changli_wuthering_lingerie_whisper",
     "characterId": "changli_wuthering",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "今州长夜，烛火幽微。长离卸下平日厚重的谋士官服，换上一袭以金线刺绣浴火凤羽的朱红高开叉真丝睡袍。她优雅地端坐在紫檀木棋桌前，两指轻捏一枚墨玉棋子，睡袍前襟随着动作微微舒展，露出如温玉般细腻的肌肤。看见你深夜登门，她并未惊讶，而是浅笑着点燃了一盘安神香——「长夜漫漫，棋局才至中盘。漂泊者……若无困意，可愿与长离在这局方寸之间，共推天下大势？」",
     "outfitId": "red_silk_undergarment",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

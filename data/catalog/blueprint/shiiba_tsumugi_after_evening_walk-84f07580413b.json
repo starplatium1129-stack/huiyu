@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_evening_walk",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2492,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_evening_walk",
     "characterId": "shiiba_tsumugi",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "Seated calmly on a quiet corner wooden bench beneath a glowing streetlamp, she turns her head with a gentle smile toward the hushed evening street off-camera. A soft periwinkle twilight sky stretches overhead above slender silhouetted utility lines. Trimmed residential hedges line the right side above pale sidewalk pavers dappled with overlapping warm lamp glow. Amber streetlamp warmth balances cool evening blue inside a peaceful vertical candid view rendered with shallow depth of field across the natural vertical frame.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",

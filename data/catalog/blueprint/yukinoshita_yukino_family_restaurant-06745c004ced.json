@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_family_restaurant",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 342,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yukinoshita_yukino_family_restaurant",
     "title": "雪之下雪乃 · 家庭餐厅",
@@ -64,7 +64,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "kreaStyleHint": "moody_night_scene",
     "animaStyleHint": "moody_night_scene",
     "outfitId": "sfw_evening_dining_cardigan",

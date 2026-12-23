@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_frost_prism_poster",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19166,
   "createdAt": "2026-12-20T06:40:00+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hiyuki_wuwa_frost_prism_poster",
     "characterId": "hiyuki_wuwa",
@@ -22,7 +22,7 @@
     "animaStyleHint": "dreamy_pastel",
     "description": "冰青、绯粉与暖金水彩笔触铺展出东方梦幻概念空间。她静坐在冰蓝与绯樱交织的画境中，双手捧起发光的冰晶樱花，安静垂眸凝视。",
     "outfitId": "crimson_sakura_furisode",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "formal"
     ],

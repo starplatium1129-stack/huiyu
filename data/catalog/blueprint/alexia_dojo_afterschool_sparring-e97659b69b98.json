@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_dojo_afterschool_sparring",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2473,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alexia_dojo_afterschool_sparring",
     "characterId": "alexia_midgar",
@@ -12,7 +12,7 @@
     "title": "阿蕾克希亚 · 放学后道场的剑憩微喘",
     "category": "剑道切磋",
     "description": "放学后空荡的木地板剑术道场内，阿蕾克希亚单手持单手剑微喘，几缕银发贴在泛红的面颊上，红眸目光灼灼地迎视着对面的席德。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "傍晚金光斜照、抛光木地板泛亮的空旷剑道场",
     "action": "单膝跪坐于光洁的木地板上稳住微喘，单手握持木剑剑柄拄地支撑，泛红面颊挂着不服输的锐利浅笑望向窗外",
     "timeOfDay": "late_afternoon",

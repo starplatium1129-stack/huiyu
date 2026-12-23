@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "megumi_nsfw_dressing_room_malfunction",
-  "revision": 18,
+  "revision": 19,
   "sortOrder": 1449,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "megumi_nsfw_dressing_room_malfunction",
     "title": "加藤惠 · 隔间镜前的安静歇息",
@@ -57,7 +57,7 @@
       "clean minimalism"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",

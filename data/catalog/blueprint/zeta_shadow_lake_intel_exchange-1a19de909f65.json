@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_lake_intel_exchange",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2811,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zeta_shadow_lake_intel_exchange",
     "characterId": "zeta_shadow",
@@ -12,7 +12,7 @@
     "title": "泽塔 · 湖畔石缝的情报藏筒",
     "category": "谍报潜行",
     "description": "盛夏山湖碎石岸边，她蹲在浅水砾石上低头侧身，把密封金属情报筒稳稳推入潮湿岩缝，周围松影与波纹静静晃动。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "盛夏松林环绕的山间湖畔碎石浅滩",
     "action": "蹲在浅水边俯身将防水金属情报筒悄然藏入岸边岩缝，目光紧盯着石缝与水面波纹",
     "timeOfDay": "day",

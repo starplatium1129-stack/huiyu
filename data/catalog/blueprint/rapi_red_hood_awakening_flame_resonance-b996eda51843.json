@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_red_hood_awakening_flame_resonance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1802,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rapi_red_hood_awakening_flame_resonance",
     "title": "拉毗 · 绯红风暴中的重装共鸣",
@@ -19,7 +19,7 @@
     "lighting": "炽烈的绯红等离子烈焰与环绕的血红电弧形成的超强戏剧性高动态光效",
     "camera": "epic low battlefield angle framed through swirling crimson sparks, shattered rubble, and roaring dark storm clouds",
     "mood": "霸气觉醒",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "action",
       "iconic",

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc004",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 3,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc004",
     "title": "高架书脊间的午后偶遇",
@@ -23,7 +23,7 @@
     "lighting": "高窗通透侧逆窗光",
     "camera": "书架缝隙前景窥视中景",
     "emotion": "惊喜",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, yellow bowtie, grey plaid skirt, tiptoeing, reaching up, hand on book spine, surprised, blush, looking at viewer, library, tall wooden bookshelves, bookshelf gap foreground, warm afternoon light, sunlit aisle, floating dust, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

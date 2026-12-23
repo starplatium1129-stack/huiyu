@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_empty_hall",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2373,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "ogiso_setsuna_empty_hall",
     "characterId": "ogiso_setsuna",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "A young woman sits alone in the front row of an empty concert hall at night, gently resting both hands over a folded program on her lap while looking quietly off to the side. Overhead, recessed ceiling bulbs emit faint warmth across high dark beams. Empty cushioned seats trail into shadow along the left beside smooth dark wood armrests. Deep carpet along the bottom catches warm amber light contrasting cool dark hall shadows in a poignant vertical candid frame with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

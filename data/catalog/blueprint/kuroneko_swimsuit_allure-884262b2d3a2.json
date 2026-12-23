@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3469,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroneko_swimsuit_allure",
     "characterId": "kuroneko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜晚的海浪拍打在黑色礁石上，白色的泡沫在月光下泛着幽冷的光泽。琉璃一身精心改良的黑猫荷叶边连体泳衣，双手按在胸前的丝带上，黑发长发在夜风中剧烈舞动。她努力挺直脊梁，用最具威严的堕天使语调宣读誓言，但耳垂却早已红得像煮熟的虾子——「哼……在这被月光眷顾的混沌海域，正是吾等暗黑眷属觉醒的最佳时刻！……什、什么叫穿成这样很容易着凉啊！你这个毫无情调的凡人，好不容易在没有外人的夜晚陪你来海边……给我好好看着黑猫大人的英姿啊！」",
     "outfitId": "summer_night_black_cat_swimsuit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

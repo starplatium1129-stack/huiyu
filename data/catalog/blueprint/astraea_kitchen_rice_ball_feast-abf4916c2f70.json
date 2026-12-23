@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_kitchen_rice_ball_feast",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2208,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "astraea_kitchen_rice_ball_feast",
     "characterId": "astraea",
@@ -12,7 +12,7 @@
     "title": "晨光厨房里的饭团时光",
     "category": "日常约会",
     "description": "清晨阳光洒满温暖明亮的厨房，她坐在木质高脚凳上，双手捧着一颗饱满的大号饭团，满脸满足地低头咬上一口。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "清晨阳光洒落的明亮家用厨房",
     "action": "坐在厨房高脚凳上双手捧着大号饭团，低头满足地端详并准备品尝。",
     "timeOfDay": "morning",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_r18_hot_spring",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19090,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "typhoeus_arknights_r18_hot_spring",
     "characterId": "typhoeus_arknights",
@@ -20,7 +20,7 @@
     "sampleRating": "R15",
     "description": "深夜飘雪的私密露天温泉中，白雾缭绕在青石池面，她安静倚在温热池沿望向积雪松枝。",
     "outfitId": "cedar_bath_wrap",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [],
     "sceneTags": [
       "hot_spring",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_town_map",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2420,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rena_liechtenauer_town_map",
     "characterId": "rena_liechtenauer",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She sits on a low granite stoop by the old-town lane, looking down sideways while tracing a route across an unfolded map. A drawstring pouch, green tea bottle, and stamped booklet rest on the step. Damp stone grooves, a bamboo broom, and potted azaleas detail the street. Louvered wooden storefronts line the left while a cobblestone slope rises toward cedar trees on the right. Crisp morning sun paints long clean shadows in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

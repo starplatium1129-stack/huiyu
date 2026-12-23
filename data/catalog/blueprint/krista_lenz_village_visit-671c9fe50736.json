@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_village_visit",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 992,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "轻松坐在晒得温热的粗木围栏横杆上微微前倾，双手轻捧一束野花置放膝前，温柔微笑望向远方翠绿起伏的田野。",
     "camera": "宽幅乡村侧景，午后暖阳镀亮野草与木纹，远山带淡青空气透视，浅景深虚化。",
@@ -54,7 +54,7 @@
       "rustic texture",
       "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "village",
       "casual",

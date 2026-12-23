@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_swimsuit_beach",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 901,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "侧身坐在海滨遮阳伞下的折叠椅上，低头专注品尝双球薄荷巧克力冰淇淋",
     "adult": false,
@@ -61,7 +61,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "beach",

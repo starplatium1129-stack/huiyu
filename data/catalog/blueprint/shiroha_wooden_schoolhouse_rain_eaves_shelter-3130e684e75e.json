@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_wooden_schoolhouse_rain_eaves_shelter",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2335,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shiroha_wooden_schoolhouse_rain_eaves_shelter",
     "characterId": "naruse_shiroha",
@@ -12,7 +12,7 @@
     "title": "鸣濑白羽 · 旧校舍檐下的避雨时光",
     "category": "日常陪伴",
     "description": "倾盆夏雨笼罩的岛屿木造旧校舍外廊下，她轻倚在斑驳木柱与窄檐之间，双手抱在身前，侧首静静凝望水帘般落下的檐雨与湿润草地。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "暴雨中的岛屿旧木造校舍窄廊檐下",
     "action": "安静倚靠在旧木柱边，一手轻触栏杆凉润雨丝，微偏侧脸凝望雨帘外翠绿草丛",
     "timeOfDay": "afternoon",

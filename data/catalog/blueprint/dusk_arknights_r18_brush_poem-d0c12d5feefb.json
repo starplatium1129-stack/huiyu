@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_r18_brush_poem",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 575,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "半倚在宽厚红木画案旁，右手稳稳执着悬于宣纸上方的狼毫毛笔，左手轻压镇纸端角，冷艳眸光微微斜望窗外清辉",
     "adult": false,
@@ -61,7 +61,7 @@
       "solo",
       "portrait"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "studio",

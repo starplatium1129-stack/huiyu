@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_r18_bakery_kitchen_night",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1862,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_nino_r18_bakery_kitchen_night",
     "characterId": "nakano_nino",
@@ -64,7 +64,7 @@
     ],
     "promptProse": "Reclining lightly on one hip and forearm along the smooth brushed edge of a stainless-steel pastry counter inside a quiet closed patisserie, she relaxes amid lingering scents of vanilla and toasted sugar. Her free fingers touch delicately near the rim of a chilled ceramic bowl holding swirled whipped cream beside fresh red berries. Turning her gaze sideways toward a warm display case glowing dimly behind her, she offers a playful, confident half-smile warmed by amber light. Gleaming copper saucepans, stacked cake rings, and marble rolling pins catch soft golden reflections across shadowed tile walls. Deep nocturnal quiet transforms the sleek commercial kitchen into a cozy, intimate midnight retreat.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

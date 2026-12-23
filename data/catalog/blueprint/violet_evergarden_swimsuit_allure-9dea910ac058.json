@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "violet_evergarden_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3309,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "violet_evergarden_swimsuit_allure",
     "characterId": "violet_evergarden",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "上午的莱丁港碧海晴空，她坐在俯瞰海面的白石悬崖花阶上，双手轻握雕花白色遮阳伞柄，目光如澄澈天空般安静望向远方波涛。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

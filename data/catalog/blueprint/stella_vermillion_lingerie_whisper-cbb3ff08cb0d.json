@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3455,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "stella_vermillion_lingerie_whisper",
     "characterId": "stella_vermillion",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "熄灯后的学园合宿卧室内，她坐在双人床边沿，双手轻抱松软白枕靠在身前，侧转视线望向书桌边缘安静陈列的火系魔剑剑鞘与微光台灯。",
     "outfitId": "honeymoon_sheer_camisole",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3372,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shu_arknights_lingerie_whisper",
     "characterId": "shu_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "秋日丰收黄昏的大荒城外水田木栈道，她侧坐在温热木回廊边缘，双足悬在浅水上方轻晃，视线温柔望向远处沉甸甸的金黄稻浪与暮霭炊烟。",
     "outfitId": "wheat_linen_grain_wrap_robe",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

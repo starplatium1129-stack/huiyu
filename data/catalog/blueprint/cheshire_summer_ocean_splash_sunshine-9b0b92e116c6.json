@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_summer_ocean_splash_sunshine",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1089,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cheshire_summer_ocean_splash_sunshine",
     "title": "柴郡 · 盛夏蔚蓝浪花的浅滩嬉水",
@@ -64,7 +64,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She sits playfully in shallow crystal-clear turquoise surf, scooping sparkling seawater upward with both palms while looking sideways at bright airborne splashes. Curling white foam, rippled submerged sand, and pale pink seashells fill the foreground. Clutter ashore includes a folded soft beach blanket, wooden coconut cup, and scattered coral fragments. Endless azure ocean spreads left, swaying green palm trees curve right, and puffy clouds drift overhead. Bright midday sun sparkles through flying droplets over cool aquamarine water shadows, in a slightly elevated candid wide shot.",
     "mossCharacterBox": [
       0.18,

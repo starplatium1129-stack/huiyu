@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3474,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "itsuwa_lingerie_whisper",
     "characterId": "itsuwa",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "天草式宿舍浴室外的走廊。被同伴们怂恿执行‘用温热毛巾让上条当麻产生家庭好感’大作战的五和，刚洗完澡仅裹着一条纯白吸水大浴巾，头上包着干发毛巾。她战战兢兢地端着盛有热毛巾的木盘，还没走到房前，一抬头正好看见当麻光着膀子走出来。五和瞬间整张脸像开了高压锅一样狂冒蒸汽，双手一抖差点把木盘扣在地上，语无伦次地红透了脖子——「上、上条先生？！不、不是的！这是天草式代代相传的……擦汗毛巾！绝对不是什么居心叵测的诱惑！哇啊啊不要看着我啦！」",
     "outfitId": "amakusa_terrycloth_bath_wrap",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miyabi_dojo_kendo_kata_discipline",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1066,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "端正跪坐在泛着晨光的桧木地板中央，双手沉稳按抚横放于膝前的木刀剑柄，微闭双目感受晨风与心神合一",
     "camera": "symmetrical low-angle traditional interior framing bathed in crisp morning beams",
@@ -51,7 +51,7 @@
       "martial serenity",
       "depth of field"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "dojo",
       "kendo",

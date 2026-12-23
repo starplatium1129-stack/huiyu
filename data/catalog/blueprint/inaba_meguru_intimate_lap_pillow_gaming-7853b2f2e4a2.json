@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_intimate_lap_pillow_gaming",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2000,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "characterId": "inaba_meguru",
     "outfitId": "home_checks",
@@ -12,7 +12,7 @@
     "title": "因幡巡 · 存档点旁的安心浅眠",
     "category": "私密温存",
     "description": "通宵双人通关游戏后，晨光悄悄漫入客厅。手柄被随手搁在绒毯上，困极了的巡揉着眼角，毫不客气地把头枕在恋人的膝盖上。微卷的橙发散落在深色长裤上，嘴角还挂着通关后的得意呢喃，随后便发出均匀安心的浅浅鼻息。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光洒满的客厅地毯",
     "action": "侧卧在柔软地毯与靠垫上安心浅眠，唇角挂着通关后的得意微笑",
     "timeOfDay": "morning",

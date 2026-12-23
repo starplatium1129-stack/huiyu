@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemon_bicycle_ride_backseat_wind",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2275,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "lemon_bicycle_ride_backseat_wind",
     "characterId": "yakishio_lemon",
@@ -12,7 +12,7 @@
     "title": "烧盐柠檬 · 河堤单车的晚风小憩",
     "category": "假日出行",
     "description": "夏日傍晚的河堤斜坡上，单车迎风飞驰。坐在后座上的烧盐柠檬双手环抱在你的腰间，将脸颊贴在你的后背上，短发随风轻舞，轻快地哼着不成调的夏日歌谣。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晚风轻拂的青翠河堤草坪夕阳小径",
     "action": "安静坐在停驻草坡小径旁的单车后座垫上，双手轻扶座椅金属后架，微侧脸颊迎着金红晚风眯眼轻哼歌谣。",
     "timeOfDay": "sunset",

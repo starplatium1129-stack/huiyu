@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_old_schoolhouse_rainy_corridor_solitude",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2574,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shiroha_old_schoolhouse_rainy_corridor_solitude",
     "title": "鸣濑白羽 · 旧校舍走廊的抱膝听雨",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Sitting alone with knees hugged close along an old wooden school hallway, she rests her chin quietly while watching raindrops slide down tall windowpanes. Overcast slate sky light darkens aged timber rafters high overhead. Long rain-streaked wooden windows line the left side above worn oak floorboards reflecting dim silver light. Cool rainy grey tones offset warm weathered wood grain inside a poignant vertical candid view using shallow focus across the natural vertical frame with balanced soft tones.",
     "characterId": "naruse_shiroha",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

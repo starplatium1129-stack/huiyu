@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_03",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 86,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yatogami_tohka_sfw_b6_03",
     "title": "夜刀神十香 · 雨后水洼的小跳跃",
@@ -62,7 +62,7 @@
     "negativeTokens": [
       "duplicated figure"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

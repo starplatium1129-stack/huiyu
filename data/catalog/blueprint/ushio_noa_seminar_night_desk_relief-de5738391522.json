@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_seminar_night_desk_relief",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2654,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "ushio_noa_seminar_night_desk_relief",
     "characterId": "ushio_noa",
@@ -12,7 +12,7 @@
     "title": "生盐诺亚 · 研讨会深夜的全息案卷",
     "category": "职场日常",
     "description": "午夜寂静的未来风研讨会办公室里，淡蓝全息屏幕投下清冷微光。她微倾着身子靠坐在皮质转椅上稍作舒缓，侧目仔细审视悬浮在右侧的数据案卷。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "quiet futuristic seminar office with holographic monitors at midnight",
     "action": "靠坐在深夜研讨会皮质转椅上稍作舒缓，侧目审视淡蓝全息屏幕数据",
     "timeOfDay": "night",

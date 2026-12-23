@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_maid_cafe_serving_deadpan",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1211,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "微屈身姿靠在窗边木桌旁，双手稳稳放下载有茶壶与西瓜切片的银质托盘，白羽翼轻敛于身后",
     "camera": "Calm eye-level cafe interior shot across sunlit wooden tabletop",
@@ -52,7 +52,7 @@
       "interior lighting",
       "quiet atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "cafe",
       "maid_dress",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_clock_tower_memory_desk",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2529,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aurora_clock_tower_memory_desk",
     "characterId": "aurora_shadow",
@@ -12,7 +12,7 @@
     "title": "遗忘钟楼的凭窗初雪",
     "category": "残响旧忆",
     "description": "暮色降临的古老石造钟楼阁楼里，她轻坐在布满灰尘的旧木桌沿，侧首静看无框拱窗外缓缓落下的第一片初雪。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "古老石造钟楼阁楼无窗拱门旁",
     "action": "坐在旧木桌边缘，侧首静看拱窗外飘落的细雪，神情安静怀念。",
     "timeOfDay": "dusk",

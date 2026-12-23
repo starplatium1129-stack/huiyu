@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_bedroom_silk_camisole_panic",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2663,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rikuhachima_aru_bedroom_silk_camisole_panic",
     "characterId": "rikuhachima_aru",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "点着温暖夜灯的办公室后间卧室里，她略显慌张地坐在床边靠垫旁整理散落桌面的文件与台灯，颊边微红却强装镇定。",
     "action": "略显慌乱地坐在床铺边缘一手扶住靠垫一手轻推滑落的纸质文件夹，眼神闪烁望向暖黄台灯",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "点着温暖夜灯的舒适办公室后间休息卧室",
     "timeOfDay": "night",
     "lighting": "暖橙复古台灯在桌面与床单洒下温馨光晕，墙角陷入柔和棕暗",

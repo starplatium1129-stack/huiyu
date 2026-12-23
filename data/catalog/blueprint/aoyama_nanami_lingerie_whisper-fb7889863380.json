@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aoyama_nanami_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3473,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aoyama_nanami_lingerie_whisper",
     "characterId": "aoyama_nanami",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "破旧却充满回忆的樱花庄和室。青山七海结束了便利店的打工，换上一件洗得发软的蜜桃粉条纹纯棉睡裙。平日紧扎的高马尾在就寝前拆开，柔顺的长发散在肩侧。她正坐在小圆桌前，用荧光笔一遍遍核对声优养成所的试音台词，嘴里小声念诵着发音练习，眼神满是不服输的倔强——「神田同学……？呜哇，你怎么直接进来了！等、等一下，我还在练习明天的台词呢……不准笑话我的大阪腔啦！」",
     "outfitId": "sheer_peach_camisole_nightwear",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

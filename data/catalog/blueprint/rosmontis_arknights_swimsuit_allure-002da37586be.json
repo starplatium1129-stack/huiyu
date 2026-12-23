@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3137,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rosmontis_arknights_swimsuit_allure",
     "characterId": "rosmontis_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "初夏上午风平浪静的海滨浅水区，她蹲坐在没过脚踝的温热浅浪里，双手轻轻向上托举，仰头专注地追逐随海风飘过的彩色肥皂泡。",
     "outfitId": "snow_paw_bell_swimdress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

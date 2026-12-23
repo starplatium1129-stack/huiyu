@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_inn_hearth_nightgown_relax",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2632,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "faln_inn_hearth_nightgown_relax",
     "characterId": "faln_touden",
@@ -12,7 +12,7 @@
     "title": "法琳 · 旅店壁炉前的慵懒舒展",
     "category": "私密温存",
     "description": "冒险者旅店温暖的私密客房内，壁炉里的柴火噼啪作响，橙红火光映照着柔软的羊毛厚地毯。法琳换上贴身轻柔的浅米色睡袍，抱着膝盖坐在地毯上。火光烘烤得她白皙脸颊微微发烫泛红，平日温厚的魔法师微微舒展双臂，眼神中流露着毫无防备的依赖与心动。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "温暖质朴的旅店砖石壁炉前地毯",
     "action": "抱着膝盖蜷坐在厚地毯上，被温暖炉火烘得双颊泛起微红，目光安详追随跳动火花",
     "timeOfDay": "night",

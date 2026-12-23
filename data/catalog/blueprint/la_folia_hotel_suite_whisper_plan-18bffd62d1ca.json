@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_hotel_suite_whisper_plan",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2198,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "la_folia_hotel_suite_whisper_plan",
     "characterId": "la_folia_rihavein",
@@ -12,7 +12,7 @@
     "title": "拉·芙利亚 · 晚宴酒廊的夜景微语",
     "category": "浪漫约会",
     "description": "俯瞰璀璨夜空的总统套房酒廊内，她斜靠在深色皮质软沙发扶手上，轻摇盛着琥珀香槟的水晶杯，目光悠远落向落地窗外灯海。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "落地窗俯瞰璀璨都市夜色的豪华套房酒廊",
     "action": "优雅斜倚在酒廊软沙发宽扶手上，指尖轻拈水晶杯沿，偏头望向窗外流光溢彩的城市夜景",
     "timeOfDay": "night",

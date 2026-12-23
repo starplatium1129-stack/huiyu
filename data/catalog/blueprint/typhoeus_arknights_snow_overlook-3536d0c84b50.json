@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_snow_overlook",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19083,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "typhoeus_arknights_snow_overlook",
     "characterId": "typhoeus_arknights",
@@ -18,7 +18,7 @@
     "mood": "冷峻坚毅、辽阔肃杀",
     "description": "塔卫二清晨阳光刺破冰雾的雪原高地哨所边，她单膝蹲在岩台旁检查复合长弓弦线并远眺风雪山脊。",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "combat",
       "story"

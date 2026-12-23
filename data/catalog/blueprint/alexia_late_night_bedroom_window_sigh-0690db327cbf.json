@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_late_night_bedroom_window_sigh",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2515,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alexia_late_night_bedroom_window_sigh",
     "characterId": "alexia_midgar",
@@ -12,7 +12,7 @@
     "title": "阿蕾克希亚 · 深夜露台的独处微澜",
     "category": "深夜心声",
     "description": "寂静的王女寝宫露台上寒风微拂。阿蕾克希亚赤足倚着大理石围栏，手抚上曾被硬币弹中的额头，凝视着沉睡的王都夜景，卸去剑士的骄傲与王女的防备，眼眸中流淌着难得的迷茫与柔和。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "雕花白色大理石栏杆的宫廷深夜露台",
     "action": "倚坐于白色大理石栏杆旁，一手轻抚额头，安静望向沉睡的月夜王都屋顶",
     "timeOfDay": "night",

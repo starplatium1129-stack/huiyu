@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_silk_nightgown_moonlight_balcony",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2691,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_sao_silk_nightgown_moonlight_balcony",
     "characterId": "alice_sao",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "星辉与银月铺满高空云海，她斜倚在中央圣堂大理石露台栏杆旁，静静远望无垠夜空。",
     "action": "斜倚大理石露台栏杆侧望星辉云海与远空微风",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "中央圣堂高空大理石露台",
     "timeOfDay": "night",
     "lighting": "清冷银白月光勾勒石栏轮廓，远方廊柱壁灯洒出微弱暖金光晕",

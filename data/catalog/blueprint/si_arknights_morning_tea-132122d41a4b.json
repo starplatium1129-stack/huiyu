@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_morning_tea",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1762,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "si_arknights_morning_tea",
     "characterId": "si_arknights",
@@ -18,7 +18,7 @@
     "mood": "宁静、清透、温柔的清晨开端",
     "description": "清晨柔和光线洒满生活区窗台，她安静坐在木桌前双手轻捧冒着细微热气的青瓷茶杯，侧望窗外清朗晨景与摇曳树梢。",
     "outfitId": "sfw_tea_cardigan",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

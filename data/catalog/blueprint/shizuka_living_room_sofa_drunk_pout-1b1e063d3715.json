@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_living_room_sofa_drunk_pout",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2247,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shizuka_living_room_sofa_drunk_pout",
     "characterId": "shizuka_hiratsuka",
@@ -12,7 +12,7 @@
     "title": "平冢静 · 客厅沙发深夜微醺轻叹",
     "category": "私密温存",
     "description": "周末深夜温馨杂乱的客厅内，她慵懒地窝坐在旧布艺沙发的转角靠垫里，一手轻搭在膝旁抱枕上，微微歪头望向茶几上排成一排的空啤酒罐。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "充满生活气息的单身公寓客厅，矮茶几上摆着数个喝空的啤酒罐",
     "action": "慵懒窝坐在旧布艺沙发转角软垫中，单手轻抵抱枕边缘，神态微醺地偏头凝视茶几上排开的空啤酒罐",
     "timeOfDay": "night",

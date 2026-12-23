@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroka_night_bed_insatiable_purr",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2207,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroka_night_bed_insatiable_purr",
     "characterId": "kuroka",
@@ -12,7 +12,7 @@
     "title": "黑歌 · 深夜被窝间的慵懒蜷憩",
     "category": "私密温存",
     "description": "昏暗安静的深夜卧室内，柔软床褥被暖黄壁灯映得毛茸茸的，她侧蜷在凌乱的深色软垫间，微眯着眼睛把脸埋在软枕边缘。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "柔和昏暗的私密卧室与凌乱软毯之间",
     "action": "慵懒蜷缩在柔软床垫与深色软毯间，双手抱着软枕一角，侧眸安静望向微亮床头",
     "timeOfDay": "night",

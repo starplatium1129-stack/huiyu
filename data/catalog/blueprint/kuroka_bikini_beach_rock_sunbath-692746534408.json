@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroka_bikini_beach_rock_sunbath",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2748,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroka_bikini_beach_rock_sunbath",
     "characterId": "kuroka",
@@ -12,7 +12,7 @@
     "title": "黑歌 · 晴空海礁的日光小憩",
     "category": "High School DxD",
     "description": "碧海蓝天之下，黑歌斜卧在海边微温的平滑礁石上，黑色系带比基尼勾勒丰腴曲线，双尾在海风中惬意摆动。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光澄澈波光闪烁的海岸礁石群",
     "action": "慵懒斜倚在晒得微热的平坦海岸礁石上，单手轻支颌侧双腿优雅微曲交叠，目光眯成弯月安静望向碧蓝海平线。",
     "timeOfDay": "正午盛夏",

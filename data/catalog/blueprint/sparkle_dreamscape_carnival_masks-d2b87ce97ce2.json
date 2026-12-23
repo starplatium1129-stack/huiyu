@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_dreamscape_carnival_masks",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1042,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sparkle_dreamscape_carnival_masks",
     "title": "花火 · 匹诺康尼梦境的千面狂欢",
@@ -63,7 +63,7 @@
       "cinematic lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "official_kimono_dress",
     "coverageTags": [
       "iconic",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_moonlit_smile",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1010,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "她安静坐在残破断崖边缘光滑的混凝土石块上，一手轻扶身后粗糙石面，另一手自然搭在膝侧，仰首望向悬于夜空中的银白圆月，嘴角漾起柔和浅笑。",
     "camera": "宽幅横向夜景构图，人物置于画面右侧，左侧延展起伏的废墟海岸线与银白月光，浅景深营造宁静空灵氛围。",
@@ -54,7 +54,7 @@
       "crisp shadows",
       "wide landscape"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "giant_moon",
       "full_moon",

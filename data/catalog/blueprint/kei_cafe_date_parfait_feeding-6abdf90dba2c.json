@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_cafe_date_parfait_feeding",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2239,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kei_cafe_date_parfait_feeding",
     "characterId": "karuizawa_kei",
@@ -12,7 +12,7 @@
     "title": "轻井泽惠 · 咖啡厅的草莓芭菲时光",
     "category": "假日出行",
     "description": "明快甜美的购物中心咖啡厅卡座里，她兴奋地舀起一勺堆满奶油与新鲜草莓的芭菲，鼓起脸颊笑意盈盈地欣赏甜品。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "明快购物中心甜品咖啡厅卡座",
     "action": "坐在粉白色调的软垫卡座里微微前倾，一手稳住高脚草莓芭菲玻璃杯，另一手用银色长勺舀起饱满草莓奶油，歪头笑看勺尖颤巍巍的糖浆。",
     "timeOfDay": "afternoon",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_r18_bath_towels",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 543,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "坐在浴间木凳上低头用柔软棉布轻拭湿润发梢",
     "adult": false,
@@ -56,7 +56,7 @@
       "clean vertical lines",
       "restful mood"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",

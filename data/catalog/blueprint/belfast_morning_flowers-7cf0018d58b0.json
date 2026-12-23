@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_morning_flowers",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2069,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "belfast_morning_flowers",
     "title": "贝尔法斯特 · 花瓶里的海风",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She sits neatly on a low wooden stool by a sunlit corridor window, looking down while arranging white flowers in a clear glass vase. A linen runner, brass shears, and trimmed green leaves occupy the wide windowsill. Nearby rest a ceramic watering pitcher, folded cloth, and beaded fresh water droplets. Breeze-billowed sheer curtains frame the left, pale wooden wainscoting leads down the right, and morning sea glints outside. Crisp sunlight casts bright glass caustics as soft petals sway gently, in a slightly elevated candid wide shot.",
     "characterId": "belfast_azur",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

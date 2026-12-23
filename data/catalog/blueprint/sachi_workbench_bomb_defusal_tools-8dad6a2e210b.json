@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sachi_workbench_bomb_defusal_tools",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1190,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sachi_workbench_bomb_defusal_tools",
     "title": "小岭幸 · 地下工坊的精密拆解",
@@ -64,7 +64,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She leans forward from a metal stool over a scarred steel workbench, holding a precision screwdriver and wire cutters while focused on a complex metallic mechanism. An articulated work lamp, a magnetic tray of brass screws, and spools of colored wire fill the midground. A greasy rag, schematic blueprints under a heavy wrench, and an old tin mug clutter the bench. A tool-covered pegboard hangs left, while heavy shelving and toolboxes vanish into darkness rightward. Stark cool task light cuts deep garage shadows in a candid angled shot.",
     "mossCharacterBox": [
       0.16,

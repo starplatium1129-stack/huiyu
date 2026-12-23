@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_mangekyou_recline_pipe_smoke_screen",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2587,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "renge_mangekyou_recline_pipe_smoke_screen",
     "title": "莲华 · 屏风红榻前的青烟万华",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "Reclining on her side across crimson velvet floor cushions, she looks down at a brass kaleidoscope near her knee while holding a slender antique pipe. A black-lacquered table holds a stoneware tray, an incense dish, and a folding fan. A matchbook, a porcelain teacup, and a decorative paper box clutter the tatami border. Antique painted folding screens glow in lantern light on the left, while dark cedar pillars border shoji doors on the right. Warm amber light curls through drifting smoke ribbons and tiny prism reflections, framed in a low-angle candid wide shot.",
     "characterId": "renge_mangekyou",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

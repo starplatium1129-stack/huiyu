@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_moon_garden",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 433,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rem_rezero_moon_garden",
     "title": "雷姆 · 月光庭院",
@@ -61,7 +61,7 @@
       "cinematic composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "formal_dress",
     "nsfwTokens": [],
     "nsfwProse": "",

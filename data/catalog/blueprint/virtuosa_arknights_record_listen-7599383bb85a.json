@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_record_listen",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3097,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "virtuosa_arknights_record_listen",
     "characterId": "virtuosa_arknights",
@@ -58,7 +58,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

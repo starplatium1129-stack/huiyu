@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_shopping_hairband_mirror",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 362,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "iroha_shopping_hairband_mirror",
     "title": "一色彩羽 · 精品店镜前的午后小憩",
@@ -70,7 +70,7 @@
       "2girls",
       "clone"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

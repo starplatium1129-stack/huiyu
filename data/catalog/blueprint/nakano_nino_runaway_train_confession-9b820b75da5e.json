@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_runaway_train_confession",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1855,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_nino_runaway_train_confession",
     "characterId": "nakano_nino",
@@ -61,7 +61,7 @@
     ],
     "promptProse": "She leans back against the white painted guardrail along the sloping neighborhood lane, tilting her chin slightly upward as her gaze stretches away toward the distant glowing horizon. Beside her on the concrete curb sit a resting woven tote bag and a cold bottled peach tea beaded with condensation. Fallen cherry leaves, faint chalk scuff marks, and tiny pebbles gather near the drainage grate beside the lane. Sun-drenched overhanging branches arch across the upper left corner, tiled residential roofs descend along the right slope, and distant power lines cross the amber background sky. Fiery golden-hour backlighting rims the metal rail against cool violet road shadows as wind lifts loose leaves, captured in a low-angle three-quarter wide shot with depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic"
     ],

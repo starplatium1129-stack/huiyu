@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_lyrics",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2370,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "ogiso_setsuna_lyrics",
     "characterId": "ogiso_setsuna",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She sits at a wooden folding table inside a softly lit rehearsal room during late afternoon. Her right hand holds a graphite pencil hovering beside a fresh annotation in an open spiral lyric notebook. She looks downward at the handwritten verses with a gentle, absorbed expression. A ceramic mug, an eraser, and a small binder clip rest cleanly along the pale tabletop near the edge of a windowbeam. Dust motes float in the golden slant light while distant chairs and music stands soften into quiet background blur.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

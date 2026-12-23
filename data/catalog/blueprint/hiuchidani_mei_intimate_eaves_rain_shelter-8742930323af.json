@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_intimate_eaves_rain_shelter",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2013,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "hiuchidani_mei",
     "outfitId": "sailor_blue",
@@ -12,7 +12,7 @@
     "title": "火打谷爱衣 · 骤雨屋檐下的相依取暖",
     "category": "私密温存",
     "description": "突如其来的暴雨将两人逼停在狭窄的杂货店屋檐下。被雨水打湿的水手领上衣紧紧贴在肌肤上，爱衣冻得微微发抖。少年张开外套将她整个护在怀中取暖，爱衣微微一愣，随即红着脸将整个身体依偎进怀抱，双手紧紧环住了对方的后腰。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "傍晚骤雨如幕的狭窄商铺屋檐下",
     "action": "坐靠在商铺窄小木凳边缘缩身避雨，双臂轻抱自己，脸颊微红侧望屋檐外如帘雨幕。",
     "timeOfDay": "dusk",

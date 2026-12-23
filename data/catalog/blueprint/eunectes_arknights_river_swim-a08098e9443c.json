@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_river_swim",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 588,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "坐在温暖河边石台上轻拍清凉水面，侧头望着被激起的小水花与漂流树叶",
     "camera": "微高斜角广角构图，明亮通透景深",
@@ -49,7 +49,7 @@
       "wide shot",
       "depth of field"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "river",
       "water",

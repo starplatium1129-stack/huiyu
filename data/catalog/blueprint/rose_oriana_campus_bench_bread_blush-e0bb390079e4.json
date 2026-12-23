@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_campus_bench_bread_blush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2554,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rose_oriana_campus_bench_bread_blush",
     "title": "萝丝 · 学院长椅上的质朴甜意",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "Sitting on a wrought-iron and timber garden bench beneath oak trees, she looks down fondly at a rustic brown bread loaf wrapped in wax paper. Ribbon-tied lecture notebooks rest on the wooden slats beside her. A fallen acorn, a small wicker basket, and parchment notes beneath a brass pen lie nearby. Sunlit cobblestones lead past hedges and academy colonnades on the left, while oak branches shade mossy stone walls on the right. Dappled golden afternoon light shimmers across moving leaves, framed in a slightly elevated candid wide shot.",
     "characterId": "rose_oriana",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

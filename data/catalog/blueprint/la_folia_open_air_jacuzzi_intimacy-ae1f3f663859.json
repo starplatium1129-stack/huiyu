@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_open_air_jacuzzi_intimacy",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2200,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "la_folia_open_air_jacuzzi_intimacy",
     "characterId": "la_folia_rihavein",
@@ -12,7 +12,7 @@
     "title": "露天露台的金辉水汽",
     "category": "私密温存",
     "description": "星空下的私人屋顶露天按摩池畔，温热白雾随晚风袅袅升腾，她倚在温润石质池沿内侧，目光静静望向远处星海。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "星空璀璨的私人屋顶露天石砌按摩浴池",
     "action": "斜倚在温润石砌池沿，一手轻搭池边扶手，偏头仰望夜空繁星",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_resort_black_bikini_cabana_wine",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2777,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shizuka_resort_black_bikini_cabana_wine",
     "characterId": "shizuka_hiratsuka",
@@ -12,7 +12,7 @@
     "title": "平冢静 · 遮阳凉亭品酒的暮色韵致",
     "category": "Oregairu",
     "description": "高档海滨度假村的私人木质凉亭内，平冢静身穿沉稳奢华的黑金系带比基尼，手持冰镇白葡萄酒高脚杯，饱满健美的高挑身段散发出无与伦比的成熟女性香气。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "私人海滩木质卡巴纳凉亭",
     "action": "惬意坐在厚实白色软垫长椅上，单手稳稳晃动透明高脚酒杯，唇角挂着半调侃的从容笑意远眺海面",
     "timeOfDay": "黄昏前夕",

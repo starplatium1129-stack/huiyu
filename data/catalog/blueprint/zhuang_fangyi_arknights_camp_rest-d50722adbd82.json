@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_camp_rest",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 748,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_camp_rest",
     "characterId": "zhuang_fangyi_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "晚饭时",
     "camera": "斜侧平视近景，借前景筷架与汤勺构筑居家治愈纵深",
     "outfitId": "ivory_home_apron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "kitchen",
       "placemat",

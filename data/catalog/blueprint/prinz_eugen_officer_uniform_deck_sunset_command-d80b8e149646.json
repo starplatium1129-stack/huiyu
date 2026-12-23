@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_officer_uniform_deck_sunset_command",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2712,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "prinz_eugen_officer_uniform_deck_sunset_command",
     "characterId": "prinz_eugen",
@@ -13,7 +13,7 @@
     "category": "职场日常",
     "description": "夕阳燃红海平线的战舰舰桥甲板上，她斜倚在冰冷钢铁护栏旁低头翻阅海图，海风吹拂发梢。",
     "action": "斜倚战舰舰桥钢铁护栏低头翻阅海图望向海面",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "夕阳海平线旁的战舰舰桥甲板",
     "timeOfDay": "sunset",
     "lighting": "炽热金色落日逆光勾勒钢铁舰体，与甲板深蓝阴影形成雄浑对比",

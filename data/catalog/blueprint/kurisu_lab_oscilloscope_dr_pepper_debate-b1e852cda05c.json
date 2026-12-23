@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_lab_oscilloscope_dr_pepper_debate",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2563,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurisu_lab_oscilloscope_dr_pepper_debate",
     "title": "牧濑红莉栖 · 实验室屏幕前的夜间思考",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She leans slightly forward in a rolling chair inside a busy late-night lab, holding a chilled red soda can while studying green waves on an oscilloscope. Overhead, fluorescent bulbs illuminate crowded metal equipment racks. To the right, the analog oscilloscope glows bright emerald above a spiral notebook and loose test leads on the wooden tabletop. Cool green light contrasts softly with warm desk shadows in a vertical candid angle with shallow depth of field. Cluttered cables and smooth timber reflections establish an authentic, lived-in rhythm around the late-night workspace.",
     "characterId": "makise_kurisu",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

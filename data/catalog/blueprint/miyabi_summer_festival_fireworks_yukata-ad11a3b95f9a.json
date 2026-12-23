@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miyabi_summer_festival_fireworks_yukata",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1067,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "安静地倚靠在神社高台观景石阶的朱红栏杆上，一手轻握合拢的折扇垂在身侧，微侧脸庞望向远处夜空绽开的金色花火。",
     "camera": "略低仰的宽幅电影感斜构图，借由朱红鸟居柱体框出璀璨烟火夜空。",
@@ -52,7 +52,7 @@
       "subtle clutter",
       "ephemeral beauty"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "fireworks",
       "festival",

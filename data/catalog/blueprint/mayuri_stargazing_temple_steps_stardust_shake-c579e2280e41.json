@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mayuri_stargazing_temple_steps_stardust_shake",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2328,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mayuri_stargazing_temple_steps_stardust_shake",
     "characterId": "shiina_mayuri",
@@ -12,7 +12,7 @@
     "title": "神社石阶星空夜色",
     "category": "日常陪伴",
     "description": "静谧的夜间山坡神社石阶上，她安坐于微凉石级，仰头望向繁星点点的深蓝夜空，身旁摆放着旧式纸灯笼与随身饮品。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "俯瞰城市星光的静谧山坡神社石阶",
     "action": "坐在石阶上微仰头望向夜空星群，指尖轻搭身旁石面。",
     "timeOfDay": "night",

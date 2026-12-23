@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_livehouse_backstage_towel_tease",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2317,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "michiru_livehouse_backstage_towel_tease",
     "characterId": "hyoudou_michiru",
@@ -12,7 +12,7 @@
     "title": "冰堂美智留 · 演出后台走廊的器材小憩",
     "category": "现代日常",
     "description": "演出落幕后的后台走廊内，她爽朗靠坐在沉重航空器材箱上，单手轻擦额角汗珠并侧首望向墙上张贴的旧演出海报。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "堆放音箱与线材的昏暗Livehouse后台走廊",
     "action": "稳稳坐在贴满贴纸的黑色器材箱上，身体微斜靠墙，侧目笑着望向廊灯下的吉他箱",
     "timeOfDay": "night",

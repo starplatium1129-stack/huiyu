@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yoshino_spring_sakura_tree_prayer",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1146,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "跪坐在百年古樱树下铺满落樱的青苔草坪上，双手合十于胸前微闭双眼安静祈祷。",
     "camera": "微低斜侧构图，借前景飘落樱花瓣与盘错树根营造深邃神圣感",
@@ -49,7 +49,7 @@
       "textured dark bark",
       "ethereal morning haze"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "cherry_blossoms",
       "sakura",

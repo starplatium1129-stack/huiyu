@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_azur_sports_car_night_drive_pause",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2719,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "st_louis_azur_sports_car_night_drive_pause",
     "characterId": "st_louis_azur",
@@ -13,7 +13,7 @@
     "category": "都市夜话",
     "description": "夜色海风吹拂海岸观景台，她坐在敞篷跑车驾驶席上，单手轻搭真皮方向盘，侧首远眺山脚下璀璨绵延的夜海湾灯火。",
     "action": "坐在敞篷跑车驾驶席上，单手搭在真皮方向盘上侧首远眺夜海湾灯火",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "停泊在海滨夜间观景台的敞篷跑车驾驶席",
     "timeOfDay": "night",
     "lighting": "仪表盘幽蓝微光与海岸观景台暖色街灯映亮真皮内饰，远方湾区灯火如星河闪烁",

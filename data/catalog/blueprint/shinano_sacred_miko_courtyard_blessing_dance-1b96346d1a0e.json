@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_sacred_miko_courtyard_blessing_dance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2709,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shinano_sacred_miko_courtyard_blessing_dance",
     "characterId": "shinano",
@@ -13,7 +13,7 @@
     "category": "重樱盛景",
     "description": "满月高悬于古老神树之上，她跪坐在神社石阶前的青石板上，双手轻捧金色神乐铃，仰望随夜风纷飞的粉白夜樱。",
     "action": "跪坐于满月古树下的神社石阶前，双手轻捧神乐铃仰望飘落夜樱",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "stone shrine courtyard with ancient sacred tree under full moon and drifting cherry blossoms",
     "timeOfDay": "night",
     "lighting": "清澈满月银光穿过樱枝洒下斑驳影纹，两侧石灯笼透出温暖橘黄火光",

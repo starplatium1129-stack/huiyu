@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_log_cabin_fireplace_warmth",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2002,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_sao_log_cabin_fireplace_warmth",
     "characterId": "alice_sao",
@@ -12,7 +12,7 @@
     "outfitId": "silk_sanctuary_nightgown",
     "category": "私密温存",
     "description": "深夜的湖畔木屋里，她坐在厚实的羊毛地毯上双手抱膝，安静凝视着壁炉里跳动的橘红火苗与飞舞的火星。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "温馨湖畔木屋壁炉旁",
     "action": "坐在厚羊毛地毯上双手抱膝，安静凝视壁炉中跳动的火苗",
     "timeOfDay": "night",

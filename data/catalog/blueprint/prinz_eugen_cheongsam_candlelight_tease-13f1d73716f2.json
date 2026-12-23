@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_cheongsam_candlelight_tease",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2711,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "prinz_eugen_cheongsam_candlelight_tease",
     "characterId": "prinz_eugen",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "挂满红灯笼与雕花木屏的复古东方宴会雅间里，她斜倚在红木长榻边，轻执白玉酒杯侧首望向摇曳灯影。",
     "action": "慵懒斜倚红木软榻扶手，纤指轻转白玉酒杯，侧眸静静望向灯笼辉光与细烟",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "红灯笼高悬、雕花屏风环绕的复古宴会雅间",
     "timeOfDay": "night",
     "lighting": "红灯笼暖红与桌面烛光琥珀交映，雕花木格间透出深邃暗影层次",

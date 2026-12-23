@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3246,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "surtr_arknights_lingerie_whisper",
     "characterId": "surtr_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "黄昏余晖洒满的舰船甲板观景咖啡角，她侧坐在金属高脚凳上，单手握着小银勺轻舀玻璃杯中的香草冰淇淋，视线望向舷窗外熔金晚霞。",
     "outfitId": "obsidian_crimson_mesh_bralette",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

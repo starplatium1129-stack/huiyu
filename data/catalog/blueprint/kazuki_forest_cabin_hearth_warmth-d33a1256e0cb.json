@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_forest_cabin_hearth_warmth",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1168,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kazuki_forest_cabin_hearth_warmth",
     "title": "深山木屋的炉火温存",
@@ -66,7 +66,7 @@
       "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "animaCaption": "She huddles warmly on a heavy blanket beside the rustic wooden crate watching the crackling hearth. Weathered pine logs rise beneath sturdy overhead beams inside the remote mountain shelter. Stone masonry stacks upward on the right beside piled split logs and a crackling fire grate. Glowing amber sparks warm the broad timber floor along the bottom frame against cool evening darkness in a soothing vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "mossCharacterBox": [
       0.19,

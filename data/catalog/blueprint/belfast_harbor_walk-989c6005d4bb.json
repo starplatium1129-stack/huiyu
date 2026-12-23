@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_harbor_walk",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2071,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "belfast_harbor_walk",
     "title": "贝尔法斯特 · 午后码头的海风小憩",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "Leaning gracefully beside a cast-iron harbor bollard, she rests her hands lightly over coiled hemp mooring rope. Her calm sideward gaze follows distant seagulls wheeling over the sunlit bay beyond the frame. Above her stretches a bright blue afternoon sky brushed with airy white cirrus clouds. To her left gleam gentle harbor waters and wooden pilings above sun-baked granite quay stones along the bottom. Warm afternoon sunlight plays cleanly against cool maritime shadows with shallow depth of field.",
     "characterId": "belfast_azur",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

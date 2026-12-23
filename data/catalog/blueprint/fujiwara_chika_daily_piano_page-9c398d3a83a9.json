@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_piano_page",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2009,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fujiwara_chika_daily_piano_page",
     "title": "藤原千花 · 从这一小节重新来",
@@ -45,7 +45,7 @@
     "promptProse": "She sits sideways on the cushioned bench, pressing one hand lightly against the corner of an open sheet page while suspending her other hand above the keys, eyeing the notes intently. Above her, a warm plaster practice-room wall and tall paneled wooden molding receive slanted afternoon beams from side blinds. Along the mid-left edge, the glossy dark upright piano case displays a curved brass hinge beneath a carved wooden music rack, while the lower left exposes the polished keyboard fallboard. Across the bottom margin, the tufted dark bench cushion anchors her posture beside smooth hardwood floorboards. Warm amber afternoon light meets cool shaded timber tones from a vertical candid angle with shallow depth of field.",
     "animaCaption": "A serene vertical composition finds her seated sideways on a padded piano bench, steadying a turned sheet page with one hand while the other hovers over the ivory keys. She gazes intently down at the printed staff lines in afternoon light streaming from high blinds above. Along the left side, the glossy wooden piano frame descends toward the polished keybed, meeting the tufted cushion edge across the bottom. Golden sunlight balances cool timber shadows, photographed with a vertical candid angle and softly blurred background.",
     "camera": "竖构图琴房侧拍中近景，浅景深虚化远端木质护墙与百叶窗光影，突出垂直琴身与谱架层次",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "lighting": "soft music-room daylight",
     "location": "午后阳光洒落的钢琴练习室",
     "characterId": "fujiwara_chika",

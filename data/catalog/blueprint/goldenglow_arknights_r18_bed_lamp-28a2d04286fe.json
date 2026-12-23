@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_r18_bed_lamp",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 604,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "倚靠床头软枕坐于柔软床褥间，一臂轻环曲起的膝盖，另一手轻放在灯旁暖光中，目光柔和望向窗外夜色",
     "adult": false,
@@ -55,7 +55,7 @@
       "fine grain",
       "calm"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",

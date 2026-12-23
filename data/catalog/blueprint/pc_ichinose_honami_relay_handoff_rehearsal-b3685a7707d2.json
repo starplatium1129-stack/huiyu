@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ichinose_honami_relay_handoff_rehearsal",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3923,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_ichinose_honami_relay_handoff_rehearsal",
     "characterId": "ichinose_honami",
@@ -70,7 +70,7 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "mossCharacterBox": [
       0.16,
       0.46,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_island_seawall_summer_horizon_solitude",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2571,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shiroha_island_seawall_summer_horizon_solitude",
     "title": "鸣濑白羽 · 防波堤的盛夏碧海",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Sitting on the warm ledge of a long concrete breakwater, she looks away toward the shimmering horizon with palms resting on the stone. A woven canvas tote, a lemonade bottle, and a folded linen cloth sit beside her. Salt crust, faint splash stains, and rough concrete texture edge the seawall. Turquoise waves lap the left, weathered tetrapods line the right, and giant summer clouds fill the rear sky. Bright coastal sunlight illuminates sea spray in a serene low-angle candid wide shot.",
     "characterId": "naruse_shiroha",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

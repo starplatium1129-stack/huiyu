@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_studio_desk_kneeling_headpat",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2310,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "izumi_studio_desk_kneeling_headpat",
     "characterId": "hashima_izumi",
@@ -12,7 +12,7 @@
     "title": "波岛出海 · 工作室书桌旁的惬意小憩",
     "category": "现代日常",
     "description": "同人社团工作室明亮的书桌旁，画完稿件的出海整个人趴在你的膝盖上。被你伸手抚摸茶色双马尾时，少女舒服得眯起圆圆的双眼，像只小猫咪一样蹭着你的大腿。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "摆满数位板与草稿本的创意动画工作室",
     "action": "跪坐在画桌旁的软垫上微仰起脸，眯起双眼像小猫一样惬意放松",
     "timeOfDay": "afternoon",

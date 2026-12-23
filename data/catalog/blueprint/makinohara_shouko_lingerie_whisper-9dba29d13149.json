@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3200,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "makinohara_shouko_lingerie_whisper",
     "characterId": "makinohara_shouko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "初夏破晓的湘南海岸木造老屋，晨雾弥漫辽阔大海与远处岛影，她倚坐在敞开的木质阳台门边，轻拢被海风吹散的发丝，眼神温柔望向海平线。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_royal_academy_library",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 465,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "坐在高背木椅上怀抱厚重古籍，视线微微垂向敞开的魔法手抄本",
     "adult": false,
@@ -52,7 +52,7 @@
       "fantasy academy"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "library",
       "grand_hall",

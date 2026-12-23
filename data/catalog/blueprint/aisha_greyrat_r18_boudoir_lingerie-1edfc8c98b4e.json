@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_r18_boudoir_lingerie",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 491,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aisha_greyrat_r18_boudoir_lingerie",
     "title": "爱夏 · 闺房贵妃榻的酒红夜光",
@@ -16,7 +16,7 @@
     "mood": "柔美、静谧、充满古典宅邸夜深时的松弛氛围。",
     "camera": "竖构图低角度微侧拍，将深色贵妃榻曲线、墙面暗纹与暖黄烛台分层收纳",
     "category": "私密温存",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "adult_only",
       "boudoir",

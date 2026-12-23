@@ -1,19 +1,19 @@
 {
   "kind": "document",
   "id": "prompt-pinned-scenes",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 0,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:19:26.087186700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.437774100+00:00",
   "data": {
     "description": "定稿场景提示词字节基线 —— 由 scripts/maintenance/pin-scene-prompts.js 维护；改动须经真实出图自测后用 --capture 更新",
-    "pinnedAt": "2026-12-23T14:17:41",
+    "pinnedAt": "2026-12-23T14:46:06",
     "scenes": {
       "sc001": {
         "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, gold buttons, yellow bowtie, grey plaid pleated skirt, standing by window, hugging papers to chest, adjusting hair ribbon, blush, shy smile, looking at viewer, empty classroom, wooden desks foreground, open window, fluttering sheer curtain, sunset, golden hour, diagonal window light, cool chalkboard shadow, dust motes, three-quarter view, candid medium shot, shallow depth of field, blurred background, photo background",
         "negative": "",
         "animaCaption": "Hugging a neat stack of lecture sheets against her Himematsu blazer beside the open classroom window, she reaches up to straighten the pink ribbon on one silver twin tail with a shy blush as you enter. Low sunset light slices diagonally across the wooden desks, catching dust motes against cool chalkboard shadows in soft depth of field.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -26,7 +26,7 @@
         "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, yellow bowtie, grey plaid pleated skirt, black thighhighs, leather loafers, holding school bag, looking back, outstretched hand, gentle smile, blush, floating hair, cherry blossoms, falling petals, foreground petals, stone slope, sunlit sky, dappled sunlight, backlit hair, from below, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Pausing two steps ahead on the cherry-lined slope, she turns back with her school bag tucked behind her and extends one open hand toward you. Backlit spring sunlight turns the drifting petals and her fluttering silver hair translucent.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -39,7 +39,7 @@
         "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, yellow bowtie, grey plaid skirt, leaning against chain-link fence, hand on fence, windblown hair, looking at viewer, fond smile, slight blush, rooftop, wire fence foreground, orange sky, dramatic clouds, warm rim light, long shadows, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Resting one shoulder against the rooftop fence while the evening wind lifts her hair across her cheek, she tilts her head close and smiles as if sharing a secret only you may hear. Warm orange sunset light carves bright gold along the wire mesh and her silver strands.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -52,7 +52,7 @@
         "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, yellow bowtie, grey plaid skirt, tiptoeing, reaching up, hand on book spine, surprised, blush, looking at viewer, library, tall wooden bookshelves, bookshelf gap foreground, warm afternoon light, sunlit aisle, floating dust, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Caught on tiptoe while pulling a heavy volume from the upper shelf, she freezes with one hand on the book spine and glances through the narrow aisle gap in flustered surprise. Bright window light pours down the corridor between the tall oak bookcases.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -65,7 +65,7 @@
         "prompt": "1girl, solo, shiki_natsume, dark navy goldfish print yukata, crimson brocade obi, red hairpin, hair up in loose bun with long strands, holding candied apple, looking back over shoulder, subtle blush, gentle rare smile, golden eyes reflecting fireworks, shrine stone steps, bursting gold and red fireworks in night sky, warm lantern glow, backlit dark hair, from below, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Pausing on the shrine stone steps in a dark navy goldfish yukata with a crimson brocade obi, she turns back over her shoulder holding a glossy candied apple as fireworks bloom behind her. Golden sparks rim her pinned dark hair and warm her normally composed cheek.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -78,7 +78,7 @@
         "prompt": "1girl, solo, ayachi_nene, camel duffel coat, toggle buttons, red plaid cashmere scarf, white knit beret, white knit gloves, holding gift box, red ribbon, offering gift, shy smile, blush, frost breath, snowing, snowflakes in hair, night street, christmas tree, warm string lights, glowing bokeh foreground, cold night air, warm key light, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Bundled in a camel duffel coat and red plaid scarf with snowflakes melting on her white beret, she holds a ribbon-tied handmade gift box forward in both gloved hands. Warm amber string lights glow across her cheeks against the crisp indigo snowfall.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -91,7 +91,7 @@
         "prompt": "1girl, solo, ayachi_nene, translucent frosted raincoat, pale pink knit vest, white collared blouse, grey pleated mini skirt, holding clear umbrella, rain droplets on umbrella, reaching out, touching viewer hand, wet hair strands, blush, gentle determined expression, looking at viewer, rainy evening street, wet stone pavement, warm storefront reflections, cool blue ambient rain, umbrella edge foreground, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Tilting her rain-beaded clear umbrella over your shoulder while wearing a frosted translucent raincoat, she reaches out to catch your sleeve with quiet resolve. Cool blue rainlight frames her face as warm shopfront reflections shimmer on the wet pavement behind her.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -104,7 +104,7 @@
         "prompt": "1girl, solo, ayachi_nene, oatmeal tweed cropped jacket, ruffled white blouse, burgundy high-waist pleated culottes, brown ankle boots, crouching, holding ginkgo leaf, offering leaf to viewer, bright smile, slight blush, falling yellow leaves, ginkgo trees, leaf carpet, foreground leaves, low angle, wide angle, golden autumn sunlight, crisp shadows, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Crouching amid a carpet of golden ginkgo leaves in a tweed cropped jacket and burgundy culottes, she holds a pristine fan-shaped leaf up toward your lens with a delighted smile. Low autumn sunlight makes the drifting foliage glow like stained glass overhead.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -117,7 +117,7 @@
         "prompt": "1girl, solo, ayachi_nene, cream chunky knit off-shoulder sweater, caramel corduroy pinafore dress, wool beret, paint smudge on cheek, holding paintbrush, palette, leaning beside wooden easel, head tilt, amused blush, looking at viewer, art studio, easel foreground, canvas, skylight sunlight, warm dust particles, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Peeking past the edge of a wooden easel with a dab of lilac paint on her cheek, she holds a wet brush aloft and tilts her head in flustered amusement. Tall studio skylights cast crisp warm sunlight across her chunky cream knit sweater and caramel corduroy straps.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -130,7 +130,7 @@
         "prompt": "1girl, solo, ayachi_nene, taisho roman, lavender camellia print kimono top, deep purple hakama, ribbon hair ornament, lace-up brown boots, sitting by train window, open vintage book on lap, finger tapping glass, turning head, gentle smile, looking at viewer, vintage wooden tram interior, green velvet bench, sparkling ocean outside window, sunlit window mullions, warm wood reflections, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Seated on the green velvet bench of a coastal wooden tram in a lavender camellia kimono and deep purple hakama, she rests an open book on her lap while tapping the window glass to show you the sparkling sea. Bright ocean reflections ripple across the lacquered wood and her silver hair.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -143,7 +143,7 @@
         "prompt": "1girl, solo, shiki_natsume, oatmeal chunky knit long cardigan, white collared shirt, charcoal checkered midi skirt, black tights, sitting at wooden lecture desk, sliding annotated notebook across desk without looking up, holding fountain pen, faint blush on ear, composed expression, university lecture hall, tiered wooden desks, tall side windows, angled morning sunlight beam, dust motes, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Without glancing up from her fountain pen, she slides her neatly annotated notebook across the lecture desk toward your seat. Crisp morning sunlight from the tall hall windows catches her reddening ear and the bright pages between you.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -156,7 +156,7 @@
         "prompt": "1girl, solo, shiki_natsume, misty blue striped french drawstring shirt dress, thin silver-rimmed glasses, woven tote bag on shoulder, holding out open palm catching cherry blossom petal, sidelong amused glance at viewer, faint teasing smirk, riverside cherry blossom walkway, blurred sakura branch foreground, drifting pink petals, clear spring afternoon light, dappled petal shadows, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Holding out one open palm to catch a drifting cherry petal while wearing a misty-blue striped shirt dress and thin silver glasses, she shoots you an amused sidelong glance. Blurred sakura branches frame the foreground as crisp spring sunlight scatters soft shadows across her dark hair.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -169,7 +169,7 @@
         "prompt": "1girl, solo, ayachi_nene, cream wisteria print yukata, pale pink sheer obi sash, hair flower, crouching beside goldfish tank, holding plastic bag with goldfish, sparkling eyes, happy smile, water ripples, splashing water, wooden festival stall, glowing paper lanterns, lantern reflections on water, summer night festival, low angle, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Crouching beside the lantern-lit goldfish pool in her cream wisteria yukata, she lifts a clear water bag holding a bright red goldfish toward you with sparkling eyes. Warm orange lantern light ripples across the water surface and lights her smiling face from below.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -182,7 +182,7 @@
         "prompt": "1girl, solo, ayachi_nene, open white lab coat, dark grey tailored vest, black necktie, white dress shirt, rolled sleeves, thin gold-rimmed glasses, holding film negative with tweezers, inspecting film, focused serious expression, photo darkroom, hanging wet film strips foreground, chemical trays, red safelight, dramatic red rim lighting, deep shadows, side angle, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Seen through a row of wet film negatives hanging in the foreground, she lifts a freshly developed strip with metal tweezers to study it behind thin gold-rimmed glasses. The lone crimson darkroom safelight carves sharp red highlights along her lab coat, vest, and focused gaze.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -195,7 +195,7 @@
         "prompt": "1girl, solo, smoky purple strapless satin evening gown, high side slit, silver choker necklace, long satin opera gloves, black garter strap on thigh, leaning against marble pillar, lifting dress slit slightly, slipping micro memory chip from thigh strap, glancing sideways at viewer, composed slight blush, stone balcony, rain outside, warm ballroom chandelier light from left, cool blue rainlight from right, pillar foreground, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Leaning against a marble colonnade between the glowing ballroom and the rainy balcony, she lifts the high slit of her smoky purple satin gown to slide a micro-chip from her thigh garter toward you. Warm chandelier gold and cool blue rainlight split cleanly across her bare shoulder and satin gloves.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -210,7 +210,7 @@
         "prompt": "1girl, solo, charcoal double-breasted belted trench coat, fitted burgundy turtleneck sweater, black mini skirt, leather thigh holster, black thighhighs, lace-up combat boots, half-kneeling behind wooden crate, racking silver handgun slide, coat parting over thigh, glancing back at viewer, tense blush, parted lips, dark safehouse, louvered blinds, narrow blue streetlamp beam, crate foreground, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Half-kneeling behind a supply crate as her charcoal trench coat parts over her leather thigh holster, she racks the slide of a silver pistol and shoots a sharp glance back to keep you in cover. Thin slits of blue streetlamp light slice across the dark safehouse blinds and glint off the steel barrel.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -225,7 +225,7 @@
         "prompt": "1girl, solo, shiki_natsume, dark olive cropped utility jacket, black ribbed tank top, high-waist straight blue jeans, standing under convenience store awning, offering warm canned coffee toward viewer, holding second coffee can in other hand, calm deadpan gaze with faint blush, raindrops falling off eaves foreground, softly blurred warm convenience store glass behind, cool overhead fluorescent light, wet asphalt reflections, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "text, watermark, holding shoes",
         "animaCaption": "Sheltering under the dripping awning in her dark olive utility jacket, she extends a hot canned coffee toward you while cradling a second tin in her other hand. Overhead awning light outlines her dark hair against the glistening night street.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -238,7 +238,7 @@
         "prompt": "1girl, solo, navy white-striped cropped track jacket, half-unzipped jacket, white fitted athletic tank top, cleavage, navy gym shorts, bare thighs, sitting on stacked gym mats, pulling stuck zipper at collarbone, flushed face, sweat on neck, embarrassed eyes looking up at viewer, gym storage room, vaulting box, slanted golden sunset shaft from high window, floating dust motes, from above, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Sitting atop stacked landing mats with her track jacket zipper snagged just below her collarbone, she pulls awkwardly at the tab and looks up with a crimson blush. A slanted beam of late-afternoon sun cuts across the dusty storage room and warms her damp neck.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -253,7 +253,7 @@
         "prompt": "1girl, solo, lavender french lace bustier corset, sheer lilac chiffon cover-up slipping off shoulders, black garter straps, black thighhighs, standing in fitting room, holding back dark green velvet curtain, looking back over shoulder, bare back reflected in mirror, heavy blush, shy parted lips, vanity mirror, warm vertical mirror bulbs, curtain foreground, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "duplicate body, extra reflection",
         "animaCaption": "Peeking back past the parted dark-green velvet fitting curtain with her sheer lilac wrap slipping off one shoulder, she asks for help with the tiny rear clasps of her lavender lace corset. Warm vertical mirror lights softly illuminate her flushed cheeks and bare back in the glass.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -268,7 +268,7 @@
         "prompt": "1girl, solo, damp pale pink bath yukata slipping off shoulder, bare shoulders, collarbone, cleavage, hair pinned up loosely with pink ribbon, wet silver strands on neck, water droplets on skin, leaning on wet dark stone rim, reaching hand toward viewer cheek, warm rosy flush, steamy eyes, outdoor hot spring, rising thick steam, falling snow, bamboo fence, warm stone lantern light, cool snowy blue night, close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Resting her forearms on the wet dark stone rim as her damp pale-pink robe slips off one shoulder, she reaches through the curling steam to brush snow from your cheek. Warm orange lantern light gleams on the water droplets across her flushed collarbone while cold snowflakes drift down behind the bamboo.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -283,7 +283,7 @@
         "prompt": "1girl, solo, oversized pale blue striped men's dress shirt, buttoned crookedly, soaked wet shirt clinging to body, translucent wet fabric, faint white lace bra visible, bare legs, barefoot on wet wooden floor, drenched hair dripping water, clutching shirt hem defensively, heavy blush, flustered eyes, narrow apartment entryway, closed door with wet umbrella, puddles on floor, warm overhead entryway bulb, cool blue storm light from frosted transom, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Standing barefoot on the rain-spotted entryway floor in a borrowed pale-blue striped shirt buttoned crookedly and soaked nearly translucent, she clutches the damp hem defensively in scarlet embarrassment. Warm hallway bulb light glistens off her dripping hair against the cool blue glare of the storm outside the frosted glass.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -298,7 +298,7 @@
         "prompt": "1girl, solo, dusty blue floral square-neck tea dress, one puff sleeve slipped gently off bare shoulder, pearl necklace, cleavage, standing beside wooden greenhouse potting bench, one hand resting lightly on wooden bench, other hand cradling blooming white hydrangea stem, surprised shy blush, parted lips, looking at viewer, sunlit glass conservatory, lush white hydrangeas foreground, hanging ferns, dappled greenhouse sunlight, dutch angle, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Resting one hand lightly on the wooden potting bench while cradling a white hydrangea stem with the other, she pauses with one puff sleeve slipped off her sun-warmed shoulder in flustered surprise. Dappled greenhouse sunlight filters through hanging ferns across her flushed cheeks.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -313,7 +313,7 @@
         "prompt": "1girl, solo, ayachi_nene, pale yellow linen sundress, white crochet bolero, white ankle socks, cream flat shoes, one hand against curved glass, turning back, laughing, sparkling eyes, underwater aquarium tunnel, giant whale shark overhead, schools of silver fish, glowing blue water, caustic light patterns on dress and floor, wide angle, from below, full body, photo background, shallow depth of field, blurred background",
         "negative": "fish outside tank",
         "animaCaption": "With one palm pressed lightly against the curved acrylic wall as a massive whale shark glides overhead, she spins back toward you laughing in pure wonder. Shimmering aqua water caustics ripple across her pale yellow sundress and the dark walkway.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -326,7 +326,7 @@
         "prompt": "1girl, solo, oversized cream cable-knit sweater slipping off one shoulder, bare collarbone, caramel corduroy shorts, white knit over-knee socks, sitting at kotatsu, chin resting on hands, leaning across low table, lifting edge of quilted kotatsu blanket with bare-toed socked foot, coy shy blush, looking at viewer, warm table lamp, dim television blue glow, tangerines and tea mug on table, cozy night living room, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Resting her chin on her palms across the low kotatsu while her oversized cream knit slips off one shoulder, she glances up with a coy blush as the quilt edge shifts around her socked toes. Warm lamp light and faint blue television glow mingle across the tangerines and tea mugs between you.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -341,7 +341,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, burgundy turtleneck sweater, sweater lift, bare breasts, nipples, bare belly, bottomless, no panties, pussy, leather thigh holster, black thighhighs, discarded charcoal trench coat, lying on wool rug, knees bent, legs parted, reaching towards viewer, heavy blush, parted lips, glistening teary eyes, looking at viewer, glowing fireplace light, warm orange highlights, cool blue shadows, dark safehouse, from above, dutch angle, cowboy shot, shallow depth of field, photo background, blurred background",
         "negative": "",
         "animaCaption": "Reclining on the thick wool rug beside her discarded charcoal trench coat with her burgundy turtleneck bunched above her bare breasts and her leather thigh holster still buckled over black thighhighs, she parts her bent knees and reaches up toward you with heavily flushed cheeks and glistening violet eyes. Low fireplace embers cast warm orange highlights across her skin against the cool blue safehouse shadows.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -355,7 +355,7 @@
         "prompt": "2girls, vintage banquet parlor, warm candelabra glow, velvet sofa, medium shot, photo background, shallow depth of field, (ayachi_nene, ayachi_nene_on_left, silver white hair, low twintails, purple eyes, ahoge, pink ribbons, pearl white chiffon off-shoulder evening gown, pink satin waist sash, holding small floral bouquet, shy radiant smile, looking at viewer) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, champagne and black satin evening gown, leaning gently toward left, slender fingers straightening Nene's hair ornament, fond quiet smile)",
         "negative": "",
         "animaCaption": "Seated left in a pearl-white chiffon evening gown holding a small bouquet, Ayachi Nene smiles shyly toward you while Shiki Natsume on the right in champagne-and-black satin leans across to straighten Nene's hair ornament. Warm candelabra flames gild both dresses against the quiet vintage parlor.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -368,7 +368,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, nude, wet skin, glistening water droplets, pink hair ribbon remaining in damp silver hair, standing in warm tiled bathroom, hands resting lightly on ceramic wall tiles, arched bare back, ass, looking back over bare shoulder at viewer, heavy blush, parted lips, misty purple eyes, warm overhead bathroom light, rising bath steam, from behind, three quarter back view, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "mirror, reflection, glass, pressed against glass, 2girls, multiple girls",
         "animaCaption": "Standing barefoot in the steamy tiled bathroom with both palms resting lightly against the warm ceramic wall, she looks back over her glistening wet shoulder with parted lips and a deep blush. Soft overhead bath light traces her arched bare back through curling steam.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -381,7 +381,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, unlaced gothic black purple dress pushed down to waist, velvet choker, black lace wrist cuffs, black lace thighhighs, bare breasts, nipples, skirt gathered open, no panties, pussy, kneeling on crimson velvet canopy bed, sheer black bed curtains foreground, one hand holding lace ribbon at throat, head tilted back slightly, heavy blush, dreamy teary gaze, stained glass window, silver moonlight shaft, warm tall candelabra glow, gothic bedroom, from below, medium full shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Kneeling amid crimson velvet sheets behind parted sheer black bed curtains, her unlaced gothic gown falls below her bare breasts while her velvet choker and lace thighhighs remain intact. Cool moonlight through the stained glass and warm candle flames weave across her flushed skin.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -394,7 +394,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, nude, silver hair pinned up with wisteria hairpin, wet strands on neck, sitting waist-deep on submerged stone step in clear hot spring water, bare breasts glistening with droplets, nipples, translucent water ripples, one hand resting on wet dark stone rim, other hand resting lightly on collarbone, warm rosy flush, shy loving smile, looking up at viewer, thick steam, falling snow, warm wooden lantern glow, snowy rocks, from above, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "2girls, multiple girls, extra head, duplicate",
         "animaCaption": "Seated waist-deep on the submerged stone step of the clear snowy hot spring with her damp silver hair pinned up by a wisteria ornament, she rests one hand on the mossy rock edge and looks up through rising steam with a tender blush. Warm lantern light sparkles across droplets on her bare chest.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -407,7 +407,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, pearl white silk slip dress, straps slipped off arms, top pulled down baring breasts, nipples, silk hem hiked up to waist, no panties, pussy, delicate pearl anklet, barefoot, sitting against wood-paneled train window, knees drawn up and slightly parted, one hand bracing on window ledge, heavy blush, shy breathless look at viewer, sleeper train cabin, navy plush berth, streaked golden city lights blurring past window, warm brass sconce light, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Leaning against the sleeper cabin window with her pearl-white silk slip slipped below her breasts and bunched high at her waist, she braces one hand on the wooden ledge as city lights streak past in the dark. A small brass sconce casts warm amber glow across her flushed skin and navy velvet berth.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -420,7 +420,7 @@
         "prompt": "1girl, solo, shiki_natsume, dusty rose loose mohair knit sweater, dark grey cotton shorts, over-knee home socks, standing inside half-open apartment doorway, holding small strawberry shortcake on porcelain plate with lit birthday candle, looking slightly away with crimson blush, quiet tender smile, wooden door frame foreground, warm candle glow lighting face and amber eyes, cozy dimmed hallway, pov, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Standing just inside the half-open apartment doorway in a soft dusty-rose mohair sweater, she holds a strawberry shortcake with a single flickering birthday candle while looking half away in flustered sincerity. Warm candle glow illuminates her golden eyes and the mole beneath her eye.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -433,7 +433,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, naked apron, floral linen apron loosely tied, untied side straps, bare shoulders, sideboob, exposed bare breasts from loose bib, nipples, no underwear, pussy visible between parted thighs, barefoot, sitting on edge of marble baking counter, hands gripping counter edge, flour dusting on table, bowl of fresh strawberries beside her, heavy blush, shy tearful gaze at viewer, dark quiet kitchen, focused warm pendant lamp overhead, dramatic spotlight shadows, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Seated barefoot on the edge of the flour-dusted marble baking counter wearing only a loosely tied floral linen apron that gapes open at the sides, she grips the cool stone beside a bowl of strawberries with a deep blush. A single warm pendant lamp overhead turns the dark kitchen into an intimate spotlight.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -446,7 +446,7 @@
         "prompt": "1girl, solo, shiki_natsume, black dress shirt, rolled-up sleeves, brown canvas apron, barista apron, leather wristwatch, holding bamboo paddle, stirring siphon coffee, looking down, focused expression, calm, glass siphon coffee brewer, glowing burner flame, rising steam, dark wooden counter, warm pendant lamp, brass espresso tools, dim cafe interior, medium shot, shallow depth of field, blurred background, photo background",
         "negative": "",
         "animaCaption": "With her black dress shirt sleeves rolled neatly above her wrists under a vintage dark brown canvas barista apron, she gently stirs the upper chamber of a glass siphon brewer with a bamboo paddle in tranquil focus. Warm pendant light and the glowing burner flame glint off the glass, rising steam, and her lowered golden eyes.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -459,7 +459,7 @@
         "prompt": "1girl, solo, shiki_natsume, ivory fitted cashmere turtleneck sweater, black high-waist front-slit maxi skirt, thin leather belt, pointed black low-heel pumps, one hand in skirt pocket, holding exhibition pamphlet in other hand, turning head calmly toward viewer, subtle poised smile, minimalist modern art gallery, tall white walls, large abstract oil canvas, focused ceiling track spotlights, glossy concrete floor reflections, negative space, full body, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Standing amid the serene negative space of a minimalist white gallery in an ivory cashmere turtleneck and black high-waist maxi skirt, she holds an exhibition pamphlet and turns calmly to share a dry remark. Overhead track spotlights cast crisp sculptural pools of light across the polished concrete floor.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -472,7 +472,7 @@
         "prompt": "1girl, solo, shiki_natsume, misty blue striped french shirt dress, thin silver-rimmed glasses, wearing one wireless earbud, reaching hand to offer second earbud toward viewer, looking slightly out window with faint shy blush, commuter train seat, wide train window, blazing golden sunset over sparkling ocean outside, hanging hand straps, strong amber window backlighting, warm orange rim light on hair and cheek, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Reaching calmly toward you to offer the second earbud while looking out at the sunset sea, she hides a quiet blush behind her silver-rimmed glasses. Intense golden-hour glare from the coastal window rims her black hair and fills the empty commuter car with amber light.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -485,7 +485,7 @@
         "prompt": "1girl, solo, shiki_natsume, matte black high-collar double-breasted belted cropped trench coat, metallic cufflinks, leather thigh holster, over-knee black boots, half-crouching beside metallic venetian blinds, two fingers parting blind slats to peer outside, other hand raised in hush gesture toward viewer, sharp alert golden eyes, dark safehouse interior, tactical map and glowing green encrypted terminal foreground, crisp cyan and neon red rainlight stripes across face and coat, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Parting two slats of the metal venetian blinds to watch the rain-slicked street below, she holds one hand back in a calm hush gesture toward you. Sharp stripes of cyan neon light from outside slice across her matte-black trench coat while the encrypted desk terminal casts a faint green glint onto her cheek.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -498,7 +498,7 @@
         "prompt": "1girl, solo, deep wine red backless velvet evening gown, high side slit, long black velvet opera gloves, pearl drop earrings, hair swept up loosely revealing bare back and nape, seated sideways on bar stool, gloved hand sliding folded micro-note beneath amber whiskey glass toward viewer, turning back over bare shoulder, cool alluring gaze, faint smirk, crystal whiskey glass foreground, dim vintage jazz lounge, warm amber bar backlight, cool blue city skyline windows, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Seated sideways at the dim jazz bar in a deep wine-red backless velvet gown and black opera gloves, she slides a folded secret note beneath a crystal whiskey glass while glancing back over her bare shoulder. Warm amber bar glow outlines her velvet curve and pearl earrings against the blue night skyline.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -513,7 +513,7 @@
         "prompt": "1girl, solo, fitted charcoal tailored waistcoat, unbuttoned wine-red silk dress shirt showing cleavage, loosened dark necktie, black high-waist slit pencil skirt, black sheer pantyhose, leaning closely over desk edge toward viewer, one hand gripping own loosened tie, other palm braced on desk beside viewer, sharp dominant gaze with subtle crimson blush, parted lips, dark tactical office, brass banker lamp casting warm side pool, crisp venetian blind shadows across wall, pov, from below, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Leaning close over the office desk in a fitted charcoal waistcoat and half-unbuttoned wine silk shirt, she tugs her own loosened necktie while pinning you with a sharp, slightly flushed gaze from above. A brass banker lamp casts dramatic warm side light across her collar and dark blind shadows behind her.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -528,7 +528,7 @@
         "prompt": "1girl, solo, fitted matte black cropped leather jacket half-unzipped, black low-cut turtleneck showing collarbone and hint of cleavage, fingerless leather gloves, rain-damp black hair strands on cheek, sitting angled in dark leather car backseat, both hands cleanly unrolling white medical gauze bandage on lap, intense worried golden eyes looking sideways at viewer, flushed cheeks, dark leather sedan interior, rain-streaked car side window with cool blue city night lights outside, warm dim car dome light, full bleed composition, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "letterboxed, white border, black border, pillarboxed, frame, car exterior",
         "animaCaption": "Seated angled in the rain-pounded sedan backseat in her half-unzipped matte black leather jacket, she unrolls a clean white gauze bandage across her lap while glancing sideways at you in disguised worry. Cool blue rainy city lights through the side window contrast with the warm car dome lamp.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -543,7 +543,7 @@
         "prompt": "1girl, solo, deep charcoal matte sleeveless high-neck tactical bodysuit, front zipper pulled down slightly showing cleavage, unbuckled shoulder harness strap slipping off arm, black tactical gloves, earpiece in ear, back pressed against glass curtain wall, one hand tapping earpiece while other eases chest zipper, sweat sheen on shoulder, cool sharp gaze at viewer, dark server room, glowing blue server LEDs foreground, sprawling neon metropolis far below window, dutch angle, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Pressed flat against the high-rise glass wall in a matte charcoal sleeveless tactical bodysuit with one harness strap unbuckled, she taps her earpiece while easing the front zipper for air. Cold blue server LEDs and the neon city grid far below sculpt crisp highlights along her damp shoulder.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -558,7 +558,7 @@
         "prompt": "1girl, solo, matte black criss-cross wrap bikini, side-tie bottoms, sheer white linen cover-up shirt draped off wet shoulders, wet black hair slicked back from collarbone, water droplets glistening on cleavage and flat midriff, arms resting on tiled pool edge leaning toward viewer, teasing half-lidded golden gaze, slight blush, glowing turquoise underwater pool lights casting caustics upward onto skin, dark night resort terrace, warm distant deck lantern, from above, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Resting her forearms along the wet pool tiles with a sheer white linen cover-up slipping off her glistening shoulders over her black wrap bikini, she gazes up through half-lidded golden eyes. Glowing turquoise underwater lights send shimmering ripples across her wet skin and collarbone.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -573,7 +573,7 @@
         "prompt": "1girl, solo, black sleeveless turtleneck backless sweater, virgin killer sweater, sideboob, completely bare back, thin black ribbon choker, black hair swept forward over one shoulder to bare spine, sitting sideways on low leather ottoman, turning head back toward viewer, heavy blush contrasting cool gaze, parted lips, crackling fireplace hearth right foreground, rich orange firelight sculpting bare back and hip curve, deep dark cabin shadows, side back angle, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Sweeping her long black hair forward over one shoulder so the bare spine of her sleeveless black backless knit catches the firelight, she turns back from the low leather ottoman with a crimson blush. Warm orange embers from the hearth sculpt her silhouette against the deep winter cabin dark.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -588,7 +588,7 @@
         "prompt": "1girl, solo, natsume_official_qipao, red gold floral brocade china dress, top frog buttons unfastened showing collarbone and cleavage, high side slit parted wide across crossed thighs, black thighhighs, red heels, double buns loosened slightly, reclining lazily on deep burgundy velvet booth, holding folded wooden fan lifting lightly toward viewer chin, flushed tipsy cheeks, half-lidded teasing amber eyes, half-full wine glass on low lacquered table foreground, crimson wall sconce glow, dutch angle, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Reclining across the velvet booth with the top frog buttons of her red-and-gold qipao undone and the high slit falling open along her black thighhighs, she lifts a folded wooden fan gently toward your chin with a tipsy, teasing gaze. Warm crimson sconce light gleams on the silk brocade and the wine glass on the table between you.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -603,7 +603,7 @@
         "prompt": "1girl, solo, dark navy goldfish yukata worn loosely, wide collar slipping off one bare shoulder revealing collarbone and cleavage, loose red obi, damp black hair falling down bare shoulder, bare legs extending from parted hem, barefoot, sitting sideways on wooden corridor floor leaning back on one hand, holding small ceramic sake cup in other hand, rosy tipsy flush, soft lingering gaze at viewer, misty autumn rain outside wooden railing, warm shoji paper lantern light from left, cool blue rain mist on right, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Leaning back on one palm along the rainy inn veranda with her loose navy yukata slipping off one bare shoulder and parting over her legs, she holds a tiny porcelain cup and looks over with a warm tipsy blush. Soft paper-lantern light gilds her shoulder against the misty blue autumn rain outside.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -618,7 +618,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, unbuttoned charcoal tailored waistcoat and wine-red silk shirt pushed wide open off shoulders, bare breasts, nipples, loosened dark necktie dangling between breasts, black pencil skirt hiked up to waist, no panties, pussy, black garter belt, black thighhighs, straddling wooden chair facing viewer, leaning forward gripping chair backrest, flushed cheeks, dominant sensual half-smile, golden eyes locked onto viewer, dark concrete safehouse room, single bare metal desk lamp casting stark warm spotlight, deep chiaroscuro shadows, pov, from below, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Straddling the dark wooden chair with her waistcoat and wine silk shirt pushed off her bare breasts and her loosened necktie resting between them, she grips the backrest and looks down at you with a flushed, commanding smile. A lone metal desk lamp carves dramatic warm highlights out of the pitch-dark safehouse.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -631,7 +631,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, matte black cropped leather jacket fully unzipped and pushed open, bare breasts, nipples, flat belly, bottomless, no panties, pussy, leather thigh holster buckled over black thighhighs, reclining back across dark leather car backseat, knees bent and parted, one hand resting on leather seat cushion, other hand holding jacket lapel, heavy blush, parted lips, breathless misty golden eyes looking at viewer, warm interior dome light overhead, rain-beaded side window glowing with cyan and red garage neon, full bleed composition, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "letterboxed, black border, vignette, pillarboxed, frame",
         "animaCaption": "Reclining across the dark leather backseat with her cropped black leather jacket wide open over her bare chest and her leather thigh holster still buckled above her black stockings, she meets your eyes in breathless abandon. Warm overhead dome light and neon rain reflections fill the frame across the damp leather.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -644,7 +644,7 @@
         "prompt": "1girl, solo, ayachi_nene, dusty blue floral square-neck tea dress, puff sleeves, pearl pendant necklace, white mary janes, standing on stone steps, leaning up, tugging viewer sleeve, closed-mouth shy smile, blush, looking up at viewer, swirling cherry blossom petals, mossy stone stairs, spring wind, soft daylight, from above, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Pausing one step below you on the mossy stone staircase, she lightly tugs the edge of your sleeve and looks up through swirling cherry blossoms with a shy blush. Gentle spring daylight softens the puff sleeves of her dusty blue tea dress.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -657,7 +657,7 @@
         "prompt": "1girl, solo, shiki_natsume, ivory fitted cashmere turtleneck sweater, black high-waist skirt, sitting in dark cinema velvet seat, eyes fixed toward off-screen movie screen, pinky finger quietly hooking viewer hand on shared armrest, subtle rose blush, calm profile, dimmed movie theater, rows of crimson plush seats, cool silver-blue projector beam and screen glow illuminating her face and hair, deep theater shadows, side angle, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Keeping her gaze coolly trained on the rolling end credits in the dark cinema, she quietly hooks her pinky around yours on the shared velvet armrest. Cool silver-blue screen light washes gently across her ivory turtleneck and softly flushed profile.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -670,7 +670,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, naked apron, dark brown canvas barista apron loosely draped with neck strap unhooked on one side, exposed bare breasts, nipples, bare shoulders, no underwear, pussy visible between parted thighs, black thighhighs, two red hairclips, sitting perched on polished marble coffee counter, hands resting back on cool marble, black shirt discarded on bar stool beside her, heavy crimson blush, shy averted-then-returning golden eyes, dark closed cafe, focused warm brass pendant lamp overhead, dramatic spotlight glow, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Seated atop the cool marble Café Stella counter wearing only her unfastened brown canvas barista apron and black thighhighs, she braces both hands behind her with a crimson blush. A single warm brass pendant lamp turns her silhouette into an intimate spotlight against the darkened shelves.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -683,7 +683,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, deep wine-red velvet evening gown unzipped and slipped down to waist, bare breasts, nipples, velvet dress slit hiked high exposing bare hips and pussy, no panties, long black velvet opera gloves, black thighhighs, pearl drop earrings, reclining back into tufted burgundy velvet booth, one gloved hand gripping velvet skirt hem while other rests near throat, flushed tipsy face, half-lidded heated amber eyes, crystal wine glass foreground, warm crimson sconce lighting, velvet sheen, dutch angle, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Sinking back into the tufted velvet booth with her wine-red gown slipped below her bare breasts and its high slit gathered up by one black-gloved hand, she holds your gaze with heated, tipsy amber eyes. Warm crimson sconce light glows across the velvet folds and pearl earrings.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -696,7 +696,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, nude, wet black hair clinging to collarbone and bare breasts, glistening water droplets on skin, nipples, sitting waist-deep in clear steaming hinoki wooden bath, translucent water revealing parted thighs and pussy below gentle ripples, leaning back against dark wet cedar wall, arms resting along wooden tub rim, rosy steam flush, shy parted lips, golden eyes looking up at viewer, thick rising bath steam, warm amber wooden wall lantern, wooden lattice window showing cool blue rainy night, from above, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Leaning back against the damp cedar wall inside the steaming hinoki bath with wet black hair clinging across her glistening bare chest, she rests her arms along the tub rim and looks up through the mist with a warm blush. Amber wooden wall light clashes softly with the blue rainy night outside the lattice window.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -709,7 +709,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, nude, two red hairclips, silver bracelet, standing barefoot, beside floor-to-ceiling window, three-quarter view, looking at viewer, bare breasts, nipples, navel, pussy, discarded midnight-blue silk robe, pooled at feet, calm tender smile, subtle blush, glistening golden eyes, luxury hotel suite, rain-streaked window, blurred city lights, night rain, silver rim lighting, warm bedside lamp light, full body, shallow depth of field, photo background, blurred background",
         "negative": "cropped feet, day",
         "animaCaption": "Standing barefoot beside the rain-streaked floor-to-ceiling hotel window with her midnight-blue silk robe pooled around her ankles, she turns three-quarters toward you with a calm, deeply affectionate smile. Cool silver city rainlight sculpts her nude silhouette while a warm bedside lamp softly illuminates her face.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -723,7 +723,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, natsume_maid_uniform, white lace maid headdress, dark grey maid dress bodice unbuttoned and pushed down to waist, bare breasts, nipples, white ruffled apron and dark skirt lifted at hips, bottomless, no panties, pussy, white kneehigh socks, sitting on edge of wooden backstage vanity desk beside glowing mirror bulbs, hands gripping desk edge, heavy crimson blush, parted lips, looking at viewer, warm incandescent vanity bulb light, backstage dressing room, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "mirror reflection, duplicate body, 2girls",
         "animaCaption": "Seated on the edge of the backstage vanity desk beside glowing tungsten bulbs with her maid bodice pushed to her waist and her ruffled apron gathered high, she grips the wood edge and meets your eyes in crimson embarrassment. Warm dressing-room light illuminates her lace headdress, bare chest, and white knee-high socks.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -736,7 +736,7 @@
         "prompt": "2girls, cozy wooden cafe booth, sunlit window, strawberry parfait, porcelain teapot, warm afternoon window light, medium shot, shallow depth of field, blurred background, photo background, (ayachi_nene, ayachi_nene_on_left, silver white hair, low twintails, purple eyes, ahoge, navy school blazer, yellow bowtie, grey plaid skirt, sitting at booth, holding parfait spoon, delighted sparkling smile) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, white collared shirt, purple ribbon, brown suspender skirt, standing beside table, leaning forward, pouring tea, steaming teacup, calm amused smile)",
         "negative": "",
         "animaCaption": "Seated by the sunlit café window on the left in her Himematsu blazer, Ayachi Nene lifts a spoon over a tall strawberry parfait with a delighted smile as Shiki Natsume on the right in her brown suspender café uniform leans forward to set down a steaming cup of black tea. Crisp spring afternoon window light warms the wooden table, porcelain, and blurred café interior.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -749,7 +749,7 @@
         "prompt": "2girls, seaside overlook railing, glowing golden sunset over ocean, windblown hair, shared wired earphones connecting them, warm orange backlighting, cowboy shot, photo background, shallow depth of field, (ayachi_nene, ayachi_nene_on_left, silver white hair, low twintails, purple eyes, ahoge, cream chunky knit sweater, caramel corduroy pinafore dress, leaning elbows on metal railing, wearing left earphone, gentle relaxed smile turning slightly right) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, dark olive cropped utility jacket, black top, jeans, leaning shoulder against railing, wearing right earphone, calm soft smile looking toward viewer)",
         "negative": "",
         "animaCaption": "Leaning side by side along the coastal overlook railing linked by a single pair of wired earphones, Ayachi Nene on the left in a cream knit pinafore smiles softly while Shiki Natsume on the right in a dark olive utility jacket gazes calmly toward you. Blazing sunset gold over the bay rims their windblown hair.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -762,7 +762,7 @@
         "prompt": "2girls, dark safehouse corridor, louvered blinds casting cyan rainlight stripes, dim red emergency light, dramatic split lighting, dutch angle, cowboy shot, photo background, shallow depth of field, (ayachi_nene, ayachi_nene_on_left, silver white hair, purple eyes, ahoge, charcoal belted trench coat open over burgundy turtleneck, leather thigh holster, black thighhighs, holding silver handgun ready near left window blinds, tense focused glance over shoulder) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, matte black high-collar belted trench coat with collar open slightly, leather gloves, pressing ear near right metal door with hand on suppressed pistol, sharp cool gaze)",
         "negative": "",
         "animaCaption": "Guarding opposite exits in the shadowed safehouse, Ayachi Nene on the left in a charcoal trench coat and thigh holster holds her silver pistol by the blinds while Shiki Natsume on the right in a matte-black trench listens intently at the steel door. Cyan rainlight stripes and a faint red alert lamp slice dramatically across both silhouettes.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -775,7 +775,7 @@
         "prompt": "2girls, private outdoor snowy hot spring, rising thick steam, floating wooden sake tray foreground, warm stone lantern glow, falling snow, medium shot, photo background, shallow depth of field, (ayachi_nene, ayachi_nene_on_left, silver white hair pinned loosely with pink ribbon, wet strands, purple eyes, damp pale pink bath yukata slipping off bare shoulder, cleavage, rosy flush, leaning gently toward center holding warm cup, shy fond smile) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair pinned up loosely with red hairclips, wet strands, golden eyes, mole under eye, damp dark navy goldfish yukata open loosely at collarbone, resting arm near wooden sake tray, pouring sake with relaxed tipsy blush)",
         "negative": "",
         "animaCaption": "Relaxing together at the steaming stone rim of a snowy hot spring with a floating wooden sake tray between them, Ayachi Nene on the left in a shoulder-slipped pink robe smiles shyly while Shiki Natsume on the right in a loosened navy yukata pours warm sake with a tipsy blush. Amber stone-lantern light glows warmly through the rising steam and falling snow.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -788,7 +788,7 @@
         "prompt": "nsfw, explicit, adult, 2girls, dim safehouse fireplace lounge, plush dark sofa, flickering warm orange firelight from foreground, cool snowy night window behind, from slightly above, medium shot, photo background, shallow depth of field, (ayachi_nene, ayachi_nene_on_left, silver white hair, purple eyes, ahoge, pearl white silk robe completely open slipping off shoulders, bare breasts, nipples, no panties, sitting curled close on left leaning gently against Natsume's shoulder, heavy blush, misty affectionate gaze at viewer) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, deep wine-red silk robe parted wide open, bare breasts, nipples, black lace garter belt and black thighhighs, reclining closely on right with one arm around Nene's waist, flushed lips parted, heated loving gaze at viewer)",
         "negative": "",
         "animaCaption": "Cuddled closely on the plush sofa before the safehouse hearth in parted silk robes—Ayachi Nene on the left in open pearl-white silk and Shiki Natsume on the right in parted wine-red silk with black garter stockings—both look warmly up toward you with flushed cheeks. Flickering orange firelight sculpts their bare shoulders against the snowy night window.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -801,7 +801,7 @@
         "prompt": "1girl, solo, shiki_natsume, caramel cropped suede lapel jacket, cream pleated midi skirt, brown leather ankle boots, holding wooden clothes hanger with alternate coat, standing in boutique dressing area, glancing sideways at viewer awaiting approval, subtle blush, poised slight smile, three-panel dressing mirror, warm boutique track lighting, wooden clothing racks blurred behind, full body, photo background, shallow depth of field, blurred background",
         "negative": "duplicate body",
         "animaCaption": "Modeling a caramel cropped suede jacket over a cream pleated skirt in the boutique dressing area, she holds another coat on a wooden hanger and shoots you a composed sidelong glance for your verdict. Warm shop track lighting highlights her smooth dark hair and the rich suede texture.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -814,7 +814,7 @@
         "prompt": "1girl, solo, shiki_natsume, tailored long black wool coat, amber plaid scarf, black leather gloves, standing close beneath shared black umbrella, shoulder nearly brushing viewer, gloved hand steadying umbrella handle, looking sideways with slight blush and dry expression, falling night rain, black umbrella canopy foreground, warm amber streetlamp glow, cool cyan neon puddle reflections on dark street, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Stepping half a pace closer beneath the shared black umbrella in her tailored black wool coat and amber scarf, she steadies the handle with a gloved hand while pretending not to notice how close your shoulders have drawn. Warm streetlamp gold and cyan neon rain reflections dance across the wet night street behind her.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -827,7 +827,7 @@
         "prompt": "1girl, solo, ayachi_nene, pearl white silk slip dress, sheer ivory silk robe, barefoot, standing by floor-to-ceiling window, fingertips on glass, profile turning toward viewer, soft serene smile, silhouetted figure, strong backlighting, glowing sunset sky, city skyline outside, long floor reflection, dark quiet interior, wide shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Framed in dark silhouette against a blazing golden floor-to-ceiling window, she rests her fingertips on the glass and turns her face softly back toward the dim room. Sunset glare rims her sheer silk robe and stretches her reflection across the dark wooden floor.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -840,7 +840,7 @@
         "prompt": "1girl, solo, shiki_natsume, dark navy goldfish yukata, dark crimson haori jacket draped over shoulders, sitting on wooden engawa veranda, legs tucked neatly, holding steaming ceramic teacup in both hands, offering small wagashi plate beside her, peaceful relaxed half-smile, looking at viewer, falling snow over Japanese rock garden, warm amber light spilling from shoji sliding doors behind, cool blue snowy dusk outside, wooden pillar foreground, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Seated along the wooden veranda with a crimson haori draped over her navy yukata, she cradles a steaming ceramic teacup and invites you to share the quiet snowfall. Warm amber light from the paper sliding doors meets the cool blue winter snow drifting over the rock garden.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -853,7 +853,7 @@
         "prompt": "1girl, solo, ayachi_nene, pale yellow linen mini sundress, open sheer white beach shirt, wide-brim straw hat with ribbon, holding hat down, offering ramune bottle, windblown skirt and hair, laughing, squint smile, seaside breakwater, sparkling turquoise sea, white cumulus clouds, bright summer sunlight, ocean glare, dutch angle, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Holding her wide straw hat against a sudden sea gust with one hand, she leans toward you on the breakwater and offers a chilled glass ramune bottle with the other. Crisp summer sunlight and turquoise sea glare brighten her fluttering white shirt and yellow linen dress.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -866,7 +866,7 @@
         "prompt": "1girl, solo, shiki_natsume, dark olive cropped utility jacket, black ribbed top, blue jeans, sitting on sunlit wooden window bench, ginger tabby cat curled comfortably on her lap, gently scratching cat chin, glancing up at viewer with soft blush and faint smile, cozy cat cafe interior, wooden cat tree, bright afternoon window sunlight illuminating cat fur and her dark hair, warm natural glow, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Scratching the chin of a sleepy ginger tabby curled across her lap on the sunlit window bench, she glances up with a soft blush as if letting the cat speak for her. Bright afternoon window light turns the cat's fur golden and warms her calm expression.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -879,7 +879,7 @@
         "prompt": "1girl, solo, nene_witch_canonical, witch hat, pink striped hat ribbon, black cape with vivid pink lining, criss-cross halter crop top, strap between breasts, striped bow, bare midriff, cleavage, sideboob, underboob, no bra, loosened costume straps, black pleated miniskirt, asymmetrical legwear, striped thighhighs, sitting on dark clubroom sofa leaning forward closely toward viewer, both hands resting lightly on her thighs, heavy blush, teary violet eyes, parted lips, flickering desktop candlelight, warm amber rim light, dark shadowed occult clubroom, from slightly below, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "generic witch dress, plain black dress, full-length gown, extra arms, viewer hands, pov hands",
         "animaCaption": "Leaning closely forward from the dark clubroom sofa with her witch costume straps loosened and both hands resting lightly on her thighs, she gazes directly at you with flushed, teary violet eyes. Flickering candlelight on the side table paints warm amber highlights across her vivid pink cape lining and bare collarbone.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -894,7 +894,7 @@
         "prompt": "1girl, solo, ayachi_nene, floral linen cross-back apron, ivory puff-sleeve cotton blouse, light grey midi skirt, floating frying pan, levitating egg, faint violet magic sparks, holding spatula, reaching up in panic, wide eyes, flustered blush, bright morning kitchen, breakfast counter foreground, rising steam, crisp morning window light, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Freezing mid-reach with a wooden spatula as a frying pan and cracked egg hover above the stove in faint violet sparks, she glances sheepishly toward you in the doorway. Crisp morning sunlight streams through the kitchen window across the steam and her floral linen apron.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -907,7 +907,7 @@
         "prompt": "1girl, solo, ayachi_nene, gothic black and deep purple layered lace dress, velvet choker, lace cuffs, sitting at antique desk, open grimoire, faint glowing violet runes on pages, hand on chest, looking up at viewer, calm courageous gaze, dark vintage library, tall arched window, silver moonlight beam from right, deep indigo shadows, glowing page light on face, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Seated before an open grimoire whose pages cast a faint violet glow onto her chin, she presses one hand over her velvet choker and meets your gaze with quiet courage. A single shaft of cool silver moonlight from the arched window cuts through the deep indigo shelves.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -920,7 +920,7 @@
         "prompt": "1girl, solo, shiki_natsume, natsume_cafe_uniform, white collared long-sleeve shirt, purple ribbon tie, brown suspender skirt, hair flower, leaning forearms lightly on marble coffee counter, sliding steaming ceramic mug of hot cocoa with latte art toward viewer, quiet fond gaze, faint blush, closed cafe interior, steaming cocoa mug foreground, warm brass pendant lights, rain-streaked glass window with cool blue night street outside, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Leaning lightly across the closed Café Stella marble counter in her signature brown suspender uniform, she slides a steaming mug of hot cocoa toward you with a quiet blush. Warm brass pendant bulbs glow across the rising steam while rain streams down the blue-lit front window behind her.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -933,7 +933,7 @@
         "prompt": "1girl, solo, ayachi_nene, nene_sailor_uniform, grey sailor collar, white short-sleeve sailor shirt, gold ribbon bow, clasped hands at chest, leaning slightly forward, pleading eyes, slight blush, parted lips, looking at viewer, sunlit classroom, open window behind, blue sky, green trees outside, empty desks, clear daylight, front view, upper body, close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Clasping both hands tightly before her chest in her summer grey-collar sailor uniform, she leans slightly closer with earnest, pleading purple eyes. Crisp daylight from the classroom window behind her edges her silver hair against the summer sky and green trees.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -946,7 +946,7 @@
         "prompt": "1girl, solo, ayachi_nene, nene_blue_pajamas, sky blue button-up pajamas, cat animal print, pink collar trim, long sleeves, sitting on bed, legs tucked sideways, hair spread across shoulders, hands resting on pink quilt, slight blush, drowsy gentle gaze, looking up at viewer, pastel pink pillows, morning window light, dutch angle, from above, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Sitting on the pastel pink quilt in her sky-blue cat-print pajamas with her silver hair spilled loose across her shoulders, she looks up from a gentle tilt with sleepy shyness. Soft morning window light warms the pillows and highlights her pink-trimmed collar.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -959,7 +959,7 @@
         "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, gold buttons, yellow bowtie, grey plaid pleated skirt, black thighhighs, brown loafers, candid natural pose, holding black gift box and pink white flower bouquet, gentle shy smile, slight blush, flowing silver hair, glowing stage lights, hanging star decorations, warm golden rim light, from below, full body, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Standing beneath glowing star decorations in her full Himematsu uniform, she cradles a sleek black gift box and a bouquet of pink and white flowers while smiling shyly down toward you. Warm stage bulbs rim her flowing silver hair and blazer shoulders.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -972,7 +972,7 @@
         "prompt": "1girl, solo, ayachi_nene, nene_witch_canonical, witch hat, pink striped hat ribbon, black cape, vivid pink lining, criss-cross halter crop top, strap between breasts, striped bow, bare midriff, cleavage, sideboob, underboob, no bra, detached sleeves, black wrist cuffs with pink stripes, outstretched arm, holding oversized silver revolver, aiming at viewer, extreme foreshortening, floating silver hair, determined fierce expression, looking at viewer, deep purple starfield, glowing blue magic circles, floating luminous particles, vivid cyan rim light, dynamic angle",
         "negative": "generic witch dress, plain black dress, full-length gown",
         "animaCaption": "Standing on the left of the frame, she extends an oversized silver revolver straight toward the right foreground in dramatic foreshortening. Vivid cyan rim light from floating magic circles outlines her swirling cape and silver hair against the deep purple starfield.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -985,7 +985,7 @@
         "prompt": "1girl, solo, nene_school_uniform, navy blazer, yellow bowtie, grey plaid pleated miniskirt, skirt lift, pink bow panties, pantyshot, black thighhighs, zettai ryouiki, leaning back against wooden bookshelf, teary eyes, heavy blush, sweat on face, parted lips, embarrassed, narrow library aisle, tall bookshelves framing sides, golden hour sunlight, warm sunset rim light, dutch angle, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Pressed back against the bookshelves in the narrow library aisle, she grips the lifted hem of her plaid skirt with tearful, crimson-flushed embarrassment and parted lips. Low golden-hour sunlight pours down the passage and ignites a bright rim along her hair.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -1000,7 +1000,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, open white dress shirt slipping off shoulders, powder blue bra lifted above bare breasts, nipples, bare belly, lying on back, long silver hair fanned across golden yellow pillows, arms bent softly beside head, deep blush, parted lips, shy loving eyes looking up at viewer, bright morning bedroom, crisp morning sunlight across sheets, diagonal composition, from above, foreshortening, close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Lying back with her silver hair fanned across golden-yellow pillows as her unbuttoned white shirt slips off her shoulders and her powder-blue bra rests lifted above her bare breasts, she looks straight up at you with a deep blush. Bright morning sunlight warms her bare skin and the rumpled sheets.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -1013,7 +1013,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, nene_witch_canonical, witch hat, pink striped hat ribbon, criss-cross halter crop top, strap between breasts, striped bow, bare back, bare midriff, detached sleeves, black wrist cuffs with pink stripes, black pleated skirt lifted high, bottomless, no panties, raised ass, exposed pussy, asymmetrical striped thighhighs, standing on floor bending over wooden clubroom desk, upper body resting on desk, looking back over shoulder at viewer, heavy blush, parted lips, panting, warm desk lamp lighting, soft shadows, from behind, ass focus, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "generic witch dress, plain black dress, full-length gown, kneeling on table, all fours on table, standing straight, lying on back",
         "animaCaption": "Standing on the floor and leaning her upper body across the wooden clubroom desk with her black skirt lifted high over her bare hips, she turns back over her shoulder with flushed cheeks and parted lips. Warm lamp light skims across her bare back and striped stockings.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -1026,7 +1026,7 @@
         "prompt": "1girl, solo, nene_green_sleepwear, mint green polka-dot short-sleeve nightgown, twin braids, loose neckline slipping off shoulder, bare collarbone, cleavage, kneeling on bed, leaning slightly forward, hands resting on white sheets, shy blush, soft parted lips, looking up at viewer, sunny bedroom, sheer white curtains, morning window light, dutch angle, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Kneeling amid the crisp white sheets with her silver hair in loose twin braids and her mint polka-dot nightgown slipping off one shoulder, she leans slightly forward with a shy morning blush. Soft dawn light through sheer curtains brightens her eyes and collarbone.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -1041,7 +1041,7 @@
         "prompt": "1girl, solo, shiki_natsume, dusty rose loose mohair knit sweater, dark grey shorts, standing beside stacked blue storage boxes, leaning slightly closer, one hand gesturing softly in quiet reminder, slight blush, earnest golden eyes looking at viewer, apartment storage nook, door light from side casting gentle highlights on knit texture and black hair, dutch angle, medium close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Standing beside the stacked blue storage bins in her soft pink knit sweater, she leans slightly closer with a hushed reminder and a faint tint of pink on her cheeks. Soft daylight from the ajar door highlights her knit sleeves and earnest amber eyes.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -1054,7 +1054,7 @@
         "prompt": "1girl, solo, shiki_natsume, natsume_official_qipao, red gold floral brocade china dress, long sleeves, high side slit, black thighhighs, double hair buns with red floral ornaments, standing before closed dark wooden apartment door, one hand resting gracefully on hip, glancing back over shoulder at viewer, poised slight blush, subtle restrained smile, warm hallway sconce lighting, sheen on red silk brocade, dutch angle, full body, photo background, shallow depth of field, blurred background",
         "negative": "rope, cord, string",
         "animaCaption": "Standing before the closed dark wooden door in her red-and-gold brocade qipao and twin floral hair buns with one hand poised lightly at her hip, she glances back over her shoulder with cool grace and a faint blush. Warm hallway sconce light glides across the silk brocade.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -1067,7 +1067,7 @@
         "prompt": "1girl, solo, shiki_natsume, natsume_sleepwear, loose pale blue sleep shirt, lying on side in bed, head resting on white pillow, long black hair spread across pillowcase, hand tucked loosely under cheek, calm affectionate golden eyes looking at viewer, faint morning blush, white sheets, gentle early morning window light across face and pillow, dutch angle, close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Resting her cheek lightly against her fingers on the white pillow in her pale-blue sleep shirt, she greets you waking up with a calm, deeply fond gaze. Gentle early morning light softens her spread black hair and highlights the mole beneath her golden eye.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -1080,7 +1080,7 @@
         "prompt": "1girl, solo, shiki_natsume, natsume_cafe_uniform, white collared shirt, purple ribbon, brown suspender skirt, hair flower, standing before wooden cup shelves, holding folded kraft pastry bag and porcelain cup gently in both hands, offering toward viewer, warm genuine smile, slight blush, cafe wooden shelves lined with coffee tins and cups, golden late-afternoon sunlight mixing with warm shelf lights, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Standing before Café Stella's wooden cup shelves in her brown suspender uniform, she holds a folded kraft pastry pouch gently in both hands and offers it toward you with an unusually warm smile. Late-afternoon sunlight and warm shelf bulbs illuminate her dark hair and the fine china behind her.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -1093,7 +1093,7 @@
         "prompt": "1girl, solo, lavender floral embroidered bra, matching purple lace panties, cleavage, black thighhighs with ribbon ties, sitting leaned back on folding chair, pulling stocking up thigh with both hands, one leg extended toward foreground, soft blush, parted lips, looking at viewer, backstage dressing room, grey metal lockers, vanity mirror framed with glowing warm bulbs, warm rim light on dark hair and lavender lace, extreme dutch angle, from above, wide angle, photo background, shallow depth of field, blurred background",
         "negative": "standing",
         "animaCaption": "Leaning back in the dressing-room chair with one stockinged leg extended toward the camera, she adjusts her ribbon-tied black thighhigh with both hands and meets your gaze with parted lips. Warm vanity mirror bulbs cast a golden rim across her lavender embroidered lace and long dark hair.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -1108,7 +1108,7 @@
         "prompt": "1girl, solo, shiki_natsume, side braid with white rose hair ornament and purple ribbon, crisp white shirt, lying on polished wooden floor beside orange cushion, index finger pressed lightly to lips in hush pose, other hand resting near ear, shy blush, golden eyes gazing straight up at viewer, bright natural indoor window light, from directly above, face close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Lying on the warm wooden floor beside an orange floor cushion with a white rose woven into her side braid, she presses one slender finger gently against her lips and looks straight up at you with a shy blush. Clean indoor daylight brightens her crisp white shirt and golden eyes.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -1121,7 +1121,7 @@
         "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, midnight-blue silk robe slipped off beside her, topless, bare breasts, nipples, black lace panties, black garter belt, garter straps, black lace thighhighs, lying on back across navy and gold embroidered bed linens, long black hair spread elegantly on pillows, hands folded lightly near upper chest, shy flustered amber eyes looking up at viewer, heavy blush, bedside nightstand with glowing scented candles, brass wall sconce casting warm amber key light across face and skin, soft warm rim light, dutch angle, from above, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Lying back across navy-and-gold embroidered sheets with her long black hair spread over the pillows, her bare breasts and black lace garter stockings catch the flickering warmth of bedside candles. She folds her hands shyly near her collarbone and looks straight up at you with a deep blush.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R18",
         "mature": true,
         "pinSource": [
@@ -1134,7 +1134,7 @@
         "prompt": "1girl, solo, natsume_cafe_uniform, braided side ponytail with white rose and purple ribbon, open white shirt slipping off shoulders, lavender lace bra visible, dark brown suspender skirt with loosened straps, black thighhighs, kneeling on red sofa leaning forward, one hand braced on plush red cushion, raised hips, shy heavy blush, looking at viewer, warm indoor lamp lighting, soft dark background shadows, dutch angle, close-up, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Kneeling forward on the deep red sofa with her unbuttoned white uniform shirt slipping off her shoulders over a lavender lace bra, she braces one hand on the cushion and meets your gaze in flustered shyness. Warm indoor lamp light catches her braided white-rose ornament and loosened brown suspender skirt.",
-        "recommendedSize": "1536×960",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -1149,7 +1149,7 @@
         "prompt": "1girl, solo, natsume_maid_uniform, dark grey long-sleeve maid dress, white ruffled apron, maid headdress, skirt lift holding dress and apron up, yellow panties, white kneehigh socks, standing before metal storage shelves, looking down at viewer, teasing smile, blush, storage room stocked with coffee supplies, warm overhead interior light, soft shelf shadows, from below, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "skirt down, high angle, extreme close-up",
         "animaCaption": "Standing before the stocked metal storage shelves in her classic long-sleeve maid uniform, she lifts her dark grey skirt and white apron while looking down at you with a teasing blush. Warm overhead storage-room light defines the frills of her apron and casts crisp shadows across the shelves.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -1164,7 +1164,7 @@
         "prompt": "1girl, solo, soaked white concealed-placket dress shirt with burgundy cuff piping, translucent wet shirt clinging tightly, black lace bra clearly visible through wet cloth, top buttons open slipping off shoulder, dark pleated skirt, dripping wet black hair, grabbing damp collar awkwardly, crimson blush, looking sideways at viewer, apartment entryway, rainstorm outside ajar door, puddles on wooden floor, warm overhead hallway bulb meeting cool blue storm backlight, pov, cowboy shot, photo background, shallow depth of field, blurred background",
         "negative": "",
         "animaCaption": "Drenched from the storm in her burgundy-piped white shirt now clinging translucent over her black lace bra, she tugs awkwardly at her slipping wet collar while avoiding your eyes in crimson embarrassment. Warm entryway light catches the droplets on her hair against the cool blue rain outside the door.",
-        "recommendedSize": "1024×1536",
+        "recommendedSize": "1152×1536",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -1179,7 +1179,7 @@
         "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, triptych, split screen, three panels, navy blazer, yellow bowtie, grey plaid skirt, holding papers in sunlit classroom, windblown hair by sunset rooftop fence, opening glowing grimoire in moonlit library, medium shot",
         "negative": "",
         "animaCaption": "Three vertical panels trace Ayachi Nene from afternoon classroom sunlight to sunset rooftop breeze and finally moonlit library pages.",
-        "recommendedSize": "1280×768",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -1191,7 +1191,7 @@
         "prompt": "1girl, solo, ayachi_nene, nene_witch_canonical, witch hat, pink striped hat ribbon, black cape with vivid pink lining, criss-cross halter top, black pleated miniskirt, floating silver hair, upper body three quarter view, turning back gracefully, glowing cyan magic circle, purple starfield, floating luminous particles, minimalist anime theatrical poster, text, english text, lettering",
         "negative": "generic witch dress, plain black dress, full-length gown, credits, billing block, small text, barcode",
         "animaCaption": "Posed gracefully against a swirling purple starfield and luminous cyan magic circles in her canonical witch outfit, Ayachi Nene turns back with glowing particles framing an elegant anime theatrical poster layout.",
-        "recommendedSize": "768×1280",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -1203,7 +1203,7 @@
         "prompt": "1girl, solo, shiki_natsume, tailored long black wool coat, amber plaid scarf, holding white chalk, standing beside wooden A-frame chalkboard easel outside cozy cafe entrance, turning head toward viewer with quiet soft smile, warm glowing cafe window behind, rainy night street, wet pavement reflections, text, english text, lettering, medium shot, photo background, shallow depth of field, blurred background",
         "negative": "extra text, random words",
         "animaCaption": "Holding white chalk beside the wooden A-frame chalkboard outside Café Stella in her black wool coat and amber scarf, Shiki Natsume glances over with a quiet smile under the warm storefront glow.",
-        "recommendedSize": "1280×768",
+        "recommendedSize": "1536×1152",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -1216,7 +1216,7 @@
         "prompt": "1girl, solo, triptych, split screen, three panels, spy noir cinema, wine-red backless velvet evening gown in amber jazz lounge, matte-black belted trench coat parting cyan venetian blinds in dark safehouse, half-unzipped black cropped leather jacket in rainy neon car backseat, dramatic lighting",
         "negative": "",
         "animaCaption": "Three cinematic panels follow Shiki Natsume through a single covert operation—passing a secret note in a wine velvet gown, parting safehouse blinds in a black trench coat, and catching her breath in a rain-streaked getaway sedan.",
-        "recommendedSize": "1280×768",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [
@@ -1231,7 +1231,7 @@
         "prompt": "2girls, minimalist winter fashion artbook cover, clean uncluttered sky background, crisp winter daylight, soft falling snow, warm stone street background, text, english text, lettering, medium shot, (ayachi_nene, ayachi_nene_on_left, silver white hair, low twintails, purple eyes, ahoge, camel wool duffel coat, red plaid scarf, white knit beret, holding warm paper coffee cup, bright warm smile looking at viewer) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, tailored long black wool coat over ivory cashmere turtleneck, standing poised with hand in pocket, cool slight smile looking at viewer)",
         "negative": "barcode, price tag, small text, subheadlines, magazine clutter, extra text, numbers",
         "animaCaption": "On the left, Ayachi Nene smiles warmly in a camel duffel coat, red plaid scarf, and white beret holding a hot coffee cup; on the right, Shiki Natsume stands poised in a sleek black wool coat over an ivory turtleneck, framed as a crisp winter fashion magazine cover.",
-        "recommendedSize": "768×1280",
+        "recommendedSize": "1152×1536",
         "rating": "All",
         "mature": false,
         "pinSource": [
@@ -1243,7 +1243,7 @@
         "prompt": "2girls, underground intelligence briefing room, translucent glass evidence board foreground, red safelight on left, cool cyan monitor glow on right, dramatic split lighting, text, english text, lettering, medium shot, photo background, shallow depth of field, (ayachi_nene, ayachi_nene_on_left, silver white hair, purple eyes, ahoge, open white lab coat over fitted dark grey vest and black necktie, thin gold-rimmed glasses, holding translucent film negative up to red light, serious sharp gaze) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, fitted charcoal waistcoat over unbuttoned wine-red silk shirt showing cleavage and loosened dark tie, leaning forward bracing palms on briefing table, cool commanding gaze)",
         "negative": "",
         "animaCaption": "On the left, Ayachi Nene examines a film negative in a white lab coat, vest, and gold-rimmed glasses under red safelight; on the right, Shiki Natsume leans across the briefing table in a charcoal waistcoat and unbuttoned wine silk shirt under cyan monitor light behind a marked glass dossier board.",
-        "recommendedSize": "1280×768",
+        "recommendedSize": "1536×1152",
         "rating": "R15",
         "mature": false,
         "pinSource": [

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_daily_arcade_crane",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1980,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "inaba_meguru_daily_arcade_crane",
     "title": "因幡巡 · 游戏厅抓娃娃机",
@@ -46,7 +46,7 @@
     "promptProse": "Perched forward on a red plastic arcade stool before a bright claw machine, she grips the joystick and hovers her finger over the drop button, looking through glass at a white rabbit plush near the chute. The chrome claw hangs inside the lit cabinet alongside pastel plushies in the foreground. A coin cup, crumpled receipt, and scuffed floor stickers sit near her feet on patterned carpet. Glowing rhythm and crane cabinets line the corridor to the left, while exit signs and a vending machine shimmer on the right. Magenta and cyan LEDs reflect off glass against dim shadows as the claw sways mid-drop, captured in a slightly elevated three-quarter candid wide shot.",
     "animaCaption": "She leans forward on a red plastic stool at an arcade claw machine, gripping the joystick and watching a white rabbit plush behind glass. The chrome claw hangs above pastel plushies inside the bright cabinet. A coin cup, ticket receipt, and floor decals sit near her feet on dark carpet. Glowing crane machines line the left corridor, while a vending machine shines on the right. Magenta and cyan LED lights reflect across glass against dim shadows in a slightly elevated wide candid shot.",
     "camera": "微俯三分之二侧角广角抓拍，利用机台玻璃营造层次景深",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "机台洋红与电青LED彩光映亮玻璃反光，与走廊微暗阴影交织",
     "location": "彩灯闪烁的午后街边游戏厅",
     "characterId": "inaba_meguru",

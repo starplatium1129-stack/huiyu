@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3214,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hatsune_miku_lingerie_whisper",
     "characterId": "hatsune_miku",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "未来感音乐工坊内全息光环流转，她盘坐在浮空发光底座上，双指轻点打着节拍望向漂浮音符。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

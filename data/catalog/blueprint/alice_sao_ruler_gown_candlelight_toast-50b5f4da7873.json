@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_ruler_gown_candlelight_toast",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2693,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_sao_ruler_gown_candlelight_toast",
     "characterId": "alice_sao",
@@ -13,7 +13,7 @@
     "category": "礼服名流",
     "description": "夜幕下的大理石宴会廊柱旁，爱丽丝斜倚着拱门石栏，指尖轻晃盛满金液的高脚酒杯，静静望向灯火通明的大教堂中庭。",
     "action": "微倚拱门大理石栏杆，单手轻扶金色高脚酒杯，侧眸远眺庭院灯海",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "俯瞰大教堂夜色中庭的大理石宴会厅拱门廊台",
     "timeOfDay": "night",
     "lighting": "室内暖金烛台与庭院清冷月光交织，形成典雅冷暖层次",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_orleans_countryside_stroll",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 233,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "jeanne_orleans_countryside_stroll",
     "title": "圣女贞德 · 奥尔良乡野的麦田小憩",
@@ -65,7 +65,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",

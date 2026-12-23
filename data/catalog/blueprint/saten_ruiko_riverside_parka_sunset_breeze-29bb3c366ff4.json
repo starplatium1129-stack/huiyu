@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_riverside_parka_sunset_breeze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2642,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "saten_ruiko_riverside_parka_sunset_breeze",
     "characterId": "saten_ruiko",
@@ -12,7 +12,7 @@
     "title": "佐天泪子 · 河堤斜阳下的微风单车",
     "category": "私享时刻",
     "description": "黄金夕阳洒满青草河堤与骑行绿道，微风吹动河面芦苇。她坐在草坡单车边沿，手握冰凉运动饮料罐侧望夕阳河面。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "夕阳金光洒落的青草河堤与骑行道旁",
     "action": "坐在河堤草坡旁单车边沿，手握冰凉运动饮料罐侧望夕阳河面",
     "timeOfDay": "sunset",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3337,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "asada_shino_lingerie_whisper",
     "characterId": "asada_shino",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "东京凌晨喧嚣褪去的旧公寓。诗乃换上一件薄荷绿罗纹工字吊带背心与运动短裤，独自侧坐在飘窗边缘。修长结实的小腿曲起，双手专注地用软布擦拭着高倍率狙击目镜。夜风吹乱了青色发丝，察觉到身后的动静，她头也不回地将瞄准镜对准窗外夜景，淡淡开口——「枪械的保养马虎不得……不过，你这么晚不睡，是做噩梦了，还是纯粹想找我练练枪法？」",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_coffee",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2384,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "touma_kazusa_coffee",
     "characterId": "touma_kazusa",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "She rests calmly beside a cozy cafe window, holding a steaming black coffee cup warmly with both hands while gazing thoughtfully out at tapering winter snow. Warm glass pendant lights brighten muted wooden paneling softly overhead. Wide frosty windowpanes on the right frame silent snow-dusted lampposts outside. Dark tabletop grain supports closed sheet music calmly below inside this serene vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

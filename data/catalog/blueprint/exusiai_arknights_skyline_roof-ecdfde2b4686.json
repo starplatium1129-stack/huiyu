@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_skyline_roof",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 628,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "单膝蹲在天台边缘矮墙上，一手轻搭额前作凉棚远眺，另一手扶住天台栏杆，迎着暮风露出爽朗自信的笑容",
     "camera": "竖构图低位微仰拍，人物蹲坐中景天台矮墙，上方晚霞高楼纵深延伸，左右护栏与天线收边",
@@ -51,7 +51,7 @@
       "vertical composition",
       "realistic texture"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "rooftop",
       "cityscape",

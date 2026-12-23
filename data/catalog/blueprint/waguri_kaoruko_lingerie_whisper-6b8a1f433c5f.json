@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_kaoruko_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3322,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "waguri_kaoruko_lingerie_whisper",
     "characterId": "waguri_kaoruko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "傍晚打烊后的甜品店后厨弥漫着香草与奶油香气，她坐在木质操作台边沿，双手轻捧刚烤好的草莓甜点，露出温柔灿烂的笑意。",
     "outfitId": "sensual_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

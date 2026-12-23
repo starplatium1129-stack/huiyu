@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_shopping_date_armpull",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1858,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_nino_shopping_date_armpull",
     "characterId": "nakano_nino",
@@ -64,7 +64,7 @@
     ],
     "promptProse": "Perched comfortably on a sleek curved stool at a sunny sidewalk cafe along a bustling metropolitan fashion boulevard, she leans forward briskly over a small marble bistro table. One hand points confidently sideways toward gleaming boutique displays down the tree-lined street, while her other hand rests beside an iced latte glass and stacked shopping bags on the chair beside her. Turning her chin proudly toward the sunlit streetscape, she wears an animated, self-assured smile full of lively charm. Warm afternoon sunlight glints across glass storefronts, striped awnings, swaying ginkgo leaves, and cheerful pedestrian bokeh beyond the curb. The crisp urban framing radiates bright city rhythm and confident afternoon energy.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

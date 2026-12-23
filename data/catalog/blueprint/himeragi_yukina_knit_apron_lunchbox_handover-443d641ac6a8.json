@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "himeragi_yukina_knit_apron_lunchbox_handover",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2740,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "himeragi_yukina_knit_apron_lunchbox_handover",
     "characterId": "himeragi_yukina",
@@ -13,7 +13,7 @@
     "category": "日常约会",
     "description": "清晨阳光洒入的公寓玄关木地板前，她蹲坐于矮木柜换座处，双手细心整理布艺方巾包裹的便当盒。",
     "action": "微跪于玄关木阶边，双手系紧方巾便当盒，垂眸检查绳结",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "向阳的日式公寓玄关木地板前",
     "timeOfDay": "清晨",
     "lighting": "清爽晨光自磨砂门窗斜洒玄关，木质暖棕与门外冷白光线自然过渡",

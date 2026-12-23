@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_return",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2503,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_after_return",
     "characterId": "arihara_nanami",
@@ -54,7 +54,7 @@
       "vertical composition"
     ],
     "animaCaption": "Resting comfortably against a pale wooden kitchen doorway at evening, she holds a birch tray steadily with both hands. Two warm porcelain teacups send up thin wisps of steam as her gentle gaze softens downward. Overhead glow warm kitchen lamps illuminating clean pale cabinetry and white subway tilework to the right. Below runs smooth honey oak flooring cleanly meeting the neat wooden doorway trim. Warm amber home light contrasts softly against cool dusky hallway shadows under shallow depth of field.",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

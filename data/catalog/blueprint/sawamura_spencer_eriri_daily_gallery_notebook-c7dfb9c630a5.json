@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_daily_gallery_notebook",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2013,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_daily_gallery_notebook",
     "title": "英梨梨 · 美术馆长椅上的配色速记",
@@ -43,7 +43,7 @@
     "promptProse": "Seated neatly on a long cream leather bench inside a spacious modern art gallery, she leans gently over a compact spiral notebook balanced across her knee. Her fingers tap a sleek wooden pencil against the open page while her thoughtful eyes flick off-camera toward an abstract canvas glowing along the opposite white wall. Soft diffused skylight spills evenly down terrazzo floors, isolating quiet rectangles of framed color and calm museum shadows. Sparse minimalist geometry lets the delicate curve of her posture and small sketch page stand cleanly in focus. The tranquil afternoon atmosphere celebrates creative curiosity inside hushed architectural clarity.",
     "animaCaption": "She sits comfortably on a wide cream leather gallery bench, tilting forward slightly with a small open notebook resting on her lap. Pausing with a wooden pencil poised above the margin, she gazes thoughtfully off-camera toward a large colorful canvas across the hall. Even museum skylight bathes smooth white walls and speckled terrazzo flooring in quiet, shadowless brightness. Minimalist framed paintings line the blurred gallery distance with balanced pops of cobalt and ochre. A crisp eye-level three-quarter framing highlights calm observation and refined studio focus.",
     "camera": "refined eye-level three-quarter shot across the sunlit gallery bench",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "soft gallery lighting",
     "location": "采光通透的现代美术馆展厅皮质长椅",
     "characterId": "sawamura_spencer_eriri",

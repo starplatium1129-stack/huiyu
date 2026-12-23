@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "utaha_nsfw_bath_silk_robe_solo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1439,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "utaha_nsfw_bath_silk_robe_solo",
     "title": "深夜静谧浴室里的温水独处",
@@ -62,7 +62,7 @@
       "natural tones"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_courtroom_resolute_justice",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2004,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "iino_miko_courtroom_resolute_justice",
     "characterId": "iino_miko",
@@ -12,7 +12,7 @@
     "outfitId": "legal_formal_suit",
     "category": "职场高光",
     "description": "庄严肃穆的现代法庭辩护席前，弥子身穿剪裁利落的深灰西服套裙，一手按在判例卷宗上一手做出利落论辩手势，眼神炽热笃定。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "木质护墙与高挑采光窗映照的现代庄严法庭",
     "action": "坐于辩护长桌前挺直脊背翻开卷宗，神色坚定抬眸望向前方合议庭方向",
     "timeOfDay": "day",

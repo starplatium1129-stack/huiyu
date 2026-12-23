@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcueid_beach_water_splash_sundress",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1323,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "屈膝蹲坐在清澈浅浪边缘，双手轻掬起跃动水花，迎着海风侧首灿烂大笑",
     "camera": "wide low seaside framing capturing turquoise surf and sunlit white sand",
@@ -52,7 +52,7 @@
       "shallow depth of field",
       "dynamic splash"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "beach",
       "ocean",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_r18_training_hall",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 482,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "背倚粗壮的红松木柱轻坐于擦亮的木地板上，一手轻搭膝侧，侧脸望向窗外晨光",
     "adult": false,
@@ -56,7 +56,7 @@
       "soft bokeh",
       "clean atmosphere"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dojo",

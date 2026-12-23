@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc04",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3304,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "坐于木桌前手握鹅毛笔专注抄写彩绘古籍手稿，低头微笑",
     "adult": false,
@@ -62,7 +62,7 @@
       "peaceful work",
       "natural light"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",

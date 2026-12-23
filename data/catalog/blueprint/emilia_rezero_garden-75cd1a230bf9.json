@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_garden",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 444,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "emilia_rezero_garden",
     "title": "爱蜜莉雅 · 宅邸花园",
@@ -63,7 +63,7 @@
       "shallow depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "white_dress",
     "animaCaption": "She sits on a carved stone garden bench, smiling softly downward at a tiny yawning cat-like spirit cradled in her cupped palms. Beside her sits a mossy stone table with a silver teapot, two porcelain cups, and a woven petal basket. Scattered white blossoms, smooth pebbles, and a small gardening trowel lie along the cobblestone edge near her feet. Rose trellises arch on the left, trimmed hedges line the right, and a distant stone manor glows behind the trees. Dappled sunlight filters through moving leaves onto cool shade as floating petals drift past in a slightly elevated candid wide shot.",
     "mossCharacterBox": [

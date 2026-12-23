@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_boyfriend_hoodie_dorm_floor_switch",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2774,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kei_boyfriend_hoodie_dorm_floor_switch",
     "characterId": "karuizawa_kei",
@@ -12,7 +12,7 @@
     "title": "轻井泽惠 · 宿舍地毯的抱膝游戏私语",
     "category": "Classroom of the Elite",
     "description": "深夜安静的女生宿舍内，惠穿着宽大的男友风深灰连帽卫衣，光洁双腿蜷缩在绒毛地毯上，双手握着掌机，抬头时满眼依赖与信赖。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "温馨私密的单人学生宿舍地毯",
     "action": "抱膝坐在柔软绒毯上，怀里靠着便携游戏机，偏头带着柔和笑意望向床头微光",
     "timeOfDay": "深夜",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_bikini_poolside_cocktail_sunbath",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2714,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "prinz_eugen_bikini_poolside_cocktail_sunbath",
     "characterId": "prinz_eugen",
@@ -13,7 +13,7 @@
     "category": "盛夏海滨",
     "description": "蔚蓝海天相接的豪华热带无边泳池露台上，她慵懒倚靠在躺椅靠垫间，单手轻触身旁冰饮杯沿，侧眸望向粼粼波光。",
     "action": "慵懒斜倚在白色躺椅软垫上，指尖轻搭冰镇鸡尾酒杯沿，侧首笑望海天一线波光",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "俯瞰蔚蓝大海的热带无边泳池露台",
     "timeOfDay": "afternoon",
     "lighting": "盛夏午后灿烂阳光倾泻在泳池与露台白石上，阴影清透并带有水面焦散波纹",

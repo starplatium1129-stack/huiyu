@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ellen_victoria_maid_shear_strike_ice",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1053,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "屈膝低身握紧巨型冰刃剪刀柄部向前突进，长尾横甩激起冰屑气旋，目光冷峻锁向侧前方",
     "camera": "横向动态宽幅构图，暮色橙红与幽蓝冰晶冷光强烈对撞，前景冰屑飞溅柔焦",
@@ -54,7 +54,7 @@
       "photo background",
       "chilled atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "ice",
       "crystals",

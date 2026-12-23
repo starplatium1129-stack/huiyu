@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_training_dummy",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 581,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "沉稳坐在场边的灰色物资箱上，重型战锤稳靠石箱一侧，双手轻放膝上，目光平静望向前方训练木桩",
     "camera": "平视宽幅横构图，人物偏右，左侧展开薄雾中的训练木桩与空旷操场",
@@ -53,7 +53,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "training",
       "warhammer",

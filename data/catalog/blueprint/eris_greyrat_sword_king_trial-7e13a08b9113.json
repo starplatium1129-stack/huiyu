@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_sword_king_trial",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 474,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "单膝跪在悬崖石台上，双手搭在插地的长剑剑柄上，微低头迎着侧面狂风",
     "camera": "低机位斜角广角构图，浅景深，宽画幅",
@@ -51,7 +51,7 @@
       "depth of field",
       "cinematic lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "cliff",
       "wind",

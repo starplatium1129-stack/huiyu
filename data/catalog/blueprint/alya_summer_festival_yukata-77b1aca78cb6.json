@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alya_summer_festival_yukata",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 778,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "微倚石灯笼侧旁，指尖轻拈晶莹红亮苹果糖，侧头望向飘扬的灯笼与夜色。",
     "camera": "略低角度四分之三广角抓拍，石阶与灯笼纵深延展。",
@@ -48,7 +48,7 @@
       "traditional wood texture",
       "summer night"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "festival",
       "lanterns",

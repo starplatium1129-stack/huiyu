@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_rooftop",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 148,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tohsaka_rin_rooftop",
     "title": "远坂凛 · 暮色天台的铁网远眺",
@@ -59,7 +59,7 @@
       "composed mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "school_uniform",
     "animaCaption": "She leans forward gripping a chain-link fence on a quiet school rooftop at sunset, looking far away over glowing rooftops as wind moves loose hair softly. A worn metal handrail runs beside a painted green stairwell bulkhead door. Concrete cracks, a dry leaf, and faint stains texture the dusty rooftop edge. Dark utility poles rise left while town blocks and a school track fade right. Crimson-gold sunset casts crisp violet fence shadows across concrete, shot from a low-angle candid wide view.",
     "mossCharacterBox": [

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcueid_rooftop_stargazing_shoulder_rest",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1322,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "并膝坐在铺着柔软薄垫的天台矮台面上，双手环膝轻拢，侧首柔和仰望漫天星光与宁静远方城市灯火",
     "camera": "横构图平视略偏宽视角，深蓝星空与远方暖黄街灯交相辉映",
@@ -56,7 +56,7 @@
       "1girl",
       "solo"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "rooftop",
       "night_sky",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_balcony",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2405,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_balcony",
     "characterId": "bazett_fraga_mcremitz",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Crouching beside balcony planters, she tilts a metal watering can steadily with both hands to hydrate the potted soil. Her focused eyes stay directed downward at the glossy green foliage as clear water droplets glisten. Overhead, slim aluminum railing bars open toward a pale morning sky and soft distant rooftops. Flanking her are a tall terracotta ivy planter on the left and frosted balcony glass on the right above damp concrete tiles. Diagonal golden sunrise warms the cool blue terrace shadows in a natural vertical frame with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_siracusa_moonlit_wild_hunt",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 670,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "单膝屈蹲于残破石柱顶台蓄势前倾，双手反握泛着苍蓝电弧的双刃稳撑石面，唇角微扬露出凌厉狂气侧眸远眺。",
     "camera": "宽幅史诗侧景，苍蓝电弧冷光与远处荒原火光暖橙对撞，浅景深虚化破败石拱。",
@@ -53,7 +53,7 @@
       "rough stone",
       "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "ruins",
       "colosseum",

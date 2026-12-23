@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_station",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2445,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_station",
     "characterId": "arihara_nanami",
@@ -55,7 +55,7 @@
     ],
     "animaCaption": "Seated calmly on the edge of a wooden platform bench during crisp morning light, she tucks a small ticket neatly away. Her relaxed head tilts gently upward off-camera toward the overhead departure display hanging above the tracks. High overhead hangs a brushed steel board sheltered under the bright canopy against open pale blue morning sky. A sunlit steel pillar borders the left, elevated railings open right, and speckled concrete paving stretches below. Golden sunrise highlights balance cool airy platform shade under shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

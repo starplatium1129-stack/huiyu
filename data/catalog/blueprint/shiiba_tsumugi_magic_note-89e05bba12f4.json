@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_magic_note",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2415,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_magic_note",
     "characterId": "shiiba_tsumugi",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "Seated quietly at an old wooden writing desk at dusk, she lifts the corner of a damp inked page carefully while exhaling gently toward the glowing notebook. An aged brass desk lamp pools warm golden light across the upper dusk shadow. Stacked cloth journals stand along the right beside a glass inkwell resting on dark oak timber. Warm amber lamp light balances cool evening shadows inside a gentle vertical candid perspective using shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

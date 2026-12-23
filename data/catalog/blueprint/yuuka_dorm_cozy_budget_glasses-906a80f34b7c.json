@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuuka_dorm_cozy_budget_glasses",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 916,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "蜷坐在布艺沙发柔软角落里怀抱绒面抱枕，微微偏头望向暖橘落地灯散开的柔光，一脸放松惬意",
     "camera": "竖屏微低斜侧抓拍，借前方矮茶几与手账本营造温暖包裹感",
@@ -53,7 +53,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "dormitory",
       "bedroom",

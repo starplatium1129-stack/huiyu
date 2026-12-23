@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_dispatch",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2391,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yarai_miu_dispatch",
     "characterId": "yarai_miu",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "Late at night inside a tidy security office, she sits alert at a wide dispatch desk answering an incoming call. Pressing a dark corded telephone handset to her ear, she leans slightly forward with a pen poised neatly over an open lined logbook. Her calm serious gaze remains fixed on the fresh page, ready to record every reported detail swiftly. Surrounding desktop monitors emit pale blue light across stacked clipboards, steel filing drawers, and a warm glowing gooseneck lamp. Balanced horizontal framing contrasts quiet desk warmth against dark nocturnal window reflections.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makina_backyard_shooting_range_target_bullseye",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1796,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "makina_backyard_shooting_range_target_bullseye",
     "title": "入巢莳菜 · 林间靶场的狙击整备",
@@ -19,7 +19,7 @@
     "lighting": "穿过树冠的暖金斑驳日光落在木桌与枪身，林荫深处透出清凉翠绿阴影",
     "camera": "微俯斜侧宽景抓拍，将近景枪械整备与远处靶纸自然串联",
     "mood": "专注、惬意、百发百中",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic",
       "character_featured"

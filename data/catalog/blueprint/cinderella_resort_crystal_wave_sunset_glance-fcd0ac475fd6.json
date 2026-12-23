@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_resort_crystal_wave_sunset_glance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1815,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cinderella_resort_crystal_wave_sunset_glance",
     "title": "灰姑娘 · 暮色海滨晶莹浪潮的水晶倒影",
@@ -19,7 +19,7 @@
     "lighting": "luminous rose-gold and lavender sunset sky mirrored across wet sand, crisp silhouette rims",
     "camera": "low-angle wide shot skimming the mirror-like wet sand, cinematic depth of field，宽画幅",
     "mood": "dreamy, crystalline, poetic twilight stillness",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "summer",
       "swimsuit",

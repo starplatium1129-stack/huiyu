@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mayuri_sewing_cushions_sundress_down_ecstasy",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2333,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mayuri_sewing_cushions_sundress_down_ecstasy",
     "characterId": "shiina_mayuri",
@@ -12,7 +12,7 @@
     "title": "椎名真由理 · 午后手作室的软垫小憩",
     "category": "私密温存",
     "description": "五彩斑斓的手工缝纫室午后，她斜倚在堆叠松软的布卷与抱枕之间，一手轻捧彩色线轴，偏头静望窗边缝纫机上洒落的明亮阳光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "colorful craft room with sewing machine, spools of thread, and soft fabric rolls",
     "action": "斜靠在铺着柔软棉布卷与抱枕的矮榻上稍作歇息，一手轻拿一只木质彩线轴，目光安静投向工作台上泛着金属光的缝纫机。",
     "timeOfDay": "afternoon",

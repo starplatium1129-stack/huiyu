@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc02",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3702,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "坐在圆顶观测室桌前微微前倾，双手轻护发光星象水晶球低头推演星轨",
     "adult": false,
@@ -59,7 +59,7 @@
       "depth of field",
       "blurred background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "standing",

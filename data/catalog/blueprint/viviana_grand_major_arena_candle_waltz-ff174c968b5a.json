@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viviana_grand_major_arena_candle_waltz",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 681,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "在金色聚光与漫天烛火之间轻盈屈膝旋步，双手执细剑划出优雅弧线，侧眸望向飘飞光蛾",
     "camera": "横向宽幅动态侧景，浅景深虚化远处看台席灯海与飘浮烛火，暖金光柱对比冷紫夜空",
@@ -56,7 +56,7 @@
       "ambient light",
       "rich environment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "arena",
       "stadium",

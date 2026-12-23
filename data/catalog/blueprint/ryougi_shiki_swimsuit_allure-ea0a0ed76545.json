@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ryougi_shiki_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3304,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "ryougi_shiki_swimsuit_allure",
     "characterId": "ryougi_shiki",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海潮卷着白沫重重拍打在生锈的港口钢桩上。式披着简单的纯白麻质外披，红白两色的和风裁切泳装显得凛冽而干脆，短发在冷冽阴风里狂乱飞舞。她单手插在衣兜里，眼眸在阴云下深邃如刀锋，语气平淡得没有一丝涟漪——「海水、波浪、甚至这种虚幻的夏日炎热……全都有着能够杀死的‘死之线’。把刀收在岸上就想放松？黑桐，你那无可救药的迟钝，迟早会害死自己的。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

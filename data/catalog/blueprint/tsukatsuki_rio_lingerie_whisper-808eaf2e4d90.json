@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3270,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tsukatsuki_rio_lingerie_whisper",
     "characterId": "tsukatsuki_rio",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "地下深层中枢指挥室内数百面全息荧幕幽幽发亮，她坐在全景指挥椅中双手轻托下颌，专注审视跳动的数据流。",
     "outfitId": "obsidian_mesh_bustier",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

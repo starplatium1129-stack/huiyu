@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_riverbank_dog_walk",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1763,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "haruna_riverbank_dog_walk",
     "title": "西连寺春菜 · 黄昏河堤与爱犬马隆的悠闲时光",
@@ -17,7 +17,7 @@
     "location": "彩南町平缓的河堤青草斜坡",
     "mood": "heartwarming, peaceful, nostalgic",
     "timeOfDay": "傍晚",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "riverbank",
       "grass",

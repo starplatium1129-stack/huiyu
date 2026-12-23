@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_swimsuit_sunset",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 910,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "优雅坐在无边泳池平滑的大理石池沿上，双手轻轻后撑池面，微侧身体安静望向染红的晚霞天际线。",
     "adult": false,
@@ -59,7 +59,7 @@
       "natural realism",
       "serene evening"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",

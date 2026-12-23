@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_arknights_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3192,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "lappland_arknights_lingerie_whisper",
     "characterId": "lappland_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "阴雨初歇的午夜叙拉古，她单腿屈膝坐在潮湿水泥天台矮墙上，指尖把玩短刃望向远处霓虹。",
     "outfitId": "charcoal_asymmetric_silk_slip",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

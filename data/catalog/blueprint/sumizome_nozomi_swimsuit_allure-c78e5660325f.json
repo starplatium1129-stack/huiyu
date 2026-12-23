@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3397,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sumizome_nozomi_swimsuit_allure",
     "characterId": "sumizome_nozomi",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "幽静山涧中鸟鸣与水声回响。墨染希换上水蓝碎花和风系带改良泳裙，赤足踩在清凉刺骨的山泉中。她双手捧起泉水向你迎面泼来，明媚晨光穿过飞散的水珠映照着她毫无保留的元气笑容，整个夏日的暑气瞬间被清凉融化。",
     "outfitId": "azure_summer_bikini",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

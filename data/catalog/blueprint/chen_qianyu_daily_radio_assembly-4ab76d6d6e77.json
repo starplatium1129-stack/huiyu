@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_radio_assembly",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2001,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "chen_qianyu_daily_radio_assembly",
     "title": "陈千语 · 还差最后一颗螺丝",
@@ -40,7 +40,7 @@
     "promptProse": "Under the focused pool of an articulated workshop lamp at night, she leans forward from a sturdy wooden stool over a scarred repair bench. Both hands steady a miniature metal screwdriver carefully aligning the final brass screw along the open rear plate of a vintage analog radio. Her eyes narrow in lively concentration directly onto the screw head, fully absorbed in the delicate fix. Scattered neatly beside the radio sit coiled solder wire, spare knobs, small magnetic trays, and schematic notebooks against a perforated tool pegboard glowing softly in amber shadows. Tactile brass hardware and warm bench grain reward steady patience in the quiet evening room.",
     "animaCaption": "She sits leaned over a cluttered wooden repair bench late at night, tightening the last screw onto an old radio backplate with a slender screwdriver. Her head tilts downward with bright focus on the tiny metal fastener. Warm overhead task light illuminates the scarred wood grain, scattered brass screws, coiled wire, and spare dials. Behind her, a workshop pegboard and shelves fade gently into warm dim shadows. Detailed mechanical textures give the scene grounded handmade charm.",
     "camera": "tight over-corner workshop framing showcasing the vintage radio chassis, hand tools, and warm desk lamp",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "warm workbench lamp",
     "location": "晚间灯火暖黄的基地手作工作台",
     "characterId": "chen_qianyu",

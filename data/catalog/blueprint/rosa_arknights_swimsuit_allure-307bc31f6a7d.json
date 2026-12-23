@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3135,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rosa_arknights_swimsuit_allure",
     "characterId": "rosa_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "午后阳光柔和洒满白石露台，她端坐在白色铸铁雕花圆椅上，单手轻转遮阳伞的木柄，侧首望向栏杆外波光粼粼的碧蓝海湾。",
     "outfitId": "imperial_navy_bandeau",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

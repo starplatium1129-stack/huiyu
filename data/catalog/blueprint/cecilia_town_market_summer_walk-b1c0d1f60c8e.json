@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cecilia_town_market_summer_walk",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 837,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "微倚在花摊的木质货架旁，双手轻扶着牛皮纸包扎的向日葵花束，低眉微笑",
     "adult": false,
@@ -52,7 +52,7 @@
       "lively mood"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "market",
       "flower_stall",

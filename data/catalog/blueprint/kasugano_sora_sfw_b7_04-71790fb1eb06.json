@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_sfw_b7_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1616,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kasugano_sora_sfw_b7_04",
     "title": "春日野穹 · 乡间白屋檐廊的春日花束",
@@ -62,7 +62,7 @@
       "soft peaceful afternoon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

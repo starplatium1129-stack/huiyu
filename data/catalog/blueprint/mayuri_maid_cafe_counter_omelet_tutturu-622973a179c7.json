@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mayuri_maid_cafe_counter_omelet_tutturu",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2569,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mayuri_maid_cafe_counter_omelet_tutturu",
     "title": "咖啡厅木吧台的爱心蛋包",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Leaning softly against a gleaming wooden cafe bar, she holds a warm ceramic plate of omelet rice with a delighted downward smile. Warm amber glass pendant lamps hang overhead past dark shelves lined with floral porcelain teacups. A polished brass espresso machine gleams calmly along the right side of the tidy counter. Delicate embroidered lace placemat fabric rests beneath the warm plate across the lower edge. Rich golden indoor light softens dark wood shadows in a cheerful vertical view.",
     "characterId": "shiina_mayuri",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_sheer_nightgown_morning_wake",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2710,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shinano_sheer_nightgown_morning_wake",
     "characterId": "shinano",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "黎明初绽的温柔寝殿内，她轻侧卧在松软云纹软榻上，蓬松洁白的狐尾微微舒展，偏头安静望着薄纱帘外渐染玫瑰金色的破晓天光。",
     "action": "安静侧卧在松软的软榻床铺间，一手轻搭身旁蓬松的软枕边缘，偏头望向飘动薄纱外的破晓晨光",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "薄纱丝帘飘拂、晨曦初照的宏大古典软榻寝室",
     "timeOfDay": "morning",
     "lighting": "淡粉与浅金交织的清晨曦光穿透层叠薄纱，在床榻与白尾之间渲染出通透温暖的羽化光晕",

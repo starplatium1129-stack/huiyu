@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_snowy_wall",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 993,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在覆雪的城垛石台边缘，单手轻扶冰冷砖石墙面，偏头安静望向远方白茫茫的雪原",
     "camera": "略低角度的广角横幅构图，强调绵延城墙与茫茫雪野的广阔空间感",
@@ -47,7 +47,7 @@
       "subtle mist",
       "fantasy winter"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "snow",
       "wall",

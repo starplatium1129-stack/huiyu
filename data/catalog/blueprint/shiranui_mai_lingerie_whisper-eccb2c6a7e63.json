@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3360,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shiranui_mai_lingerie_whisper",
     "characterId": "shiranui_mai",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "春夜微凉的古风道场内庭，她斜倚坐在雕花木质回廊栏杆边，单手轻展红白折扇半遮唇角，目光柔和地望向石灯笼暖光下缓缓飘落的夜樱花瓣。",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

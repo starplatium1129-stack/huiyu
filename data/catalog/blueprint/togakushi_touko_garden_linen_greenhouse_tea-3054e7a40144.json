@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_garden_linen_greenhouse_tea",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2650,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "togakushi_touko_garden_linen_greenhouse_tea",
     "characterId": "togakushi_touko",
@@ -12,7 +12,7 @@
     "title": "户隐憧子 · 庭院花房的午后茶歇",
     "category": "私享时刻",
     "description": "明净复古的玻璃花房中白山茶花盛开，温润阳光透过玻璃穹顶洒满藤编家具。她坐在白山茶花环绕的藤编扶手椅上，端起红茶杯侧望窗外明媚光影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "vintage glass botanical greenhouse blooming with white camellias",
     "action": "坐在白山茶花环绕的藤编扶手椅上，端起红茶杯侧望午后阳光",
     "timeOfDay": "afternoon",

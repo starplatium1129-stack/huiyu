@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_morning_sunlight_kitten_cuddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2255,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kotori_morning_sunlight_kitten_cuddle",
     "characterId": "kotori_itsuka",
@@ -12,7 +12,7 @@
     "title": "五河琴里 · 晨曦软被间的慵懒初醒",
     "category": "私密温存",
     "description": "明媚温暖的晨间卧室内，大片日光铺满蓬松床褥，她侧蜷在柔软枕头堆里，轻咬一根细糖棍，半眯双眼望向窗边跳动的光斑。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阳光洒满的明亮晨间卧室大床",
     "action": "侧蜷在柔软枕头与蓬松软被间，指尖轻拈糖果细棍，目光柔和望向窗外晨光。",
     "timeOfDay": "morning",

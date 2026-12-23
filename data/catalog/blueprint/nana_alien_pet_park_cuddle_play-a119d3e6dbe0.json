@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nana_alien_pet_park_cuddle_play",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1264,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "盘膝坐在树荫下的格子野餐垫上，双手轻柔地抱着毛茸茸的小型异星生物贴近脸颊，微笑着看向它晃动的小尾巴。",
     "camera": "略高斜侧广角抓拍，将树荫前景、野餐小物与明亮草坡自然串连。",
@@ -53,7 +53,7 @@
       "depth of field",
       "natural park"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "park",
       "grass",

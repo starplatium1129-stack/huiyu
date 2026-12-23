@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_toy_store",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 163,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_toy_store",
     "title": "伊莉雅丝菲尔 · 玩具店橱窗旁的毛绒拥抱",
@@ -67,7 +67,7 @@
     "negativeTokens": [
       "looking at viewer"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "sfw_lavender_toyshop_pinafore",
     "coverageTags": [
       "daily"

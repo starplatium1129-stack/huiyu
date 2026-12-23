@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_lingerie_whisper",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 3435,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rikuhachima_aru_lingerie_whisper",
     "characterId": "rikuhachima_aru",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "深夜整理完事务所账目后，她略显疲惫地靠坐在红色天鹅绒与旧皮沙发的扶手边，手指轻按在桌角散落的拉面账单上，偏头看向一旁堆积的文件。",
     "outfitId": "crimson_velvet_bustier_set",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

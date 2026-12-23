@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3273,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "hoshino_ai_lingerie_whisper",
     "characterId": "hoshino_ai",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "数万人狂热欢呼的东京巨蛋巡演落幕。B小町的绝对C位星野爱卸下耀眼的演出裙，换上一袭如极光般流转的紫粉爱心亮片真丝吊带睡裙。她坐在卸妆镜前，单手托着下巴，另一只手指尖在脸颊旁俏皮地比出心形。那对标志性的六角星形双眸在灯火中迸发出摄人心魄的光彩，嘴角勾勒出完美却深不可测的偶像笑意——「呐……今天的爱，也把‘爱你们’的谎言表演得无可挑剔对吧？……嘘，但这身睡衣只展示给特定的你一个人看……这个秘密，可绝对不能告诉歌迷们哦♡」",
     "outfitId": "pink_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

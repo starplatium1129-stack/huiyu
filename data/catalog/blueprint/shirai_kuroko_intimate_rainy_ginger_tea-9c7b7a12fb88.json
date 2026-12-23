@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_intimate_rainy_ginger_tea",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2037,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "characterId": "shirai_kuroko",
     "outfitId": "training_pants",
@@ -12,7 +12,7 @@
     "title": "白井黑子 · 暴雨之夜的温热姜茶",
     "category": "私密温存",
     "description": "在暴雨中执行完风纪委员防卫任务后，黑子全身湿透地回到安全屋。换上宽松深色居家服的她双手捧着滚烫的姜茶，雨水打湿的碎发贴在绯红的面颊旁。当少年的大掌包裹住她冻得冰凉的指尖时，黑子眼睫轻轻一颤，顺从地将微凉的身子靠进对方胸膛。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "窗外暴雨敲打的温馨安全屋木桌与暖黄台灯旁",
     "action": "安静坐在安全屋木桌前的柔软坐垫上，双手紧捧冒起热汽的陶瓷姜茶杯取暖，轻垂眼睫微红脸颊望着窗外雨痕放松喘息",
     "timeOfDay": "night",

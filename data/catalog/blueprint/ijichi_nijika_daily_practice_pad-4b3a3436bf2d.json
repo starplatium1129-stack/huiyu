@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_daily_practice_pad",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2004,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ijichi_nijika_daily_practice_pad",
     "title": "伊地知虹夏 · 先把这一拍敲稳",
@@ -44,7 +44,7 @@
     "promptProse": "Seated steadily on a compact folding stool, she leans slightly forward to tap a pair of wooden drumsticks lightly against a rubber practice pad while keeping her focused gaze downward on the steady rhythm. Above her, acoustic foam ceiling panels meet warm recessed track spotlights illuminating the practice room. To the mid-left, tall vertical studio windows diffuse bright afternoon sky light, above a small wooden metronome perched on the lower-left shelf ledge. Along the bottom margin, scuffed dark studio flooring catches muted daylight streaks. Warm honey drumstick and wood tones balance crisp cool window daylight in a vertical candid angle with shallow depth of field.",
     "animaCaption": "She sits steadily on a folding studio stool, leaning forward to tap wooden drumsticks cleanly onto a rubber practice pad while focusing intently downward. Overhead, acoustic foam tiles meet warm recessed studio spotlights. Tall studio windows bathe the mid-left wall in diffused afternoon daylight, above a compact wooden metronome resting neatly on the lower-left ledge. Scuffed dark rehearsal floorboards line the bottom border. Warm wood highlights balance cool window daylight in a vertical candid shot.",
     "camera": "竖构图侧面平拍，右侧专注身影与左侧隔音墙窗景形成舒适平衡，自然光柔和洒落。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "lighting": "rehearsal room daylight",
     "location": "排练室窗边",
     "characterId": "ijichi_nijika",

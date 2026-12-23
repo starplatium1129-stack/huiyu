@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_pastry_choice",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2939,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "w_arknights_pastry_choice",
     "characterId": "w_arknights",
@@ -61,7 +61,7 @@
       "1girl"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_morning_boyfriend_shirt_blush",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1770,
   "createdAt": "2026-10-21T13:40:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "haruna_morning_boyfriend_shirt_blush",
     "title": "西连寺春菜 · 晨光窗边的轻风纱帘",
@@ -18,7 +18,7 @@
     "location": "洒满晨光的卧室木地板窗边",
     "mood": "清新、安静、带着晨间微羞暖意",
     "timeOfDay": "早晨",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "window",

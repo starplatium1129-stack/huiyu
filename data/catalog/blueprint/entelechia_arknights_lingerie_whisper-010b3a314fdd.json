@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3150,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "entelechia_arknights_lingerie_whisper",
     "characterId": "entelechia_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "深夜典藏音乐室木地板上流淌暗金灯影，她蹲坐在红木矮几与复古大喇叭留声机旁，指尖轻扶黑胶唱针。",
     "outfitId": "abyssal_jacquard_chemise",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

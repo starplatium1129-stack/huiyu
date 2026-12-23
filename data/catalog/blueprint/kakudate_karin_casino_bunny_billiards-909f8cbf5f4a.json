@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_casino_bunny_billiards",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2101,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kakudate_karin_casino_bunny_billiards",
     "characterId": "kakudate_karin",
@@ -12,7 +12,7 @@
     "title": "角楯花凛 · 黄金游船桌球室的瞄准",
     "category": "名流潜入",
     "description": "极尽奢华的游轮贵宾VIP厅内，绿色丝绒斯诺克桌球台在水晶吊灯下流光溢彩。花凛换上了引人瞩目的黑色高叉漆皮兔女郎连体衣，俯身压低重心架杆击球。小麦色健康紧致的背部与臀腿曲线毕露，金眸凝视着白球，散发出兼具危险特工与致命尤物的双重魅力。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "豪华游船贵宾桌球休息室",
     "action": "屈身前倾轻靠在墨绿绒面桌球台沿，双手稳稳架起木质球杆，目光冷静锁定前方雪白母球",
     "timeOfDay": "night",

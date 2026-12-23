@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_bridal_portrait",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 488,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aisha_greyrat_bridal_portrait",
     "title": "爱夏 · 花廊暮色小憩",
@@ -16,7 +16,7 @@
     "mood": "柔和、恬静、眷恋",
     "camera": "竖构图偏左坐姿拍摄，右侧展开藤蔓石柱与暮色花园花丛纵深",
     "category": "唯美",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bridal",
       "wedding",

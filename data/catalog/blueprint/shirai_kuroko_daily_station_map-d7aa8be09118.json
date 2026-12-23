@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_station_map",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2018,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shirai_kuroko_daily_station_map",
     "title": "白井黑子 · 下一站换哪条线",
@@ -44,7 +44,7 @@
     "promptProse": "She leans casually against the steel station railing beneath winter canopy shelter, holding open a crisp folded transit map with both hands while scanning transfer lines intently down off-camera. Overhead spans a dark corrugated station canopy rimmed by glowing cool-white platform light tubes against chilly pale clouds. Along the left side stand bright glass station doors reflecting distant blurred commuter shadows across polished metal frames. Beneath her lie speckled pale granite plaza tiles swept clean by cold crisp winter daylight shadows. Cool sterile transit lighting contrasts subtly against soft warm indoor lobby glow in a vertical candid angle using shallow depth of field.",
     "animaCaption": "Leaning against a metal railing beneath a winter station canopy, she opens a folded transit map with both hands while checking transfer stops intently. Cool-white overhead canopy lights line dark steel framing against pale chilly clouds. Bright glass station entrance doors border the left side above clean speckled granite plaza tiles. Crisp winter daylight offsets faint warm lobby light inside a sharp vertical candid perspective using shallow depth of field across the natural vertical frame.",
     "camera": "略高俯角三分之二竖屏抓拍，浅景深",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "lighting": "清朗冬日斜阳穿过透明雨棚骨架，与金属护栏冷色反光相映",
     "location": "冬日车站入口雨棚护栏下",
     "characterId": "shirai_kuroko",

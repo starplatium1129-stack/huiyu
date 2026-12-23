@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshimi_miyabi_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3194,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "hoshimi_miyabi_lingerie_whisper",
     "characterId": "hoshimi_miyabi",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "新艾利都对空六课深夜的演武道场。被誉为‘虚狩’的星见雅换下一身繁琐的制服铠甲，身着一件极简玄色和风单肩系带衬衣。她端正地盘坐在道场草席正中央，名刀横陈在紧绷修长的大腿上，双目微闭运转着斩裂以太的呼吸法。狐耳警觉地感知着方圆百米的气流，清冷白发随室内轻微气旋浮动。她并未睁眼，却已精准感知到你的存在，声音清冷如碎玉——「心神未定，气息微乱……是空洞的鸣响扰乱了你的心智么？坐下吧。在我的剑锋结界之内，任何以太侵蚀皆不可近身。」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_veranda_sunset_stargaze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2186,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "stella_veranda_sunset_stargaze",
     "characterId": "stella_vermillion",
@@ -12,7 +12,7 @@
     "title": "史黛菈 · 宿所阳台的落日微风",
     "category": "浪漫约会",
     "description": "金色黄昏浸染的宿舍阳台上，她放松地倚靠在阳台栏杆边的藤编椅里，微偏头望向橘红暮色与初显星点的远方天际。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "铺满晚霞暖光的宿所套房露台阳台",
     "action": "安静靠坐在阳台藤编躺椅上，手臂轻搭金属扶手，侧过头远眺渐暗天幕中的第一颗星",
     "timeOfDay": "sunset",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_cake_tasting_cream_cheek",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1505,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "waguri_cake_tasting_cream_cheek",
     "title": "蛋糕店靠窗的第一小口",
@@ -64,7 +64,7 @@
     "negativeTokens": [
       "shop apron"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

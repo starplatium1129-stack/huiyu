@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc316",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 95,
   "createdAt": "2026-12-20T06:40:00.000000000+00:00",
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc316",
     "title": "暗刷水彩 · 琥珀微光绘本海报",
@@ -23,7 +23,7 @@
     "lighting": "掌心琥珀光球暖光与通透水彩环境光",
     "camera": "半身绘本概念肖像与抽象水彩笔刷背景",
     "emotion": "静谧温柔",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, black_hair, long_hair, yellow_eyes, mole_under_eye, two red hairclips, white blouse, black ribbon trim, hands up, holding glowing gem, glowing amber orb, close to chest, closed mouth, gentle serene gaze, looking at viewer, sketchy painterly style, watercolor strokes, abstract green and amber background, soft pastel shapes, dreamy whimsical atmosphere, medium shot",
     "negative": "photorealistic room, cluttered interior, harsh fluorescent light, watermark, text",

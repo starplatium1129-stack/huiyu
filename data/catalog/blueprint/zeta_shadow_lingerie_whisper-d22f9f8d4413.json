@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3514,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zeta_shadow_lingerie_whisper",
     "characterId": "zeta_shadow",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "静谧的古代神殿穹顶浸在银白月色中，她如灵猫般伏低蹲踞在高处石雕横梁上，暗金眼眸在阴影里安静俯瞰下方空旷大厅。",
     "outfitId": "feline_harness_monokini",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

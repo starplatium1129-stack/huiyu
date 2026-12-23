@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kisara_engage_kiss_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3226,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kisara_engage_kiss_swimsuit_allure",
     "characterId": "kisara_engage_kiss",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海浪在伞外发出慵懒的声响。木更半跪在软垫上，修长的双腿紧紧挨着你，粉色的长发垂落在你的臂弯里。她两手捧着洗净的冰镇巨峰葡萄，将最甜的一颗轻轻抵在你的唇瓣上，粉色双眸深处泛着近乎沉醉的爱意微光——「修～张开嘴，啊——！冰镇葡萄剥好了哦。今天修的视线只能停留在木更身上，就算是沙滩上路过的漂亮女孩子也不准看一眼！如果不听话的话……木更可是会把修的嘴唇直接当成葡萄吃掉的哦♪」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

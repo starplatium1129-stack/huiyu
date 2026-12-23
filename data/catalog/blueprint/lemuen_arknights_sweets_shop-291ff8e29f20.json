@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_sweets_shop",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 559,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "安静坐于靠窗木桌旁的轮椅上，一手轻托玻璃高脚草莓圣代杯，另一手执小银勺舀起一勺冰淇淋轻递向桌面侧方",
     "camera": "wide bright patisserie window view capturing the sunlit display counter and cozy wheelchair nook",
@@ -47,7 +47,7 @@
       "subtle shadows",
       "healing mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "cafe",
       "sweets",

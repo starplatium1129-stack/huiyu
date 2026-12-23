@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_r18_b7_01",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1623,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kasugano_sora_r18_b7_01",
     "title": "春日野穹 · 夏夜缘侧的黑兔与风铃",
@@ -64,7 +64,7 @@
       "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "kreaStyleHint": "",
     "animaStyleHint": "",

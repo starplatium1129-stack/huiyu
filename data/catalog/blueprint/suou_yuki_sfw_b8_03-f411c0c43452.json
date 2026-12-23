@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 786,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "盘腿随意坐在蓬松地毯上，一手伸进脆片包装袋，一手稳稳捧着翻开的漫画书，凌乱发梢翘起神情惬意。",
     "adult": false,
@@ -53,7 +53,7 @@
       "photo background",
       "anime illustration"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "bedroom",

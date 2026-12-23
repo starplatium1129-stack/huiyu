@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_intimate_suite_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2122,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurodate_haruna_intimate_suite_whisper",
     "characterId": "kurodate_haruna",
@@ -12,7 +12,7 @@
     "title": "黑馆晴奈 · 高空夜景窗畔的静谧微醺",
     "category": "私密温存",
     "description": "夜幕低垂，高层套房的全景落地窗外铺展着如星河般的都市霓虹。她轻倚在窗边软榻上，手执晶莹的高脚杯，侧颜静静凝望窗外流转的车流与夜海。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "luxury high-rise suite before panoramic night cityscape window",
     "action": "轻倚在全景落地窗边软榻上，单手轻握高脚杯，侧首凝望窗外繁华的都市夜海。",
     "timeOfDay": "night",

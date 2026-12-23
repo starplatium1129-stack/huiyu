@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_cryo_awakening",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 753,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "administrator_arknights_cryo_awakening",
     "characterId": "administrator_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "早晨",
     "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "outfitId": "gray_piped_pajamas",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "milk",
       "mug",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_ortinax_launch",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 203,
   "createdAt": null,
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "negativeTokens": [
       "readable telemetry"
@@ -65,7 +65,7 @@
       "depth of field",
       "cinematic lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "ortinax_armor",
     "coverageTags": [],
     "animaCaption": "Kneeling on one knee on the steel launch platform, she looks down intently while testing the heavy shield latches. A blue diagnostic terminal, coiled power cables, and a torque wrench occupy the foreground decking. Scuffed hazard paint, an open checklist clipboard, and loose bolts lie near her feet. Hydraulic gantry arms line the left side, while hangar blast doors and cargo crates anchor the right. Cool overhead lamps contrast with cyan console glow as thin coolant mist drifts across a low-angle wide shot with depth of field.",

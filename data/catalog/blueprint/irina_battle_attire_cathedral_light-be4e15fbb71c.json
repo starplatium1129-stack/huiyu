@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_battle_attire_cathedral_light",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2759,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "irina_battle_attire_cathedral_light",
     "characterId": "irina_shidou",
@@ -12,7 +12,7 @@
     "title": "紫藤伊莉娜 · 圣光大教堂的虔诚祈愿",
     "category": "High School DxD",
     "description": "高耸入云的哥特大教堂内，伊莉娜身着教会圣天使战衣，手中拟态之剑散发灿烂光芒，阳光透过彩绘花窗在她身上织就斑斓圣衣。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "哥特式大教堂彩色玻璃窗前的石阶圣坛",
     "action": "双膝跪伏在铺着红毯的石质祈祷阶前，双手交叠稳稳握住斜抵地面的装饰长柄剑柄端，仰望高处光束",
     "timeOfDay": "白昼",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miku_morning_bed_darling_worship",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2219,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "miku_morning_bed_darling_worship",
     "characterId": "izayoi_miku",
@@ -12,7 +12,7 @@
     "title": "晨曦寝室的浅紫床榻",
     "category": "私密温存",
     "description": "明媚晨光洒满高层顶层卧室，浅紫被褥柔和如云，她俯卧在叠层软枕上双手轻托下颌，微偏头望向落地窗边轻晃的纱帘。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阳光充沛且铺着淡紫床品的顶层主卧",
     "action": "俯卧在松软的淡紫被褥间，双手轻托下颌，柔和目光望向窗边摇曳的薄纱与花瓶",
     "timeOfDay": "morning",

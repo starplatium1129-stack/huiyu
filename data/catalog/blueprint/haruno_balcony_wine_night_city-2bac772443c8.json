@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruno_balcony_wine_night_city",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 370,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "haruno_balcony_wine_night_city",
     "title": "雪之下阳乃 · 深夜阳台的霓虹与酒杯",
@@ -63,7 +63,7 @@
       "crisp"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

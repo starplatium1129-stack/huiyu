@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_night_market",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 537,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "她端坐在街边小吃摊前的红色塑料圆凳上，一手握着竹签品尝热气腾腾的鱼丸串，另一手轻搭膝侧，目光安静侧望向旁边翻炒的铁板摊位。",
     "camera": "宽幅横向夜市抓拍，人物居于画面左侧，右侧铺展蒸腾白雾、红蓝暖光灯笼与热闹摊位木架，浅景深烘托市井烟火。",
@@ -51,7 +51,7 @@
       "ambient haze",
       "film grain"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "night_market",
       "lantern",

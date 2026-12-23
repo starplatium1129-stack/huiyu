@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_goldfish_scoop_matsuri_joy",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2544,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "delta_shadow_goldfish_scoop_matsuri_joy",
     "title": "祭典水盆前的扑鱼雀跃",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She crouches beside a wooden tub at a summer festival stall, looking down intently at darting orange goldfish. A plastic bowl, spare paper nets, and a paper napkin holding a skewer sit on the damp ledge. Water puddles and stray confetti spot the ground. Glowing crimson paper lanterns line wooden stalls on the left, while blurred crowds recede beneath twilight sky on the right. Warm lantern light shimmers across water ripples in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "characterId": "delta_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

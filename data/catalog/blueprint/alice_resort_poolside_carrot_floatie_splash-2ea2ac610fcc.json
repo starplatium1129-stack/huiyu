@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_resort_poolside_carrot_floatie_splash",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1809,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_resort_poolside_carrot_floatie_splash",
     "title": "爱丽丝 · 阳光度假泳池的水畔嬉笑",
@@ -19,7 +19,7 @@
     "lighting": "盛夏透亮的强烈直射阳光与水面折射在肌肤上的晶莹网状水波纹光影",
     "camera": "横构图平视略偏低机位，晴空日光在水面映出清透波纹",
     "mood": "灿烂欢快",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic",
       "character_featured"

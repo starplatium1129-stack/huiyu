@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_mansion_fireplace_knit_wine",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2679,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aozaki_aoko_mansion_fireplace_knit_wine",
     "characterId": "aozaki_aoko",
@@ -12,7 +12,7 @@
     "title": "苍崎青子 · 洋馆壁炉前的夜酌时光",
     "category": "私密温存",
     "description": "石砌壁炉内柴火噼啪作响，她慵懒地倚坐在波斯地毯旁的软垫上，指尖轻晃高脚杯，目光柔和地凝望着跳动的炉火。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "石砌壁炉与波斯地毯装饰的复古洋馆起居室",
     "action": "斜倚于壁炉前厚实软垫上轻晃酒杯，侧脸映着暖橘火光安静凝望炉膛余烬",
     "timeOfDay": "night",

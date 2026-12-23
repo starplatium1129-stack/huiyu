@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_convenience_snack",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1766,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "si_arknights_convenience_snack",
     "characterId": "si_arknights",
@@ -18,7 +18,7 @@
     "mood": "轻松可爱",
     "description": "阵线补给站外的便利店玻璃窗前，街灯明亮。祀双手捧着冒着白气的纸杯，小口咬着热乎乎的萝卜，被热气熏得微微眯起双眼，双颊透着冻红与满足的红晕——「开拓站的关东煮比想象中好吃多了……喂，不准抢我的鱼饼！」",
     "outfitId": "sfw_oversized_hoodie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

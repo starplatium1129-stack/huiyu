@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alya_rainy_station_umbrella",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 775,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "安静坐在站台金属长凳上，双手握住倚在身旁地面撑开的透明雨伞伞柄，侧头凝望伞缘滑落的晶莹雨滴",
     "camera": "横构图平视微侧取景，雨廊暖黄照明与阴雨冷青天色交融",
@@ -54,7 +54,7 @@
       "1girl",
       "solo"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "train_station",
       "rain",

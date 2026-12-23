@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc051",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 74,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc051",
     "title": "打烊吧台大理石面的咖啡师围裙",
@@ -23,7 +23,7 @@
     "lighting": "单盏黄铜吊灯聚光与深暗吧台背景",
     "camera": "吧台正面平视中景",
     "emotion": "羞怯顺从",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, naked apron, dark brown canvas barista apron loosely draped with neck strap unhooked on one side, exposed bare breasts, nipples, bare shoulders, no underwear, pussy visible between parted thighs, black thighhighs, two red hairclips, sitting perched on polished marble coffee counter, hands resting back on cool marble, black shirt discarded on bar stool beside her, heavy crimson blush, shy averted-then-returning golden eyes, dark closed cafe, focused warm brass pendant lamp overhead, dramatic spotlight glow, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_azur_knit_trench_autumn_cafe_terrace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2720,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "st_louis_azur_knit_trench_autumn_cafe_terrace",
     "characterId": "st_louis_azur",
@@ -13,7 +13,7 @@
     "category": "约会日常",
     "description": "秋日午后暖阳透过金黄梧桐叶洒落在巴黎风情街角，她坐在露天藤编咖啡座前轻捧瓷杯，侧首微笑欣赏街头缓缓飘落的秋叶。",
     "action": "坐在金色秋叶下的露天咖啡座前轻捧瓷杯，侧目欣赏街头落叶",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "charming Parisian style outdoor sidewalk cafe under golden autumn trees",
     "timeOfDay": "afternoon",
     "lighting": "秋日低斜暖阳穿过金黄树冠形成斑驳光影，瓷杯与金属桌沿闪耀暖亮高光",

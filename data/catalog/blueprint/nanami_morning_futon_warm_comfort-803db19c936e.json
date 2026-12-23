@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_morning_futon_warm_comfort",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2291,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nanami_morning_futon_warm_comfort",
     "characterId": "aoyama_nanami",
@@ -12,7 +12,7 @@
     "title": "青山七海 · 晨曦榻榻米的安宁小憩",
     "category": "私密温存",
     "description": "初升阳光洒满榻榻米床铺。马尾解开后的深茶长发披散在枕边，七海整个人依偎在你的怀里，小手抚摸着你的下巴，带着初尝圆满后的纯真甜笑，用关西腔轻声唤你早安。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光柔和洒入的清晨榻榻米和室",
     "action": "安宁侧卧在铺好的柔软枕畔，一手轻搭在棉枕边沿，神情恬静地望向窗边暖光",
     "timeOfDay": "morning",

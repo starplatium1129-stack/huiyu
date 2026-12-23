@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_dawn_blanket",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2067,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "acheron_dawn_blanket",
     "title": "黄泉 · 天亮之前",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She reclines quietly against soft pillows propped against a dark wooden headboard before sunrise. Turning her face slightly away, she watches a narrow strip of pale dawn light slice through thick indigo window curtains. One hand rests loosely over the edge of the folded linen bedding while her expression stays calm and unreadable. A small glass tumbler and an extinguished brass lamp sit quietly on the uncluttered nightstand beside her. Cool steel-blue twilight fills the sparse bedroom, casting long gentle shadows across polished timber floors.",
     "characterId": "acheron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

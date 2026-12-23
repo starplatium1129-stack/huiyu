@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_rain_courtyard",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 570,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "安静地侧倚在潮湿的木质廊柱旁，单手托腮垂眼凝望庭院里随雨点轻轻颤动的芭蕉叶与积水涟漪。",
     "camera": "竖幅偏左构图，人物倚靠左侧湿润木柱，右侧留出雨幕芭蕉与石灯庭院纵深，虚化顶部滴水屋檐与前景青石水洼",
@@ -53,7 +53,7 @@
       "soft bokeh",
       "tranquil mood"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "rain",
       "courtyard",

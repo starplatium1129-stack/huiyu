@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_sfw_b7_01",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1623,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuonji_alice_sfw_b7_01",
     "title": "久远寺有珠 · 洋馆客厅的炉火",
@@ -62,7 +62,7 @@
       "solo composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_wind_turbine_bridge_yuisen_dawn_slash",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2611,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kanzaki_wind_turbine_bridge_yuisen_dawn_slash",
     "title": "神裂火织 · 破晓风车桥的拔刀一瞬",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Crouching low beside a bridge steel cable railing at dawn, she looks to the side toward sunrise while gripping the hilt of a long slender blade. Guardrail bolts, painted lane reflectors, and a steel curb run near her feet on the walkway. Fine road grit, tire marks, and morning dew speckle the concrete deck. White wind turbines rise on the left, sunlit skyline opens to the right, and suspension cables soar behind. Brilliant amber sunrise cuts cold blue air in a dynamic low-angle candid wide shot.",
     "characterId": "kanzaki_kaori",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

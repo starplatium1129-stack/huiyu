@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_supermarket_sale_triumph",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2764,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rossweisse_supermarket_sale_triumph",
     "characterId": "rossweisse",
@@ -12,7 +12,7 @@
     "title": "罗丝薇瑟 · 生鲜超市特卖柜前的精打细算",
     "category": "High School DxD",
     "description": "傍晚生鲜区冷白灯光明亮，她俯身在冷藏柜前认真端详贴着半价黄标签的霜降牛肉。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "温馨明亮的生鲜超市特卖专区",
     "action": "微微俯身在超市冷藏柜前拿起半价黄标签牛肉比对",
     "timeOfDay": "傍晚限时抢购时间",

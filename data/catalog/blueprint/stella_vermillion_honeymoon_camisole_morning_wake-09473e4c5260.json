@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_honeymoon_camisole_morning_wake",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2738,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "stella_vermillion_honeymoon_camisole_morning_wake",
     "characterId": "stella_vermillion",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "柔和晨光洒落的蜜月主卧套房内，她慵懒侧卧在松软白枕与丝滑床单间，指尖轻揉微困眼角，视线安静望向床头被晨光染暖的花瓶。",
     "action": "侧卧在松软白枕间，轻抬指尖揉着眼角，望向窗边暖光中的花瓶",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "柔和晨光洒满的豪华蜜月主卧套房",
     "timeOfDay": "morning",
     "lighting": "清浅奶油色晨曦穿透白纱，在枕畔晕开温柔光斑",

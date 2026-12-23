@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_r18_b8_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 67,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "makinohara_shouko_r18_b8_04",
     "title": "牧之原翔子 · 深夜静室的月光守望",
@@ -64,7 +64,7 @@
       "gentle light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "kreaStyleHint": "",
     "animaStyleHint": "",

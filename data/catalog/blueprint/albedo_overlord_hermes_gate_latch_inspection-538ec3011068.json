@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "albedo_overlord_hermes_gate_latch_inspection",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3946,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "albedo_overlord_hermes_gate_latch_inspection",
     "characterId": "albedo_overlord",
@@ -60,7 +60,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "armor",
       "gate",

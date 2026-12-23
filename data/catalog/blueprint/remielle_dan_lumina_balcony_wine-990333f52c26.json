@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_lumina_balcony_wine",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19143,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "remielle_dan_lumina_balcony_wine",
     "characterId": "remielle_dan",
@@ -22,7 +22,7 @@
     "animaStyleHint": "light_novel_cover",
     "description": "俯瞰璀璨霓虹海湾与都市灯海的高空石栏露台。她轻倚雕花石栏手执晶莹香槟杯，侧颜望向夜色下波光流动的海湾。",
     "outfitId": "new_eridu_velvet_gown",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "formal"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_cloud_peak",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 653,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "斜坐于绝顶青石边缘，单手轻撑石面，另一手缓缓抬向夜空虚揽流光，目光悠远地投向璀璨银河",
     "camera": "低角度广角斜拍，前景青石与松枝呼应远方无垠云海与星空",
@@ -50,7 +50,7 @@
       "expansive depth of field",
       "poetic atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "starry_sky",
       "cloud",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_morning_qipao_hair_comb",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2668,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunohara_shun_morning_qipao_hair_comb",
     "characterId": "sunohara_shun",
@@ -13,7 +13,7 @@
     "category": "私享时刻",
     "description": "雕花木窗透入清透晨光，照亮古色古香的实木梳妆台与青铜圆镜。她端坐在圆凳上，手持温润檀木梳缓缓梳理长发，垂眸凝视镜中倒影。",
     "action": "端坐于雕花木窗前的梳妆台边，手持檀木梳慢理长发并凝视铜镜",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "traditional Chinese vanity table beside carved lattice window",
     "timeOfDay": "morning",
     "lighting": "crisp pale morning sunlight streaming through lattice woodwork with soft warm bounce",

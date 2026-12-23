@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3428,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "ushio_noa_swimsuit_allure",
     "characterId": "ushio_noa",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "午后海风轻拂的白色木质遮阳回廊上，她侧坐在长椅边缘，头顶淡光环微浮，手持记录笔望向远处碧蓝海面。",
     "outfitId": "lilac_cutout_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_slime_fitting_measurement",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2820,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "eta_shadow_slime_fitting_measurement",
     "characterId": "eta_shadow",
@@ -12,7 +12,7 @@
     "title": "埃塔 · 实验室的数据校准日",
     "category": "疯狂研究",
     "description": "工坊测量台旁摆满棱镜与晶簇，她坐在低矮木台边缘低头拉直布质软尺，对照悬浮记录晶石细细抄录尺寸数据。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "摆满棱镜、软尺与发光晶簇的实验室测量台",
     "action": "坐在木质测量台边缘，双手捏着软尺两头低头核对刻度，身旁摆放记录板与水晶棱镜",
     "timeOfDay": "day",

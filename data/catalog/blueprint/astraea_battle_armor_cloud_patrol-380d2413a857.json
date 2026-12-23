@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_battle_armor_cloud_patrol",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2751,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "astraea_battle_armor_cloud_patrol",
     "characterId": "astraea",
@@ -12,7 +12,7 @@
     "title": "阿斯特蕾亚 · 云海高台的晨光展颜",
     "category": "Sora no Otoshimono",
     "description": "蔚蓝高空云海翻滚，阿斯特蕾亚身着西纳普斯近战战斗服，晶莹光之剑 Chrysaor 在手中流转光辉，纯白机械光翼尽展。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "清晨万里晴空云海之上的开阔白石高台边缘",
     "action": "放松坐在高台光滑的白石矮柱台座上，一手轻撑身旁石面，另一手轻松抬起朝远方晴空挥动，绽开元气灿烂的笑容",
     "timeOfDay": "清晨上午",

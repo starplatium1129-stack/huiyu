@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_supermarket",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 46,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sakurajima_mai_supermarket",
     "title": "樱岛麻衣 · 超市采购",
@@ -65,7 +65,7 @@
       "handheld basket",
       "readable labels"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "sfw_grocery_disguise",

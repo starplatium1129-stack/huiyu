@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc284",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 69,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc284",
     "title": "红沙发边松开的背带裙",
@@ -23,7 +23,7 @@
     "lighting": "休息室暖黄壁灯侧照与柔和阴影",
     "camera": "斜角贴身俯仰近景横幅",
     "emotion": "羞怯动摇",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, natsume_cafe_uniform, braided side ponytail with white rose and purple ribbon, open white shirt slipping off shoulders, lavender lace bra visible, dark brown suspender skirt with loosened straps, black thighhighs, kneeling on red sofa leaning forward, one hand braced on plush red cushion, raised hips, shy heavy blush, looking at viewer, warm indoor lamp lighting, soft dark background shadows, dutch angle, close-up, photo background, shallow depth of field, blurred background",
     "negative": "",

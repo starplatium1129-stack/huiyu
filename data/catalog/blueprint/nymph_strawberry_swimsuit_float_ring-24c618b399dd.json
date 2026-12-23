@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_strawberry_swimsuit_float_ring",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2793,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nymph_strawberry_swimsuit_float_ring",
     "characterId": "nymph",
@@ -12,7 +12,7 @@
     "title": "妮姆芙 · 阳光泳圈水果雪糕的傲娇斜瞥",
     "category": "Sora no Otoshimono",
     "description": "盛夏泳池中，妮姆芙套在透明条纹泳圈里浮在水面，身着红白草莓图案荷叶边分体泳装，小嘴咬着冰棒，略带傲娇地斜瞥着呼唤她的人。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "夏日清凉露天泳池，澄澈碧蓝池水在正午阳光下波光粼粼",
     "action": "悠闲坐在彩色充气泳圈中飘荡，一手轻扶泳圈边缘，另一手举起水果雪糕鼓腮偏头流露可爱傲娇",
     "timeOfDay": "夏日午后",

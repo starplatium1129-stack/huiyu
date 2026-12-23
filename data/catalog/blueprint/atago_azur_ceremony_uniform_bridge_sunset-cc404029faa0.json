@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "atago_azur_ceremony_uniform_bridge_sunset",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2715,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "atago_azur_ceremony_uniform_bridge_sunset",
     "characterId": "atago_azur",
@@ -13,7 +13,7 @@
     "category": "职场日常",
     "description": "落日余晖铺满巡航舰桥全景窗，爱宕倚靠着海图桌边缘，指尖轻抚置放的佩刀护手，侧眸眺望波光粼粼的金色海平面。",
     "action": "斜倚海图桌边缘，单手轻按置放的仪式佩刀护手，侧目望向全景窗外金色夕阳海面",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰金色暮海的战舰全景观测舰桥",
     "timeOfDay": "sunset",
     "lighting": "浓烈橘金夕阳透过舰窗斜射，与舱内幽蓝仪表微光形成冷暖对比",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3412,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shirai_kuroko_swimsuit_allure",
     "characterId": "shirai_kuroko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "学园泳池正午的烈日与水花。白井黑子身着大胆系带撞色抹胸泳衣，手臂系着风纪委员袖带。她伏身在池畔白瓷砖上狡黠地挑眉，双马尾轻晃，指尖微屈随时准备发动瞬移，神采奕奕地宣示着自己的夏日存在感。",
     "outfitId": "judgement_crimson_bandeau",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

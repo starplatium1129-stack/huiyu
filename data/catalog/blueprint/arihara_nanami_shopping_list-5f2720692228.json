@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_shopping_list",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2448,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_shopping_list",
     "characterId": "arihara_nanami",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She sits on a wooden stool beside the kitchen counter, looking down to compare a handwritten list against a tomato in a kraft bag. Fresh scallions, a mesh bag of onions, and a wooden bowl sit unpacked on the workspace. A ballpoint pen, curled receipt, and folded linen cloth clutter the stone edge. Afternoon sunlight hits a potted herb on the left, while cream cabinets lead toward a hallway on the right. Bright window light contrasts with soft cabinet shadows in an elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

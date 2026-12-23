@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_umbrella",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2378,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "ogiso_setsuna_umbrella",
     "characterId": "ogiso_setsuna",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "She rests calmly on a low stone bollard tucked under a convenience store awning during light evening rain, a closed clear umbrella leaning beside her while she gazes thoughtfully into the drifting drizzle. Bright white eaves drip cleanly overhead, illuminating misty reflections across the wet street on the right. Damp gray sidewalk pavers mirror soft colored lights along the lower edge. Clean cool storefront light blends softly with evening blues in a tranquil vertical portrait with blurred background.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_mirror_hall_glass_slippers_refinement",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1812,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cinderella_mirror_hall_glass_slippers_refinement",
     "title": "灰姑娘 · 镜廊晶刃映辉",
@@ -19,7 +19,7 @@
     "lighting": "深邃极夜幽蓝辉光与悬浮棱镜折射出的冷银彩斑交错",
     "camera": "竖构图微低角度仰拍，拉升冰晶镜廊无限纵向折射",
     "mood": "圣洁、冷艳、孤高",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "iconic",
       "action",

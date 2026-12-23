@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_greenhouse_seedling",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2876,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "muelsyse_arknights_greenhouse_seedling",
     "characterId": "muelsyse_arknights",
@@ -61,7 +61,7 @@
       "serene mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

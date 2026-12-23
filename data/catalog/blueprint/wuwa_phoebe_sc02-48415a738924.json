@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc02",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3302,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "端坐在管风琴木质长凳上身体微倾，一手轻抚象牙琴键，一手轻翻摊开在谱架上的泛金边乐谱，侧颜柔和微笑",
     "adult": false,
@@ -61,7 +61,7 @@
       "afternoon glow",
       "serene mood"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_r18_tatami_doggystyle_thrust",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1130,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "安静跪坐在草席中央微微低头，双手合拢温润陶盏，目光落在袅袅升起的清白茶雾上",
     "adult": false,
@@ -58,7 +58,7 @@
       "evening tea",
       "subtle shadows"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "tatami",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_wine_tasting",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2857,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_wine_tasting",
     "characterId": "vulpisfoglia_arknights",
@@ -57,7 +57,7 @@
       "shallow depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_hsr_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3524,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sparkle_hsr_lingerie_whisper",
     "characterId": "sparkle_hsr",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "黄金时刻的梦境戏院包厢露台上，她侧坐在雕花栏杆边的红绒软垫长椅上，指尖转动着精致的狐狸假面，视线斜望向空中飘落的金色礼花。",
     "outfitId": "elation_cutout_tube_dress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

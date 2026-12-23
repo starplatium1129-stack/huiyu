@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_sacred_tree_trunk_broom_snooze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2578,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ao_sacred_tree_trunk_broom_snooze",
     "title": "空门苍 · 御神木下的扫帚瞌睡",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "Leaning back against the mossy trunk of a colossal sacred cedar, she dozes with closed eyes while hugging a tall bamboo broom. Velvety moss and a pile of golden fallen leaves gather around her feet. A wooden dustpan, a stone lantern, a braided straw rope, and pine cones dot the gravel. Sunlit shrine grounds lead toward a wooden torii gate on the left, while cedar shadows shade stone steps on the right. Soft morning sunlight drifts through rustling leaves and falling amber foliage, framed in a low-angle candid wide shot.",
     "characterId": "sorakado_ao",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

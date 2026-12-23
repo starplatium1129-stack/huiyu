@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_rooftop_moon",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 855,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "斜倚在天台铁栏杆旁的石凳上，双手轻扶冰凉栏杆，目光安静望向远处沉睡的夜色街灯，任夜风拂动发梢。",
     "adult": false,
@@ -59,7 +59,7 @@
       "wide angle",
       "serene night"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "rooftop",

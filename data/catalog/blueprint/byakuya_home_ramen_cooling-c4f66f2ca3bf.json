@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "byakuya_home_ramen_cooling",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 834,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "characterId": "mimori_byakuya",
     "outfitId": "tattered_oversized_jersey",
@@ -52,7 +52,7 @@
     ],
     "camera": "竖屏偏左近距离抓拍，吊灯暖光聚焦拉面热气与桌面质感",
     "lighting": "头顶低垂的暖黄布罩吊灯将桌面与上升的白雾照得柔和温暖，厨房角落隐入安静暗影。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

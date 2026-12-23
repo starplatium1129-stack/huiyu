@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lala_boyfriend_shirt_cheerful_wave",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1772,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "lala_boyfriend_shirt_cheerful_wave",
     "title": "菈菈 · 晨风露台的栏边挥手",
@@ -18,7 +18,7 @@
     "location": "天清气朗的住宅开阔露台白色护栏旁",
     "mood": "明快、清爽、充满晨间活力",
     "timeOfDay": "早晨",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "balcony",
       "outdoors",

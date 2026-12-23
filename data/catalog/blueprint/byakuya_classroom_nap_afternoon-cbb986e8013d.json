@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "byakuya_classroom_nap_afternoon",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 830,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "趴伏在靠窗木质课桌上熟睡，脸侧向一旁背离门边，呼吸轻匀",
     "adult": false,
@@ -51,7 +51,7 @@
       "warm nostalgic mood",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "classroom",
       "desk",

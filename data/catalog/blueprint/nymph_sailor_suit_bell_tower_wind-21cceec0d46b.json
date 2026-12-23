@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_sailor_suit_bell_tower_wind",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2792,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nymph_sailor_suit_bell_tower_wind",
     "characterId": "nymph",
@@ -12,7 +12,7 @@
     "title": "妮姆芙 · 钟楼观景台的青空眺望",
     "category": "Sora no Otoshimono",
     "description": "小镇学校古典钟楼顶层的露天阳台，妮姆芙身穿深蓝初中海军水手服，双马尾随风拂动，手握纸风车，静静远眺广阔无垠的自由天空。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "古典红砖学校钟楼高处开阔的石砌观景台",
     "action": "清晨微风中，她靠坐在观景台宽厚的石砌护栏边，双手轻扶栏顶微仰起脸，神情恬静地望向远方蓝天白云",
     "timeOfDay": "清晨上午",

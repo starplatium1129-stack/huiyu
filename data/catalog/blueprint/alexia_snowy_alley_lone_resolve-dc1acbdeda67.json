@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_snowy_alley_lone_resolve",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2475,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alexia_snowy_alley_lone_resolve",
     "characterId": "alexia_midgar",
@@ -12,7 +12,7 @@
     "title": "阿蕾克希亚 · 暮色街角的可丽饼时刻",
     "category": "校园日常",
     "description": "黄昏石板路街角亮起温暖街灯，她坐在木质花坛矮沿上双手捧着刚出炉的草莓奶油可丽饼，微红着脸低头端详溢出的甜香。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "学园小镇暮色石板街角",
     "action": "安静坐在街角被夕阳晒暖的石砌花坛沿上，双手小心捧着纸卷草莓奶油可丽饼，微红着脸颊低头欣赏鲜红草莓与融化奶油的层次。",
     "timeOfDay": "dusk",

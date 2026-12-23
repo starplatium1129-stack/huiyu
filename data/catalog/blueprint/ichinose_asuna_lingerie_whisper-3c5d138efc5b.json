@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ichinose_asuna_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3291,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ichinose_asuna_lingerie_whisper",
     "characterId": "ichinose_asuna",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "温馨明亮的特勤宿舍卧室内，她俯身靠在特大号羽绒软床中央的松软枕堆间，开朗地望向窗边暖光。",
     "outfitId": "white_silk_robe",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

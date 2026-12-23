@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makise_kurisu_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3479,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "makise_kurisu_lingerie_whisper",
     "characterId": "makise_kurisu",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "秋叶原未来道具研究所里间，古旧显像管显示器泛着温暖琥珀色幽光。蜷坐在实验室旧沙发里，双手紧拉着薄毯遮到胸口，栗色长发散乱在肩头，耳尖通红地别过脸紧抿着嘴唇，紫色眼眸里尽是藏不住的慌乱。 她微微抬眸轻语——“才、才不是特意穿给你看的！只是实验做太晚换了套舒服的便服而已……笨蛋，不许乱看！”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

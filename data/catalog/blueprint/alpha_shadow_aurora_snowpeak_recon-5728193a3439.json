@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_aurora_snowpeak_recon",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2533,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alpha_shadow_aurora_snowpeak_recon",
     "title": "玻璃花房的白玫瑰微光",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She sits on a carved stone bench inside a tall glasshouse, looking down while trimming a white rose with brass shears. A wicker basket lined with linen holds freshly gathered white blooms. A copper watering can, clay pot, and fallen petals rest along the damp flagstones. Lush emerald ferns curl around iron pillars on the left, while bright glass arches shine on the right. Soft sunbeams cut through misty shade in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "characterId": "alpha_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

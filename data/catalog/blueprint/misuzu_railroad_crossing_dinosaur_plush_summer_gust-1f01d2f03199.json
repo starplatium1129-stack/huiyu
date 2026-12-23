@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misuzu_railroad_crossing_dinosaur_plush_summer_gust",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2352,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "misuzu_railroad_crossing_dinosaur_plush_summer_gust",
     "characterId": "kamio_misuzu",
@@ -12,7 +12,7 @@
     "title": "神尾观铃 · 海滨道口的夏日微风",
     "category": "校园日常",
     "description": "沿着海岸延伸的单轨电车轨道旁，蝉鸣如同潮水般汹涌。观铃单手抱紧心爱的恐龙布偶，另一只手紧紧抓着罐装蜜桃汽水。电车呼啸而过时，高马尾在阳光下跃动着耀眼的金光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "碧蓝海畔的沿海电车道口与电线杆下",
     "action": "坐在道口旁低矮护栏石墩上，一手轻扶身侧栏杆抵住海风，另一手握着冰凉玻璃汽水瓶，仰眸望向疾驰而过的白色电车与海平线。",
     "timeOfDay": "noon",

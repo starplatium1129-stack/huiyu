@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_kitchen_receipt_checking",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2226,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rossweisse_kitchen_receipt_checking",
     "characterId": "rossweisse",
@@ -12,7 +12,7 @@
     "title": "罗丝薇瑟 · 厨房餐桌的特卖账单",
     "category": "现代日常",
     "description": "午后温暖居家的厨房餐桌旁，她端坐在木椅上微微前倾，一手按住桌上拉长的超市小票，一手飞快轻点便携计算器，神情认真而节俭。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "warm cozy domestic kitchen and dining area",
     "action": "坐在餐桌木椅上俯身核对一长串超市特卖小票，右手熟练按动计算器按键，侧首仔细对照记账本上的预算数字。",
     "timeOfDay": "afternoon",

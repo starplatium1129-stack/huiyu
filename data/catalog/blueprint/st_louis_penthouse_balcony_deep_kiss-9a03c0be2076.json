@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_penthouse_balcony_deep_kiss",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2163,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "st_louis_penthouse_balcony_deep_kiss",
     "characterId": "st_louis_azur",
@@ -12,7 +12,7 @@
     "title": "圣路易斯 · 顶层公寓落地窗边的夜酌侧颜",
     "category": "私密温存",
     "description": "静谧奢华的顶层公寓落地窗前，她侧身坐在丝绒软椅上轻晃着透亮的马提尼酒杯，目光静静俯瞰脚下流光溢彩的都市夜景，暗调氛围深邃而极具张力。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰璀璨都市夜景的顶层公寓落地窗前",
     "action": "侧身坐在顶层公寓落地窗前的软椅上，轻晃马提尼杯脚并低垂视线俯瞰璀璨城市夜景",
     "timeOfDay": "night",

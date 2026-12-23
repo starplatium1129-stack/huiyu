@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_daily_window_mending",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2026,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "faln_touden_daily_window_mending",
     "title": "法琳 · 窗边的安宁补缝",
@@ -45,7 +45,7 @@
     "promptProse": "She sits quietly on a low wooden stool beside the window, smoothing a neatly mended corner of a thick woven travel blanket resting across her lap with a gentle satisfied downward gaze. Above her, a dark timber window lintel glows softly with fading golden sunset reflections creeping across rough plaster. Along the left border, an open casement reveals hushed courtyard foliage above a small canvas pouch resting flat on the sill. Below her seat, worn pine floorboards stretch warmly across the lower frame contrasted by cool gathering blue shadows. Mellow honey twilight warmth blends gracefully with quiet slate-blue evening air, captured in vertical candid framing with shallow depth of field.",
     "animaCaption": "She sits peacefully on a wooden stool by an open inn window before twilight, smoothing the neatly stitched edge of a woven travel blanket resting across her lap with a gentle downward smile. Dark timber window framing glows softly overhead. To the left, leafy courtyard branches show above a small canvas needle pouch resting safely on the sill. Worn pine floorboards anchor the foreground, merging amber sunset light with cool blue twilight in vertical candid framing and softly blurred background details.",
     "camera": "竖幅柔美偏侧构图，黄昏暖橙斜阳与室内青灰暮影交融，浅景深虚化",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "lighting": "warm lamp against blue dusk",
     "location": "旅店面向庭院的木质窗台边",
     "characterId": "faln_touden",

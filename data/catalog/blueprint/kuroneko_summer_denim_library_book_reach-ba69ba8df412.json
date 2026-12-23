@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_summer_denim_library_book_reach",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2788,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroneko_summer_denim_library_book_reach",
     "characterId": "kuroneko",
@@ -12,7 +12,7 @@
     "title": "五更琉璃 · 午后图书馆书架前的轻声寻书",
     "category": "Oreimo",
     "description": "阳光静谧的市立图书馆，琉璃换上罕见的甜美夏日便装——白色短袖泡泡袖上衣配牛仔半裙，踮起双脚伸手够取高层书架上的轻小说。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "午后静谧阳光斜照的高大图书馆过道",
     "action": "半蹲在矮木阅览凳前微微倾身，右手轻抽稳置在书架中层的厚皮书脊，听见脚步微偏头望向长廊尽头",
     "timeOfDay": "午后静谧时光",

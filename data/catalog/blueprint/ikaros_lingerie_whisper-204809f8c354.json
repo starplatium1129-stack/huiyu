@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3300,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ikaros_lingerie_whisper",
     "characterId": "ikaros",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "空美町夏夜蝉鸣渐歇的民宅回廊。人造天使Alpha代‘空之女王’伊卡洛斯，换上一件如同白云织成的纯白羽翼轻纱抹胸衬裙。可动力炉强大的她此刻唯一的执念，就是怀里那颗圆滚滚的特大条纹西瓜。她端坐在木地板凉席上，双手死死圈住冰凉的西瓜，粉色光翼温柔地在身后收拢微颤，脖颈上的断链项圈闪烁着微光。那双纯净的粉红眼眸一瞬不瞬地凝视着樱井智树，小巧的呆毛随呼吸微晃——「主人……这个西瓜圆润、饱满，且重达七点二公斤。伊卡洛斯……今晚想要抱着它一起入眠。可以吗，主人？」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

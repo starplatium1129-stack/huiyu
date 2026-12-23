@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_hiratsuka_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3466,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shizuka_hiratsuka_lingerie_whisper",
     "characterId": "shizuka_hiratsuka",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "周五深夜的单身公寓客厅内，她随意盘腿坐在矮茶几旁的地毯上，一手轻握喝了半罐的冰啤酒，微垂目光望着摊在桌上的汽车杂志与拉面店攻略。",
     "outfitId": "wine_silk_slip_robe",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

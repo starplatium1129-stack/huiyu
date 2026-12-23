@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yoshino_shrine_kagura_dance_bells",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1141,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "轻盈沉步旋身起舞，双手稳执挂满金铃的神乐木杖向侧方挥洒清响，神态端庄肃穆凝望前侧灯火",
     "camera": "横向宽幅庄重侧景，浅景深虚化前景桧木栏杆与远处鸟居，暖红篝火光晕对比深蓝夜幕，电影景深",
@@ -56,7 +56,7 @@
       "ambient light",
       "rich environment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "shrine_stage",
       "kagura_dance",

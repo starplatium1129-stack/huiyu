@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "karuizawa_kei_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3465,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "karuizawa_kei_lingerie_whisper",
     "characterId": "karuizawa_kei",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "高级公寓单人房内散发着沐浴露花香的夜晚。轻井泽惠刚刚吹干那头漂亮的金色长发，换上一袭香槟米色的丝缎细带吊带短裙，裙摆带有细密的蕾丝荷叶边。她侧坐在床沿，双脚踩在软垫上，纤细的手指正拿着粉色指甲油细细刷着脚趾甲。看见清隆坐在旁边看书，她悄悄抬起眼眸，心跳加速地把涂好的脚趾轻轻朝他那边伸了伸，语气带着少女独有的娇憨与试探——「清隆……你看这个颜色好看吗？……真是的，别只顾着看书不看我嘛。今晚……能帮我把另一只脚也涂好吗？」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

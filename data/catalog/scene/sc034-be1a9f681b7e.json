@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc034",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 37,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc034",
     "title": "打烊烘焙台面的亚麻围裙",
@@ -23,7 +23,7 @@
     "lighting": "岛台暖白垂吊灯聚光与四周暗影",
     "camera": "操作台正面平视中景",
     "emotion": "羞怯顺从",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, naked apron, floral linen apron loosely tied, untied side straps, bare shoulders, sideboob, exposed bare breasts from loose bib, nipples, no underwear, pussy visible between parted thighs, barefoot, sitting on edge of marble baking counter, hands gripping counter edge, flour dusting on table, bowl of fresh strawberries beside her, heavy blush, shy tearful gaze at viewer, dark quiet kitchen, focused warm pendant lamp overhead, dramatic spotlight shadows, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

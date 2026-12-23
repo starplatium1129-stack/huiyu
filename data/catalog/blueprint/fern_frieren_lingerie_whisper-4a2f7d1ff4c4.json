@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_frieren_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3262,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fern_frieren_lingerie_whisper",
     "characterId": "fern_frieren",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "旅行途中的普通旅店夜晚。魔法使菲伦洗完长发，换上一袭端庄保守的深紫色纯棉高领系带长睡袍。她坐在镜前，手里拿着白毛巾仔细擦拭着湿润厚重的深紫长发，看着床上把被子裹成寿司卷赖着不动的芙莉莲大人，两腮不由自主地鼓了起来，像一只憋气的小松鼠。她转头看向推门进来的修尔克（或者你），气鼓鼓地嘟囔着——「……芙莉莲大人又把换洗衣服丢在地板上了。真是的……为什么每次都要让人这么操心呢。不准笑，我是在很认真地生气哦。」",
     "outfitId": "violet_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

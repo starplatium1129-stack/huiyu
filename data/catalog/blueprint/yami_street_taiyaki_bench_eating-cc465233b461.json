@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yami_street_taiyaki_bench_eating",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1219,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "安静坐在路边木质长凳上，双手稳稳捧住纸袋包着的温热鲷鱼烧，低头小口品尝露出满意神情",
     "camera": "横向宽幅街景侧拍，浅景深虚化前景行人轮廓与招牌光晕，暖金夕阳对比街荫冷蓝",
@@ -56,7 +56,7 @@
       "ambient light",
       "rich environment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "street",
       "bench",

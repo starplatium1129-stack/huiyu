@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_sengoku_museum_date",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1847,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_miku_sengoku_museum_date",
     "characterId": "nakano_miku",
@@ -61,7 +61,7 @@
     ],
     "promptProse": "She crouches beside a wooden barrier rail in front of a glass museum display case, resting one elbow on the rail while pointing a half-open paper folding fan toward an illuminated historical plaque, her gaze locked onto the relic inside. The spotless glass showcase frames an ancient wooden tea caddy, a scroll, and brass nameplate plaques mounted on dark linen pedestals. Around her hands lie a creased exhibition pamphlet with penciled margins, a lanyard audio guide resting on the rail, and a small notebook slipped with sticky tabs. On the left dark timber wall panels carry timeline graphics, while on the right adjacent display alcoves recede into dim amber shadows, and a quiet hall archway opens behind her. Warm exhibit spotlights gleam against cool slate shadows as subtle reflections drift across the glass pane, from a candid angled over-shoulder view.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

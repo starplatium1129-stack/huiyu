@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_morning_bed_sheets_stretch",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2686,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kouzuki_kallen_morning_bed_sheets_stretch",
     "characterId": "kouzuki_kallen",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "清晨阳光铺满安静的学生宿舍卧室，微风吹动窗帘，她坐在凌乱温暖的软被间，轻轻揉了揉眼角，面向阳光洒落的窗边舒展身心。",
     "action": "坐在蓬松温暖的浅色软被中，抬手轻揉微红的眼角，面向晨光方向露出轻松舒展的神情。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "晨光洒满的宁静学生宿舍卧室大床",
     "timeOfDay": "morning",
     "lighting": "明亮温暖的初晨阳光透过窗格照亮发梢与被褥褶皱，空气清新通透",

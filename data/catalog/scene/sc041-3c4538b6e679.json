@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc041",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 62,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc041",
     "title": "暴雨高架桥后座的紧急包扎",
@@ -23,7 +23,7 @@
     "lighting": "车窗雨痕红蓝尾灯与微弱顶灯",
     "camera": "狭窄车厢贴身主观近景",
     "emotion": "焦急克制",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, fitted matte black cropped leather jacket half-unzipped, black low-cut turtleneck showing collarbone and hint of cleavage, fingerless leather gloves, rain-damp black hair strands on cheek, sitting angled in dark leather car backseat, both hands cleanly unrolling white medical gauze bandage on lap, intense worried golden eyes looking sideways at viewer, flushed cheeks, dark leather sedan interior, rain-streaked car side window with cool blue city night lights outside, warm dim car dome light, full bleed composition, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "letterboxed, white border, black border, pillarboxed, frame, car exterior",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_sfw_tatami_fold_paper",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3300,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "murasame_sfw_tatami_fold_paper",
     "characterId": "murasame",
@@ -69,7 +69,7 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",

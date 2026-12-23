@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_intimate_tent_campfire_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2020,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "chen_qianyu",
     "outfitId": "weekend_overall",
@@ -12,7 +12,7 @@
     "title": "陈千语 · 营地帐篷微火独处",
     "category": "私密温存",
     "description": "夜幕下的保温远征帐篷内，暖橘色露营灯映亮金属茶壶与折叠桌。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "夜间雪山脚下的保温远征帐篷内部。",
     "action": "屈膝盘坐在厚实的折叠垫上，双手稳稳斟满半杯温茶，垂眼凝望升腾的白色热气。",
     "timeOfDay": "night",

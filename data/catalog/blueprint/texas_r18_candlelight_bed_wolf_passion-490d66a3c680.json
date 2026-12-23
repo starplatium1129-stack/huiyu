@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "texas_r18_candlelight_bed_wolf_passion",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 668,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "侧卧在深色床榻与软毯间，狼耳微微放松，视线垂向床头摇曳的烛焰与搁置的茶杯",
     "adult": false,
@@ -60,7 +60,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",

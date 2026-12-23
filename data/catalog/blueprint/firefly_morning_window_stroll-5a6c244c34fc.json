@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_morning_window_stroll",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1868,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "firefly_morning_window_stroll",
     "characterId": "firefly_hsr",
@@ -62,7 +62,7 @@
     ],
     "promptProse": "She sits comfortably on a cushioned wooden window seat, stretching both arms lazily upward in gentle wakefulness while turning her face sideways toward crisp pale-blue morning sky outside. Overhead, breezy sheer white voile curtains catch soft blush-gold sunrise light fluttering faintly near the top sash. To the right, tall clear glass panes reveal faint sunlit cloud wisps drifting quietly across clear dawn horizon. Below, plush textured cream bench cushions crease softly over painted timber paneling near a warm ceramic coaster. Warm peach sunrise rays contrast cleanly with cool sky-blue window bounce in a candid vertical off-center angle with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_shrine_steps_sunset_patrol",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1256,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "斜坐在石阶旁的宽阔石栏边缘，一手轻扶腿上笔记本，侧身望向夕阳笼罩的城镇远景",
     "camera": "略低角度的斜侧广角视角，顺着层叠石阶向朱红鸟居门框层层推进",
@@ -49,7 +49,7 @@
       "rich contrast",
       "timeless mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "shrine",
       "stone_stairs",

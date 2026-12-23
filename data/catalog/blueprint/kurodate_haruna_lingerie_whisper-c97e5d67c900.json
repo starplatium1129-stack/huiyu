@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3438,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurodate_haruna_lingerie_whisper",
     "characterId": "kurodate_haruna",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "深夜奢华套房观景露台的餐桌旁，烛火微摇映亮银制餐具与甜点盘，她优雅侧坐在白绒餐椅上，单手轻摇高脚杯，目光凝视杯中气泡。",
     "outfitId": "wine_velvet_corset_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

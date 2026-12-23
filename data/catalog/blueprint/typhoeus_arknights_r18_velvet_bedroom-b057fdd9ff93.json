@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_r18_velvet_bedroom",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19091,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "typhoeus_arknights_r18_velvet_bedroom",
     "characterId": "typhoeus_arknights",
@@ -20,7 +20,7 @@
     "sampleRating": "R15",
     "description": "基地暖灯点缀的私密卧房里，她跪坐在柔软床榻边缘，侧首静望床头暖橘色玻璃灯罩下的光晕。",
     "outfitId": "plum_velvet_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [],
     "sceneTags": [
       "bedroom",

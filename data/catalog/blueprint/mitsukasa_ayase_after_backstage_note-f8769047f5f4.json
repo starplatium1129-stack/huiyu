@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_backstage_note",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2501,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_backstage_note",
     "characterId": "mitsukasa_ayase",
@@ -52,7 +52,7 @@
       "evening interior"
     ],
     "animaCaption": "A quiet backstage dressing corner frames her seated forward on a round stool, softly smiling down at an unfolded paper note held delicately in her hands. The upper vanity mirror lined with glowing bulbs dominates the vertical background above the dark wooden counter. Below, floral wrapping paper edges and timber floorboards anchor the lower corners of the frame. Warm incandescent bulb light blends gently with cool dim shadows in a vertical candid composition with shallow depth of field.",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

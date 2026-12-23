@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_r18_library_close",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 602,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "安静地侧坐在图书室高窗旁的软垫长椅上，膝上放着摊开的厚重典籍，一手轻搭窗台望向夜空中稀疏的星光",
     "adult": false,
@@ -56,7 +56,7 @@
       "fine grain",
       "calm"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "library",

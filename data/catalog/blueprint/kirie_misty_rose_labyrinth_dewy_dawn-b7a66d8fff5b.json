@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kirie_misty_rose_labyrinth_dewy_dawn",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2366,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kirie_misty_rose_labyrinth_dewy_dawn",
     "characterId": "kagari_no_kirie",
@@ -12,7 +12,7 @@
     "title": "篝之雾枝 · 迷雾玫瑰园的拂晓凝望",
     "category": "假日出行",
     "description": "拂晓地雾弥漫的古堡玫瑰园内，她坐在长满青苔的雕花石凳边缘，指尖轻触一朵沾满露水的深红玫瑰，目光越过铁艺拱门望向薄雾深处。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "ancient overgrown castle rose garden shrouded in ethereal morning ground mist",
     "action": "坐在石砌玫瑰园长凳上，指尖轻扶身旁盛开的露水玫瑰花瓣，微偏侧脸静望萦绕着晨雾的迷宫花径。",
     "timeOfDay": "dawn",

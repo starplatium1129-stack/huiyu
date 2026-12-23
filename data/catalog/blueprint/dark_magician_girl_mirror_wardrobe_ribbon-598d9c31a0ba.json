@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_mirror_wardrobe_ribbon",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19110,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "dark_magician_girl_mirror_wardrobe_ribbon",
     "characterId": "dark_magician_girl",
@@ -23,7 +23,7 @@
     "animaStyleHint": "vn_event_cg",
     "description": "夜间铺着柔绒地毯的法式魔导更衣室内，黑魔导女孩坐在雕花软凳上，轻轻抚弄梳妆台前的金属发卡与晶饰丝带，低眸注视镜中柔光。",
     "outfitId": "velvet_silk_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

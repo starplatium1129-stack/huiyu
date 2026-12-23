@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3529,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aisha_greyrat_lingerie_whisper",
     "characterId": "aisha_greyrat",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "宅邸的钟摆敲过午夜。爱夏换上一件带小巧围裙荷叶边的蜜桃真丝睡裙，毫无平日女仆总管的矜持，趴在地毯软垫上舒展身体。她合上面前的账本，双手托腮，脚尖在空中轻点，琥珀色的双瞳灵动地眨了眨——「欧尼酱……下个月的预算可是超支了哦？不过要是你肯在这儿陪爱夏多说说话，我就帮你把账目做平～」",
     "outfitId": "noctoria_apron_slip",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

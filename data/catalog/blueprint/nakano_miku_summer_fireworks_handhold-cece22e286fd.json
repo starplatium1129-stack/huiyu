@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_summer_fireworks_handhold",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1849,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_miku_summer_fireworks_handhold",
     "characterId": "nakano_miku",
@@ -65,7 +65,7 @@
     ],
     "promptProse": "She rests gently seated along the mossy edge of weathered stone steps atop a breezy hilltop shrine overlook during a summer night festival. With one palm braced quietly beside her on the warm stone stair, she twists gracefully back over her shoulder to watch radiant chrysanthemum fireworks burst high above the distant town. Soft colorful flashes illuminate her delicate profile and tender, shy smile turned off-camera into the glowing twilight air. Rows of glowing red festival lanterns curve warmly down the hillside stairway behind her, framing shadowed cedar silhouettes. Crisp gold, rose, and teal sparks cascade slowly across deep indigo skies above shimmering city horizon lights.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

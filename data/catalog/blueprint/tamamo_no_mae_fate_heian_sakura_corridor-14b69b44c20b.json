@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_heian_sakura_corridor",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19118,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_heian_sakura_corridor",
     "characterId": "tamamo_no_mae_fate",
@@ -22,7 +22,7 @@
     "animaStyleHint": "fantasy_painting",
     "description": "深夜的平安京朱漆回廊灯笼长明，如瀑垂樱在月光下泛着微凉粉白。她斜坐在光洁的木回廊边沿，幽蓝狐火在身侧缓缓浮跃，侧首静赏月下夜樱。",
     "outfitId": "ascension_junihitoe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic",
       "story"

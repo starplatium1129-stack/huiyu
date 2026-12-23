@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_piano_room_sunset_melody",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2633,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fujiwara_chika_piano_room_sunset_melody",
     "characterId": "fujiwara_chika",
@@ -12,7 +12,7 @@
     "title": "藤原千花 · 晚霞琴房的独奏侧颜",
     "category": "私享时刻",
     "description": "落日余晖洒满古典高挑的音乐教室，高拱窗透入大片金橙光线。她坐在三角钢琴前全神贯注弹奏，侧颜专注望向翻开的乐谱。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "classic high school music room with grand piano and high arched windows",
     "action": "坐在晚霞洒满的三角钢琴前全神贯注弹奏，侧颜望向乐谱",
     "timeOfDay": "sunset",

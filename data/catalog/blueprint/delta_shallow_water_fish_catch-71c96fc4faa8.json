@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shallow_water_fish_catch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2516,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "delta_shallow_water_fish_catch",
     "characterId": "delta_shadow",
@@ -12,7 +12,7 @@
     "title": "溪涧跃水的丰收欢呼",
     "category": "猎手本能",
     "description": "清晨阳光穿过翠绿树冠照亮林间清澈山溪，她蹲踞在圆滑溪石上，双手高高捧起一条银鳞溪鱼，神情得意。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光洒落的森林清澈山溪",
     "action": "蹲踞在湿润光滑的溪石上，低头欢喜端详刚捧起的大溪鱼。",
     "timeOfDay": "morning",

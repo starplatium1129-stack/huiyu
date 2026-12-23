@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_wife_peignoir_bedroom_mirror_unwind",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2730,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "d_wife_peignoir_bedroom_mirror_unwind",
     "characterId": "d_killer_wife",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "温馨安静的私人卧室梳妆角里，琥珀色台灯映照着温暖的木质桌面。她安静坐在软垫圆凳上，手持桃木梳缓缓梳理垂落的长发，低垂眼眸安静注视着桌面微光与发丝间流转的柔影。",
     "action": "坐在梳妆台圆凳上缓缓用木梳梳理长发，视线低垂落在桌面与镜角",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "琥珀暖光映照的温馨私人卧室梳妆角",
     "timeOfDay": "night",
     "lighting": "温暖低矮的琥珀台灯照亮桌面木纹与发梢光泽，背景温柔虚暗",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_weekend_bookstore_shojo_manga",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1257,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "屈膝蹲坐在木地板的书架前，双手捧起一本粉色封面的漫画细细翻看，低头沉浸阅读。",
     "camera": "略高的过道斜角竖屏抓拍，两侧高耸书架形成安静包覆的私密景深。",
@@ -53,7 +53,7 @@
       "natural mood",
       "calm"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bookstore",
       "bookshelf",

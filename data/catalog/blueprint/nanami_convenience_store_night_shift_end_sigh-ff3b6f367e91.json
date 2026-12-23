@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_convenience_store_night_shift_end_sigh",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2606,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nanami_convenience_store_night_shift_end_sigh",
     "title": "青山七海 · 深夜便利店外的微凉歇息",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She leans back briefly along a metal sidewalk railing outside a quiet corner store, rubbing her shoulder gently while looking sideways down an empty lamp-lit street. Bright overhead signage shines clearly against a dark midnight sky. Crisp glass windows reveal neatly arranged interior aisles along the right side of the frame. Cool fluorescent whites balance warm amber streetlamps in a calm nocturnal vertical composition with smoothly blurred street depth. Cool fluorescent glare stretches smoothly across dark damp asphalt down the quiet urban street.",
     "characterId": "aoyama_nanami",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

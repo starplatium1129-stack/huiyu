@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kisara_engage_kiss_rooftop_laundry",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 511,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kisara_engage_kiss_rooftop_laundry",
     "title": "木更 · 海边天台晴朗午后的晾晒",
@@ -66,7 +66,7 @@
       "gentle contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "sfw_laundry_peach_polo",

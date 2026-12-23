@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_hotel_balcony_sunset_kiss",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2182,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "charlotte_hotel_balcony_sunset_kiss",
     "characterId": "charlotte_dunois",
@@ -12,7 +12,7 @@
     "title": "夏洛特 · 度假阳台的落日海风",
     "category": "私密温存",
     "description": "夏日海滨度假酒店的高层阳台，金粉色的落日余晖洒满海面。夏洛特身穿一袭轻盈的蜜桃粉真丝细吊带裙，海风拂动她柔顺的金发与薄透裙摆。她单手轻抚被风吹乱的发丝，另一只手按在被风吹拂的胸前领口，在晚霞的亲吻下羞涩微笑着看向你，宛如一朵娇艳绽放的法兰西玫瑰。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "面朝大海的度假酒店私密露台边",
     "action": "斜倚在白色石栏旁轻轻曲膝坐上宽厚扶台，单手轻拢被海风吹乱的发丝，侧首凝望远处落日海面与霞光",
     "timeOfDay": "sunset",

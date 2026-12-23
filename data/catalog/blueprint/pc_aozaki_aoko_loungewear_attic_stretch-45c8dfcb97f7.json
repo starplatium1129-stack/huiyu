@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_aozaki_aoko_loungewear_attic_stretch",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19017,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_aozaki_aoko_loungewear_attic_stretch",
     "characterId": "aozaki_aoko",
@@ -21,7 +21,7 @@
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "balcony",
       "towel_around_neck",

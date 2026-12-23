@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_school_rooftop_childhood_bento",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2220,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "irina_school_rooftop_childhood_bento",
     "characterId": "irina_shidou",
@@ -12,7 +12,7 @@
     "title": "紫藤伊莉娜 · 晴空天台的爱心便当",
     "category": "日常约会",
     "description": "蔚蓝晴空下的学校天台长椅上，她微微前倾双手捧着绘有爱心番茄酱的蛋包饭便当盒，侧目望向桌角微颤的发带与明媚阳光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "万里无云的晴朗学校天台与木质休息长椅",
     "action": "坐在天台木长椅上微微倾身，双手小心捧着敞开的便当盒，低头微笑打量画好的爱心图案",
     "timeOfDay": "noon",

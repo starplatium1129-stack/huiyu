@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_after_night_map",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2498,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rena_liechtenauer_after_night_map",
     "characterId": "rena_liechtenauer",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "She bends calmly across the home wooden table drawing little looped route marks onto a hand-sketched map. Warm hanging pendant bulbs brighten muted cream dining walls overhead in cozy dusk tones. A steaming ceramic cup rests peacefully on the right side while crisp map edges anchor the bottom oak grain. Friendly golden illumination warms quiet evening shadows in an intimate vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",

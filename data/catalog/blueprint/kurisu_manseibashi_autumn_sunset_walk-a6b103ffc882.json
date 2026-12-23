@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_manseibashi_autumn_sunset_walk",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2323,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurisu_manseibashi_autumn_sunset_walk",
     "characterId": "makise_kurisu",
@@ -12,7 +12,7 @@
     "title": "牧濑红莉栖 · 万世桥畔秋日暮色",
     "category": "假日出行",
     "description": "秋日夕阳染红神田川水面的复古红砖拱桥旁，她轻倚在石质栏杆边，侧目望着缓缓驶过的电车与河面金波。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "电车驶过的神田川红砖拱桥河畔",
     "action": "单手轻扶红砖拱桥栏杆侧倚，侧头望向河面落日与驶过电车",
     "timeOfDay": "sunset",

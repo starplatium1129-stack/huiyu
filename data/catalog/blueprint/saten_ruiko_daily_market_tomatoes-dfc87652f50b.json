@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_daily_market_tomatoes",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2020,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "saten_ruiko_daily_market_tomatoes",
     "title": "佐天泪子 · 这一袋可以做晚饭",
@@ -43,7 +43,7 @@
     "promptProse": "She crouches beside a low wooden stool along an open-air neighborhood produce stall, carefully lowering ripe red tomatoes into a crisp brown paper bag while looking down at their glossy skins. Stacked in tilted crates around her lie bunches of leafy radishes, shiny purple eggplants, and a brass hanging scale swaying gently above chalk price boards. Everyday market clutter includes damp cardboard corners, coiled green twine beside metal clips, and stray fallen basil leaves near her feet. On the left, striped canvas awnings filter bright sunlight into warm golden wedges, while on the right narrow market lanes curve past bustling stalls toward blue morning sky. Crisp daylight highlights vivid produce colors against cool tarp shadows as awning edges ripple in light gusts, captured in a slightly low three-quarter candid wide shot with soft depth of field.",
     "animaCaption": "She crouches beside a wooden produce stall, placing ripe tomatoes into a brown paper bag while looking down cheerfully. Tilted crates of radishes, purple eggplants, and a hanging brass scale surround chalk price signs. Damp cardboard, coiled twine, and stray green leaves rest near her feet. Striped canvas awnings shade the left while busy market lanes wind beneath blue sky on the right. Bright morning sun highlights vivid produce colors against cool shade in a slightly low candid wide shot.",
     "camera": "略低的斜侧三分之二宽幅构图，展现鲜活市集纵深，宽画幅",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "清朗晨光穿透帆布遮阳棚缝隙，在彩色蔬果与湿润石板上跃动",
     "location": "周末阳光明亮的社区露天菜市场",
     "characterId": "saten_ruiko",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_indigo_silk_desk_reading_rest",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2766,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rossweisse_indigo_silk_desk_reading_rest",
     "characterId": "rossweisse",
@@ -12,7 +12,7 @@
     "title": "罗丝薇瑟 · 深夜书房的微醺小憩",
     "category": "High School DxD",
     "description": "深夜书房台灯昏黄，罗丝薇瑟身穿深靛蓝半透明真丝睡袍翻阅北欧古籍，睡袍半滑肩头，微醺泛红的脸庞流露毫无防备的温柔软弱。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "暖木质调灯光静谧的深夜私人书房",
     "action": "深夜书房内，她慵懒伏趴在堆满旧书的木桌边缘，修长指尖轻触身旁空玻璃杯壁，微醺眼眸柔和望向暖色台灯",
     "timeOfDay": "深夜",

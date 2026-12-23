@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_home_sweatshirt_tatami_beer_can",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2778,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shizuka_home_sweatshirt_tatami_beer_can",
     "characterId": "shizuka_hiratsuka",
@@ -12,7 +12,7 @@
     "title": "平冢静 · 居家榻榻米夜酌叹息",
     "category": "Oregairu",
     "description": "周末家中的起居室里，平冢静卸下所有防备，穿着宽松的大号灰色连帽衫与超短热裤，盘腿坐在矮桌旁仰头痛饮冰啤酒，双颊酡红。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "周末入夜的单身公寓榻榻米矮桌旁",
     "action": "盘腿坐在暖融融的榻榻米上，一手轻握冰凉易拉罐贴近唇边，另一手随意搭在膝头，惬意望向窗外夜色。",
     "timeOfDay": "周末入夜",

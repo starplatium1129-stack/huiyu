@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_quiet_cafe",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2500,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_quiet_cafe",
     "characterId": "mitsukasa_ayase",
@@ -51,7 +51,7 @@
       "photo background"
     ],
     "animaCaption": "She sits comfortably in a wooden corner cafe chair, holding a ceramic latte mug softly while looking down at the foam art with a natural, relaxed smile. A porcelain plate of pound cake, a silver teaspoon, and a folded napkin sit across the walnut tabletop. A glass sugar jar, subtle cup rings, and a closed pocket notebook create believable quiet-afternoon detail. Wood-framed windows glow on the left, potted ferns and exposed brick line the right, and an espresso bar blurs warmly in the background. Soft window daylight blends with warm pendant lamp shadows as steam curls upward in a slightly elevated three-quarter wide shot.",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

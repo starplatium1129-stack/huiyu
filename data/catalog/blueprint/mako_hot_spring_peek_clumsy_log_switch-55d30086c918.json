@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mako_hot_spring_peek_clumsy_log_switch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1140,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "屈膝蹲伏在冒烟的替身木桩后方，双手轻抓粗糙树皮探出半张脸望向温泉池方向",
     "camera": "斜侧角偷拍感机位，前景摇曳的温泉白雾与竹叶虚化",
@@ -53,7 +53,7 @@
       "evening twilight",
       "outdoors"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "hot_spring",
       "steam",

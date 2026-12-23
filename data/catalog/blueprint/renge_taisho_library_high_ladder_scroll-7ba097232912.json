@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_taisho_library_high_ladder_scroll",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2588,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "renge_taisho_library_high_ladder_scroll",
     "title": "莲华 · 大正洋风文库的高梯秘卷",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She sits poised atop a high ladder step, leaning softly beside rich carved rosewood shelving while unrolling an old parchment scroll gently between both hands to read downward. Overhead, an arched amber stained-glass window bathes the soaring room in gentle golden rays. Packed rosewood bookshelves line the left side, a tiny glowing green glass desk lamp glints right, and polished herringbone oak floors rest below. Warm amber afternoon light balances cool deep wood shadows inside an atmospheric vertical portrait with shallow depth of field.",
     "characterId": "renge_mangekyou",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [
       "underexposed",
       "silhouette"

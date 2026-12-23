@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3344,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kasugano_sora_lingerie_whisper",
     "characterId": "kasugano_sora",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "奥木染乡下老宅静得只能听见夏夜虫鸣。春日野穹穿着一件经典的黑白双色哥特荷叶边纯棉吊带睡裙，赤着单薄的双脚坐在玄关冰凉的木台阶边缘。她两只小手死死抱着那只破损缝补过的黑兔子布偶，银白色的高双马尾垂落在膝间。听到院子外自行车的刹车声，她缓缓抬起苍白精致的面庞，黑褐色的眼眸里浮现出一丝浅浅的委屈与依恋——「悠……好慢。一个人在黑漆漆的房间里，好冷……快过来抱抱我，不要再离开穹的视线了。」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

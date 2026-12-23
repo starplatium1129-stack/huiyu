@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_r18_field_cabin",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1000,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "斜坐在敞开的木窗台上，单手扶住温热木窗框，侧首望向窗外晴朗蓝天与金色田野。",
     "adult": false,
@@ -56,7 +56,7 @@
       "daytime",
       "airy"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cabin",

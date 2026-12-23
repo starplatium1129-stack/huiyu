@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc311",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 90,
   "createdAt": "2026-11-28T01:52:58.432894400+00:00",
-  "updatedAt": "2026-11-28T01:58:51.732285+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc311",
     "title": "秋冬时尚特刊双女主封面",
@@ -24,7 +24,7 @@
     "lighting": "清透冬日柔光与柔和暖色补光",
     "camera": "双人杂志封面竖幅排版构图",
     "emotion": "时尚默契",
-    "recommendedSize": "768×1280",
+    "recommendedSize": "1152×1536",
     "lora": "",
     "compositionIntent": "group",
     "prompt": "2girls, minimalist winter fashion artbook cover, clean uncluttered sky background, crisp winter daylight, soft falling snow, warm stone street background, text, english text, lettering, medium shot, (ayachi_nene, ayachi_nene_on_left, silver white hair, low twintails, purple eyes, ahoge, camel wool duffel coat, red plaid scarf, white knit beret, holding warm paper coffee cup, bright warm smile looking at viewer) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, tailored long black wool coat over ivory cashmere turtleneck, standing poised with hand in pocket, cool slight smile looking at viewer)",

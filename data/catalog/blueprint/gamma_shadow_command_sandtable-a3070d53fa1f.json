@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_command_sandtable",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2796,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "gamma_shadow_command_sandtable",
     "characterId": "gamma_shadow",
@@ -12,7 +12,7 @@
     "title": "伽玛 · 地下指挥所沙盘部署",
     "category": "头脑军师",
     "description": "地下石砌指挥室沉静肃穆，她双手按在巨大雕花沙盘边缘微微俯身，目光沉着地落在微缩地形之间，稳稳移动一枚木质棋子。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "悬挂地图与巨大策略沙盘的地下指挥室",
     "action": "双手撑在沙盘木框边俯身低头，指尖沉稳地将一枚标记棋子推至目标高地",
     "timeOfDay": "night",

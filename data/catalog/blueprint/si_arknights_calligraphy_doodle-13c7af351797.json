@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_calligraphy_doodle",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1763,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "si_arknights_calligraphy_doodle",
     "characterId": "si_arknights",
@@ -18,7 +18,7 @@
     "mood": "俏皮、雅致、轻松自在的午后雅趣",
     "description": "午后静谧书房阳光柔和，她坐在木质书桌前手握蘸满墨汁的毛笔，低头看着宣纸上画出的俏皮小葱水墨画忍不住轻笑。",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

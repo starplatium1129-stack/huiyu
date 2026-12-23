@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_hollow_archive_riddle",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19142,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "remielle_dan_hollow_archive_riddle",
     "characterId": "remielle_dan",
@@ -22,7 +22,7 @@
     "animaStyleHint": "cinematic_film_still",
     "description": "傍晚高挑拱窗与悬浮全息星盘辉映的古籍档案室。她倚在摆满旧都卷宗与星图的橡木书案旁，低头轻转棋子含笑沉思。",
     "outfitId": "scepter_officer_coat",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_intimate_bed_sensual_embrace",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2117,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunohara_shun_intimate_bed_sensual_embrace",
     "characterId": "sunohara_shun",
@@ -12,7 +12,7 @@
     "title": "暖灯主卧软榻上的安然小憩",
     "category": "私密温存",
     "description": "静谧奢华的主卧夜晚，她侧倚在蓬松羽绒靠枕之间，目光温柔垂落于被暖灯映亮的窗台白玫瑰。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "暖灯笼罩的静谧奢华主卧软榻",
     "action": "安静地侧倚在宽大软榻的蓬松靠枕上，手指轻搭床边折痕，视线悠然望向窗台玻璃瓶里的白花。",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_canteen_lunch",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 580,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "坐在食堂长桌边稳稳端持盛满饭菜的餐盘落座，微低头端详餐盘菜色，神情温和安静。",
     "camera": "竖构图平视斜侧近景，明亮食堂长桌与远处窗光自然延展",
@@ -53,7 +53,7 @@
       "everyday calm",
       "clear lighting"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "cafeteria",
       "lunch",

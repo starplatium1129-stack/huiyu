@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miyabi_executive_office_report_reading",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1068,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "端坐于宽大深色办公皮椅上，一手稳按纸质卷宗，一手执钢笔冷静审阅",
     "camera": "横向广角黄昏职场景，人物居左端坐案前，右侧落地窗夕阳与都市天际线壮阔",
@@ -55,7 +55,7 @@
       "wide angle",
       "horizontal framing"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "office",
       "desk",

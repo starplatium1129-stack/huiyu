@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_nikke_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3378,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "anis_nikke_lingerie_whisper",
     "characterId": "anis_nikke",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "作战归来的深夜前哨基地。阿尼斯把那套沉甸甸的战斗盔甲随手丢在玄关，换上一件舒适宽松的黄白拼色棉质背心与短热裤。她整个人瘫进大沙发里，白皙饱满的大腿毫无戒备地搭在扶手上晃荡，拉开易拉罐畅饮碳酸饮料，打了个小小的气嗝——「哈啊——！活过来了！……指挥官，你那是什么眼神啊？在外头拼死拼活打了一天莱彻，回宿舍还不准我好好当个废柴吗？喏，那边的薯片帮我拿过来～」",
     "outfitId": "sensual_lace_bodysuit",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

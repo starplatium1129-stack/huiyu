@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mayuri_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3481,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shiina_mayuri_lingerie_whisper",
     "characterId": "shiina_mayuri",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夏日傍晚蝉鸣渐歇的研究所内，她轻坐在旧沙发柔软的扶手边缘，双手安静捧着银色怀表放在身前，低头柔和地注视表盖上跳动的微弱夕光。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

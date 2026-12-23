@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_r18_morning_inn",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 116,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frieren_r18_morning_inn",
     "title": "芙莉莲 · 旅店清晨的微光静坐",
@@ -63,7 +63,7 @@
       "realistic texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "kreaStyleHint": "",
     "animaStyleHint": "",

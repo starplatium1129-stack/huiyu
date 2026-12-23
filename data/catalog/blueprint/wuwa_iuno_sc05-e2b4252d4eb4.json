@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc05",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3705,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "安静蜷坐在露台宽大藤椅软垫上，双手合捧冒着热气的瓷花茶杯，轻偏脸颊望向星光闪耀的夜空栏杆",
     "adult": false,
@@ -61,7 +61,7 @@
       "clear night",
       "soft steam"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",

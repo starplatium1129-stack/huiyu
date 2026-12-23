@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_parcel",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2419,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_parcel",
     "characterId": "shiiba_tsumugi",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "She sits at a bright oak table in the quiet afternoon, holding a small newly unpacked object up toward the window light. Focused and curious, she studies the fine texture along its edge while an open cardboard box rests beside her elbows. Crumpled tissue paper and coiled brown twine lie scattered naturally across the sunlit tabletop surface. Soft diffused daylight enters from the side, outlining her hands and casting gentle shadows across the clean plaster wall. A calm three-quarter framing brings tactile warmth to an unhurried indoor discovery.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

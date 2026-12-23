@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jalter_r18_throne_spread_legs",
-  "revision": 18,
+  "revision": 19,
   "sortOrder": 172,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "jalter_r18_throne_spread_legs",
     "characterId": "jeanne_alter",
@@ -70,7 +70,7 @@
     "lighting": "两侧火盆幽红余烬与王座上方清冷月光",
     "camera": "低角度竖幅仰拍，高耸暗黑哥特拱顶压迫上方，火盆橘光与冷暗石壁形成锐利对比",
     "mood": "复仇魔女的极致傲慢与致命支配欲",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
     "sampleRating": "R15",

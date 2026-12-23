@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_bedroom_trembling_confession_bed",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2283,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "komari_bedroom_trembling_confession_bed",
     "characterId": "komari_chika",
@@ -12,7 +12,7 @@
     "title": "小鞠知花 · 柔光卧房的微颤低语",
     "category": "私密温存",
     "description": "昏黄静谧的私人卧室床边，她抱着松软抱枕蜷坐在凌乱被褥间，指尖轻攥枕角，目光含着羞怯与微光安静望向微暗的房门方向。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "柔光微暗的私密卧房，铺有褶皱软毯的床榻与窗帘边缘",
     "action": "抱膝蜷坐在铺着褶皱软毯的床铺中央，怀里紧抱着浅色方形靠枕，微微侧首望向台灯照不到的窗帘边缘。",
     "timeOfDay": "night",

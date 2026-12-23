@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_daily_council_staples",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1983,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "togakushi_touko_daily_council_staples",
     "title": "户隐憧子 · 最后一叠申请表",
@@ -43,7 +43,7 @@
     "promptProse": "She sits focused at a long laminated student council table, looking down intently while squaring the edges of a final neat stack of application forms between both hands beside a heavy desk stapler. A wire inbox tray overflowing with approved folders, a ceramic mug of lukewarm green tea, and a red rubber approval stamp sit within easy reach. Realistic office clutter includes spilled silver staples, pastel sticky notes sticking out of binders, a capped highlighter, and a crooked wall calendar pinned nearby. Tall metal filing cabinets and a whiteboard covered in schedule magnets line the left background, while wide sliding windows on the right glow deeply with golden-orange sunset clouds. Warm evening rays contrast with cool shadow corridors as loose paper corners stir gently in a slightly elevated three-quarter candid wide shot.",
     "animaCaption": "She sits at a long student council table, looking down while squaring a final stack of application forms between both hands beside a stapler. A wire inbox tray, ceramic tea mug, and red rubber stamp sit neatly beside her. Scattered staples, protruding sticky notes, a highlighter, and cluttered binders add everyday school authenticity. Metal cabinets and a magnetic whiteboard stand on the left, while wide windows reveal glowing sunset clouds on the right. Warm amber evening beams contrast with cool shadowed corners in a slightly elevated wide shot.",
     "camera": "slightly elevated three-quarter wide shot, candid composition, shallow depth of field，宽画幅",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "long amber sunset beams casting warm stripes across cluttered desks and cool interior corners",
     "location": "warm sunlit student council office in the late afternoon",
     "characterId": "togakushi_touko",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_headphones",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2382,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "touma_kazusa_headphones",
     "characterId": "touma_kazusa",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She rests calmly against the plush lower edge of a fabric sofa sitting on thick carpeting, listening quietly through large over-ear headphones while gazing peacefully aside. Soft ambient glow illuminates quiet cream living room walls overhead. Spread sheet music weighted flat by a small ceramic coaster rests smoothly across the cozy beige rug below. Warm indoor evening lighting shapes this tender solitary vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

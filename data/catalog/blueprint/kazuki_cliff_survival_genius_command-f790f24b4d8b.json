@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_cliff_survival_genius_command",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1164,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kazuki_cliff_survival_genius_command",
     "title": "风见一姬 · 泷园断崖的冷静远眺",
@@ -67,7 +67,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "Crouching securely atop a flat rocky mountain ledge, she braces one hand against rough gray granite and directs a calm piercing glance across the sweeping valley far below. Sparse dry grass sways beside gnarled pine roots overlooking dense forested cliffs cloaked in soft rising mist. Jagged distant peaks line the horizon beneath glowing crimson dusk clouds and cool violet skies. Warm amber ridge light contrasts vividly with icy valley shadows in a wide horizontal photograph with shallow depth of field.",
     "mossCharacterBox": [
       0.16,

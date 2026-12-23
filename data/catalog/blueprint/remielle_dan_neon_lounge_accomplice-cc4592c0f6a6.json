@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_neon_lounge_accomplice",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19145,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "remielle_dan_neon_lounge_accomplice",
     "characterId": "remielle_dan",
@@ -22,7 +22,7 @@
     "animaStyleHint": "moody_night_scene",
     "description": "深夜暗街霓虹流转的私人丝绒卡座酒廊。她坐在紫红霓虹交错的丝绒沙发上交叠双腿，单手支颐侧望玻璃杯中流转光影。",
     "outfitId": "cyber_neon_clubwear",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

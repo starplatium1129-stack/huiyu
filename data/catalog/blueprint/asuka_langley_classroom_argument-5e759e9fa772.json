@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_classroom_argument",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1022,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "斜坐在木质课桌旁的座椅边缘，双手轻松搭在合拢的硬壳笔记本封面，侧头望向过道另一端微微挑眉，神情生动率真",
     "camera": "横构图平视微侧取景，走廊窗光斜射在整洁浅色课桌排列间",
@@ -53,7 +53,7 @@
       "1girl",
       "solo"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "classroom",
       "desks",

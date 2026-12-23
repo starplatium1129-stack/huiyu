@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc06",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3506,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "蜷坐天鹅绒扶手椅双手捧红茶杯，闭目聆听黄铜留声机旋律",
     "adult": false,
@@ -62,7 +62,7 @@
       "peaceful evening",
       "no text"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",

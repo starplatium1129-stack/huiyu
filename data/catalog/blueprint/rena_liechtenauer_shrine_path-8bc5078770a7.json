@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_shrine_path",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2423,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rena_liechtenauer_shrine_path",
     "characterId": "rena_liechtenauer",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "A young woman sits cheerfully on a wide stone step along a forest shrine path in the morning, holding a small pamphlet on her knee while looking happily up toward the bright gateway. Overhead rises a vivid vermilion torii beam framed by clear sky. Tall cedar bark stands along the left edge opposite fresh green ferns sprouting along the right stone margin. Warm sunlight speckles cool worn granite steps in an uplifting candid vertical frame with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

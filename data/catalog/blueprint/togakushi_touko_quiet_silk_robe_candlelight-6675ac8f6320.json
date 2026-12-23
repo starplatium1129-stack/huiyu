@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_quiet_silk_robe_candlelight",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2649,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "togakushi_touko_quiet_silk_robe_candlelight",
     "characterId": "togakushi_touko",
@@ -12,7 +12,7 @@
     "title": "户隐憧子 · 烛光寝室的静谧独语",
     "category": "私密温存",
     "description": "柔和烛光照亮的主卧床沿，她端着玻璃酒杯静静坐在柔软绒毯旁，神情沉稳而含蓄。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "现代精致主卧，天鹅绒靠枕、暖色烛台与深色胡桃木边柜",
     "action": "安静地坐在床榻边缘，双手轻握玻璃酒杯停留在膝前，视线垂向杯中摇曳的烛影",
     "timeOfDay": "night",

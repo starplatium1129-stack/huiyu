@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc025",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 11,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc025",
     "title": "鲸鲨掠过头顶的蓝海隧道",
@@ -23,7 +23,7 @@
     "lighting": "流动水波焦散蓝光",
     "camera": "低机位广角全身仰拍",
     "emotion": "惊喜灿烂",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, pale yellow linen sundress, white crochet bolero, white ankle socks, cream flat shoes, one hand against curved glass, turning back, laughing, sparkling eyes, underwater aquarium tunnel, giant whale shark overhead, schools of silver fish, glowing blue water, caustic light patterns on dress and floor, wide angle, from below, full body, photo background, shallow depth of field, blurred background",
     "negative": "fish outside tank",

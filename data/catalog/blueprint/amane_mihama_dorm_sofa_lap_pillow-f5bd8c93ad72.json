@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amane_mihama_dorm_sofa_lap_pillow",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1177,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amane_mihama_dorm_sofa_lap_pillow",
     "title": "宿舍沙发的午后微光",
@@ -67,7 +67,7 @@
       "cinematic indoor"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "animaCaption": "A warm afternoon vertical portrait captures her seated comfortably on a long dormitory sofa, patting the soft cushion invitingly beside her. Her calm smiling profile turns off-camera toward dappled window sunlight and gentle moving tree shadows. Soft cream dormitory walls overhead glow pleasantly under slanted golden afternoon rays and gentle outdoor leaf shadows. Woven beige sofa upholstery and a sun-warmed low wooden side table anchor the lower edge under golden campus light and creamy shallow focus.",
     "mossCharacterBox": [
       0.18,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_vampire_mirror_tease",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19135,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mita_miside_vampire_mirror_tease",
     "characterId": "mita_miside",
@@ -23,7 +23,7 @@
     "animaStyleHint": "moody_night_scene",
     "description": "烛光摇曳的复古暗色走廊里，她轻倚在雕花立镜旁，纤指抵唇低头端详着镜中映出的朦胧暖红倒影。",
     "outfitId": "vampire_halloween_gown",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

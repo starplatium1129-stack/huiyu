@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_hotel_velvet_couch_relaxation",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1034,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kafka_hotel_velvet_couch_relaxation",
     "title": "卡芙卡 · 午夜奢华套房丝绒小憩",
@@ -64,7 +64,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "nightclub_evening_dress",
     "coverageTags": [
       "daily"

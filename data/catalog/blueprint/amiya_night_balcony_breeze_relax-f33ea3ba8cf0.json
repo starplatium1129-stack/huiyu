@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_night_balcony_breeze_relax",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2627,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amiya_night_balcony_breeze_relax",
     "characterId": "amiya",
@@ -12,7 +12,7 @@
     "title": "阿米娅 · 舰桥夜风热饮",
     "category": "私密温存",
     "description": "繁星夜幕下的罗德岛舰桥观测露台，阿米娅靠坐在金属护栏旁的折叠箱椅上，双手捧着冒热气的陶杯望向远方地平线。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "深夜航行中的陆行舰舰桥外侧金属观测露台",
     "action": "倚坐于观测甲板金属护栏旁的折叠凳上，双手捧着温热陶杯眺望星空",
     "timeOfDay": "night",

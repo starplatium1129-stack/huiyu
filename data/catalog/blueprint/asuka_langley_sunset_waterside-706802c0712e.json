@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_sunset_waterside",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1025,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "放松坐在温热干燥的木质栈桥边缘，双手向后轻撑在旧木板面上，微仰侧颜安静注视夕阳在湖面融化出的金红色碎光",
     "camera": "横构图平视略宽视角，落日余晖将远山与木栈桥染成深邃暖橘色调",
@@ -53,7 +53,7 @@
       "1girl",
       "solo"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "lake",
       "wooden_pier",

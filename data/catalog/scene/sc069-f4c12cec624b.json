@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc069",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 51,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc069",
     "title": "雨夜共伞的半步距离",
@@ -23,7 +23,7 @@
     "lighting": "暖橙路灯与冷青霓虹湿地倒影",
     "camera": "黑伞伞沿前景肩并肩近中景",
     "emotion": "嘴硬贴近",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, tailored long black wool coat, amber plaid scarf, black leather gloves, standing close beneath shared black umbrella, shoulder nearly brushing viewer, gloved hand steadying umbrella handle, looking sideways with slight blush and dry expression, falling night rain, black umbrella canopy foreground, warm amber streetlamp glow, cool cyan neon puddle reflections on dark street, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3120,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ines_arknights_swimsuit_allure",
     "characterId": "ines_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "日落时分海潮涌动，她斜坐在高耸黑色海蚀礁石的平缓石阶上，一手撑住粗粝岩面，侧首望向远方夕阳染红的潮汐交汇处。",
     "outfitId": "shadow_reef_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

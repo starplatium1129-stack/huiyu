@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_hearth_rug_tail_curl",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2518,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "delta_hearth_rug_tail_curl",
     "characterId": "delta_shadow",
@@ -12,7 +12,7 @@
     "title": "德尔塔 · 暖炉绒毯的卷尾酣梦",
     "category": "温情依偎",
     "description": "夜晚幽静的石造书房壁炉前，她蜷缩在厚实的羊毛绒毯中央抱住蓬松长尾安心酣睡，跳动火光映亮柔和侧颜。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "古老石室暖炉前厚实绒毯",
     "action": "蜷缩在暖炉前的厚绒毯上抱住自己蓬松的长尾安静熟睡。",
     "timeOfDay": "night",

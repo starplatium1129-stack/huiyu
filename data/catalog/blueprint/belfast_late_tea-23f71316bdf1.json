@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_late_tea",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2076,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "belfast_late_tea",
     "title": "贝尔法斯特 · 夜茶",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "She sits poised along the tidy edge of a comfortable bed beside a warm wooden nightstand late at night. Reaching one hand delicately toward the pull chain of a glowing bedside lamp, she softens the quiet room for sleep. Her tranquil eyes glance tenderly off-camera at a fine porcelain teacup resting cleanly on a silver saucer nearby. Fluffy pressed pillows, folded blanket corners, and thick dark window drapes create serene domestic calm. Warm honeyed lamplight pools over crisp linens and polished wood, wrapping the evening pause in timeless warmth.",
     "characterId": "belfast_azur",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_akihabara_crosswalk_umbrella_neon",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2565,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurisu_akihabara_crosswalk_umbrella_neon",
     "title": "牧濑红莉栖 · 雨夜霓虹下的短暂停留",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She leans gently beside a wet steel station pillar at a rainy Tokyo crosswalk, touching an umbrella handle while looking down at neon puddles on the asphalt. Overhead, towering rain-blurred signs glow across the misty night sky. To the left, the glistening canopy column drops toward slick zebra stripes reflecting colorful magenta pools below. Vibrant cool neon contrasts against warm awning glow in a low vertical candid angle with shallow depth of field. Slick reflections stretch cleanly down the crosswalk stripes, grounding the quiet pause amid the rainy neon glow.",
     "characterId": "makise_kurisu",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [
       "underexposed",
       "silhouette"

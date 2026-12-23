@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "taihou_evening_banquet_balcony_toast",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1079,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "taihou_evening_banquet_balcony_toast",
     "title": "悬崖城堡露台的月下举杯",
@@ -62,7 +62,7 @@
       "elegant evening"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She leans against a white marble balcony railing holding a crystal champagne flute, looking away toward the moonlit sea. Tall arched banquet doors, polished stone tiles, and a silver ice bucket anchor the terrace foreground. Rose petals, a brass candleholder, and a folded napkin rest quietly along the coping stone. Ivy-draped stone columns rise left while glittering ocean waves and a pale moon fill the right background. Warm golden ballroom glow contrasts with cool silver night shadows in a slightly elevated three-quarter wide shot.",
     "mossCharacterBox": [
       0.16,

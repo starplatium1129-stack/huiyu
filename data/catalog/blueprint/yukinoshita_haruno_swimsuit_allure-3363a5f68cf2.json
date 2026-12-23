@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_haruno_swimsuit_allure",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3319,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yukinoshita_haruno_swimsuit_allure",
     "characterId": "yukinoshita_haruno",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜色下的高空无边泳池泛着幽蓝波光，远方都市霓虹在水面拉出斑斓倒影，池畔躺椅上静静摆放着饮品杯与折叠软巾。",
     "outfitId": "burgundy_strappy_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_drunk_bedroom_desperate_plea",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2229,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rossweisse_drunk_bedroom_desperate_plea",
     "characterId": "rossweisse",
@@ -12,7 +12,7 @@
     "title": "罗丝薇瑟 · 暖灯床畔微醺的木地板独坐",
     "category": "私密温存",
     "description": "深夜微醺后的温馨卧室内，她背靠床沿席坐在温润的木地板上，一手轻轻搭在微凉的玻璃水杯旁，视线有些涣散地望向一旁床头的柔光台灯。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "昏暗温暖的公寓卧室，床边木地板散落着柔软被角与微光夜灯",
     "action": "安静席坐在木地板上背靠柔软床沿，单手轻触旁边的玻璃杯壁，目光偏斜地望向床头昏黄灯光。",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_classroom_desk_nap_knee",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1886,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "honami_classroom_desk_nap_knee",
     "characterId": "ichinose_honami",
@@ -65,7 +65,7 @@
     ],
     "promptProse": "She sits calmly upright on a scuffed wooden school chair with one relaxed forearm resting smoothly beside an open notebook on the desk edge, lowering her gentle smiling gaze tenderly sideways off-frame. Orderly rows of empty scarred timber desks glow brightly across the polished corridor floor dusted with floating golden motes. Tall sliding windows along the left wall allow rich amber sunset light to sweep diagonally across clean matte plaster partitions. Far across the hushed room, muted chalk dust softens dark green slate panels under cooling slate-blue shadow. Warm honeyed evening rays balance crisply against cool interior shades, framed as a candid wide shot with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

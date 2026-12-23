@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_forest_machine",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2079,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_a2_forest_machine",
     "title": "A2 · 林间的旧机器",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "She kneels low beside a towering rusted machine hulk swallowed by wild moss inside a peaceful forest clearing. Extending one hand, she studies the weathered seam of the ancient metal shell with calm silent concentration. Her long silver-white hair spills loosely around her shoulders while her focused eyes inspect the rusted plate joints. Lush wild brackens, damp tree roots, and trailing ivy weave naturally over the derelict machinery. Diagonal beams of cool sunlight drop from high forest branches, brightening drifting pollen and dewy green foliage.",
     "characterId": "yorha_a2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

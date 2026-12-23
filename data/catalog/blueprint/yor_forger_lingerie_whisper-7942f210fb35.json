@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_forger_lingerie_whisper",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 3259,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yor_forger_lingerie_whisper",
     "characterId": "yor_forger",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜安静温馨的卧室内，暖黄梳妆灯映照着整洁台面，她端坐在软垫圆凳上轻轻整理散落发丝，目光温柔落在身旁切好的红苹果盘上。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

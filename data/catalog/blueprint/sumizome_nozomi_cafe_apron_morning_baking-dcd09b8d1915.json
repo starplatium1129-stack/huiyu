@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_cafe_apron_morning_baking",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2648,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sumizome_nozomi_cafe_apron_morning_baking",
     "characterId": "sumizome_nozomi",
@@ -12,7 +12,7 @@
     "title": "墨染希 · 晨光烘焙坊摆盘出炉甜点",
     "category": "私享时刻",
     "description": "清晨阳光洒进温馨烘焙坊，她俯身倚在木质备餐台前，专注地用烘焙夹把刚出炉的金黄点心摆上木托盘。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晨光通透、摆满木质工作台的温馨烘焙坊后厨",
     "action": "俯身倚在烘焙木台前，低头用金属夹将刚出炉的金黄点心逐一夹至木托盘",
     "timeOfDay": "morning",

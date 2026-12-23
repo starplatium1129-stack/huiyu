@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_tea_river",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2429,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rena_liechtenauer_tea_river",
     "characterId": "rena_liechtenauer",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "A young woman sits relaxed on a wooden riverside bench late in the afternoon, cupping a warm ceramic tea mug in both hands while glancing contentedly off across the water. Overhead, gentle peach clouds glow calmly in the softening sky. Slender willow branches sway softly on the left beside the smooth sunlit edge of the wooden bench arm. Golden dusk light touches the gravel path below against cool river shadows in a tranquil candid vertical frame with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

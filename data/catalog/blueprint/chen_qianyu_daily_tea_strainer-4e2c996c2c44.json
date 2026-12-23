@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_tea_strainer",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2000,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "chen_qianyu_daily_tea_strainer",
     "title": "陈千语 · 茶叶沉下去的时候",
@@ -44,7 +44,7 @@
     "promptProse": "She sits poised on a low raw-wood stool and leans slightly forward, one hand steadying the clay teapot lid while her other hand tilts the handle so amber tea pours smoothly through a fine strainer supported over a ceramic cup. Overhead, slim bamboo blind slats soften warm afternoon sunbeams crossing the pale plastered wall. Along the right edge, a slender ceramic bud vase holds a single leafy green branch beside rising wisps of fragrant steam. Below, warm cedar table planks edge down toward woven tatami-style floor matting bathed in golden light patches. Warm honeyed tea tones balance cool shaded cedar corners at a candid vertical angle with shallow depth of field.",
     "animaCaption": "Seated gracefully on a low timber stool, she steadies the clay teapot lid with one hand while pouring clear amber tea through a small strainer set over a cup. Overhead, pale slatted blinds filter bright afternoon light against the soft wall. Along the right margin, a narrow ceramic vase holds a single green twig above cedar planks and woven floor matting. Warm golden daylight meets cool quiet shadows in a crisp vertical composition with softly blurred vertical background depth and crisp natural textures.",
     "camera": "竖构图右侧留白近景，聚焦茶桌手部动作与窗棂日光层次",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "lighting": "gentle window light",
     "location": "基地休息区阳光安静的小茶室",
     "characterId": "chen_qianyu",

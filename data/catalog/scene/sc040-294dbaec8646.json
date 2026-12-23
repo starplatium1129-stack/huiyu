@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc040",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 61,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc040",
     "title": "指挥室冷感西装的领带反制",
@@ -23,7 +23,7 @@
     "lighting": "绿色玻璃台灯侧照与百叶窗斜影",
     "camera": "第一人称低角仰视压迫近景",
     "emotion": "强势挑逗",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, fitted charcoal tailored waistcoat, unbuttoned wine-red silk dress shirt showing cleavage, loosened dark necktie, black high-waist slit pencil skirt, black sheer pantyhose, leaning closely over desk edge toward viewer, one hand gripping own loosened tie, other palm braced on desk beside viewer, sharp dominant gaze with subtle crimson blush, parted lips, dark tactical office, brass banker lamp casting warm side pool, crisp venetian blind shadows across wall, pov, from below, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",

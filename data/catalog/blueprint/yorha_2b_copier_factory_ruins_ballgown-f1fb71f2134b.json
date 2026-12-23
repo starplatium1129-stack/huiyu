@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_copier_factory_ruins_ballgown",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1113,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_2b_copier_factory_ruins_ballgown",
     "title": "2B · 沉沦大理石殿堂的回眸",
@@ -65,7 +65,7 @@
       "crisp contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "animaCaption": "She sits quietly angled on a broad ruined marble stair, steadying one palm against the chipped stone edge as she tilts her head softly aside toward drifting motes in diagonal light. High overhead, broken arched dome ribs admit pale wintry daylight from above. Weathered broken marble columns rise along both outer margins. Pale cracked travertine floor slabs anchor the bottom edge. Crisp cool skylight contrasts against deep cavernous slate shadows in vertical candid framing with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [

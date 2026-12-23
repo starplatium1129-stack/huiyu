@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_rainy_graveyard_another_self_resonance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1790,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "michiru_rainy_graveyard_another_self_resonance",
     "title": "松岛满 · 阴雨墓园的静谧低语",
@@ -19,7 +19,7 @@
     "lighting": "冷色调漫反射阴天雨光，雨伞内部泛着微弱柔和的面部补光",
     "camera": "竖屏略低斜拍抓拍，湿润石碑与细雨营造沉静纵深",
     "mood": "深情救赎",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "emotional",
       "character_featured"

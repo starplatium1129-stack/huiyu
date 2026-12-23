@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_veranda_rain_tea",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 708,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shu_arknights_veranda_rain_tea",
     "characterId": "shu_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "下午",
     "camera": "竖屏略高斜侧抓拍，借垂落雨帘与庭院纵深营造静谧茶韵",
     "outfitId": "evening_hanfu",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "rain",
       "table",

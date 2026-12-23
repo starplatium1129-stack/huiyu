@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_canteen_noodles",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1999,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "chen_qianyu_daily_canteen_noodles",
     "title": "陈千语 · 食堂的新口味",
@@ -42,7 +42,7 @@
     "promptProse": "She sits perched on a brushed-steel canteen stool at a clean laminate table, lifting a glossy bundle of seasoned noodles with bamboo chopsticks while looking down eagerly at the steaming bowl. A molded industrial meal tray holds the deep ceramic bowl, a small dish of pickled vegetables, and a tiny saucer of chili oil. Practical table clutter includes a crumpled paper napkin, a refillable insulated canteen flask, and an empty metal spoon resting diagonally on the tray edge. Tall reinforced observation windows brighten the left wall while sleek serving counters and glowing menu boards recede across the busy right background. Cool overhead lighting contrasts warm amber broth reflections as thick white steam billows softly upward, captured from a slightly elevated three-quarter candid wide shot.",
     "animaCaption": "She sits on a steel stool before a clean canteen table, lifting glossy seasoned noodles on bamboo chopsticks while peering down eagerly at her bowl. A molded meal tray holds the steaming ceramic bowl, a dish of pickled greens, and a small chili oil saucer. A paper napkin, a matte insulated flask, and a metal spoon rest along the tray border. Reinforced base windows brighten the left while illuminated serving counters and menu screens span the right background. Crisp industrial lights meet warm amber broth glow as fragrant steam curls upward, framed in a slightly elevated three-quarter wide shot.",
     "camera": "slightly elevated three-quarter view across dining table, candid wide shot, depth of field，宽画幅",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "bright overhead industrial daylight strips, warm food steam highlights, clean cool steel shadows",
     "location": "终末地基地食堂",
     "characterId": "chen_qianyu",

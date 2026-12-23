@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc043",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 64,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc043",
     "title": "夏夜泳池池畔的碧蓝水光",
@@ -23,7 +23,7 @@
     "lighting": "泳池水下青蓝反射光与露台暖壁灯",
     "camera": "贴池沿略俯视斜角中景",
     "emotion": "慵懒撩人",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, matte black criss-cross wrap bikini, side-tie bottoms, sheer white linen cover-up shirt draped off wet shoulders, wet black hair slicked back from collarbone, water droplets glistening on cleavage and flat midriff, arms resting on tiled pool edge leaning toward viewer, teasing half-lidded golden gaze, slight blush, glowing turquoise underwater pool lights casting caustics upward onto skin, dark night resort terrace, warm distant deck lantern, from above, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

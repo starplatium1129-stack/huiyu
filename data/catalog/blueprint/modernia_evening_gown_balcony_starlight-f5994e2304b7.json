@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "modernia_evening_gown_balcony_starlight",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2699,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "modernia_evening_gown_balcony_starlight",
     "characterId": "modernia",
@@ -12,7 +12,7 @@
     "title": "神罚 · 星空晚宴露台的夜景独坐",
     "category": "礼服名流",
     "description": "澄澈星空下的高层晚宴露台上，她侧身坐在石雕长凳上，轻抚落花并将视线投向远处灯火璀璨的城市夜色。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "俯瞰都市灯火的星空晚宴高层露台",
     "action": "侧身坐在露台石凳上轻扶花瓣，望向璀璨城市夜空。",
     "timeOfDay": "night",

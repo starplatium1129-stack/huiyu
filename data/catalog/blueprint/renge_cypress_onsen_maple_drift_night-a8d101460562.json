@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_cypress_onsen_maple_drift_night",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2589,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "renge_cypress_onsen_maple_drift_night",
     "title": "莲华 · 桧木温泉畔的枫叶月夜",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "She sits serenely on the warm rim of a cedar hot spring bath under a full moon, looking down peacefully at floating red maple leaves across steaming water. A wooden bucket, a folded linen cloth, and a stone garden lantern sit nearby. Damp maple leaves, wet river stones, and splash droplets line the mossy rim. Crimson maple branches arch left while mist drifts past dark pavilion eaves right. Warm amber lantern glow contrasts cool moonlit steam over widening ripples, shot from an elevated candid wide view.",
     "characterId": "renge_mangekyou",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

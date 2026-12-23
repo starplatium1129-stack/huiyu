@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_moonlit_rooftop_stiletto",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 804,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yor_moonlit_rooftop_stiletto",
     "characterId": "yor_forger",
@@ -64,7 +64,7 @@
     "lighting": "清冽银蓝的月光勾勒出人物与屋顶轮廓，下方街区透出微弱琥珀色灯晕",
     "camera": "竖屏高空月夜抓拍，冷银月光与远方城市尖塔拉开纵深",
     "mood": "冷艳、凛冽、静待时机",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "iconic",
       "combat"

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_dorm_bed_proactive_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2187,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "stella_dorm_bed_proactive_straddle",
     "characterId": "stella_vermillion",
@@ -12,7 +12,7 @@
     "title": "史黛拉 · 宿舍落日的暖橙余光",
     "category": "私密温存",
     "description": "夕阳西沉的私密学生宿舍卧室内，她端坐在松软床榻中央，指尖轻搭膝旁摊开的笔记册，视线安静望向窗外被晚霞染红的操场树影。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "夕阳洒满的私密学生宿舍卧室床榻",
     "action": "端坐在床榻中央，单手轻抚摊开的笔记册，侧首望向窗外落日晚霞",
     "timeOfDay": "sunset",

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc080",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 14,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc080",
     "title": "盛夏防波堤的按帽海风",
@@ -23,7 +23,7 @@
     "lighting": "明澈盛夏顶侧日光与海面反光",
     "camera": "动态斜角海平线七分身",
     "emotion": "明朗心动",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, pale yellow linen mini sundress, open sheer white beach shirt, wide-brim straw hat with ribbon, holding hat down, offering ramune bottle, windblown skirt and hair, laughing, squint smile, seaside breakwater, sparkling turquoise sea, white cumulus clouds, bright summer sunlight, ocean glare, dutch angle, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",

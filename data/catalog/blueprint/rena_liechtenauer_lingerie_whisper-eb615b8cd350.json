@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3499,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rena_liechtenauer_lingerie_whisper",
     "characterId": "rena_liechtenauer",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜特训归来的海景木窗前，她侧坐在宽敞的木质窗台上，一手扶着旧窗框，望向窗外碎银般摇曳的夜海与远方星光，晚风拂过室内。",
     "outfitId": "sky_mesh_racerback",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

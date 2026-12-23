@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3424,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "iino_miko_swimsuit_allure",
     "characterId": "iino_miko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "午后海风掠过沙滩与木质防风长廊的交界入口，她坐在长廊矮木栏上微倾身体，抱着防水记录板低头核对条目，神情紧张又认真。",
     "outfitId": "white_ruffled_tankini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

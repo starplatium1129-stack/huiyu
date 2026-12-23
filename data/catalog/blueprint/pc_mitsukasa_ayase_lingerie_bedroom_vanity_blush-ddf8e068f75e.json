@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mitsukasa_ayase_lingerie_bedroom_vanity_blush",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 19050,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_mitsukasa_ayase_lingerie_bedroom_vanity_blush",
     "characterId": "mitsukasa_ayase",
@@ -21,7 +21,7 @@
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "mirror",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_r18_b9_01",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 804,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "跪坐在柔软浅色绒毯上，身体微前倾，单手轻捧温热陶杯，视线投向炉膛火光。",
     "adult": false,
@@ -59,7 +59,7 @@
       "hearth glow",
       "serene night"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "adult",

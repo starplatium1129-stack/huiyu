@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_asuka_langley_arcade_left_button",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3934,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_asuka_langley_arcade_left_button",
     "characterId": "asuka_langley",
@@ -72,7 +72,7 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "mossCharacterBox": [
       0.18,
       0.24,

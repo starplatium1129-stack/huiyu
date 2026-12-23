@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_flower_press",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2962,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rosmontis_arknights_flower_press",
     "characterId": "rosmontis_arknights",
@@ -60,7 +60,7 @@
       "serene scene"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc053",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 76,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc053",
     "title": "雾气桧木浴池的湿发靠壁",
@@ -23,7 +23,7 @@
     "lighting": "室内暖黄木壁灯与窗外冷青夜雨对撞",
     "camera": "池沿略俯视近中景",
     "emotion": "温热娇羞",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, nude, wet black hair clinging to collarbone and bare breasts, glistening water droplets on skin, nipples, sitting waist-deep in clear steaming hinoki wooden bath, translucent water revealing parted thighs and pussy below gentle ripples, leaning back against dark wet cedar wall, arms resting along wooden tub rim, rosy steam flush, shy parted lips, golden eyes looking up at viewer, thick rising bath steam, warm amber wooden wall lantern, wooden lattice window showing cool blue rainy night, from above, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

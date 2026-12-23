@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miku_private_recording_studio_duet",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2214,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "miku_private_recording_studio_duet",
     "characterId": "izayoi_miku",
@@ -12,7 +12,7 @@
     "title": "诱宵美九 · 私人录音室的微光哼唱",
     "category": "日常约会",
     "description": "隔音静谧的奢华私人录音室里，她坐在调音台前的软皮转椅上微微前倾，双手轻握立式电容麦的支架，目光温柔侧望向隔音玻璃后的暖光乐谱架。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "铺设吸音木板的奢华私人隔音录音室",
     "action": "坐在转椅上轻扶电容麦支架，目光侧望亮着暖光的乐谱架。",
     "timeOfDay": "afternoon",

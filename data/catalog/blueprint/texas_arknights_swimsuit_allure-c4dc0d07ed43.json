@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "texas_arknights_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3288,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "texas_arknights_swimsuit_allure",
     "characterId": "texas_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "傍晚的废弃集装箱码头海风凛冽，她坐在巨大的混凝土消波块边缘，单手垂搭膝上，唇边衔着一截巧克力棒，侧目望向波涛翻涌的灰色海面。",
     "outfitId": "summer_sunbreeze",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_interrogation",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 880,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "端坐于金属转椅上轻搭扶手，侧过视线安静审视桌面上微微亮着红灯的录音装置",
     "adult": false,
@@ -58,7 +58,7 @@
       "photo background",
       "vertical composition"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "interrogation",

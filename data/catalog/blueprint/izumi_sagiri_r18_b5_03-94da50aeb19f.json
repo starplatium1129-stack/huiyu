@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1535,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_03",
     "title": "和泉纱雾 · 数位屏前的深夜赶稿",
@@ -64,7 +64,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "kreaStyleHint": "",
     "animaStyleHint": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3210,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frieren_lingerie_whisper",
     "characterId": "frieren",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "旅店早晨八点半的大作战。活了上千年的大魔法使芙莉莲，身上穿着宽松空荡的素白无缝长亚麻睡袍，此刻正整个人缩在棉被最深处，被子裹得像个圆滚滚的白茧。长长的白发凌乱地摊开，一对尖尖的精灵耳在被窝边缘微颤。只露出一只半阖着的困倦眼睛，嘴里发出毫无威严的赖床哼哼——「菲伦……再睡……三十分钟……不，再让我睡两个小时就好……魔法使的早晨，是不需要起这么早的……呼呼……」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

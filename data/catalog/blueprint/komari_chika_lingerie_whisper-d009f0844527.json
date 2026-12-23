@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_chika_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3472,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "komari_chika_lingerie_whisper",
     "characterId": "komari_chika",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "堆满精装书与手稿的书房一隅，黄铜台灯散发昏黄暖光。蜷缩在厚厚的榻榻米坐垫上，双手紧抓着睡裙下摆遮住膝盖，推了推鼻梁上的红框眼镜，脸红到耳根轻声喃喃，目光局促不敢直视。 她微微抬眸轻语——“那、那个……不要一直盯着我看啦……文艺部的前辈们，才不会穿这种衣服给人看呢……”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_diplomatic_summit_speech",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1999,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_sao_diplomatic_summit_speech",
     "characterId": "alice_sao",
@@ -12,7 +12,7 @@
     "outfitId": "ruler_formal_gown",
     "category": "现实使命",
     "description": "庄重宏伟的国际会议殿堂内，她端正坐在讲台侧旁的席位上，双手轻交叠翻阅桌前和平协议文本。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "宏大庄重的国际会议大厅，长桌麦克风与柔光拱顶",
     "action": "端正坐在讲台旁木质席位上，轻按桌面协议文件夹，视线垂向手边文稿",
     "timeOfDay": "day",

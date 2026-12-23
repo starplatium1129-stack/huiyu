@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_bridal_vow_cathedral",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 237,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "jeanne_bridal_vow_cathedral",
     "title": "圣女贞德 · 大教堂玫瑰窗下的纯白花束",
@@ -62,7 +62,7 @@
       "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_daily_rumor_notice",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2019,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "saten_ruiko_daily_rumor_notice",
     "title": "佐天泪子 · 公告栏里的旧线索",
@@ -44,7 +44,7 @@
     "promptProse": "She leans in close beside a weathered wooden neighborhood bulletin board, resting one hand on the frame while her other fingertip traces a yellowed photograph behind protective glass as she looks closely to the side. Pinned across the cork surface overlap handwritten lost-pet flyers, colorful festival schedules, and a small brass pushpin box wedged inside the bottom ledge. Everyday street clutter includes a potted ivy planter sitting beside concrete curbs, stray autumn leaves tucked near the post base, and chalk hopscotch markings fading near her feet. On the left, low concrete hedges frame blooming shrubs in golden light, while on the right quiet utility poles and apartment balconies stretch down the sloping sidewalk. Rich late-afternoon sun flashes warmly across glass reflections against cool building shade as wind lifts loose flyer corners, captured in a slightly low three-quarter candid wide shot with soft depth of field.",
     "animaCaption": "She leans beside a wooden neighborhood bulletin board, pointing at a yellowed photograph behind glass while looking intently to the side. Handwritten flyers, festival notices, and brass pushpins fill the cork surface beneath a small ledge. Potted ivy, dry leaves, and faded chalk marks appear near her feet. Blooming hedges glow on the left while utility poles line a sloping sidewalk on the right. Warm afternoon sunlight glints on glass against cool shade in a slightly low candid wide shot.",
     "camera": "略低的斜侧宽幅抓拍，街头人行道与电线杆延伸至远方",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "温暖斜阳自街角房屋间隙洒下，玻璃表面映出树木与云朵倒影",
     "location": "放学后夕阳斜照的社区公告栏前",
     "characterId": "saten_ruiko",

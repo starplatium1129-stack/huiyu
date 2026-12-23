@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_winter_park_bench_thermos_tea_care",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2610,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "itsuwa_winter_park_bench_thermos_tea_care",
     "title": "五和 · 冬日雪园长椅的热茶斟注",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "Seated gently on a snow-dusted wooden park bench during a calm winter afternoon, she leans forward slightly in quiet concentration. Both hands tilt a sleek thermos flask to pour fragrant hot black tea into its small cap cup on the bench edge. Soft curling steam rises past her cheek as her attentive gaze focuses downward on the pouring tea off-camera. Bare deciduous trees dusted with fresh snow stand softly blurred along the winding white park pathway behind her. Cool overcast daylight balances the rich warm amber glow of the hot tea and weathered timber slats.",
     "characterId": "itsuwa",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

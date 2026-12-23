@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroka_cheongsam_bamboo_night_whisper",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2747,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroka_cheongsam_bamboo_night_whisper",
     "characterId": "kuroka",
@@ -12,7 +12,7 @@
     "title": "黑歌 · 月夜竹林的幽径回眸",
     "category": "High School DxD",
     "description": "月光穿透修竹林海，黑歌身着高开叉墨色改良旗袍独立于石板小径，猫耳微动，金眸含笑回首。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "清幽静谧的月夜青翠竹林石板小径",
     "action": "在清凉月色洒落的青石小径旁优雅倚靠微曲膝，单手轻扶挺拔竹干稳住重心，轻巧侧首望向幽深竹影微露浅笑。",
     "timeOfDay": "月夜",

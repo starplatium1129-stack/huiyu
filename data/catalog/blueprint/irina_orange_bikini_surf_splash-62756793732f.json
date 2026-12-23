@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_orange_bikini_surf_splash",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2760,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "irina_orange_bikini_surf_splash",
     "characterId": "irina_shidou",
@@ -12,7 +12,7 @@
     "title": "紫藤伊莉娜 · 晴空白浪中的海岸浅滩",
     "category": "High School DxD",
     "description": "盛夏海滩浪花飞溅，伊莉娜身穿元气亮橙色系带比基尼在浅水中欢跳，双马尾飞扬，健康小麦色肌肤泛着晶莹水珠。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "热带碧海白沙滩浅水区",
     "action": "屈膝蹲坐在被浪花打湿的细沙上，一手轻按湿润沙面，回眸侧望拍岸翻卷的白色浪花",
     "timeOfDay": "晴朗正午",

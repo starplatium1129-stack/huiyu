@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_cafe_tasting",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2800,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "gamma_shadow_cafe_tasting",
     "characterId": "gamma_shadow",
@@ -12,7 +12,7 @@
     "title": "伽玛 · 咖啡馆新品试饮",
     "category": "盛典巡店",
     "description": "商会咖啡馆午后暖香萦绕，她端坐在高脚木吧凳上轻闭双眼小啜瓷杯中的新调饮品，身旁摊开泛黄配方手稿准备微调分量。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "木质吧台与糕点柜环绕的商会咖啡馆内",
     "action": "坐在木吧台高凳上闭目轻抿瓷杯新饮，手肘边摊开写满注释的配方纸",
     "timeOfDay": "afternoon",

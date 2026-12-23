@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_dorm_sofa_manic_tease",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 675,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "慵懒地斜卧在暗红天鹅绒沙发扶手间，单手轻托腮边，指尖漫不经心轻叩桌面金属杯盖，侧眼望向暗处光斑。",
     "camera": "斜侧低角度抓拍，前景沙发绒面纹理微虚，百叶窗与挂画沉入深沉暗部。",
@@ -50,7 +50,7 @@
       "cinematic lighting",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "lounge",
       "couch",

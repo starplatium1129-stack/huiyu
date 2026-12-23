@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_dorm_room_study_snack",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1888,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "honami_dorm_room_study_snack",
     "characterId": "ichinose_honami",
@@ -65,7 +65,7 @@
     ],
     "promptProse": "She leans softly forward in a quiet study chair cradling a warm cream ceramic mug in both hands, eyes lowered tenderly toward gentle ribbons of rising cocoa steam drifting beneath the desk lamp. Above her, a clean white wall shelf supports neat rows of study paperbacks washed in soft ivory shadow. To the right, an articulated brass lamp arm bends warmly beside dark curtains edging a quiet evening window. Across the lower foreground, a pale birch desktop holds tidy handwritten notes beside a wooden coaster and smooth pen. Cozy amber desk light balances cool evening window tones in a warm vertical framing with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

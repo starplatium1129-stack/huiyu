@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_noble_mansion",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 476,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "单膝微屈蹲在修剪齐整的草坪边，伸出一只手掌轻轻悬停在鲜花丛上方，眼眸明亮追随着翩飞白蝶的轨迹露出灿烂笑颜",
     "camera": "竖幅清朗自然构图，午后金阳与清爽天蓝草影对照，浅景深虚化，电影景深",
@@ -52,7 +52,7 @@
       "solo",
       "portrait"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "garden",
       "mansion",

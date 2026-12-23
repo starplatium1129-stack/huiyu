@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_r18_plugsuit_peel_intimacy",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1031,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "坐在钢制维护平台边缘轻倚舱壁，侧头端详墙面数据面板",
     "adult": false,
@@ -57,7 +57,7 @@
       "candid wide shot",
       "depth of field"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "hangar_compartment",

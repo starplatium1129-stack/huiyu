@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_tatami_kiseru_smoke_kaleidoscope_recline",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2358,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "renge_tatami_kiseru_smoke_kaleidoscope_recline",
     "characterId": "renge_mangekyou",
@@ -12,7 +12,7 @@
     "title": "莲华 · 幽暗榻榻米的万华镜烟雾",
     "category": "日常陪伴",
     "description": "幽静微暗的古老旅馆和室内，她斜倚在朱红漆木矮几旁，指尖轻拈一支古铜长烟管，侧首静观淡青薄雾袅袅缭绕过黄铜万华镜表面。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "昏暗幽谧的传统旅馆榻榻米茶室，漆木矮几上摆着古旧黄铜万华镜",
     "action": "斜靠在朱红漆木矮几旁，一手轻搭案几边缘，一手拈着青铜烟管，眼神慵懒而深邃地望着桌上的黄铜万华镜与浮动青烟",
     "timeOfDay": "night",

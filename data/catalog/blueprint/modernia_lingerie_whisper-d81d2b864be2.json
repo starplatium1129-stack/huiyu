@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "modernia_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3441,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "modernia_lingerie_whisper",
     "characterId": "modernia",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "晨光熹微的基地卧室内宁静安详，床头摆着柔软泰迪熊与机械积木，她跪坐在床榻中央，怀抱软绒抱枕安静望向窗外初升微光。",
     "outfitId": "pure_ribbon_slip_dress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

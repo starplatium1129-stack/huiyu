@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_clocktower",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 893,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "斜倚钟楼石栏俯瞰夕阳下的崔尼蒂学院",
     "adult": false,
@@ -59,7 +59,7 @@
       "cinematic lighting",
       "atmospheric"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",

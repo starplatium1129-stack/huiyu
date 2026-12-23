@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_r18_steam_bath",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19100,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arcane_arknights_r18_steam_bath",
     "characterId": "arcane_arknights",
@@ -20,7 +20,7 @@
     "sampleRating": "R15",
     "description": "雾气缭绕的私密汤屋安静温暖，她坐在温热的木廊边缘轻晃指尖试温，目光柔和地落在青瓷池水泛起的涟漪上。",
     "outfitId": "celadon_bath_yukata",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [],
     "sceneTags": [
       "bathhouse",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3165,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "virtuosa_arknights_swimsuit_allure",
     "characterId": "virtuosa_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "黄昏的海浪在黑色玄武岩海蚀洞口回响，她坐在湿润光滑的玄武岩石台边，指尖轻抚过浸润海水的石壁，微微闭目倾听海浪共鸣，嘴角勾起浅淡微笑。",
     "outfitId": "obsidian_cello_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

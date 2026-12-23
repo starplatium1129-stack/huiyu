@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3235,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "eyjafjalla_arknights_lingerie_whisper",
     "characterId": "eyjafjalla_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "安静整洁的医疗观测区单人病房里，床头柔光灯照亮淡白色床榻。她坐在床沿把身体微微前倾，一只小手轻拢在耳畔，温柔专注的目光安静停留在近旁桌面的手写便签与笔记本上。",
     "outfitId": "soft_nightdress",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

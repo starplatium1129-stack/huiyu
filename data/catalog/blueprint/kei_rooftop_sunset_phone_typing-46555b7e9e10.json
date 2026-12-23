@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_rooftop_sunset_phone_typing",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2771,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kei_rooftop_sunset_phone_typing",
     "characterId": "karuizawa_kei",
@@ -12,7 +12,7 @@
     "title": "轻井泽惠 · 天台黄昏铁丝网旁的手机微光",
     "category": "Classroom of the Elite",
     "description": "落日暮色漫过空旷的高中天台，她安静靠坐在高耸铁丝网栏边，低头双手捧着发光的手机屏幕，晚风轻拂发梢。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "夕阳余晖洒满的校园教学楼铁丝网天台",
     "action": "背靠高耸铁丝网席地斜坐，双手轻捧亮着微光的智能手机，垂眼专注编辑讯息。",
     "timeOfDay": "落日暮色",

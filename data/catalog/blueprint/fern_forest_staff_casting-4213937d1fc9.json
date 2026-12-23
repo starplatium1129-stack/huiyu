@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_forest_staff_casting",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 117,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fern_forest_staff_casting",
     "characterId": "fern_frieren",
@@ -65,7 +65,7 @@
     "lighting": "misty_light",
     "camera": "low balanced side perspective looking through fern fronds toward the glowing orb and misty ancient trunks",
     "mood": "专注坚毅",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic",
       "daily"

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_r18_quarters_flame",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 732,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "安静坐在简约舱室软垫床沿，单手稳撑身侧金属床架，另一手掌心跃动微弱琥珀色火光，微红脸颊凝望指间火星",
     "adult": false,
@@ -62,7 +62,7 @@
       "ambient light",
       "high detail"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "scifi_bedroom",

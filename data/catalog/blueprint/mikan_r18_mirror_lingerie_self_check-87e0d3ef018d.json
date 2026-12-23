@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikan_r18_mirror_lingerie_self_check",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1781,
   "createdAt": "2026-10-21T15:20:00.000000000+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mikan_r18_mirror_lingerie_self_check",
     "title": "结城美柑 · 镜前黄昏的轻怯侧影",
@@ -18,7 +18,7 @@
     "location": "卧房角落木框椭圆落地穿衣镜前",
     "mood": "私密、安静、细腻温暖的暮色悸动",
     "timeOfDay": "黄昏",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "full_length_mirror",

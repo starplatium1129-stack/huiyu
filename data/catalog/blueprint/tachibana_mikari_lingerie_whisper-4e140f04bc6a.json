@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3352,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tachibana_mikari_lingerie_whisper",
     "characterId": "tachibana_mikari",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "东京漫展附近商务酒店客房，行李箱敞开在一旁露出各色cos道具。坐在酒店大床中央，双腿微屈，双手拉扯着睡裙边缘，金发扎成双马尾，咬着嘴唇眼眶微红地注视着奥村，神情既委屈又满是不甘认输的深情。 她微微抬眸轻语——“十年前……我就一直看着你。为什么奥村的眼睛里，永远只看得见二次元的莉莉艾露，却看不见近在咫尺的我呢？！”",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

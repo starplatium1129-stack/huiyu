@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_snowy_park_bench_tea_thermos",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2294,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "itsuwa_snowy_park_bench_tea_thermos",
     "characterId": "itsuwa",
@@ -12,7 +12,7 @@
     "title": "五和 · 雪景长椅的保温壶热茶",
     "category": "假日出行",
     "description": "冬日落雪的公园长椅上，五和小心翼翼地从保温壶中倒出一杯热腾腾的焙茶。双手捧着茶杯递给你，在升腾的白气中缩了缩脖子，露出温柔至极的恬静微笑。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "雪松环绕的安静冬日公园长椅",
     "action": "坐于落雪长椅上倾斜不锈钢保温壶倒出热焙茶，双手捧起冒白气的茶杯，在温暖水汽中害羞轻缩脖子微笑",
     "timeOfDay": "afternoon",

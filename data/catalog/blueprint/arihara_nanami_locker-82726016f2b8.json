@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_locker",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2443,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_locker",
     "characterId": "arihara_nanami",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She sits on a timber bench before steel storage lockers, looking down to test the buckle of a dark canvas pack. A matte flashlight, coiled lanyard, checklist clipboard, and thermos bottle rest nearby. Scuffed linoleum marks, a label crate, and an open brass padlock add realistic clutter. Numbered locker doors line the left wall, while a frosted doorway glows amber on the right. Cool overhead fluorescent light contrasts with warm corridor dusk in an elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

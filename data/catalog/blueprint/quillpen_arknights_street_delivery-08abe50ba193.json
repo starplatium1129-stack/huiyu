@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_street_delivery",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 617,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "单膝蹲踞在金属货箱边缘，双手稳稳横握巨型机械镰刀，侧首警惕注视巷口动静",
     "camera": "竖屏低角度斜冲电影感构图，凸显机械镰刃张力与街巷纵深",
@@ -50,7 +50,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "alley",
       "neon_city",

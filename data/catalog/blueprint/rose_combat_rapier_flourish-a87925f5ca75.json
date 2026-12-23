@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_combat_rapier_flourish",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2484,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rose_combat_rapier_flourish",
     "characterId": "rose_oriana",
@@ -12,7 +12,7 @@
     "title": "萝丝 · 学院温室的白茶与点心",
     "category": "心海幻境",
     "description": "阳光明媚的学院植物温室中，她安坐于藤椅旁双手捧起白瓷茶杯，微偏视线望向玻璃穹顶下的绿植与点心架。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阳光洒满的学院植物温室藤椅旁",
     "action": "坐于编织藤椅中双手捧着温热茶杯，侧头轻望桌面花茶与窗外阳光",
     "timeOfDay": "afternoon",

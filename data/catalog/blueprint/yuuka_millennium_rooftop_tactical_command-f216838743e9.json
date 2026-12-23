@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuuka_millennium_rooftop_tactical_command",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 918,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "迎风轻倚金属露台护栏微倾身躯，一手稳稳托持发光透明平板，一手轻划界面数据冷静凝望天际线",
     "camera": "横向宽幅科技感侧景，浅景深虚化前景全息微光与远方摩天楼，冷蓝光屏对比金色破晓晨光",
@@ -56,7 +56,7 @@
       "ambient light",
       "rich environment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "rooftop",
       "balcony",

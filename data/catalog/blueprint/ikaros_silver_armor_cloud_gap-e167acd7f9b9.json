@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_silver_armor_cloud_gap",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3941,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ikaros_silver_armor_cloud_gap",
     "characterId": "ikaros",
@@ -64,7 +64,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "flying",
       "above_clouds",

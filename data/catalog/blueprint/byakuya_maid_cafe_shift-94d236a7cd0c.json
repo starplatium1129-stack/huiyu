@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "byakuya_maid_cafe_shift",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 831,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "微倾身扶住木质餐桌边沿，一手护稳金属托盘，低头紧张核对瓷杯位置",
     "adult": false,
@@ -49,7 +49,7 @@
       "depth of field",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "maid_cafe",
       "apron",

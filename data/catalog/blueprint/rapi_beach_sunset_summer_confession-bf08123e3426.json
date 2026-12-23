@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_beach_sunset_summer_confession",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1803,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rapi_beach_sunset_summer_confession",
     "title": "拉毗 · 绯红余晖海滩的静谧浅浪",
@@ -19,7 +19,7 @@
     "lighting": "绯红落日逆光轮廓与水面碎金反光",
     "camera": "略低侧景三分之二广角，远山与晚霞渐层虚化",
     "mood": "浪漫深沉、余晖温柔",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "emotional",
       "character_featured"

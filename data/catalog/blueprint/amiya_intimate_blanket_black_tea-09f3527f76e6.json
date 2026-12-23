@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_intimate_blanket_black_tea",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2018,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "characterId": "amiya",
     "outfitId": "restday_knit",
@@ -12,7 +12,7 @@
     "title": "阿米娅 · 暴风雨夜的暖茶微光",
     "category": "私密温存",
     "description": "窗外暴雨敲打玻璃的深夜起居舱内，她裹着蓬松厚毛毯窝在沙发角落，双手捧着冒白汽的热红茶凝望雨滴划落的窗景。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "窗外暴雨如注、室内温暖昏黄的起居休息舱",
     "action": "屈膝窝坐于柔软布艺沙发角落，双手捧着热气腾腾的红茶马克杯望向被雨幕模糊的落地窗",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_intimate_morning_sunlight",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2093,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "ushio_noa_intimate_morning_sunlight",
     "characterId": "ushio_noa",
@@ -12,7 +12,7 @@
     "title": "生盐诺亚 · 晨光初醒的宁静卧房",
     "category": "私密温存",
     "description": "清晨阳光穿透薄白窗纱洒满整张松软床榻，微风轻轻拂动帘角。她单肘轻撑在蓬松枕堆上侧卧着，半眯眼眸安静望向随风轻晃的窗帘。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "sunlit bright morning bedroom bed",
     "action": "单肘轻撑在晨光透入的白纱床榻上，半眯眼眸望向随风轻晃的窗帘",
     "timeOfDay": "morning",

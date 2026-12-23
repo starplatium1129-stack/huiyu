@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_shopping_mall_crepe_share",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2252,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kotori_shopping_mall_crepe_share",
     "characterId": "kotori_itsuka",
@@ -12,7 +12,7 @@
     "title": "五河琴里 · 商业街午后的草莓可丽饼",
     "category": "假日出行",
     "description": "午后的露天商业街人声鼎沸、彩旗招展，她坐在喷泉旁的长木椅上，双手举起盛满奶油草莓的可丽饼微倾身体，满眼得意地看着点心。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "彩旗飘扬的露天商业步行街长椅旁",
     "action": "坐在步行街木长椅上轻轻晃脚，双手捧起刚买来的草莓可丽饼，低头得意地端详上面的奶油与果粒",
     "timeOfDay": "afternoon",

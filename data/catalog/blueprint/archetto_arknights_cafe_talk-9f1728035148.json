@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_cafe_talk",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2060,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "archetto_arknights_cafe_talk",
     "title": "空弦 · 午后咖啡馆的明媚交谈",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "She sits leaning forward inside a sunlit wooden cafe during the afternoon, cradling a steaming ceramic cup while smiling toward a pastry plate on the table. Warm filament bulbs hang beneath pale pine ceiling slats above, and green street foliage glows gently outside the right window. A crisp light oak table and golden baked pastry ground the lower foreground. Bright natural daylight mixes with soft cafe shadows in a cheerful vertical portrait with gentle background blur.",
     "characterId": "archetto_arknights",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

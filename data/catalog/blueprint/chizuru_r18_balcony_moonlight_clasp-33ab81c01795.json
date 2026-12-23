@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_balcony_moonlight_clasp",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1882,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "chizuru_r18_balcony_moonlight_clasp",
     "characterId": "mizuhara_chizuru",
@@ -70,7 +70,7 @@
     ],
     "promptProse": "She sits tucked sideways with her knees drawn close along a low carpeted window ledge, pressing her fingertips delicately against the cool glass pane while gazing calmly out over the glittering city lights far below. Overhead, tall dark anodized window mullions rise sharply into recessed ceiling channels framing deep indigo night clouds. Distant golden highway ribbons and cool cyan office dots melt into soft vertical bokeh across the glass expanse. Below the padded ledge edge, dark low-pile carpet transitions quietly down into a smooth brushed-stone baseboard edge. Cool sapphire glass reflections contrast subtly with distant warm amber city lights at a candid vertical angle with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

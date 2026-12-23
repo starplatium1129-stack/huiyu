@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mimori_byakuya_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3264,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mimori_byakuya_lingerie_whisper",
     "characterId": "mimori_byakuya",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "狭小单身公寓的开放式厨房吧台前，暖黄色吊灯投下温馨小圆光斑。坐在高脚凳上赤脚晃荡，手捧着马克杯小口啜饮热牛奶，粉色短发微翘，看到推门而入的恶之参谋时，眼神忽地闪闪发亮，唇边还沾着一抹白奶沫。 她微微抬眸轻语——“恶之参谋先生……！快看，这是我今天新买的睡衣哦，上面印着小草莓呢，是不是很适合变身后的我？”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

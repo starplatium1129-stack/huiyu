@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_r18_suitcase_morning",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 390,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "elaina_r18_suitcase_morning",
     "title": "伊雷娜 · 晨光与敞开的旅行箱",
@@ -60,7 +60,7 @@
       "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "kreaStyleHint": "",
     "animaStyleHint": "",

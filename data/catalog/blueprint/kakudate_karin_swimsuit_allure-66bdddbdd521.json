@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3432,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kakudate_karin_swimsuit_allure",
     "characterId": "kakudate_karin",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "正午清朗的海风防波堤高处，她半蹲在水泥防浪堤边缘，举起高倍防水望远镜远眺海湾，耳尖因专注而微微泛红。",
     "outfitId": "tactical_matte_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

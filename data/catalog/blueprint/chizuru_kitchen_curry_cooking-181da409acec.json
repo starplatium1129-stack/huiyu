@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_kitchen_curry_cooking",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1878,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "chizuru_kitchen_curry_cooking",
     "characterId": "mizuhara_chizuru",
@@ -63,7 +63,7 @@
     ],
     "promptProse": "She leans lightly against the edge of a warm wooden kitchen counter beside a simmering enamel pot, lifting a wooden ladle close to blow softly across the curling steam while looking down at the rich amber curry. A cutting board scattered with diced carrots, ceramic spice jars, and a porcelain tasting bowl occupy the foreground and midground. Everyday cooking clutter includes a folded linen cloth, a folded paper recipe note, and a tiny wooden spoon rest speckled with spice. Gleaming stainless stovetop fixtures align along the left edge, open dishware shelves frame the right wall, and a fading twilight window glows quietly above the sink in the background. Warm pendant light enriches soft homey shadows against cool twilight window hues as fragrant steam curls upward, framed in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

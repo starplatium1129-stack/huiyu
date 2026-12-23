@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_backless_gown_balcony_breeze",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2656,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amau_ako_backless_gown_balcony_breeze",
     "characterId": "amau_ako",
@@ -13,7 +13,7 @@
     "category": "私享时刻",
     "description": "满月之夜的古典宫殿露台上，她斜倚着雕刻精致的大理石栏杆，侧头远眺下方灯火点点的花园喷泉。",
     "action": "斜倚大理石露台栏杆，侧头远眺月光下的庭院与远山",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "满月之下的古典宫殿大理石露台",
     "timeOfDay": "night",
     "lighting": "清冷皎洁的银白月光与拱门内透出的暖琥珀色吊灯光辉形成鲜明冷暖对比",

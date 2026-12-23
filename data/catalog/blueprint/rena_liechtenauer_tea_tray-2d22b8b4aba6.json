@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_tea_tray",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2424,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rena_liechtenauer_tea_tray",
     "characterId": "rena_liechtenauer",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She pauses calmly on a low wooden stool along a tidy sunlit inn corridor, balancing a wooden tea tray carefully in both hands. Her attentive eyes remain softly fixed on a steaming porcelain teacup until the delicate liquid settles completely flat. Warm afternoon rays slice neatly through high transom glass onto patterned runner carpeting and clean oak paneling. A numbered brass door plaque and small framed botanical sketch decorate the peaceful traditional hallway. Gentle golden highlights create a quiet, reassuring sense of hospitable everyday care.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

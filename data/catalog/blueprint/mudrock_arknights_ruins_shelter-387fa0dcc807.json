@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_ruins_shelter",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 578,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "安静坐在风化的低矮断墙上，双手轻搭在身侧的粗糙石块上，神情温和地望向远处黄昏地平线。",
     "camera": "broad horizontal framing along the crumbling stone wall against sweeping amber dusk clouds",
@@ -46,7 +46,7 @@
       "solitary evening stillness",
       "grounded natural weight"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "ruins",
       "dusk",

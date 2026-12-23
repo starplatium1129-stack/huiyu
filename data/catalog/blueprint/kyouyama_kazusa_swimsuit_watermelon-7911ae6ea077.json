@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_swimsuit_watermelon",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 908,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "屈膝蹲在摆放着大西瓜的木质矮凳旁，单手扶住西瓜侧边歪头专注寻找下刀角度",
     "adult": false,
@@ -59,7 +59,7 @@
       "vibrant contrast",
       "high detail"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "pool",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_cafe_contract_negotiation",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2109,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rikuhachima_aru_cafe_contract_negotiation",
     "characterId": "rikuhachima_aru",
@@ -12,7 +12,7 @@
     "title": "陆八魔阿露 · 街角咖啡厅的虚张声势谈判",
     "category": "休闲时光",
     "description": "街角阳光明媚的露天咖啡座，阿露换上了一身利落的米白风衣与高领针织衫。她双手捧着微烫的卡布奇诺咖啡杯，强行摆出一副老谋深算的商业大亨谈判架势。但在老师含笑的温柔注视下，她的耳尖悄悄红透，假装咳嗽轻抿奶泡。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "午后阳光明媚的街角露天咖啡厅木桌前",
     "action": "端坐在露天藤椅上，双手捧着温热的拿铁杯强作严肃谈判架势，耳尖却悄然泛红，眼神微偏躲闪着偷抿杯沿绵密奶泡",
     "timeOfDay": "afternoon",

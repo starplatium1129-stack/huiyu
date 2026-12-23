@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_watercolor_dissolve_stage_poster",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19163,
   "createdAt": "2026-12-20T06:40:00+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "furina_watercolor_dissolve_stage_poster",
     "characterId": "furina",
@@ -22,7 +22,7 @@
     "animaStyleHint": "soft_watercolor",
     "description": "群青、鎏金与湖蓝水彩泼溅交织成戏剧性的抽象海报空间。她斜倚在水彩光幕中轻盈舒展侧身，仰望空中流动的璀璨色彩。",
     "outfitId": "blue_white_chiffon_gown",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "formal"
     ],

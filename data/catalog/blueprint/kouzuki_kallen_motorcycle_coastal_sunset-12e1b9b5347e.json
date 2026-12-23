@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_motorcycle_coastal_sunset",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1989,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kouzuki_kallen_motorcycle_coastal_sunset",
     "characterId": "kouzuki_kallen",
@@ -12,7 +12,7 @@
     "outfitId": "independent_investigator_jacket",
     "category": "日常闲暇",
     "description": "海风拂过的沿海公路观景弯道上，少女斜坐在重型运动机车座垫上，单手扶着后视镜调整角度，目光望向暮色波涛与远处灯塔。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "黄昏沿海公路观景弯道",
     "action": "斜坐在重型机车座垫上调整后视镜并远眺海平线",
     "timeOfDay": "dusk",

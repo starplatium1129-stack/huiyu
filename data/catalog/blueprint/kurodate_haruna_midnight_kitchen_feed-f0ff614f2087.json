@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_midnight_kitchen_feed",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2121,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurodate_haruna_midnight_kitchen_feed",
     "characterId": "kurodate_haruna",
@@ -12,7 +12,7 @@
     "title": "黑馆晴奈 · 深夜大理石厨房浓汤",
     "category": "私密日常",
     "description": "深夜静谧的现代大理石厨房中岛旁，她优雅端坐在高脚凳上，低头用银勺轻轻舀起热气袅袅的特制浓汤。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "深夜现代大理石奢华厨房中岛",
     "action": "坐在高脚凳上轻倚大理石中岛，低头用小银勺轻舀热气蒸腾的浓汤",
     "timeOfDay": "night",

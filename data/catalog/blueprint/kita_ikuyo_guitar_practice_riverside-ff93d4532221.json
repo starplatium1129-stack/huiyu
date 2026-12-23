@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_guitar_practice_riverside",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1835,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kita_ikuyo_guitar_practice_riverside",
     "characterId": "kita_ikuyo",
@@ -64,7 +64,7 @@
     ],
     "promptProse": "Along a sweeping grassy embankment beside a calm riverside at golden hour, warm tangerine sunset stretches cleanly across distant steel truss bridges. She sits cross-legged atop the soft green lawn, leaning earnestly forward as her fingers press carefully along the fretboard of a glossy electric guitar resting across her lap. Her focused gaze stays dropped neatly onto open sheet music pinned beneath a compact wooden metronome in the grass before her. Distant commuter train silhouettes, glowing power pylons, and shimmering water ribbons line the wide urban river valley behind her. Breezy amber sunlight rims every blade of grass with earnest, hopeful coming-of-age warmth.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

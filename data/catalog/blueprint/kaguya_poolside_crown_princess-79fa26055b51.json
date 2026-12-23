@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaguya_poolside_crown_princess",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1398,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在躺椅边缘，手指轻推一瓶白色防晒霜，害羞别过脸望向池水反光",
     "adult": false,
@@ -57,7 +57,7 @@
       "photo background",
       "quiet elegance"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "pool",

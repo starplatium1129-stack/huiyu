@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1459,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "欢快坐在长木凳上，面前摆着叠成小塔的空瓷碗与热气腾腾的大碗料理，双手合十望向眼前餐点露笑",
     "adult": false,
@@ -58,7 +58,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "dining_hall",

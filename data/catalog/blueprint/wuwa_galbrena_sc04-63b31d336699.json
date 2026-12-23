@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc04",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3804,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "坐于星空荒原营地木箱上双手捧着热锡杯咖啡，凝望跳动篝火浅笑",
     "adult": false,
@@ -61,7 +61,7 @@
       "cinematic night",
       "rugged landscape"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",

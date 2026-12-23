@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_wildflower_field",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 639,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "蹲在漫山白色铃兰花丛中，低头闭眼轻嗅清甜花香",
     "camera": "low-angle wide shot from among the flowers, candid framing, dreamy foreground bokeh",
@@ -53,7 +53,7 @@
       "cool leaf shadows",
       "pure tranquil mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "flower_field",
       "lily_of_the_valley",

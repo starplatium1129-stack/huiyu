@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_sui_courtyard",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 650,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "半卧在檐下竹榻上轻握酒葫芦，仰首望向烟雨庭院静听雨打芭蕉",
     "camera": "竖屏回廊高檐纵向视角抓拍，兼顾檐雨垂落与庭院池影",
@@ -55,7 +55,7 @@
       "overcast light",
       "quiet afternoon"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "rain",
       "courtyard",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iori_gehenna_night_stealth_infiltration",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 928,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "在钢架阴影中单膝蹲伏潜伏，一手轻扶战术探测仪侧边，细长尾巴紧贴冷硬钢梁，警惕扫视下方灯火交错的工厂大厅",
     "camera": "dramatic high-angle steel catwalk perspective descending into glowing factory depths",
@@ -50,7 +50,7 @@
       "disciplined poise",
       "hazy industrial air"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "industrial",
       "catwalk",

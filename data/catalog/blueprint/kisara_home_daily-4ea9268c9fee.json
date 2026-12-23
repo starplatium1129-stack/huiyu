@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kisara_home_daily",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 507,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kisara_home_daily",
     "title": "木更 · 居家日常",
@@ -62,7 +62,7 @@
     "negativeTokens": [
       "readable bills"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "sfw_home_white_shirt",
     "animaCaption": "She curls comfortably against the sofa arm propping her chin lightly while admiring warm balcony sunlight. Crisp sheer curtains glow high across the airy modern apartment wall overhead. A pale wooden low table holds a ceramic mug at lower left, balanced by plump neutral pillows gathered across lower right. Soft natural afternoon rays create airy depth in a relaxed vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "compositionIntent": "single",

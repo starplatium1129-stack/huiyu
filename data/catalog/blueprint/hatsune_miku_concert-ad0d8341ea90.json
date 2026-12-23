@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_concert",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 318,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hatsune_miku_concert",
     "title": "初音未来 · 璀璨巨蛋的星海舞台",
@@ -62,7 +62,7 @@
     "negativeTokens": [
       "readable background text"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "stage",
     "coverageTags": [
       "iconic"

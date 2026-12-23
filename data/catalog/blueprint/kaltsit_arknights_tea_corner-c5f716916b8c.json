@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_tea_corner",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 529,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在低矮扶手椅上，双手轻托白瓷茶杯凑近唇畔，眉眼微微垂落望向杯中缓缓荡开的茶色涟漪。",
     "camera": "Side-profile waist-up framing beside tall louvered office blinds, warm afternoon stripes falling calmly across her chair and the small walnut side table.",
@@ -51,7 +51,7 @@
       "peaceful break",
       "anime illustration"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "office",
       "tea",

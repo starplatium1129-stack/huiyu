@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_albedo_overlord_bridal_garden_corridor",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19015,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_albedo_overlord_bridal_garden_corridor",
     "characterId": "albedo_overlord",
@@ -21,7 +21,7 @@
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "flower_arch",
       "white_roses",

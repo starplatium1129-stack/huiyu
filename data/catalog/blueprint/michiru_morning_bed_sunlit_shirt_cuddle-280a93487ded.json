@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_morning_bed_sunlit_shirt_cuddle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2321,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "michiru_morning_bed_sunlit_shirt_cuddle",
     "characterId": "hyoudou_michiru",
@@ -12,7 +12,7 @@
     "title": "晨曦微光里的慵懒早安",
     "category": "私密温存",
     "description": "清晨刺眼的阳光洒在被单上。美智留修长健美的大长腿紧紧缠在你的双腿间，半敞开的衬衫贴着彼此的体温。少女眼睫轻颤、眼角泪痣在晨光中格外性感，伸手揉着你的头发，带着慵懒的沙哑笑意道早安。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阳光洒满的明亮清晨卧室",
     "action": "舒展侧卧在松软白色枕垫之间，单手轻托微扬脸颊，带慵懒笑意侧望窗光。",
     "timeOfDay": "morning",

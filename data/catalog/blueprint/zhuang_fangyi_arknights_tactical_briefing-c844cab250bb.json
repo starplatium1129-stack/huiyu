@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_tactical_briefing",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 743,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_tactical_briefing",
     "characterId": "zhuang_fangyi_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "傍晚",
     "camera": "微低斜侧视角，借助前景茶盘与蒸汽展现宁静纵深",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "teahouse",
       "table",

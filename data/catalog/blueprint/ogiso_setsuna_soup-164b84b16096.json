@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_soup",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2376,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "ogiso_setsuna_soup",
     "characterId": "ogiso_setsuna",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She sits leaning forward on a light wooden stool by a home stove, looking down while lifting a wooden ladle of steaming soup to cool. A cream enamel pot, a small saucer, and a glass shaker rest neatly on the tiled countertop. A folded linen cloth, faint herb flecks, and spare chopsticks sit beside the wooden board. Sheer sunlit curtains diffuse light on the left, clean cabinets anchor the right, and potted herbs sit softly behind. Soft dawn sun illuminates drifting white steam over calm morning shadows, captured in an elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

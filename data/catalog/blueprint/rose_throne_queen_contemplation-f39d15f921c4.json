@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_throne_queen_contemplation",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2483,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rose_throne_queen_contemplation",
     "characterId": "rose_oriana",
@@ -12,7 +12,7 @@
     "title": "萝丝 · 王座厅内的烛影沉思",
     "category": "女王加冕",
     "description": "深夜宏伟的王宫王座厅内，她端庄斜倚在雕花金纹王座扶手上，佩剑斜倚于座椅一侧，微仰头望向高耸拱窗外的银白明月。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "王宫宏伟王座厅·深夜",
     "action": "独自倚坐在宽大的雕花王座上，单手轻抚扶手木雕，侧头望向高窗外的夜空明月",
     "timeOfDay": "night",

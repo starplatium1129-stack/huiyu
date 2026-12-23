@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_magic_ribbon",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2414,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_magic_ribbon",
     "characterId": "shiiba_tsumugi",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "Seated calmly on a padded vanity stool during quiet evening light, she rests her chin on one palm while touching the edge of a vintage brass table mirror. Soft cream walls glow gently with fading rosy sunset reflections overhead. Small amber glass bottles anchor the lower left beside a walnut vanity ledge holding a ceramic saucer. Warm golden dusk light balances cool quiet shadows inside a soft vertical candid framing using shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruno_izakaya_cheers_smirk",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 374,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "haruno_izakaya_cheers_smirk",
     "title": "雪之下阳乃 · 第一杯还没碰完的笑话",
@@ -63,7 +63,7 @@
       "natural clutter"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

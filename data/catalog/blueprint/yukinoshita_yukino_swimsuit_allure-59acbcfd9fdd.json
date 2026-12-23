@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_swimsuit_allure",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3216,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yukinoshita_yukino_swimsuit_allure",
     "characterId": "yukinoshita_yukino",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "上午清朗的海边角落宁静无扰，纯白遮阳天幕在细沙上投下清凉大片阴影，远处海浪泛着耀眼而温柔的碎光。",
     "outfitId": "navy_piped_one_piece",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

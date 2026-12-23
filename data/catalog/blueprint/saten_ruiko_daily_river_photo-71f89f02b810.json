@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_daily_river_photo",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2021,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "saten_ruiko_daily_river_photo",
     "title": "佐天泪子 · 快看水面上的倒影",
@@ -44,7 +44,7 @@
     "promptProse": "She crouches balanced on the sun-warmed riverfront pavement, cradling a compact smartphone firmly between both hands near chest height while smiling sideways toward a tiny sparrow perched on the metal rail. Scuffed gray steel railings run parallel to the concrete promenade beside tufts of wild clover pushing through narrow stone seams. Below the embankment, calm river currents mirror sweeping ribbons of apricot clouds and dark steel truss bridges downstream. Along the opposite bank, low apartment silhouettes and riverside willow branches blur gently in the softening evening breeze. Warm golden late-day sunlight contrasts smoothly with cool slate river shadows in this candid wide shot with shallow depth of field.",
     "animaCaption": "She crouches lightly along the paved riverside walkway, steadying a smartphone between both hands as she looks sideways with a cheerful expression toward a small bird resting on the railing. Worn steel guardrails stretch beside tufts of green riverside grass toward the sparkling water below. Calm river ripples reflect golden apricot clouds and the distant silhouette of a steel bridge at dusk. Warm sunset radiance contrasts softly against cool blue-gray water tones, captured in candid wide framing with shallow depth of field and softly blurred background.",
     "camera": "横向宽幅微低视角，人物居左展开右侧宽广河面与倒影霞光，浅景深虚化",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "gentle late afternoon sunlight",
     "location": "傍晚前微风拂过的河滨步道",
     "characterId": "saten_ruiko",

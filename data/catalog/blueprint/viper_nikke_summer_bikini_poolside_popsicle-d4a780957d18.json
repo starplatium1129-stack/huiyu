@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_summer_bikini_poolside_popsicle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2723,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "viper_nikke_summer_bikini_poolside_popsicle",
     "characterId": "viper_nikke",
@@ -13,7 +13,7 @@
     "category": "盛夏海滨",
     "description": "高空奢华度假酒店无边泳池旁，毒蛇身穿甜美可爱的粉红条纹挂脖比基尼坐在池边白瓷台阶上，双腿荡在碧蓝池水中。粉色波浪长发湿润披肩，她一手轻举着红色的草莓冰棒，微咬着下唇，翡翠绿眸波光粼粼地斜睨镜头，散发出元气满满又极尽诱惑的夏日小恶魔光芒。",
     "action": "悠然坐在泳池边缘微凉的白瓷台阶上，一手后撑池沿，一手稳稳拿着彩色水果冰棒停在颊边，侧眸微笑",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "午后晴空无云的屋顶无边泳池白瓷露台",
     "timeOfDay": "afternoon",
     "lighting": "dazzling summer sunlight reflecting crystal ripples onto fair skin and pink bikini",

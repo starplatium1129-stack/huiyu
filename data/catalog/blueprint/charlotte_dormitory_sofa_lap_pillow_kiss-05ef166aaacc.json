@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dormitory_sofa_lap_pillow_kiss",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2181,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "charlotte_dormitory_sofa_lap_pillow_kiss",
     "characterId": "charlotte_dunois",
@@ -12,7 +12,7 @@
     "title": "夏洛特 · 宿舍沙发的暖夜娇羞",
     "category": "私密温存",
     "description": "学园宿舍温暖的客厅内，夏洛特侧坐在毛绒地毯与沙发旁。米白色的法式针织衫松垮落肩，浅金色的长马尾垂落在雪白锁骨间。平时温和体贴的法国少女此刻双颊泛起动人红晕，双手轻轻交叠在胸前，微低着头抬眸凝望，眼神中溢满了初恋般的青涩悸动与私密期待。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "灯光柔和的温馨学生宿舍客厅",
     "action": "侧坐在毛绒地毯与沙发边缘之间，轻倚蓬松坐垫，指尖微收泛起羞赧红晕，眼神柔柔避开",
     "timeOfDay": "night",

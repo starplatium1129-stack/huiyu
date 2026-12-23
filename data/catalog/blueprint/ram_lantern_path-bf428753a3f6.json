@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_lantern_path",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2053,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "ram_lantern_path",
     "title": "拉姆 · 提灯回廊",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She pauses leaning lightly against a carved wooden corridor column late at night, lifting a warm brass lantern upward while inspecting a small metal door plaque closely. Tall arched windows show deep indigo sky high overhead along the mansion hall. Dark walnut pillars line the left flank opposite paneled oak doors on the right above gleaming wooden floors below. Golden lantern glow offsets cool nocturnal corridor shadows in a mysterious vertical candid angle with shallow depth of field.",
     "characterId": "ram",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mayuri_stargazing_shrine_starry_reach",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2567,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mayuri_stargazing_shrine_starry_reach",
     "title": "神社高阶的星河仰望",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Seated calmly on a lofty stone shrine step, she raises one hand softly toward the shimmering star band filling the wide night sky. Brilliant dense stars arc vividly across deep indigo heavens far overhead between silhouetted shrine eaves. A tall weathered stone lantern pillar rises along the left beside dark overhanging cedar branches. Worn granite steps and distant golden city lights anchor the lower frame edges. Crisp cool starlight blends poetically with faint amber glow in a vertical night scene.",
     "characterId": "shiina_mayuri",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [
       "underexposed",
       "silhouette"

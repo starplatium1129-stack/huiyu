@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_sea_cavern_lantern_guidance",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2347,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kamome_sea_cavern_lantern_guidance",
     "characterId": "kushima_kamome",
@@ -12,7 +12,7 @@
     "title": "久岛鸥 · 秘密海洞的提灯引路",
     "category": "日常陪伴",
     "description": "潮水退去的隐秘海蚀洞口，她半蹲在青苔湿岩边缘高举暖黄提灯，照亮前方滴水的钟乳石壁与清澈潮池。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "潮池环绕、钟乳石滴水的隐秘海蚀洞口",
     "action": "屈膝蹲在湿润岩台上侧身回举玻璃提灯，目光安静落在摇曳灯光照亮的岩壁纹理上",
     "timeOfDay": "afternoon",

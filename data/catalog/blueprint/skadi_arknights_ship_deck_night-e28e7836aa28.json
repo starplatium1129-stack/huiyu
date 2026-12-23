@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_ship_deck_night",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 608,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "舒适斜倚在厚重钢制船舷护栏旁，一手轻拢垂落的软毯边缘，侧首望向船尾泛起的苍白浪花",
     "camera": "略低的斜侧三分之二宽幅构图，拉长钢铁甲板透视与海天纵深",
@@ -52,7 +52,7 @@
       "candid",
       "depth of field"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "ship deck",
       "railing",

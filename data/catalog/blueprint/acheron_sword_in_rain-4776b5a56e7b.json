@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_sword_in_rain",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2061,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "acheron_sword_in_rain",
     "title": "黄泉 · 雨幕中的刀鞘",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "Framed cleanly on the left side of a vertical composition, she leans against a damp wooden pillar beneath old street eaves during a steady downpour. Her eyes stay lowered off-camera on her hand poised calmly along a grounded lacquered scabbard. Above, wet dark roof tiles shed steady rain ribbons, while a glowing paper lantern on the right pierces the misty alley. Moss-lined cobblestones and shimmering puddles fill the lower plane under warm-cool contrast and soft shallow focus.",
     "characterId": "acheron",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_01",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1705,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "maomao_sfw_b9_01",
     "title": "猫猫 · 药房的调配",
@@ -65,7 +65,7 @@
       "readable dosage",
       "readable prescription"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

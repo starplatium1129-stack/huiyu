@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_peach_break",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2059,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "acheron_peach_break",
     "title": "黄泉 · 旅途中的桃子",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "She rests seated on a rustic wooden bench beneath the shade of a small quiet storefront awning in morning light. Cradling a ripe pink peach lightly in both hands, she inspects its soft velvety surface with quiet curiosity. Her serene eyes remain lowered off-camera toward the fruit, undisturbed by the hushed street beyond. Timber fruit crates, potted greenery, and worn stone paving form a calm textured backdrop behind her seat. Clear slanted morning sunlight brightens the awning edge and throws gentle shadows across the peaceful sidewalk.",
     "characterId": "acheron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

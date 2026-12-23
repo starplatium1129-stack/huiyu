@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makina_poolside_strawberry_icecream_splash",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1907,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "makina_poolside_strawberry_icecream_splash",
     "characterId": "irisu_makina",
@@ -18,7 +18,7 @@
     "timeOfDay": "午后",
     "camera": "横向广角夏景，人物居左倚坐池边，右侧碧蓝水面与飞溅水花清亮通透",
     "outfitId": "cute_strawberry_swimsuit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "swimming_pool",
       "bikini",

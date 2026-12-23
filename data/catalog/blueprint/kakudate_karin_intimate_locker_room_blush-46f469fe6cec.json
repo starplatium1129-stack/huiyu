@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_intimate_locker_room_blush",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2104,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kakudate_karin_intimate_locker_room_blush",
     "characterId": "kakudate_karin",
@@ -12,7 +12,7 @@
     "title": "角楯花凛 · 战术更衣室的微光整理",
     "category": "私密温存",
     "description": "傍晚微暗的战术更衣室内，女孩坐在长凳边缘微微低头，一手整理折叠好的亚麻布巾与战术挂件，金属储物柜反射出温暖的走廊余光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "昏暗金属储物柜战术更衣室",
     "action": "坐在更衣室木质长凳上低头整理亚麻布巾与战术挂件",
     "timeOfDay": "night",

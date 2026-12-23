@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_r18_adventurer_campfire",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 481,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "跪坐在温暖铺盖与营火旁，低头专注整理行囊与铁制水壶",
     "adult": false,
@@ -59,7 +59,7 @@
       "peaceful clearing",
       "no text"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "tent",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_after_two_cups",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2496,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rena_liechtenauer_after_two_cups",
     "characterId": "rena_liechtenauer",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "She kneels thoughtfully at the low veranda table straightening a second warm ceramic cup with a tender smile downward. Traditional wooden inn eaves sweep steadily overhead above hushed dusk garden silhouettes. Mossy shrubs border stepping stones along the right flank while polished veranda timber grounds two steaming teacups below. Gentle amber room glow softens cool indigo twilight in a serene vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",

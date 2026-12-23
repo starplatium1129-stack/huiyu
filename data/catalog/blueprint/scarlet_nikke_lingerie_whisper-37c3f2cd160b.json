@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3443,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "scarlet_nikke_lingerie_whisper",
     "characterId": "scarlet_nikke",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "方舟外地表荒野的古风日式庭院，盛开的古樱树在月夜下落英缤纷。盘腿坐在飘落樱瓣的木走廊上，一手搭在膝上，一手将酒盏凑在唇边，微醺的眼眸泛着迷离水光，白发在落英中随风飘扬。 她微微抬眸轻语——“哈哈……花前月下，若无美酒与佳人，岂不辜负了这良辰？长官，过来与在下干了这杯！”",
     "outfitId": "cozy_summer_camisole",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_board_duel_candlelight",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2531,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alpha_shadow_board_duel_candlelight",
     "title": "阿尔法 · 烛光长桌的暗影对弈",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She sits leaning forward in a carved oak chair, holding a black chess piece over the board while looking down at the layout. A marble chessboard, a brass candelabrum, and a feather quill occupy the polished mahogany table. Curled parchment scrolls, a glass inkwell, and a broken red wax seal rest beside her forearm. Tall dark drapery frames the left side, and recessed bookshelves of leather ledgers fill the right background. Warm flickering candlelight contrasts with deep charcoal shadows as delicate smoke rises in a slightly elevated three-quarter candid wide shot.",
     "characterId": "alpha_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

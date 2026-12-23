@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_hair_comb",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2066,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "acheron_hair_comb",
     "title": "黄泉 · 梳理长发",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "Seated gently on a padded stool before a softly glowing hotel vanity mirror at night, she combs patiently through long dark hair. A smooth wooden comb glides smoothly downward through silky strands illuminated by warm twin wall sconces. A small glass bottle and tidy tray rest quietly along the polished tabletop beneath the clear reflection. Deep shadows drape softly over the tranquil bedroom behind her calm side profile. The wide atmospheric shot captures quiet evening ritual, warm amber light, and serene solitary grace.",
     "characterId": "acheron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

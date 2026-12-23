@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_azur_bikini_sunset_beach_gaze",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2721,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "st_louis_azur_bikini_sunset_beach_gaze",
     "characterId": "st_louis_azur",
@@ -13,7 +13,7 @@
     "category": "盛夏海滨",
     "description": "热带海岸最盛大的黄金日落时分，她斜倚在木质沙滩躺椅上轻晃着插有果片的玻璃果汁杯，目光投向绯金色的海浪与夕阳天际线，氛围优雅而微醺。",
     "action": "斜倚在木质沙滩躺椅上，手指轻晃玻璃果汁杯并侧目望向被晚霞染红的金色海浪",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "黄金日落时分的热带海岸沙滩躺椅区",
     "timeOfDay": "sunset",
     "lighting": "低角度绯金色夕阳逆光勾勒发丝与浪花，在细沙上拉出温暖长影",

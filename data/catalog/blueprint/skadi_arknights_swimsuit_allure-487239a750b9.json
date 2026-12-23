@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_swimsuit_allure",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3243,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "skadi_arknights_swimsuit_allure",
     "characterId": "skadi_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "黄昏深海悬崖凹湾沙砾滩，她坐在斜插湿砂的冲浪板旁，侧首静望落日余晖下的涌浪。",
     "outfitId": "abyssal_cutout_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

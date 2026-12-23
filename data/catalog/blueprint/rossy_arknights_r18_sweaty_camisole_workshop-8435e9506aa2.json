@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_sweaty_camisole_workshop",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 773,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rossy_arknights_r18_sweaty_camisole_workshop",
     "characterId": "rossy_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "白天",
     "camera": "斜侧角竖屏浅景深抓拍，前景散落的扳手与零件盘微微虚化。",
     "outfitId": "wet_camisole",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "workshop",
       "wet_camisole",

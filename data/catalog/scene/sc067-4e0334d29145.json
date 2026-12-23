@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc067",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 50,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc067",
     "title": "约会试衣镜前的第三套选择",
@@ -23,7 +23,7 @@
     "lighting": "精品店轨道暖白灯光与镜面反射",
     "camera": "三面镜微斜全身立绘构图",
     "emotion": "克制期待",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, caramel cropped suede lapel jacket, cream pleated midi skirt, brown leather ankle boots, holding wooden clothes hanger with alternate coat, standing in boutique dressing area, glancing sideways at viewer awaiting approval, subtle blush, poised slight smile, three-panel dressing mirror, warm boutique track lighting, wooden clothing racks blurred behind, full body, photo background, shallow depth of field, blurred background",
     "negative": "duplicate body",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_camisole_balcony_night_breeze",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2683,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kouzuki_kallen_camisole_balcony_night_breeze",
     "characterId": "kouzuki_kallen",
@@ -12,7 +12,7 @@
     "title": "红月卡莲 · 星空阳台门前的微风独语",
     "category": "私密温存",
     "description": "宁静的学生宿舍通向繁星微亮的阳台，夜风轻拂窗纱，她倚坐在阳台玻璃门旁的低椅上，双手轻扶杯身，目光望向远方夜空。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "通向星空阳台的宁静学生宿舍房间内",
     "action": "侧倚在玻璃门旁的软垫低椅上，双手轻捧温热玻璃杯，望向阳台外繁星闪烁的夜空。",
     "timeOfDay": "night",

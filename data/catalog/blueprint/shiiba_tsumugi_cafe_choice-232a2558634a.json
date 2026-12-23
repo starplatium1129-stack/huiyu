@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_cafe_choice",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2412,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_cafe_choice",
     "characterId": "shiiba_tsumugi",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "Leaning forward along a curved glass pastry showcase, she looks down with bright curiosity while pointing toward a fresh strawberry shortcake inside. Neatly aligned ceramic trays display chocolate tarts, crepe cakes, and tiny hand-lettered price cards. Brown napkins, a glass tip jar, and a mini chalkboard clutter the warm oak counter beside her. The shiny showcase and espresso machine stretch to the left, while sunlit wooden cafe seating and trailing plants fill the right. Warm golden display lights mix with soft daylight as faint steam curls from behind the bar, captured in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

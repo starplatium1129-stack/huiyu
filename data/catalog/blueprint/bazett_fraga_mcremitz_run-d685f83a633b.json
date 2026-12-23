@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_run",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2408,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_run",
     "characterId": "bazett_fraga_mcremitz",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "In a wide horizontal dawn photograph, she pauses beside a riverfront guardrail under a concrete bridge, resting one elbow near the rail as she looks down intently at a metal stopwatch held in her hand. The damp paved pathway follows a border of tall reeds along the stone embankment toward the misty water edge. Pale blue river reflections and dark bridge arches lead the eye toward distant city roofs waking beneath peach clouds. Warm early sunlight meets cool shadow beneath the overpass, creating crisp morning atmosphere and a softly blurred background.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

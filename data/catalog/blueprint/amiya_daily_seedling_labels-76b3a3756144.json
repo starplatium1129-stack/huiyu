@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_seedling_labels",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1996,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amiya_daily_seedling_labels",
     "title": "阿米娅 · 新芽长到了刻度线",
@@ -44,7 +44,7 @@
     "promptProse": "She crouches lightly beside a wooden greenhouse planter box, steadying one hand upon the weathered timber rim while pointing tenderly toward a tiny green seedling sprouting beside a smooth blank wooden stake with a bright joyful smile. Overhead, arched white steel greenhouse ribs support translucent glass panes glowing softly with filtered pale morning sun. Along the upper left margin, suspended terracotta pots trail delicate cascading ivy leaves in crisp daylight; below them on the lower left side, a sturdy galvanized watering can sits quietly on damp stone edging. Across the bottom border, dark loamy potting soil dusted with tiny clover leaves grounds the bright garden floor. Fresh sunlit leaf warmth blends brightly against cool shaded stone shadows in vertical candid framing with shallow depth of field.",
     "animaCaption": "She crouches cheerfully next to a rustic wooden planter bed, steadying one palm on the plank edge and pointing gently at a tender young sprout beside a plain wooden marker stake with a beaming smile. High above, curved white glasshouse frames diffuse soft morning sunshine. Hanging terracotta pots cascade softly along the upper left margin above a galvanized watering can below. Rich dark potting soil frames the lower floor. Crisp morning sunlight balances cool shaded foliage tones in vertical candid framing with shallow depth of field.",
     "camera": "竖幅偏右低机位构图，左侧留出绿植藤架与阳光玻璃顶，浅景深凸显嫩叶露珠，电影景深",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "lighting": "greenhouse sunlight",
     "location": "阳光充沛、绿意盎然的罗德岛玻璃温室",
     "characterId": "amiya",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_morning_porch_tea_peace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2706,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "scarlet_nikke_morning_porch_tea_peace",
     "characterId": "scarlet_nikke",
@@ -12,7 +12,7 @@
     "title": "红莲 · 晨光檐廊的清茶独坐",
     "category": "日常约会",
     "description": "清晨山间木屋檐廊静谧安详，远方山谷笼罩在淡白晨雾中。她盘腿坐在檐廊边双手捧着粗陶茶碗慢啜，安静望向雾中远山。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "俯瞰晨雾山谷的静谧山间木屋檐廊",
     "action": "盘腿坐在晨雾山谷前的木质檐廊边，双手捧着粗陶茶碗慢啜望向远山。",
     "timeOfDay": "morning",

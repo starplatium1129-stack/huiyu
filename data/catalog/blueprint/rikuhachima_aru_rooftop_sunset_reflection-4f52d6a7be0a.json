@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_rooftop_sunset_reflection",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2108,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rikuhachima_aru_rooftop_sunset_reflection",
     "characterId": "rikuhachima_aru",
@@ -12,7 +12,7 @@
     "title": "陆八魔阿露 · 黄昏天台的安静侧影",
     "category": "都市风景",
     "description": "略显斑驳的都市楼顶天台护栏边，她敛去平日的夸张架势安静倚坐下来，任由晚风吹动发梢望向落日城市。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰落日都市的略斑驳天台",
     "action": "微侧身子倚靠在黄昏天台的金属栏杆与矮水泥台上，手臂自然搭着栏杆，微微偏头望向远方亮起万家灯火的橘红天际线。",
     "timeOfDay": "sunset",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_tea",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2407,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_tea",
     "characterId": "bazett_fraga_mcremitz",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Curled lightly with bent knees on a cushioned window seat, she holds a steaming white porcelain teacup safely with both hands. She leans against the dark lacquered frame while turning her head toward the rain-streaked glass beside her. Above her, dark walnut window molding meets muted indoor plaster under overcast gray daylight. To her right lie winding raindrops on the glass and a porcelain saucer on the sill above a woven plaid cushion below. Warm interior wood tones balance cool slate rainlight in a restful vertical candid frame with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

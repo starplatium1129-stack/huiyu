@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3411,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aozaki_aoko_lingerie_whisper",
     "characterId": "aozaki_aoko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "简洁明净的阁楼木地板上阳光温暖，她盘腿坐着高举双臂用力伸了个懒腰，目光爽朗地斜望向矮窗外明澈的晨空。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

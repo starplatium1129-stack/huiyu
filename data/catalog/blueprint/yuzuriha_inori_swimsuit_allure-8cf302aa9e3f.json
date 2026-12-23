@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3215,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yuzuriha_inori_swimsuit_allure",
     "characterId": "yuzuriha_inori",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "水天相接如梦似幻的落日沙洲。楪祈身着金鱼幻梦渐变珊瑚橘透光浮游泳衣，赤足踏过宛如天空倒影的镜面浅海。橘粉色的飘带薄纱如金鱼尾鳍般在海风中舒展飞扬，粉色长发与红色眼眸在晚霞中熠熠生辉。她轻盈旋身如歌如诉，美得令人屏息，仿佛下一刻就会融入这片金色泡沫。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

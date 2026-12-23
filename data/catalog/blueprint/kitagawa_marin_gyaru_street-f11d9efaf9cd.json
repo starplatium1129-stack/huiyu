@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_gyaru_street",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 501,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在林荫石砖步道的木质长椅上，单手轻持手机平放腿面，另一手自然搭在椅背上，侧脸望向街头树影绽开灿烂笑容。",
     "camera": "宽幅街景侧拍，暖阳穿过梧桐叶洒下斑驳光影，冷色店面阴影衬托层次，浅景深虚化。",
@@ -54,7 +54,7 @@
       "crisp pavement",
       "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "shopping_street",
       "phone",

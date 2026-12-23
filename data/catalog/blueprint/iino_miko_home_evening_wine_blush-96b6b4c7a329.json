@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_home_evening_wine_blush",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2008,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "iino_miko_home_evening_wine_blush",
     "characterId": "iino_miko",
@@ -12,7 +12,7 @@
     "outfitId": "evening_plum_blouse",
     "category": "私密温存",
     "description": "居酒屋暖帘半掩的包厢内，弥子解开西服领口的纽扣，几杯清酒下肚后脸颊绯红滚烫，双手托腮，平日严肃的眼神化为迷离动人的依赖。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "私密暖帘半掩的居酒屋包厢内",
     "action": "坐在居酒屋矮桌旁，双肘支桌轻捧绯红双颊，眼神微醺柔和地望向桌面温热酒壶",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_rain_delivery",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 619,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "安静趴坐在临窗的厚实木桌上，双臂交叠轻垫下巴，半阖双眸打盹，窗外绵绵细雨与模糊霓虹在水珠玻璃上流淌",
     "camera": "cozy rainy-day table framing colored by cool storm blue and warm bar neon",
@@ -54,7 +54,7 @@
       "fantasy resort",
       "depth of field"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "rain_window",
       "water_drops",

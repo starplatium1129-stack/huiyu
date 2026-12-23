@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3527,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shinjou_akane_lingerie_whisper",
     "characterId": "shinjou_akane",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "凌乱昏暗的粉灰调少女卧室，满墙货架摆满了亲手雕刻的邪恶怪兽软胶手办。盘腿坐在散满美工刀与削刮胶屑的地毯上，单手拿着怪兽雕刻原型，赤足轻晃，侧头冷漠又空虚地看着你，嘴角挑起一丝戏谑笑意。 她微微抬眸轻语——“哼……这个世界的怪兽可都是我亲手捏出来的哦。那么……像你这样不听话的人类，该用什么方式吃掉呢？”",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

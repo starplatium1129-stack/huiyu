@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "atago_sofa_pampering_hug",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2157,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "atago_sofa_pampering_hug",
     "characterId": "atago_azur",
@@ -12,7 +12,7 @@
     "title": "爱宕 · 客厅沙发的暖奶微光",
     "category": "私密温存",
     "description": "温暖的落地灯光洒在私人客厅的布艺沙发上，她侧身倚坐着双手轻捧温热的陶瓷奶杯，低眸看着杯口袅袅升起的热气，一旁茶几上放着折叠的针织毛毯与未读完的杂志。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "暖黄落地灯映照的温馨私人客厅布艺沙发",
     "action": "侧坐在沙发上倚靠软垫，双手捧着温热陶瓷奶杯低头注视杯口热气",
     "timeOfDay": "night",

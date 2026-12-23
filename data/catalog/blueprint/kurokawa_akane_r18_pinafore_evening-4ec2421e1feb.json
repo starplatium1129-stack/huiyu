@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_r18_pinafore_evening",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 971,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在试衣室软垫长凳上微微侧身，一手轻扶垂落的丝绒更衣帘，偏头安静望向墙角暖灯",
     "adult": false,
@@ -58,7 +58,7 @@
       "high detail",
       "natural grain"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "fitting_room",

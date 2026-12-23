@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc055",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 78,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc055",
     "title": "更衣室三面镜前的女仆装半褪",
@@ -23,7 +23,7 @@
     "lighting": "化妆镜灯泡暖黄直照与镜面反射",
     "camera": "后侧镜面双视七分身构图",
     "emotion": "羞耻动情",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, natsume_maid_uniform, white lace maid headdress, dark grey maid dress bodice unbuttoned and pushed down to waist, bare breasts, nipples, white ruffled apron and dark skirt lifted at hips, bottomless, no panties, pussy, white kneehigh socks, sitting on edge of wooden backstage vanity desk beside glowing mirror bulbs, hands gripping desk edge, heavy crimson blush, parted lips, looking at viewer, warm incandescent vanity bulb light, backstage dressing room, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "mirror reflection, duplicate body, 2girls",

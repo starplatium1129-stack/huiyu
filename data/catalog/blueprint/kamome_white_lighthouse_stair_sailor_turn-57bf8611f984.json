@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_white_lighthouse_stair_sailor_turn",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2582,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kamome_white_lighthouse_stair_sailor_turn",
     "title": "久岛鸥 · 白色灯塔旋梯的海风回望",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She sits easily midway up a curving outdoor stairway, resting one hand loosely on a cool iron railing while turning her head happily toward the open sea off to the side. Overhead, the smooth whitewashed lighthouse wall climbs sharply into a crisp blue summer sky. Wrought-iron bars curve up the left edge while bright turquoise water stretches softly right, over sunlit white stone steps below. Crisp warm sunshine balances breezy cobalt shadows inside a refreshing vertical portrait with shallow depth of field.",
     "characterId": "kushima_kamome",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

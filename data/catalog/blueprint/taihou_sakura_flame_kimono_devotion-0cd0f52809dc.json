@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "taihou_sakura_flame_kimono_devotion",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1075,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "taihou_sakura_flame_kimono_devotion",
     "title": "大凤 · 重樱朱红回廊的折扇浅笑",
@@ -63,7 +63,7 @@
       "elegant atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "Seated gracefully on a vermilion timber veranda during a sunny afternoon, she lifts a painted folding fan delicately near her smiling lips. Her other hand steadies lightly on the polished floor planks as she gazes sideways at drifting cherry blossoms in the courtyard. Rich crimson pillars, curved wooden eaves, and overhanging sakura boughs layer depth down the traditional corridor. Warm golden sunlight filters through the pink canopy, scattering soft floral shadows across the lacquered walkway. Floating petals brighten the still afternoon air and frame her poised, serene silhouette.",
     "mossCharacterBox": [
       0.16,

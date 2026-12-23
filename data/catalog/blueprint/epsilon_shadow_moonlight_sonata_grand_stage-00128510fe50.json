@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_moonlight_sonata_grand_stage",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2547,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "epsilon_shadow_moonlight_sonata_grand_stage",
     "title": "厄普西隆 · 皇家剧院的月光夜奏曲",
@@ -47,7 +47,7 @@
     ],
     "animaCaption": "She sits poised at a glossy black grand piano on an empty opera stage, bowing gently over the keys with eyes closed. Open sheet music glows beneath small brass stand lights along the dark polished lid. Faint scuff marks, a folded linen cloth, and shimmering dust dot the varnished floorboards. Heavy velvet crimson drapes frame the left wing while shadowed gilded balconies curve into the vast dark right auditorium. Cool silver moonlight beams clash cleanly with tiny warm lamp accents in a slightly low three-quarter candid wide shot.",
     "characterId": "epsilon_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

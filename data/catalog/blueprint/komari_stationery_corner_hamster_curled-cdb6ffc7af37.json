@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_stationery_corner_hamster_curled",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2602,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "komari_stationery_corner_hamster_curled",
     "title": "小鞠知花 · 旧文具店角落小憩",
@@ -47,7 +47,7 @@
     ],
     "animaCaption": "She curls up on a round wooden stool in a cozy stationery shop, looking down at a pastel eraser box. Tilted racks of colored pens, stacked kraft notebooks, and a brass bell occupy the warm foreground. Handwritten price tags, curled washi tape strips, and patterned tiles add charming shop clutter. Shelves of watercolor sets crowd the left wall, while sunlit display cases brighten the right background. Warm vintage tungsten light meets cool daylight in a slightly elevated three-quarter candid wide shot.",
     "characterId": "komari_chika",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

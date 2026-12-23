@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_snowy_memory_school_perch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2560,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aurora_shadow_snowy_memory_school_perch",
     "title": "奥萝拉 · 记忆苍雪中的单杠远眺",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She perches seated on a frosted iron horizontal bar in a snowy schoolyard, looking upward toward falling snow with both hands braced on the cold rail. A lower iron bar and a weathered wooden bench sit partly buried in fresh snow nearby. Partial footprints, drifted powder, and scattered pine cones mark the open ground. A rustic wooden fence lines the left edge while snow-heavy pines fade into mist on the right. Soft overcast daylight casts pale blue shadows through drifting snow, framed in a low-angle candid wide shot.",
     "characterId": "aurora_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_sfw_b9_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1687,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_sfw_b9_03",
     "title": "艾尔菲利亚 · 高塔窗边的晨光出神",
@@ -62,7 +62,7 @@
       "airy atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

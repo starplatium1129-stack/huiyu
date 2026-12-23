@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_scholar_study",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 745,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_scholar_study",
     "characterId": "zhuang_fangyi_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "下午",
     "camera": "桌侧斜俯视角，将摊开的草图与彩色便签放在前景焦点，呈现自然温馨的规划时刻",
     "outfitId": "yan_scholar_robe",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "desk",
       "paper",

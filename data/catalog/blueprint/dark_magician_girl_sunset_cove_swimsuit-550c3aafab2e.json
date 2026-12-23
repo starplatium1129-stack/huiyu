@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_sunset_cove_swimsuit",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19109,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "dark_magician_girl_sunset_cove_swimsuit",
     "characterId": "dark_magician_girl",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_key_visual",
     "description": "落日熔金将半私密礁石海湾的浅滩染成珊瑚与琥珀色，黑魔导女孩微微蹲身在泛着碎金涟漪的潮湿礁石边缘，一手轻拢被海风吹乱的金发，另一手低头拾起浪花冲上来的粉色海螺，唇边扬起明朗俏皮的笑意。身旁平滑礁岩上搁着编织沙滩袋、大框太阳镜与一双随手脱下的草编凉鞋，浅水洼里倒映着绚丽晚霞与几枚闪亮小贝壳，左侧开阔海湾海浪拍岸溅起晶莹水花，右侧则是被夕阳镶上金边的陡峭礁岩与海滨松影。",
     "outfitId": "starry_resort_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "swimsuit"
     ],

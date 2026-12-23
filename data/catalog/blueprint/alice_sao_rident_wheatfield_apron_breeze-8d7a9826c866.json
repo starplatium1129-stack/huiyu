@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_rident_wheatfield_apron_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2692,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_sao_rident_wheatfield_apron_breeze",
     "characterId": "alice_sao",
@@ -13,7 +13,7 @@
     "category": "田园日常",
     "description": "晴朗午后的卢利特村外，爱丽丝半蹲在金色麦田田埂旁，轻拨满载野花的藤篮，低头端详手中刚摘下的蓝星花。",
     "action": "屈膝蹲坐在麦浪田埂边，轻捧刚摘下的野生蓝花与麦穗，低头安静凝视",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光洒满的卢利特村金色麦田与木屋土径旁",
     "timeOfDay": "afternoon",
     "lighting": "明澈午后阳光穿透麦芒，形成温暖通透的金黄逆光",

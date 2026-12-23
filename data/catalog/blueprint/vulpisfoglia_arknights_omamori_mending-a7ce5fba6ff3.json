@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_omamori_mending",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2859,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_omamori_mending",
     "characterId": "vulpisfoglia_arknights",
@@ -65,7 +65,7 @@
       "rich environment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

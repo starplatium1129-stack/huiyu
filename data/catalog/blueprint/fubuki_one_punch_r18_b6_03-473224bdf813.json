@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_r18_b6_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1605,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fubuki_one_punch_r18_b6_03",
     "title": "吹雪 · 晚宴更衣间的冷静回眸",
@@ -63,7 +63,7 @@
       "elegant mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "kreaStyleHint": "",
     "animaStyleHint": "",

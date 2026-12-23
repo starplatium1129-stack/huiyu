@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_chapel_song",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2060,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "archetto_arknights_chapel_song",
     "title": "空弦 · 礼拜堂的赞歌",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "Seated gracefully upright on an aged oak chapel pew, she holds an open music booklet steadily with both hands. With her head tilted modestly downward, her peaceful gaze traces gently across written verses in quiet recitation. Overhead rises a tall arched stained glass window pouring glowing shafts of amber and sapphire light across stone vaults. On the right stands a carved limestone pillar above pale flagstone tiles dotted with shimmering window hues. Warm radiant light beams offset cool shadowed masonry under tranquil shallow depth of field.",
     "characterId": "archetto_arknights",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

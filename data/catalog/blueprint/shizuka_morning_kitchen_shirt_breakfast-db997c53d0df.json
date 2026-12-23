@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_morning_kitchen_shirt_breakfast",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2249,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shizuka_morning_kitchen_shirt_breakfast",
     "characterId": "shizuka_hiratsuka",
@@ -12,7 +12,7 @@
     "title": "平冢静 · 晨光厨房煎锅旁的咖啡时光",
     "category": "私密温存",
     "description": "明亮通透的清晨公寓厨房里，她单肘靠在操作台边端着温热的黑咖啡马克杯，低头注视着平底锅里滋滋作响的煎培根，带着刚醒来的慵懒与干练气质。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光充沛的现代公寓清晨厨房操作台前",
     "action": "单肘倚靠在阳光厨房操作台边，一手轻握热黑咖啡马克杯低头注视锅里煎得微卷的培根",
     "timeOfDay": "morning",

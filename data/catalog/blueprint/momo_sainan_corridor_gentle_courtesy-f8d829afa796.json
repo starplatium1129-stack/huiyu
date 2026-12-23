@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_sainan_corridor_gentle_courtesy",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1244,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "轻盈侧倚在走廊明亮木窗台边，双手交叠身前优雅颔首，目光温婉地偏望走廊另一侧",
     "camera": "平视宽幅横构图，人物偏左，右侧延伸阳光洒满的木质走廊景深",
@@ -53,7 +53,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "school_hallway",
       "window",

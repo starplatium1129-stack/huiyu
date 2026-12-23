@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_r18_crystal_bunny_rear_passion",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1905,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cinderella_r18_crystal_bunny_rear_passion",
     "characterId": "cinderella_nikke",
@@ -18,7 +18,7 @@
     "timeOfDay": "夜晚",
     "camera": "低角度竖幅近景构图，上方悬垂水晶饰帘映出冷暖交融微光，前景白毯柔化虚化",
     "outfitId": "regal_crystal_bunny",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "mirror",
       "bunny_suit",

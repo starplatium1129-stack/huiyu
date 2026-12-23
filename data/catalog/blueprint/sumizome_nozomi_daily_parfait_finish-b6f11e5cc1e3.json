@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_daily_parfait_finish",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1987,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sumizome_nozomi_daily_parfait_finish",
     "title": "墨染希 · 草莓芭菲的最后一步",
@@ -41,7 +41,7 @@
     "promptProse": "She perches on a wooden counter stool and leans slightly forward, looking down carefully as she sets a sliced strawberry atop a layered parfait with fine metal tongs. A tall glass goblet brimming with pale cream and berry puree sits beside a ceramic saucer of spare berries and a frosted syrup bottle. Scattered mint sprigs, a slightly damp bar spoon, and a folded paper napkin crowd the clean stainless counter edge. Espresso machinery and hanging mugs anchor the left background while menu chalkboards and sunlit cafe seating recede toward the far right window. Warm pendant light mingles with drifting afternoon glare across gleaming glassware, captured from a slightly elevated three-quarter candid wide shot with crisp depth of field.",
     "animaCaption": "She perches on a stool at a stainless counter, looking down while placing a strawberry slice onto a parfait using metal tongs. A tall cream goblet, a saucer of berries, and a syrup bottle sit close by. Stray mint sprigs, a bar spoon, and a folded paper napkin scatter across the counter. Espresso gear fills the left wall, while sunlit cafe tables and a chalkboard fade to the right. Warm pendant glow meets afternoon window light on the glass in a slightly elevated three-quarter candid wide shot.",
     "camera": "侧面偏高的四分之三角度广角构图，前景金属托盘柔和虚化",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "操作台上方的暖色吊灯与窗边午后自然光交融，玻璃杯壁折射出明亮高光",
     "location": "星光咖啡馆的午后甜品操作台",
     "characterId": "sumizome_nozomi",

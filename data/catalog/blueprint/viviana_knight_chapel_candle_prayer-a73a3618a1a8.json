@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viviana_knight_chapel_candle_prayer",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 687,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "单膝跪于暗红长毯上，低头双手合十轻抵心口，静穆凝视膝前横放于石阶上的长剑与摇曳烛光",
     "camera": "竖幅微俯斜角构图，浅景深虚化圣坛烛台与彩窗，暖金烛火与冷暗石影柔和交融",
@@ -53,7 +53,7 @@
       "reflective moment",
       "soft haze"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "church",
       "cathedral",

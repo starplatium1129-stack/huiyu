@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_mihama_classroom_desk_lecture",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1166,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kazuki_mihama_classroom_desk_lecture",
     "title": "风见一姬 · 美浜讲台的天才讲析",
@@ -67,7 +67,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "compositionIntent": "group",
     "animaCaption": "Seated neatly on the corner of an oak lecture desk, she braces one hand on the smooth wood while pointing a slender piece of white chalk calmly toward neat geometric lines behind her. Stacked textbooks and a brass pointer occupy the dusty tray before wide rows of quiet tiered student desks. Bright amber daylight spills across plaster walls through tall arched windows along the spacious hall. Warm sunlit tones balance cool slate board shadows in a wide horizontal photograph with gentle background blur.",
     "mossCharacterBox": [

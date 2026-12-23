@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_intimate_inn_bed_morning_sun",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2046,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "faln_touden",
     "outfitId": "inn_soft_nightgown",
@@ -12,7 +12,7 @@
     "title": "法琳 · 冒险者旅店的初醒呢喃",
     "category": "私密温存",
     "description": "小镇冒险者旅店的二楼木屋里，晨光透过厚麻窗帘柔和地漫入。法琳刚从睡梦中醒来，身上穿着宽松软绵的居家睡衣。她侧卧在羽毛被褥中，金发蓬松地散在枕头两旁，半睁着惺忪的金瞳，下意识地朝身旁的身影缩了缩，发出含糊可爱的轻软呢喃。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "晨光洒满的朴实木屋冒险者旅店客房",
     "action": "侧卧于蓬松白被间轻揉微醒睡眼，金发散落枕畔望向窗棂倾洒的晨光",
     "timeOfDay": "morning",

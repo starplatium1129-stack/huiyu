@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3324,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shiina_mashiro_lingerie_whisper",
     "characterId": "shiina_mashiro",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "初夏破晓六点的樱花庄202号画室里，她盘腿坐在满地画布的木地板上低头蘸取颜料为未完成画框勾线，柔和晨曦与凌乱画具交织出纯澈而安静的艺术空间。",
     "outfitId": "nsfw_boudoir",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

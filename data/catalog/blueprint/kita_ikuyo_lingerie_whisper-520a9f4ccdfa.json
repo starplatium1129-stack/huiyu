@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3380,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kita_ikuyo_lingerie_whisper",
     "characterId": "kita_ikuyo",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "清晨旭日初升的温馨卧室里，温暖阳光跳跃在米白地毯上，她盘腿坐在毛绒地毯中央环抱着柔软靠垫，低头望着散开的乐谱轻轻微笑。",
     "outfitId": "peach_knit_camisole_set",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

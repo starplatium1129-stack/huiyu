@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_02",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1534,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_02",
     "title": "和泉纱雾 · 清晨洗衣间的小帮忙",
@@ -63,7 +63,7 @@
       "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "kreaStyleHint": "anime_slice_of_life",
     "animaStyleHint": "anime_slice_of_life",

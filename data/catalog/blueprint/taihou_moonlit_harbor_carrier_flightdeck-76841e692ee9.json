@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "taihou_moonlit_harbor_carrier_flightdeck",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1081,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "taihou_moonlit_harbor_carrier_flightdeck",
     "title": "大凤 · 极夜港口的烈焰甲板",
@@ -63,7 +63,7 @@
       "metallic texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She leans against a riveted steel rail on a carrier flight deck, looking sideways at rising crimson embers above dark water. An amber runway beacon, coiled mooring rope, and painted deck hatches sit prominently in the foreground. Rain-slick lane stripes, glowing ash flecks, and small reflections add realistic texture across the steel deck. The long angled runway extends left into mist, while the island superstructure and searchlights anchor the background right. Fiery sparks clash with cool indigo moonlight in heavy wind, framed as a low-angle three-quarter candid wide shot.",
     "mossCharacterBox": [
       0.16,

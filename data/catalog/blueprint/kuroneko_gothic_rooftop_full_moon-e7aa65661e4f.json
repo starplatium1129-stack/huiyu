@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_gothic_rooftop_full_moon",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2787,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroneko_gothic_rooftop_full_moon",
     "characterId": "kuroneko",
@@ -12,7 +12,7 @@
     "title": "五更琉璃 · 满月天台的晚风静望",
     "category": "Oreimo",
     "description": "夜幕降临的住宅楼天台，黑猫身着华丽繁复的“夜魔女王”暗黑哥特萝莉塔盛装，手执黑羽折扇半遮娇颜，迎着巨大圆月展开中二的深渊独白。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "满月当空的城市公寓楼顶夜景天台",
     "action": "侧身半倚在冰凉金属护栏边轻托下颌，右手自然轻拢合拢的深色折扇抵在栏杆顶面，微扬眉梢凝望皎洁满月",
     "timeOfDay": "满月午夜",

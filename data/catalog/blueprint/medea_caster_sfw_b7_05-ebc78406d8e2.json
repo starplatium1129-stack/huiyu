@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_sfw_b7_05",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 293,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "medea_caster_sfw_b7_05",
     "title": "美狄亚 · 海滨潮池的微光玻璃瓶",
@@ -63,7 +63,7 @@
       "crisp air"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

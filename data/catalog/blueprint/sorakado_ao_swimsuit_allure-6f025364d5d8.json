@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorakado_ao_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3482,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sorakado_ao_swimsuit_allure",
     "characterId": "sorakado_ao",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "小岛午后蝉鸣喧嚣的树荫堤坝。空门苍身着鸟白岛夏日海蓝分体平角泳衣，懒洋洋倚在斜坡水泥阶上。草帽随意甩在一旁，她打了个长长的哈欠，手遮着透光树影半眯着眼，语气带着毫无防备的困意与熟悉岛风的慵懒惬意。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

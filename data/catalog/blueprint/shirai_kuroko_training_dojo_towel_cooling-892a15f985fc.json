@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_training_dojo_towel_cooling",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2646,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shirai_kuroko_training_dojo_towel_cooling",
     "characterId": "shirai_kuroko",
@@ -12,7 +12,7 @@
     "title": "白井黑子 · 训练道场的微汗小憩",
     "category": "私密温存",
     "description": "高窗洒落橘金色夕阳余晖，她在训练道场光洁的木地板上盘坐小憩，微仰头轻轻呼气并拿起手边的亚麻布片降温，周围散落着护具与水壶。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "traditional martial arts dojo with polished wooden floorboards and high windows",
     "action": "盘坐在道场光洁木地板上，仰头轻拭细汗，沐浴高窗夕阳",
     "timeOfDay": "sunset",

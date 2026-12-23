@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_midgar_royal_balcony_wine_solitude",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2539,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alexia_midgar_royal_balcony_wine_solitude",
     "title": "阿蕾克希亚 · 王宫夜宴露台的冷艳独酌",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She leans poised along a wide marble palace balcony ledge, steadying a stemmed crystal glass against her chest with one hand and resting her other palm flat on the cool stone rail while looking away across distant lights. Overhead, carved archivolts meet a deep blue starry sky. A grand gilded pillar frames the upper left above a carved stone planter urn. Smooth pale terrace tiles catch soft distant amber reflections below. Cool night blue contrasts with warm golden glass glints in vertical candid framing with shallow depth of field.",
     "characterId": "alexia_midgar",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

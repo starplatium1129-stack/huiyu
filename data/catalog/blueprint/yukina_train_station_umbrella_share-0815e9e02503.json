@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukina_train_station_umbrella_share",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2191,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yukina_train_station_umbrella_share",
     "characterId": "himeragi_yukina",
@@ -12,7 +12,7 @@
     "title": "姬柊雪菜 · 雨后车站的倾斜伞面",
     "category": "日常约会",
     "description": "阴雨黄昏的电车站台外街角，她轻倚着金属雨棚立柱在长椅边缘坐下，微微倾斜手中的浅色雨伞，低头藏着一丝羞涩的温柔。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "细雨霏霏的电车站台外街角",
     "action": "轻坐在车站雨棚下的金属长椅边缘，双手略微倾斜手中的长柄雨伞，低头看着脚边被雨滴打湿的亮面地砖",
     "timeOfDay": "阴雨黄昏",

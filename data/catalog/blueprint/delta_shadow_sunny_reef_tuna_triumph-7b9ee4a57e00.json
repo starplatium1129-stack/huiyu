@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_sunny_reef_tuna_triumph",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2545,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "delta_shadow_sunny_reef_tuna_triumph",
     "title": "德尔塔 · 艳阳礁石上的巨鱼欢呼",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She crouches on a sun-warmed coral reef boulder amid foaming surf, looking up toward the bright sky while hoisting a huge silver tuna overhead. White waves crash against dark rocks beside a coiled rope and a woven catch basket. Tidal pools, seashells, and wet seaweed cling to rough ledges near her feet. Turquoise swells surge on the left while distant cliffs sit under summer clouds right. Bright sunlight sparkles across flying water spray and slick scales, captured in a low-angle candid wide shot.",
     "characterId": "delta_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_blood_moon_magic_scythe",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2489,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aurora_blood_moon_magic_scythe",
     "characterId": "aurora_shadow",
@@ -12,7 +12,7 @@
     "title": "奥萝拉 · 血月高空的赤色镰影",
     "category": "魔女降临",
     "description": "巨大的猩红血月低悬在午夜天穹，她单膝蹲倚在残破高耸的石塔尖端，手中握着凝聚成型的赤红魔力长镰，目光妖冶冷静地望向远方翻涌的暗云。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "血月高悬的午夜苍穹与残破高耸石塔尖端",
     "action": "单膝蹲倚残破石塔尖端执赤红长镰，目光远望暗红血月",
     "timeOfDay": "night",

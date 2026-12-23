@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuuka_r18_gym_locker_room_intimacy",
-  "revision": 19,
+  "revision": 20,
   "sortOrder": 924,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "坐在长木凳边缘微喘歇息，双手轻握凉爽运动水壶递向桌前空位，脸颊微红目光含笑偏望窗光",
     "adult": false,
@@ -62,7 +62,7 @@
       "photo background",
       "refreshing mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "locker_room",

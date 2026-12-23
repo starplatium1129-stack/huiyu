@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_rain_window",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2052,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "ram_rain_window",
     "title": "拉姆 · 小镇茶室的听雨午后",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She sits peacefully beside a rainy town tearoom window, warming both hands gently around a steaming ceramic cup while watching raindrops trail quietly down glass panes. Pale overcast rainy afternoon sky glows softly behind dark timber cafe window frames high overhead. Rain-beaded panes and rising tea steam anchor the left edge above a round weathered oak table below. Cool rainy gray tones soften cozy tearoom warmth in a calm vertical candid angle with shallow depth of field.",
     "characterId": "ram",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

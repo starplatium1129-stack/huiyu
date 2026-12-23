@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc029",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 33,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc029",
     "title": "雾气盥洗镜前的贴镜回望",
@@ -23,7 +23,7 @@
     "lighting": "镜顶磨砂暖白灯与水珠高光",
     "camera": "后侧镜面双视七分身构图",
     "emotion": "羞耻迷离",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, nude, wet skin, glistening water droplets, pink hair ribbon remaining in damp silver hair, standing in warm tiled bathroom, hands resting lightly on ceramic wall tiles, arched bare back, ass, looking back over bare shoulder at viewer, heavy blush, parted lips, misty purple eyes, warm overhead bathroom light, rising bath steam, from behind, three quarter back view, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "mirror, reflection, glass, pressed against glass, 2girls, multiple girls",

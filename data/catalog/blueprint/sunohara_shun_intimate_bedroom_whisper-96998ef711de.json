@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_intimate_bedroom_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2116,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunohara_shun_intimate_bedroom_whisper",
     "characterId": "sunohara_shun",
@@ -12,7 +12,7 @@
     "title": "居室烛光下的梅香静夜",
     "category": "私密温存",
     "description": "静谧的东方木构卧室里，雕花屏风隔出一隅温暖烛光。她跪坐在矮榻软垫旁微微垂眸，轻柔整理案头插着寒梅枝的青瓷花瓶与茶盏。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "dim oriental master bedroom beside carved wooden screen",
     "action": "跪坐在木屏风旁暖烛矮榻上，微微垂眸整理案头梅枝茶盏。",
     "timeOfDay": "night",

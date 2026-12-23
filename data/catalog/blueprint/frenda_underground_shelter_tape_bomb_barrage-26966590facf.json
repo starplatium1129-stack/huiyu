@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_underground_shelter_tape_bomb_barrage",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2615,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frenda_underground_shelter_tape_bomb_barrage",
     "title": "芙兰达 · 地下掩体的红光布雷",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "A sharp-eyed young woman kneels behind a thick steel blast door inside an abandoned industrial bunker, adjusting a roll of tape and compact detonator with a confident smirk. Pulsing red warning cage lamps shine dimly through curling gray haze from concrete rafters overhead. Peeling pipes run down the smoky corridor on the left above cracked dusty concrete below. Urgent crimson alert light contrasts with cold blue-gray smoke in a candid vertical low angle with shallow bokeh.",
     "characterId": "frenda_seivelun",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

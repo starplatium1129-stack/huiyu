@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_sacred_forest_spirit_butterflies_lantern",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2575,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ao_sacred_forest_spirit_butterflies_lantern",
     "title": "空门苍 · 幽夜古林与七影蝶之引",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "Kneeling serenely upon mossy cedar roots in a nocturnal forest clearing, she looks sideways while lifting a warm paper lantern toward glowing blue spirit butterflies. Luminous wings flicker across dark bark and dewy ferns beside her. Fallen pine needles, tiny white mushrooms, and glistening spiderwebs dot the ground. Colossal tree trunks rise from pale blue mist on the left, while a mossy stone path leads deeper into spirit lights on the right. Warm amber lantern glow contrasts with sapphire butterfly luminescence, framed in a low-angle candid wide shot.",
     "characterId": "sorakado_ao",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

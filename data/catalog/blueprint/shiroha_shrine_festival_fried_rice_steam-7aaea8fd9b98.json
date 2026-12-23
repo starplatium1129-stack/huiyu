@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_shrine_festival_fried_rice_steam",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2572,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shiroha_shrine_festival_fried_rice_steam",
     "title": "鸣濑白羽 · 祭典摊前的炒饭烟火",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Leaning forward over a sizzling night-festival griddle, she holds a flat steel spatula carefully to stir golden rice while glancing toward glowing red lanterns through rising steam. Strung crimson paper lanterns glow warmly beneath dark maple trees overhead. Thick fragrant cooking steam curls along the left side above dark stone courtyard tiles bathed in amber light. Lively red-gold warmth contrasts against deep midnight shadows inside a festive vertical candid view using shallow focus across the natural vertical frame.",
     "characterId": "naruse_shiroha",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

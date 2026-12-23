@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iori_summer_beach_tanlines_patrol",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 926,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在湿润浅海礁石上侧头望向蔚蓝海浪，轻扶身旁特制水枪",
     "camera": "略低斜侧广角，前景浪花与贝壳清晰",
@@ -48,7 +48,7 @@
       "lively summer mood",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "beach",
       "ocean",

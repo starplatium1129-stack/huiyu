@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_clubroom_sunset_manuscript_struggle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2599,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "komari_clubroom_sunset_manuscript_struggle",
     "title": "小鞠知花 · 百叶窗黄昏的原稿苦战",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She leans over a crowded wooden desk in a vintage clubroom, resting a pencil at her temple while looking down at her draft sheets. Overhead, wooden venetian blinds cast striped sunset light across the wall. To the right, metal shelves hold literary journals above a ceramic pencil mug on the scuffed tabletop. Warm sunset gold meets cool corner shadows in a slightly elevated vertical candid frame with shallow depth of field. Faint dust motes float quietly within the slanted afternoon beams, giving the workspace a lived-in calm.",
     "characterId": "komari_chika",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

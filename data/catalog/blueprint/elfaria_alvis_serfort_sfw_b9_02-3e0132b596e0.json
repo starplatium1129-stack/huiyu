@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_sfw_b9_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1686,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_sfw_b9_02",
     "title": "艾尔菲利亚 · 冰之魔法的庭院茶会",
@@ -60,7 +60,7 @@
       "fantasy tea party"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

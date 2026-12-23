@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scathach_nsfw_hotspring_bodysuit_solo",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 252,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "scathach_nsfw_hotspring_bodysuit_solo",
     "title": "斯卡哈 · 紫雾秘汤黑石池畔的静谧夜憩",
@@ -65,7 +65,7 @@
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",

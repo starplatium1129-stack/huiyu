@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_phrase_notes",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2427,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rena_liechtenauer_phrase_notes",
     "characterId": "rena_liechtenauer",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She sits leaning over a bright round cafe table, looking down while writing new phrases in a spiral notebook with a fountain pen. An espresso cup, pocket dictionary, and brass clip rest nearby. Pencil shavings, sticky flags, and a coaster ring clutter the wood surface. Wide panes reveal sunny awnings and planters on the left, while tiled walls and a chalkboard sit rightward in shadow. Clear morning sun meets cool corner shadows in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

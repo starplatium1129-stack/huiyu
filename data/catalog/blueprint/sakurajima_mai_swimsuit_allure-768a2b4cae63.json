@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3207,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sakurajima_mai_swimsuit_allure",
     "characterId": "sakurajima_mai",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "江之岛的暮色总带着令人心动的潮水温度。樱岛麻衣随性倚在防波堤旁，一袭高叉黑丝绒比基尼将身为国民女星无可挑剔的腿长与腰线展露无遗。她单手将墨镜稍稍拉低，紫眸中流转着迷人的余晖，嘴角浮现出令无数粉丝疯狂的招牌戏谑笑意——「怎么了，咲太？一直把视线黏在我的泳装上，难道是想确认我这次会不会真的在海滩上突然消失？放心吧……只要你还抓得住我，我就哪里也不会去。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

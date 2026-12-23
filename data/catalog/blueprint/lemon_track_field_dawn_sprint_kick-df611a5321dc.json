@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemon_track_field_dawn_sprint_kick",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2595,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "lemon_track_field_dawn_sprint_kick",
     "title": "烧盐柠檬 · 破晓跑道的系带起跑",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She crouches low in a starting stance on a dewy red running track at dawn, looking forward down the lane with fingertips braced on textured rubber. An aluminum starting block rests behind her beside a sports bottle on damp grass. Loose grass blades, chalk smudges, and morning dew beads mark the white lane lines. Bleachers and fencing frame the left edge while school buildings glow golden right. Warm low sunrise rays cast long crisp shadows through lifting morning mist, framed in a low-angle candid wide shot.",
     "characterId": "yakishio_lemon",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

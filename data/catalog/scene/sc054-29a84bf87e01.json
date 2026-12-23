@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc054",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 77,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc054",
     "title": "顶层酒店雨夜落地窗的月光坦诚",
@@ -23,7 +23,7 @@
     "lighting": "窗外冷银城光强轮廓与床头暖灯柔拂",
     "camera": "全身斜角大景深雕塑光影构图",
     "emotion": "坦然深情",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, nude, two red hairclips, silver bracelet, standing barefoot, beside floor-to-ceiling window, three-quarter view, looking at viewer, bare breasts, nipples, navel, pussy, discarded midnight-blue silk robe, pooled at feet, calm tender smile, subtle blush, glistening golden eyes, luxury hotel suite, rain-streaked window, blurred city lights, night rain, silver rim lighting, warm bedside lamp light, full body, shallow depth of field, photo background, blurred background",
     "negative": "cropped feet, day",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lena_para_raid_balcony_nightcall",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1357,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "侧身斜倚在阳台冰凉的金属栏杆上，一手轻扶栏杆边缘，另一手抬起指尖轻抵耳畔闪烁淡蓝微光的通讯装置，侧头望向星空下的寂静远山。",
     "adult": false,
@@ -56,7 +56,7 @@
       "shallow depth of field",
       "cinematic night lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "balcony",

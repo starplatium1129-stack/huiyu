@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3515,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "eta_shadow_swimsuit_allure",
     "characterId": "eta_shadow",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "外面烈日炎炎，自动帐篷内的微型冷气装置却发出平稳的嗡嗡声。埃塔身上的白大褂滑落半边，抱着充气大鲸鱼蜷缩在便携气垫上，银色短发乱蓬蓬地贴在脸颊旁。她揉了揉泛红的眼眶，打了一个软绵绵的长哈欠，迷迷糊糊地朝你伸出一只手——「呼啊……好吵的海浪声……太阳能收集装置已经启动了……别叫醒我……如果要搬运我……请使用抗震模式……Zzz……」",
     "outfitId": "circuit_tech_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

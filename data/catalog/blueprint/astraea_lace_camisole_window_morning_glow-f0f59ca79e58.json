@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_lace_camisole_window_morning_glow",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2754,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "astraea_lace_camisole_window_morning_glow",
     "characterId": "astraea",
@@ -12,7 +12,7 @@
     "title": "阿斯特蕾亚 · 晨曦窗边的舒展伸腰",
     "category": "Sora no Otoshimono",
     "description": "初升晨曦洒满卧室窗棂，阿斯特蕾亚穿着纯白蕾丝吊带背心，背靠窗框惬意舒展双臂，白羽羽毛在微风中轻舞。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "晨光清新的明亮卧室窗畔",
     "action": "轻坐在宽阔浅木窗台边缘，双臂高举惬意伸展腰身，闭目侧首迎接柔和的金色朝阳",
     "timeOfDay": "清晨",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_pendragon_alter_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3521,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "artoria_pendragon_alter_lingerie_whisper",
     "characterId": "artoria_pendragon_alter",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "冷峻暗调的私人起居厅里灯光微弱，她大马金刀地斜靠在软皮单人沙发上，单手握着汉堡包装纸，目光冷淡地瞥向桌面屏幕。",
     "outfitId": "obsidian_boned_corset_set",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

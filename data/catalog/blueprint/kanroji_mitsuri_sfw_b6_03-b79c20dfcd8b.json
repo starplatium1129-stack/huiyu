@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_03",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1460,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "跪坐在木回廊边轻轻推过去缝好的软垫，收起双手满眼期待看着猫咪",
     "adult": false,
@@ -56,7 +56,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "seiza",

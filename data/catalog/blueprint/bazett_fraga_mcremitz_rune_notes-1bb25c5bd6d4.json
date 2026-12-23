@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_rune_notes",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2402,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_rune_notes",
     "characterId": "bazett_fraga_mcremitz",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "Leaning forward at a quiet wooden desk, she focuses intently down on a dense sheet of notes while drawing a final crisp rune with an ink pen. A glass ink bottle, brass weight, and twine-tied notebooks rest nearby. Small ink blots, curled clippings, and a wooden ruler clutter the corner. Full bookshelves stand left, pale daylight pours through leaded glass on the right, and a dim doorway anchors the background. Bright window light contrasts deep wood shadows in a slightly elevated diagonal candid view.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

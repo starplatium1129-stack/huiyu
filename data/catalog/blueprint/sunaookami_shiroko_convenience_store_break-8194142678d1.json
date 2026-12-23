@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_convenience_store_break",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2125,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunaookami_shiroko_convenience_store_break",
     "characterId": "sunaookami_shiroko",
@@ -12,7 +12,7 @@
     "title": "便利店路沿的饮料小憩",
     "category": "日常相处",
     "description": "白日微风轻拂的郊外便利店门前，她安静坐在干净的水泥路沿石上，单手握着冰凉运动饮料瓶，侧目望向静谧街景。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "白日晴朗、停有单车的郊外便利店门前人行道",
     "action": "屈膝坐于便利店门前水泥路沿石上，单手握住凝结水珠的蓝色运动饮料瓶远望安静街道。",
     "timeOfDay": "day",

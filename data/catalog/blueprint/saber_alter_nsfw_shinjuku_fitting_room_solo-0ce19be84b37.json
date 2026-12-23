@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_nsfw_shinjuku_fitting_room_solo",
-  "revision": 20,
+  "revision": 21,
   "sortOrder": 230,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "saber_alter_nsfw_shinjuku_fitting_room_solo",
     "title": "黑呆 · 新宿黄昏巷隅的冷傲回眸",
@@ -66,7 +66,7 @@
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",

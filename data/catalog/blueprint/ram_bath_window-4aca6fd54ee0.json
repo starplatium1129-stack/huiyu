@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_bath_window",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2056,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "ram_bath_window",
     "title": "拉姆 · 雨夜露天汤池试水",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She sits quietly upon smooth damp stones along an outdoor rain-swept bath rim, reaching down gently to touch steaming water while listening calmly to night rainfall. Dark rain-soaked cedar garden eaves neatly frame hazy midnight storm clouds high overhead. Glistening bamboo fencing and soft steaming ripples line the left flank above weathered slate stones below. Cool midnight rain blues soften faint warm pool glow in a serene vertical candid angle with shallow depth of field.",
     "characterId": "ram",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": true,

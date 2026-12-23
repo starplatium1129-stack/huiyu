@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_abyss_shore",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 607,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "单膝抵在潮湿砂石上，单手扶稳重型大剑剑柄，侧身安静望向灰紫暮色中的汹涌海面",
     "camera": "monumental low-angle coastal framing pairing dark wet basalt rocks and oversized greatsword against brooding dusk surf",
@@ -49,7 +49,7 @@
       "solemn epic calm",
       "serene dark twilight"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "kneeling",
       "holding_sword",

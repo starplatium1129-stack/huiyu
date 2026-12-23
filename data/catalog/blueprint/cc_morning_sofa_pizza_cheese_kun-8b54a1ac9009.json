@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_morning_sofa_pizza_cheese_kun",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1308,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "抱着圆滚滚的奶酪君玩偶蜷坐于柔软沙发上，微微偏头望着洒满阳光的茶几披萨盒，神情慵懒满足",
     "camera": "竖构图微俯斜侧，展现阳光客厅沙发与茶几生活层次",
@@ -54,7 +54,7 @@
       "photo background",
       "slice of life"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "living_room",
       "sofa",

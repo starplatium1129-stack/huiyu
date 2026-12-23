@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_bedroom_silk_sleepdress_stretch",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2634,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fujiwara_chika_bedroom_silk_sleepdress_stretch",
     "characterId": "fujiwara_chika",
@@ -12,7 +12,7 @@
     "title": "藤原千花 · 晨曦卧房的慵懒伸展",
     "category": "私密温存",
     "description": "柔和的粉彩卧室被清晨阳光照亮，她坐在心形抱枕与毛绒玩偶簇拥的床畔，轻揉睡眼望向窗边。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "满是柔软抱枕与毛绒玩偶的粉彩卧室",
     "action": "坐在松软被褥间微微仰首，抬手轻揉惺忪睡眼，目光轻柔投向洒满晨光的窗帘一侧",
     "timeOfDay": "morning",

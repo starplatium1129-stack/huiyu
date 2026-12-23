@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3271,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "eris_greyrat_swimsuit_allure",
     "characterId": "eris_greyrat",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "盛夏上午的原始白沙海角上，她半跪在被浪花拍打的湿润细沙上轻扬手臂，目光望向翻涌的蔚蓝海浪与晴空。",
     "outfitId": "boreas_crimson_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

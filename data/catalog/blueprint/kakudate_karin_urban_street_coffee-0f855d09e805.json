@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_urban_street_coffee",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2103,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kakudate_karin_urban_street_coffee",
     "characterId": "kakudate_karin",
@@ -12,7 +12,7 @@
     "title": "角楯花凛 · 树荫街角长椅的冰咖啡等候",
     "category": "都市日常",
     "description": "晴朗周末的都会街角绿荫婆娑，角楯花凛侧身坐在行道树下的木条长椅上，单手扶着膝头、另一手轻捏刚从自动贩卖机买的冰镇易拉罐咖啡，微微偏头望向街口方向等待赴约。长椅一侧搁着运动帆布包与刚拆封的薄荷糖盒，脚边砖面放着一瓶矿泉水与几片落叶，左侧树荫外是闪耀阳光的斑马线与蓝白自动贩卖机，右侧则是砖红咖啡馆外墙与停放的自行车。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "都会街角行道树荫与木条长椅旁",
     "action": "侧身坐在行道树下木长椅上，手握冰咖啡易拉罐偏头望向街口方向",
     "timeOfDay": "day",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3209,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frieren_swimsuit_allure",
     "characterId": "frieren",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海蚀石拱在千万年的海浪里屹立不倒。芙莉莲把亚麻披巾垫在礁石上，盘腿坐着端详掌心一枚普通得不能再普通的白螺旋贝壳，翡翠色眼眸在光线里清澈深邃。听到你踩过潮石的动静，她头也不抬，平静的语调在空旷石拱间回响——「几百年前，辛美尔也在这片海湾捡过同样的贝壳，说要送给镇上的孤儿。……人类的夏天真的很短呢。不过，坐在这里吹着海风看海浪退去，感觉还挺不错的。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

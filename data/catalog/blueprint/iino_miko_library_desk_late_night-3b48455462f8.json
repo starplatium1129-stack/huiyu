@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_library_desk_late_night",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2005,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "iino_miko_library_desk_late_night",
     "characterId": "iino_miko",
@@ -12,7 +12,7 @@
     "outfitId": "legal_formal_suit",
     "category": "职场日常",
     "description": "夜深人静的事务所书斋内，暖黄台灯照亮堆积如山的法律文献。弥子把金尖钢笔抵在唇间苦思冥想，微鼓的腮帮子带着可爱的孩子气。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "安静寂寥的深夜书斋阅览桌",
     "action": "坐于堆满法典的书桌前，将钢笔轻抵唇间微微鼓腮苦思冥想。",
     "timeOfDay": "night",

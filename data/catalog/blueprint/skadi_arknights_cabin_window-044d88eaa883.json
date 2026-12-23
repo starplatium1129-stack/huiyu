@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_cabin_window",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 611,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "曲膝坐在圆形舷窗下的卧榻上，指尖轻触起雾玻璃安静凝望窗外夜海",
     "camera": "竖屏略高斜侧抓拍，借圆形黄铜舷窗与纵深舱壁突出静谧海夜",
@@ -53,7 +53,7 @@
       "deep shadows",
       "peaceful stillness"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "standing",
       "profile",

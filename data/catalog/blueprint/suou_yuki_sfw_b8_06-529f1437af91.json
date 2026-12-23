@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 789,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "坐在玄关长凳上微微歪头望向侧边立镜，神情轻快俏皮。",
     "adult": false,
@@ -56,7 +56,7 @@
       "cheerful calm",
       "fresh start"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
     "sceneTags": [
       "entryway",

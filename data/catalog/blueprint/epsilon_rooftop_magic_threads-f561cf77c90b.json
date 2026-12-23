@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_rooftop_magic_threads",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2481,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "epsilon_rooftop_magic_threads",
     "characterId": "epsilon_shadow",
@@ -12,7 +12,7 @@
     "title": "厄普西隆 · 琴房午后的指尖韵律",
     "category": "高雅琴韵",
     "description": "午后静谧高雅的私人琴房内，厄普西隆在黑色三角钢琴前挨坐身旁，纤细双手轻叠指尖悉心指导，眼神既骄傲又藏着甜蜜的心跳。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光优雅的私人三角钢琴练习室",
     "action": "端坐于黑色烤漆三角钢琴长凳上，纤细双手优雅悬落黑白琴键上方轻按和弦，嘴角带着骄傲又温柔的笑意凝视琴谱",
     "timeOfDay": "afternoon",

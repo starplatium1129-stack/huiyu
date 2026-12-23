@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_convenience_red_bean_bun",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2514,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alexia_convenience_red_bean_bun",
     "characterId": "alexia_midgar",
@@ -12,7 +12,7 @@
     "title": "阿蕾克希亚 · 小巷石阶的半块红豆包",
     "category": "平民日常",
     "description": "黄昏暮色笼罩石板小巷，她坐在砖墙旁的石阶上，双手小心翼翼地将热气腾腾的红豆面包掰成两半，神情专注又带着一丝满足。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "黄昏街灯初亮、砖墙夹道的石板小巷石阶",
     "action": "坐在略显潮湿的石阶上微微俯身，双手轻捏温热的红豆面包缓缓掰开，目光低垂紧盯着面包裂开处涌出的细微热气。",
     "timeOfDay": "dusk",

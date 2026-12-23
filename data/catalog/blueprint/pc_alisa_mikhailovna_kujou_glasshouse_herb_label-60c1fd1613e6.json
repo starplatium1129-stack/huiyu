@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_alisa_mikhailovna_kujou_glasshouse_herb_label",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19002,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:40:39.819766+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_alisa_mikhailovna_kujou_glasshouse_herb_label",
     "characterId": "alisa_mikhailovna_kujou",
@@ -21,7 +21,7 @@
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "flower_pot",
       "potted_plant",

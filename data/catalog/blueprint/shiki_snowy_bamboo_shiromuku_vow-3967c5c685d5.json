@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiki_snowy_bamboo_shiromuku_vow",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1346,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "端正跪坐在冰凉的深色木廊缘侧上，双手轻叠于身前，垂眸静望积雪覆满的白砂与青竹",
     "camera": "略低斜侧三分之二竖屏抓拍，拉长木廊透视与雪庭留白",
@@ -55,7 +55,7 @@
       "high detail",
       "minimalist mood"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "japanese_garden",
       "snow_ground",

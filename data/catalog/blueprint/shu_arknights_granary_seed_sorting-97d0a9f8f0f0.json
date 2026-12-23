@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_granary_seed_sorting",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 707,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shu_arknights_granary_seed_sorting",
     "characterId": "shu_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "上午",
     "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "peach",
       "fruit_basket",

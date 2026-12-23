@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_sleepy_morning_bed",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19136,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mita_miside_sleepy_morning_bed",
     "characterId": "mita_miside",
@@ -22,7 +22,7 @@
     "animaStyleHint": "soft_daily_illustration",
     "description": "晨光轻透薄纱窗帘的私密卧室大床上，她陷在柔软凌乱的晨光被窝里轻揉睡眼，懒洋洋地望向窗边暖白曦光。",
     "outfitId": "sleepy_oversized_pajamas",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

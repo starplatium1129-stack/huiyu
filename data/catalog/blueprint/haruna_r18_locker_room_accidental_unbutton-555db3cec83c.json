@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_r18_locker_room_accidental_unbutton",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1766,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "haruna_r18_locker_room_accidental_unbutton",
     "title": "西连寺春菜 · 夕阳更衣室木凳的整理",
@@ -18,7 +18,7 @@
     "location": "彩南高校女子更衣室储物柜旁",
     "mood": "青春静谧、夕照微暖、余韵悠长",
     "timeOfDay": "黄昏",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "locker_room",
       "metal_lockers",

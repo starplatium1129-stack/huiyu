@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_05",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1415,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "坐在海滨混凝土防波堤上将冰镇饮料罐贴在脸颊降温，侧望海面",
     "adult": false,
@@ -58,7 +58,7 @@
       "depth of field",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "swimsuit",

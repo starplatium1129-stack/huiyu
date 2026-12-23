@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3526,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hayasaka_ai_lingerie_whisper",
     "characterId": "hayasaka_ai",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜的防音卧室内灯光低柔，她坐在床沿将双足浸入冒泡的精油足浴盆中，疲惫地低头轻吁一口气。",
     "outfitId": "ice_silk_slip_eyemask",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

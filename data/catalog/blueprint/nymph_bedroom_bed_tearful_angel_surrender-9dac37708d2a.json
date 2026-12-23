@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_bedroom_bed_tearful_angel_surrender",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2271,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nymph_bedroom_bed_tearful_angel_surrender",
     "characterId": "nymph",
@@ -12,7 +12,7 @@
     "title": "妮姆芙 · 散乱床单上的眼角微光",
     "category": "私密温存",
     "description": "拉拢窗帘的安静卧室夜色里，她蜷陷于柔软蓬松的纯白被窝与枕堆之间，眼角微润，侧头望向昏暗床头灯的方向。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "窗帘半掩、暖光轻柔的安静卧室",
     "action": "半陷在蓬松被褥与纯白枕堆间，手指轻攥软枕边角，微湿的目光望向侧方窗帘缝隙",
     "timeOfDay": "night",

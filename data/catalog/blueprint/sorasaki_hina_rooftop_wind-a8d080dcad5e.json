@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_rooftop_wind",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 846,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "侧身轻倚在斑驳的金属网格护栏旁，双手稳稳搭在栏杆边缘，侧首极目远眺暮色渐沉的城市",
     "adult": false,
@@ -59,7 +59,7 @@
       "photo background",
       "cinematic lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "gehenna",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_morning_bed_angelic_surrender",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2213,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "astraea_morning_bed_angelic_surrender",
     "characterId": "astraea",
@@ -12,7 +12,7 @@
     "title": "阿斯特蕾亚 · 晨光羽落的安静依偎",
     "category": "私密温存",
     "description": "明朗晨光透过白色荷叶边窗帘洒入卧室，她侧躺在松软被窝间，单手轻抓柔软被角，目光安静地望向枕畔飘落的一片轻羽。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "晨光洒满与白色荷叶边床品的卧室",
     "action": "侧卧于蓬松白被中，指尖轻拢被角边缘，视线柔和地停留在枕边静止的细羽上",
     "timeOfDay": "morning",

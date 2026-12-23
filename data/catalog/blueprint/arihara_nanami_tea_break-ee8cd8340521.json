@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_tea_break",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2449,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_tea_break",
     "characterId": "arihara_nanami",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She sits on a wooden dining chair, resting her cheek against one palm as she watches steam rise gently from a teacup. A neatly folded square cloth, a ceramic kettle on a cork trivet, and a wooden tray with saucers sit in the foreground. A salt shaker, a folded flyer, and a potted windowsill herb add subtle everyday detail. Twilight rooftops appear through the left window, while kitchen tiles and hanging utensils recede into the right background. Soft evening glow blends with warm interior light in a candid angled side view.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

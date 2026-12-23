@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kisara_engage_kiss_arcade",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 512,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kisara_engage_kiss_arcade",
     "title": "木更 · 游戏厅",
@@ -55,7 +55,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "casual",
     "coverageTags": [
       "daily"

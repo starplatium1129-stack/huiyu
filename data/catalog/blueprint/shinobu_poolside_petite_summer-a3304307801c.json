@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinobu_poolside_petite_summer",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1452,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "坐在暖热瓷砖池沿轻晃脚尖，双手稳稳托起白色防晒小瓶，嘴角含着俏皮笑意望向水面反光",
     "adult": false,
@@ -58,7 +58,7 @@
       "photo background",
       "natural lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "pool",

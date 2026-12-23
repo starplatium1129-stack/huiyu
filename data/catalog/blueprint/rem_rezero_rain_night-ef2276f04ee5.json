@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_rain_night",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 434,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rem_rezero_rain_night",
     "title": "雷姆 · 王都钟楼下的雨夜石阶",
@@ -62,7 +62,7 @@
       "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "casual",
     "nsfwTokens": [],
     "nsfwProse": "",

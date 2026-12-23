@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1534,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_02",
     "title": "宝多六花 · 电车里的唱片纸袋",
@@ -58,7 +58,7 @@
       "warm amber color cast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

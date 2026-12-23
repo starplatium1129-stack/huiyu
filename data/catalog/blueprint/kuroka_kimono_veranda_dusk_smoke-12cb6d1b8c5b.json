@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroka_kimono_veranda_dusk_smoke",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2749,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroka_kimono_veranda_dusk_smoke",
     "characterId": "kuroka",
@@ -12,7 +12,7 @@
     "title": "黑歌 · 暮色缘侧木廊的落枫小坐",
     "category": "High School DxD",
     "description": "落日余晖洒满日式回廊，黑歌半倚缘侧立柱，黑底金纹宽松和服滑落半肩，指尖细长烟管吐出淡淡青烟。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "黄昏暖红余晖斜照的日式庭院木质缘侧",
     "action": "侧身半倚在温润旧木柱旁屈起单膝，右手轻扶放在地板上的素陶小盏，眼神慵懒凝望庭前飘落红枫",
     "timeOfDay": "黄昏傍晚",

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc014",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 9,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc014",
     "title": "夏祭灯影里的捞金鱼水袋",
@@ -23,7 +23,7 @@
     "lighting": "纸灯笼暖橙水光与池面折射",
     "camera": "低机位贴水面斜角近景",
     "emotion": "雀跃",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, cream wisteria print yukata, pale pink sheer obi sash, hair flower, crouching beside goldfish tank, holding plastic bag with goldfish, sparkling eyes, happy smile, water ripples, splashing water, wooden festival stall, glowing paper lanterns, lantern reflections on water, summer night festival, low angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

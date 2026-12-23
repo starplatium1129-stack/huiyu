@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_r18_morning_shirt_couch_side",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 427,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "reze_r18_morning_shirt_couch_side",
     "characterId": "reze_chainsaw",
@@ -66,7 +66,7 @@
     "lighting": "柔和金黄清晨阳光斜穿过褪色窗帘，在斑驳墙面与旧地板洒下温润光影",
     "camera": "斜侧角近景竖屏抓拍，前景掉漆床头柜与咖啡杯自然虚化，浅景深",
     "mood": "慵懒温柔、淡淡怀旧",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "",
     "sampleRating": "R15",

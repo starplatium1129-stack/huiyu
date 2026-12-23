@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3202,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "ram_lingerie_whisper",
     "characterId": "ram",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜间勤务交接后的宅邸休息室内，温暖台灯照亮古典雕花木衣柜与浅色帷幔，她双手抱胸斜倚在衣柜门旁，微扬下巴侧眸看向窗边微光。",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

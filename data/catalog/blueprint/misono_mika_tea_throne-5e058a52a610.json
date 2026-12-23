@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_tea_throne",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 888,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "端坐高背丝绒主席位轻捧红茶杯，侧目凝望午后窗光",
     "adult": false,
@@ -58,7 +58,7 @@
       "depth of field",
       "dramatic lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",

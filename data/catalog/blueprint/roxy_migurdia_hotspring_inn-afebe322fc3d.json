@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_hotspring_inn",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 459,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "盘腿坐在旅馆木质檐廊软垫上，双手稳托温热茶碗，目光安静落在庭院池塘与石灯间。",
     "camera": "微俯四分之三竖屏构图，拉出檐廊、庭院水池与竹林纵深。",
@@ -55,7 +55,7 @@
       "japanese garden",
       "peaceful"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "hot_spring_inn",
       "veranda",

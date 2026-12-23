@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alya_student_council_room",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 774,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "端坐在皮质沙发上，一手轻托白瓷茶杯，低头专注翻阅桌面文件。",
     "camera": "竖屏偏右中近景抓拍，柔光透过窗棂洒在文件与茶杯上",
@@ -54,7 +54,7 @@
       "refined room",
       "no text"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "student_council_room",
       "office",

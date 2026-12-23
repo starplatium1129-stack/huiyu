@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc033",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 44,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc033",
     "title": "玄关门后藏不住的生日惊喜",
@@ -23,7 +23,7 @@
     "lighting": "蛋糕细烛火暖橙微光与玄关顶灯",
     "camera": "门框前景主观近中景",
     "emotion": "傲娇温柔",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, dusty rose loose mohair knit sweater, dark grey cotton shorts, over-knee home socks, standing inside half-open apartment doorway, holding small strawberry shortcake on porcelain plate with lit birthday candle, looking slightly away with crimson blush, quiet tender smile, wooden door frame foreground, warm candle glow lighting face and amber eyes, cozy dimmed hallway, pov, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

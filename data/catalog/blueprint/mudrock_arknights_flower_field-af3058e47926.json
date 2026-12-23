@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_flower_field",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 579,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "蹲坐在青草花坡上，低头端详掌心刚采下的白色野雏菊浅笑",
     "camera": "low-angle three-quarter wide shot, lush botanical foreground bokeh, depth of field",
@@ -49,7 +49,7 @@
       "depth of field",
       "serene fantasy meadow"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "flower_field",
       "wildflowers",

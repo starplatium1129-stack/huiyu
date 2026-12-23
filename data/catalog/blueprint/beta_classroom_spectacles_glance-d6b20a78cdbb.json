@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_classroom_spectacles_glance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2511,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "beta_classroom_spectacles_glance",
     "characterId": "beta_shadow",
@@ -12,7 +12,7 @@
     "title": "贝塔 · 拱窗书厅的笔记时刻",
     "category": "学院日常",
     "description": "阳光透过高大拱形彩窗洒满的学院图书馆里，她端坐在靠窗的厚重橡木课桌旁，一手轻扶桌面旁的圆框镜架，另一手执羽毛笔在摊开的手札上飞速书写。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "挑高哥特书架与拱形落地窗环绕的学院图书馆",
     "action": "端坐靠窗橡木课桌旁执笔记录手札，目光低垂专注纸页",
     "timeOfDay": "afternoon",

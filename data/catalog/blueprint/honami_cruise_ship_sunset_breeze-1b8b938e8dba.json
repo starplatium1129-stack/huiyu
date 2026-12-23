@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_cruise_ship_sunset_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1887,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "honami_cruise_ship_sunset_breeze",
     "characterId": "ichinose_honami",
@@ -64,7 +64,7 @@
     ],
     "promptProse": "She leans gracefully against the smooth white railing of a spacious open cruise deck at sunset. One hand lifts lightly near her temple to hold back strands of flowing hair tossed by the brisk ocean breeze. Turning her torso slightly along the railing, she looks out toward the molten orange horizon with a warm, radiant smile. Polished teak deck planks, lounge chairs with folded cushions, warm string lights, and the curving white superstructure lead the eye toward the wide expanse of sea. Rich golden sunset glow rims her hair and paints shimmering amber trails across the gentle ocean waves.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

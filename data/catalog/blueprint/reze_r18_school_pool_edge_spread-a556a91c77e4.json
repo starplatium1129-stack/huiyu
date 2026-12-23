@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_r18_school_pool_edge_spread",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 425,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "reze_r18_school_pool_edge_spread",
     "characterId": "reze_chainsaw",
@@ -71,7 +71,7 @@
     "lighting": "明亮皎洁月光与池水波光粼粼的幽蓝倒影",
     "camera": "横向宽幅平视取景，人物居右留白月下泳池与水波层次，浅景深虚化远景",
     "mood": "夏夜泳池的清凉秘密与致命浪漫",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "kreaStyleHint": "",
     "animaStyleHint": "",
     "sampleRating": "R15",

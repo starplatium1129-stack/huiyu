@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_after_school_sketchbook",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 505,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "characterId": "kitagawa_marin",
     "outfitId": "school_uniform",
@@ -46,7 +46,7 @@
     ],
     "camera": "warm golden-hour classroom view angled past sunlit wooden desks and chalk dust",
     "lighting": "斜照在课桌上的午后窗光",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

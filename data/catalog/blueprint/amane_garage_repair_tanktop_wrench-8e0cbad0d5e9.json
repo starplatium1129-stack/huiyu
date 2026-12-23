@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amane_garage_repair_tanktop_wrench",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1179,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amane_garage_repair_tanktop_wrench",
     "title": "周防天音 · 铁工车库的机油与微光",
@@ -68,7 +68,7 @@
       "cinematic workshop"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "animaCaption": "An authentic vertical workshop portrait frames her kneeling on one knee on a garage mat, gripping a steel wrench intently as she tunes a heavy motorcycle engine. Her focused eyes stay locked off-camera on the chrome side cover, faint perspiration glistening delicately near her brow. Overhead enamel pendant light washes warm gold down across exposed beams and a right-side steel tool cabinet. Weathered concrete flooring grounds the lower composition under rich warm-cool contrast and shallow depth of field.",
     "mossCharacterBox": [
       0.19,

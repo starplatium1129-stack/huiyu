@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_item_safehouse_mackerel_triumph_lounge",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2616,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frenda_item_safehouse_mackerel_triumph_lounge",
     "title": "安全屋吧台的鲭鱼小宴",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She perches on a burgundy leather barstool at a dim lounge counter, looking down happily at an open metal mackerel tin. A brass opener, cold soda bottle, citrus dish, and folded napkin rest on the walnut bar. Cocktail stirrers, a glass coaster, and a magazine clutter the edge. Leather booths glow beneath violet neon on the left, while backlit shelves of bottles shine on the right. Warm pendant light meets magenta glow in a candid low-angle wide shot, depth of field.",
     "characterId": "frenda_seivelun",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

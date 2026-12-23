@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ciel_tsukihime_lingerie_window_linen",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 19024,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_ciel_tsukihime_lingerie_window_linen",
     "characterId": "ciel_tsukihime",
@@ -21,7 +21,7 @@
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "bedroom",
       "sitting_on_bed",

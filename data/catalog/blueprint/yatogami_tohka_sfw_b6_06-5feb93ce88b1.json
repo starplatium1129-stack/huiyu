@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 89,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yatogami_tohka_sfw_b6_06",
     "title": "夜刀神十香 · 樱花树下的命名纪念",
@@ -62,7 +62,7 @@
       "extra people",
       "battle costume"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

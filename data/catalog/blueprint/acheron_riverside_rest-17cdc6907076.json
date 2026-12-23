@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_riverside_rest",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2063,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "acheron_riverside_rest",
     "title": "黄泉 · 河岸歇脚",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "She rests seated on a sloping grassy riverbank during a quiet twilight pause. One hand braces lightly against the lush grass while her other arm relaxes across her bent knee. Her serene eyes follow the slow silver currents gliding past off-camera toward hazy distant ridges. Wet river stones, tall swaying reeds, and delicate wild blossoms line the water edge in soft depth. Muted crimson sunset clouds reflect gently across the rippling stream beneath a vast cooling evening sky.",
     "characterId": "acheron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

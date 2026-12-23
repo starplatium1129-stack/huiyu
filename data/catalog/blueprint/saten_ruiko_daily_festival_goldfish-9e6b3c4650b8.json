@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_daily_festival_goldfish",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2022,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "saten_ruiko_daily_festival_goldfish",
     "title": "佐天泪子 · 纸网还没破",
@@ -44,7 +44,7 @@
     "promptProse": "She crouches breathlessly beside the shallow wooden basin, gently lowering a delicate paper scoop into rippling water while watching intently downward for drifting red goldfish. High overhead along the summer shrine path, swaying strings of glowing crimson paper lanterns illuminate warm drifting evening humidity. Along the middle left side, cheerful blurred wooden festival booths buzz softly in warm tungsten glow across dark tree trunks. Lower down near the left edge, translucent water inside the round wooden basin reflects bright dancing red lantern orbs above damp pavement. Vivid warm crimson lantern light clashes cheerfully against cool indigo summer night in a low vertical candid perspective with soft shallow depth of field.",
     "animaCaption": "She crouches intently beside a shallow wooden stall basin at a summer night festival, dipping a thin paper scoop gently into rippling water while watching for goldfish. Overhead, glowing crimson paper lanterns sway brightly across the evening sky. To the left, blurred festival booths meet round wooden water basins reflecting vibrant amber glints below. Warm lantern glow contrasts playfully with cool indigo night air in a low vertical candid angle with shallow depth of field. Delicate water ripples shimmer steadily around the scoop, keeping the summer memory lively and nostalgic.",
     "camera": "低位水边摊位竖屏构图，透过摇曳水波望向红灯笼祭典。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "lighting": "warm stall lanterns",
     "location": "夏夜红灯笼摇曳的祭典捞金鱼摊",
     "characterId": "saten_ruiko",

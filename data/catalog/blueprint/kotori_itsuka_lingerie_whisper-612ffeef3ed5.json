@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_itsuka_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3467,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kotori_itsuka_lingerie_whisper",
     "characterId": "kotori_itsuka",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@tsunako",
     "description": "午后惬意阳光斜照进温馨客厅，她侧躺在长绒贵妃沙发上，单手轻握棒棒糖纸棍，目光慵懒地落在茶几果盘与暖阳投影之间。",
     "outfitId": "strawberry_linen_babydoll",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_cafe_terrace_peace",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1988,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kouzuki_kallen_cafe_terrace_peace",
     "characterId": "kouzuki_kallen",
@@ -12,7 +12,7 @@
     "outfitId": "independent_investigator_jacket",
     "category": "日常闲暇",
     "description": "阳光明媚的步行街露天咖啡座旁，她倚坐在铸铁椅背里双手捧着冰饮杯，舒展眉眼仰望澄澈晴空的白云。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光充沛的步行街露天咖啡座",
     "action": "松弛地倚坐在露天咖啡桌旁的椅子上，双手捧起挂满水珠的冰饮玻璃杯，轻仰头望向明朗天空与飘浮白云",
     "timeOfDay": "day",

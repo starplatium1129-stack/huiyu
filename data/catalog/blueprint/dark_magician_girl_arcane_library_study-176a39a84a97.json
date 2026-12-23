@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_arcane_library_study",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19105,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "dark_magician_girl_arcane_library_study",
     "characterId": "dark_magician_girl",
@@ -22,7 +22,7 @@
     "animaStyleHint": "light_novel_cover",
     "description": "穹顶彩窗高耸的古老星象魔导书阁中，她坐在高叠古旧魔导书上单手托腮，侧目好奇地打量着身旁漂浮的发光咒文书页。",
     "outfitId": "standard",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

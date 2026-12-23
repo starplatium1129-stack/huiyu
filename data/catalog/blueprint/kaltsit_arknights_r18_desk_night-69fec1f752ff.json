@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_r18_desk_night",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 534,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "斜坐在宽大红木办公桌一角，一手稳按摊开的厚重研究卷宗，另一手轻托下颌冷静偏首沉思",
     "adult": false,
@@ -64,7 +64,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "office",

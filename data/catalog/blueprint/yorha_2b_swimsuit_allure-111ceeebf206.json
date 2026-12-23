@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3292,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_2b_swimsuit_allure",
     "characterId": "yorha_2b",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "清晨阳光照耀着半浸在蔚蓝海水中的沉没高楼天台，她轻坐在被海水漫过的石质护栏边缘，单手扶着插入浅水中的纯白大剑剑柄，安静望向泛起粼粼碎光的晨海。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

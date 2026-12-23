@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_resort_beach_sparkling_summer_splash",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1820,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "anis_resort_beach_sparkling_summer_splash",
     "title": "阿尼斯 · 阳光海滩的冰爽汽水午后",
@@ -19,7 +19,7 @@
     "lighting": "通透明亮的盛夏正午日光与海水波光粼粼的动态折射",
     "camera": "横构图平视略偏宽视角，白昼晴光映亮气泡瓶身与清澈海面",
     "mood": "活力四射",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "summer",
       "swimsuit",

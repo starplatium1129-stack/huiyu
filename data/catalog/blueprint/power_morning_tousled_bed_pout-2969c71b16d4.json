@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_morning_tousled_bed_pout",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1997,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "power_morning_tousled_bed_pout",
     "characterId": "power",
@@ -12,7 +12,7 @@
     "outfitId": "fleece_cat_hoodie_pajamas",
     "category": "私密温存",
     "description": "阳光洒满凌乱温馨的卧室，她坐在软绵绵的枕头堆与被窝里噘嘴伸手，困倦却不甘心地瞪着窗边空空的早餐托盘。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "清晨阳光杂乱的温馨卧室床榻",
     "action": "坐在凌乱蓬松的床铺被窝中央微鼓脸颊，伸出一手指向窗边矮桌方向，目光赌气般望向斜侧",
     "timeOfDay": "day",

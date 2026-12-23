@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc070",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 13,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc070",
     "title": "傍晚落地窗边的金色剪影",
@@ -23,7 +23,7 @@
     "lighting": "大片落地窗强烈逆光剪影",
     "camera": "低饱和暗部托亮剪影全景",
     "emotion": "安宁眷恋",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, pearl white silk slip dress, sheer ivory silk robe, barefoot, standing by floor-to-ceiling window, fingertips on glass, profile turning toward viewer, soft serene smile, silhouetted figure, strong backlighting, glowing sunset sky, city skyline outside, long floor reflection, dark quiet interior, wide shot, photo background, shallow depth of field, blurred background",
     "negative": "",

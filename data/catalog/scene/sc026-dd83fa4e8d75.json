@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc026",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 27,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc026",
     "title": "冬夜暖桌下的白袜试探",
@@ -23,7 +23,7 @@
     "lighting": "暖桌橙光、台灯暖黄与屏幕淡蓝微光",
     "camera": "暖桌对侧平视微仰中景",
     "emotion": "羞怯撒娇",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, oversized cream cable-knit sweater slipping off one shoulder, bare collarbone, caramel corduroy shorts, white knit over-knee socks, sitting at kotatsu, chin resting on hands, leaning across low table, lifting edge of quilted kotatsu blanket with bare-toed socked foot, coy shy blush, looking at viewer, warm table lamp, dim television blue glow, tangerines and tea mug on table, cozy night living room, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

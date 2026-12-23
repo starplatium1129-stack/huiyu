@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_lantern_rite_fireworks",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 24,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "hu_tao_lantern_rite_fireworks",
     "title": "胡桃 · 海灯盛典的霄灯与烟花",
@@ -62,7 +62,7 @@
       "festive energy"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "hanfu_spring_breeze",
     "coverageTags": [
       "iconic"

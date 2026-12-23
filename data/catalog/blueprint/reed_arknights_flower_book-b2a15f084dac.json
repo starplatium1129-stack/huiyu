@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_flower_book",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3089,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "reed_arknights_flower_book",
     "characterId": "reed_arknights",
@@ -62,7 +62,7 @@
       "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

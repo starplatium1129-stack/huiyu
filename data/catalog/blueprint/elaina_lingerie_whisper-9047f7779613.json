@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3219,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "elaina_lingerie_whisper",
     "characterId": "elaina",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "周游世界途中的某座边境小镇旅馆。灰之魔女伊雷娜换上一件剪裁轻盈的薰衣草紫真丝吊带睡裙，胸前缀着她标志性的魔女帽蝴蝶结。她趴在老旧的书桌前，一手撑着下巴，另一手得意地翻看着今天旅行日记里夹着的自画像，嘴里忍不住发出傻笑——「唔呼呼……这位在月光下美得像精灵一样的美少女究竟是谁呢？没错，就是我伊雷娜！……哎呀，你什么时候站在那里的？！不、不准偷看我的旅行日记啦！」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

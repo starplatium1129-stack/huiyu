@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_spire_rooftop_thread_slashes",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2549,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "epsilon_shadow_spire_rooftop_thread_slashes",
     "title": "厄普西隆 · 哥特尖塔之巅的月夜罗网",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She crouches sharply beside a carved stone plinth, fingers extended to guide glowing violet threads floating delicately in the night air while gazing coolly across the distance. Above her, a bright full moon shines through drifting dark clouds. A shadowed stone gargoyle anchors the left side, an iron turret spire rises on the right, and damp stone ledges frame the high overlook below. Vivid purple highlights play against crisp silver-blue shadows inside a dramatic vertical portrait with shallow depth of field.",
     "characterId": "epsilon_shadow",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

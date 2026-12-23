@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_surface_combat_grenade_launcher_stance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1818,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "anis_surface_combat_grenade_launcher_stance",
     "title": "阿尼斯 · 瓦砾阵地的重炮战姿",
@@ -19,7 +19,7 @@
     "lighting": "夕阳暗红余晖与重型榴弹发射器喷涌的橙金烈焰高光",
     "camera": "竖幅偏右低机位构图，左侧留出夕阳硝烟与崩塌水泥墙，橙红火光与冷灰废墟形成强烈反差",
     "mood": "热血爽朗",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "iconic",
       "action",

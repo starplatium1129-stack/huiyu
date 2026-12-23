@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_kotatsu_late_night_writing",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2512,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "beta_kotatsu_late_night_writing",
     "characterId": "beta_shadow",
@@ -12,7 +12,7 @@
     "title": "贝塔 · 案前秉烛的深夜赶稿",
     "category": "创作沉浸",
     "description": "堆满羊皮纸手稿的温馨深夜书斋里，她抱着软绵绵的织物抱枕趴在厚实木桌前，指尖轻转着羽毛笔尾端苦思情节，目光安静落在烛火映亮的草稿上。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "堆满羊皮纸卷、墨水瓶与暖光壁炉的深夜作家书斋",
     "action": "抱枕趴在堆满稿纸的木桌前轻转羽毛笔，目光低垂苦思",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_tea_sandwich",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2017,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shirai_kuroko_daily_tea_sandwich",
     "title": "白井黑子 · 三明治要摆整齐",
@@ -39,7 +39,7 @@
     "promptProse": "She sits primly upright on a woven bistro chair beside a bright corner café window, leaning gently over a small round marble table. Using both fingertips with meticulous care, she rotates a neat triangle sandwich on a pale porcelain plate so every corner aligns symmetrically. Her gaze stays focused downward on the orderly arrangement, lips set in satisfied concentration. Warm mid-afternoon sunlight pours through tall glass panes lined with trailing ivy, sparkling across silver tea spoons, a glass sugar jar, and translucent black tea. Soft street bokeh, crisp lace shadows, and honeyed café tones capture charming everyday poise.",
     "animaCaption": "She sits upright on a woven chair beside a bright café window, fingers carefully aligning triangle sandwiches on a porcelain plate. Her attentive gaze remains fixed on achieving perfect symmetry across the small marble table. Mid-afternoon sunlight spills through clean glass panes, sparkling on a teacup, silver spoon, and small sugar jar. Potted trailing ivy and gentle street blur sit softly beyond the sunlit window frame. Warm cream tones and crisp shadows evoke refined afternoon routine.",
     "camera": "tidy tabletop diagonal framing beside the sunny café window and porcelain tea service",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "soft cafe daylight",
     "location": "阳光柔和的街角咖啡馆窗边",
     "characterId": "shirai_kuroko",

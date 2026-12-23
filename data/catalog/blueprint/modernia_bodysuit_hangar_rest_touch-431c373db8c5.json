@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "modernia_bodysuit_hangar_rest_touch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2701,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "modernia_bodysuit_hangar_rest_touch",
     "characterId": "modernia",
@@ -12,7 +12,7 @@
     "title": "神罚 · 朝圣者整备室的休整时刻",
     "category": "战斗高光",
     "description": "工业感十足的废墟整备室里，她坐在厚重金属弹药箱上稍作喘息，侧目静静望向头顶闪烁的琥珀色应急灯光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "industrial sci-fi maintenance bay in surface ruins with amber emergency lamps",
     "action": "坐在整备室金属弹药箱上稍作休息，侧目望向琥珀色应急灯光",
     "timeOfDay": "afternoon",

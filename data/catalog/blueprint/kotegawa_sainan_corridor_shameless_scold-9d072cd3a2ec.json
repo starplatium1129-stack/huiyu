@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_sainan_corridor_shameless_scold",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1252,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "稳坐在走廊窗台旁的木质长凳边缘微微倾身，一手稳托夹着白纸的木质记事板，另一手轻搭膝面，神情认真望向走廊远侧。",
     "camera": "宽幅侧景清透构图，上午明亮阳光透过窗格洒下，浅景深虚化纵深走廊门窗。",
@@ -53,7 +53,7 @@
       "crisp texture",
       "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "school_hallway",
       "arms_crossed",

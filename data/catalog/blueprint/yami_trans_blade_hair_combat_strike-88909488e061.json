@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yami_trans_blade_hair_combat_strike",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1221,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "单膝低伏于开阔水泥地面，侧头冷峻凝望前方，金属锋芒破空掠过",
     "camera": "低角度斜侧广角，突显速度张力",
@@ -48,7 +48,7 @@
       "tense combat mood",
       "sharp atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "highway_bridge",
       "sparks",

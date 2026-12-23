@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_flower_ledge",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2082,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_a2_flower_ledge",
     "title": "A2 · 瓦砾里的倔强白花",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She crouches quietly beside mossy broken concrete atop a ruined city ledge, brushing tiny stones gently aside to protect a fragile blooming wildflower while gazing softly downward. Overcast daylight silhouettes distant crumbled skyscrapers across the pale upper sky, while lush weeds cling softly to broken walls on the left. Dusty concrete grit frames the single white bloom below. Soft diffused light balances quiet muted stone shadows across the quiet ruined ledge in a touching vertical portrait with gentle blurred background.",
     "characterId": "yorha_a2",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3217,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yukinoshita_yukino_lingerie_whisper",
     "characterId": "yukinoshita_yukino",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "万籁俱寂的冬夜卧室清雅而规整，整面落地书架摆满精装书籍，书桌上的台灯散发着宁静柔和的暖白光。",
     "outfitId": "ice_silk_slip_gown",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

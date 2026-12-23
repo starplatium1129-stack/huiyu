@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iori_r18_schale_desk_feet_worship_sex",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 934,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "斜坐在木质办公桌边缘，双手扶稳桌沿支撑身体，侧头垂眸查看搁在桌面上的工作文件夹",
     "adult": false,
@@ -61,7 +61,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "office",

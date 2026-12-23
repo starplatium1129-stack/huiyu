@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_seminar_archive_record",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2088,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "ushio_noa_seminar_archive_record",
     "characterId": "ushio_noa",
@@ -12,7 +12,7 @@
     "title": "生盐诺亚 · 档案库的深夜微光",
     "category": "办公日常",
     "description": "静谧宽阔的未来感档案服务器库里，指示灯闪烁如星辰，她坐在滚动木梯中段低头记录，侧颜在淡蓝屏光中显得格外温柔。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "未来感研讨会档案服务器库",
     "action": "安静坐在档案室带滑轮的轻便高脚椅旁，一手轻搭在光滑白色控制台边缘，另一手执笔在摊开的硬壳档案册上记下最后一行备注，微偏头望着闪烁的指示灯。",
     "timeOfDay": "night",

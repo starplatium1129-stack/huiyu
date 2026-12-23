@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_beach",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 201,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "negativeTokens": [
       "cropped feet"
@@ -63,7 +63,7 @@
       "shallow depth of field",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "summer_swimsuit",
     "coverageTags": [
       "daily"

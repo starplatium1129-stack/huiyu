@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc015",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 10,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc015",
     "title": "暗房红灯下的底片显影",
@@ -23,7 +23,7 @@
     "lighting": "单一暗房红光安全灯与胶片透光",
     "camera": "悬挂湿润胶片前景近景侧拍",
     "emotion": "专注锐利",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, open white lab coat, dark grey tailored vest, black necktie, white dress shirt, rolled sleeves, thin gold-rimmed glasses, holding film negative with tweezers, inspecting film, focused serious expression, photo darkroom, hanging wet film strips foreground, chemical trays, red safelight, dramatic red rim lighting, deep shadows, side angle, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",

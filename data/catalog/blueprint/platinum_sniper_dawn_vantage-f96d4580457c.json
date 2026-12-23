@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "platinum_sniper_dawn_vantage",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3100,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "platinum_sniper_dawn_vantage",
     "characterId": "platinum_arknights",
@@ -62,7 +62,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

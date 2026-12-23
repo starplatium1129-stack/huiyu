@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amane_rainy_bus_station_shared_umbrella",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1180,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amane_rainy_bus_station_shared_umbrella",
     "title": "周防天音 · 雨夜站台的红伞微光",
@@ -65,7 +65,7 @@
       "solo"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "compositionIntent": "group",
     "animaCaption": "Seated calmly on a wooden bus shelter bench, she holds the handle of a deep crimson umbrella leaning steadily beside her while gazing peacefully off-camera into the night rain. Droplets gather on the clear shelter glass backlit by a glowing roadside lamp. Wet asphalt holds shimmering reflections beneath dark cedar shrubs along the empty curb. Warm golden lamplight balances cool deep-blue midnight rain, photographed candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
     "characterTokens": [

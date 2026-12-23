@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3163,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "reed_arknights_swimsuit_allure",
     "characterId": "reed_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "黄昏暮色浸染的红岩悬崖海角旁，巨浪拍打着礁石激起白沫，她屈膝坐在平坦红岩边缘，双手拢在身前捧起一缕温暖微光，侧首静望海面。",
     "outfitId": "ember_cutout_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

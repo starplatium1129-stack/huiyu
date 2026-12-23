@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3248,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "suzuran_arknights_lingerie_whisper",
     "characterId": "suzuran_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "晨光如蜜的破晓阳光疗养房里，她安稳端坐在铺着软垫的单人沙发里，双手轻轻合放在膝前，侧首望向窗台盛开的向日葵。",
     "outfitId": "sunflower_cotton_nightgown",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

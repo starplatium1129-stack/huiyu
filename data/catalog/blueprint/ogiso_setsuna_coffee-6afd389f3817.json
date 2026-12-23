@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_coffee",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2374,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "ogiso_setsuna_coffee",
     "characterId": "ogiso_setsuna",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "She rests calmly beside a window table in a vintage wooden cafe, pausing her fountain pen softly over a cream notepad while thinking through her song list. Warm filament bulbs illuminate dark overhead beams, while street trees filter gentle daylight across the right glass pane. A small coffee cup and neat handwritten notes anchor the polished walnut tabletop below. Cozy interior warmth mixes peacefully with cool window daylight inside this calm corner cafe in a softly blurred vertical portrait.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

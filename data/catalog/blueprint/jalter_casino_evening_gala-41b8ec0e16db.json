@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jalter_casino_evening_gala",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 182,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "jalter_casino_evening_gala",
     "title": "贞德[Alter] · 晚宴露台酒杯",
@@ -65,7 +65,7 @@
       "night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

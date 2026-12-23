@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc286",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 71,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc286",
     "title": "暴雨玄关的透湿黑蕾丝衬衫",
@@ -23,7 +23,7 @@
     "lighting": "玄关暖灯与门外暴雨冷蓝逆光对撞",
     "camera": "玄关平视七分身主观中景",
     "emotion": "狼狈脸红",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, soaked white concealed-placket dress shirt with burgundy cuff piping, translucent wet shirt clinging tightly, black lace bra clearly visible through wet cloth, top buttons open slipping off shoulder, dark pleated skirt, dripping wet black hair, grabbing damp collar awkwardly, crimson blush, looking sideways at viewer, apartment entryway, rainstorm outside ajar door, puddles on wooden floor, warm overhead hallway bulb meeting cool blue storm backlight, pov, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",

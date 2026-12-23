@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_office_teacup",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1995,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amiya_daily_office_teacup",
     "title": "阿米娅 · 桌角的温热下午茶",
@@ -44,7 +44,7 @@
     "promptProse": "She leans back in a sleek ergonomic office chair cupping a warm stoneware teacup with both hands, looking downward into the rising tea steam. A neatly nudged stack of printed briefings, an angled matte gray monitor, and a silver coaster sit spaced across the pale ash desk. A capped gel pen, a tiny tray of sugar cubes, and a stray sticky memo clutter the corner beside the saucer. Slatted metallic blinds brighten the left background wall, while a tidy cabinet and a small potted succulent fill the right side of the room. Crisp afternoon sunlight contrasts gently with cool pale-gray shadows as faint wisps of steam curl upward in a slightly elevated candid wide shot.",
     "animaCaption": "She sits back in an ergonomic office chair holding a warm stoneware teacup in both hands, looking down at the steaming rim. A pushed-aside stack of reports, a matte gray display monitor, and a silver coaster rest across the ash desk. A capped pen, a sugar cube dish, and a folded memo note sit scattered near the edge. Bright slatted blinds line the left background, while a low cabinet and potted succulent anchor the right corner. Clear afternoon daylight balances soft cool shadows as tea steam curls upward in a slightly elevated three-quarter candid wide shot.",
     "camera": "斜侧略高宽景，轻柔前中景景深",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "百叶舷窗洒入斜向暖白日光，在桌面与纸张上铺开明亮层次",
     "location": "简洁明朗的舰上办公室",
     "characterId": "amiya",

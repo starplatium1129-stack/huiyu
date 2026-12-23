@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc01",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3801,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "单膝蹲踞在雨后钟楼女儿墙内侧，低头检查充盈幽蓝魔焰的猎魔手枪弹匣",
     "adult": false,
@@ -60,7 +60,7 @@
       "depth of field",
       "blurred background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "standing",

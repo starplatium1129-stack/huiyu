@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3245,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "surtr_arknights_swimsuit_allure",
     "characterId": "surtr_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "正午的红色岩礁浅水湾阳光灼烈，她坐在光滑的红褐礁石边缘，一手拿着融化微淌的冰淇淋甜筒，视线垂向海面闪亮的碎浪。",
     "outfitId": "colorful_wonderland_cw03",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ellen_school_classroom_desk_nap",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1054,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "伏坐在靠窗的木质课桌前，双臂交叉垫在脸颊下侧头闭目小憩，窗边微风轻拂桌面摊开的笔记本。",
     "camera": "贴近桌面高度的斜侧低机位抓拍，透过前景糖果纸与铅笔盒制造松弛感。",
@@ -49,7 +49,7 @@
       "quiet school afternoon",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "classroom",
       "desk",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc01",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3201,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "侧身坐在暮色露台铁艺椅上，低头轻轻晃动水晶高脚杯中的红葡萄酒",
     "adult": false,
@@ -59,7 +59,7 @@
       "depth of field",
       "blurred background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "standing",

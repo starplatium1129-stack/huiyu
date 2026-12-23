@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_dorm_morning_pajamas_fairy_tale",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1895,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_dorm_morning_pajamas_fairy_tale",
     "characterId": "alice_nikke",
@@ -18,7 +18,7 @@
     "timeOfDay": "早晨",
     "camera": "竖构图微俯近拍，将上方明亮窗光引向床上抱枕与摊开的童话绘本",
     "outfitId": "cozy_rabbit_fleece_pajamas",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "bed",

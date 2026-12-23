@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_library_bookstack_tease",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2472,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "beta_library_bookstack_tease",
     "characterId": "beta_shadow",
@@ -12,7 +12,7 @@
     "title": "贝塔 · 王都书库梯畔阅读",
     "category": "知性风采",
     "description": "阳光斜穿高耸入顶的王都大书库彩窗，贝塔半坐于滑动木梯的宽踏板上，怀抱摊开的皮革古籍，低头专注翻阅泛黄书页。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "高耸书架林立的宏伟王都大书库",
     "action": "稳坐于木质滑动书梯中段踏板，怀抱厚重皮革古籍低头翻阅",
     "timeOfDay": "day",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izayoi_miku_off_shoulder_cafe_smile",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2757,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "izayoi_miku_off_shoulder_cafe_smile",
     "characterId": "izayoi_miku",
@@ -12,7 +12,7 @@
     "title": "诱宵美九 · 露天咖啡座的午后浅笑",
     "category": "Date A Live",
     "description": "高级街角的露天遮阳伞下，美九换上私服露肩米白软针织衫，双手轻托咖啡杯，眼波流转露出唯你独享的倾城笑意。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "欧式林荫道露天咖啡馆",
     "action": "坐在铸铁雕花椅上，双手轻捧温热的瓷白拿铁杯，歪头侧望林荫道旁摇曳的梧桐树影",
     "timeOfDay": "午后阳光",

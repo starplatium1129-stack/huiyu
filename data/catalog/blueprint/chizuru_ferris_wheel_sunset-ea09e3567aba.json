@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_ferris_wheel_sunset",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1876,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "chizuru_ferris_wheel_sunset",
     "characterId": "mizuhara_chizuru",
@@ -66,7 +66,7 @@
     ],
     "promptProse": "She sits close beside a companion along the smooth bench inside the elevated Ferris wheel cabin, folding her hands gently together near her knees while turning her blushing profile sideways toward the sunset horizon with a soft smile. Curved transparent glazing surrounds the compact metallic carriage, catching crisp golden reflections along thin aluminum window ribs. Outside, miniature harbor rooftops and sparkling bay water stretch miles beneath sweeping apricot and rose clouds. Glowing steel spokes of the neighboring wheel rim arch cleanly across the distant evening sky. Warm honey sunset beams pour inside against cool twilight slate shadows beneath the seats, rendered in candid wide framing with a shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

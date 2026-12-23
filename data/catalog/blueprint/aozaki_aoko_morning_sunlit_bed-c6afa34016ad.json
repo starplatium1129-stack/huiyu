@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_morning_sunlit_bed",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1985,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aozaki_aoko_morning_sunlit_bed",
     "characterId": "aozaki_aoko",
@@ -12,7 +12,7 @@
     "outfitId": "cozy_knit_loungewear",
     "category": "私密温存",
     "description": "阳光明媚的纯白现代卧室内，她慵懒地靠坐在松软床头大枕头上双臂高举舒展懒腰，微眯双眼望向洒满金色光柱的窗台。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "纯白通透、晨光倾泻的现代简约卧室",
     "action": "靠坐于纯白松软床褥间双臂高举伸展身姿，面带初醒的慵懒微笑望向耀眼晨光窗台",
     "timeOfDay": "day",

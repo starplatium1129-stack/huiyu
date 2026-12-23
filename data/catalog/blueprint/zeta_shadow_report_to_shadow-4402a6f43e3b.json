@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_report_to_shadow",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2806,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zeta_shadow_report_to_shadow",
     "characterId": "zeta_shadow",
@@ -12,7 +12,7 @@
     "title": "泽塔 · 空置王座前的静默呈报",
     "category": "谍报潜行",
     "description": "月光穿透高耸拱窗的暗影谒见厅里，她单膝跪在空置的黑色石质王座前，双手平举封蜡密报卷轴，目光安静仰望向空荡的王座高台。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "月光照入的暗影谒见厅与空置黑石王座前",
     "action": "单膝跪于空置王座阶前，双手捧起封蜡密报卷轴，目光微仰。",
     "timeOfDay": "night",

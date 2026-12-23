@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_training_ground_fall",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2803,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "gamma_shadow_training_ground_fall",
     "characterId": "gamma_shadow",
@@ -12,7 +12,7 @@
     "title": "训练场泥地上的委屈一跤",
     "category": "头脑军师",
     "description": "日光明亮的训练场上，她不小心摔坐在松软泥地上，轻揉膝盖鼓起脸颊，眼神倔强地偏头看向不远处的木制假人。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "木制假人与兵器架环绕的训练场",
     "action": "摔坐在泥地尘土中，一手轻揉膝盖，微偏头望着掉在一旁的木剑",
     "timeOfDay": "day",

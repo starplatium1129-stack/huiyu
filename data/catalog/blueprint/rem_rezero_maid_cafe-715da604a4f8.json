@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_maid_cafe",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 436,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rem_rezero_maid_cafe",
     "title": "雷姆 · 午后咖啡厅吧台旁的温热手冲",
@@ -60,7 +60,7 @@
       "cinematic"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "maid_uniform",

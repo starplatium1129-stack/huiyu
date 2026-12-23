@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshimi_miyabi_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3193,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "hoshimi_miyabi_swimsuit_allure",
     "characterId": "hoshimi_miyabi",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海浪涌上沙滩的轰鸣声在这一刹那仿佛被斩断。星见雅收刀立定，霜白色的战术泳装勾勒出如寒梅傲雪般冷定无暇的体魄，狐耳在海风中微微转动，长长的黑发随着气流平缓落下。她缓缓睁开沉静的紫瞳，看着走上沙滩的调查官，声音波澜不惊却带着一丝认可——「海浪的流动，比以骸的攻击轨迹更为自然顺畅。方才斩开水雾的一瞬，心神有所顿悟。……你来得刚好，绳匠。这片平静的海面，值得与你一同观览。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

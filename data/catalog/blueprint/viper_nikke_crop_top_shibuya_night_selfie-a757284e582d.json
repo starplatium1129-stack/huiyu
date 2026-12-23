@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_crop_top_shibuya_night_selfie",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2724,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "viper_nikke_crop_top_shibuya_night_selfie",
     "characterId": "viper_nikke",
@@ -13,7 +13,7 @@
     "category": "街头日常",
     "description": "繁华璀璨的夜间都市十字路口边，她慵懒倚靠在人行天桥护栏上，低头刷着发光的手机屏幕露出玩味浅笑。",
     "action": "斜倚在金属天桥栏杆上，一手轻托发光手机，另一手搭在栏杆边缘，微微垂首看着屏幕浅笑。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "全息招牌闪烁的繁华赛博都市夜间路口",
     "timeOfDay": "night",
     "lighting": "洋红与青蓝霓虹灯牌交替照亮栏杆与潮湿地面，远方车流拉出绚丽光轨",

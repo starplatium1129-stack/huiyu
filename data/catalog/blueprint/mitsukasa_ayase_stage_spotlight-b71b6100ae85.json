@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_stage_spotlight",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2435,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mitsukasa_ayase_stage_spotlight",
     "characterId": "mitsukasa_ayase",
@@ -51,7 +51,7 @@
       "luminous glow"
     ],
     "animaCaption": "She leans softly against a gleaming chrome microphone stand right inside a towering overhead spotlight at the heart of a dark theater stage. One steady hand rests lightly along the stand as she lifts her head calmly with a poised, joyful smile facing the vast shadowed hall ahead. Thick glowing stage haze illuminates swirling dust motes descending across dark wooden planks and angled floor monitor speakers. Distant velvet balconies recede quietly into rich midnight blue shadows dotted with faint warm aisle lights. Crisp dramatic backlighting traces her silhouette, capturing the luminous instant calm triumph replaces tension.",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

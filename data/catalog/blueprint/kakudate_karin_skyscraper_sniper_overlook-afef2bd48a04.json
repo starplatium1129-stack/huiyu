@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_skyscraper_sniper_overlook",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2100,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kakudate_karin_skyscraper_sniper_overlook",
     "characterId": "kakudate_karin",
@@ -12,7 +12,7 @@
     "title": "角楯花凛 · 摩天钟楼上的精准架枪",
     "category": "战术特勤",
     "description": "基沃托斯百米摩天钟楼顶端的狭窄平台，凌冽的高空夜风呼啸而过。花凛单膝跪地，将沉重威严的反器材狙击步枪架在围墙边缘。深小麦色的修长双腿与高叉女仆装在冷冽月光下线条凌厉，熔金色的眼眸透过瞄准镜锁死千里之外的目标，冷艳沉静。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "高耸摩天钟楼顶端狭长的冷冽黑石观景平台",
     "action": "稳稳跪踞在狭窄钟楼边缘的黑石平台上，肩抵重型狙击步枪精准瞄准夜色都市，冷冽月光勾勒凌厉身姿",
     "timeOfDay": "night",

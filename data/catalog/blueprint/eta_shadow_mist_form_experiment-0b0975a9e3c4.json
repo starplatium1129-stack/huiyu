@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_mist_form_experiment",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2819,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "eta_shadow_mist_form_experiment",
     "characterId": "eta_shadow",
@@ -12,7 +12,7 @@
     "title": "埃塔 · 雾化实验的璀璨瞬间",
     "category": "疯狂研究",
     "description": "深夜幽暗的奇幻实验室中央，大型玻璃容器内旋转着发光的淡紫雾流，她俯身坐在实验凳上睁大双眼，飞快地在手边日志上记录下实验参数。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "深夜魔法微光闪烁的奇幻实验室中央",
     "action": "略微俯身坐在发光法阵旁的木凳上，一手稳握羽毛笔疾书于打开的皮面日志，眼睛难得明亮睁大，紧盯着面前玻璃容器内翻腾的银蓝雾气。",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_bedroom_morning_sunlight_devotion",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2694,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_sao_bedroom_morning_sunlight_devotion",
     "characterId": "alice_sao",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "山林晨光穿过木窗洒满粗木卧房，她侧卧在蓬松的白色被褥间，金色长发散落枕畔，目光柔和地望向窗外晃动的松枝。",
     "action": "侧卧于温暖晨光被褥中，指尖轻搭软被边缘，神情安详地望向木窗外的翠绿林海",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "俯瞰山林的质朴阳光木屋卧室",
     "timeOfDay": "morning",
     "lighting": "清透金色晨光斜射在白色床品与原木墙面上，阴影干净柔和",

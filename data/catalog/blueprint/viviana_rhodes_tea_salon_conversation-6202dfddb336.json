@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viviana_rhodes_tea_salon_conversation",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 685,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "端坐在复古雕花木椅上微微倾身，稳稳执起白瓷茶壶向对面瓷杯缓缓注茶，唇边浮起温和恬静的浅笑。",
     "camera": "Over-the-table three-quarter framing capturing the graceful pouring arc of golden tea against warm sunlit velvet drapes and floral wallpaper.",
@@ -51,7 +51,7 @@
       "hospitality mood",
       "anime illustration"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "tea_room",
       "table",

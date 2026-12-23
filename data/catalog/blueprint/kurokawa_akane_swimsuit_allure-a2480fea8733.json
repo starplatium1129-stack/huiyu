@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3274,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurokawa_akane_swimsuit_allure",
     "characterId": "kurokawa_akane",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "退潮后的沙滩薄薄覆着一层海水，将整座天空的晚霞倒映得毫无瑕疵。茜赤足立在天地相接的镜面中心，海风把群青色的泳巾吹得如流云般舒展。她合上记满角色心理分析的素描本，双眼中流转着如同舞台星光般的耀眼微芒，转过头深情地凝视向你——「在这片与世隔绝的海边，我终于能够彻底理清那个角色的所有情感回路了。阿库亚……不，现在的你，想要在这个剧本里，看到一个怎样的我呢？」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

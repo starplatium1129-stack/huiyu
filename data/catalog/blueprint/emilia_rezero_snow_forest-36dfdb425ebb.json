@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_snow_forest",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 442,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "emilia_rezero_snow_forest",
     "title": "爱蜜莉雅 · 艾利欧尔雪林",
@@ -68,7 +68,7 @@
       "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "sfw_snow_travel_cloak",
     "animaCaption": "She crouches gently beside snow-laden tree roots along a quiet narrow path deep inside a winter forest. One hand rests lightly on the frosted root while her other touches a delicate branch sparkling with tiny icicles. Her serene gaze drifts gracefully down the misty corridor of towering pale blue trunks stretching into the distance. Fresh powdery snow blankets every ridge as shimmering ice dust floats silently through crisp forest air. Cool cerulean daylight filters through frozen canopies, enveloping the enchanted woodland in peaceful stillness.",
     "mossCharacterBox": [

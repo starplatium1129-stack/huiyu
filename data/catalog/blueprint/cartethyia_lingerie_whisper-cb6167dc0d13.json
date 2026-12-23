@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3358,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "cartethyia_lingerie_whisper",
     "characterId": "cartethyia",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜色吞没浮岛的静谧时分。卡提希娅换上一件水蓝半透真丝吊带裙，裙摆点缀着极细微的潮汐波纹刺绣。她侧卧在露台木榻上，一只手轻触耳垂，闭目捕捉着来自深海频率的呢喃。海风将她轻盈的发丝吹向夜空，她缓缓睁开澄澈的双眼，望向踏月而来的你——「浪潮的脉动今夜格外柔和……靠近些吧，我听到了属于你的频率。」",
     "outfitId": "tidal_silk_slip",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

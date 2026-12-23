@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_sfw_b7_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 34,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yae_miko_sfw_b7_03",
     "title": "八重神子 · 廊下的油豆腐茶歇",
@@ -67,7 +67,7 @@
       "permanent tail",
       "extra people"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

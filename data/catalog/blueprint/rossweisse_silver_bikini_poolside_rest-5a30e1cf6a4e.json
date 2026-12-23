@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_silver_bikini_poolside_rest",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2765,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rossweisse_silver_bikini_poolside_rest",
     "characterId": "rossweisse",
@@ -12,7 +12,7 @@
     "title": "罗丝薇瑟 · 无边泳池躺椅的午后清凉",
     "category": "High School DxD",
     "description": "晴空与湛蓝海面在无边泳池边缘相接，她斜倚在躺椅上轻摘墨镜望向粼粼海平线。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "豪华度假酒店无边际泳池边",
     "action": "斜倚在泳池边躺椅上单手轻摘墨镜望向海平线",
     "timeOfDay": "午后艳阳",

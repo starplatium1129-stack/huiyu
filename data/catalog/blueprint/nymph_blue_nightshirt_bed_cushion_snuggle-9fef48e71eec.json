@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_blue_nightshirt_bed_cushion_snuggle",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2794,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nymph_blue_nightshirt_bed_cushion_snuggle",
     "characterId": "nymph",
@@ -12,7 +12,7 @@
     "title": "妮姆芙 · 晨曦床褥抱枕的蜷缩依恋",
     "category": "Sora no Otoshimono",
     "description": "初升晨曦透过薄纱窗帘，妮姆芙裹在过大的浅蓝色半透居家睡衬衫里，怀里紧紧抱着大抱枕蜷在软垫上，透明小光翼微颤，双眸带着依恋与初醒的朦胧。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "清晨阳光洒入的温馨卧室柔软床榻",
     "action": "抱膝侧卧在白色柔软床褥上，下巴轻轻抵在巨大抱枕顶端，目光温柔松弛地望向窗边",
     "timeOfDay": "清晨醒来",

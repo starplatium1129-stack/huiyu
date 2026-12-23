@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_quiet_notes",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2433,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mitsukasa_ayase_quiet_notes",
     "characterId": "mitsukasa_ayase",
@@ -51,7 +51,7 @@
       "serene"
     ],
     "animaCaption": "Seated thoughtfully at a pale desk below a bright window, she looks down at a neat grid notebook while resting her chin on one hand beside a slim pen. A white espresso cup, paper clip tray, and tiny cactus share the desk edge. Pastel sticky notes, eraser dust, and a stapler lend natural clutter. Sheer curtains ripple left, cork memo panels line the right, and a quiet room corner blurs behind. Soft diffused daylight illuminates gentle shadows as fabric drifts in a slightly elevated diagonal candid view.",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

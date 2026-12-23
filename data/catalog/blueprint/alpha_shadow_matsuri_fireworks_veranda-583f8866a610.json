@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_matsuri_fireworks_veranda",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2532,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alpha_shadow_matsuri_fireworks_veranda",
     "title": "阿尔法 · 庭院木廊的暗夜花火",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "A luminous summer-night vertical portrait captures her leaning comfortably against a wooden veranda railing, face lifted gently toward blooming fireworks. Her calm hands rest along the polished balustrade as sparks radiate brightly across her serene upward profile. Brilliant golden festival starbursts fill the deep indigo sky above a weathered cedar veranda post and distant garden pines. Warm amber ember sheen washes smoothly across the aged lower wood rail against cool cobalt darkness in crisp shallow focus.",
     "characterId": "alpha_shadow",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_wife_honeymoon_gown_ballroom_stealth",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2729,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "d_wife_honeymoon_gown_ballroom_stealth",
     "characterId": "d_killer_wife",
@@ -13,7 +13,7 @@
     "category": "礼服名流",
     "description": "水晶吊灯辉映的镀金宴会走廊内，D侧倚大理石巨柱，指尖轻按怀中金属手包搭扣，冷峻侧眸扫视廊道尽头映出的微光人影。",
     "action": "侧倚镀金大厅大理石柱，指尖轻扣金属晚宴手包，侧眸警惕扫视廊道尽头",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "水晶吊灯通明的镀金大理石晚宴走廊",
     "timeOfDay": "night",
     "lighting": "华丽暖金吊灯辉光与柱后深邃冷暗阴影形成戏剧性明暗分割",

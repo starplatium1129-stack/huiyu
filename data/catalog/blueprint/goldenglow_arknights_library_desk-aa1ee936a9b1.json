@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_library_desk",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 596,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "侧身倚靠木质理发台边，低头用软布专注擦拭银色理发剪",
     "camera": "竖构图台侧斜拍中近景，浅景深虚化圆镜光影与壁挂木架，保留整洁明亮的垂直层次",
@@ -54,7 +54,7 @@
       "peaceful mood",
       "crisp detail"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "hair_salon",
       "barbershop",

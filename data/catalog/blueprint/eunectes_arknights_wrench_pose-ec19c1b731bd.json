@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_wrench_pose",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 590,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "单膝蹲在重型装配台旁，低头双手握紧大号钢制管钳专注拧紧液压螺母",
     "camera": "slightly elevated three-quarter view, candid wide shot, depth of field，横图构图",
@@ -54,7 +54,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "workshop",
       "wrench",

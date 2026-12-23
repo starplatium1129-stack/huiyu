@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorakado_ao_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3483,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sorakado_ao_lingerie_whisper",
     "characterId": "sorakado_ao",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "鸟白岛古老神社后山藏书阁，木质地板上整齐叠放着岛民历史卷宗与狐狸面具。蜷缩在旧神社藏书库的木地板毛毯上，双手搂着厚厚的鸟白岛民间传说古籍，淡紫双马尾散开，在月光下睡眼惺忪地揉着眼睛向你打哈欠。 她微微抬眸轻语——“呼啊……羽未的故事还没看完呢……鹰原，你来啦……好困，过来给苍当枕头嘛……”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

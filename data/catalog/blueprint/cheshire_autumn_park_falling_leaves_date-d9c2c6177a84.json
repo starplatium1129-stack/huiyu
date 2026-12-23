@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_autumn_park_falling_leaves_date",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1091,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cheshire_autumn_park_falling_leaves_date",
     "title": "柴郡 · 枫林小径的红叶暖意",
@@ -67,7 +67,7 @@
       "natural grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "compositionIntent": "group",
     "animaCaption": "A candid wide horizontal autumn photo captures her sitting warmly next to a companion on a wooden park bench, leaning gently inward with a delighted smile aimed toward drifting maple leaves off to the side. Thick layers of crisp gold and crimson leaves blanket the quiet gravel footpath curving into the distance. Ancient maples, tall ginkgo trees, and a classic wrought-iron lamppost arch softly over the sheltered lane. Warm golden afternoon light meets cool shaded tree bark tones, yielding nostalgic depth and a softly blurred background.",
     "mossCharacterBox": [

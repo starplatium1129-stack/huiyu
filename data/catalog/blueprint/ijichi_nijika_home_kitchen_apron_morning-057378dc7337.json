@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_home_kitchen_apron_morning",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2638,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ijichi_nijika_home_kitchen_apron_morning",
     "characterId": "ijichi_nijika",
@@ -12,7 +12,7 @@
     "title": "伊地知虹夏 · 清晨厨房元气备餐",
     "category": "私享时刻",
     "description": "阳光洒满的紧凑居家厨房里，她靠在亮木餐台边俯身将煎蛋与吐司摆盘，低头检查早餐摆相。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "采光通透的紧凑公寓早晨厨房",
     "action": "微倚厨房操作台边俯身，双手摆盘温热早餐，垂眸浅笑",
     "timeOfDay": "morning",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_kitchen_homemade_bento_tasting",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2256,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ayase_kitchen_homemade_bento_tasting",
     "characterId": "ayase_aragaki",
@@ -12,7 +12,7 @@
     "title": "新垣绫濑 · 晨光厨房料理台细致装盒便当",
     "category": "现代日常",
     "description": "明朗晨光透过白色百叶窗洒满一尘不染的现代家庭厨房，新垣绫濑微微俯身靠在石英石料理台前，低头面带柔和浅笑，用细木筷小心翼翼将刚煎好的金黄厚蛋烧夹进双层漆木便当盒里。料理台上摆着平底玉子烧煎锅、铺着生菜叶的便当格、切好的章鱼香肠与小番茄，台边放着叠好的格子便当包布、调味盐罐与一只亮屏计时手机，左侧窗台摆着两盆翠绿香草与滴水碗架，右侧则是整洁的白色橱柜与冒着微弱蒸汽的电饭煲。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光通透的现代家庭厨房石英石料理台前",
     "action": "微微俯身靠在厨房料理台前，低头用木筷将金黄厚蛋烧细致夹入便当盒",
     "timeOfDay": "morning",

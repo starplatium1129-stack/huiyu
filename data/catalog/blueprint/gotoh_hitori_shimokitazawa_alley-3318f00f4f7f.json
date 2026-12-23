@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_shimokitazawa_alley",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1002,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "抱着软质吉他琴包坐在街巷矮石阶上，微微缩起肩膀偏头望向巷口光影，神态略显腼腆局促",
     "camera": "竖构图巷道侧前方平视中近景，浅景深虚化红砖墙面与高挂电线，保留纵深街巷层次",
@@ -52,7 +52,7 @@
       "natural light",
       "soft bokeh"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "shimokitazawa",
       "city_street",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_kitchen_tea_baking_warmth",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2768,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "asia_kitchen_tea_baking_warmth",
     "characterId": "asia_argento",
@@ -12,7 +12,7 @@
     "title": "爱西亚 · 暖融厨房里的下午茶时光",
     "category": "High School DxD",
     "description": "午后阳光斜照的温馨厨房，爱西亚身着米白针织开衫与鹅黄长裙，端着用小隔热手套捧着的刚出炉香甜曲奇，眼眸闪烁期待。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "午后阳光明媚的温馨居家木质厨房操作台前",
     "action": "坐在厨房岛台旁的圆面高脚木凳上，双手稳稳扶着刚搁在厚实木质隔热垫上的烤盘边缘，带着温暖温柔的笑意望向点心热气",
     "timeOfDay": "午后",

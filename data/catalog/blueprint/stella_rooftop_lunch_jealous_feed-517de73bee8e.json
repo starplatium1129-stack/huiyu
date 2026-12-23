@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_rooftop_lunch_jealous_feed",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2184,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "stella_rooftop_lunch_jealous_feed",
     "characterId": "stella_vermillion",
@@ -12,7 +12,7 @@
     "title": "史黛菈 · 天台长椅的午间便当",
     "category": "日常约会",
     "description": "晴朗正午的学校天台上，她坐在木质长椅边鼓起脸颊，用竹筷夹起便当盒里的食物递向身侧空处，目光微微撇向铁丝网外的天空。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "铁丝网围栏旁的学校天台木质长椅",
     "action": "坐在天台长椅边，用竹筷夹起便当食物，目光微恼地撇向一侧。",
     "timeOfDay": "noon",

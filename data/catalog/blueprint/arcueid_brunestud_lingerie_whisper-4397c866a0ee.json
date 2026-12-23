@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcueid_brunestud_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3306,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arcueid_brunestud_lingerie_whisper",
     "characterId": "arcueid_brunestud",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "清朗月光从斜顶天窗直泻大床中央，她趴在松软的纯白床单上双手轻托脸颊，目光好奇地落在窗外飘过的银白夜云上。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

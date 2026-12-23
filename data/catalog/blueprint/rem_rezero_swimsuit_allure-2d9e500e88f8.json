@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3220,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rem_rezero_swimsuit_allure",
     "characterId": "rem_rezero",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "阳光明媚的热带浅海清澈透亮，白浪轻卷过细腻沙洲，透明玩具在海风里闪闪发光。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

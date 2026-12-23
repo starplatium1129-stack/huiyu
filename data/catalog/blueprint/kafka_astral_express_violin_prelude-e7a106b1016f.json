@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_astral_express_violin_prelude",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1031,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kafka_astral_express_violin_prelude",
     "title": "卡芙卡 · 空间站回廊的虚空弦音",
@@ -65,7 +65,7 @@
     "negativeTokens": [
       "visible violin"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "official_hunter_coat",
     "coverageTags": [
       "iconic"

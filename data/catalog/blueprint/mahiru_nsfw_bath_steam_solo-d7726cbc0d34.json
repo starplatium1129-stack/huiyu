@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mahiru_nsfw_bath_steam_solo",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1481,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mahiru_nsfw_bath_steam_solo",
     "title": "椎名真昼 · 温泉白汽下的深夜水光",
@@ -60,7 +60,7 @@
       "natural stone"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",

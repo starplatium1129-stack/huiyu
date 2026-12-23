@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_futaba_rio_boudoir_desk_lamp_reading",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19025,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_futaba_rio_boudoir_desk_lamp_reading",
     "characterId": "futaba_rio",
@@ -21,7 +21,7 @@
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "bedroom",
       "desk_lamp",

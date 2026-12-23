@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_r18_hot_spring_private",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 554,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "伏靠在温热的玄武岩池沿上，潮湿的发梢贴着肩颈，侧脸微偏凝望漂浮在热气中的红枫叶。",
     "adult": false,
@@ -57,7 +57,7 @@
       "vertical composition",
       "realistic texture"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "hot_spring",

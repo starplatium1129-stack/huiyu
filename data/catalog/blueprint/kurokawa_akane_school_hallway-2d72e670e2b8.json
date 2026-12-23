@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_school_hallway",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 959,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "轻靠在走廊采光窗台边缘，双臂抱着摊开的课本与笔记本，低头静静浏览字行",
     "camera": "沿走廊纵深拉开的斜向竖屏抓拍，留出明亮透视引导线",
@@ -53,7 +53,7 @@
       "clean architecture",
       "high detail"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "school",
       "hallway",

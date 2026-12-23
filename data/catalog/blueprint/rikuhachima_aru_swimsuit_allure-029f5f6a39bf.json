@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_swimsuit_allure",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3434,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rikuhachima_aru_swimsuit_allure",
     "characterId": "rikuhachima_aru",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "正午明媚的海滨沙滩遮阳伞下，她坐在海滩躺椅上试图保持从容架势，却被突然涌来的浅浪弄得有些手忙脚乱，侧首盯着海浪。",
     "outfitId": "burgundy_vinyl_trench_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

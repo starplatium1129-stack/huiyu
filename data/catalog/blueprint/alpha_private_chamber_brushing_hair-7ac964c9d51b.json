@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_private_chamber_brushing_hair",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2509,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alpha_private_chamber_brushing_hair",
     "characterId": "alpha_shadow",
@@ -12,7 +12,7 @@
     "title": "阿尔法 · 午夜静室的对镜梳发",
     "category": "私享时刻",
     "description": "烛光摇曳的私密静室内，她端坐在深色雕花梳妆台前，手持银质发刷缓缓梳理长发，目光安静凝视着铜镜中柔和的倒影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "厚重窗帷与暖烛环绕的古典木质卧房",
     "action": "坐在雕花木椅上微微倾身，右手持银质发刷理顺发梢，低眼望着梳妆镜中的倒影",
     "timeOfDay": "night",

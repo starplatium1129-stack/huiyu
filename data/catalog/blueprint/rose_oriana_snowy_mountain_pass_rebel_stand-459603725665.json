@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_snowy_mountain_pass_rebel_stand",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2551,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rose_oriana_snowy_mountain_pass_rebel_stand",
     "characterId": "rose_oriana",
@@ -66,7 +66,7 @@
       "photo background"
     ],
     "animaCaption": "She sits gracefully in a dark wooden booth inside a vintage corner cafe, gripping a white feather quill while looking down with rosy cheeks to write. A cut-glass inkwell, brass wax stamp, and tiny porcelain teacup line the polished tabletop. Ivory envelopes, a drop of red sealing wax, and a folded linen cloth complete the corner. On the left, sunlit lace curtains drape beside the window, while antique paneling and amber sconces soften the right background. Creamy afternoon sun merges with rich shadowed wood as floating dust catches light, shot in an elevated candid wide view.",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [
       "sword",
       "weapon",

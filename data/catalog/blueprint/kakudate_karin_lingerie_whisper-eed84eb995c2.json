@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3433,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kakudate_karin_lingerie_whisper",
     "characterId": "kakudate_karin",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "深夜安静的宿舍单人间里，台灯映亮铺开的机械图纸，她俯卧在深色床垫上双肘撑床，低头专注翻阅厚重的维护手册。",
     "outfitId": "espresso_satin_slip",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

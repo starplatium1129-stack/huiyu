@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_siracusa_wasteland_duster_vigil",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 673,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "斜躺在彩色遮阳伞下的沙滩椅上，端起冰镇果饮轻咬吸管，侧目望向远方拍岸浪花。",
     "camera": "slightly elevated angled wide shot from beside the neighboring umbrella pole, sunny coastal depth of field，宽画幅",
@@ -52,7 +52,7 @@
       "shallow depth of field",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "tropical_beach",
       "beach_chair",

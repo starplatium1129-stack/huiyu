@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_park_autumn_leaves_stroll",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 806,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yor_park_autumn_leaves_stroll",
     "characterId": "yor_forger",
@@ -74,7 +74,7 @@
     "lighting": "暖金色秋日斜阳穿透红枫树冠，逆光照亮叶缘与半透明叶脉。",
     "camera": "斜侧低角度仰拍，前景红枫叶清晰透亮，林荫步道与远树柔美虚化。",
     "mood": "温和、宁静、秋韵",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

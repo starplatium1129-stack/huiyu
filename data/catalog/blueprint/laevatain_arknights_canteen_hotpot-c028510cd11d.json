@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_canteen_hotpot",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 727,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在舰内食堂餐桌前微倾上身，执筷从沸腾的九宫格红油锅里夹起食材，目光发亮地盯着锅面。",
     "camera": "略高斜侧构图，借锅口升腾的白雾与桌边餐具拉近临场感",
@@ -50,7 +50,7 @@
       "cinematic sci-fi contrast",
       "metallic reflections"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "cantine",
       "hotpot",

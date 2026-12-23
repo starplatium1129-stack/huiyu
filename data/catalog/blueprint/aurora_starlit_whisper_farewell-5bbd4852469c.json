@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_starlit_whisper_farewell",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2490,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aurora_starlit_whisper_farewell",
     "characterId": "aurora_shadow",
@@ -12,7 +12,7 @@
     "title": "奥萝拉 · 星屑消散前的温柔告别",
     "category": "魂影留恋",
     "description": "星光弥漫的遗迹虚空中，奥萝拉的身躯泛起晶莹光粒开始缓缓消散。她双手环抱住暗影的脖颈，眼角噙着释怀的浅笑，献上深情而虚幻的告别之吻。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "飘浮着星辰微光与古老符文的暗夜虚空",
     "action": "她与身旁同伴并肩轻倚在一块浮空的深色玄石边缘，一手轻轻搭在同伴肩侧，微微仰起脸庞，目光柔和地望向远处缓缓流散的银白星屑。",
     "timeOfDay": "night",

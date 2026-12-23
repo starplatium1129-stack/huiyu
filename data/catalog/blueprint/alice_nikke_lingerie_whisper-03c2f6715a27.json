@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_nikke_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3377,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_nikke_lingerie_whisper",
     "characterId": "alice_nikke",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "柔和的粉白小夜灯照亮地下游乐房，她跪坐在厚实的绒毯上轻抱巨大的软垫，目光好奇地落在前方滚落的小巧积木上。",
     "outfitId": "wonderland_plush_sleepwear",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

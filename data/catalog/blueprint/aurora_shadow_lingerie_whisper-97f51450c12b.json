@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3511,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aurora_shadow_lingerie_whisper",
     "characterId": "aurora_shadow",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "异界暮光笼罩的古代神殿残迹中，她安静倚靠在悬浮紫晶石柱旁，指尖轻绕垂落肩头的发丝，目光略微垂向石面上流转的符文碎光，神秘而疏离的气息在回廊间弥漫。",
     "outfitId": "amethyst_velvet_bodysuit",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

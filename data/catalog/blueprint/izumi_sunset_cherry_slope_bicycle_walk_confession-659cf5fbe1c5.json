@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sunset_cherry_slope_bicycle_walk_confession",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2621,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "izumi_sunset_cherry_slope_bicycle_walk_confession",
     "title": "波岛出海 · 樱花坂道黄昏的单车小憩",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She leans gently against a hillside guardrail beside a classic city bicycle, looking downward with faint blush as she steadies a canvas satchel inside the wire basket. Curved chrome handlebars, a tiny brass bell, and a rolled sketchbook peek clearly from the bicycle front. Fresh pink cherry petals cling to the asphalt curb and painted lane edge near her feet. Blooming sakura trees arch over low walls on the left, sloping roofs and poles drop right, and a glowing sunset sinks between hills behind. Warm golden backlight catches drifting petals against cool road shadows in a slightly low wide shot.",
     "characterId": "hashima_izumi",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

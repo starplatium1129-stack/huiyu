@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3201,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "ram_swimsuit_allure",
     "characterId": "ram",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "微风吹拂着回廊上悬挂的淡紫藤花。拉姆神态优雅地坐在躺椅边，桃粉色的荷叶边泳装将少女小巧玲珑的身姿勾勒得无比可爱，神色却保持着一贯的居高临下。她微微扬起下巴，红宝石般的眸子冷冷打量过来，嘴上毫不留情——「哼，居然敢用这种痴迷的眼神盯着拉姆看，巴鲁斯那家伙真是越来越不知分寸了。既然闲着，就去把洗好的冰镇葡萄端过来，拉姆只吃剥好皮的。」",
     "outfitId": "crimson_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

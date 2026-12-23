@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_r18_training_locker_room",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2828,
   "createdAt": "2026-10-31T04:39:58.773044+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "gamma_shadow_r18_training_locker_room",
     "characterId": "gamma_shadow",
@@ -12,7 +12,7 @@
     "title": "伽玛 · 训练场更衣室的战后小憩",
     "category": "头脑特化",
     "description": "训练结束的更衣室里，伽玛背靠金属柜门拉开史莱姆战服的前襟散热，汗水顺着锁骨滑下。理论满分的她今天又摔了三跤——但拉链拉开的那一刻，精灵的身段可一点都不“最弱”。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "白天光影安静的训练场更衣室",
     "action": "疲惫地靠坐在木质长凳上，一手轻抵额角平复呼吸，另一手搭在身旁微敞的金属储物柜边，微仰头望向高窗斜射入室的光束",
     "timeOfDay": "白天",

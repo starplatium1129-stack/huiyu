@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_bunny_casino_roulette_table",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2725,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "viper_nikke_bunny_casino_roulette_table",
     "characterId": "viper_nikke",
@@ -13,7 +13,7 @@
     "category": "私享时刻",
     "description": "金碧辉煌的地下贵宾赌场内，绿呢轮盘桌旁。毒蛇身穿华丽的深黑丝绒兔女郎紧身衣，黑丝长腿侧并坐在高脚吧椅上。黑色长兔耳随着动作微晃，胸前深V领口勾勒出傲人身段。她指尖夹着一枚金色筹码在唇边轻吻，绿眸狡黠流转，带着必胜的从容将筹码抛向你，眼神充满了野性与占有的狂热。",
     "action": "侧坐在红丝绒高脚吧凳上，一手轻托腮畔肘撑光滑绿呢桌沿，一手指尖轻转彩色筹码置于桌面，斜眸浅笑",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "夜晚奢华金碧辉煌的地下VIP厅轮盘桌旁",
     "timeOfDay": "night",
     "lighting": "luxurious warm golden chandelier lighting casting high-contrast specular reflections",

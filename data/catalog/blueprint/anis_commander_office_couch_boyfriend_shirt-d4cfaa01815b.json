@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_commander_office_couch_boyfriend_shirt",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1821,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "anis_commander_office_couch_boyfriend_shirt",
     "title": "阿尼斯 · 指挥官室沙发上的晨光小憩",
@@ -19,7 +19,7 @@
     "lighting": "百叶窗透入的柔和晨曦条纹光影与室内静谧暖光",
     "camera": "竖构图平视略俯的室内人像视角，借窗帘光影与茶几建立垂直层次，浅景深",
     "mood": "慵懒暧昧",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "cozy",
       "sensual",

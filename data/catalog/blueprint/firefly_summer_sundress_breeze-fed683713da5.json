@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_summer_sundress_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1870,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "firefly_summer_sundress_breeze",
     "characterId": "firefly_hsr",
@@ -62,7 +62,7 @@
     ],
     "promptProse": "Along a radiant sunlit shoreline at midday, she crouches lightly at the water's gentle edge where crystal turquoise shallows wash softly across pale wet sand. Brushing one open palm smoothly over glittering white foam ripples, she glances sideways with a joyful, luminous smile toward the endless sparkling horizon. Clean silver sunlight glints brightly across tiny shells, smooth rounded pebbles, and windswept strands of hair dancing lightly across her cheek. Expansive summer clouds billow lazily above deep azure waters stretching cleanly across the open sunlit bay behind her. Vibrant airy clarity fills every inch of the wide frame, celebrating effortless coastal warmth and radiant carefree peace.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

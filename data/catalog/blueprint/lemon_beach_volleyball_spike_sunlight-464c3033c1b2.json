@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemon_beach_volleyball_spike_sunlight",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2597,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "lemon_beach_volleyball_spike_sunlight",
     "title": "烧盐柠檬 · 碧海热浪里的沙排跃动",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She crouches on one knee beside the sand boundary line, holding a volleyball and looking sideways toward the net. Stretched boundary tape runs past a weathered wooden net post and a coiled line marker. A clear sports bottle, folded linen cloth, and woven tote sit nearby among pale shell bits. Rolling turquoise waves fill the right background while a wooden watch stand and fluttering pennants rise on the left. Harsh midday sun illuminates flying grains of sand through a low-angle candid wide shot with shallow depth of field.",
     "characterId": "yakishio_lemon",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_turtleneck_modern_street_drink",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2704,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "scarlet_nikke_turtleneck_modern_street_drink",
     "characterId": "scarlet_nikke",
@@ -13,7 +13,7 @@
     "category": "街头日常",
     "description": "深夜热闹喧嚣的都会街角，居酒屋霓虹招牌映亮湿润石板路。她斜倚在砖墙矮阶上，单手拎着酒瓶侧目欣赏热闹夜景。",
     "action": "斜倚在霓虹居酒屋街角砖墙矮阶上，单手拎着酒瓶侧目欣赏热闹夜景。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "霓虹居酒屋林立的夜晚都会街角",
     "timeOfDay": "night",
     "lighting": "暖橙纸灯笼光与青红霓虹街牌高反差夜景",

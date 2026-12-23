@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc267",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 39,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc267",
     "title": "社办木桌的魔女回眸",
@@ -23,7 +23,7 @@
     "lighting": "社办台灯暖黄侧光与柔暗投影",
     "camera": "后视斜角仰拍横幅构图",
     "emotion": "羞耻动情",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, nene_witch_canonical, witch hat, pink striped hat ribbon, criss-cross halter crop top, strap between breasts, striped bow, bare back, bare midriff, detached sleeves, black wrist cuffs with pink stripes, black pleated skirt lifted high, bottomless, no panties, raised ass, exposed pussy, asymmetrical striped thighhighs, standing on floor bending over wooden clubroom desk, upper body resting on desk, looking back over shoulder at viewer, heavy blush, parted lips, panting, warm desk lamp lighting, soft shadows, from behind, ass focus, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "generic witch dress, plain black dress, full-length gown, kneeling on table, all fours on table, standing straight, lying on back",

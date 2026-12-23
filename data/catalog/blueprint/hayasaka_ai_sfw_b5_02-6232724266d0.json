@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_sfw_b5_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1406,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "安静地坐在放学后空教室的木质课桌前，单手举起精致的小手镜仔细打量并轻补唇色，另一手搭在桌沿露出灵动浅笑。",
     "adult": false,
@@ -55,7 +55,7 @@
       "golden hour",
       "youthful mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "classroom",

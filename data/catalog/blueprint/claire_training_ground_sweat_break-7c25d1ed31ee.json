@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_training_ground_sweat_break",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2486,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "claire_training_ground_sweat_break",
     "characterId": "claire_kagenou",
@@ -12,7 +12,7 @@
     "title": "克莱尔 · 晨曦训练场的微汗歇息",
     "category": "晨曦剑影",
     "description": "清晨薄雾未散的草地训练场中，她半跪在石拱廊旁的草坡上休息，重剑斜插在湿润泥土里，侧首望向远处的石柱长影，用折叠亚麻布轻拭颈侧细汗。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "晨露未干的草地训练场与中世纪石拱门旁",
     "action": "半跪在训练场草地上歇息，一手轻扶插在泥土里的重剑剑柄，另一手拿着折叠亚麻布擦拭额角与颈侧汗珠，目光投向侧面晨光中的石拱。",
     "timeOfDay": "morning",

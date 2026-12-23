@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_library_study",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 548,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "安静坐在阳光洒满的靠窗木椅上，双手轻抱着厚重的地质典籍贴近身前，柔和眼眸专注凝望书页与浮动的阳光微尘。",
     "camera": "竖构图偏左构图，人物安坐左侧靠窗木椅，右侧展现高耸书架纵深，底部木桌与光尘虚化",
@@ -54,7 +54,7 @@
       "realistic texture",
       "quiet atmosphere"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "library",
       "book",

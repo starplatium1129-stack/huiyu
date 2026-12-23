@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3185,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "misono_mika_lingerie_whisper",
     "characterId": "misono_mika",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "繁星密布的静夜里，大教堂顶层汉白玉露台洁白无瑕，她坐在雕花石椅上，单手托腮静静仰望划过深蓝夜空的微弱流星。",
     "outfitId": "starlight_chiffon_babydoll",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

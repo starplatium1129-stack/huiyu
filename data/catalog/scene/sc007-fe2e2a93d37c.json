@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc007",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 5,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc007",
     "title": "雨声里的透明伞与回答",
@@ -23,7 +23,7 @@
     "lighting": "冷蓝雨幕与街铺暖灯反射光",
     "camera": "透明伞沿前景近景平视",
     "emotion": "坚定温柔",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, translucent frosted raincoat, pale pink knit vest, white collared blouse, grey pleated mini skirt, holding clear umbrella, rain droplets on umbrella, reaching out, touching viewer hand, wet hair strands, blush, gentle determined expression, looking at viewer, rainy evening street, wet stone pavement, warm storefront reflections, cool blue ambient rain, umbrella edge foreground, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

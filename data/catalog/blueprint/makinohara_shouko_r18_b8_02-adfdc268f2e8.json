@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_r18_b8_02",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 65,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "makinohara_shouko_r18_b8_02",
     "title": "牧之原翔子 · 海风露天汤池的黄昏涟漪",
@@ -64,7 +64,7 @@
       "peaceful view"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "kreaStyleHint": "",
     "animaStyleHint": "",

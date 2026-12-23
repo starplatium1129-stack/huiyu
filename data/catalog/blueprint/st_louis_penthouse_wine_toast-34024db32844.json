@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_penthouse_wine_toast",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2161,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "st_louis_penthouse_wine_toast",
     "characterId": "st_louis_azur",
@@ -12,7 +12,7 @@
     "title": "圣路易斯 · 顶层酒廊吧台的香槟微醺",
     "category": "浪漫约会",
     "description": "落地窗外都市灯海如星河倾泻，她侧身坐在高脚吧椅上轻摇香槟笛杯沉醉夜景。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "俯瞰都市灯海的顶层豪华酒廊",
     "action": "侧身坐在顶层酒廊高脚吧椅上轻摇香槟笛杯俯瞰夜景",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_daily_studio_ink",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2012,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_daily_studio_ink",
     "title": "英梨梨 · 不许碰左边那张",
@@ -40,7 +40,7 @@
     "promptProse": "In a cozy home drawing studio late in the evening, she leans forward from a cushioned desk chair over an angled wooden drafting table flooded with warm task lighting. One hand hovers protectively above the left manuscript sheet where glossy black ink lines remain wet, while her other hand gestures briskly toward a finished storyboard page resting on the right. Her eyes dart sideways across the ink sheets with lively concentration, never turning toward the lens. Glass ink bottles, nib pens, wooden rulers, and crumpled reference sketches clutter the desk perimeter against dimly lit bookshelves. Crisp lamplight and soft household quiet hold the creative late-evening tension in natural balance.",
     "animaCaption": "She sits leaned forward at an angled drafting table under a bright swing-arm lamp at night. One hand shields a wet ink manuscript sheet on the left while the other gestures toward a dry storyboard layout on the right. Her focused gaze moves briskly between the two drawings, staying fully engaged with her workspace. Crowded studio tools including glass inkwells, dip pens, rulers, and sketch stacks surround the paper. Crisp lamplight contrasts with the shadowed residential room behind her.",
     "camera": "angled over-desk framing emphasizing the bright drafting table, wet ink manuscript, and warm evening lamp glow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "warm drawing lamp",
     "location": "晚间台灯明亮的家庭绘画工作台",
     "characterId": "sawamura_spencer_eriri",

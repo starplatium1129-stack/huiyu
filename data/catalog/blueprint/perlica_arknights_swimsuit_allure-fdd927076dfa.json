@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3239,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "perlica_arknights_swimsuit_allure",
     "characterId": "perlica_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "上午初阳照耀着荒原海岸科考营地，她单膝跪在沙滩展开的装备箱旁，双手专注调试防雾目镜带，神情利落警觉。",
     "outfitId": "endfield_aquatic_suit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

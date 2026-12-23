@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3190,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "krista_lenz_swimsuit_allure",
     "characterId": "krista_lenz",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "那是墙内世界从未见过的广阔蔚蓝。希斯特里亚赤足踏在温凉的海浪边，初次被海浪没过脚背时像受惊的小鹿般轻轻缩了缩，随即被那真实的冰凉与辽阔震撼得无法呼吸。她双手按住被海风掀动的草帽，转过身来，金发在强烈的日光下如天使羽翼般流转，泪光与灿烂的笑容同时在蓝眸中绽放——「这就是……海吗？真的像尤弥尔说的那样，是一眼望不到边际的巨大盐湖啊！……我们，真的来到海边了呢！」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

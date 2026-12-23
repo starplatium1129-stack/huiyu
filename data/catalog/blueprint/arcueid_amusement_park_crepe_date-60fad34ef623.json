@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcueid_amusement_park_crepe_date",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1320,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "轻快坐在太阳晒暖的广场木质长椅上，双手稳稳捧着搁在纸托里的草莓奶油可丽饼，侧头回眸露出纯真灿烂的笑颜",
     "camera": "横构图平视柔和取景，晴朗午后暖阳衬托远方摩天轮清晰剪影",
@@ -55,7 +55,7 @@
       "1girl",
       "solo"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "amusement_park",
       "ferris_wheel",

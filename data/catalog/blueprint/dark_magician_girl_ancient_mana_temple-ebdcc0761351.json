@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_ancient_mana_temple",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19104,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "dark_magician_girl_ancient_mana_temple",
     "characterId": "dark_magician_girl",
@@ -22,7 +22,7 @@
     "animaStyleHint": "fantasy_painting",
     "description": "尼罗河畔的古埃及砂岩神殿在星夜下静穆壮丽，她安静跪坐在巨柱阴影间的石台上，双手轻捧悬浮金色光球仰望漫天星河。",
     "outfitId": "egyptian_mana",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic",
       "story"

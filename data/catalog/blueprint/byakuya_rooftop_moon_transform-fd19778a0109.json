@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "byakuya_rooftop_moon_transform",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 832,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "单膝轻跪于月夜屋顶边缘，手执发光魔杖仰望升起的星尘光环",
     "adult": false,
@@ -48,7 +48,7 @@
       "cinematic depth of field",
       "enchanted wonder mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "rooftop",
       "full_moon",

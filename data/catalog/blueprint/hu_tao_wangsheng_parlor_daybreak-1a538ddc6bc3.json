@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_wangsheng_parlor_daybreak",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 22,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "hu_tao_wangsheng_parlor_daybreak",
     "title": "胡桃 · 往生堂晨曦清理",
@@ -62,7 +62,7 @@
       "fantasy courtyard"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "official_funeral_director",
     "coverageTags": [
       "daily"

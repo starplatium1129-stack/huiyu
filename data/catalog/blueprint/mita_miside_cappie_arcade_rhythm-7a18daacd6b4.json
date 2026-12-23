@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_cappie_arcade_rhythm",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19133,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mita_miside_cappie_arcade_rhythm",
     "characterId": "mita_miside",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_key_visual",
     "description": "夜晚点缀粉蓝霓虹灯带的音乐游戏房里，她盘腿坐在柔软懒人沙发上双手紧握发光手柄，全神贯注盯着前方的屏幕。",
     "outfitId": "cappie_cool_street",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

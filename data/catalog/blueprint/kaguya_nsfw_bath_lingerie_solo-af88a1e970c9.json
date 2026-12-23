@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_bath_lingerie_solo",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1408,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "斜倚在柔软床榻边沿，手指轻轻摩挲温热瓷杯的杯壁，垂眸望向被月色照亮的桌面一角",
     "adult": false,
@@ -59,7 +59,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",

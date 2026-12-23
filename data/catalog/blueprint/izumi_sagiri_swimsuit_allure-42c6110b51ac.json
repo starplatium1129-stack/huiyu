@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3325,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "izumi_sagiri_swimsuit_allure",
     "characterId": "izumi_sagiri",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海边的阳光对室内画师来说无异于致命毒药。纱雾把草帽死死往下压，整个人几乎缩进轻薄的绿卫衣里，两只脚趾紧张地扣在沙垫上。看到你凑过来想看速写本，她像被踩到尾巴的小猫一样猛地往后退，眼角挂着羞耻的泪光大叫——「笨、笨蛋！不准看！我才不是为了画你的泳装人体练习才跟来海边的！……还有，不要站得离我这么近！沙滩上的人都在看这边啦！快点替我把阳伞拉低一点！」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

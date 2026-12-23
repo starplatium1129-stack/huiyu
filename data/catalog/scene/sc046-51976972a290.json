@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc046",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 67,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc046",
     "title": "雨夜木廊浴衣滑肩的梅酒余温",
@@ -23,7 +23,7 @@
     "lighting": "室内纸灯暖光与廊外雨幕青灰微光",
     "camera": "木廊低角贴身中景",
     "emotion": "慵懒依恋",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, dark navy goldfish yukata worn loosely, wide collar slipping off one bare shoulder revealing collarbone and cleavage, loose red obi, damp black hair falling down bare shoulder, bare legs extending from parted hem, barefoot, sitting sideways on wooden corridor floor leaning back on one hand, holding small ceramic sake cup in other hand, rosy tipsy flush, soft lingering gaze at viewer, misty autumn rain outside wooden railing, warm shoji paper lantern light from left, cool blue rain mist on right, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

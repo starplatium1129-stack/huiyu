@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakura_emiya_kitchen_cooking",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 175,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sakura_emiya_kitchen_cooking",
     "characterId": "matou_sakura",
@@ -66,7 +66,7 @@
     "lighting": "清晨明媚日光穿过玻璃窗映亮水汽与瓷碗，整间厨房弥漫温暖纯净的金色气息",
     "camera": "微俯四分之三宽幅构图，展现整洁灶台、木橱与窗外庭院绿意",
     "mood": "温馨、贤淑、清晨幸福感",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic",
       "daily"

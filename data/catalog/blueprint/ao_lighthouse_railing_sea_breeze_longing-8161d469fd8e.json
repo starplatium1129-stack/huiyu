@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_lighthouse_railing_sea_breeze_longing",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2577,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ao_lighthouse_railing_sea_breeze_longing",
     "title": "白色灯塔护栏边的夏风",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "Leaning calmly forward against the crisp white iron railing of a coastal lighthouse balcony, she rests both hands lightly on the warm bar. Her head turns slightly sideways in quiet contemplation, gazing off-camera across bright sunlit waves. High above rise puffy white cumulus clouds drifting steadily through a deep cerulean summer sky. The curved whitewashed lighthouse wall anchors the left while sparkling ocean fades on the right above painted iron decking. Warm seaside glare contrasts crisply with cool sapphire horizon tones under shallow depth of field.",
     "characterId": "sorakado_ao",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

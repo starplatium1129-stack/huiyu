@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_apple_pie_cooling_rack",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 694,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "exusiai_arknights",
     "outfitId": "apple_pie_bakery_patissiere",
@@ -47,7 +47,7 @@
     ],
     "camera": "略带俯角的斜侧岛台抓拍，前景虚化新鲜红苹果与香料罐，满溢烘焙乐趣。",
     "lighting": "清朗的上午日光穿透宽窗洒在酥皮与肉桂糖粉上，微弱热气在逆光里显得生动诱人。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_village_inn",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 478,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "稳稳坐在旅店厚实木凳上，微倾身子双手扶着陶碗与木勺，目光兴致勃勃地落在冒着热气的晚餐盘上。",
     "camera": "微斜侧角餐桌构图，前景陶壶与酒桶线条带出浓郁的冒险烟火气。",
@@ -52,7 +52,7 @@
       "natural clutter",
       "hearty mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "inn",
       "dinner",

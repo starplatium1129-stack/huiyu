@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_morning_sunlight_boyfriend_hoodie_passion",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2243,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kei_morning_sunlight_boyfriend_hoodie_passion",
     "characterId": "karuizawa_kei",
@@ -12,7 +12,7 @@
     "title": "轻井泽惠 · 晨光白被间的慵懒浅笑",
     "category": "私密温存",
     "description": "明媚清晨阳光洒满微乱的白色床铺，她慵懒地盘腿坐在蓬松棉被间，一手轻掩嘴角含笑望向窗边摇动的微光。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "晨光澄澈、微风拂帘的温馨卧室",
     "action": "懒洋洋地盘腿坐在柔软白被中央，微微偏首望向明亮晨窗，嘴角漾起轻松甜笑",
     "timeOfDay": "morning",

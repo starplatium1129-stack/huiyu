@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_fluffy_knit_sofa_watermelon",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2753,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "astraea_fluffy_knit_sofa_watermelon",
     "characterId": "astraea",
@@ -12,7 +12,7 @@
     "title": "阿斯特蕾亚 · 午后客厅的西瓜满足",
     "category": "Sora no Otoshimono",
     "description": "客厅暖风习习，阿斯特蕾亚穿着蓬松的宽松米色毛衣，坐在沙发前地毯上大口啃着红瓤西瓜，腮帮鼓鼓满是幸福。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "温馨明亮的日式客厅沙发旁",
     "action": "盘腿稳坐在柔软厚地毯上，双手稳抱鲜红水润的西瓜片送近嘴边，鼓着腮帮侧首露出开心傻笑",
     "timeOfDay": "午后小憩",

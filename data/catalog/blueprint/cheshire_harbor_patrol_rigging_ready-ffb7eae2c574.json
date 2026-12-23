@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_harbor_patrol_rigging_ready",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1092,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cheshire_harbor_patrol_rigging_ready",
     "title": "柴郡 · 碧海港湾的护航停泊",
@@ -64,7 +64,7 @@
       "architectural backdrop"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She sits casually atop a heavy dark iron mooring bollard on a granite harbor pier, looking away toward the shimmering blue bay. Articulated mechanical rigging turrets, thick coiled hawsers, and white sea foam frame the midground. Small details include wet barnacles, faded yellow safety markings, and scattered pebbles along cracked joints. Vast sapphire ocean fills the left, distant harbor bunkers line the right, and billowing cumulus clouds drift behind cranes. Crisp afternoon sunlight gleams off brushed gunmetal against deep shadows, in a candid wide shot.",
     "mossCharacterBox": [
       0.14,

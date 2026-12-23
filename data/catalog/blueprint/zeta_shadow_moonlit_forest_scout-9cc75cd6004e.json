@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_moonlit_forest_scout",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2813,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zeta_shadow_moonlit_forest_scout",
     "characterId": "zeta_shadow",
@@ -12,7 +12,7 @@
     "title": "泽塔 · 月夜林间的枝头侦察",
     "category": "谍报潜行",
     "description": "月光穿透密林树冠，她低伏蹲踞在粗壮横枝上俯瞰下方空地，冷眼扫过熄灭的篝火与凌乱脚印，默记追踪方向。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "月色清冷的密林深处与荒废空地",
     "action": "稳稳蹲在粗壮高枝上微微前倾，低头俯视林间熄灭的篝火与杂乱遗留物",
     "timeOfDay": "night",

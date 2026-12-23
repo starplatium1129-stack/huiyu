@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3528,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "marcille_donato_lingerie_whisper",
     "characterId": "marcille_donato",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "迷宫深处带有古老壁画的安全石室，晶石灯在天花板上散发温和黄光。坐在铺着毛皮的石台上，双手捂着通红的双颊，修长精灵耳羞耻地向下耷拉，金色双马尾辫散落，眼角带泪地跺着脚大声抗议。 她微微抬眸轻语——“讨厌讨厌！地下的换洗衣物全弄脏了只能穿这件啦！莱欧斯……绝对不准把这写进魔物探险日记里！”",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

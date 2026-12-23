@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3323,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shiina_mashiro_swimsuit_allure",
     "characterId": "shiina_mashiro",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "晴朗清晨的退潮纯白沙滩上，她安静蹲坐在平整如画纸的湿沙面，用指尖轻轻描绘出层层波浪线条。",
     "outfitId": "gold_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

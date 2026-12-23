@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_tournament_victory_cheer",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2555,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "claire_kagenou_tournament_victory_cheer",
     "title": "克莱尔 · 剑斗盛会的赛后歇息",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She kneels triumphantly on one knee on dusty sandy arena ground, resting her hand atop a planted broadsword while looking away at fluttering banners. Swirling golden dust, scuffed earth, and carved wooden barriers anchor the midground. Post-duel details include a discarded wooden practice shield, leather water canteen, and stray fluttering confetti. Tiered stone spectator arches rise left, bright crimson pennants ring the right, and clear azure sky opens above. Blazing afternoon sun lights drifting dust above deep archway shadows, in a low-angle candid wide shot.",
     "characterId": "claire_kagenou",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

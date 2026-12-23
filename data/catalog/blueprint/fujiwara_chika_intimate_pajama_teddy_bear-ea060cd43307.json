@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_intimate_pajama_teddy_bear",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2031,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "fujiwara_chika",
     "outfitId": "pink_silk_sleepdress",
@@ -12,7 +12,7 @@
     "title": "藤原千花 · 软床大熊间的夜晚俏皮",
     "category": "私密温存",
     "description": "宽敞温馨的夜间卧室里，她蜷坐在蓬松大床上把巨型毛绒熊抱在怀里，从毛茸茸的熊耳朵后面悄悄探出半张带着笑意的脸。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "铺满蓬松被褥的豪华温馨夜间卧室大床",
     "action": "屈腿坐在铺满软枕的豪华大床中央，双手把大号毛绒熊轻轻抱在胸前，眉眼弯弯地看向床边跳动的台灯暖光",
     "timeOfDay": "night",

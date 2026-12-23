@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_deep_night_soul_entwine",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2147,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shinano_deep_night_soul_entwine",
     "characterId": "shinano",
@@ -12,7 +12,7 @@
     "title": "信浓 · 罗帐深宵的幽梦凝睇",
     "category": "私密温存",
     "description": "轻纱帷幔低垂的深宵寝殿内，她如梦中人般侧卧在松软云纹软榻间，蓬松的雪白尾梢环绕身侧，偏头静望罗帐外清幽的月光微尘。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "轻薄白纱罗帐环绕的梦幻古典神殿寝室",
     "action": "静静侧卧在云纹软榻与蓬松雪白狐尾之间，指尖轻触垂落的薄纱边缘，目光悠远地望向纱帐外浮动的银色月尘",
     "timeOfDay": "night",

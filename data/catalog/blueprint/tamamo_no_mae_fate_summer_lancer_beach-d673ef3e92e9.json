@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_summer_lancer_beach",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19123,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_summer_lancer_beach",
     "characterId": "tamamo_no_mae_fate",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_key_visual",
     "description": "正午晴空与巍峨积云映照着热带白沙海滩，玉藻前斜倚在插稳沙滩的彩条大阳伞下方的编制草席上，单手支地、另一手轻摇插着彩伞吸管的冰镇青椰，侧目望向浪花翻涌的碧海，神情慵懒俏皮。草席边放着防晒油、藤编手提篮与一只透明防水手机袋，沙地上散落着几枚贝壳、大框墨镜与半露沙面的彩色沙滩球，左侧澄澈浅浪泛着翡翠色泽，右侧则是高耸椰树与晴朗积云。",
     "outfitId": "summer_lancer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "swimsuit"
     ],

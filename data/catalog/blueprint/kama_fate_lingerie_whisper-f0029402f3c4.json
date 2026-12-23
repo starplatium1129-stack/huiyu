@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3199,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kama_fate_lingerie_whisper",
     "characterId": "kama_fate",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "午夜深邃的无垠虚空中漂浮着暗红莲花宝座，点点绯色流火微尘缓慢盘旋，她单手托腮斜倚在莲座花瓣间，冷淡而从容地垂眸注视漂浮星火。",
     "outfitId": "violet_lotus_veil_bodysuit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "himeragi_yukina_spear_rooftop_sunset_vigil",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2741,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "himeragi_yukina_spear_rooftop_sunset_vigil",
     "characterId": "himeragi_yukina",
@@ -56,7 +56,7 @@
     ],
     "negativeTokens": [],
     "animaCaption": "She perches on a concrete ledge leaning against a rooftop chain-link fence, holding a cold soda can and looking out toward the sunset ocean. A faded canvas bag and an open notebook sit on the concrete beside her. Stray paper scraps, a fence padlock, and a faint puddle rest near her feet. A concrete stairwell with pipes rises to the left, while the glowing orange sea stretches across the right. Golden sunset casts fence shadows on cool concrete as pages flutter in a slightly low-angle wide candid shot.",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "isNsfw": false,
     "rating": "All",
     "mature": false,

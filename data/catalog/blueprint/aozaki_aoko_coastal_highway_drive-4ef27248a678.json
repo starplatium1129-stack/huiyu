@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_coastal_highway_drive",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1983,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aozaki_aoko_coastal_highway_drive",
     "characterId": "aozaki_aoko",
@@ -12,7 +12,7 @@
     "outfitId": "traveler_trench_coat",
     "category": "旅途日常",
     "description": "落日将浩瀚太平洋染成熔金的海面上，老式复古敞篷车停在沿海公路观景台旁。青子双臂倚着车门凭栏远眺，晚风翻卷着长风衣，回眸投来惬意洒脱的目光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "黄昏晚霞映照的沿海悬崖公路石质观景护栏边",
     "action": "轻松坐在沿海公路低矮石质观景护栏上，一手稳稳按在身旁石面借力，另一手轻理被海风拂起的发梢，回眸望向金色海面",
     "timeOfDay": "dusk",

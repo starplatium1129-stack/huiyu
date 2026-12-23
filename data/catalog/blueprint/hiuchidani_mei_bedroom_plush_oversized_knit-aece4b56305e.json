@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_bedroom_plush_oversized_knit",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2636,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hiuchidani_mei_bedroom_plush_oversized_knit",
     "characterId": "hiuchidani_mei",
@@ -12,7 +12,7 @@
     "title": "火打谷爱衣 · 周末居室的暖灯独处",
     "category": "私密温存",
     "description": "暖黄色壁灯亮起的私密卧室内，爱衣坐在木质地板坐垫上。宽松的米白色落肩毛衣微微滑落，露出精致锁骨与雪白香肩。她双手抱着曲起的双膝，目光闪烁地望向镜头，眼中带着不加掩饰的依恋与少女独有的心跳张力。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "挂满暖黄串灯的木质卧室角落",
     "action": "蜷坐在蓬松靠垫间轻抱双膝，目光带着柔和依恋望向窗侧微亮的串灯。",
     "timeOfDay": "night",

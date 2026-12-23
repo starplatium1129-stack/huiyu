@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3488,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "ogiso_setsuna_swimsuit_allure",
     "characterId": "ogiso_setsuna",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海风带上了夏末特有的微凉。雪菜停在长长木栈道的尽头，水手领泳装衬出如同昔日校园般的纯粹与青涩，海风将她浓密的黑发吹得如同海浪般翻滚。她回过头看着跟在身后的你，眼底藏着浅浅的水光，却依然竭力维持着最温柔的笑颜——「海风有点凉了呢……如果这个夏天永远不会结束，如果我们三个人能一直像这样在一起……那该有多好啊。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

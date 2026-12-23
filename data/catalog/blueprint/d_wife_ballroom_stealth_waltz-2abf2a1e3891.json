@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_wife_ballroom_stealth_waltz",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2174,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "d_wife_ballroom_stealth_waltz",
     "characterId": "d_killer_wife",
@@ -12,7 +12,7 @@
     "title": "D · 水晶宴厅的廊柱回眸",
     "category": "浪漫约会",
     "description": "灯火璀璨的水晶舞厅边缘，她轻倚在大理石廊柱旁，指尖轻拈一柄金属饰边面具，目光安静侧望向旋转闪烁的巨大水晶吊灯与人群轮廓。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "挂满水晶吊灯的奢华宴会舞厅廊柱边",
     "action": "轻倚大理石廊柱手持面具，目光侧移望向舞池灯影。",
     "timeOfDay": "night",

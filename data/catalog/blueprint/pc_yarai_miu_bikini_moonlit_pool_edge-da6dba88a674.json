@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_yarai_miu_bikini_moonlit_pool_edge",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19081,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_yarai_miu_bikini_moonlit_pool_edge",
     "characterId": "yarai_miu",
@@ -21,7 +21,7 @@
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "night_pool",
       "pool_edge",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "violet_royal_ball_waltz",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1387,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "优雅坐在大厅侧廊的白色大理石长凳上，一手轻撑光滑石沿，一手搭在膝头，微侧首望向水晶灯映照的穹顶",
     "adult": false,
@@ -59,7 +59,7 @@
       "photo background",
       "detailed background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "ballroom",

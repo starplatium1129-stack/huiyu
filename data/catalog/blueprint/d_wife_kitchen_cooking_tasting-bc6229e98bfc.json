@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_wife_kitchen_cooking_tasting",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2172,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "d_wife_kitchen_cooking_tasting",
     "characterId": "d_killer_wife",
@@ -12,7 +12,7 @@
     "title": "D · 晨光公寓厨房灶台试味奶油炖汤",
     "category": "日常约会",
     "description": "清晨清亮阳光洒进温馨整洁的现代公寓厨房，D侧身微微俯身在燃气灶台旁，低头轻吹木质长柄汤勺里冒着热气的奶白炖汤仔细试味，努力保持清冷端庄的神情却难掩耳尖微红。灶台上咕嘟冒泡的搪瓷炖锅旁放着切菜砧板、切碎欧芹与黑胡椒研磨瓶，料理台角搁着摊开的食谱笔记本、厨房计时器与折好的棉质擦手巾，左侧窗台透入明媚斜阳并照亮升腾蒸汽，右侧则是挂满厨具的瓷砖墙与双门冰箱。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "现代公寓清晨阳光厨房燃气灶台旁",
     "action": "侧身微微俯身在燃气灶台旁，低头轻吹木质汤勺里的热炖汤认真试味",
     "timeOfDay": "morning",

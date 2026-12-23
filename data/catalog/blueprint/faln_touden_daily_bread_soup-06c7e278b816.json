@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_daily_bread_soup",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2024,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "faln_touden_daily_bread_soup",
     "title": "法琳 · 汤还要再凉一会儿",
@@ -42,7 +42,7 @@
     "promptProse": "She sits squarely on a smooth wooden bench at a communal kitchen table, cradling a stoneware bowl while looking down to gently blow across a steaming wooden spoon. On the scrubbed tabletop sit a sliced rustic bread loaf on a cedar board, a stoneware pitcher, and a half-empty butter crock. Stray bread crumbs, knotted twine, and a damp checkered napkin clutter the space beside the warm bowl. A brick hearth glows along the left wall hung with cast-iron ladles, frosted dusk windows line the right, and stacked copper pots gleam across the rear shelves. Amber hearthlight clashes softly with pale evening blue as delicate steam curls upward in a slightly elevated three-quarter wide shot.",
     "animaCaption": "She sits on a wooden bench at the kitchen table, holding a stoneware bowl and looking down to blow on a steaming spoon. Sliced rustic bread on a board, a ceramic pitcher, and a butter crock sit nearby. Bread crumbs, loose twine, and a checkered napkin scatter across the worn wood grain. A glowing brick hearth anchors the left wall, dusk windows brighten the right, and copper pots line the rear shelves. Warm firelight meets cool twilight blue as soft steam rises in a slightly elevated wide shot.",
     "camera": "微俯斜三分之二视角，广角温暖构图",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "炉火橙红与窗边暮蓝天光柔和交融，照亮升腾蒸汽",
     "location": "木质旅店共用厨房与暖炉餐桌",
     "characterId": "faln_touden",

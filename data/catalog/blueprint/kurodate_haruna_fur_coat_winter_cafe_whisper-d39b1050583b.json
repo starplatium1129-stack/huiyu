@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_fur_coat_winter_cafe_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2673,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurodate_haruna_fur_coat_winter_cafe_whisper",
     "characterId": "kurodate_haruna",
@@ -13,7 +13,7 @@
     "category": "约会日常",
     "description": "窗外细雪静静飘落，复古欧式咖啡馆内弥漫着烘焙豆与暖气的香气。她端坐在靠窗的小圆桌旁，指尖轻拈一枚裹满可可粉的松露巧克力，垂眸细致端详。",
     "action": "坐在雪窗旁的复古咖啡桌前，指尖轻拈一枚精致松露巧克力，低头端详巧克力纹理。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "窗外飞雪飘落的复古欧式咖啡馆室内",
     "timeOfDay": "afternoon",
     "lighting": "soft cool winter daylight diffusing through frosted windowpanes, balanced against warm tungsten pendant lamps indoors",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_hoodie_morning_stretch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2661,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kakudate_karin_hoodie_morning_stretch",
     "characterId": "kakudate_karin",
@@ -12,7 +12,7 @@
     "title": "角楯花凛 · 晨光居室的慵懒伸展",
     "category": "休闲时光",
     "description": "洒满清透晨光的现代公寓客厅里，阳台门半敞吹入微风，她盘坐在柔软地毯上高举双臂伸懒腰，侧颜惬意享受阳光。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阳光明媚的现代公寓客厅与敞开的阳台门前",
     "action": "盘坐在洒满晨光的客厅地毯上高举双臂伸懒腰，侧颜享受阳台微风",
     "timeOfDay": "morning",

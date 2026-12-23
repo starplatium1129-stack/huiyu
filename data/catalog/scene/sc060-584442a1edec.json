@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc060",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 85,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc060",
     "title": "撤离后安全屋的壁炉双人晨袍",
@@ -24,7 +24,7 @@
     "lighting": "壁炉橙红火光与高窗冷蓝雪夜交映",
     "camera": "长榻略俯视宽幅亲密中景",
     "emotion": "卸防沉醉",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "",
     "compositionIntent": "group",
     "prompt": "nsfw, explicit, adult, 2girls, dim safehouse fireplace lounge, plush dark sofa, flickering warm orange firelight from foreground, cool snowy night window behind, from slightly above, medium shot, photo background, shallow depth of field, (ayachi_nene, ayachi_nene_on_left, silver white hair, purple eyes, ahoge, pearl white silk robe completely open slipping off shoulders, bare breasts, nipples, no panties, sitting curled close on left leaning gently against Natsume's shoulder, heavy blush, misty affectionate gaze at viewer) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, deep wine-red silk robe parted wide open, bare breasts, nipples, black lace garter belt and black thighhighs, reclining closely on right with one arm around Nene's waist, flushed lips parted, heated loving gaze at viewer)",

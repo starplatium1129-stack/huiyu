@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misuzu_engawa_dinosaur_plush_gao_yawn",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2584,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "misuzu_engawa_dinosaur_plush_gao_yawn",
     "title": "神尾观铃 · 蝉鸣缘侧的恐龙与午后",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "She rests cross-legged upon cool timber porch boards, cuddling a soft plush dinosaur close while giving a gentle yawn and turning sideways toward a sunlit chime. Rolled bamboo blinds hang softly beneath wooden eaves overhead. Bright swaying leaves and a painted glass bell glow cheerfully down the left edge. Warm gravel and stepping stones anchor this breezy vertical summer afternoon portrait. Cool porch shadow balances radiant green sunlit foliage beyond the wooden eaves in a peaceful vertical candid framing with shallow depth of field.",
     "characterId": "kamio_misuzu",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

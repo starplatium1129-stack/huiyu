@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_sfw_b9_03",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 792,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "侧身轻倚在浅木色烘焙台边，双手细致地将晾凉的手工曲奇装入小纸袋并轻折袋口，目光柔和低垂",
     "adult": false,
@@ -55,7 +55,7 @@
       "cozy mood",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "baking",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_hitachi_mako_sarashi_dojo_stretch",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19031,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_hitachi_mako_sarashi_dojo_stretch",
     "characterId": "hitachi_mako",
@@ -21,7 +21,7 @@
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "dojo",
       "wooden_floor",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_kitchen_baking_cat_cookies",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1090,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cheshire_kitchen_baking_cat_cookies",
     "title": "柴郡 · 甜蜜厨房里的猫咪烘焙",
@@ -63,7 +63,7 @@
       "cheerful warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She leans beside a butcher-block kitchen island, holding a warm tray of cat-shaped cookies while looking down happily. A flour-dusted ceramic bowl, a wooden rolling pin, and tin cookie cutters clutter the bright countertop. A folded linen cloth, sugar grains, and a small milk cup add authentic home-baking texture. An arched window glows amber on the left, while copper pans and cream tiles line the background right. Evening sunbeams catch faint cookie steam against warm kitchen tones, framed in a slightly elevated three-quarter candid wide shot.",
     "mossCharacterBox": [
       0.16,

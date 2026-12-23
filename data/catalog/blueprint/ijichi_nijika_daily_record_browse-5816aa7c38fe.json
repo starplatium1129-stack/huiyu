@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_daily_record_browse",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2005,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ijichi_nijika_daily_record_browse",
     "title": "伊地知虹夏 · 唱片店试听角",
@@ -46,7 +46,7 @@
     "promptProse": "Perching casually on a sturdy wooden counter stool at a cramped record-store listening booth, she lifts one scuffed headphone ear cup off her ear while looking down intently at the illustrated cardboard sleeve of a vinyl record held in her other hand. A sleek turntable with a spinning black LP and a neatly stacked pile of plastic-wrapped albums rest along the wooden shelf in the foreground. Faded handwritten divider tabs, stray price-tag stickers, and a coiled black headphone cord clutter the counter and linoleum floor near her feet. Dense wooden bins packed with colorful indie album spines stretch down the aisle to the left, while sunlit window blinds cast warm horizontal stripes across band posters on the right. Golden afternoon sun mixes with cozy tungsten shelf lamps as the vinyl spins steadily beneath the needle, captured in a slightly elevated three-quarter candid wide shot.",
     "animaCaption": "She perches on a wooden stool at a record-store listening station, lifting one headphone cup while looking down at a vinyl sleeve. A spinning turntable and stacked plastic-wrapped albums line the wooden counter ahead. Handwritten divider tabs, sticker scraps, and coiled cords sit near her feet and on the shelf. Packed record bins fill the aisle to the left, while sunlit blinds stripe band posters on the right. Warm afternoon rays blend with tungsten shelf lamps in a slightly elevated wide candid shot.",
     "camera": "微俯三分之二侧角广角抓拍，前景唱片架形成自然遮挡",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "棚顶射灯温暖琥珀光洒向唱片封套，与角落木架柔和阴影对比",
     "location": "木架林立的午后唱片店试听角",
     "characterId": "ijichi_nijika",

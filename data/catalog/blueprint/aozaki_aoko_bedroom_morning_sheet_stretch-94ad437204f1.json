@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_bedroom_morning_sheet_stretch",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2682,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aozaki_aoko_bedroom_morning_sheet_stretch",
     "characterId": "aozaki_aoko",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "挑高复古的洋馆卧室内尘埃微浮，她半靠在白色枕席间舒展双臂，唇角带着淡淡笑意，目光望向高窗外透入的晨曦。",
     "action": "半倚白色枕褥间轻舒肩膀，侧头安静望着高窗斜射而下的金色光柱",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "挑高天井与厚重天鹅绒帘幕的复古洋馆卧室",
     "timeOfDay": "morning",
     "lighting": "暖金色清晨光束穿透厚重窗帘缝隙，照亮床单褶皱与深色木纹",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_mangekyou_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3486,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "renge_mangekyou_swimsuit_allure",
     "characterId": "renge_mangekyou",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "逢魔时刻的古老海滩上，她静坐在光滑的黑色礁石边缘，指尖轻悬在泛着紫暮光斑的浅水上方，低头凝视水面碎裂的万花筒倒影。",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

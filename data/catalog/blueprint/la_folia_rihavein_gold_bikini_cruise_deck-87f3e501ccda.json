@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_gold_bikini_cruise_deck",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2743,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "la_folia_rihavein_gold_bikini_cruise_deck",
     "characterId": "la_folia_rihavein",
@@ -13,7 +13,7 @@
     "category": "盛夏海滨",
     "description": "午后海风轻拂豪华游轮私人日光甲板，她斜倚在柚木躺椅上轻举高脚冷饮杯，悠然眺望海天一线。",
     "action": "斜倚游轮柚木躺椅上轻举高脚冷饮杯眺望海面",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "豪华游轮私人柚木日光甲板",
     "timeOfDay": "afternoon",
     "lighting": "明媚午后海面反射璀璨阳光，在遮阳伞下与柚木甲板上交织明暗光影",

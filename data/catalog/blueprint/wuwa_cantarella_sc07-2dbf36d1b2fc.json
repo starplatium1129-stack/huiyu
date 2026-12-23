@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc07",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3407,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "侧卧在月光帷幔下的丝绸软枕间单手支颐，望向窗外清辉",
     "adult": false,
@@ -62,7 +62,7 @@
       "refined stillness",
       "soft creases"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "lying",

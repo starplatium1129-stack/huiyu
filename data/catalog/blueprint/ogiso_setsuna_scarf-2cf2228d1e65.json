@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_scarf",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2371,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "ogiso_setsuna_scarf",
     "characterId": "ogiso_setsuna",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She leans casually against a dark metal curb barrier near a winter street tree, gazing sideways toward distant glowing crosswalk signals. A folded wool wrap rests along her forearm beside a sleek bag propped quietly on the rail. Scattered dry leaves, damp asphalt spots, and faded crosswalk paint mark the granite curb near her feet. A bright shopfront glows on the left, leafless branches reach across the right, and blurred car lights streak softly behind. Deep twilight blue meets warm amber street light as brisk wind shifts leaves, framed in a low-angle wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

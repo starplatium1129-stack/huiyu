@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_glacier_hot_cove_swimsuit",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19156,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hiyuki_wuwa_glacier_hot_cove_swimsuit",
     "characterId": "hiyuki_wuwa",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_key_visual",
     "description": "黄昏晚霞把静谧礁石海湾染成珊瑚与浅金，她坐在浅滩光滑礁石上轻拢微湿长发，侧首望向波光粼粼的落日海面。",
     "outfitId": "red_white_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "swimsuit"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_intimate_motorcycle_stargazing",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2023,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "chen_qianyu",
     "outfitId": "trail_windbreaker",
@@ -12,7 +12,7 @@
     "title": "陈千语 · 荒原星空下的机车并肩",
     "category": "私密温存",
     "description": "在塔卫二寂静无垠的高原绝壁边，重型全地形机车的车灯照亮了脚下嶙峋的岩石。千语脱下防风外套披在对方肩上，两人并排坐在宽阔的车座上仰望浩瀚的异星双月。冷冽的夜风被彼此的体温阻隔，千语转过脸，目光中盛满了无声的守护。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "双月悬空的静谧异星高原悬崖",
     "action": "她与身旁同伴并肩靠坐在停稳的哑光黑色机车座椅与岩石边缘，一手轻扶冰冷车把，微转过脸颊，眼神温柔坚定地望向身旁的同伴与满天星河。",
     "timeOfDay": "night",

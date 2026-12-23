@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_mage_library_candle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 123,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fern_mage_library_candle",
     "title": "菲伦 · 烛光书阁的符文抄写",
@@ -68,7 +68,7 @@
       "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "animaCaption": "She sits at a massive oak desk inside a towering classical library, keeping one hand pressed over an open tome while pausing her feather quill mid-stroke. Her calm glance drifts sideways to a steaming teacup resting nearby. Vaulted wooden bookshelves soar into warm shadow overhead, bordered by stacked grimoires and a brass astrolabe on the left. Open parchment pages and faint ink marks ground the lower edge. Warm golden desk illumination balances cool antique shadows in a refined vertical portrait with blurred background.",
     "mossCharacterBox": [
       0.28,

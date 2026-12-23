@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_park_bench_sunset",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1001,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "缩坐在长椅一侧抱膝沉思，黑色吉他包斜靠身旁，视线垂落在落叶满地的步道",
     "camera": "wide golden-hour side framing emphasizing long sunset shadows across the park bench and gravel path",
@@ -49,7 +49,7 @@
       "muted urban greenery",
       "solitary dusk mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "park",
       "park_bench",

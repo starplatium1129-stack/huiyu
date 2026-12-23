@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_winter_bench_pout",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1848,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_miku_winter_bench_pout",
     "characterId": "nakano_miku",
@@ -65,7 +65,7 @@
     ],
     "promptProse": "Inside a quiet neighborhood park during the season's first snowfall, delicate white flakes drift gently past dark bare branches and glowing dusk streetlamps. She sits nestled on a cold wooden park bench lightly dusted with snow, cradling a warm metal tea can tightly in both hands as thin wisps of steam curl upward. With puffed cheeks and a shy sideways glance toward the snowy pathway, her playful pout softens the crisp winter chill. A distant vending machine hums with warm light beyond scattered fallen leaves pinned beneath fresh powder. Muted slate-blue twilight contrasts cleanly with soft amber lamp pools around the peaceful bench.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

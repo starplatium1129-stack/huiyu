@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc01",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3101,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "坐在白色石砌花坛边缘，轻托枝头盛放的红山茶花，偏头低眸静静欣赏花瓣上的晨露",
     "adult": false,
@@ -57,7 +57,7 @@
       "ethereal morning mood",
       "botanical glasshouse"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "standing",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_r18_b6_03",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1470,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在打磨温润的木质长凳上，一手轻扶凳面稳住重心，另一手微掩颊边，偏头循声望向凳脚旁的木地板",
     "adult": false,
@@ -60,7 +60,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",

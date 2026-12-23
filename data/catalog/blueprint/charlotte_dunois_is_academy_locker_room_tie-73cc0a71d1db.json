@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_is_academy_locker_room_tie",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2734,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "charlotte_dunois_is_academy_locker_room_tie",
     "characterId": "charlotte_dunois",
@@ -13,7 +13,7 @@
     "category": "校园高光",
     "description": "IS学园训练场后方安静的更衣室内，夕阳透过百叶窗在更衣柜前拉出条条光影。夏洛特正穿上专属的法式校服，领口系带尚未打好，衬衫微敞露出白皙细腻的肌肤。微汗打湿了她的鬓角，看见进门的身影，平时温柔体贴的少女瞬间手足无措，红着小脸急忙系紧领带，眼中却溢满了心动的小鹿乱撞。",
     "action": "安静坐在木质长凳边缘微偏头理顺鬓角发丝，双颊带浅浅红晕，目光柔和望向斜照的光带",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "百叶窗透光的校园更衣室与长木凳旁",
     "timeOfDay": "afternoon",
     "lighting": "warm amber sunset light filtering through slatted window blinds",

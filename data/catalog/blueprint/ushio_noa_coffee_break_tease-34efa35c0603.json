@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_coffee_break_tease",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2091,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "ushio_noa_coffee_break_tease",
     "characterId": "ushio_noa",
@@ -12,7 +12,7 @@
     "title": "生盐诺亚 · 咖啡馆角落的午后思绪",
     "category": "休闲时光",
     "description": "午后的复古咖啡馆角落洒满暖色斜阳，空气中浮动着咖啡香气。她坐在圆木桌前单手托腮，另一只手用小银勺轻搅杯中拿铁，目光悠然望向窗外街景。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "cozy sunlit vintage cafe corner",
     "action": "坐在阳光复古咖啡桌前单手托腮，另一手用小勺轻搅咖啡并望向窗外",
     "timeOfDay": "afternoon",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vladilena_milize_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3310,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "vladilena_milize_swimsuit_allure",
     "characterId": "vladilena_milize",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "阳光明澈的白色混凝土海港防波堤上，她侧身坐在略带海风微凉的石阶边缘，指尖轻扶身旁白色铁栏杆远眺碧蓝海面上的点点帆影，氛围清爽而优雅。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

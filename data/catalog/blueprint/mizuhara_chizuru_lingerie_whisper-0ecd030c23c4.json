@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mizuhara_chizuru_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3389,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mizuhara_chizuru_lingerie_whisper",
     "characterId": "mizuhara_chizuru",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "黄昏收衣时的相连公寓阳台被夕阳染上橙金暖晕，她轻倚在隔断护栏边，单手拢起乌黑长发指尖轻拈发夹，转头望向隔壁阳台，神色真挚动人。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

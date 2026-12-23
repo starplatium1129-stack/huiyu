@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_cruise_suite_bed_proactive_kiss",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2199,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "la_folia_cruise_suite_bed_proactive_kiss",
     "characterId": "la_folia_rihavein",
@@ -12,7 +12,7 @@
     "title": "邮轮套房的星海浅酌",
     "category": "私密温存",
     "description": "深夜远洋邮轮套房落地窗畔，海面星光微闪，她侧坐在矮桌旁的绒面长椅上望向窗外漆黑海平线，轻扶高脚酒杯边缘。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰星空夜海的豪华远洋邮轮海景大套房",
     "action": "侧坐在窗畔软垫长椅上，视线转向窗外远海灯光，指尖轻触水晶酒杯底座",
     "timeOfDay": "night",

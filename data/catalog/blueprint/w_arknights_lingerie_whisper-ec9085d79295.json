@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3134,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "w_arknights_lingerie_whisper",
     "characterId": "w_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "荒原废墟掩体内灯火昏暗，她反坐在军用木箱上，双臂搭在膝头，饶有兴致地低头把玩引信组件。",
     "outfitId": "hazard_rivet_cutout_bralette",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

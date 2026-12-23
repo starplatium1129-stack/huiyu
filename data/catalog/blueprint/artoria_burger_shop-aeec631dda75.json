@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_burger_shop",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 141,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "artoria_burger_shop",
     "title": "阿尔托莉雅 · 靠窗卡座的双层汉堡",
@@ -67,7 +67,7 @@
     "negativeTokens": [
       "readable lettering"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "casual",

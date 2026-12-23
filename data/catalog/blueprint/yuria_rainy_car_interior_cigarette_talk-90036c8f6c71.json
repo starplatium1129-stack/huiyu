@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuria_rainy_car_interior_cigarette_talk",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1202,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yuria_rainy_car_interior_cigarette_talk",
     "title": "春寺由梨亚 · 雨夜防波堤车厢的静默靠歇",
@@ -68,7 +68,7 @@
       "cigarette",
       "glasses worn"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "nsfwTokens": [],
     "nsfwProse": "",
     "animaCaption": "Reclining slightly in a parked car driver seat, she gazes away through rain-beaded glass while resting one hand on the wheel and softly easing the bridge of her nose. A folded map, travel mug, and dark glass tray rest on the center console. Receipt slips, a parking token, and windshield condensation add lived-in realism. Wet side glass glows amber left, dashboard gauges shine blue right, and distant harbor lights blur outside. Warm streetlights contrast deep night shadows as raindrops trickle past a low passenger-side candid view.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_coronation",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 988,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "安静跪坐于铺着深红绒毯的石阶礼台前，双手轻拢膝上微仰起脸庞，目光柔和望向彩色玻璃窗投射的金色光柱。",
     "camera": "竖屏庄严侧景，彩窗暖金光柱穿透微尘与冷灰石柱对比鲜明，浅景深虚化幽深长廊。",
@@ -53,7 +53,7 @@
       "morning",
       "quiet"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "coronation",
       "crown",

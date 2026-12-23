@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_daily_used_guidebook",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1981,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "inaba_meguru_daily_used_guidebook",
     "title": "因幡巡 · 旧书架上的隐藏关卡",
@@ -44,7 +44,7 @@
     "promptProse": "Sitting on a low wooden stool and leaning slightly forward, she cradles the worn spine of an open vintage strategy guidebook in both palms, eyes lowered off-camera in absorbed focus over its folded map pages. Above her, tall wooden aisle shelving recedes upward beneath a warm hanging globe lamp illuminating quiet ceiling rafters. To the left and right, densely packed rows of secondhand paperbacks and stacked hardcover volumes soften into cozy tunnel depth. Below her, worn linoleum aisle flooring sits beneath a neat kraft-paper shopping bag resting flat beside her stool leg. Warm golden overhead store lighting contrasts delicately with cool shadowed shelf corners in a vertical candid angle with shallow depth of field.",
     "animaCaption": "Framed vertically down a narrow aisle, she sits on a low wooden stool leaning forward, steadying an open secondhand guidebook in both hands while reading its folded map intently. Overhead, tall wooden shelves rise beneath a warm glowing globe lamp. Colorful secondhand book spines line both sides above worn aisle flooring and a resting paper bag below. Warm amber shop light meets cool recessed shadows under shallow depth of field. Rich blurred paper rows and gentle ambient grain reinforce the nostalgic quiet bookstore corner.",
     "camera": "竖构图略高微仰抓拍通道纵深，两侧夹带密集书脊书架，上方收进暖黄吊灯与梁架",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "lighting": "高处天窗与暖色荧光灯混合照明，在窄窄的书架通道内形成柔和纸张反光与深邃角落阴影",
     "location": "旧书店靠里的游戏与漫画书架通道",
     "characterId": "inaba_meguru",

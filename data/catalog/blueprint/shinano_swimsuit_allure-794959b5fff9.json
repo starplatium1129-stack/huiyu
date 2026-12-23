@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3444,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shinano_swimsuit_allure",
     "characterId": "shinano",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜半潮平，海月清辉。信浓身着月华幽夜薄纱和风裹体连身泳装，侧卧在微浸潮水的海礁上。九条华美的狐尾在泛着微光的波纹中舒展，她似醒非醒地抬起眼睫，低声呢喃着关于梦境与重逢的絮语，幽邃而温柔。",
     "outfitId": "indigo_starlight_wrap_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

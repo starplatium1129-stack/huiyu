@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_r18_silk_slip_night",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 769,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "administrator_arknights_r18_silk_slip_night",
     "characterId": "administrator_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "夜晚",
     "camera": "竖构图微侧俯拍，串连弧形木质天花板、舷窗夜色与床畔器皿层次",
     "outfitId": "silk_nightgown",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "bed",

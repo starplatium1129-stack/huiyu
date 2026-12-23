@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_futon_oversized_shirt_morning_daze",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2343,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ao_futon_oversized_shirt_morning_daze",
     "characterId": "sorakado_ao",
@@ -12,7 +12,7 @@
     "title": "空门苍 · 清晨榻榻米被窝的慵懒初醒",
     "category": "私密温存",
     "description": "山间清晨空气通透，她趴卧在蓝白相间的柔软被褥上轻眨睡眼，目光漫无目的地停留在榻榻米边缘跳动的光影上。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阳光通透的山间榻榻米卧室",
     "action": "俯卧在微乱的蓝白被褥上轻撑下巴，睡眼惺忪地望着纸门外明亮的绿意光斑",
     "timeOfDay": "morning",

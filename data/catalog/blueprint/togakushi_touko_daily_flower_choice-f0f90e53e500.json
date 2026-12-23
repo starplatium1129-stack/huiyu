@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_daily_flower_choice",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1984,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "togakushi_touko_daily_flower_choice",
     "title": "户隐憧子 · 花店门口的两枝花",
@@ -41,7 +41,7 @@
     "promptProse": "She bends slightly forward over galvanized metal buckets outside a neighborhood corner florist, looking down softly with a calm smile as she brings a pale purple lisianthus stem close to inspect its delicate petals. Several crowded buckets brimming with crisp white carnations, baby's breath, and eucalyptus sprigs sit neatly across the tiered wooden stand directly beside her. Drops of fresh mist bead on the dark metal rims, a small chalkboard price sign leans slightly crooked, and a dark green plastic watering can rests on the wet paving stones near her feet. The florist shop's bright glass doorway and hanging dried wreaths frame the left side, while sunlit sidewalk trees and a quiet residential street fade gently on the right. Warm afternoon sunlight contrasts nicely with cool green awning shade as drifting pollen gleams in an elevated three-quarter candid wide shot.",
     "animaCaption": "She bends forward beside metal flower buckets outside a corner florist, looking down gently while inspecting a pale purple lisianthus stem. Buckets packed with white carnations, eucalyptus, and delicate blooms line the tiered wooden display stand around her. Water droplets along metal rims, a slightly tilted chalkboard price tag, and a green watering can on damp pavers near her feet enrich the scene. The florist's glass doorway and hanging wreaths occupy the left side, while sunlit street trees stretch calmly along the right. Warm afternoon sunlight meets soft awning shade in a slightly elevated three-quarter candid wide shot with gentle depth of field.",
     "camera": "略高机位四分之三广角抓拍，将花架层次与安静街景自然带入，横图构图",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "明媚下午斜阳穿过绿荫篷顶洒在湿润花瓣与锌铁花桶上",
     "location": "下午光影清朗的社区街角花店门前陈列区",
     "characterId": "togakushi_touko",

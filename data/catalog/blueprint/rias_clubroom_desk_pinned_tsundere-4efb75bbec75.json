@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rias_clubroom_desk_pinned_tsundere",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1277,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rias_clubroom_desk_pinned_tsundere",
     "title": "莉雅丝 · 部长室桌沿的暮色微醺",
@@ -62,7 +62,7 @@
       "cinematic lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "official_kuoh_uniform",
     "coverageTags": [
       "gap_moe",

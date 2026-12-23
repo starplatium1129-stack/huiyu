@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_bedroom_tearful_passionate_surrender",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2259,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ayase_bedroom_tearful_passionate_surrender",
     "characterId": "ayase_aragaki",
@@ -12,7 +12,7 @@
     "title": "新垣绫濑 · 深夜床畔的轻声祈愿",
     "category": "私密温存",
     "description": "安静整洁的淡雅卧室里，台灯在夜色中洒下温柔的暖晕。她端坐在单人床沿，双手交扣轻放在膝前，眼眸微湿带着淡淡的动容，视线低垂落在枕畔折起的书签与淡紫花束上。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "淡雅纯白与柔和粉调装饰的整洁卧室床沿",
     "action": "端坐在单人床边双手交扣，低垂泛着微光的眼眸望向枕畔小花",
     "timeOfDay": "night",

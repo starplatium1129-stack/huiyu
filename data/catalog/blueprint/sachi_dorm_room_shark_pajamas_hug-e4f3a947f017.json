@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sachi_dorm_room_shark_pajamas_hug",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1188,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sachi_dorm_room_shark_pajamas_hug",
     "title": "小岭幸 · 睡前卧房的抱枕依恋",
@@ -65,7 +65,7 @@
       "quiet"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "animaCaption": "She sits happily on a soft bedroom rug hugging a giant plush shark, resting her chin along its back while looking gently toward a glowing bedside lamp. Overhead, the cream dorm wall warms softly under muted amber light. Below, soft plush fabric meets a glowing frosted glass table lamp resting on a low wooden corner table. Cozy golden lamplight balances gentle evening shadows in a low vertical candid angle with shallow depth of field. Soft textures around the carpet and plush pillow reinforce the peaceful comfort of bedtime.",
     "mossCharacterBox": [
       0.18,

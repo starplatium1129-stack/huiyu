@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_intimate_art_room_pencil_gaze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2033,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "school_blazer",
@@ -12,7 +12,7 @@
     "title": "英梨梨 · 夕阳画室里轻咬铅笔的回眸",
     "category": "私密温存",
     "description": "放学后的美术活动室内，晚霞如火般穿透落地窗洒满画架。英梨梨嘴里轻轻咬着2B绘图铅笔的末端，金色的双马尾在夕照下泛着璀璨的金辉。当听到脚步声回过头来，看到少年的瞬间，少女标志性的小虎牙若隐若现，整张脸腾地红透，结结巴巴地呵斥对方不许偷看画布。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "金红夕照倾洒的静谧美术画室窗前",
     "action": "伏在绘满草图的木桌前轻咬木质铅笔末端，听闻动静仓促偏头护住画纸",
     "timeOfDay": "sunset",

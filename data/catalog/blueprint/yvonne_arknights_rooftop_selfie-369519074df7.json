@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_rooftop_selfie",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 735,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "倚靠在金属护栏旁举着手机查看屏幕，神情轻松带笑。",
     "camera": "略微仰拍的三分之二广角，通透景深",
@@ -50,7 +50,7 @@
       "low-angle wide shot",
       "three-quarter view"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "rooftop",
       "selfie",

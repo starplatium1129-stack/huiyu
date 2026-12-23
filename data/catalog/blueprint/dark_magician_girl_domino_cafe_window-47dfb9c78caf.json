@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_domino_cafe_window",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19107,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "dark_magician_girl_domino_cafe_window",
     "characterId": "dark_magician_girl",
@@ -22,7 +22,7 @@
     "animaStyleHint": "kyotoani_style",
     "description": "雨后傍晚的街角复古木质咖啡馆里，细雨在玻璃上凝出微雾。她坐在靠窗卡座中，手持甜点叉品尝草莓可丽饼，偏头望向窗外亮起灯火的湿润街道。",
     "outfitId": "modern_tokyo_casual",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

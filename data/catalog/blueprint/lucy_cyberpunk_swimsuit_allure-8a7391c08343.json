@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lucy_cyberpunk_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3195,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "lucy_cyberpunk_swimsuit_allure",
     "characterId": "lucy_cyberpunk",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "摩天楼顶的海风裹挟着高空的寒意与喧嚣残响。露西坐在透明泳池边缘，彩色短发随风轻舞，幻彩质感的泳装在霓虹映照下闪烁着冷冽流光。她双腿浸在恒温池水里，仰头凝视着虚无夜空中的巨幅月球全息图，低语声淹没在风中——「在这个城市里，只有这里能稍微离月亮更近一点。别出声……就坐下陪我看一会儿吧。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

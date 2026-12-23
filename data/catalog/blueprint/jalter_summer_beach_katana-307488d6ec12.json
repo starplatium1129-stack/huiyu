@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jalter_summer_beach_katana",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 171,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "jalter_summer_beach_katana",
     "characterId": "jeanne_alter",
@@ -67,7 +67,7 @@
     "lighting": "低垂烈日将海面染成熔金与赤铜色，湿润沙滩映出紫罗兰色晚霞反光。",
     "camera": "略低角度斜侧构图，借由浅浪与漂流木线条引导视线。",
     "mood": "凛然中透出难得的松弛，海风咸湿而热烈。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakaki_yumiko_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3374,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sakaki_yumiko_lingerie_whisper",
     "characterId": "sakaki_yumiko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "午夜安静的学园套房内，她优雅地斜靠在高背深色皮椅中，指尖轻转动着合拢的金属裁纸刀，微垂目光望向腿旁茶几上翻开的小说。",
     "outfitId": "violet_velvet_chemise",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

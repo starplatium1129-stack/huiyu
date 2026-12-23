@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_nerv_corridor_strut",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1026,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "倚靠在厨房木质料理台边缘的吧台凳上，双手将包好的漆木便当盒轻轻推向桌对面，脸颊微红偏头避开视线。",
     "camera": "natural eye-level diagonal framing across the sunlit breakfast counter",
@@ -48,7 +48,7 @@
       "clean interior",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "kitchen",
       "apron",

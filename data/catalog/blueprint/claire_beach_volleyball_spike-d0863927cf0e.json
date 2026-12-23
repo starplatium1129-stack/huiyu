@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_beach_volleyball_spike",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2525,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "claire_beach_volleyball_spike",
     "characterId": "claire_kagenou",
@@ -12,7 +12,7 @@
     "title": "烈日沙滩球网前的轻憩",
     "category": "魔剑英姿",
     "description": "午后灿烂阳光下的海边沙滩排球场旁，她斜倚在木质球网立柱旁，单手轻托排球，侧首望向海浪拍岸的沙滩。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光明媚的海边沙滩排球场",
     "action": "斜倚在球网木柱旁微屈膝歇息，低头轻拍怀中蓝白排球。",
     "timeOfDay": "afternoon",

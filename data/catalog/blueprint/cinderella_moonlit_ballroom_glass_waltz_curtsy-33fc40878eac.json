@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_moonlit_ballroom_glass_waltz_curtsy",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1814,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cinderella_moonlit_ballroom_glass_waltz_curtsy",
     "title": "灰姑娘 · 月影舞池的优雅行礼",
@@ -19,7 +19,7 @@
     "lighting": "柔和中性主光照亮人物面部，冷蓝月光与晶体光保留在背景",
     "camera": "宽幅横向华美夜景，人物居于画面左侧，右侧铺展镜面般的大理石舞池、水晶吊灯与高耸拱柱，浅景深瑰丽空灵。，电影景深",
     "mood": "高贵典雅",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "formal_dress",
       "character_featured"

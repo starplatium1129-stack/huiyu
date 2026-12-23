@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_rainy_alley_hug_confession",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2306,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frenda_rainy_alley_hug_confession",
     "characterId": "frenda_seivelun",
@@ -12,7 +12,7 @@
     "title": "芙兰达 · 雨天屋檐下的倚栏小憩",
     "category": "现代日常",
     "description": "夕照与暴雨交织的窄巷屋檐下，她轻吐一口气侧倚在微湿木柱边，低头看向脚边收起的彩色雨伞与积水倒影，雨滴沿铁皮檐角连成水帘。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "狭窄店铺屋檐下的雨天黄昏都市小巷",
     "action": "肩背倚靠在木质店柱旁微微前倾，双手轻收指尖雨水，目光垂向屋檐外碎裂的水洼",
     "timeOfDay": "sunset",

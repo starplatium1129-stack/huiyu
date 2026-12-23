@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_casino_bunny_vip_toast",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2168,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "viper_casino_bunny_vip_toast",
     "characterId": "viper_nikke",
@@ -12,7 +12,7 @@
     "title": "毒蛇 · 豪奢贵宾厅的微醺调侃",
     "category": "浪漫约会",
     "description": "仅有两人包场的贵宾博彩沙龙内，身着黑漆皮兔女郎连体衣的毒蛇轻靠在轮盘桌沿。她单手支着下巴，微偏粉色卷发，朝着专属的你俏皮地吹出一个飞吻。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "吊灯璀璨的私人贵宾沙龙轮盘桌畔",
     "action": "斜倚绿色呢绒轮盘桌沿单手托腮，唇角微勾望向对面摇曳的烛光酒杯",
     "timeOfDay": "night",

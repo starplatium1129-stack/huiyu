@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_starry_fireworks_handhold",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1867,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "firefly_starry_fireworks_handhold",
     "characterId": "firefly_hsr",
@@ -63,7 +63,7 @@
     ],
     "promptProse": "She sits peacefully on the lookout bench edge, clasping both hands warmly near her lap while tilting her head upward off-frame toward glittering night bursts with a radiant tender smile. High overhead, brilliant golden fireworks bloom expansively across a velvety midnight-indigo sky speckled with sharp tiny stars. Along the right border, an ornate brass railing post gleams brightly with warm falling sparks above a soft round glowing lantern globe. Beneath her, smooth wooden lookout planks gather delicate amber pools mixed quietly with cool sapphire night shadows. Dazzling golden firework radiance explodes gracefully against deep icy indigo air, captured in vertical candid framing with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "iconic"
     ],

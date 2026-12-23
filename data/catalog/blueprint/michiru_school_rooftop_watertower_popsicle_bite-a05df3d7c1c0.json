@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_school_rooftop_watertower_popsicle_bite",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2625,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "michiru_school_rooftop_watertower_popsicle_bite",
     "title": "冰堂美智留 · 天台水箱阴凉下的冰棒时刻",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She rests on a low concrete wall shaded beneath a school rooftop tower, lifting a dripping popsicle gently while gazing off at distant cumulus clouds. High above, the cylindrical water tank sits atop rusted steel girders against deep blue summer sky. Chain-link wire fencing borders both edges of the narrow sunlit deck. Cracked concrete slabs and sharp blue shadows stretch below in a breezy vertical shot. Bright summer sunlight contrasts crisp diagonal cyan shade along the deck in a breezy vertical candid framing with natural shallow depth of field.",
     "characterId": "hyoudou_michiru",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

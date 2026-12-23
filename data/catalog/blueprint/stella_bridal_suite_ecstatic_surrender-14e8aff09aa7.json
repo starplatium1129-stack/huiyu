@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_bridal_suite_ecstatic_surrender",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2189,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "stella_bridal_suite_ecstatic_surrender",
     "characterId": "stella_vermillion",
@@ -12,7 +12,7 @@
     "title": "史黛拉 · 烛光蜜月的柔情静夜",
     "category": "私密温存",
     "description": "柔和烛光摇曳的豪华蜜月主卧内，她侧坐在铺满洁白床单的大床边沿，微垂眼帘凝视床头玻璃杯中折射的暖金烛焰，长发柔顺披落肩畔。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "烛光摇曳的豪华蜜月主卧套房，洁白床品与柔纱",
     "action": "侧坐在洁白软床边沿，指尖轻理枕边发丝，低眸望向床头暖金烛焰",
     "timeOfDay": "night",

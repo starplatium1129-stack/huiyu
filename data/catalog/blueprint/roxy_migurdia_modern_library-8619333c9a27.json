@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_modern_library",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 457,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "坐在靠窗阅览桌旁的木椅上，双臂环稳一叠厚重的参考书籍轻轻码放整齐，微低头仔细核对书脊标签",
     "animaStyleHint": "soft_daily_illustration",
@@ -57,7 +57,7 @@
       "photo background",
       "1girl"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "modern_library",
       "supported_textbook_stack",

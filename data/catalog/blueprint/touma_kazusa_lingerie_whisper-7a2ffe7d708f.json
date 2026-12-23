@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3491,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "touma_kazusa_lingerie_whisper",
     "characterId": "touma_kazusa",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜大雪纷飞的隔音音乐练习室里，她坐在漆面泛冷光的三角钢琴前，一手轻压黑白琴键，一手微抵额角，目光落向窗外无声大雪。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

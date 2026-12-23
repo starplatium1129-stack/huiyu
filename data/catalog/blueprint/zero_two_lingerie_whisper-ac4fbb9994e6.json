@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zero_two_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3336,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zero_two_lingerie_whisper",
     "characterId": "zero_two",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "绘满鲜艳绘本涂鸦的夜间宿舍单间里，她随意坐在床头栏杆横木上，指尖轻转吃到一半的棒棒糖，偏头凝望满墙缤纷涂鸦。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

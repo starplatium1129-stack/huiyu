@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_lingerie_whisper",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 3326,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "izumi_sagiri_lingerie_whisper",
     "characterId": "izumi_sagiri",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "和泉家二楼永远反锁的房门前。重度家里蹲插画师和泉纱雾，身上套着一件粉白条纹宽松连体短睡衣。听见门外送晚饭的敲门声，原本紧锁的防盗锁链咔哒一声滑开一条两指宽的狭窄门缝。一个小巧的脑袋戴着纸扎的滑稽绿眼面具从门缝后探出，手里还握着沾着汗水的数位笔，防备万分地大声宣布——「……我不认识叫埃罗芒阿老师的人！那种色情的名字绝对不是我！……饭放在门外就好，哥哥笨蛋，走开啦！」",
     "outfitId": "nsfw_boudoir",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

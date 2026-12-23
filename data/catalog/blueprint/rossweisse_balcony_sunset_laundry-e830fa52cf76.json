@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_balcony_sunset_laundry",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2228,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rossweisse_balcony_sunset_laundry",
     "characterId": "rossweisse",
@@ -12,7 +12,7 @@
     "title": "罗丝薇瑟 · 暮色阳台的晾衣小憩",
     "category": "现代日常",
     "description": "夕阳金红染透都市天际线，她俯身在阳台晾衣篮旁用木夹固定被晚风吹动的白床单。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰晚霞天际线的高层公寓阳台",
     "action": "俯身在阳台晾衣篮旁用木夹固定飘动的白床单",
     "timeOfDay": "sunset",

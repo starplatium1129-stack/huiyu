@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ichinose_honami_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3390,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ichinose_honami_lingerie_whisper",
     "characterId": "ichinose_honami",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "高度育成高中宿舍熄灯前的温存。B班的领袖一之濑帆波刚刚结束了帮班级同学辅导功课的忙碌时光，换上一套香槟淡粉色的罗纹莫代尔柔软分体睡衣。她将双腿抱在单人布艺沙发的扶手前，粉金色的发丝随性垂在胸口。看着心事重重的绫小路（或你），她温柔地递上一杯刚泡好的花草茶，蓝粉色的双眸盛满了全然的接纳与包容——「绫小路君……不管遇到了什么困难，都不用一个人默默承受哦。帆波会一直在这里听你倾诉……只要能让你稍微轻松一点，我随时都在。」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

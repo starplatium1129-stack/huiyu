@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_sfw_b6_01",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1583,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tatsumaki_sfw_b6_01",
     "title": "战栗的龙卷 · 会议室高背椅的静谧俯瞰",
@@ -63,7 +63,7 @@
       "detailed background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

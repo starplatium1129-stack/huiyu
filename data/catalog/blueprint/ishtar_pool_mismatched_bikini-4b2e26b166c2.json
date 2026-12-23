@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_pool_mismatched_bikini",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 256,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ishtar_pool_mismatched_bikini",
     "title": "池畔躺椅的骄傲裁定",
@@ -58,7 +58,7 @@
       "luxury summer"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "anime_slice_of_life",

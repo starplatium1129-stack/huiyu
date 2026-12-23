@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_london_cathedral_rainy_steps_compassion",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2613,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kanzaki_london_cathedral_rainy_steps_compassion",
     "title": "神裂火织 · 大教堂雨阶的静默驻足",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She sits huddled quietly against a wet stone railing with knees tucked close, keeping a sheathed blade rested firmly beside her while gazing thoughtfully downward at streaking rainwater. Overhead, monumental gothic stone arches darken beneath heavy night rain. Slick carved balustrades frame the left edge, a glowing misty streetlamp lingers softly on the right, and flooded marble steps reflect amber ripples below. Chilly slate-blue storm tones contrast tenderly with sparse golden lamp glow in a moody vertical portrait with shallow depth of field.",
     "characterId": "kanzaki_kaori",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [
       "underexposed",
       "silhouette"

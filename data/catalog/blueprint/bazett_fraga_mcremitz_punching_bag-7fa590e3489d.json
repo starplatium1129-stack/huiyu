@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_punching_bag",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2401,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_punching_bag",
     "characterId": "bazett_fraga_mcremitz",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She sits on a worn timber bench, looking down at her hands beside a heavy leather bag. A steel timer, water bottle, and chalk bowl rest on the rubber mat ahead. Nearby clutter includes a coiled jump rope, folded linen cloth, and adhesive tape rolls. Mirrors line the left wall, iron weights fill the right, and clerestory windows glow behind. Diagonal morning light illuminates drifting chalk dust, captured in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

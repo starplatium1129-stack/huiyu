@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikan_r18_living_room_sofa_sensual_embrace",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1927,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mikan_r18_living_room_sofa_sensual_embrace",
     "characterId": "yuuki_mikan",
@@ -18,7 +18,7 @@
     "timeOfDay": "黄昏",
     "camera": "warm intimate living-room framing across amber sunset rays and soft fabric textures",
     "outfitId": "casual_home_apron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "living_room",
       "sofa",

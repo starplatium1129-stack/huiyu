@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_kitchen_cooking",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1764,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "si_arknights_kitchen_cooking",
     "characterId": "si_arknights",
@@ -18,7 +18,7 @@
     "mood": "烟火气息浓厚的治愈日常",
     "description": "基地开放式厨房飘着暖香，她俯身灶台前低头轻吹木勺上的滚烫浓汤试味。",
     "outfitId": "sfw_silk_apron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

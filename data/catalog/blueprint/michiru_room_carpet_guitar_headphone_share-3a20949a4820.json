@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_room_carpet_guitar_headphone_share",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2316,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "michiru_room_carpet_guitar_headphone_share",
     "characterId": "hyoudou_michiru",
@@ -12,7 +12,7 @@
     "title": "冰堂美智留 · 地毯上的吉他与耳机",
     "category": "现代日常",
     "description": "夜晚温暖的卧房绒毯上，她抱起电吉他低头轻拨琴弦，一旁放着头戴式耳机与小型音箱，昏黄台灯洒满房间。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "铺有厚地毯与吉他音箱的温馨卧房地板",
     "action": "盘腿坐于地毯上怀抱电吉他轻拨琴弦，侧头望向乐谱与耳机。",
     "timeOfDay": "night",

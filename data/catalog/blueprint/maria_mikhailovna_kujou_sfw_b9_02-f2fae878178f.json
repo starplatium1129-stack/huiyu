@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_sfw_b9_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 791,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "舒适坐在编织藤椅中，双手平稳合拢夹着落花的笔记，微仰脸庞静望阳光中的花枝",
     "adult": false,
@@ -52,7 +52,7 @@
       "serene botanical mood",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "greenhouse",

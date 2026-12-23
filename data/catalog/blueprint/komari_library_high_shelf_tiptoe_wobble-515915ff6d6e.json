@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_library_high_shelf_tiptoe_wobble",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2601,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "komari_library_high_shelf_tiptoe_wobble",
     "title": "小鞠知花 · 图书馆高架的仰望寻书",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "Kneeling cautiously on a low wooden library step stool, she reaches toward a thick clothbound novel while looking up intently at its spine. Polished oak bookshelves packed with numbered books tower beside the narrow aisle. A brass bookend, protruding paper slips, and an open notebook sit on a nearby rolling cart. Clerestory windows cast shafts of afternoon light on the left, while the aisle recedes past green desk lamps on the right. Warm sunbeams illuminate drifting dust motes against deep wood shadows, framed in a low-angle candid wide shot.",
     "characterId": "komari_chika",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

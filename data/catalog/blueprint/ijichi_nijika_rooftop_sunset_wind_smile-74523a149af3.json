@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_rooftop_sunset_wind_smile",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2637,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ijichi_nijika_rooftop_sunset_wind_smile",
     "characterId": "ijichi_nijika",
@@ -12,7 +12,7 @@
     "title": "伊地知虹夏 · 天台夕阳下的吉他包小憩",
     "category": "私享时刻",
     "description": "金色黄昏的工业城市天台边，晚风吹动发梢，她倚靠在铁丝网护栏旁单手扶住乐器包，侧首望向橙红沉落的夕阳。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "industrial city rooftop with chain-link fence at golden hour",
     "action": "倚靠在黄昏天台铁丝网护栏旁，单手扶着乐器包肩带望向橙红夕阳",
     "timeOfDay": "sunset",

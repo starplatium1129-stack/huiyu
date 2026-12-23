@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_r18_rooftop_moon",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 399,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "侧身轻坐在临窗低矮软皮沙发沿，一手轻扶扶手，另一手指尖轻碰冰凉玻璃杯沿，目光偏望窗外灯火与明月",
     "adult": false,
@@ -57,7 +57,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "observation_lounge",

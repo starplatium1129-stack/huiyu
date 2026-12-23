@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lucy_deep_dive_tub_cyberspace_interface",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1099,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "半卧于漂浮冰块的金属深潜舱冷水中，纤细光纤线缆自颈后延伸接通终端，双眸微微阖启泛着流转金色数据微芒",
     "camera": "sleek high-angle cyberpunk interior framing surrounding monitors and rising chill vapor",
@@ -50,7 +50,7 @@
       "slick surfaces",
       "calm virtual dive"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "bathtub",
       "ice_water",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_event",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2431,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_event",
     "characterId": "mitsukasa_ayase",
@@ -52,7 +52,7 @@
       "photo background"
     ],
     "animaCaption": "She sits quietly along a simple hallway bench leaning her shoulder lightly against the clean plaster wall of a deserted evening corridor. Holding a small lanyard name badge loosely between her fingers, she lets her polite smile fade into serene relief. Her contemplative eyes gaze off-camera down the long gleaming floor stretching toward cool twilight glass doors. Warm recessed ceiling lights carve subtle golden pools along the symmetrical empty hallway behind her. An eye-level three-quarter view captures quiet decompression and cinematic architectural calm.",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

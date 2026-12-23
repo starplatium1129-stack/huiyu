@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_mist_form_aftereffect",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2834,
   "createdAt": "2026-10-31T04:39:58.773044+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "eta_shadow_r18_mist_form_aftereffect",
     "characterId": "eta_shadow",
@@ -12,7 +12,7 @@
     "title": "埃塔 · 雾化实验后的安静记录",
     "category": "研究秘辛",
     "description": "阴影庭园地下实验室深夜灯影里，她歪坐在矮石凳上伏案低头，一手捏着记录板，一手端详玻璃瓶中缓慢沉降的半透明薄雾。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阴影庭园地下石砌实验室与雾化反应台",
     "action": "坐在石凳上微微前倾，低头对照玻璃瓶里的薄雾记录实验数据，神情困倦而专注",
     "timeOfDay": "深夜",

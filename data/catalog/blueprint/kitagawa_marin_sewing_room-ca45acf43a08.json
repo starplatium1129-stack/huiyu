@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_sewing_room",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 494,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在宽大原木工作台旁的圆凳上微微前倾，双手轻按桌面上展开的纸样卷轴，脸颊微扬望向斜射窗光浅笑。",
     "camera": "宽幅侧景温暖构图，阳光穿透木格窗映出温润木纹，与室内冷灰墙角对比，浅景深虚化。",
@@ -53,7 +53,7 @@
       "calm craft",
       "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "tatami_room",
       "sewing_room",

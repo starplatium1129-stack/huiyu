@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_r18_coronation_night",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 999,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "斜倚在白石廊柱边，一手轻抚放在石栏上的金色小王冠，侧首安静望向廊外辽阔云空。",
     "adult": false,
@@ -56,7 +56,7 @@
       "daytime",
       "open air"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "palace",

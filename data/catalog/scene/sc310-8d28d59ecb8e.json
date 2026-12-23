@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc310",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 89,
   "createdAt": "2026-11-28T01:52:58.432894400+00:00",
-  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc310",
     "title": "特工三幕：潜入·暗号·撤离",
@@ -23,7 +23,7 @@
     "lighting": "暗红酒廊暖光 → 百叶窗冷青条纹 → 霓虹雨夜车灯",
     "camera": "MOSS 电影三联画动作分镜",
     "emotion": "冷艳锐利",
-    "recommendedSize": "1280×768",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "compositionIntent": "triptych",
     "prompt": "1girl, solo, triptych, split screen, three panels, spy noir cinema, wine-red backless velvet evening gown in amber jazz lounge, matte-black belted trench coat parting cyan venetian blinds in dark safehouse, half-unzipped black cropped leather jacket in rainy neon car backseat, dramatic lighting",

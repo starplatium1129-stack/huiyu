@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_hallway_accidental_trip",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1764,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "haruna_hallway_accidental_trip",
     "title": "西连寺春菜 · 转角失衡的慌忙跌坐",
@@ -17,7 +17,7 @@
     "location": "彩南高校教学楼二楼木地板转角",
     "mood": "慌乱羞涩",
     "timeOfDay": "下午",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "school_hallway",
       "stairs",

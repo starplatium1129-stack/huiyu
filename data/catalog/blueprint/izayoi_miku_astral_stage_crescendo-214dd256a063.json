@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izayoi_miku_astral_stage_crescendo",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2755,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "izayoi_miku_astral_stage_crescendo",
     "characterId": "izayoi_miku",
@@ -12,7 +12,7 @@
     "title": "诱宵美九 · 极光舞台上的星辉独唱",
     "category": "Date A Live",
     "description": "万众瞩目的万人穹顶舞台，美九展开光辉璀璨的神威灵装·九番，巨大灵光键盘在虚空环绕，歌姬高亢咏唱震撼全场。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "未来科幻穹顶演唱会主舞台",
     "action": "屈膝轻坐在舞台中央发光台阶上，一手稳握华丽立麦架，另一手轻抚空气中浮动的全息音符",
     "timeOfDay": "夜晚",

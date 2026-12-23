@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "albedo_late_night_throne_tea_cuddle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1300,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "albedo_late_night_throne_tea_cuddle",
     "title": "雅儿贝德 · 王座深夜的伴茶温存",
@@ -63,7 +63,7 @@
       "solo"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "official_white_dress",
     "coverageTags": [
       "healing",

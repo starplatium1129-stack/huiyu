@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_workshop_lecture",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2824,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "eta_shadow_workshop_lecture",
     "characterId": "eta_shadow",
@@ -12,7 +12,7 @@
     "title": "埃塔 · 技术讲座的备课时间",
     "category": "建筑天才",
     "description": "庭园讲堂还没有开门，埃塔独自站在黑板前写下史莱姆材料的公式。写到第三行，她打了个哈欠，用粉笔在旁边补上一条容易忘记的注释。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "布满公式黑板与空桌椅的安静讲堂",
     "action": "坐在讲台高凳边微微仰头打着轻哈欠，粉笔仍捏在指间，身后黑板写满工整推演公式",
     "timeOfDay": "day",

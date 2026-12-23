@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_shadow_tactical_holo_sandbox_briefing",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2537,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "beta_shadow_tactical_holo_sandbox_briefing",
     "title": "贝塔 · 签售会幕后的专属签名私语",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "Seated at a warm illuminated vanity desk inside a cozy backstage room, she hovers a white feather quill poised thoughtfully above an open hardbound book. Warm golden mirror bulbs bathe her pale silver hair, pointed elf ears, and gently blushing cheeks in intimate glowing light. Her bright eyes steal a shy playful glance sideways toward the open edge of the room. Lush floral bouquets and crystal inkwells crowd the wooden tabletop beside neat stacks of fresh signed volumes. Over-the-shoulder three-quarter framing captures sweet hushed backstage charm.",
     "characterId": "beta_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

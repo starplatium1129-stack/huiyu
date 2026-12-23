@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_snowy_mountain_ridge_solitary_stride",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1170,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kazuki_snowy_mountain_ridge_solitary_stride",
     "title": "风见一姬 · 朔风飞雪中的傲雪回望",
@@ -61,7 +61,7 @@
       "crisp frost texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She crouches beside an ice-crusted rock on a steep snowy ridge, bracing one hand and looking sideways across a storm-filled gorge. Steel trekking poles, a canvas rucksack, and blue glacier ice rest nearby. Loose slate shards and thick rime frost encrust the rocks. Jagged peaks rise on the left while swirling blizzard clouds engulf the right valley. Cold silver skylight cuts starkly through icy blue mist as powdery spindrift whips fiercely sideways, framed in a dramatic low-angle three-quarter wide shot.",
     "mossCharacterBox": [
       0.18,

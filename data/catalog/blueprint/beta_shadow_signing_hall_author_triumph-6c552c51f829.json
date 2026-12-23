@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_shadow_signing_hall_author_triumph",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2535,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "beta_shadow_signing_hall_author_triumph",
     "title": "贝塔 · 四越王都签售会的大作家风采",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She sits behind a long mahogany signing table, propping her chin on clasped hands while glancing down with pride at an open hardcover novel. Stacks of gilt-edged books, a brass nameplate, and a glass inkwell crowd the crimson table covering. A brass fountain pen, blotting paper, and a porcelain teacup on a saucer clutter the corner. Red velvet rope stanchions run down the left aisle while tall arched bookcases and crystal chandeliers fill the right hall. Rich golden chandelier glow sparkles against deep burgundy shadows as dust motes float softly, captured in a slightly elevated three-quarter wide shot.",
     "characterId": "beta_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

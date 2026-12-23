@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_private_balcony_night",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1990,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kouzuki_kallen_private_balcony_night",
     "characterId": "kouzuki_kallen",
@@ -12,7 +12,7 @@
     "outfitId": "silk_camisole_nightwear",
     "category": "私密温存",
     "description": "万家灯火流淌于脚下的高层公寓露台，她安静斜倚着金属扶手，侧头望向灯火璀璨的都市夜景与温柔夜色。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "万家灯火尽收眼底的高楼公寓露台",
     "action": "安静斜倚露台金属扶手，侧目望向都市万家灯火享受清凉夜风。",
     "timeOfDay": "night",

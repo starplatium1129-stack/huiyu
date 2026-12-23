@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_chromatic_splatter_poster",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19161,
   "createdAt": "2026-12-20T06:40:00+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hatsune_miku_chromatic_splatter_poster",
     "characterId": "hatsune_miku",
@@ -22,7 +22,7 @@
     "animaStyleHint": "neon_abstract",
     "description": "高饱和青绿底色与荧光粉黄泼彩构成极具冲击力的潮流艺术海报空间。她侧坐于漂浮花瓣与颜料流光之间，伸手轻触飞溅的色彩。",
     "outfitId": "stage",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "stage"
     ],

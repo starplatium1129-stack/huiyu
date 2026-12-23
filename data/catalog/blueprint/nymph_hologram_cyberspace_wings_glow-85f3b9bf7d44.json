@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_hologram_cyberspace_wings_glow",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2791,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nymph_hologram_cyberspace_wings_glow",
     "characterId": "nymph",
@@ -12,7 +12,7 @@
     "title": "妮姆芙 · 全息数据流中透明光翼的电子咏唱",
     "category": "Sora no Otoshimono",
     "description": "在幽蓝的虚拟电子数据空间中，妮姆芙身为电子战用万能天使Type β，展开半透明七彩机械光翼 Paradise Song，无数全息屏在指尖跳跃。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "层层交错的全息数字网络虚空核心，流光环带上下延伸",
     "action": "屈膝轻浮在半透明的环形数据平台上，纤细指尖划过悬空多层全息界面，身畔七彩光流流转微光",
     "timeOfDay": "虚拟空间",

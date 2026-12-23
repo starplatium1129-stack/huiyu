@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_campfire_roast_meat_share",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2477,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "delta_campfire_roast_meat_share",
     "characterId": "delta_shadow",
@@ -12,7 +12,7 @@
     "title": "德尔塔 · 深夜篝火旁的烤肉时光",
     "category": "野营温存",
     "description": "幽暗松林环抱的深夜营地中，她盘膝坐在篝火旁的铺地毛毯上，双手捧着插在树枝上的炙烤肉块，目光专注地盯着跳动的火星与烤肉边缘。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "wilderness campfire campsite surrounded by dark ancient pine trees",
     "action": "盘膝坐在篝火边的折叠毛毯上，双手握着烤肉木签端详滋滋作响的烤肉，侧脸映着橘红火光，笑意明亮而满足。",
     "timeOfDay": "night",

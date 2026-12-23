@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3418,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "faln_touden_swimsuit_allure",
     "characterId": "faln_touden",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "礁石缝里捡来的大青口贝与海藻在铁锅里咕嘟咕嘟翻滚。法琳系着亚麻围裙，金发随意挽在脑后，用大木勺舀起一勺滚烫鲜美的海鲜汤，吹了吹白气尝了一小口，原本就圆润柔和的眼眸笑成了两弯月牙。她迫不及待地把勺子递向你——「好鲜！完全没有苦味，海带的甜味全煮进汤里了！莱欧斯他们还在前面抓海蟹，你先趁热喝一口暖暖身子吧！」",
     "outfitId": "gold_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

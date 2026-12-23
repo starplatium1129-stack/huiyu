@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_intimate_carpet_stretching",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2014,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "hiuchidani_mei",
     "outfitId": "plush_weekend",
@@ -12,7 +12,7 @@
     "title": "火打谷爱衣 · 地毯拉伸时的慌张偏首",
     "category": "私密温存",
     "description": "居家客厅的软绒地毯上，爱衣正做着柔韧拉伸练习。当少年伸手帮她扶住后背压腿时，爱衣的上衣下摆微扬，露出一截紧致平坦的腰线。四目相对的瞬间，爱衣慌张地偏过头，指尖无意识地抠紧了地毯绒毛，房间里的空气瞬间升温。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "暖光柔和的居家客厅厚绒地毯上",
     "action": "坐于客厅厚绒地毯上屈腿拉伸，慌张偏首移开视线，指尖无意识轻扣蓬松地毯绒毛",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_rainy_phone_booth_glance",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 423,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "reze_rainy_phone_booth_glance",
     "characterId": "reze_chainsaw",
@@ -62,7 +62,7 @@
     "lighting": "亭顶惨白微黄荧光与外部霓虹红蓝雨幕强反差",
     "camera": "微低隔雨斜拍竖屏抓拍，水珠与霓虹散景交错，浅景深",
     "mood": "潮湿悬疑、霓虹寂寥",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

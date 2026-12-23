@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_skateboard_wheel_check",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 695,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "exusiai_arknights",
     "outfitId": "lungmen_streetwear_skater",
@@ -49,7 +49,7 @@
     ],
     "camera": "slightly elevated three-quarter candid wide shot, natural depth of field",
     "lighting": "crisp golden afternoon sunlight with sharp architectural shadows across pale plaza stone",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

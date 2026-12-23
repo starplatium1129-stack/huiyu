@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_endfield_ruins",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 733,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "在风化断壁之间轻盈落步前倾，单手轻按苔石借力平衡，另一手抬起遮眉冷静眺望远方遗迹裂谷",
     "camera": "横向宽幅探险侧拍，浅景深虚化前景碎石与枯草，暖金夕照对比冷青金属遗骸，电影景深",
@@ -54,7 +54,7 @@
       "ambient light",
       "rich environment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "ruins",
       "sci-fi",

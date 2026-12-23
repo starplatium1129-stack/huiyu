@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaki_cafe_milk_tea_afternoon",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 402,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:12:25.406182200+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "优雅倚坐于软垫卡座一侧，右手轻扶桌面吸管搅动奶茶，神态悠闲偏望糕点柜",
     "adult": false,
@@ -59,7 +59,7 @@
       "wide angle",
       "horizontal framing"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "milk_tea_shop",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_white_swimsuit_shallow_waters",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2769,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "asia_white_swimsuit_shallow_waters",
     "characterId": "asia_argento",
@@ -12,7 +12,7 @@
     "title": "爱西亚 · 浅海清波的羞涩戏水",
     "category": "High School DxD",
     "description": "晴朗白昼的热带浅滩中，她蹲坐在及踝清澈海水里，双手捧起晶莹水花低头微笑，阳光将水底白沙映出柔和波纹。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "清澈如琉璃的热带海滨浅滩",
     "action": "蹲坐在及踝海水中，双手舀起透明海水低头微笑",
     "timeOfDay": "晴朗白昼",

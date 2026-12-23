@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikan_school_pool_sukumizu_stretches",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1925,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mikan_school_pool_sukumizu_stretches",
     "characterId": "yuuki_mikan",
@@ -18,7 +18,7 @@
     "timeOfDay": "上午",
     "camera": "fresh bright morning poolside framing along sparkling lane ropes and sunlit water",
     "outfitId": "school_swimsuit_sukumizu",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "school_pool",
       "school_swimsuit",

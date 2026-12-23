@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3331,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "raphtalia_lingerie_whisper",
     "characterId": "raphtalia",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "边境小镇乡间旅馆阁楼，斜顶木天窗外满天繁星与银河流转。跪在铺着厚毯的木床上，毛茸茸的浣熊耳朵羞涩地压低贴在发丝间，大尾巴在身后不安地晃动，双手攥着被角轻声呼唤。 她微微抬眸轻语——“尚文大人……现在的我，已经不是当初那个弱小无助的小女孩了。我想作为您的依靠……留在您身边。”",
     "outfitId": "pink_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_intimate_piano_room_four_hands",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2030,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "fujiwara_chika",
     "outfitId": "music_recital",
@@ -12,7 +12,7 @@
     "title": "藤原千花 · 钢琴房夕照下的四手联弹",
     "category": "私密温存",
     "description": "夕阳染红整间音乐活动室，金色光尘在黑白三角钢琴边起舞。千花身穿典雅的海军蓝褶裙，并肩坐在琴凳上指导指法。当少年的手覆上她的指尖按下和弦时，向来大大咧咧的千花突然停下了弹奏，红着耳尖转过脸，罕见地露出了真正千金名媛的心动与羞怯。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "夕阳斜照的音乐室，黑色三角钢琴静置在落地长窗旁",
     "action": "坐在琴凳上轻俯身躯，双手十指舒展轻落黑白琴键上，耳尖微红偏首轻看斜侧琴键",
     "timeOfDay": "sunset",

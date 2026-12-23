@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_maanna_sky_ride",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 253,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ishtar_maanna_sky_ride",
     "title": "伊什塔尔 · 天舟玛安娜的巡空",
@@ -59,7 +59,7 @@
       "epic mythic sky scene"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

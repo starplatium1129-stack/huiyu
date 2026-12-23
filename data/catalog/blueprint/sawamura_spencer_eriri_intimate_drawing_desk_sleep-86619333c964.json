@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_intimate_drawing_desk_sleep",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2032,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "studio_tracksuit",
@@ -12,7 +12,7 @@
     "title": "英梨梨 · 赶稿深夜的画板前熟睡",
     "category": "私密温存",
     "description": "同人本截稿日前夕的深夜画室里，数位屏还亮着未保存的线稿。精疲力竭的英梨梨摘下厚黑框眼镜搁在数位板旁，趴在桌上沉沉睡去。两根金色的双马尾垂落在地板上。当伦也为她披上外套时，英梨梨小声嘟囔着「笨蛋伦也……」往衣服深处缩了缩，嘴角却微微抿起。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "深夜暖光低垂的漫画工作室数位画桌前",
     "action": "伏在凌乱温馨的画桌臂弯间安静熟睡，身旁数位板屏幕散发微光，周围散落着铅笔与草图稿纸",
     "timeOfDay": "night",

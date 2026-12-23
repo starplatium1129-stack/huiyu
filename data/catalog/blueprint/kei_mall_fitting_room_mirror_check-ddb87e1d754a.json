@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_mall_fitting_room_mirror_check",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2772,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kei_mall_fitting_room_mirror_check",
     "characterId": "karuizawa_kei",
@@ -12,7 +12,7 @@
     "title": "轻井泽惠 · 精品店镜前的轻松小憩",
     "category": "Classroom of the Elite",
     "description": "周末午后的时尚精品店明亮柔和，她坐在全身镜旁的丝绒圆凳上微微侧身，指尖轻托下巴偏头端详镜中折射的柔和光影。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "暖灯明亮的时尚精品店试衣镜前",
     "action": "斜坐在丝绒圆凳上，单手轻托下巴，偏头微笑着端详全身镜一角的倒影",
     "timeOfDay": "周末午后",

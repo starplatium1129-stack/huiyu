@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_summer_sunflower",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1827,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kita_ikuyo_summer_sunflower",
     "characterId": "kita_ikuyo",
@@ -62,7 +62,7 @@
     ],
     "promptProse": "She crouches lightly along a sunlit dirt footpath winding through a sprawling midsummer field bursting with towering golden sunflowers. One hand gently steadies a wide nodding blossom beside her cheek while she glances sideways into the warm breeze with a dazzling, joyful smile. Rich noon sunshine illuminates translucent yellow petals and deep emerald leaves, scattering bright golden flare around the edges of her hair. Far beyond the rolling sea of flowers, puffy white cumulus clouds tower dramatically against an intense azure summer sky. Every corner overflows with exuberant warmth, nostalgic youth, and radiant seasonal energy.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

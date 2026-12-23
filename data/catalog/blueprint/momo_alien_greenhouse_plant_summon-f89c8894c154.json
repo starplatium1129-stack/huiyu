@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_alien_greenhouse_plant_summon",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1243,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "优雅栖坐于温室中央圆形石质花台边，单手轻抬指尖引导发光翠绿与粉紫异星藤蔓盘旋身周，神态神秘而优雅",
     "camera": "enchanted wide botanical interior shot surrounded by bioluminescent alien flora",
@@ -50,7 +50,7 @@
       "graceful poise",
       "enchanted atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "greenhouse",
       "alien_plants",

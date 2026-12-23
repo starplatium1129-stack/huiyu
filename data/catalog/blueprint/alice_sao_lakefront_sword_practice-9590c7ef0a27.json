@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_lakefront_sword_practice",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2001,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_sao_lakefront_sword_practice",
     "characterId": "alice_sao",
@@ -12,7 +12,7 @@
     "outfitId": "golden_integrity_knight_armor",
     "category": "骑士信仰",
     "description": "晨雾缭绕的森林湖畔，她单膝跪在浅滩光滑圆石旁轻拭剑锋，金色晨光穿过薄雾激荡出晶莹水花。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晨雾轻浮的森林湖畔浅水鹅卵石岸",
     "action": "单膝跪于湖边平坦大石上，双手轻扶长剑低头凝视倒映晨曦的湖水。",
     "timeOfDay": "day",

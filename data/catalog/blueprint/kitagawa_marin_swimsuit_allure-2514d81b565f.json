@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3179,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kitagawa_marin_swimsuit_allure",
     "characterId": "kitagawa_marin",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "更衣室的木门咔哒一声推开。海梦一步跨到阳光下，身着那套由新菜量身挑选的黑色交叉绑带泳装，紧致的绑带衬托出完美的身材曲线。她两手叉在腰间微微前倾，金粉渐变的长发在微风中拂过锁骨，粉紫色的眼眸闪闪发亮——「当当当当——！怎么样，五条同学？！这套试穿的效果简直绝了对吧！绑带的角度和金属环全都没问题，超级显身材！快说，我是不是今天全沙滩最可爱、最迷人的女孩子？！」",
     "outfitId": "fitting_bikini_top",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

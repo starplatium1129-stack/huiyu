@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_live_shine",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1824,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kita_ikuyo_live_shine",
     "characterId": "kita_ikuyo",
@@ -61,7 +61,7 @@
     ],
     "promptProse": "She leans against the corner of a tilted stage monitor during an evening livehouse set, pressing her left fingers along the guitar fretboard while strumming rapidly with her right hand and smiling brightly off-camera toward the warm stage lights. Immediately beside her gleam a tall boom microphone pole, a dark coiled instrument cable, and a scuffed effects pedalboard glowing with indicator lights. stage clutter fills the floor, including taped setlist notes, stray guitar picks, an aluminum drink can tucked behind the amp, and curling haze near the riser edge. Left, towering speaker stacks hum in blue rim light, right, drum hardware catches bright golden flares, and behind, dark brick walls disappear beneath crisscrossing truss spotlights. Crisp amber highlights collide with deep cyan stage shadows as floating dust glitters in motion, in a candid low angled viewpoint.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic"
     ],

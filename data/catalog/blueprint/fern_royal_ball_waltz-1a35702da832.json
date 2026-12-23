@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_royal_ball_waltz",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 124,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fern_royal_ball_waltz",
     "title": "菲伦 · 王都舞会的廊边休憩",
@@ -63,7 +63,7 @@
       "warm cool contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "identityProseOverride": "Fern from Frieren: Beyond Journey's End, with purple hair in a formal updo, straight bangs, long sidelocks and violet eyes.",
     "identityTokensOverride": [
       "fern (sousou no frieren)",

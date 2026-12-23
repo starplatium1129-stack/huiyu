@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3178,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tohsaka_rin_lingerie_whisper",
     "characterId": "tohsaka_rin",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "午夜魔术修习告一段落，她坐在欧式古典扶手椅上，侧眸望向壁炉跳跃的火焰与桌案上的未切割宝石。",
     "outfitId": "scarlet_eyelash_lace_set",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

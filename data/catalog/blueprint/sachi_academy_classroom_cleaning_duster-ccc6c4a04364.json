@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sachi_academy_classroom_cleaning_duster",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1187,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sachi_academy_classroom_cleaning_duster",
     "title": "小岭幸 · 放学后的一尘不染大扫除",
@@ -64,7 +64,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She crouches beside a wooden podium in a sunlit classroom, sweeping a feather duster along the chalk tray while looking down at fine dust. A tin water bucket, folded linen cloth, and neat chalk boxes sit nearby. Chalk marks, a tucked paper note, and stray dust motes appear near her feet. Tall sliding windows glow orange on the left while rows of wooden desks stretch toward a rear door on the right. Warm sunset light illuminates drifting dust against cool shadows in a slightly low candid wide shot.",
     "mossCharacterBox": [
       0.24,

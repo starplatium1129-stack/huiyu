@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_bedroom_bed_destiny_confession",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2266,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroneko_bedroom_bed_destiny_confession",
     "characterId": "kuroneko",
@@ -12,7 +12,7 @@
     "title": "五更琉璃 · 夜纱窗畔的命定低语",
     "category": "私密温存",
     "description": "昏暗静谧的深夜卧房里，她坐在微皱床铺边缘轻别过泛红的脸颊，低眸凝视手中泛黄日记本与床头摇曳的暗紫灯影。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "垂挂深色半透纱帘与复古台灯的昏暗夜间卧室",
     "action": "静坐于床铺边缘双手轻捧旧式手账本，微微别过脸颊垂眸望向摇曳的窗纱与星光",
     "timeOfDay": "night",

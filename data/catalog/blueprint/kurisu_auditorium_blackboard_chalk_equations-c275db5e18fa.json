@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_auditorium_blackboard_chalk_equations",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2566,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurisu_auditorium_blackboard_chalk_equations",
     "title": "牧濑红莉栖 · 阶梯教室黑板前的推演",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She leans casually beside a wooden lectern in a quiet university auditorium, holding white chalk while glancing sideways toward physics equations on the board. Overhead, a tall green chalkboard displays crisp white formulas under clean fluorescent tubes. To the right, tiered empty wooden seats step upward above the chalk-dusted rail and gleaming linoleum stage below. Cool hall brightness balances warm wood seating in a low vertical candid angle with shallow depth of field. Clean geometric rows of seating recede smoothly into soft shadow, framing the quiet focus of the lecture hall.",
     "characterId": "makise_kurisu",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

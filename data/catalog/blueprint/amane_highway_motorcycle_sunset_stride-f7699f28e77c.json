@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amane_highway_motorcycle_sunset_stride",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1175,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amane_highway_motorcycle_sunset_stride",
     "title": "周防天音 · 沿海公路的机车日落",
@@ -62,7 +62,7 @@
       "sharp metallic texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She leans against a parked heavyweight motorcycle along a coastal cliffside, holding a glossy helmet while looking across sunlit sea. A weathered guardrail, a leather tool roll, and gleaming chrome exhaust pipes anchor the nearby foreground. Tire scuffs, cracked asphalt, and dry coastal weeds add grounded roadside realism along the turnout. The curving highway trails left toward rocky headlands, while tangerine ocean reflections stretch across the right background. Golden sunset light flares across chrome against slate shadows in sea wind, shot in a low-angle three-quarter candid wide angle.",
     "mossCharacterBox": [
       0.16,

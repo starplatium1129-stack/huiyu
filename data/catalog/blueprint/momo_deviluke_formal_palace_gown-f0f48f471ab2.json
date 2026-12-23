@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_deviluke_formal_palace_gown",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1246,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "斜倚星舰全景大厅酒桌轻晃香槟杯仰望星云",
     "camera": "略低仰角广角抓拍，突出宏大透明穹顶与星海纵深，横图构图",
@@ -53,7 +53,7 @@
       "sci-fi palace",
       "cinematic lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "starship",
       "cockpit",

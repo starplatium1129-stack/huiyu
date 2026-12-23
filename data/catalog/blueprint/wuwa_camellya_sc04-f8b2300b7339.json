@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc04",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3104,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "侧身坐在海崖天然石阶上，单手轻拢被海风吹起的发丝偏头俯瞰海浪",
     "adult": false,
@@ -58,7 +58,7 @@
       "depth of field",
       "blurred background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "standing",

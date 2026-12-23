@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_meadow_lake_sunhat_breeze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2523,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rose_meadow_lake_sunhat_breeze",
     "characterId": "rose_oriana",
@@ -12,7 +12,7 @@
     "title": "萝丝 · 湖畔微风轻抚野花",
     "category": "纯白夏日",
     "description": "澄澈湖畔开满野花的草甸边，她静静跪坐在浅水鹅卵石上，侧头眺望远处波光与山影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "宁静的湖畔草甸与野花丛，清澈浅水轻轻拍打鹅卵石滩",
     "action": "静坐在浅滩鹅卵石旁，指尖轻触微凉湖水，视线温柔望向远处湖面波光",
     "timeOfDay": "golden_hour",

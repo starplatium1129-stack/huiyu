@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaki_mental_out_queen_gesture",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 401,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "坐在常盘台中庭雕花石凳上轻点遥控器望向侧方",
     "adult": false,
@@ -58,7 +58,7 @@
       "wide shot",
       "depth of field"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "school_uniform",

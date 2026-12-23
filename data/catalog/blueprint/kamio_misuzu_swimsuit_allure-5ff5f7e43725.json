@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamio_misuzu_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3485,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kamio_misuzu_swimsuit_allure",
     "characterId": "kamio_misuzu",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海风吹过堤坝边摇曳的芦苇，远处铁道传来清脆的电车铃声。观铃举着手里的冰镇恐龙果汁，踩在水泥海堤上迎风张开双臂，金色的双马尾在刺眼的热带阳光下飞扬如羽翼。她回过头，蓝宝石般的纯真双眸盛满了阳光的笑意，用力发出可爱的叫声——「嘎喔（Gao）——！夏天的大海真的好大好蓝啊！喝了甜甜的恐龙果汁，今天无论走多远都不会哭鼻子了！来，一起向着海平线干杯吧！」",
     "outfitId": "azure_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

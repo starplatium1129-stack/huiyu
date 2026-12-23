@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_riverside_evening",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2439,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mitsukasa_ayase_riverside_evening",
     "characterId": "mitsukasa_ayase",
@@ -52,7 +52,7 @@
       "photo background"
     ],
     "animaCaption": "She perches on the low concrete railing beside a quiet riverside footpath during golden dusk. As an evening breeze stirs her hair, she raises one hand smoothly to brush stray locks behind her ear while steadying herself with the other. Her gaze drifts serenely toward the shimmering river surface and the distant steel bridge. Wild embankment grasses sway beside the empty asphalt walkway under glowing amber and soft violet clouds. Warm sunset light rims her profile and traces delicate glittering paths across the slow dark water below.",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

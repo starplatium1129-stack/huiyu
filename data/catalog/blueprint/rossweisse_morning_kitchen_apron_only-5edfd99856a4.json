@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_morning_kitchen_apron_only",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2231,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rossweisse_morning_kitchen_apron_only",
     "characterId": "rossweisse",
@@ -12,7 +12,7 @@
     "title": "罗丝薇瑟 · 晨曦厨房灶台的早餐翻炒",
     "category": "私密温存",
     "description": "阳光洒满的清晨公寓厨房里，她微微俯身站在灶台前用木铲翻动平底锅里的早餐煎蛋，晨光、热气与整齐却带有生活痕迹的备餐台面营造出柔和温馨的日常感。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光洒满的现代公寓清晨厨房操作台",
     "action": "微微俯身靠在晨光灶台前，视线低垂专注地用木铲翻动平底锅里的早餐煎蛋",
     "timeOfDay": "morning",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_r18_rooftop_cooldown",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2829,
   "createdAt": "2026-10-31T04:39:58.773044+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zeta_shadow_r18_rooftop_cooldown",
     "characterId": "zeta_shadow",
@@ -12,7 +12,7 @@
     "title": "泽塔 · 夏夜屋顶边缘的晚风乘凉",
     "category": "谍报秘辛",
     "description": "夏夜凉风习习的石质屋顶边缘，她蹲坐在通风矮墙阴影里，望向远方霓虹点缀的静寂城区灯火。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "夏夜据点石质屋顶女儿墙阴影",
     "action": "安静地蹲坐在屋顶矮墙内侧阴影中，双臂交叠轻搭石沿，微仰头享受拂面而来的清爽夜风",
     "timeOfDay": "夏夜",

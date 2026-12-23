@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_sunflower_sundress_lemonade_stand",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1899,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "anis_sunflower_sundress_lemonade_stand",
     "characterId": "anis_nikke",
@@ -18,7 +18,7 @@
     "timeOfDay": "午后",
     "camera": "bright wide summer market shot framed beneath striped canvas awnings, leafy tree shade, and sunlit cobblestone stall",
     "outfitId": "summer_sunflower_sundress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "street",
       "yellow_sundress",

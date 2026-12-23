@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_night_camisole_bed_stargaze",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2639,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "inaba_meguru_night_camisole_bed_stargaze",
     "characterId": "inaba_meguru",
@@ -12,7 +12,7 @@
     "title": "因幡巡 · 星夜窗前的静谧凝望",
     "category": "私密温存",
     "description": "静谧的夜晚卧室紧邻大窗，她坐在松软被单上单手轻托下巴，透过玻璃安静凝望璀璨星斗。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "紧邻敞开大窗的安静星夜卧室",
     "action": "坐在柔软被单上单手轻托下巴，微风拂动纱帘，双眸静静望向窗外灿烂深蓝的星夜",
     "timeOfDay": "night",

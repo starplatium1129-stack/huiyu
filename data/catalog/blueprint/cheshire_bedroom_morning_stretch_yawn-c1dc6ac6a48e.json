@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_bedroom_morning_stretch_yawn",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1087,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cheshire_bedroom_morning_stretch_yawn",
     "title": "柴郡 · 晨光微熹的慵懒伸展",
@@ -67,7 +67,7 @@
       "portrait"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "animaCaption": "She kneels comfortably on a thick plush rug at dawn, stretching both arms far forward while stifling a sleepy yawn with half-closed eyes turned toward warm off-frame sunbeams. Cream ceiling edges glow brightly overhead. Below left, a plump ivory pillow sits against the shaded wall; below right, pale woven rug fibers shine under fresh morning rays. Honey-gold daylight meets cool pastel shadows in vertical candid framing with shallow depth of field and soft background blur, gentle natural film grain.",
     "mossCharacterBox": [
       0.18,

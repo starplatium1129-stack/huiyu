@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_intimate_cold_drink_blush",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2015,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "hiuchidani_mei",
     "outfitId": "sport_track",
@@ -12,7 +12,7 @@
     "title": "火打谷爱衣 · 冰饮贴颊后的心动夜风",
     "category": "私密温存",
     "description": "夜跑结束后无人的街心长椅旁，少年从背后将冰镇苏打水罐轻贴在爱衣发烫的脸颊上。爱衣发出一声可爱的惊呼，随后转过身抢过易拉罐，顺势拉近两人的距离。在夜风的吹拂下，她咬了咬牙，第一次毫无保留地说出了藏了整整一年的心意。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "安静公园树荫下的木质长椅上",
     "action": "安静坐在晚风轻拂的公园长椅一端，双手稳稳握着冒冷气的冰镇铝罐贴近泛红面颊，微微仰首闭目深吸夜气，唇角带着腼腆笑意",
     "timeOfDay": "night",

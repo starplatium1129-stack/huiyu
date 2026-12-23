@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_living_room_gentle_bandage",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2233,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "asia_living_room_gentle_bandage",
     "characterId": "asia_argento",
@@ -12,7 +12,7 @@
     "title": "爱西亚 · 午后客厅沙发的轻声包扎",
     "category": "现代日常",
     "description": "阳光温暖的居家客厅沙发上，她侧坐微微前倾，双手轻柔地展开洁白医用纱布整理急救箱里的棉签与创口贴，目光安静垂落在敞开的急救盒上。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光洒满的温馨居家客厅布艺沙发上",
     "action": "侧坐布艺沙发整理医用纱布与急救箱，目光低垂专注。",
     "timeOfDay": "afternoon",

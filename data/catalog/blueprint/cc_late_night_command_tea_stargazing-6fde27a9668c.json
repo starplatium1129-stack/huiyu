@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_late_night_command_tea_stargazing",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1311,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "坐于平滑的指挥台边缘双腿自然交叠，手捧冒着轻烟的红茶杯，侧首凝望窗外璀璨无垠的深空星河",
     "camera": "wide dramatic bridge silhouette overlooking the glowing curved starfield window",
@@ -52,7 +52,7 @@
       "dramatic silhouette",
       "atmospheric glow"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "sci-fi_bridge",
       "observation_window",

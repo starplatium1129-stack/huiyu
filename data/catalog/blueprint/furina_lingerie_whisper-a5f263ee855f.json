@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3283,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "furina_lingerie_whisper",
     "characterId": "furina",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "大剧院帷幕落下的空旷深夜。水之神‘芙宁娜’摘下高礼帽与繁复的礼服，换上一件深海群青色真丝吊带裙，胸前缀着精致的水仙花蕾丝荷叶边。她独自坐在化妆镜前，银叉尖挑着一块甜巧的歌剧院蛋糕送入口中。镜子里倒映着她异色的蓝白双瞳，失去了舞台上的高亢夸张，只剩下属于普通少女的疲惫与柔和。她轻轻叹息一声，侧头迎着你的视线，眼中泛起微光——「今天的审判大剧……芙宁娜大人的表演，也依然毫无破绽对吧？……嗯，能留下来陪我吃完这最后一口蛋糕吗？只有现在……我可以不用当‘神明’了。」",
     "outfitId": "sensual_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

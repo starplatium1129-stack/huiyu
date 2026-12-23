@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_luofu_divination_balcony",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1033,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kafka_luofu_divination_balcony",
     "title": "卡芙卡 · 仙舟月下白玉栏杆小酌",
@@ -67,7 +67,7 @@
       "gentle contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "nightclub_evening_dress",
     "coverageTags": [
       "daily"

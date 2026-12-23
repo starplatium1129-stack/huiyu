@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_highleg_bunny_lounge_pose",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2660,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kakudate_karin_highleg_bunny_lounge_pose",
     "characterId": "kakudate_karin",
@@ -12,7 +12,7 @@
     "title": "角楯花凛 · 赌船专属休息室的暖金灯影",
     "category": "私密温存",
     "description": "游轮VIP休息室的吊灯柔光下，她侧靠在深色丝绒沙发扶手上，一手轻抵下颌，微微偏头望向身旁冰桶与玻璃杯折射出的金色波光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "游轮VIP丝绒休息室的吊灯下方",
     "action": "侧倚深色丝绒卡座扶手，单手轻托杯脚，微微偏头看向桌面折射的吊灯暖光",
     "timeOfDay": "night",

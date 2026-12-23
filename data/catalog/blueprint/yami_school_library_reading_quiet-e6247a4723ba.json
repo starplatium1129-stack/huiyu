@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yami_school_library_reading_quiet",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1220,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "安静倚靠在窗台书桌边缘，双手稳稳托住厚重精装书低头专注阅读，神情清冷宁静",
     "camera": "横向宽幅静谧侧景，浅景深虚化前景书脊与光斑，暖金午后阳光对比书架冷青阴影",
@@ -56,7 +56,7 @@
       "ambient light",
       "rich environment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "library",
       "bookshelf",

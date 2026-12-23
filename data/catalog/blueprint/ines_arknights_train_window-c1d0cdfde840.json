@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_train_window",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2868,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ines_arknights_train_window",
     "characterId": "ines_arknights",
@@ -61,7 +61,7 @@
       "realistic texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

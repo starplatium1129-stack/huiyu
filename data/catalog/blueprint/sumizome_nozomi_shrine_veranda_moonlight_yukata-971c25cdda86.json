@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_shrine_veranda_moonlight_yukata",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2647,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sumizome_nozomi_shrine_veranda_moonlight_yukata",
     "characterId": "sumizome_nozomi",
@@ -12,7 +12,7 @@
     "title": "神社缘侧 · 月华枯山水的静夜长廊",
     "category": "私密温存",
     "description": "银白月光洒落的传统神社木质缘侧，她安静侧坐在微凉廊边，玉指轻拢乌黑长发，视线柔和望向庭院枯山水间随晚风飘落的枫叶。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "月光洒落的传统神社木质缘侧，俯瞰枯山水庭院",
     "action": "侧坐在神社木廊边缘，轻拢耳畔长发，望向月影庭院中飘落的枫叶",
     "timeOfDay": "night",

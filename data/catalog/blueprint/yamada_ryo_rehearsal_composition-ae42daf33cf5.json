@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_rehearsal_composition",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1840,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yamada_ryo_rehearsal_composition",
     "characterId": "yamada_ryo",
@@ -59,7 +59,7 @@
     ],
     "promptProse": "Seated cross-legged on a worn patterned carpet in the quiet corner of a soundproofed rehearsal room, she cradles a sleek electric bass across her lap. One hand steadies the wooden neck along the frets while her other fingers gently tap a yellow pencil tip near her lower lip in quiet thought. Her cool, absorbed gaze drifts sideways across scattered manuscript sheets filled with inked musical notation and penciled chord edits. Sound-dampening foam panels, stacked guitar amplifiers, and coiled black audio cables surround her inside the dim studio alcove. A single warm tungsten desk lamp pools amber light over the paper pages against deep slate shadows.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

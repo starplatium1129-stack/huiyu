@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_sofa_movie_cuddle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2150,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "prinz_eugen_sofa_movie_cuddle",
     "characterId": "prinz_eugen",
@@ -12,7 +12,7 @@
     "title": "欧根亲王 · 影院沙发的爆米花微光",
     "category": "日常约会",
     "description": "仅由电视荧幕照亮的深夜客厅里，她舒展蜷缩在深软织物沙发上，手指轻捏着一大桶爆米花，侧颜微笑望向蓝白闪烁的荧幕画面。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "夜间仅由电视荧幕光晕照亮的温馨客厅沙发",
     "action": "斜倚在松软客厅沙发靠背上轻抱着纸桶爆米花，嘴角含笑偏头望向闪动光影的屏幕",
     "timeOfDay": "night",

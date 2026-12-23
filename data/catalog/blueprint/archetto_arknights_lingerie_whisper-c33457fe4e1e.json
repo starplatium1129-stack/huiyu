@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3130,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "archetto_arknights_lingerie_whisper",
     "characterId": "archetto_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛静谧的祷告室。空弦换上一袭兰赛尔修道院天青圣洁亚麻长款睡袍，羽翼般纤秀的鸟耳在烛火下轻轻摇曳。她刚刚完成每日例行的祈祷，手掌尚未松开，蓝灰色的瞳眸却忍不住偷偷溜向旁边摆着的“兰赛尔特酿麦芽啤酒改良方案”。她察觉到门口的视线，立刻正襟危坐，脸颊微红——「咳！博士……修道院的复兴也是神圣事业的一部分！这、这绝对不是在祈祷时分心哦！」",
     "outfitId": "monastic_linen_nightrobe",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

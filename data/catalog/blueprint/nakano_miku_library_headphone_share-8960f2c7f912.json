@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_library_headphone_share",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1850,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_miku_library_headphone_share",
     "characterId": "nakano_miku",
@@ -68,7 +68,7 @@
     ],
     "promptProse": "She sits angled softly at a long wooden reading table, steadying an open history reference book with one palm while gently placing a compact blue music player beside her notebook with the other. Overhead, tall library window panes glow softly with cool diffused afternoon daylight illuminating high ceiling moldings. To her right, thick stacked reference volumes frame neat pages beside the quiet resting audio device along the desk edge. Below her arms, polished honey-toned oak wood reflects gentle pale rectangles of soft sky light. Cool crisp window daylight meets warm wooden interior tones in an quiet vertical candid angle with soft shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_glamoth_determination",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1869,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "firefly_glamoth_determination",
     "characterId": "firefly_hsr",
@@ -58,7 +58,7 @@
     ],
     "promptProse": "She kneels firmly on one knee across charred basalt rock above a vast scorched ridge, pressing one hand steadily over her heart while looking sideways toward emerging golden dawn light. Drifting closely around her rock perch float glowing emerald glowing ember motes, beside a weathered steel fragment half-buried in ash and a single pale surviving wildflower. Poignant battlefield details texture the broken earth, including faint fading ember cracks, scattered gray ash flakes, and shimmering green particles spiraling upward on morning wind. To the left stretch jagged silhouette ridges fading into deep cosmic indigo haze, while a sweeping sunrise glow tears through heavy storm clouds across the distant background right. Luminous emerald firelight cuts brilliantly against cold slate smoke shadows as embers carry skyward, framed in a low-angle three-quarter view, candid wide shot with cinematic depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic"
     ],

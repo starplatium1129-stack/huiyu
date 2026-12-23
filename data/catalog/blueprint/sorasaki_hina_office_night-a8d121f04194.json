@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_office_night",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 845,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "坐在办公桌后伏案批改文件，目光低垂专注阅读纸页。",
     "adult": false,
@@ -58,7 +58,7 @@
       "depth of field",
       "quiet night office"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "gehenna",

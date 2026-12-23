@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_record_store",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1830,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yamada_ryo_record_store",
     "characterId": "yamada_ryo",
@@ -64,7 +64,7 @@
     ],
     "promptProse": "Leaning forward over a waist-high wooden crate packed with vinyl records, she tilts her head down away from the camera while flipping methodically through colorful album covers with both hands. Right beside her rest a half-empty paper drink cup with a bent straw, a worn canvas notepad, and a hand-lettered divider card labeled with musical genres. Scuffed shelf edges, curled price stickers, and loose cassette tapes tucked underneath clutter the narrow aisle authentically. Framed vintage band posters cover the left brick wall, rows of listening racks recede down the right, and a cluttered storefront counter with a turntable sits dimly in the background. Warm afternoon light entering from the street blends with dusty overhead fluorescent glow as motes float inside a low aisle-side diagonal candid shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

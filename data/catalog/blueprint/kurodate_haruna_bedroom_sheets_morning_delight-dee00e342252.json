@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_bedroom_sheets_morning_delight",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2674,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurodate_haruna_bedroom_sheets_morning_delight",
     "characterId": "kurodate_haruna",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "阳光洒满的现代豪华套房卧室内，全景玻璃窗外城市明亮开阔，她斜倚在凌乱洁白的枕堆间，单手托腮，目光轻落在身旁的早餐茶杯上。",
     "action": "斜倚在松软的白色枕堆上，单手轻托脸颊，眼神悠闲望向窗边早茶托盘方向。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阳光洒满的现代豪华全景玻璃卧室",
     "timeOfDay": "morning",
     "lighting": "充沛清澈的晨光穿透全景落地窗，在白色软被与金属边几上映射出通透亮泽",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_r18_hotel_bed_embrace",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1871,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "firefly_r18_hotel_bed_embrace",
     "characterId": "firefly_hsr",
@@ -73,7 +73,7 @@
       "extra arms",
       "missing head"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_sea_cavern_campfire_pirate_tales",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2581,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kamome_sea_cavern_campfire_pirate_tales",
     "title": "久岛鸥 · 海蚀洞窟的篝火夜话",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She sits cross-legged on a rustic straw pad inside a hidden sea cavern, stirring a glowing campfire with a thin piece of driftwood. Orange sparks float up toward the vaulted rocky ceiling while flickering firelight dances warmly over her focused smile. A small canvas pack and smooth tide-worn boulders rest beside her along the dry sandy floor. Through the wide arched cave opening behind her, a bright crescent moon silvers the rolling midnight ocean tide. The dramatic mix of warm hearth glow and cool sea air evokes quiet wonder.",
     "characterId": "kushima_kamome",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

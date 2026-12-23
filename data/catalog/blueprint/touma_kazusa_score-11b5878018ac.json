@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_score",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2380,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "touma_kazusa_score",
     "characterId": "touma_kazusa",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Seated at an upright piano in a sunlit practice room, she pauses to lean close over an open sheet music booklet propped along the wooden rack. Using a sharpened graphite pencil, she marks a neat small notation across a line of musical notes while studying the phrase intently. Her other hand rests relaxed against the glossy dark edge of the key cover. Soft afternoon daylight streams from a nearby window, illuminating fine paper fibers and a classic wooden metronome resting on top. Muted tones and calm spatial focus convey serene concentration and musical craft.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_r18_maid_dress_countertop_sensual",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1897,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_r18_maid_dress_countertop_sensual",
     "characterId": "alice_nikke",
@@ -18,7 +18,7 @@
     "timeOfDay": "深夜",
     "camera": "略低视角的斜侧广角构图，带出吧台延伸线与后方咖啡机层次",
     "outfitId": "sweet_rabbit_maid",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "maid_dress",
       "counter",

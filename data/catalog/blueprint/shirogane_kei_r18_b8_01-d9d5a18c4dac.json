@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_r18_b8_01",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1421,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "安静坐在阳光铺满的公寓床沿，双手轻轻撑在身侧床单上，微微偏头望向清晨微风吹起的窗帘",
     "adult": false,
@@ -66,7 +66,7 @@
       "photo background",
       "natural lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl",

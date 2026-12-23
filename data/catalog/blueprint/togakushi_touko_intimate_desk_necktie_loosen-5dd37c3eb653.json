@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_intimate_desk_necktie_loosen",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2004,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "characterId": "togakushi_touko",
     "outfitId": "town_blouse",
@@ -12,7 +12,7 @@
     "title": "户隐憧子 · 黄昏办公桌的卸防小憩",
     "category": "私密温存",
     "description": "黄昏斜阳染红的学生会办公室里，她疲惫而放松地斜倚在宽大办公桌前，双手交叠托住下巴静望桌角茶盏。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "门扉反锁、静谧无人的学生会办公室",
     "action": "坐在皮质办公椅上微微前倾伏向桌面，单手轻揉眉心，另一手搭在摊开的文件边缘，望向斜照夕阳。",
     "timeOfDay": "dusk",

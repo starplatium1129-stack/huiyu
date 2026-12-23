@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "byakuya_r18_public_bath_steam",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 837,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "坐在湿润的木质矮凳上，背脊轻倚微暖的瓷砖墙面，视线安静垂向地面水流",
     "adult": false,
@@ -58,7 +58,7 @@
       "atmospheric",
       "detailed"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",

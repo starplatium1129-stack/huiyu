@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_r18_sensual_lace_couch_intimacy",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1901,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "anis_r18_sensual_lace_couch_intimacy",
     "characterId": "anis_nikke",
@@ -18,7 +18,7 @@
     "timeOfDay": "深夜",
     "camera": "竖幅低角度斜构图，浅景深虚化暖黄灯罩与暗纹墙纸，暖琥珀光与深褐阴影柔和交叠",
     "outfitId": "midnight_lace_bodysuit",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "couch",
       "black_lace",

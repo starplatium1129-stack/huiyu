@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_slime_sculpt_mirror_check",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2480,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "epsilon_slime_sculpt_mirror_check",
     "characterId": "epsilon_shadow",
@@ -12,7 +12,7 @@
     "title": "厄普西隆 · 梳妆镜前的香氛整理",
     "category": "傲娇秘辛",
     "description": "夜间华丽私人起居室的雕花全身镜前，她端坐于软垫凳上专注整理桌上的首饰与水晶香氛瓶。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "摆有镀金全身镜与梳妆台的奢华起居室",
     "action": "坐于天鹅绒圆凳上微倾身体，轻扶香氛瓶塞，凝视镜中倒影",
     "timeOfDay": "night",

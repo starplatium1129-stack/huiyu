@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_r18_b5_04",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 981,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "侧靠在柔软床畔枕头上，低头安静凝望窗外微光与床头水杯",
     "adult": false,
@@ -59,7 +59,7 @@
       "photo background",
       "vertical composition"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",

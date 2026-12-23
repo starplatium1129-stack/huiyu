@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc02",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3102,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "坐倚木廊朱漆柱旁手持漆器茶盏，侧首望向纸灯与夜樱",
     "adult": false,
@@ -61,7 +61,7 @@
       "calm atmosphere",
       "serene night"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "leaning against pillar",

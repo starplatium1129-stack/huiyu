@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3454,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "charlotte_dunois_lingerie_whisper",
     "characterId": "charlotte_dunois",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "IS学园宿舍熄灯前的私密更衣时间。褪去男生伪装身份的夏洛特·德诺阿，正小心地换上一件法式甜心蜜桃粉蕾丝束腰真丝吊带裙。突然被推开房门的动静惊醒，她双手慌忙护在胸前，柔顺的浅金发丝散落锁骨，整张精致的鹅蛋脸烧得通红。她咬着下唇，带着又羞又急的软糯鼻音嗔怪道——「一、一夏？！进房间前一定要先敲门啊！……虽然、虽然我们现在是室友，但女孩子的换衣时间……也是要回避的啦！」",
     "outfitId": "silk_peach_camisole",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

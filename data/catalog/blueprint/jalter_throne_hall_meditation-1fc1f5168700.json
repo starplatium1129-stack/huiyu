@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jalter_throne_hall_meditation",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 181,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "jalter_throne_hall_meditation",
     "title": "贞德[Alter] · 王座厅沉思",
@@ -63,7 +63,7 @@
     "negativeTokens": [
       "banner in hands"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She sits perched on the carved armrest of a massive black stone throne, steadying a sheathed sword across her lap while tapping the hilt and gazing sideways at firelight. A blazing iron brazier burns beside the dais, throwing warm reflections over torn dark banners and weathered stone steps. Tiny drifting ash flakes and soot scuffs mark the dark marble floor near her feet. Tall gothic pillars blaze orange on the left, a narrow arched window casts silver moonlight right, and shadowed vaults fade into smoke behind. Hot firelight contrasts cold moonlight as sparks rise upward in a low-angle three-quarter wide shot.",
     "mossCharacterBox": [
       0.18,

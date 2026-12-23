@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3399,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hiuchidani_mei_swimsuit_allure",
     "characterId": "hiuchidani_mei",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海滨公路旁的小咖啡车挂着手写的「夏日限定特调」木牌。爱衣把格子泳裙的系带扎紧，双手捧着冒着冰凉汽水泡泡的渐变蓝特饮小跑到你面前，眼睛笑得眯成两道弯弯的缝。她把两根吸管稍稍往中间靠拢，脸颊泛着晒后的健康红晕——「当当——！斯特拉咖啡馆海滩分店独家研制——『深海微风咸柠气泡水』完成！先说好，里面可是放了两根吸管哦，不许装作没看见，快和我一起喝第一口啦！」",
     "outfitId": "violet_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_surface_combat_rear_shooting_stance",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1800,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rapi_surface_combat_rear_shooting_stance",
     "title": "拉毗 · 硝烟废墟的背影射击战姿",
@@ -19,7 +19,7 @@
     "lighting": "硝烟弥漫的暗红暮光、枪口喷射的金红火焰与地面碎石的动态高光",
     "camera": "low rear three-quarter dynamic combat framing anchored behind broken concrete cover，宽画幅",
     "mood": "沉着肃杀",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic",
       "action",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3409,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_lingerie_whisper",
     "characterId": "sawamura_spencer_eriri",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "截稿日凌晨三点的二楼画室里，她趴在堆满线稿与马克笔的书桌前低头握着压感笔专注赶绘，数位屏冷光与台灯暖光交错勾勒出紧张又沉浸的创作夜。",
     "outfitId": "emerald_gilt_bralette",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

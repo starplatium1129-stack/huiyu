@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_pat_head_tsundere_blush",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2269,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nymph_pat_head_tsundere_blush",
     "characterId": "nymph",
@@ -12,7 +12,7 @@
     "title": "妮姆芙 · 樱树河堤下的午后微风",
     "category": "现代日常",
     "description": "春日樱花树荫下的草坪河堤上，她侧身坐在野餐垫边缘，略显别扭地偏过头望向波光粼粼的河面。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "春日樱花树荫下的河堤草坪，落瓣点缀着嫩绿草地",
     "action": "坐在河堤樱树荫下的浅色布垫上，微仰下巴偏过视线望向粼粼河面",
     "timeOfDay": "afternoon",

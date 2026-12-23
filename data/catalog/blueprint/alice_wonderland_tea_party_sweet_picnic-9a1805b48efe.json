@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_wonderland_tea_party_sweet_picnic",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1807,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_wonderland_tea_party_sweet_picnic",
     "title": "爱丽丝 · 废墟温室童话茶会",
@@ -19,7 +19,7 @@
     "lighting": "午后丁达尔阳光穿过破损玻璃穹顶，洒下斑驳碎金",
     "camera": "略高俯角四分之三宽景，梦幻浅景深",
     "mood": "梦幻、甜美、童话感",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "emotional",
       "character_featured"

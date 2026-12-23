@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_nikke_sfw_depot_supply_check",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3377,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rapi_nikke_sfw_depot_supply_check",
     "characterId": "rapi_nikke",
@@ -71,7 +71,7 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",

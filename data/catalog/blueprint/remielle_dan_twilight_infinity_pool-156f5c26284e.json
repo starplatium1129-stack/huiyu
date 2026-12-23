@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_twilight_infinity_pool",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19147,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "remielle_dan_twilight_infinity_pool",
     "characterId": "remielle_dan",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_key_visual",
     "description": "黄昏晚霞染紫高空无边泳池与玫瑰金云海。她坐在泳池浅水石阶上，抬手轻撩微湿粉发望向远处都市天际线。",
     "outfitId": "lavender_resort_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "swimsuit"
     ],

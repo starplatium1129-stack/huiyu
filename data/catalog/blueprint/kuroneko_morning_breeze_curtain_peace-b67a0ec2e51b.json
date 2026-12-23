@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_morning_breeze_curtain_peace",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2267,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroneko_morning_breeze_curtain_peace",
     "characterId": "kuroneko",
@@ -12,7 +12,7 @@
     "title": "五更琉璃 · 晨风窗纱下的安宁红茶",
     "category": "私密温存",
     "description": "阳光充沛的卧室里，白色窗纱被晨风吹得高高扬起，她安静坐在窗边矮凳上，双手捧着温热的红茶杯，侧眸望向随风晃动的树影。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "晨风吹动白色窗纱的阳光卧室窗畔",
     "action": "安静坐在窗边低矮木凳上，双手捧着温热红茶杯，微微侧头望向窗外晃动的晨风树影",
     "timeOfDay": "morning",

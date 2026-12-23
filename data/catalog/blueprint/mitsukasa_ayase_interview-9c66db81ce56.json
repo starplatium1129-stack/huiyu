@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_interview",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2430,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mitsukasa_ayase_interview",
     "characterId": "mitsukasa_ayase",
@@ -47,7 +47,7 @@
       "photo background"
     ],
     "animaCaption": "She sits poised on a cream waiting-room sofa, hands squaring a tidy stack of interview notes along a low table. Turning smoothly toward warm light spilling near the doorway off-camera, she wears a calm composed smile. Diffused daylight filters past horizontal blinds across smooth beige walls and a potted indoor plant. A glass water bottle, pen, and sleek clipboard rest neatly beside the notes. Minimalist neutrals and soft shadows capture quiet anticipation before the spotlight.",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

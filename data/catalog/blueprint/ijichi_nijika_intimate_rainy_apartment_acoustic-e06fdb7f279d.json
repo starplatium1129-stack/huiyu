@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_intimate_rainy_apartment_acoustic",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2026,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "characterId": "ijichi_nijika",
     "outfitId": "cream_home_tshirt",
@@ -12,7 +12,7 @@
     "title": "伊地知虹夏 · 雨夜公寓的席地轻哼",
     "category": "私密温存",
     "description": "雨夜温暖的木质公寓客厅里，她盘腿坐在厚软坐垫上轻拍身旁空位，侧首望向放着吉他的角落带着弯弯笑眼轻哼旋律。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "雨声滴答的温馨木质公寓客厅",
     "action": "盘腿坐在铺着织毯的木地板软垫上，一手轻拍身旁靠垫，另一手稳稳扶住膝边木吉他边缘柔和微笑",
     "timeOfDay": "night",

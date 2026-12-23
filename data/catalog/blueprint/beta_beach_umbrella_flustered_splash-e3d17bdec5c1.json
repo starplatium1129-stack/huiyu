@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_beach_umbrella_flustered_splash",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2510,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "beta_beach_umbrella_flustered_splash",
     "characterId": "beta_shadow",
@@ -12,7 +12,7 @@
     "title": "贝塔 · 浅滩波光间的夏日海韵",
     "category": "夏日清凉",
     "description": "阳光明媚的热带白沙滩上，她坐在退潮礁石与浅滩边缘轻拨微凉海水，发梢沾着细碎水珠，侧头望向波光粼粼的海面。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "sun-drenched tropical white sand beach with turquoise waves lapping the shore",
     "action": "坐在退潮礁石与浅滩边缘轻拨海水，侧头望向阳光海面",
     "timeOfDay": "morning",

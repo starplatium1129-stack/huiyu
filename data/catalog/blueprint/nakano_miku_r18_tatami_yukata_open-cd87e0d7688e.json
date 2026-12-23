@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_r18_tatami_yukata_open",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1853,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_miku_r18_tatami_yukata_open",
     "characterId": "nakano_miku",
@@ -75,7 +75,7 @@
     ],
     "promptProse": "She rests casually leaning against a plush floor bolster with knees bent gently over woven straw matting, softly flushed cheeks turning peacefully toward warm lantern radiance. High above, smooth cedar alcove woodwork frames a simple ink hanging scroll resting peacefully beside sliding paper screens. Along the bottom left, a traditional lattice paper floor lamp casts honeyed golden light quietly across dark timber baseboards. To the lower right, a low dark lacquered snack tray rests steadily upon smooth pale green tatami weave. Warm amber lantern glow balances cool twilight shadows in a soothing vertical candid framing with velvety shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

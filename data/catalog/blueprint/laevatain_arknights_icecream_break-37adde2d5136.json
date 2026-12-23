@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_icecream_break",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 724,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在休息区金属长凳上捧着三球冰淇淋甜筒开心低头品尝",
     "camera": "微俯斜侧宽景抓拍，展现科幻休息区与轻松日常的反差，横图构图",
@@ -53,7 +53,7 @@
       "candid",
       "depth of field"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "scifi_corridor",
       "canteen",

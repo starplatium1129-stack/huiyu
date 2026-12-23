@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc009",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 7,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc009",
     "title": "画室午后的松节油与淡紫颜料",
@@ -23,7 +23,7 @@
     "lighting": "天窗斜射暖白自然光",
     "camera": "画架与调色板前景中景",
     "emotion": "俏皮害羞",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, cream chunky knit off-shoulder sweater, caramel corduroy pinafore dress, wool beret, paint smudge on cheek, holding paintbrush, palette, leaning beside wooden easel, head tilt, amused blush, looking at viewer, art studio, easel foreground, canvas, skylight sunlight, warm dust particles, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

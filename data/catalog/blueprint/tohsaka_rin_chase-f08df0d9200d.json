@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_chase",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 149,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tohsaka_rin_chase",
     "title": "远坂凛 · 都市追逐",
@@ -63,7 +63,7 @@
       "fingertip beam",
       "injured opponents"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "mage_battle",
     "animaCaption": "Caught mid-stride leaping powerfully across a narrow rooftop gap over sleeping city streets at midnight, she balances dynamically with one arm swept wide. Her leading hand grips three fiercely glowing crimson gemstones between her fingers, throwing faint magenta sparks into the night breeze. Wind pulls her dark twin-tails sharply behind her as focused eyes track swiftly down the shadowed alley below. Rain-slicked tiled roofs, steel vents, and distant amber streetlights streak into moody urban bokeh. Dynamic tilted wide framing pulses with nocturnal kinetic energy.",
     "mossCharacterBox": [

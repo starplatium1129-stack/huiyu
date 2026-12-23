@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yumiko_breakwater_summer_sea_wind_confession",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1784,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yumiko_breakwater_summer_sea_wind_confession",
     "title": "榊由美子 · 防波堤海风中的别扭袒露",
@@ -19,7 +19,7 @@
     "lighting": "盛夏午后通透强烈的阳光照亮洁白浪花与蔚蓝海面，水泥堤面留下利落清澈的浅蓝阴影",
     "camera": "略低视角的辽阔斜侧广角，沿着笔直防波堤与消波块向海天交界延伸",
     "mood": "坦率、清爽、带着些许傲娇与夏风咸味的青春海边",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "emotional",
       "character_featured"

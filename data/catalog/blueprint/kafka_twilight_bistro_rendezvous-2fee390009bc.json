@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_twilight_bistro_rendezvous",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1037,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kafka_twilight_bistro_rendezvous",
     "title": "卡芙卡 · 街角酒馆的黄昏邂逅",
@@ -65,7 +65,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "casual_trench_coat",
     "coverageTags": [
       "daily"

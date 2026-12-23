@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_morning_coffee",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2086,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_a2_morning_coffee",
     "title": "A2 · 清晨的热饮",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She rests calmly on the edge of a simple shelter bed during early morning, holding a thick earthenware mug gently in both hands while blowing softly across faint wisps of warm steam. Crisp angled sunbeams slice quietly through weathered wooden wall cracks overhead, softly illuminating drifting dust motes. Folded gray blankets and rustic timber slats anchor the bottom edge cleanly. Fresh pale dawn light balances quiet muted shadows in a peaceful vertical portrait with blurred background.",
     "characterId": "yorha_a2",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

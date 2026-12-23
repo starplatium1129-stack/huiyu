@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_ruins_rune_decoding",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2818,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "eta_shadow_ruins_rune_decoding",
     "characterId": "eta_shadow",
@@ -12,7 +12,7 @@
     "title": "埃塔 · 古代遗迹的密纹解读",
     "category": "建筑天才",
     "description": "阳光从倾颓石顶斜洒进尘埃飞舞的古代遗迹密室，她蹲在雕满密纹的石壁旁，轻压泛黄拓印纸，侧头打着轻柔的哈欠。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "刻满古代密纹的石室与倒塌石柱遗迹",
     "action": "蹲在斑驳石壁前按住拓印纸，一手轻托炭笔，微侧过头望向斜照的光束",
     "timeOfDay": "day",

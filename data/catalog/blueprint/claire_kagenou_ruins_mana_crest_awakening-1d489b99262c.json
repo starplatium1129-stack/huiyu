@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_ruins_mana_crest_awakening",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2557,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "claire_kagenou_ruins_mana_crest_awakening",
     "title": "克莱尔 · 学园长椅的午后红茶时光",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She sits forward on a carved stone bench beneath shady oak trees, tilting a steel thermos to pour hot tea into a porcelain cup while looking down with flushed cheeks. A checkered linen cloth carries a matching saucer, a small honey jar, and a woven snack tin. A closed leather textbook with a wooden bookmark and dry fallen twigs rest beside her. Gravel paths and ivy-covered stone arches line the left while clipped hedges and sunlit academy spires appear to the right. Warm dappled leaf light offsets cool stone shade as fragrant steam drifts upward, captured in a slightly elevated three-quarter wide shot.",
     "characterId": "claire_kagenou",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

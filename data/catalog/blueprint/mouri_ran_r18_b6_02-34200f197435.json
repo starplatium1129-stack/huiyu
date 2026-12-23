@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_r18_b6_02",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1614,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mouri_ran_r18_b6_02",
     "title": "毛利兰 · 深夜复古瓷砖浴池",
@@ -58,7 +58,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "kreaStyleHint": "",
     "animaStyleHint": "",

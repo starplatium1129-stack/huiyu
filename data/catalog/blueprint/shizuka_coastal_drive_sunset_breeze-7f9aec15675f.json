@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_coastal_drive_sunset_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2245,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shizuka_coastal_drive_sunset_breeze",
     "characterId": "shizuka_hiratsuka",
@@ -12,7 +12,7 @@
     "title": "平冢静 · 沿海公路的落日兜风",
     "category": "假日出行",
     "description": "落日熔金的海岸悬崖公路旁，她放松地靠在驾驶座皮革座椅上，单手轻搭方向盘下沿，另一手撑在降下的车窗边，侧首望向灿烂海面晚霞。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "coastal cliff highway overlooking the shimmering Pacific Ocean at sunset",
     "action": "微倚在停驻观景处的车座上，一手轻搭方向盘，另一手搁在敞开的车窗框边感受温暖海风，嘴角含笑望向海平线落日。",
     "timeOfDay": "sunset",

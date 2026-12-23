@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_council_dice",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2007,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fujiwara_chika_daily_council_dice",
     "title": "藤原千花 · 规则我还没讲完呢",
@@ -41,7 +41,7 @@
     "promptProse": "Sitting leaned forward on a tufted wooden chair at the long council table, she pinches a colorful polyhedral die between two fingers while gazing down intently at an unfolded game board. Painted cardboard tiles, stacked miniature wooden tokens, and a fanned row of bright rule cards spread across the dark polished table surface. An open pencil case, a half-empty juice carton with a straw, and scattered crumpled sticky notes clutter the corner near her forearm. Tall draped classroom windows flood warm light from the left wall, stately wooden bookcases line the right side, and a framed chalkboard rests softly in the background. Golden after-school sunbeams cut across deep mahogany shadows as a slight breeze lifts one paper rule card, captured in a slightly elevated three-quarter candid wide shot.",
     "animaCaption": "She leans forward on a wooden chair at the council table, pinching a colorful die between her fingers while looking down at an open board game. Colorful game tiles, wooden player tokens, and fanned rule cards spread across the polished dark tabletop. An open pencil case, a juice carton with a straw, and scribbled sticky notes scatter near the edge. Tall sunlit windows line the left wall, heavy bookcases sit on the right, and a framed chalkboard fades into the rear. Warm golden late-afternoon beams contrast with cool wood shadows as a card corner flutters in a slightly elevated wide shot.",
     "camera": "slightly elevated three-quarter candid wide shot over board game table, shallow depth of field",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "warm golden after-school window light contrasting with cool polished mahogany shadows",
     "location": "学生会室的长桌",
     "characterId": "fujiwara_chika",

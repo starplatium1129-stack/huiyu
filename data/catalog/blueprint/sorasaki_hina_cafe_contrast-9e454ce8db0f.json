@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_cafe_contrast",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 848,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "安静坐在软垫窗边卡座里，双手轻握银色小勺稳稳停在草莓芭菲杯沿，微微偏头露出安心浅笑",
     "adult": false,
@@ -60,7 +60,7 @@
       "photo background",
       "natural lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "cafe",

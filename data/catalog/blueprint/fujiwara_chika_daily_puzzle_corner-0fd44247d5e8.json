@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_puzzle_corner",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2008,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fujiwara_chika_daily_puzzle_corner",
     "title": "藤原千花 · 最后一块在这里",
@@ -42,7 +42,7 @@
     "promptProse": "Sitting snugly on a low round wooden stool at a bookstore hobby table, she lowers a single missing jigsaw corner piece toward an open gap while gazing down with focused delight. A nearly finished colorful landscape puzzle on a cork mat, its open cardboard box lid, and a shallow plastic sorting tray anchor the foreground. Stray unplaced puzzle pieces, a ceramic mug with a tea bag tag, and a brass bookmark rest casually along the pale wood table edge. Floor-to-ceiling wooden shelves stacked with boxed games rise along the left aisle, a potted ficus plant sits near the right window, and cozy reading lamps glow softly in the background. Warm track-light pools blend into gentle afternoon daylight as a single dust speck shimmers in the sunbeam, framed in a slightly elevated three-quarter candid wide shot.",
     "animaCaption": "She sits on a round wooden stool in a cozy bookstore corner, carefully aligning the final jigsaw corner piece while looking down eagerly. A nearly completed puzzle on a cork mat, an open box lid, and a shallow sorting tray cover the foreground tabletop. Spare cardboard pieces, a ceramic teacup, and a brass bookmark rest near the wooden edge. Tall shelves of boxed games line the left wall, a potted green plant sits on the right, and warm lamps glow softly behind. Soft amber track lighting blends with cool window light in a slightly elevated three-quarter candid wide shot.",
     "camera": "slightly elevated three-quarter candid wide shot across puzzle table, shallow depth of field，宽画幅",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "soft warm pendant track light mixing with pale afternoon window daylight",
     "location": "书店的桌游角",
     "characterId": "fujiwara_chika",

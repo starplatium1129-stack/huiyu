@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_candlelight_lingerie_embrace",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2667,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunohara_shun_candlelight_lingerie_embrace",
     "characterId": "sunohara_shun",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "古典东方风格主卧的红烛摇曳间，她斜倚在雕花紫檀床榻的软枕上，轻抬手指拢起鬓发，琥珀色眼眸温柔望向案几跳动的红烛暖焰。",
     "action": "倚靠在雕花木床软枕间，轻拢鬓边碎发，侧目望向桌案跳动的红烛",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "古典东方风格主卧，雕花紫檀家具与红烛微光",
     "timeOfDay": "night",
     "lighting": "成双暖红烛光在紫檀木雕与窗纸间晕开朦胧暖雾",

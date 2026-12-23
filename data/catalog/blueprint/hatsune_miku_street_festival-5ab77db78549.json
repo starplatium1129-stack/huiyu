@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_street_festival",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 320,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hatsune_miku_street_festival",
     "title": "初音未来 · 街头庆典灯廊",
@@ -61,7 +61,7 @@
       "nostalgic street warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "festival_yukata",
     "coverageTags": [
       "daily"

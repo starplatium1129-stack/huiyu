@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_kaori_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3475,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kanzaki_kaori_lingerie_whisper",
     "characterId": "kanzaki_kaori",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜肃穆的日式静修室里，她端正跪坐在榻榻米上，两米长的细长刀鞘平放在身前地板，一手轻按木鞘，垂目静思。",
     "outfitId": "saint_one_shoulder_modal_set",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

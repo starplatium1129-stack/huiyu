@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_dorm_rainy_research_desk",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2556,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "claire_kagenou_dorm_rainy_research_desk",
     "title": "克莱尔 · 暴雨深夜的伏案解密",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Seated forward at a heavy wooden study desk, she props her chin in one palm and holds a feather quill beside an open chart, gaze focused earnestly downward. Above, tall dark window panes streaked with rain reflect faint stormy blue. Along the left side, a brass desk lamp shines warmly beside stacked reference volumes over dark mahogany wood. Warm amber lamplight offsets cool night rain tones through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "characterId": "claire_kagenou",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_crimson_dissolve_silk_poster",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19165,
   "createdAt": "2026-12-20T06:40:00+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "acheron_crimson_dissolve_silk_poster",
     "characterId": "acheron",
@@ -22,7 +22,7 @@
     "animaStyleHint": "ink_wash_darkbrush",
     "description": "灰紫虚无被绯红泼彩撕裂的抽象艺术海报空间中，她半倚于悬浮的暗色石阶上，一手轻覆胸口，侧首凝望散落的绯红花瓣与墨滴。",
     "outfitId": "spider_lily_silk_robe",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "loungewear"
     ],

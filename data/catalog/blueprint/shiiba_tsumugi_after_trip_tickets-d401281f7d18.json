@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_trip_tickets",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2494,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_trip_tickets",
     "characterId": "shiiba_tsumugi",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "Leaning thoughtfully across a bright morning dining table, she guides a fountain pen neatly along an unfolded travel map beside printed rail tickets. Pale linen curtains soften vibrant early sunlight floating through the upper room. A white ceramic pitcher sits on the left beside a honey-oak tabletop marked with crisp window shadows. Cheerful golden morning rays balance cool interior shade inside a crisp vertical candid view using shallow depth of field across the natural vertical frame.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",

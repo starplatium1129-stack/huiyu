@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_battle_dress_kite_retrieval",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3944,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ikaros_battle_dress_kite_retrieval",
     "characterId": "ikaros",
@@ -58,7 +58,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "stone_wall",
       "caught_kite",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ciel_morning_kitchen_curry_tasting",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1330,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "微倚灶台边双手端着微冒热气的咖喱勺轻轻吹凉，嘴角扬起俏皮浅笑望向餐桌方向",
     "camera": "Bright lively morning kitchen framing across simmering pot and countertop",
@@ -54,7 +54,7 @@
       "crisp morning",
       "cozy interior"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "kitchen",
       "apron",

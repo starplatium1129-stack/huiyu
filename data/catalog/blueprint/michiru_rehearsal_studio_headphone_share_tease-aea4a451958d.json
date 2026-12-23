@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_rehearsal_studio_headphone_share_tease",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2624,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "michiru_rehearsal_studio_headphone_share_tease",
     "title": "冰堂美智留 · 排练室木地板的耳机分享",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "She sits cross-legged next to a large amplifier stack, looking down as she untangles wired studio headphones. An electric guitar sits in a metal stand beside a compact effects pedalboard and a folding music stand. Guitar picks, a drink can, and a lyric notebook clutter the worn wooden floor. Dark acoustic foam panels cover the left wall while a microphone stand and coiled cables occupy the right background. Warm overhead spotlights glint off metal amp knobs against dim studio shadows in a slightly elevated three-quarter candid wide shot.",
     "characterId": "hyoudou_michiru",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

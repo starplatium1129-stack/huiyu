@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_velvet_midnight_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3087,
   "createdAt": "2026-11-04T15:22:22.723187200+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hoolheyak_arknights_velvet_midnight_whisper",
     "characterId": "hoolheyak_arknights",
@@ -20,7 +20,7 @@
     "sampleRating": "R15",
     "description": "高空奢华套房暮色低沉，她斜倚在深红丝绒贵妃榻上，指尖轻晃高脚杯凝望落地窗外璀璨灯火。",
     "outfitId": "sheer_black_lace_babydoll",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [],
     "sceneTags": [
       "twilight",

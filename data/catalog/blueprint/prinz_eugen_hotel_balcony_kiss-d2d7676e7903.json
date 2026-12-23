@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_hotel_balcony_kiss",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 2152,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "prinz_eugen_hotel_balcony_kiss",
     "characterId": "prinz_eugen",
@@ -12,7 +12,7 @@
     "title": "欧根亲王 · 海景阳台的月夜回首",
     "category": "私密温存",
     "description": "月色与浪涛相伴的豪华海景套房阳台上，她微倚石质栏杆轻晃高脚杯，仰头侧望漫天繁星与月光碎海。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "月色清澈、浪声阵阵的海景套房阳台",
     "action": "斜倚白色石质阳台栏杆，轻握半杯微红酒液，仰首侧望海面月色与夜风吹动的纱幔",
     "timeOfDay": "night",

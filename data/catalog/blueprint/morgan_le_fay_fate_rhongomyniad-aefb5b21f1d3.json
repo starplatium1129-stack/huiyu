@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_rhongomyniad",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 190,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "negativeTokens": [
       "readable inscription"
@@ -63,7 +63,7 @@
       "dramatic depth of field",
       "cinematic composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "winter_queen",
     "coverageTags": [],
     "animaCaption": "She perches on the carved granite plinth of the winter palace balcony, steadying a tall luminous spear while looking away toward the dusk horizon. Frosted iron braziers glow softly with blue embers beside drifted snow. Ice shards and rime cover the marble terrace. Gothic spires rise against dark clouds on the left, while snowy courtyards drop toward amber twilight on the right. Wintry dusk clashes with silver-blue light amid blowing snow in a low-angle candid wide shot with depth of field.",

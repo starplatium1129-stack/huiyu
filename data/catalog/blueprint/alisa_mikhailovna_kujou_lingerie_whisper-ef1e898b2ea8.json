@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alisa_mikhailovna_kujou_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3250,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alisa_mikhailovna_kujou_lingerie_whisper",
     "characterId": "alisa_mikhailovna_kujou",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "公寓高层的寂静深夜。艾莉莎穿着银白与天蓝蕾丝拼接的真丝吊带裙，独自抱着双膝蜷坐在落地窗前的羊毛垫上。夜风透过微敞的窗缝吹乱银白长发，她把下巴深埋在膝头，脸颊滚烫通红，用只有自己能听懂的俄语飞快地自言自语——「……Я люблю тебя（我喜欢你）……笨蛋政近，反正你也听不懂，我才不会当面说第二次呢……」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

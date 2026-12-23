@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_marley_street",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 982,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "侧坐在街角矮石阶边缘屈起一膝，双手稳稳交叉搭在膝头稍作休整，神情沉静锐利凝望长街远端",
     "camera": "竖构图偏右纵深微仰，左侧延伸浅色石砖立面与拱门阴影，浅景深自然",
@@ -51,7 +51,7 @@
       "crisp focus",
       "gentle contrast"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "street",
       "black_uniform",

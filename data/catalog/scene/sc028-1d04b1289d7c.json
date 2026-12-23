@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc028",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 80,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc028",
     "title": "烛光大厅的双人礼服整理",
@@ -24,7 +24,7 @@
     "lighting": "水晶烛台暖金侧光与复古木墙暗影",
     "camera": "双人平视半身中景横幅",
     "emotion": "温馨默契",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "",
     "compositionIntent": "group",
     "prompt": "2girls, vintage banquet parlor, warm candelabra glow, velvet sofa, medium shot, photo background, shallow depth of field, (ayachi_nene, ayachi_nene_on_left, silver white hair, low twintails, purple eyes, ahoge, pink ribbons, pearl white chiffon off-shoulder evening gown, pink satin waist sash, holding small floral bouquet, shy radiant smile, looking at viewer) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, champagne and black satin evening gown, leaning gently toward left, slender fingers straightening Nene's hair ornament, fond quiet smile)",

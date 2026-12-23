@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_intimate_dorm_hairband_release",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2036,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "characterId": "shirai_kuroko",
     "outfitId": "tokiwadai_uniform",
@@ -12,7 +12,7 @@
     "title": "白井黑子 · 宿舍夜灯下的卸防瞬间",
     "category": "私密温存",
     "description": "常盘台宿舍深夜静谧的台灯下，黑子卸下了风纪委员的红袖标。她轻轻解开两侧的双马尾发带，柔顺的茶红色卷发彻底披散在单薄的白衬衫肩头。解开第一颗扣子后，她坐在床沿微微仰头，茶色眼眸中退去了白日的凌厉与吵闹，只余下温润如水的深情凝望。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "安静温暖的常盘台宿舍房间",
     "action": "坐在床沿微微仰头放松肩颈，长发自然垂落肩头，双手轻撑柔软床褥，目光温柔失焦停留在天花板柔光之间",
     "timeOfDay": "night",

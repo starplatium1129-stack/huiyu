@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_morning_bed_ear_touch",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2678,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunaookami_shiroko_morning_bed_ear_touch",
     "characterId": "sunaookami_shiroko",
@@ -12,7 +12,7 @@
     "title": "砂狼白子 · 晨曦微光的静谧靠坐",
     "category": "私密温存",
     "description": "清晨阳光透过薄纱窗帘洒满安静的卧室，她半靠在松软的枕头间，偏头望向窗边摇曳的树影，双颊泛起微暖红晕。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晨光斑驳、安静柔和的居家卧室",
     "action": "懒洋洋地倚靠在堆叠的软枕上，微微侧头闭目轻嗅晨风气息，指尖轻搭在枕畔。",
     "timeOfDay": "morning",

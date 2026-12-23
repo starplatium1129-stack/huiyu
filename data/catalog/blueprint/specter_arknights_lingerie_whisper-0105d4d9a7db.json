@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3152,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "specter_arknights_lingerie_whisper",
     "characterId": "specter_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "午夜静谧的艺术雕刻工作室内，她坐在低矮木质工作长椅上，单手轻扶未完成的深海纹大理石雕像，视线安静望向窗外微弱月光下的石粉浮尘。",
     "outfitId": "coral_lace_bralette",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

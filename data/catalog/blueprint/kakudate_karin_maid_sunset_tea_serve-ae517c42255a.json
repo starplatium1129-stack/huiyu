@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_maid_sunset_tea_serve",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2662,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kakudate_karin_maid_sunset_tea_serve",
     "characterId": "kakudate_karin",
@@ -12,7 +12,7 @@
     "title": "角楯花凛 · 黄昏窗前的茶点准备",
     "category": "职场日常",
     "description": "金橙黄昏洒满摆放着装备箱的战术社团室，她俯身在窗边低矮茶几前稳妥放下银质茶盘，低头仔细摆正骨瓷茶杯。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "tactical club room with weapon cases at golden sunset",
     "action": "俯身在黄昏窗边茶几前稳妥放下银质茶盘，低头仔细摆正茶杯",
     "timeOfDay": "sunset",

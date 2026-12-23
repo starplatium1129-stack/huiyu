@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_r18_backstage_rush",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1837,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kita_ikuyo_r18_backstage_rush",
     "characterId": "kita_ikuyo",
@@ -74,7 +74,7 @@
     ],
     "promptProse": "She perches atop a large black amplifier cabinet pressing both palms gently against warm cheeks while glancing shyly toward bright hallway light spilling through the doorway. High overhead, exposed dark acoustic ceiling trusses cross narrow industrial conduits bathed in soft dusk shadow. Along the left edge, stacked steel speaker grilles rise beside a slim vertical crack illuminating dust from the lit corridor. Down across the lower floor, coiled black audio cables sprawl neatly next to heavy latched guitar flight cases. Cool dim backstage shadows collide with warm amber doorway light in an intimate vertical capture with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

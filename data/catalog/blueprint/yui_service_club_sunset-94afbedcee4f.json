@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yui_service_club_sunset",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 348,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yui_service_club_sunset",
     "characterId": "yuigahama_yui",
@@ -60,7 +60,7 @@
     "lighting": "浓郁温暖的黄昏斜阳穿过宽大玻璃窗，在木质长桌与茶面上洒满流动金辉",
     "camera": "略偏侧面的斜向广角抓拍，将长桌、书柜与飘动白色薄帘收入画框",
     "mood": "温暖、怀旧且带着淡淡青春余韵的放学后黄昏",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic",
       "daily"

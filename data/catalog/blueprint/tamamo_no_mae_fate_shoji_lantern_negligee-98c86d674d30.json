@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_shoji_lantern_negligee",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19124,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_shoji_lantern_negligee",
     "characterId": "tamamo_no_mae_fate",
@@ -22,7 +22,7 @@
     "animaStyleHint": "vn_event_cg",
     "description": "障子木门微掩的传统和室里，柔和的纸面行灯散发出琥珀色暖光。她跪坐在榻榻米矮几旁低头轻执瓷壶，缓缓将温热清酒斟入白玉小盏。",
     "outfitId": "fox_silk_negligee",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

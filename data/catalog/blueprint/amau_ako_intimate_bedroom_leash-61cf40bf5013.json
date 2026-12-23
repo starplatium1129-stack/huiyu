@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_intimate_bedroom_leash",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 2099,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amau_ako_intimate_bedroom_leash",
     "characterId": "amau_ako",
@@ -12,7 +12,7 @@
     "title": "居室床榻的柔和夜光",
     "category": "私密温存",
     "description": "安静私密的居室深夜里，她半跪在柔软床榻的蓬松枕间，微低头闭目浅笑，侧颊轻靠在松软被褥边缘。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "柔和温暖的私密居室床榻",
     "action": "半跪在软床枕间，轻偏头靠向松软被褥，视线低垂温顺安静",
     "timeOfDay": "night",

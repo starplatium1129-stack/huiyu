@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_bow_maintenance",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19086,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "typhoeus_arknights_bow_maintenance",
     "characterId": "typhoeus_arknights",
@@ -18,7 +18,7 @@
     "mood": "沉稳精细、静谧专注",
     "description": "傍晚安静的装备保养工坊内，她俯身坐在宽大橡木工作台前，细心地给复合弓弓弦上蜡并检查羽箭笔直度，灯光柔和温暖。",
     "outfitId": "workshop_canvas_apron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

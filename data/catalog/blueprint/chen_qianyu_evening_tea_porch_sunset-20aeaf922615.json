@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_evening_tea_porch_sunset",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2629,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "chen_qianyu_evening_tea_porch_sunset",
     "characterId": "chen_qianyu",
@@ -12,7 +12,7 @@
     "title": "陈千语 · 檐廊夕阳下的茶香独酌",
     "category": "私享时刻",
     "description": "夕阳染红的传统木质檐廊上，她跪坐在柔软席垫上单手托腮，轻捧温热粗陶茶杯，静静望向微风吹拂的庭院。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "traditional wooden porch overlooking garden at sunset",
     "action": "单手托腮跪坐在木廊席垫上，轻捧茶杯望向夕阳庭院",
     "timeOfDay": "sunset",

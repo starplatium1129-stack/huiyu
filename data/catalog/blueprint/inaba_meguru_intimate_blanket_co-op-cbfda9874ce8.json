@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_intimate_blanket_co-op",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2002,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "characterId": "inaba_meguru",
     "outfitId": "night_camisole",
@@ -12,7 +12,7 @@
     "title": "因幡巡 · 被窝里的深夜掌机微光",
     "category": "私密温存",
     "description": "深夜静谧的卧室里，她蜷缩在厚实柔软的棉被窝中低头专注看着发光掌机屏幕，脸颊被柔和微光轻轻照亮。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "温馨安静的深夜卧房厚实暖被中",
     "action": "蜷缩在厚实暖被中双手稳握发光掌机，低头专注看着屏幕，脸颊被微光照亮",
     "timeOfDay": "night",

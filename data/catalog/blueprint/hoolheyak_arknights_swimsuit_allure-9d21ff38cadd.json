@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3126,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hoolheyak_arknights_swimsuit_allure",
     "characterId": "hoolheyak_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "临海半淹没的古老白石祭坛沐浴着午后阳光，她单手支颐侧卧于浅水石阶，悠然望向荡漾海波。",
     "outfitId": "kukulkan_plume_monokini",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

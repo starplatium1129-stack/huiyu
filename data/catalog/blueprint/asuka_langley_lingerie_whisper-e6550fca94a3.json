@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3281,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "asuka_langley_lingerie_whisper",
     "characterId": "asuka_langley",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "葛城公寓沐浴后的晚间时光。惣流·明日香·兰格雷洗完澡，换上一套亮红色的细带莫代尔背心和平角短裤。她光着脚踩在吸水地毯上，把红色吹风机立在梳妆台旁，任凭被热风吹干的茶红长发在空中肆意飘扬。双手叉在腰间，胸口随着呼吸起伏，她挑眉斜视着门外的你——「笨蛋真嗣……你站在那里发什么呆？洗手间我已经用完了！再偷看的话，我就叫美里把你踢出去睡玄关哦！」",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

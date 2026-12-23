@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_azur_uniform_command_desk_rest",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2722,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "st_louis_azur_uniform_command_desk_rest",
     "characterId": "st_louis_azur",
@@ -13,7 +13,7 @@
     "category": "职场日常",
     "description": "午后斜阳洒进宽敞的海军指挥室，落地窗外港口水面波光粼粼。她端坐在厚重实木办公桌边沿短暂休息，指尖轻按眉心，侧首望向远处的港湾与吊机。",
     "action": "端坐于指挥室办公桌边沿，指尖轻按眉心侧望落地窗外海港",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "俯瞰海港落地大窗的宏伟海事指挥室",
     "timeOfDay": "afternoon",
     "lighting": "warm late afternoon sunlight pouring through tall glass panes against cool shadowed wood paneling",

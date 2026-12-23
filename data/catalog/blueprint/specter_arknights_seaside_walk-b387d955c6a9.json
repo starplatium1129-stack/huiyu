@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_seaside_walk",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3028,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "specter_arknights_seaside_walk",
     "characterId": "specter_arknights",
@@ -61,7 +61,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

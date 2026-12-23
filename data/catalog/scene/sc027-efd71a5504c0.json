@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc027",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 32,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc027",
     "title": "安全屋壁炉地毯的卸装交托",
@@ -23,7 +23,7 @@
     "lighting": "低位壁炉橙红火光与窗外冷蓝夜色",
     "camera": "俯视斜角七分身亲密构图",
     "emotion": "卸防沉溺",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, burgundy turtleneck sweater, sweater lift, bare breasts, nipples, bare belly, bottomless, no panties, pussy, leather thigh holster, black thighhighs, discarded charcoal trench coat, lying on wool rug, knees bent, legs parted, reaching towards viewer, heavy blush, parted lips, glistening teary eyes, looking at viewer, glowing fireplace light, warm orange highlights, cool blue shadows, dark safehouse, from above, dutch angle, cowboy shot, shallow depth of field, photo background, blurred background",
     "negative": "",

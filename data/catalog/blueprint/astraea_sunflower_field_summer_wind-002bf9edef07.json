@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_sunflower_field_summer_wind",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2752,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "astraea_sunflower_field_summer_wind",
     "characterId": "astraea",
@@ -12,7 +12,7 @@
     "title": "阿斯特蕾亚 · 向日葵花海的夏风微笑",
     "category": "Sora no Otoshimono",
     "description": "盛夏的向日葵花田如金色海洋，阿斯特蕾亚身着碎花吊带裙，轻按被微风吹起的草帽，纯真笑容与花海共灿。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晴朗午后盛放的辽阔金黄向日葵花田小径旁",
     "action": "坐在花田木质休息长凳上，一手轻扶身旁木板边缘，另一手轻轻护住肩侧一朵向阳绽放的向日葵花茎，笑容天真灿烂",
     "timeOfDay": "晴朗午后",

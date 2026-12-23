@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_air_duct_stealth_finger_shh",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2618,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frenda_air_duct_stealth_finger_shh",
     "title": "芙兰达 · 通风管道栅栏后的潜伏观察",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "A focused young woman crouches quietly inside a narrow galvanized metal air duct at night, peering outward through slotted louvers while resting her fingertips silently on the cool metal edge. Riveted galvanized ceiling seams catch thin crisp slices of warm corridor light overhead. Parallel metal vent slats frame the left side above matte dusty sheet metal duct seams below. Warm amber corridor slivers contrast sharply with cool steel-blue duct shadows in a candid vertical angle with shallow bokeh.",
     "characterId": "frenda_seivelun",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

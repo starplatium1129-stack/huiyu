@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc277",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 68,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc277",
     "title": "后台化妆镜前的紫绣蕾丝与黑丝",
@@ -23,7 +23,7 @@
     "lighting": "化妆镜串灯暖黄轮廓光与室内柔光",
     "camera": "极限斜角广角俯拍横幅",
     "emotion": "羞怯挑逗",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, lavender floral embroidered bra, matching purple lace panties, cleavage, black thighhighs with ribbon ties, sitting leaned back on folding chair, pulling stocking up thigh with both hands, one leg extended toward foreground, soft blush, parted lips, looking at viewer, backstage dressing room, grey metal lockers, vanity mirror framed with glowing warm bulbs, warm rim light on dark hair and lavender lace, extreme dutch angle, from above, wide angle, photo background, shallow depth of field, blurred background",
     "negative": "standing",

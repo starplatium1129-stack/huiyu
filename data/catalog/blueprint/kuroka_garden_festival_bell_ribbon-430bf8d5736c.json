@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroka_garden_festival_bell_ribbon",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2204,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroka_garden_festival_bell_ribbon",
     "characterId": "kuroka",
@@ -12,7 +12,7 @@
     "title": "黑歌 · 夏夜祭典灯廊的铜铃小憩",
     "category": "浪漫约会",
     "description": "夏夜神社参道两旁挂满朱红灯笼，晚风带着木香与蝉鸣吹过石阶。她坐在石阶边缘轻轻晃动，侧目欣赏随风微微摇曳的灯火与铜铃微光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "traditional summer festival lantern path at night",
     "action": "坐在挂满红灯笼的神社石阶边缘，指尖轻碰石面，侧目欣赏随夜风摇曳的红灯笼。",
     "timeOfDay": "night",

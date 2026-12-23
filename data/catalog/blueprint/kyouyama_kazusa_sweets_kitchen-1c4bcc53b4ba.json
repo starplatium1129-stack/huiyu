@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_sweets_kitchen",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 855,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "倚在厚实木质烘焙台边缘，一手扶稳瓷碗，另一手握着不锈钢打蛋器顺时针搅匀面糊，目光低垂专注。",
     "adult": false,
@@ -58,7 +58,7 @@
       "shallow depth of field",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",

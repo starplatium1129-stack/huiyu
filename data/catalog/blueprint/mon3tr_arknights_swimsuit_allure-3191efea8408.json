@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3159,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mon3tr_arknights_swimsuit_allure",
     "characterId": "mon3tr_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "月蚀深夜人迹罕至的海蚀洞内，荧光海藻沿湿润暗礁发出幽绿微光，她单膝半蹲在黑色玄武岩边，单手按住湿石望向洞外翻涌墨潮。",
     "outfitId": "crystalline_emerald_aquatic_suit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_river_lantern_evening",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 711,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shu_arknights_river_lantern_evening",
     "characterId": "shu_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "下午",
     "camera": "side-angled three-quarter candid wide shot looking toward the street window",
     "outfitId": "oatmeal_cafe_layers",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "cafe",
       "table",

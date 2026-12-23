@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_lingerie_whisper",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 3459,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "astraea_lingerie_whisper",
     "characterId": "astraea",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜半两点樱井宅的走廊。循着窸窸窣窣的包装袋响声拉开被窝，只见战斗力最强却笨蛋度顶级的近战人造天使阿斯特蕾亚正缩在棉被深处。她穿着羽毛滚边的纯白薄纱吊带睡衣，嘴里塞着半块红豆铜锣烧，怀里还死死护着薯片。被手电筒照个正着的她泪眼汪汪，金色长发凌乱，光之翼慌乱地拍打着——「呜哇啊啊！智树……不、不是的！这个点心它……它自己飞进阿斯特蕾亚嘴里的！求求你不要没收，肚子真的好饿嘛！」",
     "outfitId": "pure_white_lace_camisole",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

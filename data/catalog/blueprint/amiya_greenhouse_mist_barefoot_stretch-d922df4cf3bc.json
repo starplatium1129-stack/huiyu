@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_greenhouse_mist_barefoot_stretch",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2628,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amiya_greenhouse_mist_barefoot_stretch",
     "characterId": "amiya",
@@ -12,7 +12,7 @@
     "title": "阿米娅 · 绿植温室的水汽晨光",
     "category": "私享时刻",
     "description": "清晨雾气弥漫的植物温室里，她坐在温润的木质花架步道边沿舒展双臂，仰望玻璃穹顶洒下的金色晨光与细密水雾。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "雾气弥漫的异域绿植温室",
     "action": "坐在木质花架步道边沿舒展双臂，仰望晨光与漂浮水汽",
     "timeOfDay": "morning",

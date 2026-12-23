@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rias_beach_resort_sunshade_drink",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1279,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rias_beach_resort_sunshade_drink",
     "title": "莉雅丝 · 碧海金沙的遮阳伞午后",
@@ -60,7 +60,7 @@
       "vivid coastal colors"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "sensual_swimsuit",
     "coverageTags": [
       "vacation",

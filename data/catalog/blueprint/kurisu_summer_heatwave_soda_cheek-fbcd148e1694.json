@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_summer_heatwave_soda_cheek",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2324,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurisu_summer_heatwave_soda_cheek",
     "characterId": "makise_kurisu",
@@ -12,7 +12,7 @@
     "title": "牧濑红莉栖 · 盛夏故障与冰镇汽水",
     "category": "校园日常",
     "description": "闷热的午后实验室里，吊扇慢吞吞地旋转，半拉下的百叶窗切出明暗条纹。她瘫坐在旧沙发上，将凝满水珠的冰镇汽水罐轻贴在泛红的脸颊上，侧目望向窗外滚烫的光影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "sweltering summer lab room with spinning ceiling fan and half-drawn blinds",
     "action": "坐在实验室旧沙发上，将冰镇汽水罐轻贴在泛红的脸颊降温，侧目望向半掩的百叶窗。",
     "timeOfDay": "afternoon",

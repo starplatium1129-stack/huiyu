@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3252,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sylphiette_lingerie_whisper",
     "characterId": "sylphiette",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "微风轻拂的静谧午后，欧风木质新居卧室内，她安静坐在床头轻拢被风吹起的浅绿窗帘，精灵尖耳微微轻颤，眼神温柔望向窗外葱茏溪林。",
     "outfitId": "asura_clover_slip",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

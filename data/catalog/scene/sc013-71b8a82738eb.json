@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc013",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 42,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc013",
     "title": "樱花步道落进掌心的花瓣",
@@ -23,7 +23,7 @@
     "lighting": "清透春日散射光与花影斑驳",
     "camera": "树枝花簇前景斜角半身中景",
     "emotion": "毒舌含笑",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, misty blue striped french drawstring shirt dress, thin silver-rimmed glasses, woven tote bag on shoulder, holding out open palm catching cherry blossom petal, sidelong amused glance at viewer, faint teasing smirk, riverside cherry blossom walkway, blurred sakura branch foreground, drifting pink petals, clear spring afternoon light, dappled petal shadows, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

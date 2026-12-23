@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc04",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3204,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "优雅坐于铺满深色天鹅绒的贡多拉船座前倾身子，指尖轻柔触碰荡漾的运河水面，眸中倒映水灯微光。",
     "adult": false,
@@ -62,7 +62,7 @@
       "historic canal",
       "soft bokeh"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",

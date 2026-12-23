@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinobu_mansion_tending_wounds",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1448,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "端正跪坐在编织蒲团上，双手稳稳轻托装满药草的白瓷小碗，眼神专注带着温柔浅笑",
     "adult": false,
@@ -59,7 +59,7 @@
       "photo background",
       "soft lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "bandage",

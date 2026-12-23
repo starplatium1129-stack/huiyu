@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_cozy_blanket_roomwear_snuggle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1996,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "power_cozy_blanket_roomwear_snuggle",
     "characterId": "power",
@@ -12,7 +12,7 @@
     "outfitId": "fleece_cat_hoodie_pajamas",
     "category": "私密温存",
     "description": "暖炉旁的木地板上，穿着猫耳毛绒居家服的帕瓦将自己裹在厚毛毯里，伸手拽着身边人的衣角，嘴里嘟囔着嫌冷却不肯松手。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "温暖明亮的冬日公寓客厅",
     "action": "缩在厚实绒面毛毯里窝在沙发角落，轻拽毯边嘟着嘴偏头望向窗外冬景",
     "timeOfDay": "night",

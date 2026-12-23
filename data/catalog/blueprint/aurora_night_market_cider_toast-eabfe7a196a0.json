@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_night_market_cider_toast",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2530,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aurora_night_market_cider_toast",
     "characterId": "aurora_shadow",
@@ -12,7 +12,7 @@
     "title": "奥萝拉 · 异界夜市的苹果糖香",
     "category": "现世漫游",
     "description": "灯火辉煌的异界夜市小巷里，她兴致勃勃地坐在小吃摊边的矮木凳上，双手捧着晶莹剔透的苹果糖轻咬一口，侧目欣赏摇曳的灯笼。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "挂满暖色灯笼与蒸汽缭绕的繁华夜市小巷",
     "action": "坐在木质摊位矮凳上，双手捧着红亮透明的苹果糖轻轻品尝，眼眸亮晶晶地侧望灯笼街景",
     "timeOfDay": "night",

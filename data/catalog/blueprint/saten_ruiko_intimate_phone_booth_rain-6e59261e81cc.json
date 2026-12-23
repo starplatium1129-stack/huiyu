@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_intimate_phone_booth_rain",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2043,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "characterId": "saten_ruiko",
     "outfitId": "sakugawa_sailor",
@@ -12,7 +12,7 @@
     "title": "佐天泪子 · 雨天公用电话亭的避雨时刻",
     "category": "私密温存",
     "description": "黄昏暴雨骤降，狭窄复古公用电话亭成为暂时的避雨角落。她背靠被暴雨冲刷的玻璃壁，微红着耳根望向门外倾泻的雨幕。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "黄昏暴雨倾泻的狭窄复古公用电话亭",
     "action": "背靠被暴雨冲刷的复古电话亭玻璃壁，微红着耳根望向门外雨幕。",
     "timeOfDay": "dusk",

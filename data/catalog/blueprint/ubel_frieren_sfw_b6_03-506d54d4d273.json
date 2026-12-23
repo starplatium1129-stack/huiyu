@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_sfw_b6_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 129,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "ubel_frieren_sfw_b6_03",
     "title": "尤贝尔 · 旅店窗边的皮具修补",
@@ -61,7 +61,7 @@
       "fantasy slice of life"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

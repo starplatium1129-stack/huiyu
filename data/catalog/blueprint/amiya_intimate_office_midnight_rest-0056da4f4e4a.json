@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_intimate_office_midnight_rest",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2016,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "characterId": "amiya",
     "outfitId": "restday_knit",
@@ -12,7 +12,7 @@
     "title": "阿米娅 · 深夜指挥室的安稳小憩",
     "category": "私密温存",
     "description": "罗德岛深夜的指挥官办公室内，繁重的战术批阅终于告一段落。阿米娅卸下了厚重的指挥外套与戒指，身着柔软的奶油色毛衣，不知不觉在沙发扶手边沉沉睡去。当博士为她轻轻盖上毯子时，娇小的兔耳微微晃动，在熟睡中伸出双手握住了熟悉的手指。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "昏暗安静的舰桥指挥办公室",
     "action": "伏在铺有柔软毯垫的办公桌案边安心熟睡，单臂枕在桌面文件旁，侧脸面向暖色台灯微微呼吸，眉眼彻底放松。",
     "timeOfDay": "night",

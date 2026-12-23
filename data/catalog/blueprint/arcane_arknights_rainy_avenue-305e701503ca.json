@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_rainy_avenue",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19095,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arcane_arknights_rainy_avenue",
     "characterId": "arcane_arknights",
@@ -18,7 +18,7 @@
     "mood": "微凉雨意与静谧烟火气",
     "description": "傍晚细雨轻洒武陵城郊的青石板街，诀在茶肆屋檐下微躬身倾斜长柄伞抖落雨水，低头看着伞骨滑落的水珠。身旁木凳放着牛皮纸油纸包与温热陶茶杯，青石台阶边停着折叠提篮与湿润雨鞋印，街巷左侧暖黄纸灯笼逐盏亮起，右侧则是雨雾朦胧的黛瓦长街。",
     "outfitId": "mist_trench_coat",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

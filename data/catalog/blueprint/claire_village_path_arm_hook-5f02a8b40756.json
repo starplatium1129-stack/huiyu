@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_village_path_arm_hook",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2526,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "claire_village_path_arm_hook",
     "characterId": "claire_kagenou",
@@ -12,7 +12,7 @@
     "title": "克莱尔 · 归乡林荫的矮墙小憩",
     "category": "长姐日常",
     "description": "乡间橡树荫下的土路边，她侧身倚靠在长满青苔的矮石墙上，轻按身旁的藤编篮，目光温柔望向蜿蜒小路远处的村舍炊烟。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "rustic shaded dirt country path flanked by tall oak trees and stone fences",
     "action": "侧倚在覆满苔藓的乡间矮石墙旁，一手轻搭石墙边缘，一手扶着放在墙头上的编织野餐篮，偏头望向林荫大道尽头。",
     "timeOfDay": "morning",

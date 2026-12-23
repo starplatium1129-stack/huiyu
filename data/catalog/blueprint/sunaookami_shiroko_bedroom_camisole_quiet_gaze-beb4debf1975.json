@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_bedroom_camisole_quiet_gaze",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2675,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunaookami_shiroko_bedroom_camisole_quiet_gaze",
     "characterId": "sunaookami_shiroko",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "月色柔和的整洁宿舍卧室里，她安静地跪坐在单人床铺中央，双手轻叠在膝前，侧首望向窗外静谧的夜色沙丘。",
     "action": "安静跪坐在整洁的床褥上，脊背挺直双手轻叠，神色清冷宁静地望向窗外月光。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "整洁朴素、洒满柔和月光的宿舍单人卧室",
     "timeOfDay": "night",
     "lighting": "清冷银白月光透过百叶窗缝隙倾泻在床单与木地板上，墙角映出淡暖台灯微晕",

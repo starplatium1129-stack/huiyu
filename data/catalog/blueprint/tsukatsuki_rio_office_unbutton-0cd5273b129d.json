@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_office_unbutton",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 887,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "安静坐在办公椅中，双腿优雅交叠在桌侧，头顶悬浮微光光环，视线望向落地窗外沉睡的城市夜景",
     "adult": false,
@@ -55,7 +55,7 @@
       "depth of field",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "office",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_night_sky_balcony_yuuji_thought",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1169,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kazuki_night_sky_balcony_yuuji_thought",
     "title": "风见一姬 · 繁星穹顶下的月下凝思",
@@ -64,7 +64,7 @@
       "quiet atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She leans against a marble balcony rail at night, gently tucking her hair while looking out toward distant valley lights. A porcelain saucer, a brass finial, and a folded linen cloth rest along the smooth stone ledge. An open notebook, a silver fountain pen, and stray petals clutter the flat railing surface nearby. Warm amber terrace doors frame the left side, opening on the right toward pine ridges beneath a deep starry sky in the background. Silver moonlight meets warm interior amber as drifting mist passes, framed as a slightly elevated three-quarter candid wide shot with shallow depth of field.",
     "mossCharacterBox": [
       0.16,

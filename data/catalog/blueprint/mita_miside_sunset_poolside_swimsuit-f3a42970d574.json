@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_sunset_poolside_swimsuit",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19137,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mita_miside_sunset_poolside_swimsuit",
     "characterId": "mita_miside",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_key_visual",
     "description": "俯瞰晚霞海景的高空露台无边泳池畔，她坐在落日染金的池边轻晃双脚溅起晶莹水花，抬手拢发望向远处晚霞。",
     "outfitId": "summer_ocean_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "swimsuit"
     ],

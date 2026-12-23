@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 787,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "坐在礼堂花架旁低头整理精致花卡与纸绳花结，嘴角藏着俏皮笑意",
     "adult": false,
@@ -58,7 +58,7 @@
       "photo background",
       "polished parquet floor"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "wedding_dress",

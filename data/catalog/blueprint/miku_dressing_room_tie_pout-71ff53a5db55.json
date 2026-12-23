@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miku_dressing_room_tie_pout",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2216,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "miku_dressing_room_tie_pout",
     "characterId": "izayoi_miku",
@@ -12,7 +12,7 @@
     "title": "诱宵美九 · 演出后台梳妆镜前的整妆",
     "category": "浪漫约会",
     "description": "演唱会开始前的后台VIP休息室里，她坐在发光梳妆镜前微微噘嘴，手里轻持耳麦准备最后的登台确认。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "演唱会后台VIP梳妆休息室",
     "action": "坐在后台梳妆台软凳上轻抿唇彩并调整手持耳麦",
     "timeOfDay": "night",

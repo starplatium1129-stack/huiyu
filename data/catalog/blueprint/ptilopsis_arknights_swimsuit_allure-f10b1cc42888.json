@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3155,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "ptilopsis_arknights_swimsuit_allure",
     "characterId": "ptilopsis_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "午后日光充沛的热带水环境模拟实验池畔，她端坐在防滑大理石浅水台阶上，膝头平放防水平板，低头核对环境温度读数。",
     "outfitId": "rhine_ergonomic_swimsuit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

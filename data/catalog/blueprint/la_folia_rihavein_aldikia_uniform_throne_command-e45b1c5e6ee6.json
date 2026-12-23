@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_aldikia_uniform_throne_command",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2744,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "la_folia_rihavein_aldikia_uniform_throne_command",
     "characterId": "la_folia_rihavein",
@@ -13,7 +13,7 @@
     "category": "职场日常",
     "description": "宏伟如教堂般的王宫宝座厅里，午后光束穿过高耸的彩色玻璃窗，在大理石地面铺开瑰丽光斑。她端坐于鎏金宝座上，手扶礼仪细剑，侧目望向彩绘光柱静静沉思。",
     "action": "端坐于彩窗映照的鎏金宝座之上，手扶礼仪细剑剑柄，侧目望向斜落的彩绘光柱。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "magnificent cathedral-like royal throne room with stained glass windows",
     "timeOfDay": "afternoon",
     "lighting": "towering shafts of afternoon light colored ruby, sapphire, and gold through stained glass windows contrasting cool marble vaults",

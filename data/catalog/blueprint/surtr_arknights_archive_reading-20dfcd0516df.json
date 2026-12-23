@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_archive_reading",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 521,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "倚坐在长桌边单手扶桌沿，另一手轻翻摊开的旧典籍，视线落在书页上。",
     "camera": "竖屏略俯斜侧抓拍，书架纵深清晰延展，浅景深。",
@@ -53,7 +53,7 @@
       "crisp clarity",
       "neutral palette"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "standing",
       "leaning_on_table",

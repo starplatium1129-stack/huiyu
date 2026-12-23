@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lucy_lunar_regolith_earthrise_walking",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1100,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "单膝轻蹲坐在灰白月面玄武岩块上，一手稳稳按在身侧岩石表面，另一手轻搭膝头，仰首望向远方漆黑天际中的蔚蓝地球",
     "camera": "低机位广角斜拍，将前景月壤脚印与远方悬浮地球纳入辽阔构图",
@@ -51,7 +51,7 @@
       "cinematic framing",
       "quiet wonder"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "moon",
       "space",

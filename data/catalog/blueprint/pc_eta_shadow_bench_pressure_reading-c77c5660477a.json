@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_eta_shadow_bench_pressure_reading",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3918,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_eta_shadow_bench_pressure_reading",
     "characterId": "eta_shadow",
@@ -68,7 +68,7 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "mossCharacterBox": [
       0.16,
       0.24,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_adjusting_necktie_caught_blush",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1310,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "她轻倚在抛光胡桃木镜台边缘，一手轻扶桌面沿边，另一手微微停在脸颊旁，闻声微偏过头，眸光略显意外地望向窗外洒入的晨光。",
     "camera": "宽幅横向晨景抓拍，人物居于画面左侧，右侧展示椭圆形复古镜面、木质托盘与百叶窗透出的斜阳，浅景深自然柔焦。",
@@ -57,7 +57,7 @@
       "floating dust",
       "natural grain"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "dressing_room",
       "adjusting_necktie",

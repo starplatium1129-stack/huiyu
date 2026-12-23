@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_dusk_street",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 600,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "倚靠在街角低矮石墙边沿轻提工具包，垂眸注视脚边被夕阳拉长的石板光影。",
     "camera": "微低斜侧逆光构图，沿石板街道延伸向远处夕照路口",
@@ -47,7 +47,7 @@
       "textured brick and stone",
       "peaceful urban twilight"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "street",
       "victorian_street",

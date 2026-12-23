@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3293,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "murasame_swimsuit_allure",
     "characterId": "murasame",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "盛夏初晨神社后山溪流清冽透彻，她坐在朱红色小木桥边缘，双脚浸入冰凉溪水轻轻晃动水花，低头含笑看着波光倒影。",
     "outfitId": "murasamemaru_shrine_swimdress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

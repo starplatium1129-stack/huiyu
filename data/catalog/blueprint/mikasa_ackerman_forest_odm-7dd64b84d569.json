@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_forest_odm",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 979,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "屈膝半蹲蓄势于粗壮枝干上方，双手紧扣钢缆握把，侧首凝视林海深处的锚点准备疾驰",
     "camera": "dynamic diagonal wide framing, looking up through canopy",
@@ -47,7 +47,7 @@
       "wide environmental view",
       "layered depth"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "forest",
       "odm_gear",

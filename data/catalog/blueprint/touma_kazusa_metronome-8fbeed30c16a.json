@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_metronome",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2387,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "touma_kazusa_metronome",
     "characterId": "touma_kazusa",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She sits angled on a piano bench leaning one elbow on a grand piano rim, looking down at tempo notes on a small pad. A stopped wooden metronome, an open score, and a pencil rest on the lid. Eraser shavings, a crumpled note, and a water glass dot the rack. Shuttered windows band the left wall, while wood panels recede right. Morning rays gleam on black lacquer and dust in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yui_r18_service_club_desk_afterschool",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 351,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yui_r18_service_club_desk_afterschool",
     "characterId": "yuigahama_yui",
@@ -68,7 +68,7 @@
     "lighting": "浓郁的傍晚斜阳透过大排教室玻璃窗倾泻而入，形成长长的桌面光斑",
     "camera": "微俯拍斜侧面广角构图，突出黄昏光影与木桌延伸感",
     "mood": "怀旧、明快、带着青春黄昏特有的温柔与微涩",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "kreaStyleHint": "",
     "animaStyleHint": "",
     "sampleRating": "R15",

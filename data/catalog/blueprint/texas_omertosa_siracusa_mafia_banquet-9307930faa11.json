@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "texas_omertosa_siracusa_mafia_banquet",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 661,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "端坐在复古高背皮椅上双腿优雅交叠，单手轻按在金色剑柄顶端，目光沉静冷峻地望向雨帘遮蔽的长窗。",
     "camera": "Low-angle symmetric three-quarter framing balanced between roaring stone hearth flames on one side and rain-streaked gothic banquet windows on the other.",
@@ -51,7 +51,7 @@
       "polished stone floor",
       "anime illustration"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "mansion",
       "fireplace",

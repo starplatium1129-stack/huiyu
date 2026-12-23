@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3351,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yanami_anna_lingerie_whisper",
     "characterId": "yanami_anna",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "周日傍晚暖光照亮温馨的小卧室，她盘腿坐在榻榻米上怀抱超大桶草莓冰淇淋，嘴里含着大勺子，眼角带着夸张的小委屈望向桌面空零食盒。",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

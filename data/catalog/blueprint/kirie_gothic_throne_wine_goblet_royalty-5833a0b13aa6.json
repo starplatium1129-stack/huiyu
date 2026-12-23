@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kirie_gothic_throne_wine_goblet_royalty",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2591,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kirie_gothic_throne_wine_goblet_royalty",
     "title": "篝之雾枝 · 古堡王座的深红夜宴",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "She rests regally within the black carved throne gently swirling crimson wine in a gleaming goblet toward the vast stained window. Towering gothic stone arches cradle a glowing red moon high above the majestic hall. Heavy ribbed columns ascend along the left flank while flickering iron torch stands illuminate carved stone on the right. Polished dark marble steps anchor the base in a striking vertical frame with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
     "characterId": "kagari_no_kirie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [
       "underexposed",
       "silhouette"

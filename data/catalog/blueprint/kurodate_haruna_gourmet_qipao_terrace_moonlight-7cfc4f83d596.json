@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_gourmet_qipao_terrace_moonlight",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2672,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurodate_haruna_gourmet_qipao_terrace_moonlight",
     "characterId": "kurodate_haruna",
@@ -13,7 +13,7 @@
     "category": "私享时刻",
     "description": "满月高悬的古典宴会厅露台外，少女轻倚着雕花白石栏杆，指尖轻托下颌低头端详瓷盘上的精致夜宵茶点，灯影与月色相映成趣。",
     "action": "轻倚古典石栏低头端详白瓷盘中的精致茶点",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "满月下的古典宴会厅露台",
     "timeOfDay": "night",
     "lighting": "宴会厅透出的暖琥珀晶灯光与清冷银白月色交融于石栏表面",

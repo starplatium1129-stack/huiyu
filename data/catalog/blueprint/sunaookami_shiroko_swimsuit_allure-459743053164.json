@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3439,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunaookami_shiroko_swimsuit_allure",
     "characterId": "sunaookami_shiroko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "沙漠沿海公路晨风猎猎。砂狼白子身穿阿拜多斯骑行风连体防晒拉链泳衣，额头上推着防风镜。四十公里骑行结束后，她靠着公路护栏微微拉下拉链散热，狼耳在海风中警觉微动，面容沉着却认真地递来水壶，眼神透着信赖与坚毅。",
     "outfitId": "abydos_rashguard_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

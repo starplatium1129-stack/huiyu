@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc308",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 87,
   "createdAt": "2026-11-28T01:52:58.432894400+00:00",
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc308",
     "title": "魔女之夜剧场版海报",
@@ -23,7 +23,7 @@
     "lighting": "魔法阵冷蓝轮廓光与星海辉光",
     "camera": "竖版电影海报构图与精确排字",
     "emotion": "神秘优雅",
-    "recommendedSize": "768×1280",
+    "recommendedSize": "1152×1536",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, nene_witch_canonical, witch hat, pink striped hat ribbon, black cape with vivid pink lining, criss-cross halter top, black pleated miniskirt, floating silver hair, upper body three quarter view, turning back gracefully, glowing cyan magic circle, purple starfield, floating luminous particles, minimalist anime theatrical poster, text, english text, lettering",
     "negative": "generic witch dress, plain black dress, full-length gown, credits, billing block, small text, barcode",

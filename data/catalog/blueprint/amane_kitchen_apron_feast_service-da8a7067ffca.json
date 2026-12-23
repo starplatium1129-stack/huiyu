@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amane_kitchen_apron_feast_service",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1176,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amane_kitchen_apron_feast_service",
     "title": "周防天音 · 傍晚木吧台的暖心汤勺",
@@ -61,7 +61,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She leans forward over a warm oak kitchen counter, steadying a wooden tasting spoon while looking down at swirling steam. A heavy ceramic pot rests on a woven trivet next to chopped herbs and neatly stacked bowls. Wooden chopsticks, a folded linen cloth, and a glass salt shaker scatter nearby on the smooth timber. Hanging copper pans shine against tiled walls on the left while deep dusk twilight glows beyond the right window. Warm pendant lights contrast cozily with cool evening blue as soft steam rises in a slightly elevated three-quarter candid wide shot.",
     "mossCharacterBox": [
       0.2,

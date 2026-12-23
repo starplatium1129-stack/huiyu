@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_lantern_festival",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 652,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "倚靠木桥栏杆坐下轻举酒葫芦，侧目赏满街花灯",
     "camera": "横向广角抓拍，人物居右倚栏侧望，左侧灯笼与桥影形成冷暖景深",
@@ -54,7 +54,7 @@
       "wide angle",
       "horizontal framing"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "lantern",
       "festival",

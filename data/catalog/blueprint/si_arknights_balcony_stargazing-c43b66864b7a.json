@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_balcony_stargazing",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1765,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "si_arknights_balcony_stargazing",
     "characterId": "si_arknights",
@@ -18,7 +18,7 @@
     "mood": "宁静、澄澈、带有微微科幻浪漫感",
     "description": "夜晚微风轻拂露天天台，她坐在长椅上轻轻梳理缠绕的白色耳机线，抬头仰望双月高悬的深邃星空露出宁静微笑。",
     "outfitId": "sfw_oversized_hoodie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

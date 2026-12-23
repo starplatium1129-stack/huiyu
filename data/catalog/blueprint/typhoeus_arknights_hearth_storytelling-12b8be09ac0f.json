@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_hearth_storytelling",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19087,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "typhoeus_arknights_hearth_storytelling",
     "characterId": "typhoeus_arknights",
@@ -18,7 +18,7 @@
     "mood": "nostalgic, snug, fireside quiet",
     "description": "夜晚的前哨木屋壁炉休息室被跳动柴火染上琥珀暖光。她盘腿坐在壁炉前的厚实编织毯上，低头翻开膝头微微泛黄的旧野外笔记本，安静回味过往见闻。",
     "outfitId": "hearth_cable_knit",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily",
       "story"

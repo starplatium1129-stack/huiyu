@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_swimsuit_pool",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 902,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "坐在泳池边木质躺椅上，低头端详小圆桌上的冰镇果汁与波光",
     "adult": false,
@@ -57,7 +57,7 @@
       "depth of field",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makina_dinnertable_foul_mouthed_chaos_giggle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1797,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "makina_dinnertable_foul_mouthed_chaos_giggle",
     "title": "入巢莳菜 · 餐厅长桌的欢快午餐",
@@ -19,7 +19,7 @@
     "lighting": "长木桌上方暖色吊灯洒下的明快温暖餐桌光与丰富的菜肴反光",
     "camera": "横向广角抓拍，人物居右欢笑侧望，左侧阳光长桌与木椅整齐延展",
     "mood": "欢脱温馨",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "character_featured"
     ],

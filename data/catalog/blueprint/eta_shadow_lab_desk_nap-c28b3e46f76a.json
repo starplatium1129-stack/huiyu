@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_lab_desk_nap",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2817,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "eta_shadow_lab_desk_nap",
     "characterId": "eta_shadow",
@@ -12,7 +12,7 @@
     "title": "埃塔 · 实验台上的午睡时刻",
     "category": "疯狂研究",
     "description": "午后阳光透进堆满器皿与笔记的神秘实验室，她直接枕着交叠的手臂趴在实验台上熟睡，身旁玻璃烧杯里的淡蓝液体还在轻轻冒泡。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "堆满玻璃烧杯与公式笔记的午后实验室",
     "action": "疲惫地枕着交叠的双臂趴在实验台上沉睡，脸颊轻贴着写满推导公式的摊开笔记本，呼吸平稳安详。",
     "timeOfDay": "afternoon",

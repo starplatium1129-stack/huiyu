@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lucy_highway_monorail_riding_wind",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1101,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "半坐于连接处低矮护栏边，单手紧握金属扶手迎风侧望霓虹流光",
     "camera": "横向广角动态构图，人物居右抓握扶手，左侧高速霓虹轨道拉出景深",
@@ -57,7 +57,7 @@
       "wide angle",
       "horizontal framing"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "monorail",
       "train",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_canteen",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 736,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "沿着食堂过道轻快放慢脚步，双手稳稳端着盛有热餐的金属餐盘，侧目搜寻靠窗空座露出轻松笑意",
     "camera": "横向宽幅自然跟拍，浅景深虚化前景桌角与窗外天光，暖黄食物热气对比基地冷灰钢墙",
@@ -54,7 +54,7 @@
       "ambient light",
       "rich environment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "canteen",
       "lunch",

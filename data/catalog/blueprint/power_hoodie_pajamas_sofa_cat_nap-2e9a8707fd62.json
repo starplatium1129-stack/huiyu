@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_hoodie_pajamas_sofa_cat_nap",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2687,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "power_hoodie_pajamas_sofa_cat_nap",
     "characterId": "power",
@@ -13,7 +13,7 @@
     "category": "休闲时光",
     "description": "午后略显凌乱的公寓客厅，阳光透过半拉百叶窗洒在软垫沙发上。她大咧咧瘫坐抱紧窝在怀里的猫咪，低头专注啃着酥脆零食。",
     "action": "大咧咧瘫坐在堆满零食袋的客厅沙发上怀抱猫咪，低头啃零食",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "堆满零食袋与软垫的居家公寓客厅",
     "timeOfDay": "afternoon",
     "lighting": "斜射进百叶窗的暖金色午后日光与室内柔影",

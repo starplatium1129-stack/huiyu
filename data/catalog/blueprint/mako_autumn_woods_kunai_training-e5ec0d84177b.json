@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mako_autumn_woods_kunai_training",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1135,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "单膝轻踏稳踩青苔岩石，侧身蓄力轻举练习苦无，目光锐利斜望林间",
     "camera": "横向广角秋林景，人物居左倚岩蓄势，右侧红枫落叶与古道纵深延展",
@@ -55,7 +55,7 @@
       "wide angle",
       "horizontal framing"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "autumn_leaves",
       "maple_trees",

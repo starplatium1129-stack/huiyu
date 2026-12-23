@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3490,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "touma_kazusa_swimsuit_allure",
     "characterId": "touma_kazusa",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "北国海岬寂静冷冽的傍晚。冬马和纱身着极简黑白琴键单肩挂脖泳装，独自坐在灰黑色的潮湿砾石滩上。冷风吹拂着她凌乱的黑发，手中乐谱在风中翻卷。她微微别过头去，虽然口中依旧冷淡倔强，但紧挨着你的身躯与微颤的指尖，却泄露出她深藏心底的不安与深情。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

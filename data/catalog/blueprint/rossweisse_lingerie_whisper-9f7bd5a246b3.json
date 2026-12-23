@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3463,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rossweisse_lingerie_whisper",
     "characterId": "rossweisse",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "兵藤家客厅矮桌前，桌上整齐放着几张折角超市打折传单与喝空的冰结罐。侧身伏在矮桌上，银发凌乱散在肩前，因微醺而通红着脸颊，修长手指抓着超市特价券，醉眼迷蒙地冲着一诚喃喃抱怨。 她微微抬眸轻语——“一诚君……！呜呜，为什么大家都有男朋友，就只有我总是在抢打折便当……你、你也觉得我很没有女人味吗？！”",
     "outfitId": "sheer_indigo_silk_nightgown",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

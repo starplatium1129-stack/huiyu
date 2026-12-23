@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc01",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3901,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "侧倚着天台安全栏杆坐在水泥矮台边缘，双手轻搭护栏下杆，微微侧头望向晚风拂过的夕阳天际线",
     "adult": false,
@@ -60,7 +60,7 @@
       "nostalgic twilight mood",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "standing",

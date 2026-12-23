@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_r18_silk_cheongsam_slit_intimacy",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1906,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cinderella_r18_silk_cheongsam_slit_intimacy",
     "characterId": "cinderella_nikke",
@@ -18,7 +18,7 @@
     "timeOfDay": "深夜",
     "camera": "intimate wide horizontal framing partially veiled by a lacquered folding screen",
     "outfitId": "slender_glass_cheongsam",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "folding_screen",
       "cheongsam",

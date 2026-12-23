@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_bridal_vow_gold_chapel",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 258,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ishtar_bridal_vow_gold_chapel",
     "title": "伊什塔尔 · 金色圣殿长廊的盛典时刻",
@@ -63,7 +63,7 @@
       "classic elegance"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

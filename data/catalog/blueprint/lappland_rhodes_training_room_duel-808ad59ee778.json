@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_rhodes_training_room_duel",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 671,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "蜷靠在阳光洒落的转角沙发上微眯双眼，神态放松惬意",
     "camera": "柔和斜侧竖屏抓拍，突出午后阳光洒在转角沙发的层次",
@@ -53,7 +53,7 @@
       "woven fabric texture",
       "high detail"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "lounge",
       "sofa",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_winter_market",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19085,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "typhoeus_arknights_winter_market",
     "characterId": "typhoeus_arknights",
@@ -18,7 +18,7 @@
     "mood": "寒冷雪夜中热腾腾的市集烟火感",
     "description": "开拓前哨的雪夜集市亮起成串暖黄灯珠，提弗洛斯俯身靠在木质热饮摊台前，低头认真地用木勺搅拌刚冲好的热姜茶，唇角带着轻快笑意。木台上摆着冒热气的铜壶、玻璃罐装肉桂姜片与一排纸杯，摊角散落着硬币零钱盘、毛线手套与纸袋装烤栗子，左侧是人影绰绰的雪地集市帐篷，右侧暖灯照亮木棚与飘落的细雪。",
     "outfitId": "sami_winter_parka",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

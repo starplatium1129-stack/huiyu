@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_coastal_road_cycling",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2124,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunaookami_shiroko_coastal_road_cycling",
     "characterId": "sunaookami_shiroko",
@@ -12,7 +12,7 @@
     "title": "砂狼白子 · 沿海公路的晨风骑行",
     "category": "骑行青春",
     "description": "夏日拂晓的沿海环岛公路，碧蓝的海浪拍打着礁石溅起洁白浪花。白子脚踩专业公路自行车与老师并驾齐驱，贴身骑行服勾勒出没有一丝赘肉的矫健修长身段。晨风拂动她银灰色的短发与灵动狼耳，她侧身望来，冰蓝色的眼眸中闪烁着清澈见底的纯粹喜悦。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晨光清澈的蔚蓝海滨公路车道旁",
     "action": "坐在公路自行车车座上微微前倾，双手稳握弯把刹车位置，侧首迎着晨风望向辽阔海面",
     "timeOfDay": "morning",

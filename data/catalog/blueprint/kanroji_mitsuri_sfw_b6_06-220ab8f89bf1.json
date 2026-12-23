@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_06",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1463,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "跪坐在茶桌软垫上，双手轻捧热茶与草莓大福，微笑低头轻嗅甜香",
     "adult": false,
@@ -52,7 +52,7 @@
       "shallow depth of field",
       "cozy sweetness"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "tea",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_plum_garden_tea_nap",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2112,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunohara_shun_plum_garden_tea_nap",
     "characterId": "sunohara_shun",
@@ -12,7 +12,7 @@
     "title": "春原瞬 · 梅花园庭院的午后品茗",
     "category": "日常相处",
     "description": "落英缤纷的古典梅花庭院里，暗红梅瓣随微风落在青石板与木桌表面。她端坐在雕花圆桌旁单手轻托青瓷茶杯，侧首欣赏缓缓飘落的梅瓣。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "traditional Shanhaijing plum blossom courtyard garden",
     "action": "端坐梅花庭院雕花木桌旁，单手轻托青瓷茶杯欣赏飘落梅瓣",
     "timeOfDay": "afternoon",

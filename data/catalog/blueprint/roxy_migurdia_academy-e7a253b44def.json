@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_academy",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 453,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "稳坐在图书馆木梯台阶上，双臂稳稳托住摊开的古老厚皮典籍，垂眸细读泛黄书页间微光符文",
     "camera": "竖幅微俯斜侧构图，浅景深虚化高层木质书架，窗外冷光与桌面黄铜灯暖光交织",
@@ -55,7 +55,7 @@
       "quiet study",
       "natural pose"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "library",
       "academy",

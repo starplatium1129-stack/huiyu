@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_lost_property",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2015,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shirai_kuroko_daily_lost_property",
     "title": "白井黑子 · 失物袋上的小蝴蝶结",
@@ -44,7 +44,7 @@
     "promptProse": "She sits neatly upright at a tidy steel-and-wood office desk, looking down intently while placing a brass keyring into a clear zip-lock evidence bag. Beside the bag rest a wooden clipboard with a printed inventory sheet, an ink stamp pad, and a small cardboard tag spool. Realistic desk clutter includes a paperclip dish spilled slightly at the corner, a half-full plastic water bottle, and a stack of color-coded binders. Tall metal filing cabinets labeled with tidy index cards anchor the left wall, while sunlit horizontal window blinds and a potted fern fill the right background. Bright daytime slats of light contrast against cool desk shadows as a tiny tag string swings lightly, captured in a slightly elevated diagonal three-quarter candid wide shot.",
     "animaCaption": "She sits at a tidy office desk, looking down carefully while sealing a brass keyring inside a clear registration bag. A wooden clipboard, stamp pad, and tag spool rest beside her hands. Clutter includes spilled paperclips, a plastic water bottle, and stacked color-coded binders. Metal filing cabinets line the left side while sunlit window blinds and a potted fern anchor the right background. Striped daylight cuts across cool office shadows in a slightly elevated diagonal wide shot.",
     "camera": "slightly elevated diagonal three-quarter candid wide shot, office depth of field",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "白昼透过百叶窗的清透斜光，桌面明亮干净，阴影呈现出规整条纹",
     "location": "风纪委员支部的办公桌",
     "characterId": "shirai_kuroko",

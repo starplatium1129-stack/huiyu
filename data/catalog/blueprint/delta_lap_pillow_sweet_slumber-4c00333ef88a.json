@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_lap_pillow_sweet_slumber",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2478,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "delta_lap_pillow_sweet_slumber",
     "characterId": "delta_shadow",
@@ -12,7 +12,7 @@
     "title": "德尔塔 · 橡树荫下的午后小憩",
     "category": "静谧小憩",
     "description": "微风轻拂的青草山坡上，她蜷缩侧卧在巨型橡树浓荫下的软垫毛毯上，轻闭双眼安静打盹，面庞沐浴着碎金光影。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "巨型橡树树荫下的青草山坡",
     "action": "侧卧在树荫铺开的浅色软毯上，头枕着卷起的厚毛毯边缘，面庞安详微侧避开刺眼阳光",
     "timeOfDay": "afternoon",

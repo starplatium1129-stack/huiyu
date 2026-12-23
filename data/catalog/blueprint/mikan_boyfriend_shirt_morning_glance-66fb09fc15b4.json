@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikan_boyfriend_shirt_morning_glance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1778,
   "createdAt": "2026-10-21T15:20:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mikan_boyfriend_shirt_morning_glance",
     "title": "结城美柑 · 晨光窗台的羞怯回眸",
@@ -18,7 +18,7 @@
     "location": "洒满柔美晨光的卧室窗台木地板",
     "mood": "温柔、明快、充满刚苏醒的松弛感",
     "timeOfDay": "早晨",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "window",

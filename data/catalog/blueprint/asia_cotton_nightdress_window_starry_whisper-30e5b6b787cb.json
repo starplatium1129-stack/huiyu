@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_cotton_nightdress_window_starry_whisper",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2770,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "asia_cotton_nightdress_window_starry_whisper",
     "characterId": "asia_argento",
@@ -12,7 +12,7 @@
     "title": "爱西亚 · 星空窗畔的静谧祈愿",
     "category": "High School DxD",
     "description": "夜幕繁星闪烁，爱西亚穿着柔软的纯白荷叶边棉质长睡裙倚在卧房窗棂边，双手交握抵在胸前，月光将她镀上一层朦胧的银白光晕。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "月光清辉洒满的安静卧室白色木框窗台旁",
     "action": "安静坐在铺着软垫的窗边低矮木凳上，双手轻合搁在膝头一本微厚的小型精装祈祷册上，微垂眼帘静谧祈愿",
     "timeOfDay": "夜深",

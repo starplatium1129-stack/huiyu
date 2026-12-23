@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_freezing_storm_open_parka_warmth",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1808,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_freezing_storm_open_parka_warmth",
     "title": "爱丽丝 · 冰封雪洞中的营火温存",
@@ -19,7 +19,7 @@
     "lighting": "营火微光暖橙色与冰洞幽蓝背景形成的极具戏剧性的冷暖交融光影",
     "camera": "竖幅偏左构图，右侧留出冰晶洞壁与篝火光影，幽蓝冰冷与橙黄火光强烈交融",
     "mood": "依恋温暖",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "emotional",
       "character_featured"

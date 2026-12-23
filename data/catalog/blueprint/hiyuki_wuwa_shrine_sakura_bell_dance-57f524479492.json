@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_shrine_sakura_bell_dance",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19153,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hiyuki_wuwa_shrine_sakura_bell_dance",
     "characterId": "hiyuki_wuwa",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_key_visual",
     "description": "暮色中寒雪与逆季绯樱同时飘落于朱红鸟居古社，她跪坐在落满花瓣与薄雪的石阶前，轻摇金色神乐铃仰望飞舞樱雪。",
     "outfitId": "crimson_sakura_furisode",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "formal"
     ],

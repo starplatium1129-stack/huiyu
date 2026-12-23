@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_chocolate_launch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2797,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "gamma_shadow_chocolate_launch",
     "characterId": "gamma_shadow",
@@ -12,7 +12,7 @@
     "title": "伽玛 · 巧克力新品发布会",
     "category": "商会帝国",
     "description": "水晶吊灯璀璨的展厅内，她倚在丝绒长展台边轻轻掀起深色绸布一角，低头细看排列整齐的烫金巧克力礼盒并露出满意浅笑。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "水晶吊灯下的商会新品展厅与礼盒长台",
     "action": "倚靠在长展台边缘，轻掀深色布帘一角展示整齐陈列的巧克力礼盒，低头核对包装细节",
     "timeOfDay": "day",

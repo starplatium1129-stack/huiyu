@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_rain_garden",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 892,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "斜坐在微湿的雕花石凳上，指尖轻触手边伞柄与沾露的蔷薇花枝，侧首望向花丛。",
     "adult": false,
@@ -59,7 +59,7 @@
       "european courtyard",
       "serene"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",

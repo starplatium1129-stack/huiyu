@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_meat_feast_celebration",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1993,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "power_meat_feast_celebration",
     "characterId": "power",
@@ -12,7 +12,7 @@
     "outfitId": "public_safety_devil_hunter_suit",
     "category": "日常搞笑",
     "description": "热气腾腾的夜晚烤肉店内，她斜坐在木质卡座长椅上，双手捧起冒烟烤盘边的夹子，兴冲冲盯着滋滋作响的肉排。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "灯火喧嚣的日式炭火烤肉店卡座",
     "action": "兴奋地前倾坐在卡座长椅上，一手抓着金属烤夹，一手指向烤网上翻滚油花的厚切牛排，眉眼亮晶晶",
     "timeOfDay": "night",

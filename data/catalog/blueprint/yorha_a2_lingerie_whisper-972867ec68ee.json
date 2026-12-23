@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3427,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_a2_lingerie_whisper",
     "characterId": "yorha_a2",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "寄叶部队叛逃后的荒废都市工厂高层，锈蚀钢架外是漫天废墟与落日尘埃。坐在废墟大楼生锈的工字钢梁边缘，单手扶着破损的大剑剑柄，长发在风中乱舞，机械义体皮肤带着战斗风霜的磨损与划痕，冷漠独眸俯视着残破的世界。 她微微抬眸轻语——“……寄叶的追兵吗？不对……是你。离我远点。在我的系统彻底停转之前……我只想一个人呆着。”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

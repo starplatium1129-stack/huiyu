@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iori_sunset_ramen_street_casual",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 927,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在路边红色铁栏杆上，一手稳持竹签小食，微侧头望向巷口夕阳轻藏小食",
     "camera": "竖构图低角度微仰街头抓拍，上方呈现纵横电线与晚霞天空，下方带出柏油路面与井盖纹理",
@@ -53,7 +53,7 @@
       "urban evening",
       "realistic texture"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "street",
       "alley",

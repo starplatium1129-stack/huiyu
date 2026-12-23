@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc056",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 81,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc056",
     "title": "星光咖啡馆的跨界甜点午后",
@@ -24,7 +24,7 @@
     "lighting": "明澈午后橱窗斜阳与瓷器高光",
     "camera": "木桌甜点前景中景横幅",
     "emotion": "明朗惬意",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "",
     "compositionIntent": "group",
     "prompt": "2girls, cozy wooden cafe booth, sunlit window, strawberry parfait, porcelain teapot, warm afternoon window light, medium shot, shallow depth of field, blurred background, photo background, (ayachi_nene, ayachi_nene_on_left, silver white hair, low twintails, purple eyes, ahoge, navy school blazer, yellow bowtie, grey plaid skirt, sitting at booth, holding parfait spoon, delighted sparkling smile) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, white collared shirt, purple ribbon, brown suspender skirt, standing beside table, leaning forward, pouring tea, steaming teacup, calm amused smile)",

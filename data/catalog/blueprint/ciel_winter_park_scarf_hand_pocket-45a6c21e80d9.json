@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ciel_winter_park_scarf_hand_pocket",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1334,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "她与身旁同伴并肩坐在积着薄雪的公园木长椅边，双手轻轻合拢捧着一只温热陶瓷保温杯取暖，呼着淡淡白气侧首望向雪地松影与同伴。",
     "camera": "宽幅横向冬日黄昏，人物居于画面右侧，左侧铺展覆盖薄雪的小径、挂满霜雪的青松与昏黄复古路灯，浅景深冷暖动人。",
@@ -56,7 +56,7 @@
       "natural grain",
       "cozy winter"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "winter",
       "park",

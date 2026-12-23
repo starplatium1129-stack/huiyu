@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_komine_sachi_mihama_uniform_courtyard_notes",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19040,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_komine_sachi_mihama_uniform_courtyard_notes",
     "characterId": "komine_sachi",
@@ -21,7 +21,7 @@
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "school_corridor",
       "brick_archway",

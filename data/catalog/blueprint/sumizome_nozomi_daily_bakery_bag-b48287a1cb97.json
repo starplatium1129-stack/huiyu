@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_daily_bakery_bag",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1989,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sumizome_nozomi_daily_bakery_bag",
     "title": "墨染希 · 晨光面包店的暖香",
@@ -44,7 +44,7 @@
     "promptProse": "She sits happily on a weathered wooden bench outside the sunlit neighborhood bakery, breaking open a warm golden pastry gently with both hands while focusing her cheerful lowered gaze on its flaky crisp center. High above, striped canvas shop awnings cast dappled morning sunlight cleanly across warm rustic timber storefront framing. Along the right flank, soft bokeh blurs quiet sidewalk signage and sunlit green potted herbs lining the cozy bakery glass window. Down beneath the wooden bench legs, pale sunlit sidewalk flagstones catch crisp morning tree shadows across the tidy curb. Warm golden morning sunlight blends playfully with cool blue porch shade in a wholesome vertical candid perspective accented by airy shallow depth of field.",
     "animaCaption": "She sits cheerfully on a plain wooden bench outside a cozy neighborhood bakery, breaking a warm golden bread roll gently in both hands as she looks fondly down at the crisp crumb. A sunlit striped shop awning rises warmly above rustic glass storefront windows overhead. At right blur potted green herbs and gentle street signage above pale sunlit sidewalk pavers. Warm crisp morning sunlight balances cool porch shadows in a friendly vertical candid scene with gentle shallow depth of field.",
     "camera": "竖屏略高斜侧抓拍，人物居左坐于木凳，右侧虚化店招与街道晨光通透",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "lighting": "柔和上午自然日光穿过遮阳篷边缘，在石砖地上投下清透斜影",
     "location": "上午阳光明媚的社区面包店木质门廊前",
     "characterId": "sumizome_nozomi",

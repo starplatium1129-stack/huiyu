@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_daily_shrine_sweep",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1988,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sumizome_nozomi_daily_shrine_sweep",
     "title": "墨染希 · 石阶上新落的叶子",
@@ -41,7 +41,7 @@
     "promptProse": "She bends slightly on the mossy stone steps of a quiet Shinto shrine, looking down attentively as both hands guide a rustic bamboo broom to gather crisp fallen leaves into a neat corner pile. A woven bamboo dustpan sits on the step below her beside a weathered wooden bucket used for damp rags. Scattered amber leaves cling to damp crevices along the stair risers, thin moss coats the carved stone curbing, and a folded linen cloth lies neatly across the bucket rim near her feet. A row of stone lanterns and towering cedar trunks ascends to the left, while aged timber balustrades and vermilion railing accents recede into misty foliage on the right. Cool dawn shade contrasts with warm slanting sunbeams as stray leaves tumble gently down the stone in a low-angle candid wide shot with crisp foreground texture and soft background depth.",
     "animaCaption": "She bends forward on the mossy stone steps of a quiet Shinto shrine, looking down while guiding a bamboo broom to sweep fallen leaves into a neat pile. A woven dustpan and a weathered wooden bucket rest on the lower step in the foreground. Amber leaves cling to damp stone risers, soft moss edges the curb, and a folded linen cloth rests near her feet. Stone lanterns and tall cedars line the left side, while timber railings vanish into misty shrine trees on the right. Slanting dawn sunlight slices through cool blue shade as drifting leaves stir in a low-angle candid wide shot.",
     "camera": "略低机位广角斜拍，延伸石阶纵深并呈现林间晨光，横图构图",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "清冽晨曦穿过参天树冠洒下斑驳光柱，冷暖交替宁静清透",
     "location": "清晨静谧、绿苔点点的日本神社石阶步道",
     "characterId": "sumizome_nozomi",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3489,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "ogiso_setsuna_lingerie_whisper",
     "characterId": "ogiso_setsuna",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "峰城大附属音乐教室角落，钢琴旁整齐叠放着未完成的五线谱。怀抱木吉他坐在琴凳上，微低下头拨弄着琴弦，柔顺长发滑落遮住侧颊，眼神带着深切的依恋与患得患失的柔情。 她微微抬眸轻语——“春希君……明明约定好了不再贪心的，可是每当我换上这件睡衣看着你，就又想把整颗心都交给你了。”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

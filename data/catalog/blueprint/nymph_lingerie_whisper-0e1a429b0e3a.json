@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3470,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nymph_lingerie_whisper",
     "characterId": "nymph",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "小镇最高处生锈水塔圆顶，晚霞如火烧云般铺满整片地平线。坐在水塔边缘，双手捏着薯片袋，双马尾在晚风中扬起，透明电子羽翼微颤，泪眼汪汪地别过头娇嗔。 她微微抬眸轻语——“笨蛋……低等下仆！才没有特意打扮成这样给你看呢……把那边的苹果糖递给我啦！”",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

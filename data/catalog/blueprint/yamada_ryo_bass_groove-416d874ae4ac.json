@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_bass_groove",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1829,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yamada_ryo_bass_groove",
     "characterId": "yamada_ryo",
@@ -58,7 +58,7 @@
     ],
     "promptProse": "She perches coolly on a tall black stage stool inside a dim underground livehouse, cradling a gleaming electric bass guitar with eyes softly closed and head tilted down toward the fretboard. Heavy speaker cabinets stand behind a wedge monitor and a slender microphone stand casting sleek diagonal shadows across the scuffed dark stage planks. Coiled patch cables, spare guitar picks taped to the stand, and a small bottle of water scatter casually near the base of her stool. Towering amp stacks and tangled audio looms fill the moody left wing, while soft drifting stage haze and distant glowing exit signs recede into the deep right background. Piercing cyan and violet spotlights carve crisp rims through smoky air as suspended dust glows softly in a slightly low three-quarter candid wide shot with cinematic depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_living_room_greeting",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19131,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mita_miside_living_room_greeting",
     "characterId": "mita_miside",
@@ -22,7 +22,7 @@
     "animaStyleHint": "kyotoani_style",
     "description": "午后阳光透进整洁的日式小公寓客厅，她坐在原木餐桌旁双手捧着温热陶瓷杯，微微低头轻轻吹散杯口热气。",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

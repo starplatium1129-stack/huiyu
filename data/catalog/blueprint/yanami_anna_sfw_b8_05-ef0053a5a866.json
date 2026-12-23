@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_05",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1668,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_05",
     "title": "八奈见杏菜 · 海边防波堤的薯条时光",
@@ -64,7 +64,7 @@
       "realistic outdoor"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

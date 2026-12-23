@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_swimsuit_poolside",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 907,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "半靠在泳池边斜背躺椅上，单手握着结满水珠的冷饮杯，微微偏头欣赏泳池反光",
     "adult": false,
@@ -59,7 +59,7 @@
       "peaceful rest",
       "crisp daylight"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "gehenna",

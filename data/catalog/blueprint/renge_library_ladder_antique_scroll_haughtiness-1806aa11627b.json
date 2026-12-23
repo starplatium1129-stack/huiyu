@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_library_ladder_antique_scroll_haughtiness",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2359,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "renge_library_ladder_antique_scroll_haughtiness",
     "characterId": "renge_mangekyou",
@@ -12,7 +12,7 @@
     "title": "莲华 · 古旧书库深处的纸卷寻踪",
     "category": "校园日常",
     "description": "挑高幽深的历史古旧书库里，她稳坐于高高的滑动木梯横阶上，从顶层书架抽出一卷古旧纸卷，垂眸审视发黄的卷轴。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "矗立着高耸雪松书架与光柱微尘的历史古旧书库",
     "action": "稳稳坐在木梯高阶上微靠书架边缘，一手展开泛黄的古籍纸卷，低眉专注阅读",
     "timeOfDay": "afternoon",

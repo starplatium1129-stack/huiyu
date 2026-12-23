@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saint_cecilia_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3265,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "saint_cecilia_swimsuit_allure",
     "characterId": "saint_cecilia",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海风带走了一切暑气，树荫下的野餐篮散发着烘焙的甜香。塞西莉亚换下了厚重的圣女修道袍，象牙白的泳裙显得格外纯洁温婉。她两只小手宝贝似的捧着劳伦斯亲手烘烤的柠檬司康，两颊像花栗鼠一样塞得满满当当，眯起那双海蓝宝石般的眼睛，含含糊糊地向你撒娇——「唔……劳伦斯做的冰镇司康太好吃了……海风吹得肚子好舒服，等会儿吃饱了，劳伦斯可以陪我在树荫下睡个午觉吗？」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

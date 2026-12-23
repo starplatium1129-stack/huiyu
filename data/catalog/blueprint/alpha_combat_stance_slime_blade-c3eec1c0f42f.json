@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_combat_stance_slime_blade",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2469,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alpha_combat_stance_slime_blade",
     "characterId": "alpha_shadow",
@@ -12,7 +12,7 @@
     "title": "阿尔法 · 晨光窗台的静谧时刻",
     "category": "日常温情",
     "description": "阳光洒满的高层套房窗边，她坐在铺着浅色靠垫的宽大飘窗上，侧头望向薄纱窗帘外微亮的城市天际线。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "晨光通透的落地窗与白纱窗帘套房",
     "action": "坐在飘窗软垫上，侧头静望窗外晨光与城市天际",
     "timeOfDay": "morning",

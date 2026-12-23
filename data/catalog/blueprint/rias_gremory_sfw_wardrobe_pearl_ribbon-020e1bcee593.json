@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rias_gremory_sfw_wardrobe_pearl_ribbon",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1289,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rias_gremory_sfw_wardrobe_pearl_ribbon",
     "characterId": "rias_gremory",
@@ -69,7 +69,7 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",

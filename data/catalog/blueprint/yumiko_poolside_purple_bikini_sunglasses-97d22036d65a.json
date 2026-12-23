@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yumiko_poolside_purple_bikini_sunglasses",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1921,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yumiko_poolside_purple_bikini_sunglasses",
     "characterId": "sakaki_yumiko",
@@ -18,7 +18,7 @@
     "timeOfDay": "午后",
     "camera": "bright sunlit wide poolside framing with shimmering turquoise water caustics",
     "outfitId": "summer_purple_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "poolside",
       "bikini",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_after_bridge",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2495,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rena_liechtenauer_after_bridge",
     "characterId": "rena_liechtenauer",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She leans warmly against a worn wooden footbridge railing with folded arms, watching sunlit creek ripples glide past with a gentle sideways smile. A woven strap bag rests over the corner post beside tiny meadow blossoms. Dry leaves, pale lichen patches, and weathered nail heads dot the timber planks. To the left, shallow water sparkles over smooth pebbles and swaying reeds, while a dirt path winds into pine trees rightward. Late-afternoon sunlight creates golden rim edges against shaded greenery as ripples shimmer steadily, framed in a low candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",

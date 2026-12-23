@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ciel_seventh_scripture_cannon_strike",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1329,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "单膝跪地稳稳蹲伏在冰冷水泥边沿，双手紧托着架于肩前的巨型金属重械框架，冷冽眸光锐利锁定夜空远方目标",
     "camera": "竖幅低角张力构图，冷蓝月夜钢影与器械核心耀眼暖白金光对比，浅景深虚化",
@@ -55,7 +55,7 @@
       "solo",
       "portrait"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "rooftop",
       "industrial_ruins",

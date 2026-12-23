@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_bookstore_glasses",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 963,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在旧书店通道木凳上微倾身体，双手捧住翻开的旧剧本，目光专注研读页边批注",
     "camera": "微高斜侧竖屏抓拍，透过前景一排旧书脊边缘自然取景",
@@ -51,7 +51,7 @@
       "natural lighting",
       "detailed interior"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bookstore",
       "glasses",

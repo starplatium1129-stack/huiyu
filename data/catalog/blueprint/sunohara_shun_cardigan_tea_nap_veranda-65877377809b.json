@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_cardigan_tea_nap_veranda",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2669,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunohara_shun_cardigan_tea_nap_veranda",
     "characterId": "sunohara_shun",
@@ -12,7 +12,7 @@
     "title": "庭院廊下的茶香小憩",
     "category": "休闲时光",
     "description": "竹影婆娑的传统木质回廊沐浴在柔和午后光线里，庭院池水中锦鲤缓缓游动。她侧卧在厚实的亚麻软垫上，怀抱温热瓷茶壶，静静望着竹影与水面。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "peaceful shaded wooden veranda overlooking bamboo courtyard pond",
     "action": "侧卧在竹林庭院木廊软垫上，怀抱温热瓷茶壶静望竹影锦鲤。",
     "timeOfDay": "afternoon",

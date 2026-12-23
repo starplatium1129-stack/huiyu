@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_street_crepe",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2010,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fujiwara_chika_daily_street_crepe",
     "title": "藤原千花 · 先从哪一口开始呢",
@@ -41,7 +41,7 @@
     "promptProse": "She perches brightly on a painted wooden bench outside a park snack kiosk, cradling a paper-wrapped fruit crepe in both hands while looking down at the neat strawberry swirl. On the slat seat beside her sit a small paper cup of iced tea, extra folded napkins, and a compact canvas pouch. Scattered blossom petals, tiny chalk menu signs, and faint dappled leaf shadows speckle the pavement near her feet. A pastel awning kiosk anchors the left side, leafy park hedges curve along the right path, and sunlit walking benches recede beneath tall trees behind her. Warm afternoon sunlight brightens glossy berries as passing breeze flutters paper bunting in a slightly elevated three-quarter wide shot.",
     "animaCaption": "She perches on a wooden bench near a park snack kiosk, holding a paper-wrapped fruit crepe while looking down at the strawberries. An iced tea cup, spare napkins, and a small canvas pouch rest beside her. Fallen petals, chalk menu boards, and dappled leaf shadows dot the bright pavement. The pastel kiosk anchors the left, green hedges border the right, and sunlit trees recede behind. Warm afternoon sun catches glossy fruit and fluttering bunting in a slightly elevated wide shot.",
     "camera": "微高斜三分之二广角构图，明亮清爽景深，宽画幅",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "温暖午后阳光穿透公园新绿，在纸托与水果奶油上亮起高光",
     "location": "阳光树影下的公园入口可丽饼小吃摊旁",
     "characterId": "fujiwara_chika",

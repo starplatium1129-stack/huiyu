@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_starry_balcony_night_whisper",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1251,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "侧身轻倚在露天木质阳台栏杆上，身姿微微倾近低声轻语，目光温柔地偏望身侧夜色",
     "camera": "微低机位宽幅横构图，人物偏右，左侧铺展深蓝星空与远山灯火",
@@ -60,7 +60,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "balcony",
       "night_sky",

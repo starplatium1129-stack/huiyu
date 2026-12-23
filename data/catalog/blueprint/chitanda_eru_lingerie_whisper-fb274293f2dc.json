@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chitanda_eru_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3316,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "chitanda_eru_lingerie_whisper",
     "characterId": "chitanda_eru",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "豪农千反田家的宽广宅邸。千反田爱瑠结束了晚间的沐浴，换上一件雪青色纯棉双层刺绣长睡裙，长发如绸缎般披在双肩。她跪坐在折光如雪的和室拉门旁，双手轻轻搭在木框上，身子忍不住微微前倾。那双标志性的深紫色大眼睛里闪烁着璀璨的好奇光芒，紧紧盯着你——「折木同学……！刚才在茶室里提到的那个未解之谜，我、我果然还是非常好奇！今晚要是不弄明白的话，爱瑠会一整夜都睡不着的！」",
     "outfitId": "sensual_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

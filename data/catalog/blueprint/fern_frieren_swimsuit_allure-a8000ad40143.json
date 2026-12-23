@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_frieren_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3261,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fern_frieren_swimsuit_allure",
     "characterId": "fern_frieren",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海边的正午热得让人发晕。菲伦把防晒的长纱衫裹得严严实实，双手牢牢护着好不容易用法术保鲜的蓝莓刨冰，鼓着包子脸警惕地盯着旁边刚睡醒的银发精灵。看到你走过来，她叹了一口气，默默把碗往你面前推了一寸——「……芙莉莲大人又想把融化的冰水倒在头顶降温了，真是的，一点常识都没有。这一半是特意留给您的，请快点吃掉，不然又要被大人抢走了。」",
     "outfitId": "violet_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

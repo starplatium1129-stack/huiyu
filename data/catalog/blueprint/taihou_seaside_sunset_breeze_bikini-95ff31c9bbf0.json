@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "taihou_seaside_sunset_breeze_bikini",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1077,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "taihou_seaside_sunset_breeze_bikini",
     "title": "大凤 · 暮色海潮的温柔回望",
@@ -63,7 +63,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She sits on a low tidal boulder as shallow sunset foam washes past, looking aside across the glowing horizon. Wet pebbles glisten near a straw basket and a folded linen cloth on higher stone. Kelp strands, clam shells, and foam ribbons mark the waterline. Dark sea stacks rise on the left, while mirror-wet sands and amber waves extend right. Golden sunset light pierces misting sea spray against deep plum shadows in a low-angle three-quarter candid wide shot with soft focus.",
     "mossCharacterBox": [
       0.14,

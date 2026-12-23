@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc058",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 83,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc058",
     "title": "安全屋暗室的双风衣背靠背戒备",
@@ -24,7 +24,7 @@
     "lighting": "百叶窗冷蓝光条与红色低位警戒灯",
     "camera": "宽幅电影感斜角七分身",
     "emotion": "默契紧绷",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "",
     "compositionIntent": "group",
     "prompt": "2girls, dark safehouse corridor, louvered blinds casting cyan rainlight stripes, dim red emergency light, dramatic split lighting, dutch angle, cowboy shot, photo background, shallow depth of field, (ayachi_nene, ayachi_nene_on_left, silver white hair, purple eyes, ahoge, charcoal belted trench coat open over burgundy turtleneck, leather thigh holster, black thighhighs, holding silver handgun ready near left window blinds, tense focused glance over shoulder) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, matte black high-collar belted trench coat with collar open slightly, leather gloves, pressing ear near right metal door with hand on suppressed pistol, sharp cool gaze)",

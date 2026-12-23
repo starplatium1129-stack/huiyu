@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_kitchen_cooking_lesson",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1857,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_nino_kitchen_cooking_lesson",
     "characterId": "nakano_nino",
@@ -66,7 +66,7 @@
     ],
     "promptProse": "Leaning lightly against the spotless marble kitchen countertop, she guides a pair of dark wooden chopsticks with steady precision and glances down proudly while tucking a golden rolled omelet slice into an open lunchbox. The rectangular wooden bento box rests beside a square tamagoyaki pan, a tiny glass bowl of sliced cherry tomatoes, and two small green sauce cups. Everyday kitchen clutter includes a salt shaker, a folded kitchen timer, a handwritten recipe notebook propped against the backsplash, and a steaming kettle slightly behind. To the left, bright morning sunshine slices across clean white sink tiles from tilted blinds, while neat overhead cabinets and spice jars fill the right background. Fresh golden daylight highlights rising steam curls against cool tile shadows in a candid angled shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ciel_chapel_cross_bridal_vow",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1335,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "跪坐在圣坛前的软垫上，双手轻合于胸前捧着银质十字架，低垂目光静静祈愿",
     "camera": "竖构图微低角度仰拍，拉升哥特彩窗穹顶与光束纵深",
@@ -58,7 +58,7 @@
       "soft light",
       "graceful posture"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "chapel",
       "altar",

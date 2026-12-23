@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_noble_phantasm_mirror",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19117,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-22T18:12:16.562366400+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_noble_phantasm_mirror",
     "characterId": "tamamo_no_mae_fate",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_promo_art",
     "description": "暮色浸染的古老神社镜池结界中，朱红鸟居环抱泛起金波的水面。她跪坐在悬浮镜池水台之上，催动身后旋转的古铜神镜，仰首望向漫天樱雨。",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic",
       "story"

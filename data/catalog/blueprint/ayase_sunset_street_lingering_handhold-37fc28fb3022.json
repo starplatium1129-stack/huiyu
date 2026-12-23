@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_sunset_street_lingering_handhold",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2258,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ayase_sunset_street_lingering_handhold",
     "characterId": "ayase_aragaki",
@@ -12,7 +12,7 @@
     "title": "新垣绫濑 · 黄昏公寓坡道石墙边的驻足低语",
     "category": "校园日常",
     "description": "夕阳金红余晖漫过安静的居民区公寓坡道，新垣绫濑侧身轻倚在温热的砖石矮墙边，微微低头两手轻扣身前书包带子，耳尖与脸颊透出淡淡绯红，眼波流转间流露出不舍道别的羞怯神情。矮墙顶沿搁着刚从便利店买的纸袋零食与一把折伞，脚边斜坡柏油路面上洒满拉长的电线杆斜影与几片随风滚落的梧桐叶，左侧夕阳染红层叠民宅屋顶与电线，右侧则是爬满常春藤的公寓入口台阶与暖色门灯。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "黄昏余晖中的安静居民区公寓坡道矮墙边",
     "action": "侧身轻倚黄昏居民区砖石矮墙，微微低头轻扣书包肩带流露羞怯不舍",
     "timeOfDay": "sunset",

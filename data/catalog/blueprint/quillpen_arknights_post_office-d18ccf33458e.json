@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_post_office",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 616,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "伏靠在光滑吧台边缘，低头轻推玻璃酒杯与金属雪克壶",
     "camera": "略高斜侧广角，前景酒杯形成虚化层次",
@@ -50,7 +50,7 @@
       "relaxed lounge mood",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "bar_counter",
       "cocktail_shaker",

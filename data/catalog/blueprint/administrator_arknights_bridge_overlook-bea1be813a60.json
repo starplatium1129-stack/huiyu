@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_bridge_overlook",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 750,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "administrator_arknights_bridge_overlook",
     "characterId": "administrator_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "午后",
     "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "outfitId": "graphite_city_layers",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "terrace",
       "cafe",

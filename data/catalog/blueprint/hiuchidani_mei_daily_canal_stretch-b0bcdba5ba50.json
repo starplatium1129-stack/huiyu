@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_daily_canal_stretch",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1992,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hiuchidani_mei_daily_canal_stretch",
     "title": "火打谷爱衣 · 河堤边的晨间拉伸",
@@ -40,7 +40,7 @@
     "promptProse": "She sits sideways on a low concrete canal curb along the morning running path, leaning smoothly forward into a gentle stretch while looking down across dew-bright grass blades. On the curb nearby rest a small woven sports pouch, a chilled water flask, and coiled white earphones. Stray dandelion puffs, damp pavement seams, and pale morning shadows cross the concrete track near her feet. Green embankment slopes climb gently on the left, a painted steel railing borders the right canal edge, and distant arched bridges dissolve into sunlit morning mist. Warm low sunrise light glints across rippling water against cool fresh shadows in a low-angle candid three-quarter wide shot.",
     "animaCaption": "She sits on a low concrete canal curb, leaning forward into a gentle stretch while looking down at dew-bright grass. A small sports pouch, water flask, and coiled earphones rest beside her on the stone edge. Dandelion puffs, damp cracks, and pale shadows line the quiet morning path. Green embankments rise on the left, steel railings border the right canal, and distant bridges fade in mist. Warm sunrise sparkles across rippling water in a low-angle three-quarter wide shot.",
     "camera": "微低斜角广角构图，拉阔河堤步道延伸感",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "低斜清晨金光照亮河面碎波与金属栏杆，草坡保留微凉晨露色",
     "location": "晨雾渐散的河堤跑步道与石质护沿",
     "characterId": "hiuchidani_mei",

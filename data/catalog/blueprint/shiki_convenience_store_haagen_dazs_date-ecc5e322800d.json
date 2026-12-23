@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiki_convenience_store_haagen_dazs_date",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1342,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "坐在便利店门外木质长椅上，单手托着冰淇淋小盒，另一手握着小勺微红着脸侧眸望向夜街",
     "camera": "wide candid night street framing showing the glowing storefront glass, outdoor wooden bench, and damp asphalt reflections",
@@ -54,7 +54,7 @@
       "urban night",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "convenience_store",
       "street_corner",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saint_cecilia_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3266,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "saint_cecilia_lingerie_whisper",
     "characterId": "saint_cecilia",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "教堂后方简朴明亮的圣女起居室，窗台上的白色百合花随晨风摇曳。半埋在羽绒被褥里只露出半张睡眼惺忪的小脸，金黄长发如瀑布散乱在枕间，双手揉着眼眶打着小哈欠，唇角还挂着贪睡的甜糯笑意。 她微微抬眸轻语——“劳伦斯……再让我睡五分钟嘛……今天的司康饼……要有好多好多红茶果酱哦……”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

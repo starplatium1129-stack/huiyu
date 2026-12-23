@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_amusement_park_fireworks_view",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1110,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_2b_amusement_park_fireworks_view",
     "title": "2B · 废弃游乐园城堡的机械烟火",
@@ -65,7 +65,7 @@
       "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "animaCaption": "She sits composed along the cracked stone ledge of an abandoned castle terrace at night, steadying one hand on an iron rail while tilting her face toward golden fireworks erupting overhead. Brilliant amber sparks scatter high across deep indigo midnight sky above mossy silhouettes. Ornate wrought iron frames the right margin cleanly, while weathered stone grounds the lower edge. Dramatic golden sky light contrasts starkly against cool shadowed ruins in a poetic vertical portrait with blurred background.",
     "compositionIntent": "single",
     "mossCharacterBox": [

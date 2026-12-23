@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lala_yuuki_kitchen_breakfast_hug",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1231,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "俯身趴在清晨阳光洒落的木质餐桌边，双手托腮兴奋地端详眼前丰盛的早点。",
     "camera": "slightly elevated candid wide shot across the breakfast tabletop, shallow depth of field",
@@ -53,7 +53,7 @@
       "natural lighting",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "kitchen",
       "hugging",

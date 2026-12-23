@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_rainy_umbrella_walk",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1885,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "honami_rainy_umbrella_walk",
     "characterId": "ichinose_honami",
@@ -66,7 +66,7 @@
     ],
     "promptProse": "She walks gently along the rain-darkened campus promenade holding the smooth dark wood handle of a crimson umbrella securely with both hands, tilting her head warmly sideways with a bright reassuring smile off-frame. Fine silver rain streaks fall softly onto glistening dark asphalt lined with fallen emerald leaves and shallow roadside puddles. Dense arching branches of tall wet cherry trees frame the quiet walkway, dripping steadily into low brick garden borders. Ahead through the hushed afternoon mist, muted concrete campus facades fade quietly into cool slate-blue overcast light. Warm translucent glow filtering beneath the red canopy balances cool misty blues, captured as a candid wide shot with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic"
     ],

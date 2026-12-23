@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc042",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 63,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc042",
     "title": "摩天楼机房幕墙的潜行拉链",
@@ -23,7 +23,7 @@
     "lighting": "机柜冷蓝指示灯与玻璃窗外城市霓虹",
     "camera": "金属机柜前景斜角七分身",
     "emotion": "冷艳专注",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, deep charcoal matte sleeveless high-neck tactical bodysuit, front zipper pulled down slightly showing cleavage, unbuckled shoulder harness strap slipping off arm, black tactical gloves, earpiece in ear, back pressed against glass curtain wall, one hand tapping earpiece while other eases chest zipper, sweat sheen on shoulder, cool sharp gaze at viewer, dark server room, glowing blue server LEDs foreground, sprawling neon metropolis far below window, dutch angle, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",

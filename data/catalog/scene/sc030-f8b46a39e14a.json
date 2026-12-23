@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc030",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 34,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc030",
     "title": "月夜古宅花窗的哥特解缚",
@@ -23,7 +23,7 @@
     "lighting": "彩窗冷银月光与床侧高脚烛台暖光",
     "camera": "黑纱床幔前景低机位仰拍",
     "emotion": "虔诚沉沦",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, unlaced gothic black purple dress pushed down to waist, velvet choker, black lace wrist cuffs, black lace thighhighs, bare breasts, nipples, skirt gathered open, no panties, pussy, kneeling on crimson velvet canopy bed, sheer black bed curtains foreground, one hand holding lace ribbon at throat, head tilted back slightly, heavy blush, dreamy teary gaze, stained glass window, silver moonlight shaft, warm tall candelabra glow, gothic bedroom, from below, medium full shot, photo background, shallow depth of field, blurred background",
     "negative": "",

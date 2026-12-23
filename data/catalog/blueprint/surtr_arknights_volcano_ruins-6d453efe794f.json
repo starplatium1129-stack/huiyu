@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_volcano_ruins",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 518,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "半跪倚靠在焦黑玄武岩石柱旁，双手交叠稳扶扎入岩缝的长剑剑柄，侧首冷冽凝视裂谷远方",
     "camera": "低机位宽幅横构图，熔岩火光映亮轮廓，火橙与暮紫强对比",
@@ -54,7 +54,7 @@
       "photo background",
       "detailed background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "standing",
       "sword_over_shoulder",

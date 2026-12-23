@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_tatami_room_trembling_skirt_lift",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2265,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroneko_tatami_room_trembling_skirt_lift",
     "characterId": "kuroneko",
@@ -12,7 +12,7 @@
     "title": "五更琉璃 · 榻榻米与夕阳纸门间的羞怯侧望",
     "category": "私密温存",
     "description": "夕阳余晖斜照进安静的传统日式卧室，障子纸门被染成暖橘金色，她跪坐在榻榻米软垫上，双手轻拢在膝前折叠布料上，羞怯别过头望向一侧。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "安静的传统日式榻榻米房间与推拉纸门旁",
     "action": "跪坐在榻榻米软垫上微微偏身，双手轻叠在身前深色软布上，害羞地别过头望向纸门光影",
     "timeOfDay": "sunset",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_enoshima_beach",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1003,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "轻靠在海滨步道金属护栏上，一手按住被海风吹起的发丝，侧首微笑着眺望远处海浪与帆影。",
     "camera": "斜侧平视微低视角，沿海岸护栏延伸拉出开阔纵深",
@@ -51,7 +51,7 @@
       "coastal daylight",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "enoshima",
       "beach",

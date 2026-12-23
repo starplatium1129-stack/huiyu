@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kirie_stormy_rooftop_whipping_hair_backlight",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2365,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kirie_stormy_rooftop_whipping_hair_backlight",
     "characterId": "kagari_no_kirie",
@@ -12,7 +12,7 @@
     "title": "暴雨前夕的天台逆光",
     "category": "校园日常",
     "description": "暮色沉沉的废弃学园天台铁网旁，她轻倚在锈蚀铁栏边迎着烈风侧首望向乌云翻滚的天际，逆光勾勒清冷侧颜。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "乌云压境的废弃天台锈蚀铁网旁",
     "action": "倚靠在铁网护栏边，侧首静望翻涌雷云与天际微弱裂光。",
     "timeOfDay": "dusk",

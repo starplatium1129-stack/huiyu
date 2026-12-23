@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ciel_late_night_library_shared_study",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1333,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "她与身旁同伴并肩坐在厚重橡木书桌前，一手轻托下巴，另一手轻按摊开厚重典籍的泛黄书页边缘，眼含浅笑低头安静研读。",
     "camera": "宽幅横向深夜室内，人物居于画面右侧，左侧延展高耸入顶的胡桃木书架、绿色灯罩台灯与安静皮椅，浅景深温暖厚重。",
@@ -56,7 +56,7 @@
       "quiet scholarship",
       "film grain"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "library",
       "bookshelves",

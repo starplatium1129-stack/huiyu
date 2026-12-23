@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_abandoned_classroom",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 858,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "坐在宽大的旧木桌边缘微微前倾，双手细致卷好一卷干净绷带，目光沉静落在桌角的医药铁盒上。",
     "adult": false,
@@ -56,7 +56,7 @@
       "slice of life",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "private_studio",

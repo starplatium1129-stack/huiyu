@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_container_port_wire_slash_combat",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2607,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "itsuwa_container_port_wire_slash_combat",
     "title": "五和 · 集装箱港口的钢丝暗器疾舞",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "In a dynamic vertical night frame, she crouches low mid-pivot gripping a long steel spear steadily with both hands while taut silver wires glint around her, eyes locked intently off-camera. Overhead loom dark gantry cranes beneath a bright full moon and drifting clouds. Stacked steel shipping containers rise tightly on both flanks above rain-slicked reflective concrete below. Cool moonlit steel highlights contrast dramatically with warm distant sodium port lamps under shallow depth of field. Misty harbor haze and razor-sharp moonlight glints intensify the dramatic nocturnal stance.",
     "characterId": "itsuwa",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

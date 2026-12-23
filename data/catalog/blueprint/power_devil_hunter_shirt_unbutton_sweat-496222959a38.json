@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_devil_hunter_shirt_unbutton_sweat",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2688,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "power_devil_hunter_shirt_unbutton_sweat",
     "characterId": "power",
@@ -13,7 +13,7 @@
     "category": "战斗高光",
     "description": "硝烟未散的黄昏战后小巷里，她豪放地盘腿坐在破裂混凝土石块上，单手高举赤红锤柄仰天大笑。",
     "action": "盘腿坐在战后碎石混凝土块上单手举着锤柄大笑",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "战后弥漫蒸汽与碎石的黄昏都市小巷",
     "timeOfDay": "sunset",
     "lighting": "浓烈橘红晚霞逆光穿透蒸汽，与废墟深灰阴影形成粗粝反差",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_bakery_afternoon_tea",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1856,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_nino_bakery_afternoon_tea",
     "characterId": "nakano_nino",
@@ -66,7 +66,7 @@
     ],
     "promptProse": "She leans forward confidently beside a round walnut cafe table, steadying a gold-rimmed porcelain cake plate with both hands while tilting her head playfully to admire freshly dusted sugar work. Above her, pale cream cafe moldings gleam gently beneath delicate brass pendant globes bathing the room in crisp daylight. To her left, a curved glass display case showcases delicate layered pastries beside a white porcelain teapot resting neatly near the edge. Along the bottom, polished walnut table grain mirrors bright afternoon sunbeams scattered across quiet shadows. Warm buttery pastry light meets cool sunlit blue window hues in a bright vertical candid angle with crisp shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

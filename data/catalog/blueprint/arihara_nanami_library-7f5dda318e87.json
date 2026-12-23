@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_library",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2444,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_library",
     "characterId": "arihara_nanami",
@@ -55,7 +55,7 @@
     ],
     "animaCaption": "Leaning lightly with one shoulder against an oak bookshelf end panel, she inspects a freshly chosen book calmly. Both hands hold the clothbound hardcover volume steady as her focused gaze examines its front cover. High overhead stretch bright clerestory windows pouring angled golden afternoon rays across quiet ceiling lines. Rows of neat books rise on the left, metal bookends glint right, and smooth stone aisle tiles anchor below. Warm sunlit wood tones balance cool shaded stack depths under shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

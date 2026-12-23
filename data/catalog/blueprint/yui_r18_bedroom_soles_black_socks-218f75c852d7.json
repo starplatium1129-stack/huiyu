@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yui_r18_bedroom_soles_black_socks",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 352,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yui_r18_bedroom_soles_black_socks",
     "characterId": "yuigahama_yui",
@@ -67,7 +67,7 @@
     "lighting": "明媚温暖的午后窗光洒满床单与金属饼干盒，产生柔和漫反射",
     "camera": "竖屏斜侧抓拍，前景圆润抱枕与半开书本微微虚化",
     "mood": "慵懒甜美、午后惬意",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "",
     "sampleRating": "R15",

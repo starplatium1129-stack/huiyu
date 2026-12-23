@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_fontaine_waterfront_promenade",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 13,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "furina_fontaine_waterfront_promenade",
     "title": "芙宁娜 · 海滨露台甜点午后",
@@ -71,7 +71,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "casual_director",
     "coverageTags": [
       "daily"

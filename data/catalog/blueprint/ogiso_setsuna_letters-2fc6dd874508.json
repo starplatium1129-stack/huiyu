@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_letters",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2379,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "ogiso_setsuna_letters",
     "characterId": "ogiso_setsuna",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "Seated at a neat wooden dining table beneath warm pendant light, she holds up a freshly written greeting card to double-check her tidy handwriting. Her affectionate, attentive smile glows softly as her eyes examine the neat ink lines carefully against the golden lamp glow. Stacks of pale envelopes, pastel gel pens, decorative stickers, and a warm ceramic mug rest neatly beside her elbows. Dim shadowed cabinets and framed family art recede gently across the cozy modern room behind her chair. The tranquil evening scene radiates warmth, sincerity, and thoughtful devotion.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3496,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_swimsuit_allure",
     "characterId": "shiiba_tsumugi",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "平时总是习惯了男装打扮，突然换上展露双肩与腰腹的运动泳装，紬浑身都觉得不对劲。她把训练浮板紧紧抱在胸前当成盾牌，短发下的耳尖红得几乎要滴血。听到了你发自真心的赞美，她结结巴巴地把脸埋低在浮板后方，小声辩解——「别、别用那种温柔的眼神看我啦！我这种毫无女人味的平胸身材，穿什么泳装都不会好看的……唔，真、真的觉得适合我吗？你可不准骗我啊……」",
     "outfitId": "azure_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

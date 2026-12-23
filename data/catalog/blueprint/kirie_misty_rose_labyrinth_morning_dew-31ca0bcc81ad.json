@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kirie_misty_rose_labyrinth_morning_dew",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2592,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kirie_misty_rose_labyrinth_morning_dew",
     "title": "篝之雾枝 · 晨雾玫瑰迷宫的微光指尖",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "Kneeling beside a mossy stone planter in a rose labyrinth, she looks down gently while brushing a dew-covered crimson petal. Dense rosebushes packed with buds and thorns arch along her resting space. Fallen petals on damp gravel, an unlit bronze lantern, and a pewter watering can rest nearby. Tall hedge walls fade into silver morning fog on the left, while an ivy-covered stone arch catches dawn light on the right. Pale golden rays pierce cool mist as dew glistens on spiderwebs, framed in a low-angle candid wide shot.",
     "characterId": "kagari_no_kirie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

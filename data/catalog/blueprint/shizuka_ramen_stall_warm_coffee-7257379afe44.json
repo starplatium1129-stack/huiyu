@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_ramen_stall_warm_coffee",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2244,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shizuka_ramen_stall_warm_coffee",
     "characterId": "shizuka_hiratsuka",
@@ -12,7 +12,7 @@
     "title": "平冢静 · 深夜拉面店外的暖罐咖啡",
     "category": "现代日常",
     "description": "深夜安静的街头拉面摊外，她慵懒倚靠在红色跑车车门旁，手握微温的黑咖啡罐望向暖黄门帘。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "深夜静谧街头，暖黄灯笼拉面摊与红色跑车旁",
     "action": "背靠红色跑车车门微曲一膝，指尖轻握温热咖啡罐，侧头望着拉面摊暖灯",
     "timeOfDay": "night",

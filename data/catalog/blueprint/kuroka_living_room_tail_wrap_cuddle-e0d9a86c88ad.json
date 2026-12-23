@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroka_living_room_tail_wrap_cuddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2203,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroka_living_room_tail_wrap_cuddle",
     "characterId": "kuroka",
@@ -12,7 +12,7 @@
     "title": "黑歌 · 客厅暖桌的慵懒晚憩",
     "category": "日常约会",
     "description": "暖桌前两人并肩而坐，黑歌整个人靠在你的怀里。她两条毛茸茸的黑色长尾巴像手铐一样紧紧缠在你的手腕上，舒服地微闭双眼任你揉揉猫耳朵，发出呼噜呼噜声。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "摆放着温暖被炉的舒适日式客厅",
     "action": "舒展地斜倚在暖桌旁的蓬松软垫上，双手轻捧温热圆润的陶瓷杯倚住桌沿，嘴角挂着慵懒满足的笑意望向室内暖灯。",
     "timeOfDay": "evening",

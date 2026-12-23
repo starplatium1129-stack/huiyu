@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3426,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_a2_swimsuit_allure",
     "characterId": "yorha_a2",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "悬崖孤绝如刃，怒涛拍岸。A2身着荒野叛逆战损碳纤挂脖分体泳衣，盘坐在突出悬崖的岩角边缘。狂风呼啸着撕扯她的银白色蓬松长发，泛着微弱荧光的眼眸俯瞰着汹涌大海。她单手托腮，冷酷而叛逆地挑起眉梢，即便面对狂暴风浪与末日荒野，亦如孤狼般傲然独立。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

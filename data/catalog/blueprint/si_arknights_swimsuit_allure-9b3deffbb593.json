@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3373,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "si_arknights_swimsuit_allure",
     "characterId": "si_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "人工环礁石亭破晓的寂静时分。祀身穿丹青泼墨挂脖分体泳装、臂间轻搭半透明素白薄纱披帛，端坐石阶记录潮汐数据。清冷晨风拂乱青绿长发，她指尖轻抚唇角陷入沉思，古雅学者风范在极简建筑感剪裁的泳衣衬托下格外清丽脱俗。",
     "outfitId": "ink_wash_halter_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

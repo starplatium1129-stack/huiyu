@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_r18_studio_scrolls",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 572,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "侧卧于宽大软榻上，单手轻支面颊，另一手指尖凝着淡淡墨痕悬于宣纸画卷上方，金色眼眸含笑垂望卷面山水",
     "adult": false,
@@ -63,7 +63,7 @@
       "soft bokeh",
       "serene mood"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "ink_dimension",

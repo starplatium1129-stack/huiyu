@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_dream_chapel_bridal_approach",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2524,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rose_dream_chapel_bridal_approach",
     "characterId": "rose_oriana",
@@ -12,7 +12,7 @@
     "title": "萝丝 · 彩窗圣堂的静谧花束",
     "category": "心海幻境",
     "description": "阳光洒满的高耸圣堂中殿里，她温柔地坐在长椅末端，双手轻捧洁白玫瑰花束，低眉凝视花瓣上流动的彩色光影。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "高耸拱顶与绚丽彩绘玻璃窗环绕的宏伟圣堂",
     "action": "端坐在雕刻木长椅边缘，双手稳稳捧持搁于腿侧的白玫瑰花束，微垂眼眸静静凝视层叠花朵",
     "timeOfDay": "afternoon",

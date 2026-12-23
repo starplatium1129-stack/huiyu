@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaguya_library_shared_reading",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1400,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "端坐在宽阔的木质阅览椅上，双手轻扶摊开的精装书页边缘，微偏侧脸望向窗外静谧庭院",
     "adult": false,
@@ -60,7 +60,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "library",

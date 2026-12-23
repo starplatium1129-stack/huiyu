@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_mirror_ear_grooming",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19125,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_mirror_ear_grooming",
     "characterId": "tamamo_no_mae_fate",
@@ -23,7 +23,7 @@
     "animaStyleHint": "moody_night_scene",
     "description": "古典和风木造寝室内烛火轻轻摇曳，漆木梳妆台前摆着青铜圆镜。她跪坐在软垫上微微低头，手持细齿木梳轻柔梳理蓬松尾毛，暖光映亮镜面。",
     "outfitId": "fox_silk_negligee",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

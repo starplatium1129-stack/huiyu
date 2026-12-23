@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_tatami_lantern_hair_loose",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 19157,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hiyuki_wuwa_tatami_lantern_hair_loose",
     "characterId": "hiyuki_wuwa",
@@ -22,7 +22,7 @@
     "animaStyleHint": "vn_event_cg",
     "description": "窗外雪夜静谧无声，和室内一盏暖黄纸灯轻摇，她跪坐在榻榻米上轻理散落长发，垂眸望向地面摇曳的暖色灯影。",
     "outfitId": "sheer_shrine_yukata",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

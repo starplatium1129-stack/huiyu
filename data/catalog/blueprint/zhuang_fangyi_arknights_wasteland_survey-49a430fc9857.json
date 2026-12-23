@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_wasteland_survey",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 747,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_wasteland_survey",
     "characterId": "zhuang_fangyi_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "上午",
     "camera": "bright market-aisle three-quarter framing along overflowing wooden fruit crates beneath striped canvas awnings",
     "outfitId": "wasteland_traveler",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "apple",
       "green_apple",

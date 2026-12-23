@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_r18_academy_bath",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 460,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "安静靠坐温水池石阶边，双手轻拢膝边微光，目光低垂望向平静水面。",
     "adult": false,
@@ -60,7 +60,7 @@
       "dim lighting",
       "solitude"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "academy_bath",

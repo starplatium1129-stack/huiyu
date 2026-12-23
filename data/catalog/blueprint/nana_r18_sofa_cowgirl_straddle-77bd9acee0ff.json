@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nana_r18_sofa_cowgirl_straddle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1276,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "屈腿斜靠在深色真皮大沙发的靠垫间，一手轻按柔软扶手，另一手轻抚抱枕边角，眼神带着几分倦意与傲娇望向客厅昏暗的角落。",
     "adult": false,
@@ -58,7 +58,7 @@
       "dim light",
       "modern home"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl",

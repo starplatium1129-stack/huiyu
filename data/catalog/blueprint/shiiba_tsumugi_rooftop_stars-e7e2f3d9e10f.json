@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_rooftop_stars",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2416,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_rooftop_stars",
     "characterId": "shiiba_tsumugi",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "She sits back in a folding chair on a quiet rooftop, lifting a hand-drawn star chart while gazing up at constellations. A brass flashlight, steaming thermos cup on a milk crate, and folded linen cloth sit nearby. Rusted railing bolts, dry leaves, and fine pebbles scatter near her feet. Pine branches silhouette the left while distant sleeping rooftops sit under stars on the right. Cool cobalt starlight contrasts gentle amber glow in a slightly low candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

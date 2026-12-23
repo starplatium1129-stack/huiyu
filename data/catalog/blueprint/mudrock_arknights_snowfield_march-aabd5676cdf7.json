@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_snowfield_march",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 577,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "屈膝半跪在厚雪覆盖的岩块边缘，单手按住立在身旁的巨型战锤柄部，目光微垂落在雪面",
     "camera": "微低角度四分之三宽幅构图，强调旷野纵深与巨石比例",
@@ -46,7 +46,7 @@
       "three-quarter view",
       "depth of field"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "snowfield",
       "snow",

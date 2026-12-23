@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_stray_cat_shelter_gentle_smile",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1253,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "蹲在避雨纸箱前单手轻抚小花猫下巴，目光极尽温柔地注视着蜷缩的幼猫。",
     "camera": "低角度平视斜拍，贴近地面与小猫同高视角捕捉细腻互动",
@@ -50,7 +50,7 @@
       "slick wet reflections",
       "fresh evening air"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "alley",
       "cat",

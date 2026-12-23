@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_bunny_cafe",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 874,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "单侧斜倚在大理石吧台边，一手轻扶桌面稳住银色圆托盘，目光垂向玻璃杯里的琥珀色饮品。",
     "adult": false,
@@ -55,7 +55,7 @@
       "refined atmosphere",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "cruise_ship",

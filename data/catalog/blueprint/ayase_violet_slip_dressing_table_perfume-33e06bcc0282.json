@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_violet_slip_dressing_table_perfume",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2786,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ayase_violet_slip_dressing_table_perfume",
     "characterId": "ayase_aragaki",
@@ -12,7 +12,7 @@
     "title": "新垣绫濑 · 梳妆台前的幽香微光",
     "category": "Oreimo",
     "description": "深夜雅致的欧式古典闺房里，琥珀壁灯照亮雕花梳妆台。她安静坐在软垫圆凳上，单手轻持水晶香水喷瓶，目光温柔垂落在淡紫玻璃瓶身与镜面折射出的微光上。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "雅致闺房的欧式古典雕花梳妆台前",
     "action": "坐在软垫梳妆凳上轻持水晶香水瓶，视线垂向桌面瓶身与镜面侧影",
     "timeOfDay": "深夜",

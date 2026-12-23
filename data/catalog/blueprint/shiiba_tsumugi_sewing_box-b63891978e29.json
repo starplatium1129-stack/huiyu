@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_sewing_box",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2417,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_sewing_box",
     "characterId": "shiiba_tsumugi",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "Seated cross-legged beside a low living room table, she gazes down attentively at wooden spools while smoothing colorful thread ends between her hands. An open hinged craft box, compact brass shears, and a ceramic pin dish occupy the tabletop. Stray snipped threads, small swatch scraps, and a tape measure lend authentic handmade detail. Sunlit houseplants line the left ledge, pale cabinets stand right, and a cozy armchair blurs behind. Crisp morning rays illuminate soft wood shadows in a slightly elevated diagonal candid shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

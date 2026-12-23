@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ellen_maid_cafe_tea_service_deadpan",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1057,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "略微倾身倚靠在铺着白桌布的圆茶桌边沿，单手稳稳扶住黄铜茶盘边缘，低眼淡然地审视着刚倒好的红茶与小方糖。",
     "camera": "略偏侧的斜角近景，前景瓷茶壶与甜点架自然形成典雅层次。",
@@ -54,7 +54,7 @@
       "natural clutter",
       "cozy contrast"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "cafe",
       "tea_service",

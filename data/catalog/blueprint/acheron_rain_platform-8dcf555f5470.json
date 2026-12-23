@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_rain_platform",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2058,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "acheron_rain_platform",
     "title": "黄泉 · 雨夜站台的静默等候",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "A moody vertical frame captures her resting one shoulder against an iron station pillar in steady night rain, head tilted down toward her lacquered scabbard. Her hand supports the long scabbard firmly with its tip grounded on the damp concrete slab as her gaze drops quietly to nearby puddles. Overhead steel roofing casts crisp fluorescent glow while distant platform lamps smear softly through falling drizzle along the empty left side. Wet concrete reflections, cool indigo drizzle, and shallow depth of field complete the hushed atmospheric rainy platform scene.",
     "characterId": "acheron",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

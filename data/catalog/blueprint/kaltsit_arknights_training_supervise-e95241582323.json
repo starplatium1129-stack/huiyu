@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_training_supervise",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 530,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "端坐在场边木质长椅上背靠金属护栏，双手稳托训练计时记录板，低头仔细核对记录数据",
     "camera": "平视宽画幅侧面取景，远景场地虚化，浅景深",
@@ -55,7 +55,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "training",
       "dojo",

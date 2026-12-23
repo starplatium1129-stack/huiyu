@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "platinum_beach_sunbed_breeze",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3103,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "platinum_beach_sunbed_breeze",
     "characterId": "platinum_arknights",
@@ -62,7 +62,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "Sensitive",
     "coverageTags": [

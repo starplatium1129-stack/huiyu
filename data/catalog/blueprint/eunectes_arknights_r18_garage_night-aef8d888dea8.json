@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_r18_garage_night",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 592,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "安静坐在重型工具木箱边沿，一手轻撑膝面，另一手把玩金属扳手，低眼审视散落在地的结构草图。",
     "adult": false,
@@ -58,7 +58,7 @@
       "realistic texture",
       "quiet mood"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "workshop",

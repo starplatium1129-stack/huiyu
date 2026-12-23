@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc06",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3406,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "安稳坐在花廊白色锻铁长椅上，肩侧轻靠雕花长柄遮阳伞，偏头静望紫藤垂穗后方的晴朗海岬",
     "adult": false,
@@ -59,7 +59,7 @@
       "tranquil afternoon mood",
       "elegant garden scenery"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "standing",

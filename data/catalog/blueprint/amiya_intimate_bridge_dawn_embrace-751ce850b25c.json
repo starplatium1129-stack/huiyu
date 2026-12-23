@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_intimate_bridge_dawn_embrace",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2019,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "characterId": "amiya",
     "outfitId": "rhodes_coat",
@@ -12,7 +12,7 @@
     "title": "阿米娅 · 破晓舰桥的晨曦凝望",
     "category": "私密温存",
     "description": "黎明的第一道纯白曦光从大地尽头刺破黑夜，洒在罗德岛高耸的舰桥观察窗前。连续奋战彻夜的阿米娅终于露出了释然的笑容。当博士走上前将她拥入怀中时，阿米娅闭上眼睛反手用力抱紧，卸下了一切领袖伪装，像普通女孩一样享受着朝阳与温暖。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晨光初透的巨型移动舰桥全景观察台窗前",
     "action": "安静坐在观景台边缘长凳上轻抱双膝，双耳轻舒，阖眸沐浴第一缕温暖金曦露出释怀笑",
     "timeOfDay": "morning",

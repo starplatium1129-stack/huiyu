@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_sword_rest",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 725,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "轻松坐在横置于荒原碎石间的巨型古剑剑身平刃上，双腿轻垂微微轻晃，单手轻撑剑脊仰望灼热落日余晖。",
     "camera": "宽幅荒原侧景，熔金夕阳染红铁锈断剑与冷青晚云，浅景深虚化辽阔遗迹。",
@@ -50,7 +50,7 @@
       "weathered iron",
       "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "battlefield",
       "dusk",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_morning_tea",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2048,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "ram_morning_tea",
     "title": "拉姆 · 窗边的早茶",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She sits on the edge of a carved dining chair by the morning window, looking sideways at the garden while resting her palms on a silver tea tray. A porcelain teapot, steaming cups, and tiered pastry tray sit on the linen table. A brass-ringed napkin, glass honey pot, and sill dew add charm. Crystal vases of roses sit on a left sideboard while sheer drapes frame sunny hedges on the right. Golden dawn beams catch rising vapor in a slightly elevated three-quarter wide shot.",
     "characterId": "ram",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

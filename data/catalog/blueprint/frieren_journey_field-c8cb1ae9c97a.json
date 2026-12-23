@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_journey_field",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 107,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frieren_journey_field",
     "title": "芙莉莲 · 旷野旅途·苍月草的花海",
@@ -68,7 +68,7 @@
       "dry grass",
       "desert"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "travel_clothes",
     "animaCaption": "She pauses gently on a narrow dirt track amid blue wildflowers and turns serenely over her shoulder, steadying her angled wooden staff with one calm hand while gazing off-frame. Layered fields of cobalt blossoms ripple across the open meadow flanking the smooth worn path. Mossy stones dot the rolling hillside rising quietly beneath a drifting twilight breeze. Far pastel mountain ridges fade softly under glowing amber dusk clouds and cool blue sky. Warm sunset light balances gracefully against cool flower shadows in candid horizontal framing with gentle bokeh.",
     "mossCharacterBox": [

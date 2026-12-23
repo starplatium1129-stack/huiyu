@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yami_r18_desk_gothic_doggystyle_thrust",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1230,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "侧身蜷坐在窗前软垫上，双手轻轻环抱膝头，微仰下巴将视线静静投向窗外高悬的银月，发梢随夜风轻拂。",
     "adult": false,
@@ -58,7 +58,7 @@
       "peaceful solitude",
       "no text"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "side_view",

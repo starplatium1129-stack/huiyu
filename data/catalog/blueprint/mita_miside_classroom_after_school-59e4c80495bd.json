@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_classroom_after_school",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19132,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mita_miside_classroom_after_school",
     "characterId": "mita_miside",
@@ -22,7 +22,7 @@
     "animaStyleHint": "shinkai_style",
     "description": "金色余晖拉长光影的放学后日式教室里，她坐在靠窗课桌前双手托腮，侧目望向窗外晚霞与空气中缓缓飘浮的尘粒。",
     "outfitId": "school_uniform",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_r18_strawberry_swimsuit_cabana_intimacy",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1898,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_r18_strawberry_swimsuit_cabana_intimacy",
     "characterId": "alice_nikke",
@@ -18,7 +18,7 @@
     "timeOfDay": "黄昏",
     "camera": "intimate low angled framing, warm peach twilight cabana glow",
     "outfitId": "pastel_strawberry_swimsuit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "beach_cabana",
       "swimsuit",

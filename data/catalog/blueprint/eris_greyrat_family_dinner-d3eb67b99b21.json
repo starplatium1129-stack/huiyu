@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_family_dinner",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 479,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "端坐于高背木餐椅上微倾身子，双手轻握银质餐叉柄端置于瓷盘旁，神情矜持微侧望向席间",
     "camera": "横向宽幅室内构图，吊灯暖黄烛光映照深木餐桌，背景石墙挂毯柔焦虚化",
@@ -55,7 +55,7 @@
       "photo background",
       "cozy atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "banquet",
       "candlelight",

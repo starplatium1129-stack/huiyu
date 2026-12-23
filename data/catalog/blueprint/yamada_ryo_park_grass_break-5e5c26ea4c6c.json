@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_park_grass_break",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1831,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yamada_ryo_park_grass_break",
     "characterId": "yamada_ryo",
@@ -64,7 +64,7 @@
     ],
     "promptProse": "Slouched effortlessly sideways across a slatted wooden park bench beneath leafy Shimokitazawa trees at dusk, she crosses one leg loosely while resting her shoulders lazily against the backrest. Both hands hold open a completely flat, empty leather wallet angled toward the warm golden rays to verify its bleak emptiness with deadpan seriousness. A fresh slender blade of green grass rests casually between her lips as her cool, unbothered gaze drifts upward toward swaying treetop silhouettes. Dappled amber sunlight sprinkles softly across fallen clover leaves, shaded gravel paths, and quiet park lampposts turning warmly on in the distance. Breezy deadpan charm meets mellow evening radiance, turning frugal lounging into understated comedic cool.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

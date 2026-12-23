@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_snow_night_confession",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1889,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "honami_snow_night_confession",
     "characterId": "ichinose_honami",
@@ -65,7 +65,7 @@
     ],
     "promptProse": "She sits composed on the frosted timber bench beneath a glowing lamppost with her hands folded calmly together atop her lap, lifting her softened gaze quietly sideways toward drifting silver snowflakes off-frame. Delicate powdery snow coats the smooth wooden slat edges and wide brick pathway extending silently across the hushed grounds. A tall cast-iron park lamp rises closely behind the bench, casting bright warm amber halos through falling icy specks. Further beyond the quiet lawn, bare winter tree branches dissolve gradually into cool deep indigo midnight haze. Warm golden streetlight kisses her calm profile against crisp icy-blue snow shadows, framed as a candid wide shot with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_r18_inn_bed_spread_pout",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 120,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fern_r18_inn_bed_spread_pout",
     "characterId": "fern_frieren",
@@ -67,7 +67,7 @@
     "lighting": "清爽明亮的清晨日光穿过薄纱窗帘，柔和铺满白色床单与木壁",
     "camera": "竖构图平视斜拍，人物半靠中景床头软垫，上方木质窗棂与晨光留白，底部白褥虚化",
     "mood": "娇憨微愠、清新静谧",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "bed, nightgown, cleavage, voluptuous, pouting, blushing, soft lighting",
     "sampleRating": "R15",

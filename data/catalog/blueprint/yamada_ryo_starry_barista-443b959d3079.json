@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_starry_barista",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1832,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yamada_ryo_starry_barista",
     "characterId": "yamada_ryo",
@@ -59,7 +59,7 @@
     ],
     "promptProse": "She leans lazily beside a scratched dark-wood bar counter after hours, tilting a stainless mixing tin steadily while looking down at dark liquid pouring over clear ice cubes. Lined neatly along the counter mat sit a frosted highball glass, a small dish of sliced citrus wedges, and a folded linen cloth stacked next to a brass bottle opener. Realistic bar clutter brings texture, including damp cork coasters, a stray paper receipt, and faint water rings glistening beneath amber glass bottles. To the left hang dark heavy stage curtains slightly parted toward dim amplifiers, while illuminated shelves packed with colorful glassware and a glowing small neon emblem anchor the background right. Focused amber pendant light glints off wet steel against cool violet neon accents as fizzing bubbles pop softly, shot from a slightly elevated three-quarter view, candid wide shot with moody depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

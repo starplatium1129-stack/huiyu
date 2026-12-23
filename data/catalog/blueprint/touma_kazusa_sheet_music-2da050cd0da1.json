@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_sheet_music",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2385,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "touma_kazusa_sheet_music",
     "characterId": "touma_kazusa",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She sits forward on a piano bench beside a black upright piano, looking down while stacking loose music sheets into a dark folder. A soft blanket drapes over a chair beside a pencil cup and a pocket watch. Loose clips, notes, and a cloth dot the closed lid. Sunset windows glow on the left, while floorboards lead to a door on the right. Warm dusk rays blend with quiet shadows in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_briefing",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 866,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "微微俯身单手撑在玻璃战术桌边，低头滑控悬浮的全息建筑任务简报",
     "adult": false,
@@ -54,7 +54,7 @@
       "depth of field",
       "blurred background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",

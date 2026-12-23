@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_corridor_instrument",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 859,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "倚靠在阳光走廊窗台旁，一手轻扶立放的贝斯琴盒，侧目望向窗外明媚庭院。",
     "adult": false,
@@ -57,7 +57,7 @@
       "leading lines",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",

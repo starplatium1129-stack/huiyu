@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc274",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 57,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc274",
     "title": "枕边醒来的安静目光",
@@ -23,7 +23,7 @@
     "lighting": "清晨窗缝漫射淡金晨光",
     "camera": "枕边贴近斜向面部特写横幅",
     "emotion": "静谧依恋",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, natsume_sleepwear, loose pale blue sleep shirt, lying on side in bed, head resting on white pillow, long black hair spread across pillowcase, hand tucked loosely under cheek, calm affectionate golden eyes looking at viewer, faint morning blush, white sheets, gentle early morning window light across face and pillow, dutch angle, close-up, photo background, shallow depth of field, blurred background",
     "negative": "",

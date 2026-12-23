@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_bedroom_silk_camisole_blush",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2655,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amau_ako_bedroom_silk_camisole_blush",
     "characterId": "amau_ako",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "沉稳典雅的深桃花心木卧房内，她轻坐在宽大床沿，双手规矩地交叠在腿前软毯上，视线微垂躲向一侧的桌面文件。",
     "action": "坐于床沿微低着头，指尖轻捏柔软毛毯边缘，目光侧偏避向床头台灯柔光",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "深色桃花心木与天鹅绒装饰的私人卧室",
     "timeOfDay": "night",
     "lighting": "复古绿罩台灯散发温润黄光，深木护墙板与天鹅绒帷幔沉入幽影",

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc038",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 48,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc038",
     "title": "安全屋百叶窗后的熄灯暗号",
@@ -23,7 +23,7 @@
     "lighting": "百叶窗缝冷蓝霓虹条纹与终端微绿光",
     "camera": "加密终端前景斜角近中景",
     "emotion": "冷静警觉",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, matte black high-collar double-breasted belted cropped trench coat, metallic cufflinks, leather thigh holster, over-knee black boots, half-crouching beside metallic venetian blinds, two fingers parting blind slats to peer outside, other hand raised in hush gesture toward viewer, sharp alert golden eyes, dark safehouse interior, tactical map and glowing green encrypted terminal foreground, crisp cyan and neon red rainlight stripes across face and coat, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

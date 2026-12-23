@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_academy_uniform_sword_sunset",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2737,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "stella_vermillion_academy_uniform_sword_sunset",
     "characterId": "stella_vermillion",
@@ -13,7 +13,7 @@
     "category": "校园高光",
     "description": "炽烈橘金夕阳铺满露天训练场，她坐在木阶上横放宽刃剑细致擦拭剑柄。",
     "action": "坐在训练场木阶上横放宽刃剑用亚麻布擦拭剑柄",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "烈日余晖下的露天学园训练场",
     "timeOfDay": "sunset",
     "lighting": "燃烧般的橘红落日逆光勾勒沙尘与剑刃金属寒光，暗部呈现深紫阴影",

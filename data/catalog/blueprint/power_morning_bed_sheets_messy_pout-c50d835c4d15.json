@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_morning_bed_sheets_messy_pout",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2690,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "power_morning_bed_sheets_messy_pout",
     "characterId": "power",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "阳光刺眼的杂乱公寓卧室清晨，她裹着凌乱被褥蜷坐在床角，微微噘嘴斜视着床头响过的闹钟与散落地面的一堆杂物。",
     "action": "裹在皱巴巴的棉被角落里半坐着，眉梢微蹙，目光斜向床头倒下的闹钟与阳光尘埃",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光洒满、生活气息浓厚的杂乱公寓卧室",
     "timeOfDay": "morning",
     "lighting": "明艳刺眼的清晨日光斜穿百叶窗，在杂乱被单与木地板上切割出明朗条纹",

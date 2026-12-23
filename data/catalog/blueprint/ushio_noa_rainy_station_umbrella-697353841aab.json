@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_rainy_station_umbrella",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2089,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "ushio_noa_rainy_station_umbrella",
     "characterId": "ushio_noa",
@@ -12,7 +12,7 @@
     "title": "生盐诺亚 · 雨夜车站的静谧伞下",
     "category": "约会日常",
     "description": "雨夜的电车站台暖灯如晕，她斜倚在候车柱旁撑起透明雨伞，将伞面微微倾斜向身侧同行者，偏头微笑望向细雨飘落的铁轨。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "暖灯映照的雨夜露天电车站台",
     "action": "安静坐在站台钢制候车长椅一端，双手稳稳握持透明雨伞木柄靠在肩侧，目光柔润望向雨丝与灯影",
     "timeOfDay": "night",

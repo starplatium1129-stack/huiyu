@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_firing_range",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 847,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "单膝跪伏于金属射击台侧旁，双手稳稳托住沉重机枪放低枪口沿靶道方向，轻微侧首回望身后空旷走廊",
     "adult": false,
@@ -56,7 +56,7 @@
       "hazy air",
       "spacious hall"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "gehenna",

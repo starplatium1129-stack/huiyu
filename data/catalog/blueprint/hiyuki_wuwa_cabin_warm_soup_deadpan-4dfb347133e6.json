@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_cabin_warm_soup_deadpan",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19154,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hiyuki_wuwa_cabin_warm_soup_deadpan",
     "characterId": "hiyuki_wuwa",
@@ -22,7 +22,7 @@
     "animaStyleHint": "soft_daily_illustration",
     "description": "夜晚窗外大雪纷飞，避寒木屋客厅里炉火温暖。她坐在壁炉旁的木屋餐桌前，双手捧着热腾腾的汤碗，低头吹散热气认真品尝。",
     "outfitId": "cozy_snow_cabin_knit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

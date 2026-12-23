@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_summer_festival_fan",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1859,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_nino_summer_festival_fan",
     "characterId": "nakano_nino",
@@ -67,7 +67,7 @@
     ],
     "promptProse": "She perches sideways along the edge of a lively timber corridor, holding a painted folding fan neatly before her smiling lips while turning her gaze playfully out toward twinkling summer festival stalls. High above, endless strings of glowing crimson paper lanterns canopy the eaves brightly against deep indigo summer sky. On her left, dark carved shrine pillars glow warmly beside distant sparkling festival booths stretching away on the right. Beneath her, smooth wooden gallery steps catch muted pools of warm scarlet reflection under evening breeze. Vivid crimson lantern heat contrasts cool deep twilight indigo in a festive vertical candid angle with soft shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

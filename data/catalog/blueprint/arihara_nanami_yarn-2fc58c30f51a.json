@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_yarn",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2446,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_yarn",
     "characterId": "arihara_nanami",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "In a vertical portrait framing, she curls comfortably on a sunlit fabric sofa, head bowed slightly as both hands guide smooth bamboo knitting needles through delicate wool loops while her gaze stays fixed on the stitches. Sheer linen curtains filter bright afternoon light overhead across textured cream plaster walls and warm wood trim. Below her resting posture, a wicker basket filled with wound yarn skeins sits near the curved edge of an oak coffee table with a quiet ceramic teacup. Golden sunlit highlights play against cool shadow pockets across the sofa cushions, rendered with candid slightly high angle realism and gentle shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

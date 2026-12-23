@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "violet_evening_library_reading_together",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1386,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "安坐在深色雕花长木椅上微微倚靠扶手，双手柔和轻按膝上泛黄硬壳书页，闭眼恬静休憩",
     "adult": false,
@@ -63,7 +63,7 @@
       "photo background",
       "detailed background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "library",

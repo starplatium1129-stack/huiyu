@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_dorm_balcony_night_breeze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2645,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shirai_kuroko_dorm_balcony_night_breeze",
     "characterId": "shirai_kuroko",
@@ -12,7 +12,7 @@
     "title": "白井黑子 · 宿舍阳台晚风中的红茶小憩",
     "category": "私享时刻",
     "description": "学园都市夜景在阳台下方璀璨铺展，她坐在铁艺椅上轻捧骨瓷红茶杯望向远方灯火。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰都市夜景的典雅宿舍阳台",
     "action": "坐在宿舍阳台铁艺椅上轻捧骨瓷红茶杯望向都市夜景",
     "timeOfDay": "night",

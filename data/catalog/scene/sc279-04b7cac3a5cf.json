@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc279",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 59,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc279",
     "title": "木地板上压低的嘘声提醒",
@@ -23,7 +23,7 @@
     "lighting": "室内自然窗光均匀柔照",
     "camera": "正上方俯视面部特写横幅",
     "emotion": "害羞叮嘱",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, side braid with white rose hair ornament and purple ribbon, crisp white shirt, lying on polished wooden floor beside orange cushion, index finger pressed lightly to lips in hush pose, other hand resting near ear, shy blush, golden eyes gazing straight up at viewer, bright natural indoor window light, from directly above, face close-up, photo background, shallow depth of field, blurred background",
     "negative": "",

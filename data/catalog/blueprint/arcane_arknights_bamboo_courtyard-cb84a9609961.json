@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_bamboo_courtyard",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19097,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arcane_arknights_bamboo_courtyard",
     "characterId": "arcane_arknights",
@@ -18,7 +18,7 @@
     "mood": "典雅温润",
     "description": "雅集散场后，晚风拂过院外成片修竹发出沙沙轻响。换上月白青竹改良旗袍的李织烟停步在木质回廊栏杆边，青色轻纱披肩随风滑过手肘。平日总显得疏离克制的队长此刻眼神温润，轻轻朝你抬手——「夜风正好，陪我多站片刻吧。」",
     "outfitId": "ink_bamboo_qipao",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily",
       "formal"

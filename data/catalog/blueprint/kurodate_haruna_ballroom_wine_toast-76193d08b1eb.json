@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_ballroom_wine_toast",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2120,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurodate_haruna_ballroom_wine_toast",
     "characterId": "kurodate_haruna",
@@ -12,7 +12,7 @@
     "title": "黑馆晴奈 · 宴会大厅的红酒微光",
     "category": "礼服名流",
     "description": "夜晚的宫廷迎宾舞厅金碧辉煌，她斜倚在雕花白石栏杆旁的矮桌边，指尖轻摇盛着醇厚红酒的高脚杯，目光优雅偏望远方水晶吊灯。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "灯火辉煌的古典宫廷宴会舞厅",
     "action": "斜倚在宴会大厅的白石栏杆边，单手轻举并轻晃红酒高脚杯，侧首优雅望向远处辉煌吊灯。",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yumiko_hallway_sunset_box_cutter_encounter",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1782,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yumiko_hallway_sunset_box_cutter_encounter",
     "title": "榊由美子 · 暮色长廊的冷峻戒备",
@@ -19,7 +19,7 @@
     "lighting": "炽烈橘红的夕阳穿透一排排高窗拉出修长光格，与木廊背阴处的深沉琥珀紫影形成戏剧张力",
     "camera": "略低视角的斜侧纵深广角，沿木地板透视线望向燃着余晖的走廊尽头",
     "mood": "紧绷、冷峻、弥漫着放学后静默对峙张力的暮色学园",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic",
       "character_featured"

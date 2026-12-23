@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_night_patrol_rain",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2095,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amau_ako_night_patrol_rain",
     "characterId": "amau_ako",
@@ -12,7 +12,7 @@
     "title": "天雨亚子 · 霓虹夜雨中的严苛巡查",
     "category": "战术治安",
     "description": "歌赫娜商业街细雨纷飞的雨夜，街道两侧的红蓝霓虹灯倒映在积水街道上。亚子黑色风衣披在肩头，双手插袋快步行进，灰色双马尾发丝沾着点点晶莹雨雾。她目光锐利如刀，展现出作为歌赫娜治安二把手的冷艳威严。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "雨丝纷飞、霓虹倒影闪烁的歌赫娜学院雨夜长街",
     "action": "沿湿亮街道疾步侧身前行，一手稳撑倾斜的透明长伞，一手紧握闪烁微光的战术终端，神情冷艳警惕。",
     "timeOfDay": "night",

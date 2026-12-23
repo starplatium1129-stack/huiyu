@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makima_office",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 413,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "makima_office",
     "title": "玛奇玛 · 公安办公室的午后案卷",
@@ -59,7 +59,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "devil_true_form",
     "animaCaption": "She sits straight-backed in a dark leather chair behind a wide mahogany desk, resting her chin on steepled fingers while gazing sideways toward the office window blinds. Manila case folders tied with string, a brass fountain pen, and a porcelain teacup sit aligned before her. Colored sticky tabs, a paperclip dish, and a faint coaster mark provide grounded office realism. City buildings appear through blinds on the left, steel filing cabinets and a potted plant line the right, and frosted glass partitions glow behind. Warm desk lamp light contrasts with cool daylight stripes in a slightly low candid wide shot.",
     "mossCharacterBox": [

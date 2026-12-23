@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_trench_terrace_stargaze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2653,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "ushio_noa_trench_terrace_stargaze",
     "characterId": "ushio_noa",
@@ -12,7 +12,7 @@
     "title": "生盐诺亚 · 周末露台的星空笔记本",
     "category": "私享时刻",
     "description": "秋夜高空露台的透明玻璃护栏边，她斜倚护栏低头翻看随身记事本，脚下城市灯火璀璨如星河。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰璀璨现代都市天际线的秋夜高空观景露台",
     "action": "斜倚高空露台玻璃护栏，低头翻看手中记事本并用指尖轻轻拨开被夜风吹乱的发丝",
     "timeOfDay": "night",

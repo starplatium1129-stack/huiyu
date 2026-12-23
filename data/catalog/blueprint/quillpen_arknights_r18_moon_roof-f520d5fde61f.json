@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_r18_moon_roof",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 625,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "坐在屋顶瓦檐边轻晃双腿，手托柠檬气泡水杯仰望月光洒落的港湾夜空",
     "adult": false,
@@ -59,7 +59,7 @@
       "atmospheric perspective",
       "serene night"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "rooftop",

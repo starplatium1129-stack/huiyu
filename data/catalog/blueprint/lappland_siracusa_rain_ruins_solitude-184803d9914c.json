@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_siracusa_rain_ruins_solitude",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 676,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "独坐于湿滑锯齿状石砌断壁顶端微微后仰，右手轻抚斜插身旁石缝中的金属刀柄，仰头凝望雷云裂隙",
     "camera": "竖构图偏右微仰，左侧留出倾盆暴雨与断拱远景，浅景深突显孤傲气场",
@@ -53,7 +53,7 @@
       "crisp focus",
       "gentle contrast"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "ruins",
       "castle",

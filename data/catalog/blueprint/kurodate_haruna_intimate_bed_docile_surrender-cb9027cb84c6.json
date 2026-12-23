@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_intimate_bed_docile_surrender",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2123,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurodate_haruna_intimate_bed_docile_surrender",
     "characterId": "kurodate_haruna",
@@ -12,7 +12,7 @@
     "title": "黑馆晴奈 · 顶层主卧的静谧夜光与温存",
     "category": "私密温存",
     "description": "深夜安静的顶层主卧大床上，柔和暖灯洒在深色靠枕与软毯间，她侧卧蜷倚在床铺中央，手指轻绕身旁茶杯把手，目光柔和沉静。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "顶层豪华套房主卧的宽大床铺",
     "action": "侧倚在深色软靠与温热毛毯间，指尖轻抚床头温水杯边沿，垂眸安静凝望暖光",
     "timeOfDay": "night",

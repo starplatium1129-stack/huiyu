@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_intimate_greenhouse_sunlight_gaze",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2017,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "characterId": "amiya",
     "outfitId": "greenhouse_work",
@@ -12,7 +12,7 @@
     "title": "阿米娅 · 舰上温室的午后轻触",
     "category": "私密温存",
     "description": "阳光温暖的舰上温室花圃旁，她刚修剪完花枝，坐在温热的石砌花坛沿上低头轻抚沾着露珠的白花瓣。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光丰沛的舰上繁茂温室花园",
     "action": "刚修剪完花枝，坐在花圃石沿低头轻抚白花瓣",
     "timeOfDay": "day",

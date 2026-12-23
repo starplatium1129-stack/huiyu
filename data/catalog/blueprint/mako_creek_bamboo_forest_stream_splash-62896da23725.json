@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mako_creek_bamboo_forest_stream_splash",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1133,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "蹲坐在清澈山涧卵石滩边，双手捧起晶莹凉爽的溪水，低头欣赏指间流泻的水珠。",
     "camera": "low-angle wide shot skimming just above the shallow creek water surface, sparkling foreground bokeh",
@@ -51,7 +51,7 @@
       "shallow depth of field",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "stream",
       "creek",

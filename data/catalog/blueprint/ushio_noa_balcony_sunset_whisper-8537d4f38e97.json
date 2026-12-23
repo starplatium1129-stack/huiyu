@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_balcony_sunset_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2090,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "ushio_noa_balcony_sunset_whisper",
     "characterId": "ushio_noa",
@@ -12,7 +12,7 @@
     "title": "生盐诺亚 · 黄昏天台的微风侧颜",
     "category": "都市风景",
     "description": "落日余晖铺满高层摩天大楼的空中花园，她斜倚在石砌露台护栏旁，微风拂动发丝，侧首望向远方被霞光染透的城市轮廓。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "高层摩天大楼黄昏屋顶花园",
     "action": "斜倚露台石栏微侧身回望远方天际，落日勾勒柔和侧颜。",
     "timeOfDay": "sunset",

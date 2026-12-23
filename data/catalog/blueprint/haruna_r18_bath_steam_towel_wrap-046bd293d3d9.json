@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_r18_bath_steam_towel_wrap",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1768,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "haruna_r18_bath_steam_towel_wrap",
     "title": "西连寺春菜 · 雾气沐浴后的静谧微歇",
@@ -18,7 +18,7 @@
     "location": "沐浴后暖雾缭绕的日式更衣间木质长凳",
     "mood": "温存羞涩",
     "timeOfDay": "夜晚",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bathroom",
       "wooden_bench",

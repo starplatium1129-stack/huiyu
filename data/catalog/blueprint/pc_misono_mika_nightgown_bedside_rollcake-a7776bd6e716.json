@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_misono_mika_nightgown_bedside_rollcake",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19049,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_misono_mika_nightgown_bedside_rollcake",
     "characterId": "misono_mika",
@@ -21,7 +21,7 @@
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "bed",
       "strawberry_roll_cake",

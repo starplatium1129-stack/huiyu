@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc023",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 26,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc023",
     "title": "午后花房玻璃顶的失衡扶肩",
@@ -23,7 +23,7 @@
     "lighting": "玻璃穹顶穿透斑驳高光",
     "camera": "绣球花枝前景倾斜近景",
     "emotion": "悸动微慌",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, dusty blue floral square-neck tea dress, one puff sleeve slipped gently off bare shoulder, pearl necklace, cleavage, standing beside wooden greenhouse potting bench, one hand resting lightly on wooden bench, other hand cradling blooming white hydrangea stem, surprised shy blush, parted lips, looking at viewer, sunlit glass conservatory, lush white hydrangeas foreground, hanging ferns, dappled greenhouse sunlight, dutch angle, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",

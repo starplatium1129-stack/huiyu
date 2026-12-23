@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_factory_gate",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2083,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_a2_factory_gate",
     "title": "A2 · 废厂门前的夜色守望",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She kneels beside a rusted steel beam before a derelict factory, looking to the side through a half-open gate. Collapsed panels, a caution bollard, and coiled hydraulic cables litter the cracked concrete. Dust drifts over faded hazard stripes, oil-stained puddles, and dry grass in cracks. Crumbling pillars and rusted drums anchor the left, and the towering iron gate looms rightward. Cold moonlight clashes with an amber warning lamp over drifting ash in a low-angle three-quarter wide shot.",
     "characterId": "yorha_a2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [
       "underexposed",
       "silhouette"

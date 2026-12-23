@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_rainy_station_coat_warmth",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2664,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rikuhachima_aru_rainy_station_coat_warmth",
     "characterId": "rikuhachima_aru",
@@ -12,7 +12,7 @@
     "title": "陆八魔阿露 · 雨夜站台长椅的别扭避雨",
     "category": "约会日常",
     "description": "雨夜站台遮雨棚外霓虹映满积水，她坐在金属长椅上双手捧着热饮罐假装镇定地望向雨幕。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "雨夜城市电车站遮雨棚长椅处",
     "action": "坐在雨夜站台遮雨棚长椅上双手捧着热饮罐侧望雨幕",
     "timeOfDay": "night",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_safehouse_sofa_mackerel_feed",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2304,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frenda_safehouse_sofa_mackerel_feed",
     "characterId": "frenda_seivelun",
@@ -12,7 +12,7 @@
     "title": "芙兰达 · 安全屋沙发的鲭鱼罐头时光",
     "category": "现代日常",
     "description": "午后安静的安全屋客厅软皮沙发上，她慵懒缩坐一角，一手拿着小银叉低头开心挑起鲭鱼罐头。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "隐秘温馨的安全屋客厅，深棕柔软皮沙发与木质茶几",
     "action": "懒洋洋盘腿靠在柔软皮沙发上，一手轻握小银叉，低头得意看着打开的鲭鱼罐头",
     "timeOfDay": "afternoon",

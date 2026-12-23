@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "utaha_bridal_vow_church",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1431,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "utaha_bridal_vow_church",
     "title": "霞之丘诗羽 · 教堂圣坛前的誓词",
@@ -57,7 +57,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

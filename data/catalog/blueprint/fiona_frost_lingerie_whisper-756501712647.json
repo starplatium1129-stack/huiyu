@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3363,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fiona_frost_lingerie_whisper",
     "characterId": "fiona_frost",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "WISE东国据点的地下安全屋。代号‘夜帷’的顶级特工菲奥娜·弗罗斯特换上一袭极简的墨灰色莫代尔修身细带吊带裙，银白色的短发整齐垂在侧脸。她坐在单人皮革沙发上，腰杆挺得笔直，面庞冰冷如戴着铁面具，两手极其稳健地端着茶杯。然而在那双毫无波澜的紫色眼眸深处，脑海里正排山倒海般回放着与黄昏前辈的合影并疯狂尖叫——『……（黄昏前辈……！刚才在走廊擦肩而过的眼神太帅了！好想成为前辈的合法妻子！好想和前辈一起吃早餐！）……咳，联络员，有何贵干？』",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_hsr_sfw_pool_volleyball_warmup",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3526,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sparkle_hsr_sfw_pool_volleyball_warmup",
     "characterId": "sparkle_hsr",
@@ -69,7 +69,7 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",

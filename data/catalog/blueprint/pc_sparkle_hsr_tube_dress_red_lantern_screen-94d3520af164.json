@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sparkle_hsr_tube_dress_red_lantern_screen",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19077,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_sparkle_hsr_tube_dress_red_lantern_screen",
     "characterId": "sparkle_hsr",
@@ -21,7 +21,7 @@
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "folding_screen",
       "red_lanterns",

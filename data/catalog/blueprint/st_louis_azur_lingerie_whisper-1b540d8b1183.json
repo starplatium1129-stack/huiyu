@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_azur_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3448,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "st_louis_azur_lingerie_whisper",
     "characterId": "st_louis_azur",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "午夜安静的沿海公路观景停车点，她侧靠在敞篷跑车柔软的真皮座椅上，一手轻搭微凉车门边缘，目光望向远处繁星点点的港区灯火与浪潮。",
     "outfitId": "ice_blue_watered_silk_slip",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

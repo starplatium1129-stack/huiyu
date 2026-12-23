@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_garage_meat_jerky_snack",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2517,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "delta_garage_meat_jerky_snack",
     "characterId": "delta_shadow",
@@ -12,7 +12,7 @@
     "title": "德尔塔 · 仓储木箱的特级肉干",
     "category": "工坊日常",
     "description": "挑高宽阔的木质仓库里，她盘腿坐在高高的货箱顶端，低头专注地咬着风干肉干，周围堆满绳索与滑轮。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "堆满巨型货箱与滑轮的木质补给仓库",
     "action": "盘腿坐在高耸的木箱顶上，双手抓着一块肉干放进嘴边，眼神紧盯着剩余的零食纸包",
     "timeOfDay": "afternoon",

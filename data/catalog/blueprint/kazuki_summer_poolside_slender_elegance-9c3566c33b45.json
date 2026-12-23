@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_summer_poolside_slender_elegance",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1167,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kazuki_summer_poolside_slender_elegance",
     "title": "风见一姬 · 碧蓝池畔的银月清波",
@@ -65,7 +65,7 @@
       "high detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She sits sideways on wet poolside steps with one hand pressed firmly onto the stone coping, dipping her legs gently into clear blue water as her gaze rests quietly on drifting ripples. Shimmering caustic light dances across glazed mosaic tiles along the pool wall beside her. In the sunlit background, pale concrete paving, manicured green hedges, and clean glass balustrades fade into soft haze under bright morning skies. The candid wide composition balances warm golden sunlight against cool turquoise shadows with a shallow depth of field.",
     "mossCharacterBox": [
       0.16,

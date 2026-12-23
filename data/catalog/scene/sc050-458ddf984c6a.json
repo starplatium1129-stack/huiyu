@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc050",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 49,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc050",
     "title": "电影散场前的暗场手心",
@@ -23,7 +23,7 @@
     "lighting": "银幕冷白微光侧照与影厅深暗红椅",
     "camera": "扶手与侧颜贴近斜角近景",
     "emotion": "隐秘心动",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, ivory fitted cashmere turtleneck sweater, black high-waist skirt, sitting in dark cinema velvet seat, eyes fixed toward off-screen movie screen, pinky finger quietly hooking viewer hand on shared armrest, subtle rose blush, calm profile, dimmed movie theater, rows of crimson plush seats, cool silver-blue projector beam and screen glow illuminating her face and hair, deep theater shadows, side angle, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",

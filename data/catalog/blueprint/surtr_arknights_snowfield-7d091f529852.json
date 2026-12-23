@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_snowfield",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 517,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "单膝半跪于雪地双手扶住插入冰层的重剑柄，侧首望向远方风雪",
     "camera": "低角度广角抓拍，将广袤雪原与升腾热雾一并收入画面",
@@ -47,7 +47,7 @@
       "depth of field",
       "fantasy landscape"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "standing",
       "holding_sword",

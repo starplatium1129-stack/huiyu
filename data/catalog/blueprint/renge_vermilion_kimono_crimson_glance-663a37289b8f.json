@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_vermilion_kimono_crimson_glance",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2590,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "renge_vermilion_kimono_crimson_glance",
     "title": "莲华 · 绯红浮世万华的烛火静坐",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "Kneeling on woven tatami before a gold-accented black folding screen, she looks to the side toward a flickering brass candle while holding a lacquered folding fan. A low dark-wood tray carries a porcelain teacup, glazed saucer, and brass snuffer on the floor near her feet. Cooled wax drips down the candle stand beside two dry crimson maple leaves. The ornate folding screen rises to the left, while shadowed cedar beams and a recessed alcove fade into darkness on the right. Intimate amber candlelight contrasts sharply with deep shadows as wispy smoke drifts upward, viewed from a low-angle three-quarter wide shot.",
     "characterId": "renge_mangekyou",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

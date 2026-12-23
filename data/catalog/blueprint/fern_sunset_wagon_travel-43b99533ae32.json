@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_sunset_wagon_travel",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 119,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fern_sunset_wagon_travel",
     "characterId": "fern_frieren",
@@ -63,7 +63,7 @@
     "lighting": "低沉浓烈的琥珀夕阳穿过敞开的马车帘窗，在木板与纸页间铺满温暖金红",
     "camera": "斜侧微低构图，借前景固定在车壁的法杖与帘布框出旅途层次",
     "mood": "旅途宁静、悠远怀旧、沉稳知性",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_map_table",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2441,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_map_table",
     "characterId": "arihara_nanami",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She leans forward from a swivel chair over a wide briefing table, sliding a small marker piece neatly across a paper city map while verifying the plotted route. Metal corner weights, a glowing task lamp, and a brass compass anchor the midground. Colored pencils, curling sticky flags, and a cooling mug on a cork mat scatter across the wood. Frosted dusk windows line the left wall, while labeled binders and a corkboard recede rightward. Warm amber task light contrasts cool evening tones in a candid angled high view.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

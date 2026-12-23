@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_r18_starry_tower",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 388,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "elaina_r18_starry_tower",
     "title": "伊雷娜 · 星光塔顶的夜风",
@@ -59,7 +59,7 @@
       "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "kreaStyleHint": "",
     "animaStyleHint": "",

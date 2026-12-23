@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_delta_bicker",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2812,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zeta_shadow_delta_bicker",
     "characterId": "zeta_shadow",
@@ -12,7 +12,7 @@
     "title": "泽塔 · 与那只笨狗的日常",
     "category": "猫系日常",
     "description": "白日通透的庭院石柱长廊里，她慵懒斜靠着冰凉石柱抱臂坐下，偏头冷眼看着拱门外刚刚把训练场弄得尘土飞扬的身影，尾巴轻轻甩动。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "石柱长廊与拱门外训练场",
     "action": "倚着粗糙石柱坐在廊沿矮石墩上，双手抱臂微偏过头，一脸嫌弃又习惯地望向拱门外扬起沙尘的训练场",
     "timeOfDay": "day",

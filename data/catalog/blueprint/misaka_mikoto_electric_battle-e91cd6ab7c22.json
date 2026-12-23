@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_electric_battle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 393,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "单膝低伏跪在碎石路面，侧望前方夜空弹出闪耀电光的硬币",
     "camera": "低角度动态斜侧广角，景深带电弧拖尾",
@@ -50,7 +50,7 @@
       "depth of field",
       "tense action mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "electricity",
       "sparks",

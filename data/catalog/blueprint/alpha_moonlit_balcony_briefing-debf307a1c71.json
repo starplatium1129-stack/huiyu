@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_moonlit_balcony_briefing",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2467,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alpha_moonlit_balcony_briefing",
     "characterId": "alpha_shadow",
@@ -12,7 +12,7 @@
     "title": "阿尔法 · 月夜露台密卷",
     "category": "暗夜密谋",
     "description": "满月高悬的深夜露台，阿尔法微倾身倚着雕花石栏，低头展看微光映亮的羊皮纸密卷，石灯暖光柔和勾勒尖耳与发梢。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "满月星河笼罩的古典大理石高台露台",
     "action": "倚在月光石雕栏杆旁，双手微展羊皮纸卷轴低头审视",
     "timeOfDay": "night",

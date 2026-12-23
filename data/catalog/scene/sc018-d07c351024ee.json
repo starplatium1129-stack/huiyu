@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc018",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 43,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc018",
     "title": "便利店屋檐下的罐装热咖啡",
@@ -23,7 +23,7 @@
     "lighting": "便利店冷白荧光灯与雨夜路灯暖光",
     "camera": "屋檐平视贴近中景",
     "emotion": "面冷心热",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, dark olive cropped utility jacket, black ribbed tank top, high-waist straight blue jeans, standing under convenience store awning, offering warm canned coffee toward viewer, holding second coffee can in other hand, calm deadpan gaze with faint blush, raindrops falling off eaves foreground, softly blurred warm convenience store glass behind, cool overhead fluorescent light, wet asphalt reflections, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "text, watermark, holding shoes",

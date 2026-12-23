@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misuzu_breakwater_open_arms_flight_horizon",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2353,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "misuzu_breakwater_open_arms_flight_horizon",
     "characterId": "kamio_misuzu",
@@ -12,7 +12,7 @@
     "title": "神尾观铃 · 海堤尽头的海风远眺",
     "category": "假日出行",
     "description": "延伸向蔚蓝海天一色处的水泥海堤上，她舒展双臂轻盈地坐在堤沿边缘，微仰起头迎着海风凝望辽阔地平线。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "伸向无尽蔚蓝海洋地平线的窄长水泥防波堤",
     "action": "坐在略窄的水泥堤沿边微仰起头迎风张开双臂，目光远眺海天交界的蔚蓝处",
     "timeOfDay": "afternoon",

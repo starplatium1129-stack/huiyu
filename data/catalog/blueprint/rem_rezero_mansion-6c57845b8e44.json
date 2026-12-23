@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_mansion",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 432,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rem_rezero_mansion",
     "title": "雷姆 · 宅邸长廊的午后小憩",
@@ -61,7 +61,7 @@
       "cinematic anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "maid_uniform",
     "coverageTags": [
       "iconic"

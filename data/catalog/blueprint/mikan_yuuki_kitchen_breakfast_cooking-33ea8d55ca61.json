@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikan_yuuki_kitchen_breakfast_cooking",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1776,
   "createdAt": "2026-10-21T15:20:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mikan_yuuki_kitchen_breakfast_cooking",
     "title": "结城美柑 · 晨光开放厨房的元气早餐",
@@ -18,7 +18,7 @@
     "location": "洒满金色朝阳的开放式家宅厨房料理台",
     "mood": "明亮、元气、极具家庭温暖感",
     "timeOfDay": "早晨",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "kitchen",
       "cooking",

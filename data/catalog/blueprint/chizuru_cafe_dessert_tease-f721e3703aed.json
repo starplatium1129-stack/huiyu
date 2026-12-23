@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_cafe_dessert_tease",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1880,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "chizuru_cafe_dessert_tease",
     "characterId": "mizuhara_chizuru",
@@ -62,7 +62,7 @@
     ],
     "promptProse": "She sits playfully leaned forward in a woven bistro chair beside a sunlit French cafe window, lifting a slender silver fork tipped with a slice of strawberry shortcake while smiling down at the crimson berry. Nearby rest a pristine marble tabletop holding the remaining slice on a gold-rimmed porcelain plate, a warm cup of foamy cafe au lait, and a tiny glass bud vase sporting a single pale rose. Small details include a creased linen napkin, a silver teaspoon angled over the saucer, and a faint dusting of golden pastry crumbs. To the left, tall mullioned panes reveal sunlit European street foliage; to the right, warm cream wainscoting and brass wall sconces fade into the bustling cafe background. Crisp afternoon sunlight highlights delicate glassware against cool pale interior shadows as faint coffee steam curls upward, in a candid angled high-side shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

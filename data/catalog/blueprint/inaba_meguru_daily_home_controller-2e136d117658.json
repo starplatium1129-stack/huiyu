@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_daily_home_controller",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1982,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "inaba_meguru_daily_home_controller",
     "title": "因幡巡 · 暂停一下，先尝块饼干",
@@ -43,7 +43,7 @@
     "promptProse": "She sits cross-legged on a plush woven living-room rug hugging a round cushion, resting a wireless game controller beside her knee while reaching down for a butter cookie on a ceramic plate. A low wooden coffee table holds a glass of barley tea, a television remote, and an open snack box. Tiny cookie crumbs, a crumpled napkin, and a tossed soft blanket corner clutter the cozy space near her feet. On the left, a fabric sofa sits beneath a warm glowing floor lamp; on the right, a flat-screen television rests atop a media console filled with game cases; in the background, drawn curtains hide the night window beside a potted fern. Cozy amber lamp light mixes with pale-blue television glow across the rug, framed from a slightly elevated three-quarter candid wide shot with shallow depth of field.",
     "animaCaption": "She sits cross-legged on a plush living-room rug hugging a soft cushion, setting her game controller beside her knee while reaching down for a cookie on a small plate. A low wood coffee table holds a glass of tea, a TV remote, and an open snack box. A few cookie crumbs, a folded napkin, and a rumpled soft blanket corner rest near her feet. A fabric sofa and warm floor lamp anchor the left, a softly glowing television sits right, and drawn night curtains frame the background. Amber lamp warmth blends with faint cool screen light in an elevated three-quarter wide shot.",
     "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field，宽画幅",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "落地灯与电视微光交织出柔软暖黄与淡蓝补光，整体松弛温暖",
     "location": "家中的客厅",
     "characterId": "inaba_meguru",

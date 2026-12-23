@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_investigator_rainy_street",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1987,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kouzuki_kallen_investigator_rainy_street",
     "characterId": "kouzuki_kallen",
@@ -12,7 +12,7 @@
     "outfitId": "independent_investigator_jacket",
     "category": "都市行动",
     "description": "细雨蒙蒙的东京小巷里，少女倚靠着潮湿红砖墙面，低头查看掌中亮起微光的通讯终端，雨雾把远处居酒屋与霓虹灯牌晕染成柔和光团。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "东京雨夜霓虹小巷砖墙边",
     "action": "倚靠在潮湿砖墙上低头查看亮屏通讯终端",
     "timeOfDay": "night",

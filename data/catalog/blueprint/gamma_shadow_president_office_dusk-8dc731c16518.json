@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_president_office_dusk",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2795,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "gamma_shadow_president_office_dusk",
     "characterId": "gamma_shadow",
@@ -12,7 +12,7 @@
     "title": "伽玛 · 黄昏会长办公室的签批",
     "category": "商会帝国",
     "description": "四越商会总部的会长办公室里，伽玛身着靛蓝晚礼服坐在堆满账本与契约的高背椅前。夕阳透过落地窗洒在她的长发上，她提笔签下新一季的扩张计划，唇角带着运筹帷幄的微笑。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "黄昏夕阳穿透落地高窗的宏伟商会会长办公室",
     "action": "坐在高背皮椅前倾身执笔，在堆满账本与契约的桃花心木长桌上专注签批文件",
     "timeOfDay": "evening",

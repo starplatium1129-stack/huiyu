@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcueid_crimson_moon_true_ancestor_slash",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1318,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "半蹲在高楼天台水泥女儿墙上，侧望夜空血月挥出金色光弧",
     "camera": "竖构图低角度仰拍的夜景高光取景，拉开绯红血月与都市灯海纵深，浅景深凸显动势",
@@ -56,7 +56,7 @@
       "photo background",
       "vertical composition"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "rooftop",
       "red_moon",

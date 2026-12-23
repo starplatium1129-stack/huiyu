@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_night_school_pool_summer",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 424,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "reze_night_school_pool_summer",
     "characterId": "reze_chainsaw",
@@ -63,7 +63,7 @@
     "lighting": "月光从泳池斜上方落下，水面反光轻轻照亮扶梯和瓷砖",
     "camera": "平视宽幅横构图，人物偏左，右侧铺展月光粼粼的深夜泳池与学校教学楼倒影",
     "mood": "宁静祥和",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

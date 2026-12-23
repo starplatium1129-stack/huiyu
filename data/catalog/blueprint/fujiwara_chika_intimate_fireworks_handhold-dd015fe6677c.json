@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_intimate_fireworks_handhold",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2029,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "fujiwara_chika",
     "outfitId": "weekend_parka",
@@ -12,7 +12,7 @@
     "title": "藤原千花 · 烟花祭散场后的灯笼石阶",
     "category": "私密温存",
     "description": "在人海如潮的夏夜花火大会走散后，少年终于在神社鸟居旁的石灯笼下找到了眼眶泛红的千花。看到熟悉身影的瞬间，千花立刻扑上前去，紧紧攥住少年的衣袖不肯松手。烟花在她身后次第盛放，她吸了吸小鼻子，眼里满是委屈又庆幸的泪花。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "夜空绽放烟花的神社石灯笼参道阶梯旁",
     "action": "坐在青苔石阶上轻揉眼角，仰望身后次第盛放的金色烟花，眼眶微润露出释然笑意",
     "timeOfDay": "night",

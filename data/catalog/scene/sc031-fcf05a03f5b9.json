@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc031",
-  "revision": 18,
+  "revision": 19,
   "sortOrder": 35,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc031",
     "title": "雪夜汤池暖石阶的水面微漾",
@@ -23,7 +23,7 @@
     "lighting": "水下微光与暖黄灯笼水汽散射",
     "camera": "池沿略俯视近中景",
     "emotion": "羞怯柔情",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, nude, silver hair pinned up with wisteria hairpin, wet strands on neck, sitting waist-deep on submerged stone step in clear hot spring water, bare breasts glistening with droplets, nipples, translucent water ripples, one hand resting on wet dark stone rim, other hand resting lightly on collarbone, warm rosy flush, shy loving smile, looking up at viewer, thick steam, falling snow, warm wooden lantern glow, snowy rocks, from above, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "2girls, multiple girls, extra head, duplicate",

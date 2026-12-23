@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_garden_walk",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 991,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "蹲在白石花坛旁的碎石小径上，一手轻护花茎一手托住玫瑰花朵，低头温柔轻嗅花香",
     "camera": "略低的斜侧广角构图，前景盛放蔷薇簇拥出层次丰富的皇家花园纵深，宽画幅",
@@ -49,7 +49,7 @@
       "soft pastel tones",
       "fantasy estate"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "garden",
       "queen",

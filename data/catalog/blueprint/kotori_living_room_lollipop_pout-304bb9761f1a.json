@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_living_room_lollipop_pout",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2250,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kotori_living_room_lollipop_pout",
     "characterId": "kotori_itsuka",
@@ -12,7 +12,7 @@
     "title": "五河琴里 · 客厅沙发的棒棒糖晃脚",
     "category": "现代日常",
     "description": "午后温馨的五河家客厅里，电视正放映着动画，她盘腿坐在宽大沙发上含着草莓棒棒糖，小脚轻晃着侧目看电视。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "温馨居家客厅的长沙发旁，电视屏幕亮着柔和微光",
     "action": "盘腿坐在客厅沙发上含着草莓棒棒糖，轻晃身形侧目望向电视屏幕。",
     "timeOfDay": "afternoon",

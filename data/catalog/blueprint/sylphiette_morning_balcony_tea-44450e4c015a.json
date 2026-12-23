@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_morning_balcony_tea",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 466,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "坐在二楼木质露台圆桌旁藤椅上，双手捧热红茶杯望向晨雾远山",
     "adult": false,
@@ -51,7 +51,7 @@
       "peaceful fantasy morning"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "balcony",
       "morning_light",

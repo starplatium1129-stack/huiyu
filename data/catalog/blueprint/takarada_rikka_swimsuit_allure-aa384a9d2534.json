@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3327,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "takarada_rikka_swimsuit_allure",
     "characterId": "takarada_rikka",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "黄昏暮色笼罩的沿海小镇空旷防波堤石阶上，她随性坐在水泥阶梯边，一手握着刚拉开拉环的冰镇汽水罐，微微侧目望向被晚霞染红的海面远航灯火。",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

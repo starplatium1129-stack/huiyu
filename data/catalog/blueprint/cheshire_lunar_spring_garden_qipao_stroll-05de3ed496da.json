@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_lunar_spring_garden_qipao_stroll",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1088,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cheshire_lunar_spring_garden_qipao_stroll",
     "title": "柴郡 · 冰雪水榭新春漫步",
@@ -66,7 +66,7 @@
       "poetic atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "animaCaption": "Seated lightly sideways on a snow-trimmed vermilion wooden railing, she rests a small white porcelain warmer on her lap while looking softly toward drifting snowflakes over the water. Above, curved dark eaves dusted with snow crown traditional wooden beams. To the left, frosty plum boughs hang over quiet jade pond ripples above frosted deck flagstones. Cool winter daylight sets off warm vermilion lacquer through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
     "mossCharacterBox": [
       0.19,

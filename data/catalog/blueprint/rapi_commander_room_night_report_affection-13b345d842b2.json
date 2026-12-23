@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_commander_room_night_report_affection",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1801,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rapi_commander_room_night_report_affection",
     "title": "拉毗 · 深夜指挥室的松弛与安心",
@@ -19,7 +19,7 @@
     "lighting": "黄铜台灯橘黄光晕聚焦桌面，与百叶窗外清冷蓝夜形成柔和反差",
     "camera": "略高的侧前方竖屏抓拍，留出书桌层次与安静夜窗的呼吸感，浅景深",
     "mood": "安心、温柔、卸下防备的信赖感",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "emotional",
       "character_featured"

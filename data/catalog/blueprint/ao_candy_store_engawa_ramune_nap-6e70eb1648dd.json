@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_candy_store_engawa_ramune_nap",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2576,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ao_candy_store_engawa_ramune_nap",
     "title": "空门苍 · 点心店缘侧的波子汽水午睡",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "Resting her head on a soft cushion across a low wooden table on a sweet-shop veranda, she naps with closed eyes facing the sunlit garden. A pale-blue glass ramune bottle sits beside her on a cork coaster. A mosquito-coil burner, paper pinwheels, and a tray of wrapped candies clutter the porch. Lush garden foliage and blue hydrangeas brighten the left side, while sliding doors show candy jars inside on the right. Warm dappled sunlight illuminates swaying wind chimes above timber planks, framed in a slightly elevated candid wide shot.",
     "characterId": "sorakado_ao",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

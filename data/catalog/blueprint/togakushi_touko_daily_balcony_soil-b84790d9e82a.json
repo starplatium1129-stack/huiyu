@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_daily_balcony_soil",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1985,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "togakushi_touko_daily_balcony_soil",
     "title": "户隐憧子 · 换个大一点的花盆",
@@ -40,7 +40,7 @@
     "promptProse": "Fresh early-morning sunlight washes across a tidy apartment balcony where she crouches comfortably beside a cluster of clay planters on textured tile flooring. Steadying a freshly repotted green seedling with one palm, she scoops dark, crumbly potting soil carefully around the exposed roots using a small hand trowel. Her gaze remains tenderly fixed on the young leaves and damp earth below, bathed in soft golden breeze. Nearby sit terracotta spare pots, a galvanized watering can, canvas gardening mat, and potted herbs lining the iron railing against a bright pale-blue morning sky. Gentle morning air lifts faint scents of damp earth and fresh green herbs across the bright terrace.",
     "animaCaption": "She crouches on a sunlit apartment balcony floor next to a small green seedling resting in a fresh terracotta pot. Using a hand trowel, she gathers dark loose potting soil around the base of the plant while her other hand steadies the clay rim. Her serene gaze looks gently down at the leaves and damp earth. Extra clay pots, a metal watering can, and leafy herbs frame the bright railing edge. Crisp dawn light and cool sky tones create a refreshing domestic scene.",
     "camera": "low-angle balcony framing along the railing line, highlighting sunlit terracotta pots and fresh soil",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "morning daylight",
     "location": "清晨微风拂过的居家种植阳台",
     "characterId": "togakushi_touko",

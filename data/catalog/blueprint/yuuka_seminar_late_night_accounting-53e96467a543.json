@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuuka_seminar_late_night_accounting",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 912,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "端坐在现代办公桌前微俯身核对账目，单手敲击计算器低头微蹙眉头",
     "camera": "竖屏略高斜侧抓拍，报表堆柔和虚化前景",
@@ -53,7 +53,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "office",
       "desk",

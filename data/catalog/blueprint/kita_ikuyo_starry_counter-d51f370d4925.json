@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_starry_counter",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1826,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kita_ikuyo_starry_counter",
     "characterId": "kita_ikuyo",
@@ -61,7 +61,7 @@
     ],
     "promptProse": "She leans comfortably against the polished oak bar counter, looking down with a bright focus as she buffs a clear tumbler glass with a dry linen cloth. Foreground props include a neat row of upside-down pint glasses, a small copper jigger, and a spiral-bound order pad. Realistic bar clutter features stacked cardboard coasters, a sliced lemon tray behind glass, and taped setlist sheets pinned near the register. A brick wall plastered with colorful band flyers frames the left while moody indigo stage lights glow dimly through the right archway. Warm amber bulb light contrasts nicely against cool purple venue haze as steam drifts from a distant kettle, captured in a candid three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

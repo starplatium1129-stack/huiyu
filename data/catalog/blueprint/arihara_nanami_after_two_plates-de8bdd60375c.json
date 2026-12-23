@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_two_plates",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2504,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_after_two_plates",
     "characterId": "arihara_nanami",
@@ -50,7 +50,7 @@
       "photo background"
     ],
     "animaCaption": "She sits at a warm oak dining table, leaning forward and looking down to align wooden chopsticks beside a ceramic bowl. Two steaming soup bowls, stoneware plates, and water tumblers are neatly arranged. A folded linen cloth, soy sauce cruet, and woven trivet add homey detail. Kitchen shelves glow warmly on the left, while sheer curtains soften blue twilight on the right. Warm pendant light contrasts with cool evening glass as steam curls upward in an elevated wide shot.",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

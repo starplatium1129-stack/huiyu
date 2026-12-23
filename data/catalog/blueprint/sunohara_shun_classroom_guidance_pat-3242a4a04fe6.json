@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_classroom_guidance_pat",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2113,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunohara_shun_classroom_guidance_pat",
     "characterId": "sunohara_shun",
@@ -12,7 +12,7 @@
     "title": "春原瞬 · 教室课后的温柔指引",
     "category": "训导日常",
     "description": "梅花园空无一人的明亮教室，黄昏斜阳洒在整齐的课桌上。瞬教官立于老师桌旁，丰腴修长的身段在斜光下轮廓迷人。看到疲惫揉捏眉心的老师，她心疼地俯下身子，伸出柔弱无骨的温热玉手轻抚老师头顶，绿色眼眸满溢着让人卸下所有重担的宠溺关怀。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "夕阳温暖的课后教室木质课桌旁",
     "action": "坐靠在讲台侧边课桌木椅上，身体温柔前倾，轻声微笑并将摊开的教案与粉笔摆向桌面一侧，目光柔和落在晚霞窗台",
     "timeOfDay": "sunset",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_cat_costume_embarrassing_blush",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1258,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "局促地跪坐在浅色圆垫上微微缩肩，指尖轻掩微烫双颊，低头避开视线望向地面。",
     "camera": "微俯四分之三竖屏构图，以屏风与木箱营造私密小空间感。",
@@ -55,7 +55,7 @@
       "indoors",
       "quiet"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "cat_costume",
       "cat_ears",

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc057",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 82,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc057",
     "title": "黄昏海滨天台的共享耳机",
@@ -24,7 +24,7 @@
     "lighting": "金色落日海面逆光与暖橙长影",
     "camera": "栏杆侧前方宽幅七分身",
     "emotion": "安宁默契",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "",
     "compositionIntent": "group",
     "prompt": "2girls, seaside overlook railing, glowing golden sunset over ocean, windblown hair, shared wired earphones connecting them, warm orange backlighting, cowboy shot, photo background, shallow depth of field, (ayachi_nene, ayachi_nene_on_left, silver white hair, low twintails, purple eyes, ahoge, cream chunky knit sweater, caramel corduroy pinafore dress, leaning elbows on metal railing, wearing left earphone, gentle relaxed smile turning slightly right) BREAK (shiki_natsume, shiki_natsume_on_right, long black hair, two red hairclips, golden eyes, mole under eye, dark olive cropped utility jacket, black top, jeans, leaning shoulder against railing, wearing right earphone, calm soft smile looking toward viewer)",

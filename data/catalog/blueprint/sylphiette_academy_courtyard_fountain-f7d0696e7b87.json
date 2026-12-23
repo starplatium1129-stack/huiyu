@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_academy_courtyard_fountain",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 471,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "坐在大理石庭院喷泉池沿短暂小憩，手拿太阳镜侧望阳光水花",
     "adult": false,
@@ -54,7 +54,7 @@
       "open sunlit plaza",
       "natural reflections"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "academy_courtyard",
       "fountain_rim",

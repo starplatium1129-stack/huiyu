@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_halo_street_evening",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 631,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "倚靠在夜市灯柱旁轻踢路边石子，侧头望向霓虹街巷",
     "camera": "竖构图偏右微低仰拍，人物倚靠右侧灯柱，左侧延伸夜市灯影与霓虹虚化，底部石砖清晰",
@@ -52,7 +52,7 @@
       "vertical composition",
       "realistic texture"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "night_market",
       "lantern",

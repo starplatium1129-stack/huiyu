@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3507,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "delta_shadow_lingerie_whisper",
     "characterId": "delta_shadow",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "训练场旁的宽敞软垫卧室内，昏黄壁灯照亮厚实的皮毛坐垫与蓬松被褥。她像敏捷的大猫一样四肢撑在软垫大床上，前身微伏，目光兴奋地锁定枕畔滚开的软枕与绳结玩具，充满野性活力。",
     "outfitId": "wild_cheetah_bandeau",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

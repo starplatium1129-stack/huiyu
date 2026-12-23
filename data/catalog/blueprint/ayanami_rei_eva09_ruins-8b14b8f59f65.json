@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_eva09_ruins",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1013,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "她安静坐在倾斜的生锈钢梁表面，双手自然撑在身侧粗糙铁板上，微垂眼帘望向远处被夕阳染成赤红的破碎都市天际线。",
     "camera": "宽幅横向抓拍构图，人物居于画面右侧，左侧延展坍塌的混凝土断壁与昏黄残阳，浅景深将远方烟尘柔和虚化。",
@@ -54,7 +54,7 @@
       "atmospheric perspective",
       "natural grain"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "wasteland",
       "red_earth",

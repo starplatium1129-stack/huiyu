@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_radio_building_rooftop_wind_worldline",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2564,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurisu_radio_building_rooftop_wind_worldline",
     "title": "牧濑红莉栖 · 广播会馆天台的黄昏风声",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She leans forward gripping a rusted iron railing on a windswept rooftop at sunset, looking far away across dense urban blocks as wind sweeps loose hair. A gray condenser unit, steel access hatch, and faded warning sign sit on the roof. Concrete cracks, dry leaves, and loose drain wires clutter the ground near her feet. Dark billboard frames rise left while glowing city windows spread into twilight right. Amber breaks in overcast clouds contrast cool slate shadows in strong gusts, captured in a low-angle candid wide shot.",
     "characterId": "makise_kurisu",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [
       "underexposed",
       "silhouette"

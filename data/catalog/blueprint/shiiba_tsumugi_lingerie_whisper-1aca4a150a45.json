@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3497,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_lingerie_whisper",
     "characterId": "shiiba_tsumugi",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "温馨的小阁楼卧室，角落挂着平时穿的英俊男装制服，窗外星光闪烁。坐在床沿低着头，双手紧紧揪着睡衣下摆，短发后微微露出泛红的耳廓，鼓起勇气抬起水汪汪的蓝眸看你，声音微颤却格外坚定。 她微微抬眸轻语——“平时一直穿男装……还是第一次在别人面前穿这种衣服……那个，我看起来……像个女孩子吗？”",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

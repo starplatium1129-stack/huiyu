@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc010",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 8,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc010",
     "title": "大正海滨电车的旧书页",
@@ -23,7 +23,7 @@
     "lighting": "海面反光与车窗木格斜阳",
     "camera": "车厢座位侧对面斜角中景",
     "emotion": "沉静欣喜",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, taisho roman, lavender camellia print kimono top, deep purple hakama, ribbon hair ornament, lace-up brown boots, sitting by train window, open vintage book on lap, finger tapping glass, turning head, gentle smile, looking at viewer, vintage wooden tram interior, green velvet bench, sparkling ocean outside window, sunlit window mullions, warm wood reflections, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

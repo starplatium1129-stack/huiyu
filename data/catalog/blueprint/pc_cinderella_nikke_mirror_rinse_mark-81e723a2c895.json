@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_cinderella_nikke_mirror_rinse_mark",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3935,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_cinderella_nikke_mirror_rinse_mark",
     "characterId": "cinderella_nikke",
@@ -69,7 +69,7 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "mossCharacterBox": [
       0.2,
       0.28,

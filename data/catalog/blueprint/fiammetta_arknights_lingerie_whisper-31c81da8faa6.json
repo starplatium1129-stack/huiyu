@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3142,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fiammetta_arknights_lingerie_whisper",
     "characterId": "fiammetta_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "晚间通风走廊外的金属阳台上，她双肘支在冰凉铁质栏杆上，一手握着挂满水珠的琥珀色玻璃瓶，侧头望向灯火渐亮的夜空。",
     "outfitId": "suffering_tactical_cami",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

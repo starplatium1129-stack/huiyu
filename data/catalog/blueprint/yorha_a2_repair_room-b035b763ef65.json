@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_repair_room",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2084,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_a2_repair_room",
     "title": "A2 · 废墟维修室的孤灯",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She sits slightly hunched on a dented metal stool, looking down intently at a faint scuff on her forearm near a clean roll of gauze. A steel workbench holds an open toolbox, coiled lamp cable, and small disinfectant vial. Rusted wrenches, scattered screws, paper scraps, and concrete dust clutter the tabletop. Cracked walls with creeping ivy border the left, wire shelves with crates fill the right, and a rusted shutter seals the dark background doorway. Harsh warm overhead tungsten light meets deep cold shadows and drifting dust from a candid angle.",
     "characterId": "yorha_a2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3340,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mouri_ran_lingerie_whisper",
     "characterId": "mouri_ran",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "毛利侦探事务所二楼客厅，电视播放着晚间综艺，木茶几上放着热茶。坐在木地板沙发边，用毛巾轻轻擦拭着湿漉漉的乌黑长发，转头看到突兀进门的某人，惊呼着红脸捂住胸口。 她微微抬眸轻语——“新、新一？！你怎么不敲门就进来了！快转过去啦，真是的……！”",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

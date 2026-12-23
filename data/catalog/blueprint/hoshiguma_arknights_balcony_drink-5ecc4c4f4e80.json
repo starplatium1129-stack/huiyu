@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_balcony_drink",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2994,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "hoshiguma_arknights_balcony_drink",
     "characterId": "hoshiguma_arknights",
@@ -63,7 +63,7 @@
       "cinematic light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [

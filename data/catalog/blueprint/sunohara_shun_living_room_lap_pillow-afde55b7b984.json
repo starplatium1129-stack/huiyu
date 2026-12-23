@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_living_room_lap_pillow",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2115,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunohara_shun_living_room_lap_pillow",
     "characterId": "sunohara_shun",
@@ -12,7 +12,7 @@
     "title": "春原瞬 · 客室沙发的午后柔光",
     "category": "治愈甜宠",
     "description": "温暖静谧的私人客厅里，瞬身着软糯的米白针织开衫与吊带长裙，端坐在宽大柔软的布艺沙发上。她微笑着引导老师把脑袋枕在自己温热柔软的大腿上，修长指尖轻轻揉按着老师紧绷的太阳穴，垂落的黑发如屏障般隔绝了外界的一切喧嚣。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "午后暖阳洒落的柔软客厅布艺沙发",
     "action": "安坐于厚实布艺沙发靠背前，一手轻搭柔软抱枕，一手垂落扶手旁，低眸温润微笑望向侧方",
     "timeOfDay": "afternoon",

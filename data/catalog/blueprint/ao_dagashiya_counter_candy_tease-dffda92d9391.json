@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_dagashiya_counter_candy_tease",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2341,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ao_dagashiya_counter_candy_tease",
     "characterId": "sorakado_ao",
@@ -12,7 +12,7 @@
     "title": "空门苍 · 粗点心店的午后挑拣",
     "category": "校园日常",
     "description": "色彩缤纷的昭和复古粗点心店里，她俯身倚在木质玻璃柜台前，捏起一枚彩色软糖对着暖黄灯管仔细打量。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "摆满彩色玻璃罐与零食袋的昭和复古粗点心店",
     "action": "俯身倚在复古点心柜台前，捏起一枚彩色软糖侧目打量",
     "timeOfDay": "afternoon",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_city_neon_arm_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2562,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aurora_shadow_city_neon_arm_whisper",
     "title": "奥萝拉 · 霓虹雨夜的栏边低语",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She leans sideways against a wet metal guardrail at a rainy city corner, looking to the side toward blurred street traffic with one hand on the rail. A clear umbrella rests nearby next to a glowing vending machine and a damp paper cup. Fallen leaves, shallow puddles, and wet tire streaks clutter the dark asphalt curb. Neon shopfront signs rise along the left building while distant crosswalk lights fade right. Magenta and cyan neon glow contrasts cold night shadows in drifting drizzle, framed in a low-angle candid wide shot.",
     "characterId": "aurora_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

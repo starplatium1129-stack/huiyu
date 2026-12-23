@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_summer_yukata_fireworks_terrace",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2641,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "saten_ruiko_summer_yukata_fireworks_terrace",
     "characterId": "saten_ruiko",
@@ -12,7 +12,7 @@
     "title": "佐天泪子 · 夏夜花火高台的仰望欢笑",
     "category": "私享时刻",
     "description": "夏夜花火在山丘高台上方绚烂绽放，她坐在石阶上双手撑膝满脸笑意仰望夜空。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰夏日祭典的山丘观景高台",
     "action": "坐在山丘观景台石阶上双手撑膝仰望漫天花火",
     "timeOfDay": "night",

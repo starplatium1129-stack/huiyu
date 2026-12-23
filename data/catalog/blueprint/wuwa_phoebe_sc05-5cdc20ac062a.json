@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc05",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3305,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "轻盈蹲在开满白黄野花的草坡上，伸手温柔轻抚一只乖巧小生灵的头顶，露齿开心大笑",
     "adult": false,
@@ -65,7 +65,7 @@
       "ambient light",
       "rich environment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "crouching",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_ribbon_box",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2974,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_ribbon_box",
     "characterId": "wakaba_mutsumi_arknights",
@@ -63,7 +63,7 @@
       "quiet solitude"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_streetwear_arcade_cola_pose",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2689,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "power_streetwear_arcade_cola_pose",
     "characterId": "power",
@@ -13,7 +13,7 @@
     "category": "街头日常",
     "description": "夜晚霓虹闪烁的东京游戏厅深处，娃娃机与街机屏幕映出五彩光影。她单脚踩在矮凳上斜倚机箱边缘，高举汽水罐侧目盯着娃娃机爽朗大笑。",
     "action": "单脚踩在街机矮凳上斜倚机箱边缘，高举汽水罐侧目盯着娃娃机大笑",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "摆满娃娃机与霓虹街机的东京游戏厅内部",
     "timeOfDay": "night",
     "lighting": "洋红与青蓝色霓虹灯管交织的高反差室内夜景",

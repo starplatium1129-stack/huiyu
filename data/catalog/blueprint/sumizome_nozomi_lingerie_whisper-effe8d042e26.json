@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3398,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sumizome_nozomi_lingerie_whisper",
     "characterId": "sumizome_nozomi",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "小镇后山墨染神社鸟居下，俯瞰山脚下万家灯火与星河长明。赤足坐在神社长长的石阶最高处，双手撑在身后石板上，淡茶色短发被夜风吹拂，抬头望着满天繁星，侧过脸对你露出邻家青梅竹马般毫无防备的温柔微笑。 她微微抬眸轻语——“每次坐在这里吹风，心情就会变得很平静呢……呐，宗介，今天也辛苦啦，过来坐我旁边吧。”",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_slime_suit_whisper_embrace",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2471,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "beta_slime_suit_whisper_embrace",
     "characterId": "beta_shadow",
@@ -12,7 +12,7 @@
     "title": "贝塔 · 荧光石廊中的低语驻足",
     "category": "暗夜密语",
     "description": "点缀青绿荧光苔藓的幽深石廊里，她轻倚在微凉的拱形石柱旁，双手安静合拢在身前，目光微微仰向天花板垂落的微光晶簇。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "生长着荧光苔藓与晶簇的地下石砌走廊",
     "action": "轻倚石廊拱柱双手合拢身前，目光微仰注视垂落晶光",
     "timeOfDay": "night",

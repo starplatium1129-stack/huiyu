@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_library_stacks",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 867,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "倚坐在橡木书架旁的木梯下层台阶上，双手托着翻开的古旧精装书，低头安静阅读",
     "adult": false,
@@ -59,7 +59,7 @@
       "high detail",
       "natural grain"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "library",

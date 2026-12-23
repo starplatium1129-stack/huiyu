@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiki_hand_in_pocket_tsundere_blush",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1343,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "安静坐在街角冰凉石墩边缘，双手轻握暖呼呼的陶瓷热饮罐置于膝头，侧过脸望向远处红绿灯",
     "camera": "横向宽幅平视构图，人物居左对应右侧暮雪街口与信号灯倒影，浅景深虚化",
@@ -58,7 +58,7 @@
       "photo background",
       "cinematic lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "winter",
       "street",

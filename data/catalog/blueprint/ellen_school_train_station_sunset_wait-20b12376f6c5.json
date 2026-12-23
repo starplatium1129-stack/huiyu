@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ellen_school_train_station_sunset_wait",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1058,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "斜倚在高架站台微温的银灰金属护栏上，一手插在身侧，另一手轻拨着手机屏幕切歌，侧头望向轨道尽头逐渐亮起的车头暖灯。",
     "camera": "竖幅居中偏下构图，人物倚靠金属护栏，上方留出绚丽橘紫日落云层与架空电线，两侧虚化立柱与站台指示牌，底部延展水泥地砖",
@@ -53,7 +53,7 @@
       "urban evening",
       "quiet wait"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "train_station",
       "platform",

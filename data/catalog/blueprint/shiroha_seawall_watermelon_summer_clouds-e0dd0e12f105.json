@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_seawall_watermelon_summer_clouds",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2334,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shiroha_seawall_watermelon_summer_clouds",
     "characterId": "naruse_shiroha",
@@ -12,7 +12,7 @@
     "title": "鸣濑白羽 · 防波堤上的夏日西瓜",
     "category": "校园日常",
     "description": "正午晴空下的混凝土防波堤上，她坐着轻晃双腿，鼓起腮帮把一块切好的冰凉西瓜递向一旁，周围是翻涌白浪与积雨云。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "面向碧蓝大海与积雨云的混凝土防波堤",
     "action": "坐在晒暖的防波堤石沿上，一手轻撑身侧水泥，另一手托着红瓤西瓜片稍微递出，目光略带别扭望向海平线。",
     "timeOfDay": "noon",

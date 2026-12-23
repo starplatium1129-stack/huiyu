@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_tavern_corner",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 610,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "独坐于粗粝木桌前单手托腮，身旁摆着琥珀色玻璃杯与昏黄马灯，静静凝望桌面光影",
     "camera": "wide moody low-key tavern shot framing the timber booth, amber oil lantern, and arched stone vault",
@@ -48,7 +48,7 @@
       "distant empty tables",
       "soft rim light"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "sitting",
       "sitting_at_table",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_daily_cafe_glass",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1993,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hiuchidani_mei_daily_cafe_glass",
     "title": "火打谷爱衣 · 擦得亮亮的玻璃杯",
@@ -39,7 +39,7 @@
     "promptProse": "She perches on a wooden counter stool inside a quiet pre-opening cafe, raising a sparkling clear glass tumbler toward the sunlit window while carefully wiping it with a soft cream cloth. Lined neatly across the dark walnut bar sit inverted glass goblets, a chrome espresso portafilter, and a small ceramic sugar bowl. Dry cotton lint, folded cloth corners, and faint polished reflections trace the glossy bar surface near her elbow. Open chalkboard menu panels hang along the left wall, sunlit cafe windows brighten the right side, and upturned wooden chairs rest peacefully across the rear dining room. Crisp afternoon sunlight refracts sparkling prisms through clear glass against warm shadowed timber in a slightly elevated three-quarter wide shot.",
     "animaCaption": "She perches on a wooden bar stool in the quiet cafe, holding a clear tumbler toward window light while polishing it with a cream cloth. Inverted goblets, a chrome portafilter, and a sugar bowl sit neatly along the walnut counter. Crisp reflections and folded linen edges mark the polished wooden surface. Chalkboard menus hang on the left, bright windows illuminate the right, and upturned chairs sit quietly behind. Afternoon sunlight sparkles through clear glass in a slightly elevated three-quarter wide shot.",
     "camera": "略高斜三分之二广角构图，突出通透玻璃高光",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "明亮午后阳光斜射玻璃杯折射出晶亮光斑，室内木色温润",
     "location": "营业前午后静谧的咖啡馆木质吧台",
     "characterId": "hiuchidani_mei",

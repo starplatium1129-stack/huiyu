@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuuka_halo_festival_track_victory",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 913,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "在红色塑胶跑道终点线旁微弯腰单手撑膝平复呼吸，另一手轻抬向赛道远端露出释然灿烂的喘息微笑",
     "camera": "横向宽幅动感侧拍，浅景深虚化前景终点白线与看台彩旗，暖金午后日光对比湛蓝晴空",
@@ -56,7 +56,7 @@
       "ambient light",
       "rich environment"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "stadium",
       "track_and_field",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_raincoat",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2397,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yarai_miu_raincoat",
     "characterId": "yarai_miu",
@@ -53,7 +53,7 @@
     ],
     "animaCaption": "She rests briefly against a low damp guardrail on a city corner after evening rain, folding a dripping clear umbrella in both hands while glancing calmly back toward the glistening neon crosswalk. Soft streetlamp halos glow dimly overhead through lingering mist, while wet asphalt reflects vivid blurred signage down the right margin. Damp curbstone and shimmering water droplets ground the lower edge cleanly. Rich neon reflections offset cool night rain blues in a stylish vertical portrait with blurred background.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

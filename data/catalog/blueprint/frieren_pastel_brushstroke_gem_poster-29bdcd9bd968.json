@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_pastel_brushstroke_gem_poster",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19162,
   "createdAt": "2026-12-20T06:40:00+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frieren_pastel_brushstroke_gem_poster",
     "characterId": "frieren",
@@ -22,7 +22,7 @@
     "animaStyleHint": "soft_watercolor",
     "description": "柔和的鼠尾草绿、鹅黄与淡粉抽象笔触铺陈出梦幻绘本空间。她静坐在粉彩画境中双手捧起发光的苍蓝魔力晶花，安静垂眸端详。",
     "outfitId": "wizard_robe",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "fantasy"
     ],

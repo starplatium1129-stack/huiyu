@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_old_library",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 856,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "微弯着身子单手紧扶高大的木质书架边缘稳住重心，另一臂稳稳抱住几本险些滑落的旧书，轻蹙眉心低头检查书册",
     "adult": false,
@@ -59,7 +59,7 @@
       "classic architecture",
       "high detail"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",

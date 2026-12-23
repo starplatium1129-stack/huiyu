@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_kaoruko_swimsuit_allure",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3321,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "waguri_kaoruko_swimsuit_allure",
     "characterId": "waguri_kaoruko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海风轻拂的上午，遮阳伞在浅色木桌上投下柔和阴影，草莓刨冰与冷饮杯散发着清凉水汽，远处的沙滩与碧海在阳光下闪烁。",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

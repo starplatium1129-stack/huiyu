@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_boyfriend_shirt_sly_tease",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1773,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "momo_boyfriend_shirt_sly_tease",
     "title": "梦梦 · 晨光软榻边的狡黠轻语",
@@ -18,7 +18,7 @@
     "location": "清晨阳光洒入的静谧卧房软榻边",
     "mood": "小恶魔戏谑",
     "timeOfDay": "早晨",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "lounge_couch",

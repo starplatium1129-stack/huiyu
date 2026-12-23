@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_souvenir",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2428,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rena_liechtenauer_souvenir",
     "characterId": "rena_liechtenauer",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She sits on a low cedar stool at the souvenir counter, looking down while comparing two patterned drawstring pouches. Lacquer trays of wooden charms, ceramic boxes, and postcards cover the counter. Red-string price tags, a brass chime, and wrapping tissue fill the corners. Stepped shelves with teacups and paper lanterns line the left while sunlit town eaves show right. Warm golden afternoon daylight highlights crisp embroidery and polished wood grain in a candid slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_r18_canopy_bed",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1769,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "si_arknights_r18_canopy_bed",
     "characterId": "si_arknights",
@@ -20,7 +20,7 @@
     "sampleRating": "R15",
     "description": "深夜幽静的古风闺房雕花软榻间，她半倚在堆叠的软枕与微皱锦被上，指尖轻捻被角，视线微垂望向榻边矮几上跳动的红烛暖焰。",
     "outfitId": "nsfw_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [],
     "sceneTags": [
       "bedroom",

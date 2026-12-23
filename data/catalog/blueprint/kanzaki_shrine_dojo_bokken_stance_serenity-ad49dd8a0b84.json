@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_shrine_dojo_bokken_stance_serenity",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2614,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kanzaki_shrine_dojo_bokken_stance_serenity",
     "title": "神裂火织 · 破晓剑道场的静坐沉思",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Kneeling upright on polished wooden dojo floors, she looks down calmly at a slender wooden bokken held across her lap. A folded linen cloth, a bamboo cup, and a lacquered weapon rack sit neatly along the wall ledge. Faint floor scuffs and drifting dust motes catch the morning quiet. Open shoji doors brighten the left wall, a wooden veranda borders the right, and a calligraphy scroll anchors the rear. Warm morning rays cross cool shadows as breeze moves outside foliage in a low-angle candid wide shot.",
     "characterId": "kanzaki_kaori",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "atago_azur_kitchen_apron_soup_taste",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2717,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "atago_azur_kitchen_apron_soup_taste",
     "characterId": "atago_azur",
@@ -13,7 +13,7 @@
     "category": "私享时刻",
     "description": "阳光明亮的现代厨房中，爱宕微俯身靠着温暖的木质料理台，轻轻吹凉木勺中的热汤，低头温柔审视升腾的白雾。",
     "action": "单手倚靠木质料理台，略微俯身轻吹木勺中的热汤，垂眸微笑",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晨光通透的现代原木风家庭厨房",
     "timeOfDay": "morning",
     "lighting": "清亮晨光从右侧窗台洒入，穿透汤锅升腾的热气形成通透逆光",

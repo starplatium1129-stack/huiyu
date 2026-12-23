@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3510,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "claire_kagenou_lingerie_whisper",
     "characterId": "claire_kagenou",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜的男爵宅邸走廊安静幽暗，她轻倚在木门框边缘一手轻搭黄铜门把，微侧着脸望向门缝里透出的微弱灯火。",
     "outfitId": "crimson_cord_silk_slip",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

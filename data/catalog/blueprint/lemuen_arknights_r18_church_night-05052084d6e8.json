@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_r18_church_night",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 562,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "端坐在静谧木质轮椅之上，双手交叠静置于膝前，侧眸凝望高耸彩绘玻璃与摇曳烛台",
     "adult": false,
@@ -55,7 +55,7 @@
       "photo background",
       "vertical composition"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "church",

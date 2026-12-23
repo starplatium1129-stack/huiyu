@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_wing_rest",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 630,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "仰靠在木质公园长椅靠背上惬意舒展，双手放松搭在扶手边沿，嘴角带着明朗笑意仰望穿过树冠的午后阳光。",
     "camera": "竖构图微低平拍，人物仰靠中景木质长椅，上方繁茂绿荫与阳光斑点留白，底部落叶砖地虚化",
@@ -54,7 +54,7 @@
       "vertical composition",
       "realistic texture"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "park",
       "bench",

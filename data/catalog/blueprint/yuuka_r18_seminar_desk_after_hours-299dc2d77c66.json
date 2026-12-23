@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuuka_r18_seminar_desk_after_hours",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 923,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "伏坐在堆满报表的办公桌前，双手轻托脸颊，桌上荧光计算器与账册整齐排开，温柔无奈地偏头望向身旁的台灯与账页",
     "adult": false,
@@ -62,7 +62,7 @@
       "depth of field",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "office",

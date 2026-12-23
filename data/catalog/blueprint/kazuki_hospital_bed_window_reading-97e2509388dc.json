@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_hospital_bed_window_reading",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1165,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kazuki_hospital_bed_window_reading",
     "title": "风见一姬 · 白昼病房的书卷沉思",
@@ -65,7 +65,7 @@
       "morning"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She sits quietly with knees drawn up on the white hospital bed, resting her chin in one hand while reading intently from a thick hardcover book. A rolling bedside tray holds a porcelain tea mug, wooden bookmark, and two small notebooks. A clear vase with white daisies, tissue box, and folded paper schedule clutter the calm windowsill edge. Bright morning sun pours past green outdoor leaves on the left while clean white cabinets line the right background. Crisp natural daylight balances cool pale shadows as sheer curtain folds stir softly in a candid angled frame.",
     "mossCharacterBox": [
       0.16,

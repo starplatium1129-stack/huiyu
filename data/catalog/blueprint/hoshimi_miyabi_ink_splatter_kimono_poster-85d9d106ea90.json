@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshimi_miyabi_ink_splatter_kimono_poster",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19164,
   "createdAt": "2026-12-20T06:40:00+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "hoshimi_miyabi_ink_splatter_kimono_poster",
     "characterId": "hoshimi_miyabi",
@@ -22,7 +22,7 @@
     "animaStyleHint": "ink_wash_darkbrush",
     "description": "浓墨、冰蓝与朱红颜料交织飞溅的东方先锋竖幅海报空间里，她静坐微弓背脊，侧颜凝望眼前流转的墨韵光迹。",
     "outfitId": "moonlight_yukata",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "traditional"
     ],

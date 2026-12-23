@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_shelter_window",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2085,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_a2_shelter_window",
     "title": "A2 · 避难所的雨",
@@ -47,7 +47,7 @@
     ],
     "animaCaption": "She sits on the rough concrete ledge of a broken shelter window, leaning slightly against the rusted frame. Her stoic gaze remains turned outward toward heavy rain sweeping across shadowed factory ruins at night. Cool stormlight catches falling streaks of water and slick dark puddles pooling on the concrete floor inside. Exposed steel girders and damp brick debris frame the wide cavernous room behind her. Muted slate blues and charcoal shadows evoke stark, solitary resilience.",
     "characterId": "yorha_a2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_r18_water_moon",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 197,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "negativeTokens": [],
     "adult": false,
@@ -67,7 +67,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "white_halter_bikini",
     "kreaStyleHint": "",
     "animaStyleHint": "",

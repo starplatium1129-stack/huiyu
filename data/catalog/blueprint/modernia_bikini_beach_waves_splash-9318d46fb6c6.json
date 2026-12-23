@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "modernia_bikini_beach_waves_splash",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2702,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "modernia_bikini_beach_waves_splash",
     "characterId": "modernia",
@@ -12,7 +12,7 @@
     "title": "神罚 · 碧海清波的夏日浅滩戏水",
     "category": "盛夏海滨",
     "description": "碧海白沙的热带浅滩边，她屈膝坐在清澈浅浪里，双手拨弄晶莹海水侧头开怀大笑，阳光在水花上跃动闪烁。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "pristine tropical beach with turquoise waves and white sand",
     "action": "屈膝坐在清澈浅浪白沙滩上，双手拨弄晶莹海水开怀大笑",
     "timeOfDay": "afternoon",

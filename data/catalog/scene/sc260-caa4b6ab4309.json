@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc260",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 17,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc260",
     "title": "窗边交握双手的请求",
@@ -23,7 +23,7 @@
     "lighting": "明朗蓝天侧窗自然光",
     "camera": "窗边正面胸上横幅特写",
     "emotion": "恳切羞怯",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, nene_sailor_uniform, grey sailor collar, white short-sleeve sailor shirt, gold ribbon bow, clasped hands at chest, leaning slightly forward, pleading eyes, slight blush, parted lips, looking at viewer, sunlit classroom, open window behind, blue sky, green trees outside, empty desks, clear daylight, front view, upper body, close-up, photo background, shallow depth of field, blurred background",
     "negative": "",

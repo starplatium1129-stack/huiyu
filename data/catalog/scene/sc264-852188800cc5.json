@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc264",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 30,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc264",
     "title": "夕照图书室里的失控一刻",
@@ -23,7 +23,7 @@
     "lighting": "窄过道夕阳暖金强轮廓光",
     "camera": "书架通道斜向半身近景横幅",
     "emotion": "羞耻慌乱",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, nene_school_uniform, navy blazer, yellow bowtie, grey plaid pleated miniskirt, skirt lift, pink bow panties, pantyshot, black thighhighs, zettai ryouiki, leaning back against wooden bookshelf, teary eyes, heavy blush, sweat on face, parted lips, embarrassed, narrow library aisle, tall bookshelves framing sides, golden hour sunlight, warm sunset rim light, dutch angle, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",

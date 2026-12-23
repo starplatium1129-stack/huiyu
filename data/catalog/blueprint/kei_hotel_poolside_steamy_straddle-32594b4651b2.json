@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_hotel_poolside_steamy_straddle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2242,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kei_hotel_poolside_steamy_straddle",
     "characterId": "karuizawa_kei",
@@ -12,7 +12,7 @@
     "title": "轻井泽惠 · 假期泳池畔的湿发展露",
     "category": "私密温存",
     "description": "无人打扰的度假酒店室内温水泳池，水波倒映着幽蓝的顶灯光芒。惠身穿一袭鲜艳的热带印花比基尼侧坐在池畔白瓷阶梯上，修长白皙的双腿浸在温热池水中。湿漉漉的亚麻色长马尾搭在雪白香肩前，她单手撩起滴水的发丝，微红着脸颊向你眨了眨眼，辣妹特有的时尚自信与私密约会的羞涩完美融合。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "私人度假村夜色泳池凉亭畔",
     "action": "斜倚于泳池畔软垫躺椅，指尖轻撩滴水的发丝，脸颊微红含笑望向泛光池面",
     "timeOfDay": "night",

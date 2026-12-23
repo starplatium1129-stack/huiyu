@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_convention",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 495,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "在展厅长廊边的白色石阶旁微微侧坐歇息，双手轻扶斜靠肩旁的雕花木柄洋伞，眉眼含笑仰望天窗洒下的光束",
     "camera": "竖屏远侧构图，天窗暖日光束与展厅冷灰钢架对比鲜明，浅景深虚化背景人流",
@@ -56,7 +56,7 @@
       "photo background",
       "vertical composition"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "convention_hall",
       "cosplay",

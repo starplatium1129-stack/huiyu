@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_studio_tracksuit_floor_sketch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2643,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_studio_tracksuit_floor_sketch",
     "characterId": "sawamura_spencer_eriri",
@@ -12,7 +12,7 @@
     "title": "英梨梨 · 画室地板上的散发草图",
     "category": "私密温存",
     "description": "深夜的工作室内满地散落着画稿与数位笔，英梨梨解开发带，平日高傲的双马尾金发如瀑布般散落在绿色运动服与榻榻米上。她趴在地板上托着下巴端详眼前的线稿，虎牙微露，白皙脸颊泛着专注微醺的红晕，完全卸下了傲娇大小姐的防线。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "榻榻米地板散落着草图线稿与数位板的深夜画室",
     "action": "趴伏在榻榻米地板上单手托腮，目光专注端详铺开的线稿草图，唇角微露得意小虎牙",
     "timeOfDay": "night",

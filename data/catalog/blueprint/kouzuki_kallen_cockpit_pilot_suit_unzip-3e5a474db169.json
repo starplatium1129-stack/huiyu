@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_cockpit_pilot_suit_unzip",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2684,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kouzuki_kallen_cockpit_pilot_suit_unzip",
     "characterId": "kouzuki_kallen",
@@ -12,7 +12,7 @@
     "title": "红月卡莲 · 驾驶舱的战后微汗小憩",
     "category": "战斗高光",
     "description": "战斗落幕后的红莲圣天八极式驾驶舱内，微弱的仪表灯光流转。卡莲斜倚在全景驾驶椅上，解开紧身驾驶服胸前的气密拉链，露出吸汗内衬与急促起伏的雪白锁骨。薄汗浸透了她红色的发丝，王牌机师长长舒了一口气，转眸看向通讯屏，眼神中透着刚毅之后的信任与战友间的私密默契。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "夜间微光闪烁的高科技机甲驾驶舱内部",
     "action": "微仰靠在包裹式机械驾驶椅上，一手轻搭操控杆旁松了口气，薄汗微濡发丝，转眸平静注视着侧旁闪烁的通讯屏幕",
     "timeOfDay": "night",

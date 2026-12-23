@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_wife_bridal_bed_true_confession",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2177,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "d_wife_bridal_bed_true_confession",
     "characterId": "d_killer_wife",
@@ -12,7 +12,7 @@
     "title": "D · 晨光白榻的安静誓约",
     "category": "私密温存",
     "description": "清晨柔软的阳光穿透轻飘的白纱窗帘，洒满整洁素雅的卧室大床。她安静侧卧在松软枕畔，长发铺陈在纯白亚麻布上，视线越过床尾柔和投向窗外随风摇曳的树影，仿佛将一切防备尽数放下。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "白纱帘轻扬的明亮晨间卧室大床",
     "action": "侧卧在阳光洒落的松软枕畔，目光柔和越过床尾望向窗外树影",
     "timeOfDay": "morning",

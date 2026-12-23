@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_rainy_window_slip_morning",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2652,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "ushio_noa_rainy_window_slip_morning",
     "characterId": "ushio_noa",
@@ -12,7 +12,7 @@
     "title": "生盐诺亚 · 晨雨落地窗边的咖啡与笔记",
     "category": "私密温存",
     "description": "绵绵晨雨滑落落地窗的安静现代公寓里，她屈膝坐在窗边矮榻上双手轻捧温热咖啡杯，低头浏览摊开的晨间笔记，清冷雨光与暖杯热气构成极致的静谧知性美。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "现代公寓卧室雨幕落地窗旁的窗边矮榻",
     "action": "屈膝坐在雨滴滑落的落地窗边矮榻上，轻捧热咖啡杯低头阅读摊开的晨间笔记。",
     "timeOfDay": "morning",

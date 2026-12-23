@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3280,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ayanami_rei_lingerie_whisper",
     "characterId": "ayanami_rei",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "第三新东京市破败公寓里死寂的深夜。绫波丽脱下浸泡过L.C.L溶液的战斗服，换上一件毫无任何多余装饰的纯白无痕棉质背心与短裤。房间里除了钢丝单人床和绷带药瓶外空无一物。她静静端坐在床沿，双手端正交叠于膝上，赤足轻触冰凉的水泥地面。窗外路灯在淡蓝短发上泛着薄光，她缓缓转过头，鲜红如血的眼眸倒映着你的身影，声音毫无起伏却令人心颤——「碇……为什么，你会在这里？……人的心，到了夜晚就会变得脆弱吗？」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

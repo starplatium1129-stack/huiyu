@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_library_bookmark",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1997,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amiya_daily_library_bookmark",
     "title": "阿米娅 · 阅读室的午后喘息",
@@ -46,7 +46,7 @@
     "promptProse": "She leans back comfortably against the cushioned backrest of a reading lounge sofa, holding a closed hardcover book steadily against her lap as her head turns toward the oval viewport outside. Overhead, curved steel ceiling ribs span the quiet shipboard lounge and shelter recessed warm reading lamps casting gentle amber pools downward. Tall dark bookshelves and brushed bulkhead panels flank the vertical composition, framing a bright oval porthole glowing softly with afternoon daylight. Lower down, a closed hardcover volume with a slender paper bookmark rests safely near the cushion edge beside a compact round metal side table holding an empty ceramic teacup. Warm interior lamp pools contrast softly against cool sky light from the porthole in a serene vertical candid view with shallow depth of field.",
     "animaCaption": "Resting comfortably against a cushioned sofa inside a quiet shipboard reading lounge, she pauses with a closed book held firmly on her lap. Her head turns softly away from the pages to gaze off-camera through a bright oval viewport. Above curve steel ceiling ribs fitted with warm recessed lamps, flanked by orderly dark bookshelves and sleek bulkhead panels. Below, a slim paper bookmark peeks from the book edge beside a round metal side table holding a ceramic teacup. Golden overhead glow contrasts gently with cool daylight streaming through the porthole under shallow depth of field.",
     "camera": "竖构图平视略偏俯的安静人像取景，以书架与舷窗形成纵深，浅景深烘托午后惬意感",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "lighting": "宽幅舷窗透入柔和明亮的午后漫射天光，室内金属与木饰面温润",
     "location": "舰上安静的阅读休息室",
     "characterId": "amiya",

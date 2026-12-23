@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3151,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:25:16.982542900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "specter_arknights_swimsuit_allure",
     "characterId": "specter_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "清晨海雾轻笼的旧教堂废墟坍塌白石阶上，她安静坐在被浪花拍湿的宽大石级边缘，指尖轻掠水面微凉泡沫，仰首侧望向辽阔海平线晨光。",
     "outfitId": "abyssal_corset_swimdress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

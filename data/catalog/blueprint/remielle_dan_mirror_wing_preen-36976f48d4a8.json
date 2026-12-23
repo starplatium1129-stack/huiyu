@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_mirror_wing_preen",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19146,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "remielle_dan_mirror_wing_preen",
     "characterId": "remielle_dan",
@@ -23,7 +23,7 @@
     "animaStyleHint": "vn_event_cg",
     "description": "卧房梳妆镜四周亮起温暖的琥珀小灯，半透星紫真丝睡裙的细肩带顺着白皙肩头轻轻滑落。正抬手细心梳理洁白羽翼边缘的蕾米埃尔·丹，在镜面中倏然撞见推门而入的你。她精灵尖耳微微染上一抹淡粉，却丝毫不慌，反而借着镜中倒影冲你挑起眉梢低笑——「偷看一位淑女整理羽毛，可是要付出代价的哦……比如，过来帮我系好肩带？」",
     "outfitId": "silk_angel_negligee",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

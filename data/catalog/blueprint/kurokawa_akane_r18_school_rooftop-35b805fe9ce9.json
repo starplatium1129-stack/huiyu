@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_r18_school_rooftop",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 970,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "屈膝跪坐在天台角落的木质道具箱旁，一手轻握翻开的排练剧本，另一手搭在箱面沿边，低头沉入角色情绪。",
     "adult": false,
@@ -52,7 +52,7 @@
       "shallow depth of field",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "rooftop",

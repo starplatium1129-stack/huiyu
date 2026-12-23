@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_anis_nikke_checkpoint_inventory",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3913,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_anis_nikke_checkpoint_inventory",
     "characterId": "anis_nikke",
@@ -70,7 +70,7 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "mossCharacterBox": [
       0.18,
       0.34,

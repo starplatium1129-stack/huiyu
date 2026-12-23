@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_department_store_blueprint",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2816,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "eta_shadow_department_store_blueprint",
     "characterId": "eta_shadow",
@@ -12,7 +12,7 @@
     "title": "埃塔 · 四越百货的建筑图",
     "category": "建筑天才",
     "description": "巨大的绘图桌上摊着四越百货的建筑蓝图，埃塔趴在图纸边缘解说结构。年度最佳建筑师的招牌之作，出自这个随时会睡着的精灵之手。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "铺满建筑蓝图与精细比例模型的宽敞建筑工作室长桌",
     "action": "懒洋洋趴在巨大建筑图纸边缘单手托腮，另一手握着铅笔轻点结构线，半眯眼浅浅解说",
     "timeOfDay": "day",

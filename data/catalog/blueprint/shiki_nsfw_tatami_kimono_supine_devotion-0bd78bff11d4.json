@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiki_nsfw_tatami_kimono_supine_devotion",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1351,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "安静侧卧在松软的和室被褥上，单手轻搭身旁折起的软被一角，偏首静静注视窗纸摇曳的清冷竹影",
     "adult": false,
@@ -57,7 +57,7 @@
       "soft shadows",
       "high detail"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "japanese_room",

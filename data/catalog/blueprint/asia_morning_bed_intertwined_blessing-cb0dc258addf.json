@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_morning_bed_intertwined_blessing",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2237,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "asia_morning_bed_intertwined_blessing",
     "characterId": "asia_argento",
@@ -12,7 +12,7 @@
     "title": "爱西亚 · 晨光微曦的白被浅眠",
     "category": "私密温存",
     "description": "明亮温柔的晨曦洒满主卧，她侧倚在白色被褥间轻揉泛着睡意的眼角，嘴角带着恬淡笑意，望向窗外明澈天光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "白亚麻窗帘与充足晨光的主卧",
     "action": "半卧于松软白色被褥中轻揉眼角，视线安静地偏转望向窗帘缝隙透入的晨曦",
     "timeOfDay": "morning",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amane_summer_beach_bikini_volleyball",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1178,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amane_summer_beach_bikini_volleyball",
     "title": "周防天音 · 耀阳金滩的排球午后",
@@ -65,7 +65,7 @@
       "solo"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "Seated relaxed on a weathered timber bench by the shore, she steadies a white volleyball resting in her lap while turning a radiant smile off-camera. Soft golden sand surrounds a taut volleyball net stretched beside gentle turquoise surf breaking along the curve of the beach. Pale cumulus clouds drift cleanly across the bright summer sky. Warm sunlit sand balances cool ocean turquoise shadows, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
     "mossCharacterBox": [
       0.16,

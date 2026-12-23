@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_snowfield_ice_iaido",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19151,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hiyuki_wuwa_snowfield_ice_iaido",
     "characterId": "hiyuki_wuwa",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_promo_art",
     "description": "苍茫雪原朔风骤起，细雪横斜掠过天地。绯雪霜白高马尾与绯红发带向右侧长长扬起，宽大露肩红白巫女袖在寒风中鼓荡展开，颈间冰蓝水滴吊坠映着清冷天光。她绯红眼眸冷冽低垂、凝视左下方虚空，右手紧握黑柄、左手稳持深色刀鞘，斜贯画面的冰晶太刀正自鞘中缓缓拔出，凛冽蓝芒与寒雾顺着刀锋流淌，高开叉绯红袴裙随风翻涌，一记足以斩断宿命的雪原居合蓄势待发。",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "combat"
     ],

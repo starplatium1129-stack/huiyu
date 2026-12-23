@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_lava_forge",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 723,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "单肘倚靠厚重铸铁砧边缘，掌心轻搭剑柄末端，侧目凝望地槽中翻涌的熔岩流光",
     "camera": "微低斜侧角广感构图，前景铁屑与火花虚化飘散",
@@ -53,7 +53,7 @@
       "weathered iron surfaces",
       "daytime workshop"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "forge",
       "lava",

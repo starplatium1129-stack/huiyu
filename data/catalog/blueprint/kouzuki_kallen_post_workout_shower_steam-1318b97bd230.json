@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_post_workout_shower_steam",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1991,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kouzuki_kallen_post_workout_shower_steam",
     "characterId": "kouzuki_kallen",
@@ -12,7 +12,7 @@
     "outfitId": "silk_camisole_nightwear",
     "category": "私密温存",
     "description": "夜晚的现代洗浴间水汽氤氲，她坐在磨砂玻璃旁的浅色木凳上微靠墙壁，一手轻搭温水盆沿，目光安静地看着升腾的白雾。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "水汽氤氲的现代洗浴间",
     "action": "坐在洗浴间的浅木矮凳上背靠瓷砖墙，一手轻拨温水木盆中的水面，低头看着轻晃的水波。",
     "timeOfDay": "night",

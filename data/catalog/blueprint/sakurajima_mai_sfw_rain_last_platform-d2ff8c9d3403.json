@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_sfw_rain_last_platform",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3209,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T03:49:53.108631200+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sakurajima_mai_sfw_rain_last_platform",
     "characterId": "sakurajima_mai",
@@ -68,7 +68,7 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "modernia_morning_knit_kitchen_toast",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2700,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "modernia_morning_knit_kitchen_toast",
     "characterId": "modernia",
@@ -12,7 +12,7 @@
     "title": "神罚 · 晨光厨房吧台的爱心热饮",
     "category": "私享时刻",
     "description": "清晨洒满阳光的现代厨房里，她坐在原木早餐吧台高凳上，双手捧着冒热气的爱心马克杯低头微笑。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晨光通透的现代温馨厨房早餐吧台",
     "action": "坐在早餐吧台高凳上双手捧着爱心马克杯低头微笑",
     "timeOfDay": "morning",

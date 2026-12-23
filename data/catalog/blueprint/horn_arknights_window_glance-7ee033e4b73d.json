@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_window_glance",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3003,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "horn_arknights_window_glance",
     "characterId": "horn_arknights",
@@ -63,7 +63,7 @@
       "interior calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_storm_cabin_candlelight_trembling_clasp",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2349,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kamome_storm_cabin_candlelight_trembling_clasp",
     "characterId": "kushima_kamome",
@@ -12,7 +12,7 @@
     "title": "久岛鸥 · 烛光木屋里的雨夜听风",
     "category": "私密温存",
     "description": "暴风雨夜的废弃山中小屋里，烛火在潮湿的风中摇曳。白色的长睡裙薄如蝉翼，鸥紧紧依偎在怀中，褪去了白天的古灵精怪，像一只容易受惊的小鹿般微微发抖。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "雨点敲窗的质朴山间木屋",
     "action": "屈膝窝坐在壁炉旁厚实的羊毛地毯上，双手抱紧温暖的厚棉抱枕，偏首安静凝望窗上滑落的雨痕",
     "timeOfDay": "night",

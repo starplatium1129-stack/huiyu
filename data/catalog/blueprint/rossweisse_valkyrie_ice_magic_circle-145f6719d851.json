@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_valkyrie_ice_magic_circle",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2763,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rossweisse_valkyrie_ice_magic_circle",
     "characterId": "rossweisse",
@@ -12,7 +12,7 @@
     "title": "罗丝薇瑟 · 冰霜符文法阵中的女武神咏唱",
     "category": "High School DxD",
     "description": "极北冰雪荒原之上，前女武神罗丝薇瑟身披银白战铠，脚下巨大的北欧如尼冰霜魔法阵升腾，法杖挥洒绝对零度的神圣冰晶。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "北欧极地冰雪荒原",
     "action": "单膝稳稳跪在覆雪黑岩上，双手紧握稳插冰面的长杖柄端，仰望夜空缓缓旋转的极光",
     "timeOfDay": "极夜",

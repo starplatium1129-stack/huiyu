@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_boyfriend_shirt_flustered_lean",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1774,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kotegawa_boyfriend_shirt_flustered_lean",
     "title": "古手川唯 · 更衣室晨光前的微倾思忖",
@@ -18,7 +18,7 @@
     "location": "学园部室旁带有落地镜的木地板更衣室",
     "mood": "羞涩拘谨、晨间宁静、清新柔和",
     "timeOfDay": "早晨",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "dressing_room",
       "mirror",

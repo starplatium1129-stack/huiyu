@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc261",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 18,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc261",
     "title": "粉色卧室里的蓝色睡衣",
@@ -23,7 +23,7 @@
     "lighting": "清透清晨斜窗柔光",
     "camera": "略俯视斜角半身近景横幅",
     "emotion": "慵懒害羞",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, nene_blue_pajamas, sky blue button-up pajamas, cat animal print, pink collar trim, long sleeves, sitting on bed, legs tucked sideways, hair spread across shoulders, hands resting on pink quilt, slight blush, drowsy gentle gaze, looking up at viewer, pastel pink pillows, morning window light, dutch angle, from above, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",

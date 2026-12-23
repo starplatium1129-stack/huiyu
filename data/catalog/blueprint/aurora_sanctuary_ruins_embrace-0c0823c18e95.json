@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_sanctuary_ruins_embrace",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2488,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aurora_sanctuary_ruins_embrace",
     "characterId": "aurora_shadow",
@@ -12,7 +12,7 @@
     "title": "奥萝拉 · 圣域白石残垣上的星渊低语",
     "category": "魔女契约",
     "description": "悬浮在璀璨星云之上的古老白石圣域残垣间，她斜倚着断裂大理石柱，指尖轻点漂浮星尘流光，侧目望向远方深邃星渊。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "floating white marble ancient sanctuary ruins suspended over a vast glowing nebula",
     "action": "斜倚在悬浮白石残垣上，纤指轻点星尘流光，侧目望向远方星云",
     "timeOfDay": "night",

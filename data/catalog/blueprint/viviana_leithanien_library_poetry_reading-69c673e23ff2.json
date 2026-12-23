@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viviana_leithanien_library_poetry_reading",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 683,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "安稳坐在飘窗软垫上，膝前摊开厚重诗集，一手轻按微卷书页，微倾头望向书行间。",
     "camera": "窗侧斜角度中远距取景，借前景雕花书架虚化边角，展现宏大静谧的古典书斋",
@@ -51,7 +51,7 @@
       "cinematic lighting",
       "quiet elegance"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "library",
       "bookshelves",

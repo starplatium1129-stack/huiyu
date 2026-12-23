@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3213,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:25:16.982542900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hatsune_miku_swimsuit_allure",
     "characterId": "hatsune_miku",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海面特设舞台的低音炮激荡起一圈圈环形波纹。初音未来踩在透明的浮动舞台中央，标志性的苍绿超长双马尾在晚风与舞台干冰烟雾中肆意狂舞，荧光泳装上的电路纹路随节拍闪烁律动。她一只手按住耳机护目镜，握着麦克风向整片海滩的人群发出穿透力极强的清亮歌声——「大家——能听见海浪的节拍吗？！今晚的水上舞台才刚刚开场！跟着电子音浪一起跳进浪花里吧——Let's sing together！」",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

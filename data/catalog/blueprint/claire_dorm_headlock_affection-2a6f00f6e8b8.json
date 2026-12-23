@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_dorm_headlock_affection",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2485,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "claire_dorm_headlock_affection",
     "characterId": "claire_kagenou",
@@ -12,7 +12,7 @@
     "title": "克莱尔 · 寝室门前的晚间叮嘱",
     "category": "姐弟日常",
     "description": "傍晚的学园宿舍木质走廊内，她侧靠在半开的寝室门框边微倾身体，抱臂侧睨着门廊地板，神情带着一丝别扭的关切。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "学园宿舍门前暖色木走廊",
     "action": "侧身靠在厚重雕花门框上，手指轻扣门边木棱，目光斜望向走廊尽头透入的晚霞微光",
     "timeOfDay": "evening",

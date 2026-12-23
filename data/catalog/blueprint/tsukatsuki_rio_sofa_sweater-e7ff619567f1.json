@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_sofa_sweater",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 891,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "侧身斜倚在真皮沙发扶手旁，双腿优雅交叠在靠垫侧边，视线垂向茶几上热气微升的玻璃茶壶",
     "adult": false,
@@ -59,7 +59,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "lounge",

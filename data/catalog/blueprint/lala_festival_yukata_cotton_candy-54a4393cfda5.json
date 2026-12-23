@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lala_festival_yukata_cotton_candy",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1236,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "欢快坐在街边木质长凳上，双手举起如云朵般蓬松的大棉花糖轻置胸前，眉眼弯弯望向满街摇曳的温暖灯火。",
     "camera": "宽幅夜市侧景，红纸灯笼暖光与夏夜深青天幕形成鲜明对比，浅景深虚化游街摊位。",
@@ -53,7 +53,7 @@
       "warm ambiance",
       "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "festival",
       "lanterns",

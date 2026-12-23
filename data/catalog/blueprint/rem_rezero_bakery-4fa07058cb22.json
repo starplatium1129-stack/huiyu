@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_bakery",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 437,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rem_rezero_bakery",
     "title": "雷姆 · 烘焙坊",
@@ -66,7 +66,7 @@
       "crisp shadows"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "sfw_morning_bakery_knit",
     "coverageTags": [
       "daily"

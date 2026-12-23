@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_final_battle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 139,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "artoria_final_battle",
     "title": "阿尔托莉雅 · 暖意客厅的鲷鱼烧投喂",
@@ -68,7 +68,7 @@
       "no text"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "casual",
     "animaCaption": "She kneels happily at a cozy wooden kotatsu inside a traditional Japanese living room, cradling a warm golden taiyaki pastry with both hands. She puffs her cheeks gently to cool the steaming sweet while focusing intently on it. A square paper lamp illuminates the wooden ceiling above, and shoji screens filter soft twilight along the left wall. Quilted bedding and a ceramic teapot complete the warm lower frame. Inviting amber indoor lighting meets subtle evening shadows in a blurred vertical portrait.",
     "mossCharacterBox": [

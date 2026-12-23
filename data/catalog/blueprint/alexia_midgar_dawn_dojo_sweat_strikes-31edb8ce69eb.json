@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_midgar_dawn_dojo_sweat_strikes",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2540,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alexia_midgar_dawn_dojo_sweat_strikes",
     "title": "阿蕾克希亚 · 剑道馆长椅的晨间休憩",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Seated calmly on a smooth timber bench inside a quiet dojo, she steadies a clear water bottle resting on the bench beside her while glancing peacefully off-camera toward the open garden. Wide polished cedar floorboards reflect bright stripes of morning sunlight entering through open sliding doors. Clean pale timber pillars and a distant rack of wooden practice swords line the airy room. Warm dawn light balances cool morning shadows across the wood grain, photographed candidly with shallow depth of field.",
     "characterId": "alexia_midgar",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

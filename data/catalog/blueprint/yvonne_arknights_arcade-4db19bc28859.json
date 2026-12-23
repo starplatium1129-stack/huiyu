@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_arcade",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 737,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "坐在金属圆凳上双手猛敲街机按键，目光紧盯闪烁屏幕",
     "camera": "竖屏略低斜侧构图，拉长闪烁街机与暗色走廊的赛博景深",
@@ -51,7 +51,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "arcade",
       "neon",

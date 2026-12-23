@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scathach_traveling_mountain_camp",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 243,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "scathach_traveling_mountain_camp",
     "title": "斯卡哈 · 山道旅装的篝火休憩",
@@ -63,7 +63,7 @@
       "1girl"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",

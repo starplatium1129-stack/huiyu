@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_bedside_book",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2055,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "ram_bedside_book",
     "title": "拉姆 · 床边的书",
@@ -51,7 +51,7 @@
     ],
     "animaCaption": "She leans comfortably against thick headboard pillows beneath a soft blanket, keeping a half-open clothbound book resting over her lap while looking sideways toward the warm bedside lamp. A classic analog alarm clock and small teacup sit neatly on the wooden nightstand beside her. A curled page marker, glass water tumbler, and delicate dried flower bud vase tidy the nightstand corner. On the left, tall draped curtains glow dimly in cool moonlight, while warm lamp tones wrap the headboard and wall to the right. Soft amber light balances tranquil blue shadows across gentle sheet folds, shot from an elevated candid wide angle.",
     "characterId": "ram",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

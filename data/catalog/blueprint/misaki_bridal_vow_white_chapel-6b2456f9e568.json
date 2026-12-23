@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaki_bridal_vow_white_chapel",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 406,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "侧靠圣堂白色雕花石柱，低头轻抚手中白花花束的缎带与花瓣",
     "adult": false,
@@ -56,7 +56,7 @@
       "depth of field",
       "serene atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "wedding_dress",

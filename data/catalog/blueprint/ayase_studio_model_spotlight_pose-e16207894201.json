@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_studio_model_spotlight_pose",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2783,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ayase_studio_model_spotlight_pose",
     "characterId": "ayase_aragaki",
@@ -12,7 +12,7 @@
     "title": "新垣绫濑 · 摄影棚聚光灯下的从容凝视",
     "category": "Oreimo",
     "description": "专业时尚摄影棚内，作为人气现役模特的绫濑身着墨绿修身露肩高定洋装，亭亭玉立于聚光灯下，展现顶级美少女模特的无可挑剔优雅。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "专业时尚摄影棚的弧形无影幕布前",
     "action": "她斜倚在白色几何木质高凳边缘，一手自然轻扶凳面保持平衡，微微侧转肩头，眼神专注自信地望向画外一侧的柔和反光板。",
     "timeOfDay": "室内影棚",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_patisserie_strawberry_cake",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2006,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "iino_miko_patisserie_strawberry_cake",
     "characterId": "iino_miko",
@@ -12,7 +12,7 @@
     "outfitId": "patisserie_cream_cardigan",
     "category": "日常闲暇",
     "description": "明亮温馨的法式甜点店木桌前，她坐在藤编餐椅上双眼发亮地握着小叉子，迫不及待准备品尝草莓千层蛋糕。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "散发黄油香气的法式街角甜点烘焙坊",
     "action": "坐在木桌旁微微前倾，右手握着小巧银叉悬在草莓蛋糕上方，目光闪亮而专注地盯着红艳草莓。",
     "timeOfDay": "day",

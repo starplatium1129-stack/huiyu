@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_vanity_mirror_corset_pride",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2550,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "epsilon_shadow_vanity_mirror_corset_pride",
     "title": "厄普西隆 · 华阁明镜前的得意演算",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "She perches confidently sideways upon a cushioned ottoman, supporting one palm on the seat while holding a feather quill gently and lifting her chin proudly toward a tall gilded mirror off-camera. Above her drape opulent heavy curtains beneath sculpted cornice woodwork. Below on the left sits a parchment sketch spread flat across a low table, and on the right rests a gleaming brass compass. Warm golden sunbeams balance cool shaded paneling in a vertical candid angle with shallow depth of field.",
     "characterId": "epsilon_shadow",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

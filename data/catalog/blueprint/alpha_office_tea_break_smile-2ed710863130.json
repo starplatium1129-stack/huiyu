@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_office_tea_break_smile",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2468,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alpha_office_tea_break_smile",
     "characterId": "alpha_shadow",
@@ -12,7 +12,7 @@
     "title": "阿尔法 · 书房壁炉畔的红茶片刻",
     "category": "日常温情",
     "description": "壁炉火焰跃动的奢华书房内，她轻靠在雕花橡木书桌边，双手捧着盛满琥珀色红茶的骨瓷茶杯，目光安静垂落在袅袅升起的热气上。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "燃着石质壁炉的奢华木质书房",
     "action": "轻靠橡木书桌双手捧着骨瓷茶杯，目光低垂注视茶汤热气。",
     "timeOfDay": "night",

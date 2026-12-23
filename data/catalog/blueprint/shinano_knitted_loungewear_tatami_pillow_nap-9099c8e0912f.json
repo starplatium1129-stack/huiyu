@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_knitted_loungewear_tatami_pillow_nap",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2708,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shinano_knitted_loungewear_tatami_pillow_nap",
     "characterId": "shinano",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "阳光慵懒斜洒的午后和室内，她蜷坐着将头轻枕在松软的布艺圆枕上，蓬松狐尾安静舒展在温暖草席间，目光柔和地望向窗边摇曳的树影。",
     "action": "慵懒蜷靠在松软的布艺软枕上，脸颊轻贴柔暖枕面，双眼微垂安静地望着草席上缓缓移动的树影阳光",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "温暖午后阳光铺满的传统日式和室榻榻米房间",
     "timeOfDay": "afternoon",
     "lighting": "明媚柔和的午后金光铺满大半草席，微尘在暖色光柱中悠然漂浮",

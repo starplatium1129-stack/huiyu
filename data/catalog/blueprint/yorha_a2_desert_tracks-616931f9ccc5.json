@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_desert_tracks",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2078,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_a2_desert_tracks",
     "title": "A2 · 沙丘上的足迹",
@@ -47,7 +47,7 @@
     ],
     "animaCaption": "She kneels on a sculpted desert dune, resting her hand on a tall blade planted in the sand while looking back at fading footprints. Wind ripples, a buried rusted machine rib, and brittle scrub sit nearby. Cascading grains, softening prints, and bleached pebbles ground the slope. Undulating dunes rise left, cracked clay meets distant steel ruins right, and hazy mesas base behind. Harsh golden light cuts deep sienna shadows as sand streams off crests in a low-angle wide shot.",
     "characterId": "yorha_a2",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

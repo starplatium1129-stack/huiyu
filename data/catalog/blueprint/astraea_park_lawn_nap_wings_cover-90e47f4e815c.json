@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_park_lawn_nap_wings_cover",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2209,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "astraea_park_lawn_nap_wings_cover",
     "characterId": "astraea",
@@ -12,7 +12,7 @@
     "title": "阿斯特蕾亚 · 草坪暖阳的惬意午睡",
     "category": "日常约会",
     "description": "绿草如茵的小镇山坡上，阿斯特蕾亚与你并肩躺在草地上。她展开两面巨大洁白的羽毛翅膀，像轻柔的毛毯般将你遮挡住刺眼的阳光，像小狗一样亲昵地蹭着你的手臂。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晴空开阔的夏日绿意草坪山坡野餐垫上",
     "action": "慵懒侧坐在铺开的浅米色格子野餐垫上，单手轻撑垫面，另一手轻松搭在身旁藤编小篮盖上，眉眼弯起惬意依赖的微笑",
     "timeOfDay": "day",

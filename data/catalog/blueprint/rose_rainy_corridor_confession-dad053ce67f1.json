@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_rainy_corridor_confession",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2482,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rose_rainy_corridor_confession",
     "characterId": "rose_oriana",
@@ -12,7 +12,7 @@
     "title": "萝丝 · 暴雨石廊中的戒指凝思",
     "category": "深情托付",
     "description": "雷雨倾泻在哥特学园石廊之外，她倚靠冰冷石柱低头紧握掌心银戒陷入沉思。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "暴雨中的哥特学园露天石廊",
     "action": "倚靠暴雨中的哥特石廊石柱低头凝视紧握的银戒",
     "timeOfDay": "day",

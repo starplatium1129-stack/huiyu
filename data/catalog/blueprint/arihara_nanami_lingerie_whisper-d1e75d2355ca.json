@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3504,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_lingerie_whisper",
     "characterId": "arihara_nanami",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜深的在原家公寓。在原七海洗漱完毕，换上了带猫爪刺绣的粉白珊瑚绒连帽睡衣套。她端着冒着香气的红茶托盘，用软绵绵的拖鞋踢开兄长的房门。猫耳兜帽歪向一侧，短发在灯下显得格外柔顺。她探进半个身子，笑盈盈地眨着眼——「欧尼酱，这么晚了还在忙吗？再不喝红茶就要凉了哦……要是感动的话，明天晚饭的洗碗工作就全包给你啦～」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

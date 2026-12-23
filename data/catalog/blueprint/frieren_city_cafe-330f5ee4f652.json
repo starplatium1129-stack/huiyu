@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_city_cafe",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 110,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frieren_city_cafe",
     "title": "芙莉莲 · 现代咖啡馆",
@@ -72,7 +72,7 @@
     "negativeTokens": [
       "cup in hands"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "sfw_sage_city_knit",

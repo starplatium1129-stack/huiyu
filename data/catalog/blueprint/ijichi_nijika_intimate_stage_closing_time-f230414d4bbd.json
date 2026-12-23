@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_intimate_stage_closing_time",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2024,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "characterId": "ijichi_nijika",
     "outfitId": "livehouse_staff",
@@ -12,7 +12,7 @@
     "title": "伊地知虹夏 · 打烊舞台台阶独坐",
     "category": "私密温存",
     "description": "演出结束后空旷的 Livehouse 舞台灯光渐暗，几盏暖黄工作灯静静照亮木质台阶与线材。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "打烊后的空荡 Livehouse 舞台台阶。",
     "action": "放松地坐在木质舞台台阶上，一手轻揉微酸的手腕，另一手撑在身旁台阶，偏眼望向安静昏暗的空旷台下坐席。",
     "timeOfDay": "night",

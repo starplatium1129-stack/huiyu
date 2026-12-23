@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_summer_beach_bikini_spade_flick",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1249,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "悠然坐在浅水浪花拂过的细腻白沙上，一手向后轻撑湿润沙面，另一手指尖轻拨清凉海水，目光偏望闪亮海平面",
     "camera": "略低机位广角侧拍，前景泡沫浪花与远方棕榈岬角层次开阔",
@@ -55,7 +55,7 @@
       "bright depth of field",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "beach",
       "ocean_waves",

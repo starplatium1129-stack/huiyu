@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_matcha_bakery_trial",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1846,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_miku_matcha_bakery_trial",
     "characterId": "nakano_miku",
@@ -65,7 +65,7 @@
     ],
     "promptProse": "She perches forward on a round wooden stool at the sunlit bakery counter, gazing shyly downward away from the viewer as both hands gently steady a ceramic plate holding two fresh matcha buns. A bamboo tea whisk, a tiny ceramic dish of green powder, and a cooling wire rack rest across the flour-dusted stainless surface in front of her. Fine smudges of white flour scatter around measuring spoons, crumpled parchment paper, and a small glass jar of sugar. Tall industrial windows spill bright daylight across the left wall, tiered metal baking trays line the right edge, and potted herbs sit softly out of focus along the rear sill. Crisp afternoon sunlight highlights floating flour specks against cool brushed steel shadows, composed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

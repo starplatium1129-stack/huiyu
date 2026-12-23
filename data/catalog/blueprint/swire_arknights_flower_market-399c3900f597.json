@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_flower_market",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3107,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "swire_arknights_flower_market",
     "characterId": "swire_arknights",
@@ -58,7 +58,7 @@
       "festive"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

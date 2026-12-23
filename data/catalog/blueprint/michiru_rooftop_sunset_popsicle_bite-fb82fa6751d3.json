@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_rooftop_sunset_popsicle_bite",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2318,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "michiru_rooftop_sunset_popsicle_bite",
     "characterId": "hyoudou_michiru",
@@ -12,7 +12,7 @@
     "title": "天台夕阳下的双棒冰棍",
     "category": "校园日常",
     "description": "黄昏校园天台上，她轻靠在铁丝网护栏旁，双手掰开双棒冰棍微偏过头，夕阳把微风吹动的发梢镀上一层金边。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "黄昏铁丝网环绕的学校天台",
     "action": "轻靠天台铁丝网栏杆，手持融化中的双棒冰棍，侧眸望向染红的天际线",
     "timeOfDay": "sunset",

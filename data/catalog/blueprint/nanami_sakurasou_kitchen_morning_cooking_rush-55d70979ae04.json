@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_sakurasou_kitchen_morning_cooking_rush",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2603,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nanami_sakurasou_kitchen_morning_cooking_rush",
     "title": "青山七海 · 樱花庄厨房的破晓早餐",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She leans casually against a sunlit stainless kitchen counter, glancing sideways at sliced vegetables while holding a wooden-handled pan over a glowing burner. Steaming pots, a rice cooker, and stacked breakfast bowls crowd the long morning countertop. A damp wooden spoon, stray memo notes, and scattered crumbs rest carelessly near the sink edge. Bright dawn windows light the left floor, a magnet-covered fridge stands right, and dining chairs sit faintly behind. Fresh golden morning rays pierce cool interior shadows as thick steam rises, framed in a candid elevated wide shot.",
     "characterId": "aoyama_nanami",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [
       "kneeling",
       "floating",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_hearth_pajamas_headpat_plea",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2546,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "delta_shadow_hearth_pajamas_headpat_plea",
     "title": "德尔塔 · 暖炉毛毯夜间依偎",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "She kneels upon a plush rug before a roaring brick fireplace, looking up sideways toward dancing flames. Split birch logs, a brass poker rack, and a steaming ceramic mug rest on the foreground slate hearth. Glowing orange embers, a crumpled soft blanket, and warm floor reflections enrich the cozy room. Brick masonry anchors the left side, while a leather armchair and dark bookshelves fill the right background. Golden firelight contrasts with cool evening shadows in a slightly low three-quarter candid wide shot.",
     "characterId": "delta_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

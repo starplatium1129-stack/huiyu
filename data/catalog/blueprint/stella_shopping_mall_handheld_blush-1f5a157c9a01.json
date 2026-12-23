@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_shopping_mall_handheld_blush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2185,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "stella_shopping_mall_handheld_blush",
     "characterId": "stella_vermillion",
@@ -12,7 +12,7 @@
     "title": "史黛菈 · 华灯商业街的惬意小憩",
     "category": "浪漫约会",
     "description": "夜晚华灯璀璨的商场中庭旁，她坐在大理石花台长椅边缘，怀里抱着几个精美购物纸袋，羞涩地低头侧望身旁喷泉折射的灯影。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "华灯璀璨的现代商场中庭长椅",
     "action": "略显拘谨地坐在花台石椅边缘，指尖轻捏购物纸袋提绳，微低头避开行人目光望向喷泉水幕",
     "timeOfDay": "evening",

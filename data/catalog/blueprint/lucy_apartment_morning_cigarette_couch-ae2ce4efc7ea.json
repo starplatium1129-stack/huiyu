@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lucy_apartment_morning_cigarette_couch",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1098,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "屈膝蜷缩在深色旧皮沙发一角，手指夹着微燃香烟搭在膝侧，偏头凝视百叶窗外的城市天际",
     "camera": "偏低侧向宽幅构图，突出都市清晨的孤独疏离感",
@@ -51,7 +51,7 @@
       "dusty air",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "apartment",
       "couch",

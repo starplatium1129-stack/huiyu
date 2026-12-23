@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_morning_sunlight_arm_nuzzle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2273,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nymph_morning_sunlight_arm_nuzzle",
     "characterId": "nymph",
@@ -12,7 +12,7 @@
     "title": "妮姆芙 · 晨曦微风中的软垫小憩",
     "category": "私密温存",
     "description": "阳光洒满的明亮清晨卧室里，她侧卧于铺满柔软靠垫的地毯上，眯眼望向窗外晃动的叶影与洒入地面的金光。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光充沛、铺设软垫地毯的明亮清晨卧室",
     "action": "慵懒侧卧在靠垫堆成的地毯角落，脸颊轻蹭软枕，目光斜向落地窗外摇曳的晨光",
     "timeOfDay": "morning",

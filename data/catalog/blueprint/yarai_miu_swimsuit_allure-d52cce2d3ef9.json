@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3492,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yarai_miu_swimsuit_allure",
     "characterId": "yarai_miu",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜半潮涌的海蚀洞前。矢来美羽身穿暗夜魅影酒红丝绒高叉连身泳装，双手打着蕾丝遮阳黑伞挡住月光。银发在夜风中飞舞，红宝石般的双眸闪烁微光，她微微侧头露出小小的吸血鬼尖牙，戏谑地询问你是否真的有胆量在无人的夜海中陪伴一位真正的吸血鬼。",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

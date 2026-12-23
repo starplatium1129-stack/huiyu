@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_bridal_chapel_mirror_vow",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1903,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cinderella_bridal_chapel_mirror_vow",
     "characterId": "cinderella_nikke",
@@ -18,7 +18,7 @@
     "timeOfDay": "正午",
     "camera": "竖幅偏侧构图，高耸纯白穹顶与水晶吊灯悬于上方，镜面柔光形成梦幻浅景深",
     "outfitId": "pure_white_bridal_veil",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "chapel",
       "wedding_dress",

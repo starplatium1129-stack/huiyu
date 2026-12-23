@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3450,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "viper_nikke_lingerie_whisper",
     "characterId": "viper_nikke",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "方舟外围地下奢华情人套房，到处是粉红霓虹与香槟心形抱枕。侧卧在铺满粉色绒毛抱枕的圆床上，一手托着粉色手机自拍，一手勾起睡衣细肩带向下拉扯，粉色长发披散，红宝石般的双眸闪烁着危险甜腻的媚光。 她微微抬眸轻语——“喂~亲爱的指挥官，看到我发给你的自拍了吗？还不快点过来……毒蛇小姐可是会因为寂寞而咬人的哦？”",
     "outfitId": "cozy_bedroom_lace_camisole",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_hot_spring_research",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 550,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "蹲坐在湿滑的灰色矿石岸边，稳稳握住玻璃温度计探入冒着热气的浅水区，专注记录水温变化。",
     "camera": "竖构图微俯斜拍，人物蹲坐中景矿石岸边，上方山岚薄雾与晨光留白，底部温泉水汽虚化",
@@ -49,7 +49,7 @@
       "vertical composition",
       "realistic texture"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "hot_spring",
       "steam",

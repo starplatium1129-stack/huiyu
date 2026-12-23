@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3119,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_lingerie_whisper",
     "characterId": "vulpisfoglia_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "雨后微凉的叙拉古老城庭院中，她侧身坐在潮湿的石凳上低头专注地用油布擦拭战术短刀，斑驳砖墙反射的昏黄街灯与冷雨夜色交织出克制而危险的静谧。",
     "outfitId": "lupo_harness_mesh",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

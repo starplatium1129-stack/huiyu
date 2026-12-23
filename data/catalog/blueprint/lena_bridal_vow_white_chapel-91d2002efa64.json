@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lena_bridal_vow_white_chapel",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1356,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "安静跪坐在木质长椅前方的白色石阶上，双手虔诚捧着一束纯净白玫瑰置放膝前，抬头望向彩窗光柱露出温柔浅笑。",
     "adult": false,
@@ -59,7 +59,7 @@
       "clean stone",
       "high detail"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "wedding_dress",

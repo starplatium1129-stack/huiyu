@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_cultural_butler_prince",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1841,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yamada_ryo_cultural_butler_prince",
     "characterId": "yamada_ryo",
@@ -68,7 +68,7 @@
     ],
     "promptProse": "She leans effortlessly beside a long banquet table draped in crisp linen holding a white porcelain teacup and saucer lightly to one side while resting her other palm flat on the edge, cool eyes lowered calmly over rippling amber tea. High overhead, vintage parlor moldings support soft glowing lights amid subtle decorative garlands. Along the left side, smooth ivory tablecloth folds drop neatly into muted warm room shadow. Across the lower foreground, dark polished wood floorboards reflect crisp diagonal afternoon sunlight softly. Cool composed poise balances warm amber parlor lighting in a refined vertical framing with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],

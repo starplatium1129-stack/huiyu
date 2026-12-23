@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_balcony_night_wine_toast",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2666,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rikuhachima_aru_balcony_night_wine_toast",
     "characterId": "rikuhachima_aru",
@@ -12,7 +12,7 @@
     "title": "陆八魔阿露 · 露台夜色的红酒高光",
     "category": "私密温存",
     "description": "事务所顶楼小天台，夜空下微风轻拂。阿露穿着精致黑蕾丝吊带睡衣外搭轻薄披肩，手里端着一杯无酒精葡萄汁假装红酒。她自鸣得意地靠着护栏朝你举杯，试图展露出冷酷硬派的黑道女霸总风度，但微红的双颊和头顶不安分摇动的羊角，却彻底暴露了她渴望得到认可的小女生心思。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "星空与城市夜景环绕的屋顶露台",
     "action": "斜靠在露台金属护栏旁，单手微举盛着红酒的高脚杯，得意扬眉侧眸望向万家灯火",
     "timeOfDay": "night",

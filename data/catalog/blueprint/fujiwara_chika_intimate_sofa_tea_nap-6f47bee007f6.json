@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_intimate_sofa_tea_nap",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2028,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "fujiwara_chika",
     "outfitId": "weekend_parka",
@@ -12,7 +12,7 @@
     "title": "藤原千花 · 学生会沙发上的甜点浅眠",
     "category": "私密温存",
     "description": "没有其他人的学生会活动室里，飘满浓郁的大吉岭红茶与草莓泡芙香气。吃饱了甜点的千华毫无防备地侧卧在真皮长椅上，黑色蝴蝶结发饰歪在一边，长长的粉色卷发散落一榻。当少年为她拿开脸颊边的碎屑时，她闭着眼睛发出满足可爱的呼噜声。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "日间阳光柔和的豪华学生会室，宽大深色皮沙发旁茶点余温尚存",
     "action": "安静蜷卧在阳光洒落的软皮沙发靠枕间香甜浅眠，茶几上瓷盘残留几粒蛋糕碎屑与温热红茶",
     "timeOfDay": "day",

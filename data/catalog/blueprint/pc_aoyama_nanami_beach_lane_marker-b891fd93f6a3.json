@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_aoyama_nanami_beach_lane_marker",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19004,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "pc_aoyama_nanami_beach_lane_marker",
     "characterId": "aoyama_nanami",
@@ -21,7 +21,7 @@
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "ocean",
       "beach",

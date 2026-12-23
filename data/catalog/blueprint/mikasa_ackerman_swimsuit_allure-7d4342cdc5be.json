@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3188,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mikasa_ackerman_swimsuit_allure",
     "characterId": "mikasa_ackerman",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海风吹卷着白色浪花重重拍打在黑礁上。三笠抬手把湿透的黑色短发利落捋向脑后，线条紧致的腹肌在晨光与海水薄膜下闪耀着坚韧的力量美感。颈间的深红丝带随风翻飞，她微微侧身挡在迎浪的方向，语气冷静坚定——「这里的海浪比内湾湍急得多，别离礁石边缘太近。只要有我在，绝不会让任何风浪卷走你。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

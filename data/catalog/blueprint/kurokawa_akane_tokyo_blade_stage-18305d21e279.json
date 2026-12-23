@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_tokyo_blade_stage",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 958,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "舞台光束下屈膝俯身，半拔武士刀凝聚目光望向侧方",
     "camera": "略低角度斜侧宽景抓拍，放大舞台纵深与光束戏剧张力，横图构图",
@@ -55,7 +55,7 @@
       "candid",
       "depth of field"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "stage",
       "katana",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_mermaid_evening_gown_balcony_stars",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2707,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shinano_mermaid_evening_gown_balcony_stars",
     "characterId": "shinano",
@@ -13,7 +13,7 @@
     "category": "礼服名流",
     "description": "夜色静谧而浩瀚，她轻倚在高处大理石露台的雕花栏杆上，微侧首仰望漫天星辉与深蓝海浪，栏边烛灯在夜风中泛起微光。",
     "action": "轻倚大理石露台雕栏，侧颜仰望星辉与深蓝夜海",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "high marble terrace overlooking starry ocean waves",
     "timeOfDay": "night",
     "lighting": "清冷银白月华与星辉洒落大理石栏杆，廊柱侧边的暖金提灯形成温柔冷暖对比",

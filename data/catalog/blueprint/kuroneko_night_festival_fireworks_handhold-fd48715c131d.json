@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_night_festival_fireworks_handhold",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2264,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroneko_night_festival_fireworks_handhold",
     "characterId": "kuroneko",
@@ -12,7 +12,7 @@
     "title": "五更琉璃 · 夏夜祭典花火下的石阶仰望",
     "category": "假日出行",
     "description": "高处的神社石阶远离了山下的人潮喧嚣，远方夜空骤然绽开层层金色与绯红的花火。她抱着旧皮面日记本坐在石阶上，安静仰望漫天流光与山下灯海。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "elevated Shinto shrine stone staircase overlooking illuminated night festival",
     "action": "坐在高处神社石阶上怀抱皮面日记本，抬头仰望夜空中绽放的盛大烟火。",
     "timeOfDay": "night",

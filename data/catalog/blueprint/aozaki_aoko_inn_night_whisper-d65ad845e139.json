@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_inn_night_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1984,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aozaki_aoko_inn_night_whisper",
     "characterId": "aozaki_aoko",
@@ -12,7 +12,7 @@
     "outfitId": "cozy_knit_loungewear",
     "category": "私密温存",
     "description": "静谧日式旅馆的榻榻米房间内，刚泡过温汤的青子脸颊泛着动人酡红。两人盘腿促膝而坐，微暗纸行灯光下，大姐姐平日的凌厉尽数褪去，眼神温柔得能滴出水来。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "铺着柔暖榻榻米的传统日式旅馆和室",
     "action": "盘腿坐于矮木茶桌旁轻托温热瓷杯，纸行灯微光下眉眼柔和望向窗外庭院",
     "timeOfDay": "night",

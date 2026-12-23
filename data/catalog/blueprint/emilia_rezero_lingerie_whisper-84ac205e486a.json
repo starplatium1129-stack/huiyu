@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3223,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "emilia_rezero_lingerie_whisper",
     "characterId": "emilia_rezero",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "罗兹瓦尔宅邸祥和的夜晚。半精灵少女爱蜜莉雅换上一袭雪白与紫丁香双色薄纱双层睡裙，大精灵帕克刚刚化作光芒归于魔晶石中。她坐在铺着丝绒垫的大床边，双手轻轻交叠护在胸口，长长的银色发丝搭在白皙的锁骨上。看见走廊外站着的斯巴鲁，她眼眸亮起，带着一丝初次留宿异性的腼腆微笑——「斯巴鲁，今天一天也辛苦你了。帕克刚才说，好孩子到了时间就要乖乖睡觉……那，晚安哦，明天早上也要一起加油呢！」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

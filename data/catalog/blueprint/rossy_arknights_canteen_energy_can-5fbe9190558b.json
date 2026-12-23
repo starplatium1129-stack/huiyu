@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_canteen_energy_can",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 759,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rossy_arknights_canteen_energy_can",
     "characterId": "rossy_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "下午",
     "camera": "斜侧角近景抓拍，前景面粉罐与打蛋器形成温馨层次",
     "outfitId": "red_gingham_apron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "kitchen",
       "oven",

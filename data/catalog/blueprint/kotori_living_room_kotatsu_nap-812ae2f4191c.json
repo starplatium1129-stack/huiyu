@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_living_room_kotatsu_nap",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2780,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kotori_living_room_kotatsu_nap",
     "characterId": "kotori_itsuka",
@@ -12,7 +12,7 @@
     "title": "五河琴里 · 暖桌午后的甜梦小憩",
     "category": "Date A Live",
     "description": "初春微凉的午后五河家客厅，琴里戴着纯白软妹发带，穿着来禅中学水手服钻在暖桌里，怀里抱着巨型玩偶甜甜入睡，嘴角带着晶莹微笑。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阳光温馨的日式客厅木质暖桌旁",
     "action": "安静坐在榻榻米暖桌旁将上身轻伏于软垫桌面，双臂环抱着毛绒小熊布偶贴近脸颊，闭目香甜小憩。",
     "timeOfDay": "午后小憩",

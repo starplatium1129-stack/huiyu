@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_swimsuit_cliff_pool",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19099,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arcane_arknights_swimsuit_cliff_pool",
     "characterId": "arcane_arknights",
@@ -18,7 +18,7 @@
     "mood": "疏朗动人",
     "description": "高地崖边的无边温水池倒映着淡橘色晚霞。换上朱砂红露背连体泳装的李织烟外披半透明玄黑轻纱站在池畔，微湿的发丝与雪青羽翼在晚风中轻轻晃动。她偏头回望，冷白肌肤与朱红泳装在霞光下形成鲜明而克制的视觉张力。",
     "outfitId": "vermilion_onepiece_swimsuit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "swimsuit"
     ],

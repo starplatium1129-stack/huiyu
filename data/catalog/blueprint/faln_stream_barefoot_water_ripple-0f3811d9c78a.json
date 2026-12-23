@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_stream_barefoot_water_ripple",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2631,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "faln_stream_barefoot_water_ripple",
     "characterId": "faln_touden",
@@ -12,7 +12,7 @@
     "title": "法琳 · 荧光苔泉边的涉水回眸",
     "category": "私享时刻",
     "description": "地下城幽静绿洲中的清澈溪流，微光从高处岩洞缝隙洒在波光粼粼的水面上。法琳提起略显宽松的棉麻浅色长袍裙摆，露出白皙光洁的足踝轻轻探入清凉泉水中。她微笑着转头看向岸边，金黄色的柔顺短发在水光反射下泛着柔和光晕，神情恬静而纯美。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "发光苔藓环绕的晶莹地下溶洞清泉",
     "action": "屈膝蹲坐于浅泉平石边，指尖轻拨微光水波侧首展露清朗浅笑",
     "timeOfDay": "afternoon",

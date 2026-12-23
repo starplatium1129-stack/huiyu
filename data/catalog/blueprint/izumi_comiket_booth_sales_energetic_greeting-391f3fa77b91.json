@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_comiket_booth_sales_energetic_greeting",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2619,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "izumi_comiket_booth_sales_energetic_greeting",
     "title": "波岛出海 · 夏日同人展摊位的元气准备",
@@ -48,7 +48,7 @@
     ],
     "animaCaption": "She perches on a folding stool behind a convention booth table, looking down while straightening stacks of glossy booklets. A metal cash box, price sign, and acrylic stand fill the foreground. Masking tape, rubber bands, and an iced tea bottle clutter the surface. Paper banners hang along the left while blurred crowds pack the right hall background. Bright overhead exhibition lighting glints crisply across glossy booklet covers and plastic trays, framed in a slightly elevated three-quarter wide shot.",
     "characterId": "hashima_izumi",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

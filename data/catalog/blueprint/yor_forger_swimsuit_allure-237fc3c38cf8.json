@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_forger_swimsuit_allure",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3258,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yor_forger_swimsuit_allure",
     "characterId": "yor_forger",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "阳光倾泻的无人珊瑚浅滩，约尔身着暗夜黑玫瑰挂脖露背泳装，局促地立在清澈的海水中。平日习惯了厚实常服与严密礼裙的她，面对露背与薄透泳装大片裸露的肌肤显得手足无措。她双手攥拳抵在胸前，双颊与耳根红透，眼神慌乱却真挚地抬眸轻语——“劳、劳埃德先生……这身泳装真的没问题吗？总觉得后背凉飕飕的……像我这样不擅长打扮的人穿成这样，果然……还是会显得很奇怪吧？”",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

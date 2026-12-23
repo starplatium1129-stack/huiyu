@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_sundress_lavender_breeze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2731,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "charlotte_dunois_sundress_lavender_breeze",
     "characterId": "charlotte_dunois",
@@ -13,7 +13,7 @@
     "category": "盛夏回忆",
     "description": "普罗旺斯风情盛开的无垠紫色薰衣草花田，夏日微风送来沁人心脾的花香。夏洛特身穿一袭轻盈飘逸的浅黄色碎花细吊带夏日连衣裙，头戴宽檐草帽。金色的长马尾在微风中轻扬，她一手扶着草帽檐，另一手提起裙摆转过身来，脸颊泛着阳光晒出的淡粉红晕，笑容比晴空更加明媚纯真。",
     "action": "屈膝坐于花田木栅小径边，轻拂摇曳的紫色花穗侧首望向远方云影",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晴空碧蓝的无边盛开薰衣草花田",
     "timeOfDay": "afternoon",
     "lighting": "dazzling warm summer sunshine illuminating purple flowers and golden hair",

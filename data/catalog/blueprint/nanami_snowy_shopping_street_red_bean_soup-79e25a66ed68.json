@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_snowy_shopping_street_red_bean_soup",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2605,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nanami_snowy_shopping_street_red_bean_soup",
     "title": "青山七海 · 雪夜归途的一杯关西甜汤",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Seated neatly on a sheltered wooden bench along the snowy arcade, she cradles a warm canned red bean drink in both hands while smiling brightly sideways at the quiet winter street. Faint puffs of warm breath rise through crisp falling snowflakes lit by nearby storefront glass. Soft powder rests on dark pavement beside glowing amber window reflections. Warm retail light contrasts with cool blue snowy dusk in a candid wide horizontal view with shallow depth of field.",
     "characterId": "aoyama_nanami",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

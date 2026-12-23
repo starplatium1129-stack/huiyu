@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_sfw_b9_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1717,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "marcille_donato_sfw_b9_02",
     "title": "玛露希尔 · 营地木箱旁的香草面包",
@@ -60,7 +60,7 @@
       "inviting textures"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

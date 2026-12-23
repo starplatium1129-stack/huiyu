@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_midgar_night_market_hotdog_bite",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2541,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alexia_midgar_night_market_hotdog_bite",
     "title": "阿蕾克希亚 · 热闹夜市的平民小吃",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She sits on a wooden stool beside a lively cobbled market alley, holding a freshly grilled hot dog in waxed paper with both hands while smiling happily at the glowing stall. Hanging warm paper lanterns, a rustic timber counter with condiments, and rising savory steam frame the scene. A crumpled napkin, a tin coin tray, and damp stone streaks add authentic street texture. Sizzling griddles line the left eaves, while lantern-lit alleys wind into indigo night rightward. Warm amber light contrasts cool night shadows as steam rises in a candid angled shot.",
     "characterId": "alexia_midgar",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

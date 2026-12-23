@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_cafe_cocoa",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19084,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "typhoeus_arknights_cafe_cocoa",
     "characterId": "typhoeus_arknights",
@@ -18,7 +18,7 @@
     "mood": "cozy, gentle, wintry calm",
     "description": "午后的基地生活区阳光咖啡角静谧温暖，窗玻璃凝着细碎霜花。她靠坐在木桌边双手捧起冒着热气的陶瓷热可可杯，侧目望向窗外静静飘落的雪景轻笑。",
     "outfitId": "hearth_cable_knit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

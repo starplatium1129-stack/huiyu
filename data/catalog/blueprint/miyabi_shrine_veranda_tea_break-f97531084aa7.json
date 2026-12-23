@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miyabi_shrine_veranda_tea_break",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1065,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "端正跪坐在神社木质回廊边缘，双手稳稳托住青釉茶碗靠近唇边，目光安静望向铺满青苔与落叶的枯山水庭院。",
     "camera": "竖构图沿木质缘侧纵深斜侧低机位，前景带出高耸木柱与石灯笼",
@@ -53,7 +53,7 @@
       "soft bokeh",
       "peaceful tea break"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "shrine",
       "veranda",

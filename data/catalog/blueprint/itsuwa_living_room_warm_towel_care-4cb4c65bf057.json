@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_living_room_warm_towel_care",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2292,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "itsuwa_living_room_warm_towel_care",
     "characterId": "itsuwa",
@@ -12,7 +12,7 @@
     "title": "五和 · 榻榻米客厅的温热照料",
     "category": "现代日常",
     "description": "温馨的单身公寓榻榻米上，围着围裙的五和跪坐在你身前，双手捧着冒着白气的热毛巾，温柔地为你擦拭脸颊与双手。少女眼波如水，满面通红却透着令人心融的极度贤惠。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "摆放茶壶的温暖日式榻榻米客厅",
     "action": "端正跪坐在暖黄灯光下的榻榻米上，双手轻捧温热陶瓷茶杯微微前倾，神情温婉关怀",
     "timeOfDay": "night",

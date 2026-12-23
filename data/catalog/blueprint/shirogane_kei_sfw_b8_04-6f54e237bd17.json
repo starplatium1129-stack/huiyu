@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1414,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "跪坐在矮桌前核对完花束预算合上家计簿，低头露出满足浅笑",
     "adult": false,
@@ -58,7 +58,7 @@
       "natural light",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "wedding_dress",

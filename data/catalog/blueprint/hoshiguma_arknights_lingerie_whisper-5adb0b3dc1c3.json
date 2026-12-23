@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3144,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "hoshiguma_arknights_lingerie_whisper",
     "characterId": "hoshiguma_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "深夜私人宿所木香微暖，她盘膝坐在低矮木几旁倚靠着漆面厚重的般若巨盾，一手稳稳端起大口粗陶海碗，爽朗侧望摇曳纸灯。",
     "outfitId": "lungmen_silk_robe",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

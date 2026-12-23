@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_wuhwang_hill_spirits",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 21,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "hu_tao_wuhwang_hill_spirits",
     "title": "胡桃 · 无妄坡幽火幻舞",
@@ -63,7 +63,7 @@
     "negativeTokens": [
       "cropped feet"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "official_funeral_director",
     "coverageTags": [
       "iconic"

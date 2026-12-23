@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_ruins_geass_sigil_moonlight",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1307,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "斜坐倚靠钟楼破损石垛，指尖轻绕碎石旁银链，侧眸远眺深夜月光",
     "camera": "竖构图微仰视，强化残破钟楼石垣与高悬满月纵深",
@@ -53,7 +53,7 @@
       "photo background",
       "atmospheric"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "ruins",
       "clock_tower",

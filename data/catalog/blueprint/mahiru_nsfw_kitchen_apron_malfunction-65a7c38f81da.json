@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mahiru_nsfw_kitchen_apron_malfunction",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1482,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mahiru_nsfw_kitchen_apron_malfunction",
     "title": "椎名真昼 · 黄昏厨房的暖汤准备",
@@ -60,7 +60,7 @@
       "peaceful moment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",

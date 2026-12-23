@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "atago_azur_night_peignoir_mirror_gaze",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2718,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "atago_azur_night_peignoir_mirror_gaze",
     "characterId": "atago_azur",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "柔和暖黄的台灯照亮复古木质梳妆台，她安静坐在圆凳上微微侧头，目光落在镜前的玻璃香水瓶与木梳之间，指尖轻理鬓角长发，夜晚卧室流露出松弛私密的温婉气息。",
     "action": "坐在圆凳上微微俯身，目光投向桌面玻璃香水瓶与镜面侧影",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "暖黄台灯映照的复古卧室木质梳妆台前",
     "timeOfDay": "night",
     "lighting": "琥珀色暖黄台灯光线勾勒桌面器物与木纹，背景暗影柔和深邃",

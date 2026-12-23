@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaki_nsfw_dress_fitting_malfunction",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 409,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "微侧身子倚靠在试衣间丝绒圆凳边缘，单手轻扶墙面扶手，偏头望向三面镜中斜影，唇边带着略显困扰却可爱的浅笑。",
     "adult": false,
@@ -59,7 +59,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",

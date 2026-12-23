@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3285,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kafka_swimsuit_allure",
     "characterId": "kafka",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "日落熔金的海崖私人观景露台上，她从容斜倚在圆形藤编遮阳榻上，指尖轻推墨镜架，高脚杯中红酒映出整片橘紫晚霞。",
     "outfitId": "stellaron_spiderweb_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

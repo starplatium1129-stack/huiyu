@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_osmanthus_tree_sacred_vow",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1998,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_sao_osmanthus_tree_sacred_vow",
     "characterId": "alice_sao",
@@ -12,7 +12,7 @@
     "outfitId": "golden_integrity_knight_armor",
     "category": "骑士信仰",
     "description": "阳光洒落的圣殿中庭金木樨树下，她单膝跪坐在飘满金瓣的石台边，双手轻抚古剑剑柄低头默誓。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "古圣堂石砌中庭，高耸的金木樨树随风洒下金色花雨",
     "action": "单膝轻跪于青石台阶前，双手按在抵在地面的金色剑柄上，低头静默",
     "timeOfDay": "day",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc04",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3704,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "轻蹲在满月浅水镜祭坛边缘将银丝花灯贴近水面",
     "adult": false,
@@ -59,7 +59,7 @@
       "wide shot",
       "depth of field"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "All",
     "sceneTags": [
       "standing on water",

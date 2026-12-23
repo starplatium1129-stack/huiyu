@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc307",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 86,
   "createdAt": "2026-11-28T01:52:58.432894400+00:00",
-  "updatedAt": "2026-11-28T01:58:51.732285+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc307",
     "title": "黄昏三幕：放学到月夜",
@@ -23,7 +23,7 @@
     "lighting": "午后斜阳 → 晚霞逆光 → 冷银月光三段渐变",
     "camera": "MOSS 三联画分镜构图",
     "emotion": "温柔递进",
-    "recommendedSize": "1280×768",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "compositionIntent": "triptych",
     "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, triptych, split screen, three panels, navy blazer, yellow bowtie, grey plaid skirt, holding papers in sunlit classroom, windblown hair by sunset rooftop fence, opening glowing grimoire in moonlit library, medium shot",

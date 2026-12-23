@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_duel_summon_burst",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19103,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "dark_magician_girl_duel_summon_burst",
     "characterId": "dark_magician_girl",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_promo_art",
     "description": "深夜摩天楼顶的霓虹决斗场中，悬浮魔法阵闪烁耀眼光辉。她单膝轻点法阵边缘，举起鎏金法杖，侧目凝视空中绽放的星光魔导能量。",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic",
       "story"

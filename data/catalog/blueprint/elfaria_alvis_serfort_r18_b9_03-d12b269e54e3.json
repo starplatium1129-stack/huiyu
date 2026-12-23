@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_r18_b9_03",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1697,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_r18_b9_03",
     "title": "艾尔菲利亚 · 冰晶梳妆台的清晨",
@@ -69,7 +69,7 @@
       "floating hand",
       "disconnected hand"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "kreaStyleHint": "",
     "animaStyleHint": "",

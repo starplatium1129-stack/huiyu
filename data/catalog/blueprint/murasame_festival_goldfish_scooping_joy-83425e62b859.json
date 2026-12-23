@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_festival_goldfish_scooping_joy",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1123,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "蹲在木质水池摊前双手稳握纸网小心追逐红金鱼，眉头微蹙满脸认真执着",
     "camera": "elevated close-environmental framing, glowing crimson lantern light",
@@ -49,7 +49,7 @@
       "shallow depth",
       "festive charm"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "festival",
       "lanterns",

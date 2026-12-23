@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "modernia_cabana_sunset_embrace",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2134,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "modernia_cabana_sunset_embrace",
     "characterId": "modernia",
@@ -12,7 +12,7 @@
     "title": "海边木屋的落日藤椅",
     "category": "私密温存",
     "description": "金黄落日将私人海边木屋染得温柔滚烫，她侧坐在编织藤椅上，双手轻叠膝头，安静望着远处泛着金波的海平面。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "金色落日余晖洒满的私人海边木屋",
     "action": "安静侧坐在海边木屋的编织藤椅内，双手轻叠，视线望向渐渐沉入海面的金色落日",
     "timeOfDay": "sunset",

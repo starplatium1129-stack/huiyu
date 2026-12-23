@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_r18_bedroom_nightfall_fantasy",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 826,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fiona_frost_r18_bedroom_nightfall_fantasy",
     "characterId": "fiona_frost",
@@ -65,7 +65,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",

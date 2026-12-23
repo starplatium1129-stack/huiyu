@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3449,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "viper_nikke_swimsuit_allure",
     "characterId": "viper_nikke",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "水上俱乐部流光溢彩的午夜吧台。毒蛇换上魅惑毒粉蛇纹高叉挂脖细带比基尼，斜倚在池中高脚转椅上。她单手托腮，摇晃着红樱桃鸡尾酒，金发披肩，粉晶般的眸子里闪烁着致命而甜蜜的挑逗光芒，用蜜糖般的声音向你布下无人能逃的夏夜陷阱。",
     "outfitId": "sweet_summer_halter_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

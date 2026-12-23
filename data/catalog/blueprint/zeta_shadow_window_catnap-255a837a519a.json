@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_window_catnap",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2814,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zeta_shadow_window_catnap",
     "characterId": "zeta_shadow",
@@ -12,7 +12,7 @@
     "title": "泽塔 · 窗边的猫式午睡",
     "category": "猫系日常",
     "description": "据点的窗边，午后阳光正好。泽塔抱着靠垫蜷成一团睡着了，耳朵偶尔轻轻抖一下——就算睡着，金豹的警觉也没有完全放下。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "铺着软垫的隐蔽阁楼窗台，午后阳光洒满并可远眺屋顶",
     "action": "抱着软靠垫蜷成一团在阳光下打盹，耳朵微微轻颤，在温热午后微风里安静沉睡。",
     "timeOfDay": "afternoon",

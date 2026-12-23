@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "atago_night_peignoir_enticement",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2158,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "atago_night_peignoir_enticement",
     "characterId": "atago_azur",
@@ -12,7 +12,7 @@
     "title": "爱宕 · 月下窗畔的柔和夜影",
     "category": "私密温存",
     "description": "清冷月色透过落地纱帘洒在松软床榻上，她跪坐在床褥中央微微低垂视线，指尖轻抚折叠整齐的亚麻布角，夜晚卧室安静得仿佛能听见窗外微风拂动纱帘的声响。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "拉着轻薄白纱帘的月光昏暗卧室床榻",
     "action": "跪坐在松软床褥中央，微微侧首低垂视线望向手边的折叠亚麻布与月光",
     "timeOfDay": "night",

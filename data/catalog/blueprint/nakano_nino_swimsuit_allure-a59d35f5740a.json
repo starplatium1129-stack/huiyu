@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3385,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_nino_swimsuit_allure",
     "characterId": "nakano_nino",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "晴朗上午的海滨酒店私人阳台上，她惬意地侧卧在宽大条纹日光浴躺椅上，手里轻晃防晒霜瓶，目光挑眉望向波光粼粼的蔚蓝海面。",
     "outfitId": "berry_crosswrap_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

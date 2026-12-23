@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiki_garan_no_dou_sofa_lap_pillow",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1344,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "侧身蜷卧在复古深棕皮沙发上，头轻靠在柔软抱枕边缘闭目浅眠，一手自然垂搭在沙发扶手边，另一手轻搭身侧",
     "camera": "微低斜侧竖屏抓拍，透过前景茶几边缘虚化捕捉安静侧颜",
@@ -55,7 +55,7 @@
       "high detail",
       "calm atmosphere"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "office",
       "vintage_sofa",

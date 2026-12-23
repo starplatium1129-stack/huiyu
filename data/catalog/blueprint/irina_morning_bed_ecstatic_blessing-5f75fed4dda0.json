@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_morning_bed_ecstatic_blessing",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2225,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "irina_morning_bed_ecstatic_blessing",
     "characterId": "irina_shidou",
@@ -12,7 +12,7 @@
     "title": "紫藤伊莉娜 · 晨光白被单的祈愿微笑",
     "category": "私密温存",
     "description": "阳光洒满的清晨卧室洁白清新，她盘坐在白色荷叶边被单间双手合十祈愿，面带明媚笑意望向窗光。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阳光充沛的洁白清晨卧室",
     "action": "盘坐在柔软白被单间双手合十闭目祈祷片刻，随即展颜微笑着仰首望向灿烂晨曦",
     "timeOfDay": "morning",

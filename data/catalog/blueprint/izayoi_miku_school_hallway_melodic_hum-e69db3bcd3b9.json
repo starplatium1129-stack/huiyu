@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izayoi_miku_school_hallway_melodic_hum",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2756,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "izayoi_miku_school_hallway_melodic_hum",
     "characterId": "izayoi_miku",
@@ -12,7 +12,7 @@
     "title": "诱宵美九 · 学院黄昏长廊的轻哼",
     "category": "Date A Live",
     "description": "放学后的私立凛道女子学院，美九身穿深蓝优雅水手服漫步于空旷木质走廊，指尖划过窗框，轻哼动人旋律。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "古典木质窗格的学院长廊",
     "action": "屈膝靠坐在长廊深处宽阔的木质窗台上，双手稳抱精装乐谱本，偏首闭眼聆听窗外微风",
     "timeOfDay": "黄昏时分",

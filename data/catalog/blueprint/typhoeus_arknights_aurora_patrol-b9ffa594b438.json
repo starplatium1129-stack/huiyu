@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_aurora_patrol",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19088,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "typhoeus_arknights_aurora_patrol",
     "characterId": "typhoeus_arknights",
@@ -18,7 +18,7 @@
     "mood": "梦幻、宁静、凛夜里的微暖",
     "description": "深夜的雪松林被流动的绿紫极光笼罩，她靠坐在覆满厚雪的松树根旁，仰望夜空片刻后微微侧首，嘴角带着温柔轻笑。",
     "outfitId": "sami_winter_parka",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily",
       "scenic"

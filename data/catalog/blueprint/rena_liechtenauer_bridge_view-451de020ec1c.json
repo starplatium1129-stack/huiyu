@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_bridge_view",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2421,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rena_liechtenauer_bridge_view",
     "characterId": "rena_liechtenauer",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "A young woman leans comfortably over the sturdy wooden railing of a small stream bridge in the afternoon, resting her forearms on the sunlit bar while smiling down at the water below. Overhead, soft white clouds drift across bright blue sky. Along the left rises a weathered wooden post near clear shallow ripples carrying a single drifting leaf. Warm sunlight sparkles against cool clear stream water in a peaceful candid vertical photograph with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

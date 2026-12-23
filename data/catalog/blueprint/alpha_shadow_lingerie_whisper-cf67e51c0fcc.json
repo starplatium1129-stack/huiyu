@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3502,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alpha_shadow_lingerie_whisper",
     "characterId": "alpha_shadow",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "隐秘书房里灯火幽微，她优雅地端坐在天鹅绒高背椅上，低头专注翻阅摊开的古老羊皮卷轴，耳廓在烛光下泛着微芒。",
     "outfitId": "shadow_first_halter_robe",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_swimsuit_allure",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3118,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_swimsuit_allure",
     "characterId": "vulpisfoglia_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "地中海午后炙热的崖壁石台上，她斜倚在被太阳晒暖的石灰岩矮墙旁轻啜意式冰浓缩，黑松枝影与碧海悬崖构成松弛优雅又极具意式风情的画面。",
     "outfitId": "siracusa_olive_monokini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

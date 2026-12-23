@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_morning_kitchen_bento",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19121,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_morning_kitchen_bento",
     "characterId": "tamamo_no_mae_fate",
@@ -22,7 +22,7 @@
     "animaStyleHint": "kyotoani_style",
     "description": "晨光清亮、充满味噌汤香气的日式木质厨房里，她俯身倚在料理台前用竹筷将金黄玉子烧小心夹入木便当盒。",
     "outfitId": "devoted_wife_apron",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

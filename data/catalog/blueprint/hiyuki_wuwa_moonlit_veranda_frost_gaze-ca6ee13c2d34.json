@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_moonlit_veranda_frost_gaze",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19155,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hiyuki_wuwa_moonlit_veranda_frost_gaze",
     "characterId": "hiyuki_wuwa",
@@ -22,7 +22,7 @@
     "animaStyleHint": "light_novel_cover",
     "description": "满月悬空的星辉晚宴露台石廊上，细密霜花沿着汉白玉石栏蔓延，她轻倚栏杆侧身凝望银辉浸染的夜色庭院。",
     "outfitId": "frost_silk_evening_dress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "formal"
     ],

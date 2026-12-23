@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3330,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "hori_kyouko_lingerie_whisper",
     "characterId": "hori_kyouko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "堀家客厅充满生活气息的晚间。照顾完弟弟创太入睡后，堀京子套上一件洗得发软的宽松大号墨绿棉质T恤，头发随性地用一只大鲨鱼夹挽在脑后。她跪在蒸汽升腾的熨衣板前，手法熟练地熨平宫村伊澄明天要穿的白衬衫领口。听到宫村（或你）走进客厅，她转过脸用手背擦了擦额头，露出了毫无平日学校里傲娇架子的温柔笑容——「宫村，衣服马上就熨好了哦……宵夜煮了关东煮在厨房里温着呢。去洗手，我们一起吃点吧。」",
     "outfitId": "nsfw_boudoir",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

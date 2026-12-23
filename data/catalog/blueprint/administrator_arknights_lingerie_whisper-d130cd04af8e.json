@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3366,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "administrator_arknights_lingerie_whisper",
     "characterId": "administrator_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "终末地基站的换气系统发出沉稳低鸣。管理员脱下厚重的防辐射制服，换上一件特供的极简碳灰无缝吊带睡裙。她坐在窄小的行军床沿，伸手轻揉眉心，长长的银灰发丝滑落在雪白臂弯间。看到你递来的热咖啡，她清冷的唇角浮现出一抹极淡的温和——「数据演算已经归档……接下来的两小时，允许我们保持绝对的安静。」",
     "outfitId": "silk_nightgown",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_10",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 973,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "单膝蹲坐在浅水捞鱼池边缘，一手轻举装有红色金鱼的透明水袋，另一手捏着湿润的纸网，眉眼弯弯地看向水袋",
     "adult": false,
@@ -53,7 +53,7 @@
       "photo background",
       "joyful mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "goldfish_scooping",

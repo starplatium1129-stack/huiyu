@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc032",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 36,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc032",
     "title": "夜间寝台列车的窗光私语",
@@ -23,7 +23,7 @@
     "lighting": "窗外流动橘黄城灯与包厢壁灯暖光",
     "camera": "包厢床沿斜角近中景",
     "emotion": "悸动沉醉",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, pearl white silk slip dress, straps slipped off arms, top pulled down baring breasts, nipples, silk hem hiked up to waist, no panties, pussy, delicate pearl anklet, barefoot, sitting against wood-paneled train window, knees drawn up and slightly parted, one hand bracing on window ledge, heavy blush, shy breathless look at viewer, sleeper train cabin, navy plush berth, streaked golden city lights blurring past window, warm brass sconce light, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

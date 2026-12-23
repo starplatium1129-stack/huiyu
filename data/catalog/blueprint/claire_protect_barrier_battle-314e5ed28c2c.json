@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_protect_barrier_battle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2487,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "claire_protect_barrier_battle",
     "characterId": "claire_kagenou",
@@ -12,7 +12,7 @@
     "title": "克莱尔 · 庭院草坪的树荫小憩",
     "category": "温情依偎",
     "description": "阳光明媚的男爵庭院草坪树荫下，克莱尔轻抚膝头少年的发梢，嘴角泛着温柔宠溺的红晕。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "树荫斑驳的庄园庭院草坪",
     "action": "安详坐在苍翠大树浓荫下的软毯草地上，轻倚粗糙树干偏头微笑欣赏微风摇曳的花瓣",
     "timeOfDay": "afternoon",

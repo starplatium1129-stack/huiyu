@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc256",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 54,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc256",
     "title": "闭店吧台雨夜留给你的热可可",
@@ -23,7 +23,7 @@
     "lighting": "吧台低垂黄铜吊灯暖光与雨窗冷蓝光",
     "camera": "吧台侧面中景热饮前景构图",
     "emotion": "无声温柔",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, natsume_cafe_uniform, white collared long-sleeve shirt, purple ribbon tie, brown suspender skirt, hair flower, leaning forearms lightly on marble coffee counter, sliding steaming ceramic mug of hot cocoa with latte art toward viewer, quiet fond gaze, faint blush, closed cafe interior, steaming cocoa mug foreground, warm brass pendant lights, rain-streaked glass window with cool blue night street outside, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_outpost_balcony_soda_sunset_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1819,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "anis_outpost_balcony_soda_sunset_breeze",
     "title": "阿尼斯 · 前哨基地露台的傍晚汽水",
@@ -19,7 +19,7 @@
     "lighting": "柔和的金橙色夕阳余晖与基地暖色夜景地灯交织",
     "camera": "竖构图平视略偏仰的黄昏人像取景，以护栏与晚霞天空构建纵向层次，浅景深",
     "mood": "惬意温情",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "slice_of_life",
       "character_featured"

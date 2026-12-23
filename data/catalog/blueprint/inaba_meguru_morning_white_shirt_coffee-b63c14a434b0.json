@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_morning_white_shirt_coffee",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2640,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "inaba_meguru_morning_white_shirt_coffee",
     "characterId": "inaba_meguru",
@@ -12,7 +12,7 @@
     "title": "因幡巡 · 晨光微熹的咖啡时光",
     "category": "私密温存",
     "description": "阳光明媚的早餐吧台旁，她双手捧着热气腾腾的咖啡马克杯靠坐高脚凳，侧首微笑着望向窗外晴空。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光洒满的餐厨角落早餐吧台旁",
     "action": "靠坐在早餐吧台前的木质高脚凳上，双手捧着冒热气的咖啡杯，侧眸望向窗外晨光微风",
     "timeOfDay": "morning",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_living_room_candy_apple_swing",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2268,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nymph_living_room_candy_apple_swing",
     "characterId": "nymph",
@@ -12,7 +12,7 @@
     "title": "妮姆芙 · 客厅沙发的苹果糖晃脚",
     "category": "现代日常",
     "description": "午后明媚的日式客厅沙发上，穿着水手服的妮姆芙双手捧着一颗晶莹红润的苹果糖小口舔着。双脚一晃一晃，小脑袋轻轻靠在你的手臂上，透明的双翼微微舒展，满溢着被宠溺的幸福。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "洒满阳光的日式客厅沙发",
     "action": "坐在低矮沙发边晃动双脚，双手捧着晶莹红润的苹果糖小口品尝，眼神愉悦望向窗外晴空",
     "timeOfDay": "afternoon",

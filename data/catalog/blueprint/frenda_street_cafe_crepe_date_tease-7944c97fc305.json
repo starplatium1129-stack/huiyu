@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_street_cafe_crepe_date_tease",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2305,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frenda_street_cafe_crepe_date_tease",
     "characterId": "frenda_seivelun",
@@ -12,7 +12,7 @@
     "title": "芙兰达 · 街头露天甜品桌的奶油可丽饼",
     "category": "假日出行",
     "description": "阳光明媚的午后，白色大遮阳伞覆盖着街边露天甜品桌。她坐在藤编小椅上，双手捧着沾满奶油的草莓可丽饼，带着羞怯笑意低头端详。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "sunny outdoor pedestrian cafe under large white umbrella",
     "action": "坐在遮阳伞下露天甜品桌前，捧着沾满奶油的草莓可丽饼害羞低头",
     "timeOfDay": "afternoon",

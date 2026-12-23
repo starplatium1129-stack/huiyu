@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_moon_garden",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 159,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "illyasviel_moon_garden",
     "title": "伊莉雅丝菲尔 · 月夜雪庭堆雪兔",
@@ -64,7 +64,7 @@
       "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "purple_hooded_cloak",
     "nsfwTokens": [],
     "nsfwProse": "",

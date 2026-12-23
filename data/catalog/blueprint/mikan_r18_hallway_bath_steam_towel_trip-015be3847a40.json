@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikan_r18_hallway_bath_steam_towel_trip",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1779,
   "createdAt": "2026-10-21T15:20:00.000000000+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mikan_r18_hallway_bath_steam_towel_trip",
     "title": "结城美柑 · 浴后走廊的暖光小憩",
@@ -18,7 +18,7 @@
     "location": "夜晚铺着光滑实木地板的日式二楼走廊转角，暖灯柔和",
     "mood": "羞愤慌乱",
     "timeOfDay": "夜晚",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "hallway",
       "wooden_floor",

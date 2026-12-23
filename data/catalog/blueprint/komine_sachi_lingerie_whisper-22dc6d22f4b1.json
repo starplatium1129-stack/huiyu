@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komine_sachi_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3298,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "komine_sachi_lingerie_whisper",
     "characterId": "komine_sachi",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "清晨宽大的窗台边，微风轻拂洁白窗纱，她端坐在整洁床沿上，双手平静交叠在身侧软毯边缘，微偏头望向窗外初曦。",
     "outfitId": "white_silk_camisole",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

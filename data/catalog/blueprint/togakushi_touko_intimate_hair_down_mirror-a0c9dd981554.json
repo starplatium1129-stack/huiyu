@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_intimate_hair_down_mirror",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2007,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "characterId": "togakushi_touko",
     "outfitId": "quiet_silk_robe",
@@ -12,7 +12,7 @@
     "title": "户隐憧子 · 梳妆镜前的晚间轻梳",
     "category": "私密温存",
     "description": "深夜卧室内，憧子独自坐在梳妆镜前，纤手轻轻取下最后一根发簪。如丝缎般的浓密长发如瀑般披散在微敞的雪白丝绸睡袍上，衬得肌肤如雪。她侧倚梳妆台，修长指尖穿过柔顺的发丝，眼波含情地注视着镜中倒映的自己，唇角微扬，流露出毫无保留的妩媚与温柔。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "夜晚柔光映照的私密卧室木质梳妆台",
     "action": "侧倚坐在梳妆圆凳上，纤细指尖穿过柔顺发丝，安静注视镜中微暖的灯光与倒影",
     "timeOfDay": "night",

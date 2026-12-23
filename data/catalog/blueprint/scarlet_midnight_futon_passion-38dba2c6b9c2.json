@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_midnight_futon_passion",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2141,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "scarlet_midnight_futon_passion",
     "characterId": "scarlet_nikke",
@@ -12,7 +12,7 @@
     "title": "红莲 · 月照和室薄褥间的静夜私语",
     "category": "私密温存",
     "description": "清幽的月夜和室之中，她安静地侧卧在散发淡草香的榻榻米被褥上，一手轻搭在折叠软被边缘，偏头望向木格障子门上摇曳的月影。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "泛着清冷月光的私密传统和室榻榻米卧室",
     "action": "安静侧卧在微皱的榻榻米布褥上，单手轻触身旁叠起的软被边缘，静静凝望障子纸门外摇曳的竹影月光。",
     "timeOfDay": "night",

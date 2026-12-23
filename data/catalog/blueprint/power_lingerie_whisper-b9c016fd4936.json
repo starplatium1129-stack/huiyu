@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3421,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "power_lingerie_whisper",
     "characterId": "power",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "早川家狭小的榻榻米卧室，地板上散落着漫画书、可乐空罐与猫粮碗。毫无防备地大字型躺在被褥上，红角在乱糟糟的金发里高高翘起，怀里搂着喵子，一边打哈欠一边得意洋洋地冲你咧嘴大笑。 她微微抬眸轻语——“哇哈哈哈哈！本大爷无论穿什么都是世界上最华丽最伟大的！人类，快去给本大爷拿肉来！”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_bed_late",
-  "revision": 18,
+  "revision": 19,
   "sortOrder": 634,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "斜靠在松软床头靠枕间，双手轻抱软枕，头顶微光映亮微卷发梢，目光柔和望向窗外夜色",
     "adult": false,
@@ -63,7 +63,7 @@
       "realistic texture",
       "quiet mood"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",

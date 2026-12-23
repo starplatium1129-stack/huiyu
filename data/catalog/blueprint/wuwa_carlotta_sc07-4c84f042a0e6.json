@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc07",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3207,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "坐于白纱落地窗畔的床沿，单手轻扶膝头侧目望向晨光花园",
     "adult": false,
@@ -62,7 +62,7 @@
       "peaceful waking",
       "wood grain"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "sitting on bed",

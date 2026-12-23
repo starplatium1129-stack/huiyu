@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cecilia_riverbank_evening_walk",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 843,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "她安静坐在临水低矮石砌护栏旁，双手轻轻捧住搁在膝侧的一顶编织草帽边缘，微微转头望向晚风吹皱的金色河面与远处石桥。",
     "adult": false,
@@ -56,7 +56,7 @@
       "natural grain",
       "peaceful twilight"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "riverbank",
       "golden_hour",

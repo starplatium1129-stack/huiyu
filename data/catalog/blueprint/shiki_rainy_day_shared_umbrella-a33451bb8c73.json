@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiki_rainy_day_shared_umbrella",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1345,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "安静坐在古巷屋檐下的矮木凳上，单手稳扶斜倚身侧的黑伞木柄，仰头看着伞沿滴落的雨水",
     "camera": "横向宽幅平视构图，人物居左呼应右侧幽深湿润石板巷与雨滴层次，浅景深虚化",
@@ -58,7 +58,7 @@
       "photo background",
       "natural lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "rain",
       "rainy_street",

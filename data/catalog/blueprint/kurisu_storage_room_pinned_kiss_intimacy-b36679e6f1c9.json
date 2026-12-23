@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_storage_room_pinned_kiss_intimacy",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2325,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurisu_storage_room_pinned_kiss_intimacy",
     "characterId": "makise_kurisu",
@@ -12,7 +12,7 @@
     "title": "牧濑红莉栖 · 器材储藏室的深夜检索",
     "category": "私密温存",
     "description": "狭窄的元器件储物间内，呼吸交叠得毫无缝隙。红莉栖被抵在木质货架旁，双手下意识攥紧对方的衣角，半咬着下唇承受着滚烫的吻，眼角泛起失控的水汽。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "木质货架林立的安静深夜器材储藏室",
     "action": "斜倚在狭窄安静的木质零件货架旁，双手稳稳托住贴有标签的元件收纳盒，微垂眼帘专注核对内部精密零件。",
     "timeOfDay": "night",

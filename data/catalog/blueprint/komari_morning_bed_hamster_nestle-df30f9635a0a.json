@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_morning_bed_hamster_nestle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2285,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "komari_morning_bed_hamster_nestle",
     "characterId": "komari_chika",
@@ -12,7 +12,7 @@
     "title": "小鞠知花 · 晨光软被的慵懒小憩",
     "category": "私密温存",
     "description": "早晨的阳光穿透窗纱洒在白被单上。像只小仓鼠一样整个人蜷缩在你怀里的知花，小脸贴着你的锁骨，双手死死攥着你的衣襟，嘴角挂着安心甜笑，发出软绵绵的梦呓。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "晨光轻洒的温馨卧室柔软白被床榻",
     "action": "蜷缩侧卧在蓬松温软的白色羽绒被窝中，双手轻抱软绵绵的方形靠枕贴近颊侧，睡眼惺忪望向窗帘缝隙洒入的微光。",
     "timeOfDay": "morning",

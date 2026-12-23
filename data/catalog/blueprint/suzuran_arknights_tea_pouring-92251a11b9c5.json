@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_tea_pouring",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 640,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "端正跪坐在廊下草编坐垫上，双手稳稳捧起一只温热的青瓷茶碗放在漆木矮几前，微微低头专注看着茶面轻轻飘散的热气。",
     "camera": "竖屏略高斜侧抓拍，将茶席、跪坐身影与庭院青苔石径收入同一画面，浅景深。",
@@ -52,7 +52,7 @@
       "natural green",
       "still warmth"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "veranda",
       "tea",

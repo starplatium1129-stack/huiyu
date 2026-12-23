@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yakishio_lemon_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3471,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yakishio_lemon_lingerie_whisper",
     "characterId": "yakishio_lemon",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜熄灯后的学校田径场看台木阶上，她轻松坐着端起柠檬水瓶，目光望向微光延伸的塑胶跑道。",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

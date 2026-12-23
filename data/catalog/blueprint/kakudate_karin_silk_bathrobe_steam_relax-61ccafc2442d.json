@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_silk_bathrobe_steam_relax",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2659,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kakudate_karin_silk_bathrobe_steam_relax",
     "characterId": "kakudate_karin",
@@ -12,7 +12,7 @@
     "title": "角楯花凛 · 雾气缭绕的套房休憩角落",
     "category": "私密温存",
     "description": "浴室旁微暖湿润的套房休息区，玻璃门后水雾未散，她坐在低矮的软包梳妆凳上微微后靠，目光安静落在手边温水杯上。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "套房浴室旁的私密休憩角落与梳妆台前",
     "action": "侧坐在软包梳妆凳上，一手放松搭在台面边缘，低头轻抿身旁温水玻璃杯里的水汽",
     "timeOfDay": "night",

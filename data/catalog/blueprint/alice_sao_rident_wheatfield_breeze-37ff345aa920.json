@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_rident_wheatfield_breeze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2000,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alice_sao_rident_wheatfield_breeze",
     "characterId": "alice_sao",
@@ -12,7 +12,7 @@
     "outfitId": "rident_village_apron_dress",
     "category": "故土回忆",
     "description": "故乡卢利特村广袤无垠的秋日金黄麦田里，爱丽丝身穿天蓝亚麻朴素便裙配白围裙，麦穗在风中起伏如波浪，少女轻抚麦浪回望，眼神清澈而温柔。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "夕阳金光铺满的辽阔乡村金黄麦田小径旁",
     "action": "坐在麦田边矮木栅栏旁的青草土埂上，一手轻撑身旁草地，另一手轻抚随风起伏的金色麦穗，侧头回望眼神清澈温柔",
     "timeOfDay": "dusk",

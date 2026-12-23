@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_swimsuit_lagoon",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19089,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "typhoeus_arknights_swimsuit_lagoon",
     "characterId": "typhoeus_arknights",
@@ -18,7 +18,7 @@
     "mood": "refreshing, serene, sunlit summer",
     "description": "午后的塔卫二地热暖水生态池蒸腾着轻薄水汽，池水清澈见底。她坐在温润的浅池石沿边轻晃双足，低头注视脚边荡开的圈圈涟漪轻声微笑。",
     "outfitId": "frost_berry_swimsuit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "swimsuit"
     ],

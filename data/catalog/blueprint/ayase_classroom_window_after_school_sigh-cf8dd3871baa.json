@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_classroom_window_after_school_sigh",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2784,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "ayase_classroom_window_after_school_sigh",
     "characterId": "ayase_aragaki",
@@ -12,7 +12,7 @@
     "title": "新垣绫濑 · 放学后窗边的黄昏微叹",
     "category": "Oreimo",
     "description": "放学后的千叶私立中学教室，夕阳金光穿过落地窗，绫濑静立在窗边，修长的指尖轻挽耳畔黑发，为某人的秘密行径轻轻叹息却满含关切。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "黄昏无人私立学校教室明亮窗前",
     "action": "轻坐在临窗课桌边缘，一手轻扶窗台木框，另一手轻挽耳边发丝，微蹙双眉望着窗外夕阳操场",
     "timeOfDay": "黄昏傍晚",

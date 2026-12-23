@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_station",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2406,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_station",
     "characterId": "bazett_fraga_mcremitz",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Leaning comfortably back against a painted steel platform column, she holds a paper train ticket carefully between her fingertips. Her head tilts downward in quiet concentration as she double-checks the printed route details. Overhead, ribbed steel canopy beams catch soft afternoon daylight above the open tracks. To her left appear a softly blurred station board and green wooden bench above yellow tactile paving along the bottom. Warm slanted afternoon rays contrast with cool shaded steel in a crisp vertical composition with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

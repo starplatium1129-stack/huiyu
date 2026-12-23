@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_r18_veranda_rain",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 574,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "独坐于微凉回廊木栏边，一手稳稳托着小巧墨碟靠在膝侧，另一手轻抚木柱边缘听雨，神情恬静凝望檐外斜落雨丝",
     "adult": false,
@@ -57,7 +57,7 @@
       "solo",
       "portrait"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "veranda",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_sunny_park_meowy_cuddle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1994,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "power_sunny_park_meowy_cuddle",
     "characterId": "power",
@@ -12,7 +12,7 @@
     "outfitId": "streetwear_denim_jacket",
     "category": "日常闲暇",
     "description": "阳光温暖的公园草坪花丛间，她仰面惬意地躺在软草上，怀里搂着熟睡的小猫，安然闭眼小憩。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光明媚的公园草坪，白雏菊与蒲公英散落其间",
     "action": "仰躺在盛开小花的草坪上，双臂轻轻环抱着蜷缩熟睡的猫咪，安详闭眼",
     "timeOfDay": "day",

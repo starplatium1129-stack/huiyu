@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "talulah_fireside_snowfield_cabin_coffee",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1932,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "talulah_fireside_snowfield_cabin_coffee",
     "characterId": "talulah_arknights",
@@ -18,7 +18,7 @@
     "timeOfDay": "夜晚",
     "camera": "Cozy fireside eye-level framing from across the hearth rug, balancing crackling flames left with her silhouette right.",
     "outfitId": "casual_warm_sweater",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "cabin",
       "fireplace",

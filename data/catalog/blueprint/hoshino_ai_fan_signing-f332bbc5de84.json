@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_fan_signing",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 953,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在握手会桌席前微倾身子，双手轻伸握拢身旁访客递出的手掌，绽放明亮耀眼微笑",
     "camera": "横向宽幅活动纪实构图，明亮暖白舞台灯光与冷蓝场馆顶光交融，远景隔离带柔焦虚化",
@@ -52,7 +52,7 @@
       "photo background",
       "creamy bokeh"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "handshake_event",
       "idol",

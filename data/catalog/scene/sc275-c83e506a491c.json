@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc275",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 58,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc275",
     "title": "咖啡馆木架前捧住的微光",
@@ -23,7 +23,7 @@
     "lighting": "橱窗夕阳余晖与架顶暖黄射灯",
     "camera": "木架前略倾斜半身中景",
     "emotion": "温柔认真",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, natsume_cafe_uniform, white collared shirt, purple ribbon, brown suspender skirt, hair flower, standing before wooden cup shelves, holding folded kraft pastry bag and porcelain cup gently in both hands, offering toward viewer, warm genuine smile, slight blush, cafe wooden shelves lined with coffee tins and cups, golden late-afternoon sunlight mixing with warm shelf lights, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

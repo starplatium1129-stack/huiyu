@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_hoori_town_summer_sundress_stroll",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1121,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "上午阳光明媚，她坐在低矮石阶边缘，双手轻撑身旁石面微微回首，目光带着好奇望向街角远处",
     "camera": "竖构图自然平视侧拍，树荫冷色与阳光暖石交融，浅景深虚化老街，电影景深",
@@ -54,7 +54,7 @@
       "photo background",
       "vertical composition"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "hot_spring_town",
       "cobblestone_street",

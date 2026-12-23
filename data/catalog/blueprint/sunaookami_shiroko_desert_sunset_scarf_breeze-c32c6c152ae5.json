@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_desert_sunset_scarf_breeze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2677,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sunaookami_shiroko_desert_sunset_scarf_breeze",
     "characterId": "sunaookami_shiroko",
@@ -12,7 +12,7 @@
     "title": "砂狼白子 · 阿拜多斯黄昏的天台暮风",
     "category": "都市风景",
     "description": "夕阳沉入广袤阿拜多斯沙海的壮美时刻，金色晚霞染红了废弃校舍的屋顶。白子身穿制服站在风中，青色围巾随强劲的暮风烈烈飞舞。微风撩起银白短发，狼耳敏锐地辨别着远方的风声。她单手按住被风吹拂的制服裙摆，转头注视着身旁的老师，眼神如荒漠泉水般澄澈见底。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "荒废沙漠学园高处天台边缘，远方是连绵不绝的夕阳沙丘",
     "action": "坐在天台边缘矮墙上迎着温暖暮风，一手轻撑混凝土台面，侧望远方绵延的金色沙丘，眼神澄澈安静",
     "timeOfDay": "sunset",

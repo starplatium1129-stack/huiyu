@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yami_boyfriend_shirt_stoic_blush",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1771,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yami_boyfriend_shirt_stoic_blush",
     "title": "金色暗影 · 晨光窗台的静默与微红",
@@ -18,7 +18,7 @@
     "location": "洒满温暖晨曦的起居室木质凸窗台",
     "mood": "清冷娇羞",
     "timeOfDay": "早晨",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "living_room",
       "window_sill",

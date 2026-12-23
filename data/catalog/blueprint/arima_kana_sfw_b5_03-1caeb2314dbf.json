@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_03",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 970,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "安静坐在会议长桌旁的办公椅上微微低头，一手食指轻抵下巴陷入思索，另一手轻搭翻开剧本边缘，目光专注扫过台词行间。",
     "adult": false,
@@ -53,7 +53,7 @@
       "daytime rehearsal vibe",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "meeting_room",

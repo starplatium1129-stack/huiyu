@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_camisole_night_moonlight_stretch",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2703,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "scarlet_nikke_camisole_night_moonlight_stretch",
     "characterId": "scarlet_nikke",
@@ -12,7 +12,7 @@
     "title": "红莲 · 旅栈月窗旁的深夜舒展",
     "category": "私密温存",
     "description": "宁静的传统木造旅栈内，她侧坐在靠窗的榻榻米边缘，单手轻轻撑在微凉的草席上舒展肩背，偏头安静眺望滑开木窗外的夜庭月色。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "传统木造旅栈房间，半开的推拉木窗外是沐浴月光的宁静庭院",
     "action": "侧坐在榻榻米边缘轻轻舒展手臂，一手撑于草席稳住重心，侧头望向半开木窗外的月夜庭院。",
     "timeOfDay": "night",

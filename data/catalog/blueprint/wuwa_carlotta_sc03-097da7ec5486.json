@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc03",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3203,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "action": "坐于靶场皮质长椅上低头细致擦拭并检视晶簇燧发枪枪膛",
     "adult": false,
@@ -61,7 +61,7 @@
       "calm mastery",
       "crisp details"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",

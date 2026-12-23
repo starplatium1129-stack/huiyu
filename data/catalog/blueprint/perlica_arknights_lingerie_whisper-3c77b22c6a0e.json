@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3240,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "perlica_arknights_lingerie_whisper",
     "characterId": "perlica_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "深空跳跃静默期的终末地指挥舱内，淡蓝色行星全息云在空气中缓缓旋转，她斜倚着指挥台侧过身，单手摘下通讯耳机垂眸凝视全息航线。",
     "outfitId": "slate_nanomesh_bustier",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

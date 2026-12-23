@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_daily_stationery_test",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2011,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_daily_stationery_test",
     "title": "英梨梨 · 这支笔的线更细",
@@ -44,7 +44,7 @@
     "promptProse": "She sits perched forward on a round wooden stool before the stationery counter, holding a slim black fineliner pen steadily while drawing delicate lines across test paper with focused eyes. High overhead inside the tidy shop, clean warm track lights brighten pale ceiling beams lining crisp rows of shelves. Along the middle left side, a tall vertical rack holds vibrant organized marker trays shimmering with pastel caps. Lower down near the left edge, the curled white paper test pad sits over smooth light oak wood streaked with fresh ink tests. Warm honey retail light balances cool crisp plastic shelf reflections in a slightly elevated vertical candid perspective with soft shallow depth of field.",
     "animaCaption": "She leans slightly forward on a wooden shop stool, carefully testing a fine black ink pen across a white scratch pad while looking down to compare line widths. Overhead, bright warm track lighting illuminates the clean stationery ceiling. To the left, colorful shelves of stacked markers rise above the oak testing counter lined with ink-marked paper below. Bright warm retail lighting keeps shadows crisp and inviting in a vertical candid angle with shallow depth of field. Neat rows of pastel supplies soften behind her, capturing the quiet joy of a small creative errand.",
     "camera": "微高俯角三分之二侧面竖屏构图，展现满架色彩斑斓的文具。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "lighting": "店铺暖白射灯聚焦在试写纸面与透明笔筒上，金属笔夹闪烁清亮高光",
     "location": "文具店木质试笔台前",
     "characterId": "sawamura_spencer_eriri",

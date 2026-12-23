@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_kitchen_clumsy_vegetable_cutting",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2263,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroneko_kitchen_clumsy_vegetable_cutting",
     "characterId": "kuroneko",
@@ -12,7 +12,7 @@
     "title": "五更琉璃 · 晨光厨房里的味噌汤",
     "category": "现代日常",
     "description": "清晨整洁的家庭厨房中，她靠在料理台旁低头用木勺舀起热腾腾的味噌汤轻吹散热，晨光穿过百叶窗洒在木质台面上。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光洒落的现代家庭厨房料理台旁",
     "action": "微倚灶台边缘低头轻吹木勺中的热汤，眼神专注看着冒着热气的锅面。",
     "timeOfDay": "morning",

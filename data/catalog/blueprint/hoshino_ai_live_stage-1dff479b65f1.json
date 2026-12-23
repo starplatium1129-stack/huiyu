@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_live_stage",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 948,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "弓步前倾驰骋于广阔舞台中央，单手握紧无线麦克风手柄高歌，另一手向斜上方远方星海挥动致意",
     "camera": "横向宽幅舞台广角构图，暖粉金追光与冷蓝荧光海强烈对撞，后台光束柔焦虚化",
@@ -53,7 +53,7 @@
       "photo background",
       "stage bokeh"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "concert",
       "stage",

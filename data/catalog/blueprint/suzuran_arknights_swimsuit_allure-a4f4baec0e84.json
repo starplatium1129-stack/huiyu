@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_swimsuit_allure",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 3247,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "suzuran_arknights_swimsuit_allure",
     "characterId": "suzuran_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "上午清朗阳光下的金色退潮沙滩，她蹲在清亮小水洼旁，九条蓬松狐尾拢在身后避开海水，双手小心翼翼地捧起一枚泛着彩光的螺旋贝壳低头端详。",
     "outfitId": "daisy_cream_ruffled_swimdress",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

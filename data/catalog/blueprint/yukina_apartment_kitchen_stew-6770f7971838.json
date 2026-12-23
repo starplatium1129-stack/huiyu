@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukina_apartment_kitchen_stew",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2190,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yukina_apartment_kitchen_stew",
     "characterId": "himeragi_yukina",
@@ -12,7 +12,7 @@
     "title": "姬柊雪菜 · 公寓厨房的细致熬汤",
     "category": "日常约会",
     "description": "傍晚暖光照亮温馨公寓厨房，她微微俯身在冒热气的炖锅前，用木勺舀起热汤轻吹试味。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "暖光温馨的公寓厨房料理台",
     "action": "微微俯身料理台前用木勺从炖锅舀汤轻吹试味",
     "timeOfDay": "傍晚晚餐时分",

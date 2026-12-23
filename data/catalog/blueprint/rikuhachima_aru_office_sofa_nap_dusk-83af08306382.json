@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_office_sofa_nap_dusk",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2665,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rikuhachima_aru_office_sofa_nap_dusk",
     "characterId": "rikuhachima_aru",
@@ -12,7 +12,7 @@
     "title": "陆八魔阿露 · 事务所沙发的黄昏浅眠",
     "category": "办公日常",
     "description": "金红色黄昏斜照的事务所里，她无防备地斜倚在复古皮质沙发上陷入浅眠，嘴角带着一丝安稳的笑意。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "晚霞满窗的复古风事务所皮质沙发角落",
     "action": "斜靠在柔软宽大的复古沙发扶手边闭眼浅眠，双手放松搭在抱枕边缘，唇角微微上扬",
     "timeOfDay": "sunset",

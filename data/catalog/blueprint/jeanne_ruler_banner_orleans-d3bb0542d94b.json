@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_ruler_banner_orleans",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 231,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "jeanne_ruler_banner_orleans",
     "title": "圣女贞德 · 奥尔良山岗的圣旗展开",
@@ -59,7 +59,7 @@
       "dynamic motion"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",

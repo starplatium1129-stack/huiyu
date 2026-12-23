@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_q_ruins_patrol",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1024,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "action": "坐在平滑海边礁石上，低头看着脚边被太阳照得透亮的浪花",
     "camera": "低角度四分之三宽幅构图，前景浪花与远方海平线呼应",
@@ -51,7 +51,7 @@
       "photo background",
       "summer atmosphere"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "beach",
       "ocean",

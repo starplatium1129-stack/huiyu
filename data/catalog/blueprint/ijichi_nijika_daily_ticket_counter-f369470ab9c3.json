@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_daily_ticket_counter",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2003,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "ijichi_nijika_daily_ticket_counter",
     "title": "伊地知虹夏 · STARRY开场前整理零钱",
@@ -46,7 +46,7 @@
     "promptProse": "Seated on a tall stool and leaning over a cluttered underground livehouse ticket counter, she sorts yen coins into a metal cash tray while looking down at bundled paper tickets. A stamp pad, red rubber stamp, and guest-list clipboard rest on the scuffed counter in the foreground. Flyer stacks, rubber bands, and a plastic crate tuck beneath the counter near her feet. A sticker-covered black door leads to the stage hallway to the left, while concrete entrance stairs descend beneath neon signs on the right. Warm amber desk lamps illuminate the counter against cool basement shadows as faint dust drifts upward, captured in a slightly elevated three-quarter candid wide shot.",
     "animaCaption": "She sits on a tall stool leaning over a livehouse ticket counter, sorting coins into a metal tray while looking down at paper tickets. A stamp pad, rubber stamp, and guest-list clipboard rest on the counter ahead. Flyer stacks, rubber bands, and a plastic crate sit near her feet under the desk. A sticker-covered door leads to the stage hallway to the left, while concrete entrance stairs descend on the right. Warm amber lamps light the desk against cool basement shadows in a slightly elevated wide candid shot.",
     "camera": "微俯三分之二广角斜拍，前台海报墙增加生活感",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "柜台暖黄吊灯照亮桌面零钱与纸票，与昏暗阶梯入口形成对比",
     "location": "贴满演出海报的STARRY入口售票柜台",
     "characterId": "ijichi_nijika",

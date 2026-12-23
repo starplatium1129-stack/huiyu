@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_rain_note",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2506,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "arihara_nanami_after_rain_note",
     "characterId": "arihara_nanami",
@@ -54,7 +54,7 @@
       "vertical composition"
     ],
     "animaCaption": "Seated gently at a cozy wooden dining table on a rainy night, she leans forward with relaxed grace. Her fingertips lightly touch the edge of a neat paper note while her quiet gaze drifts toward rain droplets on the balcony door. Above hangs a warm shaded pendant lamp casting gentle light across rain-streaked dark glass. Oak cabinetry softens the left, a ceramic mug sits right, and smooth golden tabletop grounds the lower foreground. Amber indoor warmth offsets cool stormy blue window reflections under shallow depth of field.",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

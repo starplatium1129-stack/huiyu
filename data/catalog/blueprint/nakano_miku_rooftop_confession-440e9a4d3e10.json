@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_rooftop_confession",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1845,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "nakano_miku_rooftop_confession",
     "characterId": "nakano_miku",
@@ -64,7 +64,7 @@
     ],
     "promptProse": "She leans shyly back against the sun-warmed chain-link fence of an empty school rooftop, touching the cord of her headphones lightly with one fingertip while gazing sideways across the glowing evening townscape. A concrete ledge beside her holds a small canvas school bag, a closed paperback history book, and a chilled carton of matcha milk. Faint rain stains, stray dried leaves trapped against the fence base, and weathered chalk scuffs texture the wide concrete terrace. The towering diamond-mesh fence angles along the left edge, a pale concrete stairwell housing stands to the right, and layered crimson-gold sunset clouds stretch above distant city rooftops in the background. Warm apricot rim light glows vividly against cool indigo rooftop shadows as gentle dusk wind lifts dust across a diagonal side-angle wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "iconic"
     ],

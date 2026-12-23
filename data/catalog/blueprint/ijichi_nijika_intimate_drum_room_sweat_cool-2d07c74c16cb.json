@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_intimate_drum_room_sweat_cool",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2025,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "characterId": "ijichi_nijika",
     "outfitId": "rehearsal_sport",
@@ -12,7 +12,7 @@
     "title": "伊地知虹夏 · 练习室闷热后的冰饮降温",
     "category": "私密温存",
     "description": "隔音练习室里闷热的鼓组排练刚结束，她坐在鼓凳上长舒一口气，把冰镇红茶罐轻贴在微热脖颈旁闭目微笑。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "闷热的隔音架子鼓排练室",
     "action": "坐在鼓凳上长舒一口气，手掌托稳冰镇红茶罐轻贴微热的颈侧闭目微笑",
     "timeOfDay": "night",

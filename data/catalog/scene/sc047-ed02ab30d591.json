@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc047",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 72,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc047",
     "title": "安全屋暗室审讯椅的反客为主",
@@ -23,7 +23,7 @@
     "lighting": "单一金属台灯强聚光与四周浓黑暗部",
     "camera": "低机位主观仰视七分身",
     "emotion": "强势沉溺",
-    "recommendedSize": "1024×1536",
+    "recommendedSize": "1152×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, unbuttoned charcoal tailored waistcoat and wine-red silk shirt pushed wide open off shoulders, bare breasts, nipples, loosened dark necktie dangling between breasts, black pencil skirt hiked up to waist, no panties, pussy, black garter belt, black thighhighs, straddling wooden chair facing viewer, leaning forward gripping chair backrest, flushed cheeks, dominant sensual half-smile, golden eyes locked onto viewer, dark concrete safehouse room, single bare metal desk lamp casting stark warm spotlight, deep chiaroscuro shadows, pov, from below, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",

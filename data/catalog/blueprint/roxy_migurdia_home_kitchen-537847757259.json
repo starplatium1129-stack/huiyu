@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_home_kitchen",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 458,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "屈膝半跪在厨房台面旁的木质踏脚凳上，一手轻扶橱柜下沿稳住重心，一手小心伸向高处隔板上的玻璃调料罐。",
     "camera": "略低斜侧广角构图，自然呈现高处隔板、台面食材与居家空间感。",
@@ -55,7 +55,7 @@
       "depth of field",
       "cozy interior"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "kitchen",
       "cabinets",

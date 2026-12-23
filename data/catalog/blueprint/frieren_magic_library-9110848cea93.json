@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_magic_library",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 106,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frieren_magic_library",
     "title": "芙莉莲 · 魔法书研究",
@@ -63,7 +63,7 @@
       "vertical composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "sfw_archive_travel_robe",
     "animaCaption": "She sits cross-legged on a wide stone study plinth, holding a thick open grimoire across her lap while tracing softly glowing cyan runes with one fingertip. Overhead, soaring timber arches cradle gently floating light orbs amidst shimmering dust. Tall mahogany bookshelves line the left side above stacked antique scrolls and a quiet brass astrolabe, grounded by sunlit stone below. Cool arcane blue glow balances warm golden library light in a calm vertical portrait with shallow depth of field.",
     "mossCharacterBox": [

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_package_run",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 629,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "微俯身沿着宽阔步道疾步前冲，双臂稳稳抱紧系绳牛皮纸包裹盒，目光警觉灵动望向前方路况",
     "camera": "横向宽幅动感构图，正午暖金阳光与高架阴影蓝调对撞，街景建筑柔焦虚化",
@@ -54,7 +54,7 @@
       "photo background",
       "motion feel"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "running",
       "package",

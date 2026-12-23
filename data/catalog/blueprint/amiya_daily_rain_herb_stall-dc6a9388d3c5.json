@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_rain_herb_stall",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1998,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amiya_daily_rain_herb_stall",
     "title": "阿米娅 · 雨棚下的薄荷香",
@@ -42,7 +42,7 @@
     "promptProse": "She crouches beside a low wooden herb crate beneath a sagging canvas market awning, looking down softly at a small freshly tied bundle of green mint sprigs held near her face. Clay pots packed with rosemary, thyme, and damp dark soil sit in tidy rows along slatted timber shelves. Everyday market clutter includes damp twine rolls, wooden chalk price markers, and scattered water droplets pooling near her feet on the slick cobblestones. To the left, rain streaks downward off the scalloped tarp edge into shallow street puddles; to the right, shaded timber stalls and glowing amber lanterns stretch deeper down the bustling alley. Cool diffused rainlight contrasts with warm stall lamps as breeze nudges the hanging herb bundles, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "animaCaption": "She crouches beside a wooden herb crate under a canvas awning, looking down at a fresh bundle of green mint sprigs. Clay pots of rosemary and thyme line slatted timber shelves nearby. Damp twine, chalk price markers, and small puddles clutter the cobblestones near her feet. Rain streaks off the awning edge on the left, while lantern-lit stalls stretch down the alley on the right. Cool rainlight contrasts with warm stall lamps as breeze sways hanging herbs, captured in an elevated wide shot.",
     "camera": "略高角度四分之三宽幅构图，突出湿润石板与翠绿香草，宽画幅",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "阴雨天柔和漫射自然光穿透浅色帆布棚，与摊位内悬挂的暖色小灯交融",
     "location": "挂着帆布雨棚的街市香草摊",
     "characterId": "amiya",

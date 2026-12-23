@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_backstage",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 952,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "坐在软垫转椅上微侧身面向发光梳妆镜，一手轻抚梳妆台边的小巧刷具，唇角绽放明亮自信笑意望向镜中星光倒影。",
     "camera": "glamorous diagonal dressing-room view surrounded by warm glowing vanity bulbs",
@@ -48,7 +48,7 @@
       "intimate backstage",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "dressing_room",
       "mirror",

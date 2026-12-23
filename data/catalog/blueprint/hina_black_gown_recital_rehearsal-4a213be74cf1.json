@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hina_black_gown_recital_rehearsal",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 945,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "characterId": "sorasaki_hina",
     "outfitId": "evening_dress",
@@ -48,7 +48,7 @@
     ],
     "camera": "略微抬高的侧后方三分之四角度，广角自然抓拍，浅景深",
     "lighting": "暖黄聚光灯斜照钢琴漆面，空旷座席隐入深蓝暗影",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [

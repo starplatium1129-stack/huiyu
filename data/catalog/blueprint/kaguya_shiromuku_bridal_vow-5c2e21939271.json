@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaguya_shiromuku_bridal_vow",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1399,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "端正跪坐在光滑草席上，双手轻轻合拢素白折扇，微垂眼帘倾听殿前静风",
     "adult": false,
@@ -55,7 +55,7 @@
       "sacred calm",
       "traditional sanctuary"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "shiromuku",

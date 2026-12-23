@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_penthouse_bathrobe_wine_relax",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2671,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kurodate_haruna_penthouse_bathrobe_wine_relax",
     "characterId": "kurodate_haruna",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "高耸的顶层套房内俯瞰璀璨霓虹都市，她侧倚在窗边宽大的低矮皮沙发上，晃动着水晶杯里的红酒，目光微敛望向远处灯火。",
     "action": "侧倚在窗边深色皮沙发上，单手轻晃水晶杯里的深红酒液，侧目眺望窗外霓虹都市",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰霓虹都市夜景的顶层豪华套房休息区",
     "timeOfDay": "night",
     "lighting": "低矮落地灯发出温和琥珀光，窗外蓝紫与暖金交织的都市光晕映亮杯沿",

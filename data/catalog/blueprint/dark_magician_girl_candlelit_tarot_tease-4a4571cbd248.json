@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_candlelit_tarot_tease",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19111,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "dark_magician_girl_candlelit_tarot_tease",
     "characterId": "dark_magician_girl",
@@ -22,7 +22,7 @@
     "animaStyleHint": "moody_night_scene",
     "description": "深夜魔导秘阁中帷幔低垂，香薰蜡烛散发暖黄微光。她跪坐在铺满丝绒靠枕的矮榻边缘，低头翻开一张烫金命运牌，神情专注而温柔。",
     "outfitId": "velvet_silk_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

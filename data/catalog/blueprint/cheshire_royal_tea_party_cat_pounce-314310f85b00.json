@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_royal_tea_party_cat_pounce",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1086,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "cheshire_royal_tea_party_cat_pounce",
     "title": "柴郡 · 皇家红茶会的俏皮撒娇",
@@ -64,7 +64,7 @@
       "inviting composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "Inside a sunlit white wrought-iron rose gazebo, she leans cheerfully across a round tea table piled high with afternoon treats. Her arms brace lightly beside a delicate porcelain teacup as her sparkling green eyes follow curling wisps of warm aromatic steam. A glistening tiered tray loaded with scones and pastel pastries anchors the foreground under soft dappled leaf shadows. Dense clusters of blooming pink roses climb ornate trellises around her, opening outward toward sunny manicured garden lawns. Playful tabletop framing blends refined floral luxury with cozy lighthearted afternoon energy.",
     "mossCharacterBox": [
       0.21,

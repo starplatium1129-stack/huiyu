@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazami_kazuki_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3297,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kazami_kazuki_lingerie_whisper",
     "characterId": "kazami_kazuki",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深宵静谧的私人书斋内，冷色月光透过百叶窗条缝切过棋盘，她半靠在深色绒面躺椅上，修长指尖轻拈一枚黑曜石棋子，垂眸审视残局。",
     "outfitId": "white_silk_camisole",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

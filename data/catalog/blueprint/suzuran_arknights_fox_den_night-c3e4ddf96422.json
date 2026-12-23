@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_fox_den_night",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 641,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "蜷缩在宿舍软床与蓬松靠枕环绕中，低头翻看睡前故事书浅笑",
     "camera": "slightly elevated diagonal wide shot, cozy candid framing, shallow depth of field",
@@ -54,7 +54,7 @@
       "soft fabric texture",
       "sci-fi interior"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "dorm",
       "night",

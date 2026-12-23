@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_intimate_suite_bed_snuggle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2105,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kakudate_karin_intimate_suite_bed_snuggle",
     "characterId": "kakudate_karin",
@@ -12,7 +12,7 @@
     "title": "角楯花凛 · 奢华套房床榻的静谧依偎",
     "category": "私密温存",
     "description": "顶层套房的柔和夜灯下，她蜷坐在松软的浅灰靠枕间，双手轻拢身前的柔软毛毯，安宁地垂眸望向床头暖光与窗外远景。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "顶层豪华套房的主卧大床",
     "action": "侧蜷在柔软靠枕与毛毯之间，双臂自然环抱靠垫，低垂眼帘望向床头暖灯方向",
     "timeOfDay": "night",

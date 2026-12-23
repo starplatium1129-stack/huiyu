@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_pirate_ship_deck_treasure_declaration",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2579,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kamome_pirate_ship_deck_treasure_declaration",
     "title": "久岛鸥 · 古海盗船甲板的藏宝图",
@@ -47,7 +47,7 @@
     ],
     "animaCaption": "She perches atop an oak barrel on a weathered wooden shipwreck deck, looking away toward the cove opening while holding up a yellowed parchment map. Coiled rigging ropes, a brass compass box, and an iron chain sit near the mast. Wood splinters, barnacles, and pebbles clutter the plank seams. Broken railings reveal emerald water on the left, while tall sunlit masts and ragged canvas climb the right sky. Bright daylight contrasts with dark hull shadows in a low-angle three-quarter wide shot.",
     "characterId": "kushima_kamome",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

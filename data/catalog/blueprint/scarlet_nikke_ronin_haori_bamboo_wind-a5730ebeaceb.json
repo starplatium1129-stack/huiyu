@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_ronin_haori_bamboo_wind",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2705,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "scarlet_nikke_ronin_haori_bamboo_wind",
     "characterId": "scarlet_nikke",
@@ -13,7 +13,7 @@
     "category": "私享时刻",
     "description": "翠绿竹海随长风摇曳，她盘腿坐在青苔石阶上端起漆木酒盏轻嗅清香。",
     "action": "盘腿坐在翠绿竹林石阶上端起漆木酒盏轻嗅酒香",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "风声沙沙的翠绿竹林石径",
     "timeOfDay": "afternoon",
     "lighting": "午后阳光穿透层层竹叶洒下细碎翡翠光斑，明暗层次通透",

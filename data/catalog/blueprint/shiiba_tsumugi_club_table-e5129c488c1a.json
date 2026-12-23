@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_club_table",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2411,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_club_table",
     "characterId": "shiiba_tsumugi",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "Sunlit curtains frame a cozy club room filled with warm afternoon rays across a wooden table. She leans thoughtfully over the tabletop, gripping a marker to jot down one extra line onto a bright sticky note memo pad. Her eyes focus calmly downward on the page with a gentle satisfied smile. Stacked reference books, ceramic teacups, and colorful stationery clutter the desk surface naturally around her elbows. Soft window backlight, warm wood tones, and crisp realistic textures establish a peaceful slice-of-life mood.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

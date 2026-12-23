@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_fireplace_bible_shoulder_lean",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 213,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "caren_fireplace_bible_shoulder_lean",
     "title": "卡莲 · 壁炉圣经前的静谧依偎",
@@ -64,7 +64,7 @@
       "burning hair",
       "burning clothing"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "sensual_black_camisole",
     "coverageTags": [
       "healing",

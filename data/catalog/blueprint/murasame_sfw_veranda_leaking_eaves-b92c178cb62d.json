@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_sfw_veranda_leaking_eaves",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3298,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "murasame_sfw_veranda_leaking_eaves",
     "characterId": "murasame",
@@ -71,7 +71,7 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",

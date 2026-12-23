@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_castle_roof",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 983,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "单膝沉稳蹲坐在城堡灰瓦屋脊边缘，一手按住斑驳石面保持平衡，目光冷冽地投向远方落日城廓",
     "camera": "略低机位广角斜拍，屋顶陡坡与下方绵延城郭形成强烈空间张力",
@@ -49,7 +49,7 @@
       "dramatic depth of field",
       "cinematic contrast"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "rooftop",
       "scarf",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_coastal_cliff_wind_trench",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2680,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "aozaki_aoko_coastal_cliff_wind_trench",
     "characterId": "aozaki_aoko",
@@ -12,7 +12,7 @@
     "title": "苍崎青子 · 沿海断崖的晚风远眺",
     "category": "都市风景",
     "description": "海浪翻涌的黄昏断崖边，她坐在风化的护栏石阶上，单手轻按被海风吹乱的发丝，静静远眺染成绯金色的海面与云层。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰翻涌海浪的夕阳沿海断崖",
     "action": "坐在沿海断崖护栏石阶上单手按住发丝，远眺夕阳海面",
     "timeOfDay": "sunset",

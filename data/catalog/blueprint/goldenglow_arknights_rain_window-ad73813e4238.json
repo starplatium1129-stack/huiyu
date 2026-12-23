@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_rain_window",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 599,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "伏靠在铺着软垫的宽阔窗台上，下巴轻枕交叠的手腕，微微偏头静静凝望玻璃外不断汇合滑落的晶莹雨滴。",
     "camera": "竖屏高窗对称静景抓拍，冷白阴雨天光勾勒柔和脸部轮廓",
@@ -54,7 +54,7 @@
       "gentle mood",
       "no text"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "window",
       "rain",

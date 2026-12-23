@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lena_requiem_black_uniform_memorial",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1352,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "庄重地单膝跪在黑色石砖前，一束素洁白花已整齐置放在墙脚，双手合拢垂首默祷静听晚风",
     "adult": false,
@@ -54,7 +54,7 @@
       "muted restrained palette",
       "balanced solemn composition"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "memorial",

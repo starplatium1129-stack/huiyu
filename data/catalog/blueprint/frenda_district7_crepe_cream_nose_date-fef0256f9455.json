@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_district7_crepe_cream_nose_date",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2617,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frenda_district7_crepe_cream_nose_date",
     "title": "芙兰达 · 甜品街喷泉边的草莓可丽饼",
@@ -49,7 +49,7 @@
     ],
     "animaCaption": "She sits happily in a woven outdoor cafe chair near a plaza fountain, holding a large strawberry crepe while looking down at whipped cream. Two iced coffee glasses, paper napkins, and a shopping bag crowd the round marble table. Faint mist droplets sparkle over pale stone tiles near a fallen green leaf. A tiered stone fountain sprays bright water along the left side while sunlit boutique umbrellas and leafy trees line the right walkway. Warm afternoon sun glints off fountain mist against cool dappled shade in a slightly elevated three-quarter candid wide shot.",
     "characterId": "frenda_seivelun",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

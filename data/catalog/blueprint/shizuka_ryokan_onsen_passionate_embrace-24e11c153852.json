@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_ryokan_onsen_passionate_embrace",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2248,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shizuka_ryokan_onsen_passionate_embrace",
     "characterId": "shizuka_hiratsuka",
@@ -12,7 +12,7 @@
     "title": "平冢静 · 温泉旅馆夜色的柏木池畔",
     "category": "私密温存",
     "description": "深夜私密日式旅馆的柏木露天温泉池，她倚靠在温热的青灰岩石边沿，目光安静望向水面漂浮的木桶与竹筒，暖黄纸灯笼在缭绕水汽中晕开柔光。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "静谧日式温泉旅馆的柏木露天汤池",
     "action": "倚靠在池边温润青石上，低垂视线望向水面涟漪与木质酒托",
     "timeOfDay": "night",

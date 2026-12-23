@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiki_snowy_night_mystic_eyes_slash",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1340,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "单膝蹲跪于积雪湿滑的古石阶上，一手反握寒光闪烁的短刀横置身侧，侧目冷望林间飞雪",
     "camera": "低机位斜侧宽幅构图，竹海与石阶构成深邃对角线",
@@ -54,7 +54,7 @@
       "candid",
       "depth of field"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "snow",
       "falling_snow",

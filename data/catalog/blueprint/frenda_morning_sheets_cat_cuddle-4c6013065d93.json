@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_morning_sheets_cat_cuddle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2309,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "frenda_morning_sheets_cat_cuddle",
     "characterId": "frenda_seivelun",
@@ -12,7 +12,7 @@
     "title": "芙兰达 · 晨光棉被里的慵懒赖床",
     "category": "私密温存",
     "description": "早晨明媚的阳光穿透窗纱，被窝里暖烘烘的。芙兰达像只粘人的波斯猫一样整个人趴在你的身上，金发散落在你的胸口，睡眼惺忪地蹭着你的下巴，嘴角挂着得逞的甜笑。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光明媚的清晨卧室与蓬松白被褥",
     "action": "伏趴在温暖蓬松的白色棉被上，下巴轻抵叠起的手臂与软枕，睡眼惺忪侧眸微笑",
     "timeOfDay": "morning",

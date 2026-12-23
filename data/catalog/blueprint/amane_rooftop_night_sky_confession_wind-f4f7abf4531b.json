@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amane_rooftop_night_sky_confession_wind",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1181,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amane_rooftop_night_sky_confession_wind",
     "title": "周防天音 · 学园天台的夜风倾诉",
@@ -62,7 +62,7 @@
       "emotional warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "She leans gently back against a tall chain-link rooftop fence overlooking a sparkling night town far below. With hands lightly clasped behind her, she turns her gaze upward and sideways toward the starlit deep-blue sky in quiet emotional vulnerability. Brisk high-altitude wind sweeps across the concrete terrace, illuminated faintly by cool moonlight and distant streetlamp glow along the valley horizon. Steel fence posts, shadowed parapet edges, and a distant water tank frame the elevated lookout cleanly. The wide side framing lets the expansive night sky breathe beside her serene silhouette.",
     "mossCharacterBox": [
       0.16,

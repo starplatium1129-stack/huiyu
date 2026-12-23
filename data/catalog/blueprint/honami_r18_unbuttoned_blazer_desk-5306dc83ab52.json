@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_r18_unbuttoned_blazer_desk",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1892,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "honami_r18_unbuttoned_blazer_desk",
     "characterId": "ichinose_honami",
@@ -68,7 +68,7 @@
     ],
     "promptProse": "She sits lightly atop the edge of a polished wooden student desk beside wide-open classroom windows as rich golden sunset spills indoors. Her hands rest neatly braced against the desktop edges while she leans slightly forward, relaxed posture softened by quiet after-school stillness. A warm affectionate smile crosses her cheeks as her gaze drifts gently sideways toward amber clouds and swaying schoolyard trees outside. Long parallel shadows stretch diagonally from empty desk rows across waxed floors toward the dusty green chalkboard and wall clock. The generous horizontal composition bathes crisp everyday school textures in honey dusk rays, evoking tender unhurried youth.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

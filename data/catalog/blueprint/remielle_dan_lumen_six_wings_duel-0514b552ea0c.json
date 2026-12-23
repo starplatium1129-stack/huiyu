@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_lumen_six_wings_duel",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19141,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "remielle_dan_lumen_six_wings_duel",
     "characterId": "remielle_dan",
@@ -22,7 +22,7 @@
     "animaStyleHint": "anime_promo_art",
     "description": "空洞裂隙中的时间流速骤然凝固，紫白交错的流明光环在半空层层绽放。初代虚狩蕾米埃尔·丹优雅悬停于碎裂浮石之上，身后洁白羽翼之外更折射出璀璨的六翼光影。樱粉短发随能量气流翻飞，她轻巧反握双剑交错划出凛冽光弧，粉紫双眸微垂，噙着漫不经心的优雅笑意——「我们能斩断罪恶，也能劈开天空……至于你，可别眨眼哦？」",
     "outfitId": "standard",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "combat"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_carriage_stop_snow",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 125,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "fern_carriage_stop_snow",
     "title": "菲伦 · 雪中驿站的温热汤罐",
@@ -68,7 +68,7 @@
       "quiet mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "animaCaption": "A quiet young woman sits on a wooden bench beneath a snowy inn roof, cupping both hands firmly around a steaming clay soup pot while gazing calmly out at falling snow. Frosted timber rafters and white roof drifts hang overhead. A warm brass lantern hangs on the left beside drifting snow over damp porch boards and packed snow below. Warm amber lantern light contrasts crisply with icy blue winter air in a candid vertical angle with shallow bokeh.",
     "mossCharacterBox": [
       0.19,

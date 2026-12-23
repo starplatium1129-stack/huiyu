@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_school_cultural_maid",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1000,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "微躬身躯小心翼翼端稳双手托着的圆形塑料托盘，眼角带泪面露紧张微红，目光低垂紧盯杯具",
     "camera": "横向宽幅校园室内构图，午后暖金窗光与教室日光灯交融，纸花装饰与课桌柔焦虚化",
@@ -54,7 +54,7 @@
       "photo background",
       "soft bokeh"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "classroom",
       "school_festival",

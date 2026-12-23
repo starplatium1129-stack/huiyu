@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_no_camera",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2499,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_no_camera",
     "characterId": "mitsukasa_ayase",
@@ -52,7 +52,7 @@
       "restful atmosphere"
     ],
     "animaCaption": "In a quiet evening living room, she leans comfortably back against soft fabric sofa cushions, gazing sideways toward a glowing floor lamp with one hand resting calmly on a pillow. A cream plaster wall adorned with a minimal framed print fills the upper space above her. Below, a low oak table edge and textured knit throw over a woven rug ground the vertical frame. Warm amber light balances cool dusk shadows with shallow depth of field and soft bokeh.",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

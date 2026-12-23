@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_r18_dorm_night",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 622,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "action": "侧坐在柔和床沿，一手将封好的信封轻贴胸口，低垂视线望向枕边微光",
     "adult": false,
@@ -53,7 +53,7 @@
       "side-angle framing",
       "calm evening warmth"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "dorm",

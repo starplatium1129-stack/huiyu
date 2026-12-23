@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_lunar_tear_field_blindfold_touch",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1114,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "yorha_2b_lunar_tear_field_blindfold_touch",
     "title": "2B · 月之泪花海的微风轻拂",
@@ -63,7 +63,7 @@
       "solo composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "animaCaption": "In a quiet underground cavern overflowing with white Lunar Tear flowers, she kneels softly on one knee while gentle air drifts through glowing petals. Her raised fingers rest lightly near her cheek as her calm profile turns slightly toward the falling light shaft. A wide opening in the mossy cavern ceiling sends cool silver morning rays down onto the luminous meadow. Ancient stone walls and mist-veiled ridges fade softly into cool shadowed depths around the clearing. Floating pollen and swaying blossoms create a hushed, poetic sanctuary.",
     "mossCharacterBox": [
       0.24,

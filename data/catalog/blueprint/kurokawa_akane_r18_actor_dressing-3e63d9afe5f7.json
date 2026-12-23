@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_r18_actor_dressing",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 968,
   "createdAt": null,
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "跪坐在整洁明亮的烤箱前木质地垫上，一手轻握木勺一手轻拭膝边微白面粉，望向炉窗微笑",
     "adult": false,
@@ -59,7 +59,7 @@
       "natural lighting",
       "high detail"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "kitchen",

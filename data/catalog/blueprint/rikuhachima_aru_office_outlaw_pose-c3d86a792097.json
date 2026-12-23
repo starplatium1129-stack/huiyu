@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_office_outlaw_pose",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2106,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "rikuhachima_aru_office_outlaw_pose",
     "characterId": "rikuhachima_aru",
@@ -12,7 +12,7 @@
     "title": "陆八魔阿露 · 事务所办公桌前的从容摆拍",
     "category": "社团日常",
     "description": "便利屋68事务所内，百叶窗斜切进冷硬的阳光。阿露一手按在深色实木办公桌上，另一手霸气地单持重型狙击步枪，酒红大衣无风自动。她嘴角扬起胜券在握的狂傲冷笑，极力向眼前的老师展现出顶级恶党首领的从容魅力。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "阳光洒入百叶窗、整洁却略带随性的便利屋事务所办公桌旁",
     "action": "得意洋洋地斜靠在宽大老板椅靠背上，双肘轻搭扶手，嘴角扬起自认为无懈可击的帅气冷笑望向侧方",
     "timeOfDay": "day",

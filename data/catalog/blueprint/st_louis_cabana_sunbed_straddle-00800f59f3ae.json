@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_cabana_sunbed_straddle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2164,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "st_louis_cabana_sunbed_straddle",
     "characterId": "st_louis_azur",
@@ -12,7 +12,7 @@
     "title": "落日海滨 · 纯白凉亭卧榻的金色余晖",
     "category": "私密温存",
     "description": "傍晚私密豪华海滨度假凉亭内，她慵懒斜倚在松软的纯白靠垫与编织卧榻间，指尖轻碰微凉玻璃杯壁，视线望向海平面沉落的琥珀色夕阳。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "傍晚私密豪华海滨度假凉亭的纯白卧榻",
     "action": "斜倚在松软纯白靠垫间，一手轻扶玻璃杯，视线望向海平线落日",
     "timeOfDay": "sunset",

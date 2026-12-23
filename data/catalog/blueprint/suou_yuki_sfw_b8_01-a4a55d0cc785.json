@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 784,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:12:13.729014500+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "跪坐在宽厚长桌旁的软垫矮凳上微微前倾，一手按稳大幅海报纸边，一手握持马克笔仔细描线",
     "adult": false,
@@ -58,7 +58,7 @@
       "photo background",
       "detailed background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "student_council",

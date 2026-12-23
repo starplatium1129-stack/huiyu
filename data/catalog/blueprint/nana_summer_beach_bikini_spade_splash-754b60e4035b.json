@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nana_summer_beach_bikini_spade_splash",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1266,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "坐在退潮的细白沙滩上，单手挥动彩色小铁铲扬起水花，偏头朝着浪花方向开怀微笑",
     "camera": "略高角度的斜侧广角抓拍，将绵延海岸线与透明海浪层次收入画面",
@@ -50,7 +50,7 @@
       "photo background",
       "playful mood"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "beach",
       "ocean_waves",

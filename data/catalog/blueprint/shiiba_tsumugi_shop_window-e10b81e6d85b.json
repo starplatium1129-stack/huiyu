@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_shop_window",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2410,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "shiiba_tsumugi_shop_window",
     "characterId": "shiiba_tsumugi",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "She perches on a low stone planter beside a boutique window, hands resting calmly as she gazes through glass at delicate hair accessories. Wooden display risers, brass price tags, and a ceramic vase of dried flowers sit inside. Brick mortar lines, a canvas pouch, and fallen petals appear near her feet. A striped awning and chalkboard frame the left while sunlit boulevard tiles stretch rightward. Warm daylight blends with soft showcase glow in a slightly low candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": false,
     "isNsfw": false,
     "rating": "All",

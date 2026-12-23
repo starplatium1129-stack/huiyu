@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_azur_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3206,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "belfast_azur_lingerie_whisper",
     "characterId": "belfast_azur",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "深夜的指挥官书房。壁炉中的木柴噼啪作响，皇家女仆长贝尔法斯特褪去日间严整的女仆长裙，换上了一件皇家深蓝蕾丝高开叉真丝衬裙。尽管已至就寝时分，她依然笔直优雅地坐在天鹅绒软椅边，银白长发梳理得丝毫不乱，纤手托着银茶壶注满温热的舒缓花茶。她迎着你走来，嘴角浮现出完美的微笑——「主人，深夜批阅公文辛苦了。这是贝尔法斯特为您调制的洋甘菊安神茶……请允许我在此陪伴您，直到您安然入睡。」",
     "outfitId": "royal_navy_chantilly_slip",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

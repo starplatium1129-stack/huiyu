@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_bridge_ribbon_switch_embrace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2251,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kotori_bridge_ribbon_switch_embrace",
     "characterId": "kotori_itsuka",
@@ -12,7 +12,7 @@
     "title": "五河琴里 · 指挥室黄昏的小憩",
     "category": "现代日常",
     "description": "佛拉克西纳斯号全景舰桥在暮色中归于宁静，少女斜坐在指挥椅宽大扶手旁，指尖绕着解开的黑色发带，低头望着微亮的控制台与棒棒糖包装。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "佛拉克西纳斯号高空指挥舰桥",
     "action": "斜坐在指挥椅旁解开发带，低头整理手边的棒棒糖",
     "timeOfDay": "sunset",

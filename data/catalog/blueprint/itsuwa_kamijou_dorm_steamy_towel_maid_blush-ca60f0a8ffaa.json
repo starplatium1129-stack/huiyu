@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_kamijou_dorm_steamy_towel_maid_blush",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2608,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "itsuwa_kamijou_dorm_steamy_towel_maid_blush",
     "title": "五和 · 榻榻米小屋的温热茶水",
@@ -52,7 +52,7 @@
     ],
     "animaCaption": "Placed softly left in a cozy vertical view, she kneels politely before a low wood table carrying a serving tray with a steaming teacup and folded warm cloth in both hands, blushing lightly as she looks down. Overhead glow muted ceiling panels under soft afternoon bounce light. To the right shine bright translucent sliding windows above a small resting teapot, over woven straw tatami mats below. Warm afternoon tones contrast gently against cool interior shade under shallow depth of field.",
     "characterId": "itsuwa",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

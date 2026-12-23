@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_crimson_bikini_beach_rock",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2736,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "stella_vermillion_crimson_bikini_beach_rock",
     "characterId": "stella_vermillion",
@@ -13,7 +13,7 @@
     "category": "盛夏海滨",
     "description": "炽烈明亮的盛夏午后，她侧身坐在被太阳晒暖的粗犷海岸礁石上，单手轻支岩面，目光望向翻涌拍岸的翡翠色海浪与雪白浪花，充满青春活力与辽阔气息。",
     "action": "侧身坐在被太阳晒暖的海岸礁石上，单手轻支岩面并侧目远眺拍岸的碧浪白沫",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "盛夏阳光照耀下的粗犷海岸礁石与碎浪带",
     "timeOfDay": "afternoon",
     "lighting": "盛夏午后通透阳光直射礁石与海面，溅起的白沫与水珠闪烁清脆高光",

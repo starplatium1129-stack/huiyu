@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc272",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 55,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:35:34.518802700+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc272",
     "title": "粉色针织衫下的小声提醒",
@@ -23,7 +23,7 @@
     "lighting": "半掩房门透入的柔和侧光",
     "camera": "略倾斜半身近景横幅",
     "emotion": "认真轻嘱",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, dusty rose loose mohair knit sweater, dark grey shorts, standing beside stacked blue storage boxes, leaning slightly closer, one hand gesturing softly in quiet reminder, slight blush, earnest golden eyes looking at viewer, apartment storage nook, door light from side casting gentle highlights on knit texture and black hair, dutch angle, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",

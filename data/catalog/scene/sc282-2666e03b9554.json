@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc282",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 79,
   "createdAt": null,
-  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
+  "updatedAt": "2026-12-23T14:46:29.622153+00:00",
   "data": {
     "id": "sc282",
     "title": "黑蕾丝滑落后的暖烛静默",
@@ -23,7 +23,7 @@
     "lighting": "床头香薰蜡烛与黄铜壁灯暖琥珀光",
     "camera": "斜角俯拍近中景横幅",
     "emotion": "羞怯深情",
-    "recommendedSize": "1536×960",
+    "recommendedSize": "1536×1152",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, midnight-blue silk robe slipped off beside her, topless, bare breasts, nipples, black lace panties, black garter belt, garter straps, black lace thighhighs, lying on back across navy and gold embroidered bed linens, long black hair spread elegantly on pillows, hands folded lightly near upper chest, shy flustered amber eyes looking up at viewer, heavy blush, bedside nightstand with glowing scented candles, brass wall sconce casting warm amber key light across face and skin, soft warm rim light, dutch angle, from above, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",

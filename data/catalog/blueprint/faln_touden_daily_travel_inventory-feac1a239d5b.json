@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_daily_travel_inventory",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2023,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "faln_touden_daily_travel_inventory",
     "title": "法琳 · 把药草留在最上层",
@@ -41,7 +41,7 @@
     "promptProse": "Clean late-morning light streams gently through thick square-paned glass into a humble timber-framed inn room. Seated comfortably on a three-legged stool beside a scratched pine table, she leans slightly forward to tuck a neat linen-wrapped bundle of dried herbs gently into the top compartment of an open weathered pack. Her calm gaze traces the drawstring cords as her fingers tighten a neat bow to keep the fragile leaves safe during travel. A ceramic water canteen, small corked vials, and a folded parchment map rest orderly beside the pack straps. Soft shadows drape across whitewashed plaster walls, keeping the packing ritual tranquil and grounded.",
     "animaCaption": "She sits patiently beside a plain pine table inside a sunlit rustic inn room. Leaning gently forward, her fingertips nestle a neatly bundled pouch of dried herbs safely into the upper layer of an open travel pack. Her eyes stay lowered calmly on the cords as she secures the top knot carefully. Small glass vials, a sturdy cork canteen, and a neatly folded paper map lie ready across the pale wood planks nearby. Warm morning light pours through the timber window behind her, lending soft natural warmth to every weathered surface.",
     "camera": "quiet elevated three-quarter framing angled down toward the open leather pack and sunlit wooden tabletop",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "soft inn window light",
     "location": "旅店客房的木桌旁",
     "characterId": "faln_touden",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_sheer_nightgown_enticement",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2145,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shinano_sheer_nightgown_enticement",
     "characterId": "shinano",
@@ -12,7 +12,7 @@
     "title": "信浓 · 月下寝殿纸门前的静夜独坐",
     "category": "私密温存",
     "description": "清辉洒落的月夜寝殿中，她端坐在厚实柔软的云纹坐垫中央，指尖轻抚垂落的流苏枕角，安静地将目光投向纸门外如水的银白月色。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "银白月光透过障子拉门洒落的古典神殿寝室",
     "action": "静坐在厚软的云纹坐垫中央，单手轻触身旁垂坠的软枕流苏，侧首望向障子纸门外宁静的银白夜色",
     "timeOfDay": "night",

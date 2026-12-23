@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_vip_lounge_bunny_seduction",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2170,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "viper_vip_lounge_bunny_seduction",
     "characterId": "viper_nikke",
@@ -12,7 +12,7 @@
     "title": "毒蛇 · 私人包厢的绯红微光小憩",
     "category": "私密温存",
     "description": "门扉紧闭的私密绯红贵宾包厢内，璀璨的水晶吊灯倾泻出迷蒙碎光。毒蛇身着性感的黑色丝绒兔女郎连体衣，修长黑丝长腿侧并坐在深红丝绒沙发上。兔耳发饰随着她歪头的动作微微颤动，她修长纤细的玉指轻抵唇角，绿宝石般的眼眸中波光荡漾，满是摄人心魄的占有欲与独家眷恋。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "夜间灯光幽暗的私人复古休息包厢",
     "action": "慵懒斜靠在深色丝绒沙发角，一手轻搭扶手边缘，带着淡淡笑意望向一旁酒杯微光。",
     "timeOfDay": "night",

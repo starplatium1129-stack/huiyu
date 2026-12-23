@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_shadow_sunset_classroom_hidden_diary",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2538,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "beta_shadow_sunset_classroom_hidden_diary",
     "title": "黄昏课桌间的藏匿手札",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She sits at a wooden classroom desk, looking down nervously while tucking a bound diary into her open canvas satchel. A brass pencil, note scrap, and small ink bottle rest on the scratched desk. A textbook bundle and pocket mirror sit beneath the chair. Empty desks fade toward a chalkboard on the left, while sunlit courtyard trees sway outside the right window. Warm sunset rays pierce cool dusk shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "characterId": "beta_shadow",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

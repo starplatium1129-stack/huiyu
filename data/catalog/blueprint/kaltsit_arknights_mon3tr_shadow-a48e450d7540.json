@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_mon3tr_shadow",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 527,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "安稳坐在软布沙发靠垫上略微松肩，双手稳稳捧着冒着微弱热气的素白瓷杯，侧眸露出难得柔和的浅笑",
     "camera": "竖构图略低平视微居中，保留矮木茶几边缘与暖光台灯，浅景深温柔虚化",
@@ -62,7 +62,7 @@
       "crisp focus",
       "gentle contrast"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "living_room",
       "sofa",

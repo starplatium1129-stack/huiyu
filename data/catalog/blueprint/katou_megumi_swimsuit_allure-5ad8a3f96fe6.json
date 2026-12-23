@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "katou_megumi_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3312,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "katou_megumi_swimsuit_allure",
     "characterId": "katou_megumi",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "临海公园树荫下的木质长椅边，她安静地坐着把草莓双棒冰轻轻掰成两半，微风拂动绣球花丛与树影。",
     "outfitId": "sakura_linen_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

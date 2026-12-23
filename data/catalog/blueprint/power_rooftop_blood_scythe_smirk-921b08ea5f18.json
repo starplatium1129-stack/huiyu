@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_rooftop_blood_scythe_smirk",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1992,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:36.439064500+00:00",
   "data": {
     "id": "power_rooftop_blood_scythe_smirk",
     "characterId": "power",
@@ -12,7 +12,7 @@
     "outfitId": "public_safety_devil_hunter_suit",
     "category": "战斗高光",
     "description": "暴雨倾盆的摩天楼天台边缘，她半蹲在湿滑水泥护栏上，单手扶住扛在肩侧的鲜血巨镰，偏头望向闪电劈开的夜空肆意冷笑。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "暴雨雷电交加的摩天楼天台",
     "action": "半蹲在积水护栏边缘，单手扛着绯红巨镰，侧脸望向闪电照亮的云层",
     "timeOfDay": "night",

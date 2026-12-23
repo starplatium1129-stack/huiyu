@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_morning_bed_oversized_hoodie_yawn",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2698,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "iino_miko_morning_bed_oversized_hoodie_yawn",
     "characterId": "iino_miko",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "周末清晨明媚的晨曦照亮了卧室。弥子裹在宽大的毛绒连帽衫里，从被单间探出身子。长长的卫衣领口歪斜滑落，露出白皙小巧的锁骨与粉嫩香肩。她微微打着小小的呵欠，水汪汪的棕眸泛着晨起的困倦泪光，像一只软糯的小仓鼠般揉着眼睛，展露出全无防备的极致可爱。",
     "action": "微蜷坐在被窝边缘，轻轻揉着眼睛打起小小呵欠，眼神朦胧带着晨起的柔润困意。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "晨光斑驳的温馨现代公寓卧室床榻",
     "timeOfDay": "morning",
     "lighting": "pure cheerful morning sunbeams washing across pastel sheets",

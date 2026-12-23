@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tomotake_yoshino_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3295,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "tomotake_yoshino_swimsuit_allure",
     "characterId": "tomotake_yoshino",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "破晓晨雾萦绕的海上朱红鸟居之下，她轻蹲在半浸潮水的青石台阶上，指尖轻轻触碰倒映霞光的澄净水面，荡开的细微涟漪让整幅画面宛如静谧的神域。",
     "outfitId": "hoori_wisteria_bikini",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

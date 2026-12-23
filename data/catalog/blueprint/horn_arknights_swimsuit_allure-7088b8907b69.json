@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3145,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "horn_arknights_swimsuit_allure",
     "characterId": "horn_arknights",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "清晨海风猎猎，她稳坐在直插深海的旧时代岸防石台残骸上，单手扶稳风化火炮基座，侧头极目远眺波涛汹涌的深海航线。",
     "outfitId": "tempest_racing_swimsuit",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

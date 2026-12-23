@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_rooftop_winter_watch",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2805,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:39.022096300+00:00",
   "data": {
     "id": "zeta_shadow_rooftop_winter_watch",
     "characterId": "zeta_shadow",
@@ -12,7 +12,7 @@
     "title": "泽塔 · 冬夜学园屋顶的静默守望",
     "category": "谍报潜行",
     "description": "寒雪飘落的冬夜学园屋顶上，她轻盈蹲伏在积雪覆盖的屋脊阴影里，双臂环膝静静俯瞰下方透出暖光的教室窗户。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "冬夜学园覆雪屋顶",
     "action": "低姿蹲伏在覆雪的屋顶瓦檐后方，指尖轻抵潮湿瓦片，目光越过屋檐安静俯瞰远方灯火",
     "timeOfDay": "night",

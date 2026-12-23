@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_daily_rainy_bus",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1990,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "sumizome_nozomi_daily_rainy_bus",
     "title": "墨染希 · 雨停之前慢慢等",
@@ -42,7 +42,7 @@
     "promptProse": "She sits on one side of a damp slatted wooden bus stop bench cradling a folded kraft paper bag against herself while looking sideways at steady rain falling past the shelter edge. A clear vinyl umbrella leans open against the metal bench frame beside a round metal pole holding a transit timetable. Everyday details include damp footprints on the concrete slab, a stray ticket stub near her feet, fallen camellia petals, and beads of condensation clinging to the acrylic wall. To the left, the illuminated bus schedule panel glows softly; to the right, a rain-slicked asphalt road and misty residential trees recede into the background. Cool overcast rainlight meets warm amber signage as droplets splash from the gutter in a low three-quarter candid wide shot.",
     "animaCaption": "She sits on a wooden bus stop bench holding a folded kraft paper bag, looking sideways toward raindrops cascading past the awning. A clear umbrella rests against the bench frame near a steel timetable pole. A stray ticket stub, damp footprints, fallen petals, and droplets on the acrylic panel fill the shelter floor and wall. An illuminated schedule board stands on the left, while the wet asphalt road and hazy trees stretch along the right background. Cool blue overcast light contrasts with warm amber signage as rain drips off the eaves in a candid wide shot.",
     "camera": "low three-quarter side angle, candid wide shot, shallow depth of field，横图构图",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "cool overcast daylight contrasted with warm glowing amber shelter sign and wet reflections",
     "location": "covered suburban bus stop shelter during gentle afternoon rain",
     "characterId": "sumizome_nozomi",

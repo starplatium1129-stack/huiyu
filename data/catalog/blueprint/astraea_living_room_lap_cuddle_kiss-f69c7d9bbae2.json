@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_living_room_lap_cuddle_kiss",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2211,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "astraea_living_room_lap_cuddle_kiss",
     "characterId": "astraea",
@@ -12,7 +12,7 @@
     "title": "阿斯特蕾亚 · 客厅毛毯间的暖夜小憩",
     "category": "私密温存",
     "description": "温馨起居室里台灯昏黄，她安静地侧靠在沙发旁的厚绒地毯上，纯白双翼柔顺地铺在软毯边缘，目光停留在暖光下的热可可杯上。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "舒适沙发旁的温暖毛绒客厅地毯",
     "action": "坐靠在厚实绒毯与沙发边缘，指尖轻触温热抱枕，目光安静地落向茶几上的陶杯",
     "timeOfDay": "night",

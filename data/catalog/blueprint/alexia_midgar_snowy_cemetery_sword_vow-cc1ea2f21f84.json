@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_midgar_snowy_cemetery_sword_vow",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2542,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alexia_midgar_snowy_cemetery_sword_vow",
     "title": "阿蕾克希亚 · 冬日屋檐下的热饮微暖",
@@ -54,7 +54,7 @@
     ],
     "animaCaption": "A crisp winter vertical portrait captures her seated beneath snow-dusted wooden eaves, cradling a warm paper cup of hot cocoa in both hands. With gently flushed cheeks, she gazes sideways off-camera toward snowflakes drifting calmly through the afternoon chill. Snow-laden cedar rafters rise quietly overhead while soft banks pile neatly along the left masonry. Dry weathered granite steps ground the lower space beneath crisp blue winter shadows and warm cocoa mist in soft shallow focus.",
     "characterId": "alexia_midgar",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

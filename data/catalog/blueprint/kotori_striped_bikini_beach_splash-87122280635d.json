@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_striped_bikini_beach_splash",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2781,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kotori_striped_bikini_beach_splash",
     "characterId": "kotori_itsuka",
@@ -12,7 +12,7 @@
     "title": "五河琴里 · 夏日海滩浪花的灵动戏水",
     "category": "Date A Live",
     "description": "阳光灿烂的热带碧海白沙滩上，她屈膝坐在退潮浅浪里，双手轻拍水面溅起晶莹水花，侧颜灿烂大笑。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "热带碧海白沙滩",
     "action": "屈膝坐在退潮白沙滩浅浪里，双手轻拍水面溅起水花，侧颜灿烂大笑",
     "timeOfDay": "夏日正午",

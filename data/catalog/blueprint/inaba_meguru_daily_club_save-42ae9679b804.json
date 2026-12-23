@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_daily_club_save",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1979,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "inaba_meguru_daily_club_save",
     "title": "因幡巡 · 存档点旁的攻略本",
@@ -41,7 +41,7 @@
     "promptProse": "She sits forward on a wooden school chair beside a clubroom window, resting a handheld game console on her lap while pointing down at an open strategy guide with focused eyes. A plastic drink bottle, pastel sticky notes, and a mechanical pencil rest beside the thick book crease. Doodled margin arrows, a creased wrapper, and chalk traces along the desk lip give the space honest everyday life. On the left, wide glass windows with tilted white blinds spill golden afternoon light across desks; on the right, metal shelves hold boxed board games and club binders; in the background, a green chalkboard displays erased sketches and taped schedules. Warm striped sunlight contrasts cool shadows on the far wall as dust floats quietly, captured from a slightly elevated side three-quarter wide shot with shallow depth of field.",
     "animaCaption": "She sits on a wooden chair by a sunlit clubroom window, balancing a handheld game console near her lap as she points down at an open strategy guide. A clear drink bottle, pastel sticky notes, and a mechanical pencil lie scattered along the scratched desk surface. Pencil doodles, worn book corners, and a tiny eraser mark the clutter beside her arm. Tall windows with tilted blinds glow on the left, metal shelves packed with board games fill the right, and a faded chalkboard spans the background. Warm afternoon blinds stripes meet soft interior shadows in a slightly elevated three-quarter wide shot.",
     "camera": "slightly elevated side three-quarter view, candid wide shot, shallow depth of field",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "lighting": "斜照午后金光穿过百叶窗，在桌面与攻略本上投出柔和暖条纹光影",
     "location": "放学后的社团室",
     "characterId": "inaba_meguru",

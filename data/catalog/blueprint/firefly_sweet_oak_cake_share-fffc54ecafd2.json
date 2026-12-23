@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_sweet_oak_cake_share",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1866,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "firefly_sweet_oak_cake_share",
     "characterId": "firefly_hsr",
@@ -59,7 +59,7 @@
     ],
     "promptProse": "She sits angled gracefully on a sculpted cream street bench, cradling a small porcelain plate holding a sliced oak cake roll while her gaze drifts happily down toward the sweet pastry. Core foreground and midground props include a tiny silver dessert fork held carefully in her fingers, a tall glass of sparkling berry soda beaded with condensation, and a decorative brass lamppost rising beside the bench arm. Everyday clutter adds charm with a crinkled bakery napkin, a pastel paper receipt, and fallen golden petals resting across the slatted wood seat. To the left, overflowing flower boxes bloom beneath ornate gilded railings; to the right, curved cobblestone promenade walkways and glowing vintage storefronts sparkle into the dreamlike background. Warm radiant afternoon gold contrasts soft lavender shadows as sparkling bubbles rise in the glass, framed in a candid angled side view.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "daily"
     ],

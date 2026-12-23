@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemon_riverside_bicycle_sunset_breeze_shout",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2596,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "lemon_riverside_bicycle_sunset_breeze_shout",
     "title": "盛夏河堤单车的晚霞",
@@ -50,7 +50,7 @@
     ],
     "animaCaption": "She pauses perched on a sky-blue bicycle along a grassy river levee, looking away at glowing sunset water. A wire basket holds a sports bottle, folded linen cloth, and yellow notebook. Dandelion fluff, pebbles, and a milepost dot the path edge. Grassy banks drop into shadowy reeds on the left, while a wide river mirrors sunset clouds beneath a bridge on the right. Warm golden backlighting meets cool dusk shadows in a candid low-angle wide shot, depth of field.",
     "characterId": "yakishio_lemon",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

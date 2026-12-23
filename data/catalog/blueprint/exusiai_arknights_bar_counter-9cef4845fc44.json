@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_bar_counter",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 627,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "action": "伏坐在高脚吧台木面旁，单手轻轻晃动盛满冰块的气泡饮玻璃杯，歪头笑望杯中升腾气泡",
     "camera": "横向宽幅夜景构图，暖橙木质吧台灯与窗外青蓝霓虹倒影对比，酒瓶陈列架柔焦",
@@ -54,7 +54,7 @@
       "photo background",
       "atmospheric bokeh"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "bar",
       "drink",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_office_desk",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 854,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "深陷在高背皮质转椅里，双手稳稳捧着温热陶瓷茶杯，垂下疲惫眼帘安静望向桌角微光",
     "adult": false,
@@ -63,7 +63,7 @@
       "photo background",
       "cinematic lighting"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "office",

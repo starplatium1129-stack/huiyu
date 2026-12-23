@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_morning_mirror_precise_measurement",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2521,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "epsilon_morning_mirror_precise_measurement",
     "characterId": "epsilon_shadow",
@@ -12,7 +12,7 @@
     "title": "厄普西隆 · 晨起明镜的细致校验",
     "category": "绝密匠心",
     "description": "晨光斜入的华丽起居室内，她坐在雕花梳妆台前的软垫圆凳上，指尖微凝幽蓝细光，侧首认真比对立镜边缘的刻度与笔记。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "晨光洒满的奢华私密梳妆室与雕花落地镜前",
     "action": "坐在华丽梳妆台前的软凳上，侧身对着雕花落地镜与手写记录，指尖流转着微弱魔力光丝，神情专注严肃。",
     "timeOfDay": "morning",

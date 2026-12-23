@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_workshop_night_cooling_sweat",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2630,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "chen_qianyu_workshop_night_cooling_sweat",
     "characterId": "chen_qianyu",
@@ -12,7 +12,7 @@
     "title": "陈千语 · 机械工坊的深夜微热",
     "category": "私密温存",
     "description": "深夜微亮的机械工坊里，她倚靠在堆满工具的金属工作台边，微微仰头闭目迎着电风扇吹来的凉风小憩片刻。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "深夜安静的机械工坊与立式凉风电扇旁",
     "action": "倚靠在金属工作台边，微微仰头迎着电风扇凉风小憩",
     "timeOfDay": "night",

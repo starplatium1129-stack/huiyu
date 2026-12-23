@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3425,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "iino_miko_lingerie_whisper",
     "characterId": "iino_miko",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "深夜的公寓单人床角落，她戴着大包耳耳机紧紧抱着毛绒小熊抱枕，闭眼蜷缩在被窝里享受海浪声。",
     "outfitId": "white_pintuck_nightdress",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],

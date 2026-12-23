@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_market_town",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 382,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:46:31.676432100+00:00",
   "data": {
     "id": "elaina_market_town",
     "title": "伊雷娜 · 异国小镇市集的糕点时光",
@@ -62,7 +62,7 @@
       "travel film grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "outfitId": "sfw_travel_witch_cape",
     "compositionIntent": "group",
     "animaCaption": "A candid wide horizontal daytime photograph shows her perched lightly on the stone ledge of a town square fountain, holding an open kraft paper bag of flaky pastries with both hands as she looks happily down at her treat. Clear sparkling fountain water ripples quietly behind her edge beside sunlit cobblestone paving. Across the left plaza, striped canvas market canopies, fruit crates, and pastel stucco houses frame the lively street. Warm golden afternoon sunlight balances cool archway shadows, delivering charming travel warmth and a softly blurred background.",

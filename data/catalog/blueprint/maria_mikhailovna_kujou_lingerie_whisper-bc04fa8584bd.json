@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3354,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "maria_mikhailovna_kujou_lingerie_whisper",
     "characterId": "maria_mikhailovna_kujou",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "冬夜初雪悄然飘落窗外，欧式卧室内壁炉木柴轻响，她跪坐在厚软羊毛地毯上，双手轻覆温热瓷杯，垂眸望向跳动的炉火。",
     "outfitId": "white_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],

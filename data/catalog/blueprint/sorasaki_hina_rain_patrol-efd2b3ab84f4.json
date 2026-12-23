@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_rain_patrol",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 849,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "action": "安静坐在雨夜车站廊下木椅上，单手稳扶斜倚身侧的透明雨伞柄，目光落在前方反光路面",
     "adult": false,
@@ -60,7 +60,7 @@
       "soft focus",
       "peaceful patrol"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "gehenna",

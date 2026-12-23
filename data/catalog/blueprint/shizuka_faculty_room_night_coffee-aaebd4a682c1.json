@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_faculty_room_night_coffee",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2775,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "shizuka_faculty_room_night_coffee",
     "characterId": "shizuka_hiratsuka",
@@ -12,7 +12,7 @@
     "title": "平冢静 · 深夜职员室的咖啡余温",
     "category": "Oregairu",
     "description": "深夜空无一人的教员室只留下一盏台灯，她靠坐在转椅上微微仰背放松，单手端着热腾腾的马克杯吹开热气，目光越过办公桌望向窗外静谧夜色。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "夜晚空无一人的高中教员室",
     "action": "靠坐在转椅上微仰靠背，单手端着马克杯吹开热气望向窗外夜色",
     "timeOfDay": "深夜加班",

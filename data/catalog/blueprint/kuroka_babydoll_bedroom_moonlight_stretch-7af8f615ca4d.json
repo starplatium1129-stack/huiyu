@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroka_babydoll_bedroom_moonlight_stretch",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2750,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "id": "kuroka_babydoll_bedroom_moonlight_stretch",
     "characterId": "kuroka",
@@ -12,7 +12,7 @@
     "title": "黑歌 · 月光卧房大床上的舒展伸懒腰",
     "category": "High School DxD",
     "description": "夜深月明，黑歌在柔软床铺上舒展身姿，半透明黑色蕾丝睡裙轻拂肌肤，双耳轻抖，如夜猫般娇懒诱人。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "清凉银月洒入窗棂的安静私密卧房大床",
     "action": "跪坐在松软被褥中央高举双臂轻轻伸展懒腰，微仰脖颈轻闭双眼，享受窗外透入的清朗月色",
     "timeOfDay": "深夜",

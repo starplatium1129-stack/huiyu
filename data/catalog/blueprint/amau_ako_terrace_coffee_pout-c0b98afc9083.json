@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_terrace_coffee_pout",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2097,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "amau_ako_terrace_coffee_pout",
     "characterId": "amau_ako",
@@ -12,7 +12,7 @@
     "title": "天雨亚子 · 露台咖啡座的夜风",
     "category": "日常相处",
     "description": "俯瞰城市夜景的静谧露台咖啡座，她坐在黑色铁艺椅上轻倚桌沿，侧头望着栏杆外流动的暖黄车灯。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "俯瞰城市夜景的户外露台咖啡座",
     "action": "坐在铁艺椅上轻靠桌边，侧头静望远处的城市灯海",
     "timeOfDay": "night",

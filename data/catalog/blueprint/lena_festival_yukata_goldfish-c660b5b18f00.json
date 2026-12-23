@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lena_festival_yukata_goldfish",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1355,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "action": "蹲在金鱼摊浅水池边，轻轻举起托着红金鱼的纸网，偏头望向身侧的灯笼与水波微笑",
     "adult": false,
@@ -54,7 +54,7 @@
       "river pebbles",
       "evening haze"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
     "sceneTags": [
       "festival",

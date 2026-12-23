@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_unfinished_book",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2502,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:34.650404400+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_unfinished_book",
     "characterId": "mitsukasa_ayase",
@@ -52,7 +52,7 @@
       "gentle lighting"
     ],
     "animaCaption": "Resting peacefully during late night, she leans into plush sofa pillows with her hands gently cradling a closed hardcover book marked by a slender thread bookmark. The upper plaster wall fades into quiet midnight shadow above the padded sofa backrest. Lower corners reveal a glass vase with a single botanical sprig opposite a dark walnut coffee table edge. Intimate warm lamplight contrasts against deep cool night tones in a vertical candid shot with airy soft bokeh and shallow depth of field.",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lala_bedroom_nightgown_tail_touch_giggle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1238,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "侧卧在柔软白色床褥间，轻抱圆润抱枕偏头低笑，尾巴尖端轻卷在被褥边缘",
     "camera": "略低平斜侧角竖屏抓拍，前景柔软被褶形成自然框景",
@@ -55,7 +55,7 @@
       "soft texture",
       "high detail"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "bed",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_riverbank_sunset_chain_walk",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1213,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:46:33.058597600+00:00",
   "data": {
     "action": "屈膝侧坐在河堤草坡石阶上，双手轻扶身侧风干木桩，偏首望向远处波光粼粼的河面",
     "camera": "微低角度宽画幅侧后取景，芒草前景虚化，浅景深",
@@ -56,7 +56,7 @@
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sceneTags": [
       "riverbank",
       "grass_hill",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_morning_camisole_window_stretch",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2726,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
+  "updatedAt": "2026-12-23T14:46:37.861236900+00:00",
   "data": {
     "id": "viper_nikke_morning_camisole_window_stretch",
     "characterId": "viper_nikke",
@@ -13,7 +13,7 @@
     "category": "私密温存",
     "description": "清晨的阳光穿过轻盈飘动的薄纱窗帘洒满卧室，她坐在软垫窗台边沿微微后仰舒展肩背，目光懒散地望向窗外初升的淡金天光。",
     "action": "坐在软垫窗台边微微后仰舒展肩背，目光懒洋洋望向晨曦窗外。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阳光充盈的豪华公寓卧室窗边",
     "timeOfDay": "morning",
     "lighting": "晨光穿透半透明纱帘在柔软床铺与木地板上铺开温暖柔光",

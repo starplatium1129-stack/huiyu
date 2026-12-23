@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_courtyard_bench_coin_toss",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2474,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:46:30.420614700+00:00",
   "data": {
     "id": "alexia_courtyard_bench_coin_toss",
     "characterId": "alexia_midgar",
@@ -12,7 +12,7 @@
     "title": "阿蕾克希亚 · 黄昏庭院的银币戏谑",
     "category": "契约日常",
     "description": "落日余晖洒满中庭木长椅，阿蕾克希亚双腿交叠，抛玩着指尖的一枚闪亮银币，微仰下巴带着得意又傲娇的浅笑看着坐在身旁的少年。",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "location": "盛开玫瑰丛旁、晚霞洒满石板路的学院古典庭院",
     "action": "优雅坐在长椅上轻交双腿，指尖灵巧抛起一枚闪亮银币，微仰下巴带着得意又傲娇的浅笑望向侧方",
     "timeOfDay": "sunset",
