@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuuka_rainy_day_coffee_shelter",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 914,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "双手捧着热咖啡杯端坐在木椅上，微缩肩膀，羞怯抬眸注视对面",
-    "camera": "first-person slightly high three-quarter angle across rainy cafe table, steaming latte foreground, medium close-up",
+    "action": "端坐在温暖的靠窗木椅上，双手小心捧着冒着白气的陶瓷热咖啡杯，微微缩起双肩，羞怯地抬眼望向窗外雨帘",
+    "camera": "intimate warm interior framing beside rain-streaked streetfront cafe glass",
     "category": "约会日常",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -16,29 +16,43 @@
     "description": "街角静谧的欧式木质咖啡馆内，窗外细雨蒙蒙。优香脱下米色风衣搭在椅背上，双手捧着冒着热气的拿铁咖啡杯，微微低头偷瞄着坐在对面的老师，耳根泛起一抹可爱的红晕——「咳……今天的行程全是我按照预算和时间表严密制订的，可不是什么特意挑选的约会路线哦……！」",
     "id": "yuuka_rainy_day_coffee_shelter",
     "lighting": "窗外冷色雨光与室内暖黄色吊灯交融",
-    "location": "学园都市街角温馨咖啡馆窗边",
+    "location": "午后细雨绵绵的街角温馨咖啡馆窗边",
     "mood": "羞怯甜蜜",
     "negativeTokens": [],
     "outfitId": "rainy_cafe_sweater",
-    "promptProse": "Viewed from a cozy first-person, slightly elevated three-quarter angle across the cafe table beside rain-streaked glass, Yuuka cups a steaming latte in both hands and glances up shyly while her beige coat drapes over the chair back.",
+    "promptProse": "Inside a cozy corner cafe sheltered from a steady afternoon downpour, she sits neatly on a bentwood chair facing a small circular table beside the rain-streaked glass. Both hands cup a warm ceramic mug of freshly poured coffee, her shoulders drawing lightly inward as soft curls of steam drift gently upward across her cheek. Her gaze lifts shyly toward the blurred gray street outside where amber cafe reflections merge smoothly with passing raindrops tracing down the pane. A small folded napkin, potted trailing ivy along the sill, and glowing Edison bulbs suspended from timber beams enrich the soft interior. Rich warm tungsten lighting contrasts gently against the cool slate-blue storm beyond the window, creating an inviting shelter from the rain.",
     "promptTokens": [
-      "latte",
-      "shy glance",
-      "cafe",
-      "rain",
-      "window",
-      "medium close-up",
-      "both hands",
-      "blush",
-      "warm lighting",
-      "cool lighting",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "blurred foreground",
-      "depth of field"
+      "solo",
+      "1girl",
+      "seated",
+      "wooden chair",
+      "holding mug",
+      "cupping coffee",
+      "steam",
+      "looking away",
+      "shy smile",
+      "gentle blush",
+      "cozy cafe",
+      "round table",
+      "ceramic mug",
+      "coffee",
+      "window pane",
+      "raindrops",
+      "rainy day",
+      "street reflection",
+      "potted ivy",
+      "edison bulb",
+      "afternoon rain",
+      "warm indoor light",
+      "cool blue exterior",
+      "contrast lighting",
+      "soft bokeh",
+      "sheltered mood",
+      "tranquil atmosphere",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cafe",
       "coffee_shop",
@@ -58,9 +72,44 @@
       "depth_of_field"
     ],
     "timeOfDay": "午后阴雨",
-    "title": "早濑优香 · 雨幕咖啡馆约会",
+    "title": "早濑优香 · 雨幕咖啡馆的温热午后",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from a cozy first-person slightly elevated three-quarter angle across the rainy cafe table, both hands cup a steaming latte as she glances up shyly."
+    "animaCaption": "She sits comfortably at a small round wooden table beside a rain-streaked window inside a warm neighborhood cafe. Holding a steaming ceramic coffee mug gently with both hands, she draws warmth quietly against her palms. Her shy, thoughtful gaze drifts outward to watch shimmering raindrops slide down the cool gray streetfront glass. Trailing potted ivy, a tiny saucer, and glowing warm pendant bulbs frame the tranquil sheltered corner. Soft amber indoor glow contrasts delicately with misty slate-blue afternoon rain outside.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a steaming ceramic coffee mug held gently over a small wooden cafe table",
+        "bbox": [
+          0.54,
+          0.36,
+          0.84,
+          0.64
+        ]
+      },
+      {
+        "caption": "a large cafe window streaked with raindrops overlooking a misty street",
+        "bbox": [
+          0.04,
+          0.62,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "glowing warm Edison pendant bulbs hanging above potted trailing ivy",
+        "bbox": [
+          0.06,
+          0.04,
+          0.48,
+          0.34
+        ]
+      }
+    ]
   }
 }

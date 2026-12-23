@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_r18_b7_02",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 310,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "medea_caster_r18_b7_02",
-    "title": "美狄亚 · 龙牙魔药温汤水光湿身独奏",
+    "title": "美狄亚 · 工房药草汤池的夜光",
     "category": "水光湿身",
     "characterId": "medea_caster",
-    "description": "散发着神代草药芬芳的水池。美狄亚赤裸地倚在雕花石壁上，薄透的紫色薄纱浸水后紧贴在成熟曼妙的胸腰曲线上。单手在热水中抚弄着自己早已湿透的私处，尖耳泛起艳丽的红晕——「宗一郎大人……只要看着您的背影……我就无法自控……」",
-    "location": "工房药草汤池·夜",
-    "action": "靠石壁紫纱湿透贴身，尖耳通红手探水底自抚，蓝眸迷醉仰头轻喘",
+    "description": "深夜幽静的古代炼金工房汤池里，她安静倚靠在微温石壁旁，飘浮的药草花瓣与淡紫水晶灯映亮水面微光。",
+    "location": "深夜微光的炼金工房石砌药草汤池",
+    "action": "安静地斜倚在石砌药草汤池的温润内壁旁，指尖轻拨浮着紫瓣的水波，微微仰头望向石顶垂下的淡紫微光水晶。",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "紫色魔导水晶与暖黄油灯在水汽间交错，石墙泛出古老神秘的青铜暗影。",
+    "camera": "微斜侧景低角度构图，借由漂浮药草与水晶光斑突出神秘柔和感。",
+    "mood": "迷醉、宁静、带着远离尘嚣的魔法夜色与安详。",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,26 +30,40 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "Medea rests against the carved stone wall of the herbal pool, touching herself beneath the water as her soaked purple silk clings to her chest; water reflections move across the carved stone.",
+    "promptProse": "She rests leaning her shoulder against the warm carved stone wall of a secluded alchemy herb bath late at night, trailing one hand through floating pale blossoms while tilting her gaze upward toward shimmering violet crystal lamps suspended overhead. Arranged along the wide damp coping sit an engraved glass potion flask, a ceramic mortar with crushed herbs, and a brass oil dish glowing faintly. workshop clutter fills the dim corner, including dried lavender bundles hanging above a shelf, mineral droplets glistening on stone mortar edges, curling ribbons of aromatic steam, and glowing dust particles rising slowly. Left, mossy stone arches frame stacked leather tomes, right, faint violet runes illuminate calm water ripples, and behind, dark arched vaults retreat into misty shadow. Enchanted lavender light contrasts with sparse amber oil flames, in a candid low angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "wet purple gauze wrap",
-      "see-through",
-      "pointed ears",
-      "masturbation",
-      "hand between legs",
-      "spring",
-      "steam",
-      "leaning against stone wall",
-      "blushing ears",
-      "water reflection",
-      "medium shot",
-      "soft lighting"
+      "alchemy workshop",
+      "herb bath",
+      "night",
+      "stone pool",
+      "leaning on wall",
+      "off-camera gaze",
+      "looking up",
+      "floating blossoms",
+      "trailing hand",
+      "aromatic steam",
+      "violet crystal lamp",
+      "potion flask",
+      "ceramic mortar",
+      "crushed herbs",
+      "brass oil dish",
+      "dried lavender",
+      "stone arches",
+      "leather tomes",
+      "faint glowing runes",
+      "dark vaults",
+      "lavender glow",
+      "amber oil flame",
+      "mystical calm",
+      "ancient magic",
+      "candid low angle",
+      "angled framing",
+      "wet stone texture",
+      "glowing dust",
+      "serene solitude"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -64,6 +78,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She rests against the carved stone wall, one hand beneath the pool water."
+    "animaCaption": "She leans calmly against the stone wall of an alchemy herb bath at night, trailing one hand among floating blossoms while gazing up at shimmering violet crystal lamps. A glass potion flask, ceramic mortar, and brass oil dish rest on the damp coping. Hanging dried lavender, glowing dust, and aromatic steam enrich the space. Stone arches and tomes line the left, faint runes shimmer on the right, and dark vaults fade behind her. Lavender light meets warm oil flames in a candid angled frame.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "engraved glass potion flask and ceramic mortar on stone rim",
+        "bbox": [
+          0.58,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "hanging dried lavender bundles above glowing brass oil dish",
+        "bbox": [
+          0.12,
+          0.06,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "shimmering violet crystal lamp illuminating drifting steam",
+        "bbox": [
+          0.09,
+          0.66,
+          0.34,
+          0.86
+        ]
+      }
+    ]
   }
 }

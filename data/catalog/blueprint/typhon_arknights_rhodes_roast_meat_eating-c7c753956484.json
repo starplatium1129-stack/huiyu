@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_rhodes_roast_meat_eating",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 700,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "typhon_arknights_rhodes_roast_meat_eating",
     "characterId": "typhon_arknights",
-    "title": "提丰 · 煎好的蘑菇先给你尝",
-    "description": "家里小厨房，提丰穿梅紫棉裙与燕麦色围裙，把煎好的蘑菇装进小碟递给你。她微微侧头等你评价，另一只手把锅铲搁在台面上；平底锅和切好的蔬菜都留在灶边。",
+    "title": "提丰 · 料理台前的刚出锅蘑菇",
+    "description": "晚饭前的温暖厨房里，她靠在木质料理台边缘，低头端详小碟里滋滋冒香的煎蘑菇，带着期待的浅笑。",
     "category": "相伴日常",
-    "location": "家中厨房料理台",
-    "action": "把装着煎蘑菇的小碟递向镜头，等待评价",
-    "mood": "认真又有点期待",
-    "lighting": "厨房暖色吊灯",
+    "location": "晚饭前热气腾腾的居家厨房料理台",
+    "action": "斜倚厨房料理台边缘，双手托着盛满金黄煎蘑菇的小陶瓷碟，低头嗅着香气浅浅笑着。",
+    "mood": "温馨、烟火气、等待晚餐的满足感",
+    "lighting": "抽油烟机暖黄灯带照亮料理台面与蒸汽，窗外透入柔和蓝灰暮色",
     "timeOfDay": "晚饭前",
-    "camera": "medium shot, slightly high-angle three-quarter kitchen-counter view beside the frying pan",
+    "camera": "斜侧平视近景，借前景调味瓶与餐盘形成丰富层次",
     "outfitId": "plum_home_apron",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kitchen",
       "stove",
@@ -35,23 +35,77 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "mushrooms",
-      "plate",
-      "kitchen",
-      "medium shot",
-      "offering food",
-      "head tilt",
-      "smile",
-      "spatula beside pan",
-      "warm lighting",
-      "slightly high angle",
-      "three-quarter view"
+      "leaning on counter",
+      "holding small plate",
+      "looking down at food",
+      "off-camera gaze",
+      "warm eager smile",
+      "cozy home kitchen",
+      "wooden countertop",
+      "sauteed mushrooms",
+      "ceramic saucer",
+      "cast-iron skillet",
+      "wooden spatula",
+      "chopped herbs dish",
+      "olive oil bottle",
+      "salt shakers",
+      "damp cloth",
+      "tiled backsplash",
+      "stainless sink",
+      "dusk window light",
+      "open wooden shelves",
+      "stacked bowls",
+      "spice jars",
+      "dining table background",
+      "evening prep",
+      "warm golden lighting",
+      "cool twilight contrast",
+      "rising steam wisps",
+      "homey comforting mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "photo background"
     ],
-    "promptProse": "Seen from an affectionate slightly high three-quarter perspective across the warmly lit kitchen counter, Typhon extends a plate of sauteed mushrooms in her plum apron with a slight head tilt and hopeful smile beside the resting spatula and frying pan.",
+    "promptProse": "She leans comfortably sideways against a warm wooden kitchen countertop, holding a ceramic saucer of glistening sautéed mushrooms while smiling down at the dish. A heavy cast-iron skillet resting on a cooled burner, a wooden spatula, and a small glass dish of chopped herbs sit right beside her along the tiled backsplash. Specks of cracked pepper, a damp kitchen cloth, a glass olive oil bottle, and ceramic salt shakers clutter the prep zone. On the left a deep stainless sink sits beneath a dusk-lit window, on the right open wall shelves display stacked bowls and spice jars, and in the background a softly lit dining table waits near a doorway. Warm under-cabinet golden light contrasts with cool blue twilight entering the window as faint wisps of steam curl upward, captured from a candid angled perspective.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from a homey slightly high three-quarter angle across the warm kitchen stove, Typhon holds out a small plate of freshly sauteed mushrooms with a curious head tilt waiting for a taste verdict. A spatula rests beside the pan under soft pendant lighting."
+    "animaCaption": "She leans casually against a wooden kitchen counter, cupping a small ceramic plate of steaming sautéed mushrooms while smiling down at the food. A cast-iron skillet, wooden spatula, and bowl of chopped herbs sit beside the tiled backsplash. Cracked pepper specks, a damp cloth, olive oil bottle, and salt shakers add realistic prep clutter. A sink under a dusk window marks the left, open shelves with stacked bowls line the right, and a dining table waits behind. Warm golden counter light contrasts with cool twilight and rising steam from a candid angle.",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy cast-iron skillet with a wooden spatula resting on the countertop burner",
+        "bbox": [
+          0.56,
+          0.62,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "open wooden wall shelves stacked with ceramic bowls and glass spice jars",
+        "bbox": [
+          0.08,
+          0.68,
+          0.48,
+          0.96
+        ]
+      },
+      {
+        "caption": "dusk-lit kitchen window above the stainless sink on the left",
+        "bbox": [
+          0.12,
+          0.03,
+          0.62,
+          0.24
+        ]
+      }
+    ]
   }
 }

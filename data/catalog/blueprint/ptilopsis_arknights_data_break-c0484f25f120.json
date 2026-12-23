@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_data_break",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3046,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-06T14:56:43.093Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "ptilopsis_arknights_data_break",
     "characterId": "ptilopsis_arknights",
     "outfitId": "standard",
-    "title": "白面鸮 · 数据整理完毕",
+    "title": "白面鸮 · 上午办公桌的数据整理小歇",
     "category": "泰拉日常",
-    "description": "最后一份记录归档后，她合上文件夹，宣布本次整理完成，准备去喝水。",
-    "location": "办公桌",
-    "action": "合上文件夹",
+    "description": "上午窗明几净的办公室里，她安稳坐在木质转椅上，一手轻按刚刚合拢的厚文件夹，垂眸享受整理完毕后的短暂安静。",
+    "location": "日光柔和、资料整齐的上午办公室桌前",
+    "action": "倚靠在办公椅背上微微放松，一手轻搭合拢的蓝色文件夹封面，目光安静停留在桌角绿植。",
     "timeOfDay": "上午",
-    "lighting": "窗边日光",
-    "camera": "中景，文件夹与桌面同框",
-    "mood": "平静",
+    "lighting": "侧窗洒入均匀清朗的上午自然光，桌面金属与白纸折射出干净柔和的明暗",
+    "camera": "办公桌斜侧方微俯拍，把叠放整齐的文件夹与咖啡杯纳入前景层次",
+    "mood": "整洁、舒心、完成工作后的轻盈松弛",
     "sceneTags": [
       "sitting",
       "closing folder",
@@ -25,26 +25,80 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "At a sleek laboratory terminal, Ptilopsis snaps a bulky research folder shut as on-screen diagnostic charts settle into standby mode. A desktop organizer holding stylus pens and data chips gleams beside her keyboard in the fading blue twilight.",
-    "animaCaption": "With the final data batch logged, she firmly closes the binder and exhales quietly, concluding her analytical cycle for the day.",
+    "promptProse": "Seated calmly back into an ergonomic desk chair beside a tidy workstation, she turns her serene off-camera gaze gently toward a small potted fern on the window corner while resting one palm squarely upon a freshly closed thick folder. Grouped neatly across the smooth desk sit an aligned stack of archival binders, a lidded ceramic travel cup, and a sleek silver ballpoint pen parallel to a metal ruler. Tiny paper clips gathered in a shallow dish, a faint pencil check mark on a sticky pad, and soft monitor glare mark authentic daytime workflow. Frosted glass office partitions anchor the left side, bright venetian blinds spill clean light from the right, and calm corridor shelving fades dimly into the background. Crisp morning daylight balances gentle cool desk shadows as dust motes drift slowly across a slightly elevated diagonal candid frame.",
+    "animaCaption": "Seated calmly in a desk chair at a tidy office workstation, she looks softly off-camera toward a small potted fern while resting one hand atop a closed thick folder. Stacked archival binders, a travel cup, and a sleek pen sit neatly aligned nearby. Paper clips, a checked sticky note, and faint glare add grounded office detail. Frosted glass partitions stand left, bright venetian blinds filter light right, and quiet shelves recede behind. Crisp morning daylight balances cool shadows inside a slightly elevated diagonal candid view.",
     "promptTokens": [
-      "sitting at office desk",
-      "closing project folder",
-      "glowing computer terminal",
-      "data charts",
-      "desktop organizer",
-      "Rhine Lab office",
-      "twilight window",
-      "cool and warm lighting",
-      "medium shot"
+      "seated",
+      "desk chair",
+      "office workstation",
+      "looking away",
+      "off-camera gaze",
+      "closed folder",
+      "archival binders",
+      "travel cup",
+      "ballpoint pen",
+      "metal ruler",
+      "paper clips",
+      "sticky pad",
+      "potted fern",
+      "glass partitions",
+      "venetian blinds",
+      "corridor shelves",
+      "morning daylight",
+      "clean shadows",
+      "floating dust",
+      "neat organization",
+      "calm relief",
+      "focused break",
+      "slightly elevated angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic clarity",
+      "serene"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "aligned thick archival binders and a closed desk folder",
+        "bbox": [
+          0.56,
+          0.08,
+          0.88,
+          0.36
+        ]
+      },
+      {
+        "caption": "bright venetian window blinds filtering morning light",
+        "bbox": [
+          0.04,
+          0.68,
+          0.56,
+          0.98
+        ]
+      },
+      {
+        "caption": "a small potted green fern beside a ceramic travel cup",
+        "bbox": [
+          0.46,
+          0.66,
+          0.82,
+          0.9
+        ]
+      }
+    ]
   }
 }

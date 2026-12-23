@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_r18_cabin_rope",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 612,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐在床沿，解开发绳",
+    "action": "微微低头安静坐在整洁的舱室床沿，双手抬至发侧轻缓解开系紧的发绳，视线安静地落在床边木箱与发梢上。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "略偏侧的斜角构图，借由床沿与金属储物柜建立安静的私密空间。",
     "category": "成人",
     "characterId": "skadi_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "昏暗的船舱大床上，褪去厚重风衣与皮手套的斯卡蒂坐在床沿，抬手解开发绳，瀑布般的银发如银河倾泻铺满雪白的香肩。她深红色的眼眸中泛起醉人的柔光——「深海的血脉让我力大无穷……但面对你的时候，我只想把最柔软脆弱的一面献给你。」",
+    "description": "夜色低垂的金属舱室内，她安静坐在床沿轻缓解开发绳，银白发丝顺肩垂落，暖黄壁灯在铁壁上投出柔和光圈。",
     "id": "skadi_arknights_r18_cabin_rope",
     "kreaStyleHint": "",
-    "lighting": "dim warm lamp",
-    "location": "罗德岛舱室",
-    "mood": "卸下警惕",
+    "lighting": "低亮度暖橘壁灯照亮床沿与发梢，四周金属舱壁沉入静谧青灰暗部。",
+    "location": "夜间柔和灯光的舰船单人舱室",
+    "mood": "柔和、疲惫中带着彻底放松的安宁。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -30,18 +30,39 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Skadi sits on the cabin bunk’s edge, lifting a loosened hair tie with both hands as silver hair falls over her shoulders; the warm lamp catches her fingers and red eyes.",
+    "promptProse": "She sits on the edge of a narrow cabin bunk at night, lifting both hands behind her ear to untie a slender dark hair cord while gazing downward toward the wooden footlocker. On the small metal ledge next to her rest a coiled length of smooth cord, a glass carafe of water, and an unlit pocket lantern. travel details linger around the space, including faint scuff marks along the bunk frame, a small notebook tucked beside the carafe, a resting smooth shell token, and creased bedding pushed back. Left, cool riveted bulkhead panels frame a dark observation slit, right, a tall steel locker catches a soft pool of lamp glow, and in the background a sliding hatch rests firmly shut. Warm amber sconce illumination contrasts with deep blue-gray cabin shadows, in a candid angled side perspective.",
     "promptTokens": [
-      "holding hair tie",
-      "sitting",
-      "bunk",
-      "cabin",
+      "ship cabin",
       "night",
-      "sitting on bunk",
-      "both hands",
-      "warm lamp"
+      "cabin bunk",
+      "seated on edge",
+      "off-camera gaze",
+      "looking down",
+      "untying hair cord",
+      "raised hands",
+      "wooden footlocker",
+      "glass water carafe",
+      "pocket lantern",
+      "coiled cord",
+      "shell token",
+      "small notebook",
+      "riveted wall",
+      "steel locker",
+      "sliding hatch",
+      "warm sconce light",
+      "blue-gray shadows",
+      "quiet evening",
+      "peaceful fatigue",
+      "soft rim light",
+      "candid angled framing",
+      "side view",
+      "scifi cabin",
+      "minimal clutter",
+      "relaxed posture",
+      "calm solitude",
+      "muted palette"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "cabin",
@@ -51,7 +72,42 @@
       "lamp"
     ],
     "timeOfDay": "夜晚",
-    "title": "斯卡蒂 · 舱室解发",
-    "animaCaption": "Both hands lift the loosened tie as her hair falls over her shoulders."
+    "title": "斯卡蒂 · 舱室床沿的安静夜色",
+    "animaCaption": "She sits quietly on the edge of a cabin bunk at night, raising both hands to untie a dark hair cord while looking down toward a wooden footlocker. Nearby sit a coiled cord, a glass water carafe, and a pocket lantern. Scuffs on the frame, a small notebook, and a resting shell token add lived-in warmth. Riveted walls frame a dark slit on the left, a steel locker glows on the right, and a closed hatch recedes behind her. Warm amber light meets blue-gray shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass water carafe and small pocket lantern on steel ledge",
+        "bbox": [
+          0.54,
+          0.7,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "weathered wooden footlocker resting near bunk frame",
+        "bbox": [
+          0.74,
+          0.08,
+          0.94,
+          0.3
+        ]
+      },
+      {
+        "caption": "dark narrow observation slit in riveted metal bulkhead",
+        "bbox": [
+          0.1,
+          0.06,
+          0.38,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,41 +1,57 @@
 {
   "kind": "blueprint",
   "id": "iori_schale_office_flustered_feet",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 929,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐在木椅上双手抱胸别过头，一只黑丝小腿向前伸出，满脸通红羞愤娇嗔",
-    "camera": "medium shot, slightly high angle",
+    "action": "坐在接待区硬朗的实木扶手椅上微微偏转身体，双手抱臂靠向椅背，别过脸望向窗外晴空，眼神别扭又带着些许不甘。",
+    "camera": "略低斜侧角度，突出简洁现代的办公空间线条与人物别扭有趣的姿态。",
     "category": "学园日常",
     "characterId": "shiromi_iori",
     "coverageTags": [
       "daily"
     ],
-    "description": "夏莱办公室安静的茶歇区内，伊织气鼓鼓地坐在木椅上，一只裹着黑丝的修长美腿被老师捧在手心里。她整张小脸涨得通红，尖尖的恶魔小尖牙紧咬，头顶的浅紫准星光环剧烈闪烁，双手抱胸拼命别过头去——「变、变态老师！你在摸哪里啊！只是稍微有些扭伤而已……不许舔！绝对不许舔啊——！！」",
+    "description": "阳光明亮的办公室接待区里，她抱着双臂别过脸坐在温润木椅上，脸颊微微泛红，桌角茶杯飘着淡雅热气。",
     "id": "iori_schale_office_flustered_feet",
-    "lighting": "室内温馨漫射光与透过窗帘的柔和日光",
-    "location": "夏莱（SCHALE）中央办公室接待区",
-    "mood": "羞愤傲娇",
+    "lighting": "通透午后日光穿过百叶落地窗斜照在地板与木桌上，与室内白墙阴影形成明快反差。",
+    "location": "现代办公接待区窗边木椅",
+    "mood": "傲娇别扭、明快轻松、午后办公、幽默日常",
     "negativeTokens": [],
     "outfitId": "disciplinary_uniform",
-    "promptProse": "Seated with arms folded, she extends her stockinged lower leg into the viewer's supporting hands for inspection and turns her flushed face aside; soft window light falls across her ankle and the chair.",
+    "promptProse": "She sits angled sideways in a sturdy light oak armchair in a bright office reception, folding her arms as she turns her head stubbornly away toward the window blinds, a faint flustered pink tint softening her profile while her gaze avoids the desk. On the glass-topped side table sit a steaming paper coffee cup, a thick clipboard stacked with signed forms, and a rolled architectural blueprint. Clutter collects nearby, including a stray binder clip, a sleek desk pen resting diagonally, and a visitor badge lanyard draped over the chair corner. On the left floor-to-ceiling windows stream crisp daylight across pale timber flooring, while on the right organized steel filing cabinets anchor the wall, and framed glass partitions reveal blurred hallways behind her. Bright afternoon sunbeams carve sharp diagonal shadows as small dust specks drift through the room, from a candid angled view.",
     "promptTokens": [
-      "sitting",
-      "office chair",
-      "crossed arms",
-      "leg up",
-      "blush",
-      "looking away",
-      "office",
-      "afternoon",
-      "medium shot",
-      "heavy blush",
-      "hands supporting leg",
-      "window light"
+      "modern office reception",
+      "sitting in oak armchair",
+      "arms folded loosely",
+      "turning head away",
+      "off-camera gaze",
+      "looking toward blinds",
+      "flustered expression",
+      "glass-topped side table",
+      "steaming paper coffee cup",
+      "clipboard with forms",
+      "rolled blueprint",
+      "metal binder clip",
+      "desk pen",
+      "visitor badge lanyard",
+      "floor-to-ceiling windows",
+      "pale timber flooring",
+      "steel filing cabinets",
+      "glass hallway partitions",
+      "bright afternoon sunlight",
+      "diagonal window shadows",
+      "floating dust specks",
+      "clean crisp contrast",
+      "lighthearted awkward mood",
+      "candid angled framing",
+      "three-quarter perspective",
+      "shallow depth of field",
+      "photo background",
+      "natural office lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "office",
       "chair",
@@ -50,7 +66,42 @@
       "fangs"
     ],
     "timeOfDay": "下午",
-    "title": "银镜伊织 · 夏莱办公室的羞愤惩戒",
-    "animaCaption": "The viewer's hands support her extended stockinged leg as she turns her flushed face aside."
+    "title": "银镜伊织 · 接待区木椅的别扭午后",
+    "animaCaption": "She sits sideways in an oak armchair inside a bright office reception area, folding her arms and turning her head away toward window blinds with a faint flustered tint. The glass side table holds a coffee cup, a clipboard of forms, and a rolled blueprint. Clutter includes a binder clip, a resting pen, and a draped visitor lanyard. Tall sunlit windows stand left, steel filing cabinets sit right, and glass partitions blur hallways behind her. Bright afternoon beams cast crisp diagonal shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass side table with clipboard and coffee cup",
+        "bbox": [
+          0.54,
+          0.56,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling windows with sunlit blinds",
+        "bbox": [
+          0.06,
+          0.02,
+          0.7,
+          0.28
+        ]
+      },
+      {
+        "caption": "steel filing cabinets along wall",
+        "bbox": [
+          0.14,
+          0.74,
+          0.76,
+          0.97
+        ]
+      }
+    ]
   }
 }

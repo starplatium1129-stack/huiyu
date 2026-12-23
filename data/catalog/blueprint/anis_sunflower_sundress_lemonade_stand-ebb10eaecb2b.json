@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "anis_sunflower_sundress_lemonade_stand",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1899,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "anis_sunflower_sundress_lemonade_stand",
     "characterId": "anis_nikke",
-    "title": "阿尼斯 · 夏日明黄碎花吊带裙与冰镇柠檬水",
+    "title": "阿尼斯 · 夏日集市与冰镇柠檬水",
     "description": "初夏微风拂过的热闹露天集市旁，阿尼斯身穿明黄色碎花吊带连衣裙。她单手递出一杯凝结着清凉水珠的柠檬冷饮，在斑驳树影下冲你元气满溢地展颜欢笑，裙摆随微风轻轻拂动。",
     "category": "假日漫游",
     "location": "前哨基地遮阳树荫集市",
-    "action": "手递冰柠檬水，露出元气自信的灿烂笑颜",
+    "action": "坐在木质集市凳上，双手递出插着吸管的冰镇柠檬水，露出元气灿烂的夏日笑容",
     "mood": "明朗愉悦",
     "lighting": "树荫斑驳的明亮夏日阳光",
     "timeOfDay": "午后",
-    "camera": "slightly low angle, three-quarter view, cowboy shot",
+    "camera": "bright wide summer market shot framed beneath striped canvas awnings, leafy tree shade, and sunlit cobblestone stall",
     "outfitId": "summer_sunflower_sundress",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "street",
       "yellow_sundress",
@@ -31,27 +31,76 @@
       "cowboy_shot"
     ],
     "promptTokens": [
-      "outdoors",
-      "yellow floral sundress",
-      "spaghetti straps",
-      "bare shoulders",
-      "holding iced lemonade cup",
+      "1girl",
+      "solo",
+      "summer market",
+      "lemonade stand",
+      "wooden stool",
+      "seated",
+      "offering glass",
+      "iced lemonade",
+      "lemon slices",
+      "mint sprig",
       "bright smile",
-      "medium blonde hair",
-      "cleavage",
+      "looking sideways",
+      "wicker basket",
+      "glass dispenser",
+      "chalk menu board",
+      "striped awning",
+      "leafy tree shade",
       "dappled sunlight",
-      "tree shade",
-      "summer breeze",
-      "market stalls background",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "cobblestones",
+      "market pennants",
+      "wide shot",
+      "counter height",
+      "vibrant citrus",
+      "cheerful energy",
+      "bright daylight",
+      "festival warmth",
+      "refreshing mood",
+      "soft bokeh",
+      "photo background"
     ],
-    "promptProse": "Captured from a bright slightly low three-quarter angle beneath tree shade along a sunlit park walkway, Anis wears a cheerful yellow sunflower sundress with thin straps and holds out an iced lemonade cup. Dappled afternoon sunlight warms her bare shoulders and open, breezy smile.",
-    "animaCaption": "Shot from a sunny slightly low three-quarter angle beneath leafy shade near summer market stalls, Anis extends a beaded cup of iced lemonade with a radiant grin in her yellow floral spaghetti-strap sundress.",
+    "promptProse": "She perches cheerfully on a wooden stool beside a bustling shaded lemonade stand nestled under vibrant leafy trees on a sunny summer afternoon. Extending one hand slightly across the wooden counter, she offers a tall frosted glass overflowing with sparkling yellow lemonade, bright lemon wheels, and crisp ice cubes. A radiant energetic grin lights her face as she angles slightly sideways toward dappled sunlit cobbles and fluttering pastel market pennants. Nearby sit wicker baskets bursting with fresh yellow lemons, a clear glass dispenser jar, and small handwritten chalk menu boards. The lively wide composition overflows with uplifting daylight, crisp citrus color pops, and breezy joyful festival warmth.",
+    "animaCaption": "She sits energetically on a tall wooden stool behind a charming outdoor lemonade stand sheltered by green leafy branches and striped awnings. Holding forward a tall sweating glass filled with iced citrus lemonade, fresh mint, and bright lemon slices, she flashes a dazzling summer smile. Clear glass dispensers, wicker baskets piled high with ripe lemons, and neat chalk signs crowd the warm rustic wooden counter. Warm dappled sunlight filters across pale cobblestones and festive cloth bunting fluttering gently down the background market lane. Shot widely at counter height, the vibrant slice-of-life scene bursts with refreshing afternoon warmth and cheerful charm.",
     "negativeTokens": [],
     "coverageTags": [
       "vacation"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall frosted glass of sparkling iced lemonade with bright lemon wheels",
+        "bbox": [
+          0.42,
+          0.48,
+          0.62,
+          0.62
+        ]
+      },
+      {
+        "caption": "rustic wooden counter holding wicker baskets of fresh ripe yellow lemons",
+        "bbox": [
+          0.56,
+          0.04,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "striped canvas market awning filtering bright sunlit afternoon leaf shadows",
+        "bbox": [
+          0.02,
+          0.02,
+          0.34,
+          0.98
+        ]
+      }
     ]
   }
 }

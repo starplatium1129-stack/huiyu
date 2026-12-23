@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_cloud_window",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3045,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "nightingale_arknights_cloud_window",
     "characterId": "nightingale_arknights",
@@ -12,11 +12,11 @@
     "title": "夜莺 · 窗上的云",
     "category": "泰拉日常",
     "description": "窗外的云缓缓散开。她靠着椅背看了一会儿，说那一朵像展开翅膀的鸟。",
-    "location": "休息室",
-    "action": "看窗外飘过的云",
+    "location": "白日微亮、阳光和煦的安静休息室窗边",
+    "action": "端坐于窗边软垫座椅上微微侧首，指尖轻置温暖窗台，静静凝望窗外晴空中缓缓飘过的白云",
     "timeOfDay": "白日",
     "lighting": "明亮自然光",
-    "camera": "tranquil three-quarter medium shot beside bright solarium glass window framing sky and white lilies",
+    "camera": "wide airy daytime interior shot framing the sunlit lounge window, drifting cumulus clouds, and quiet sill，宽画幅",
     "mood": "轻松",
     "sceneTags": [
       "sitting",
@@ -25,33 +25,80 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Framed in a tranquil three-quarter medium shot beside the broad glass window of a sunlit solarium, Nightingale rests gently against a wicker lounge chair gazing out at slow cumulus clouds drifting across an azure sky, surrounded by potted white lilies and hanging ferns. Soft natural daylight reflects calmly across her peaceful expression.",
-    "animaCaption": "In a tranquil three-quarter medium shot by a bright solarium window framed by white lilies and ferns, she sits gazing peacefully at drifting white clouds in soft natural daylight.",
+    "promptProse": "She sits peacefully on a cushioned window seat inside a serene sunlit lounge high above tranquil afternoon hills. Her slender fingers rest softly along the pale warm timber sill while her face turns gently sideways toward the expansive blue sky beyond. Plump luminous cumulus clouds drift slowly across crisp panes, casting faint moving light shadows across spotless white wall plaster and sheer curtains. A small ceramic teacup sits untouched beside a linen cushion tucked along the bright nook edge. Her calm outward gaze holds gentle wonder, restorative silence, and boundless daytime openness.",
+    "animaCaption": "Seated quietly inside a bright cushioned window nook during a pleasant daytime afternoon, she rests her fingertips gently along the sunlit sill. Wide clean window panes reveal bright azure sky filled with slow drifting white cumulus clouds. Translucent curtains sway softly beside her calm profile while warm daylight floods across pale plaster walls. An untouched teacup sits resting softly near a cream cushion along the timber ledge. Her peaceful outward gaze radiates serene clarity, airy rest, and gentle daytime calm.",
     "promptTokens": [
-      "bright solarium",
-      "large glass window",
-      "wicker lounge chair",
-      "sitting",
-      "looking out window",
-      "drifting white clouds",
-      "blue sky",
-      "potted white lilies",
-      "hanging ferns",
-      "calm serene expression",
-      "daytime",
+      "bright lounge room",
+      "daytime sunlight",
+      "cushioned window nook",
+      "seated side pose",
+      "resting fingertips",
+      "pale wooden sill",
+      "wide clean window",
+      "azure blue sky",
+      "drifting cumulus clouds",
+      "sheer swaying curtains",
+      "spotless plaster wall",
+      "ceramic teacup",
+      "cream linen cushion",
+      "outward peaceful gaze",
+      "gentle wonder",
+      "restorative silence",
+      "airy openness",
       "soft natural daylight",
-      "clean window reflections",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "wide interior shot",
+      "shallow depth of field",
+      "pale minimal palette",
+      "moving cloud shadow",
+      "calm clarity",
+      "tranquil atmosphere",
+      "warm wood highlight",
+      "soothing rest",
+      "crisp daylight",
+      "boundless sky"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "cloud-filled window",
+        "bbox": [
+          0.06,
+          0.44,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "ceramic teacup",
+        "bbox": [
+          0.72,
+          0.64,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "sheer curtains",
+        "bbox": [
+          0.08,
+          0.04,
+          0.86,
+          0.26
+        ]
+      }
+    ]
   }
 }

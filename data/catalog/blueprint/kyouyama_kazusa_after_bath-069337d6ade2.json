@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_after_bath",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 868,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "蜷坐休息角沙发，猫耳兜帽半戴，双手捧着热可可。",
+    "action": "蜷坐在休息角柔软布艺沙发一隅，双手小心捧着冒着白气的陶瓷马克杯，目光放松落在袅袅热气与窗外夜色上。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "high-angle three-quarter view beside closed cafe sofa, looking up over steaming cocoa mug, medium shot",
+    "camera": "warm lounge framing captured diagonally past the wooden coffee table and drooping pendant lamp",
     "category": "成人私密",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -20,37 +20,41 @@
     "id": "kyouyama_kazusa_after_bath",
     "kreaStyleHint": "",
     "lighting": "warm dim café light after closing, soft counter glow, gentle lamp",
-    "location": "崔尼蒂甜点部打烊后的休息角",
+    "location": "崔尼蒂甜点部打烊后的昏暖休息角",
     "mood": "慵懒餍足",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "after_bath_hoodie",
-    "promptProse": "Captured from a cozy high-angle three-quarter perspective beside the lounge sofa after closing, adult Kazusa curls up in her hoodie and shorts with the cat-ear hood partly up, cupping a steaming mug of hot chocolate while glancing up in warm lamp and counter glow.",
+    "promptProse": "She curls snugly into the corner of a deep fabric sofa inside a closed dessert shop lounge after hours. Both hands cradle a warm stoneware mug close to her chest as soft wisps of cocoa steam curl gracefully upward. Her gaze lowers calmly over the steaming rim toward the dim reflection along the polished timber coffee table. Outside the wide shopfront glass, quiet indigo streetlights glimmer against soft night drizzle while a single warm pendant lamp lights the wooden chairs and bakery shelves behind her. Muted cocoa browns, soft amber light, and cozy shadows create a restful late-night haven.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult Kazusa",
-      "hoodie",
-      "cat-ear hood",
-      "lounge shorts",
-      "curled up",
-      "sitting",
-      "hot chocolate",
-      "mug",
-      "sofa",
-      "lamplight",
-      "both hands",
-      "steam",
-      "cafe counter glow",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "looking up",
-      "medium shot",
-      "depth of field"
+      "bakery lounge",
+      "after hours",
+      "fabric sofa",
+      "curled pose",
+      "stoneware mug",
+      "hot cocoa",
+      "rising steam",
+      "cradled hands",
+      "lowered gaze",
+      "calm expression",
+      "pendant lamp",
+      "timber table",
+      "display case",
+      "shop window",
+      "indigo streetlights",
+      "rain-dusted glass",
+      "wooden chairs",
+      "warm amber",
+      "cocoa browns",
+      "cozy shadows",
+      "diagonal framing",
+      "restful mood",
+      "late night",
+      "soft depth",
+      "intimate warmth"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "cafe",
@@ -67,7 +71,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "夜晚",
-    "title": "杏山和纱 · 打烊后的热可可与猫耳兜帽",
-    "animaCaption": "Captured from a cozy high-angle three-quarter view beside the sofa, she curls up beneath her half-raised cat-ear hood cupping a steaming hot-chocolate mug in both hands."
+    "title": "杏山和纱 · 打烊后的热可可时光",
+    "animaCaption": "She curls comfortably on a soft sofa inside a quiet closed bakery lounge, cradling a steaming stoneware mug in both hands. Delicate cocoa steam rises past her relaxed face as her gaze settles calmly downward. A low amber pendant lamp casts warm pools across the timber coffee table, tucked chairs, and empty glass display case. Dim indigo streetlights shine softly through the rain-dusted shop window in the background. Warm brown tones and hushed shadows evoke comforting after-hours calm.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "stoneware mug",
+        "bbox": [
+          0.5,
+          0.42,
+          0.66,
+          0.56
+        ]
+      },
+      {
+        "caption": "pendant lamp",
+        "bbox": [
+          0.08,
+          0.58,
+          0.3,
+          0.78
+        ]
+      },
+      {
+        "caption": "display case",
+        "bbox": [
+          0.24,
+          0.06,
+          0.68,
+          0.32
+        ]
+      }
+    ]
   }
 }

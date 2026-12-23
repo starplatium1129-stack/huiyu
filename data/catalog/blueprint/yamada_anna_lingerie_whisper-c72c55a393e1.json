@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "yamada_anna_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3320,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yamada_anna_lingerie_whisper",
     "characterId": "yamada_anna",
-    "title": "山田杏奈 · 零食秘藏处的长身微蜷",
+    "title": "山田杏奈 · 零食秘藏处的深夜微蜷",
     "category": "私密内衣",
-    "action": "抱着一大袋家庭装小熊饼干坐在床沿，双腿微曲踩在毛毯上，高挑优美的身形微微蜷缩，嘴里正含着一块饼干鼓着腮帮，看到市川进来时瞬间羞红了脸。",
-    "location": "山田家宽敞整洁的现代卧室，床头柜塞满了各式各样偷偷藏起来的零食包装",
+    "action": "屈腿侧坐在柔软床沿，怀抱打开的家庭装小熊饼干袋，单手捏起一块饼干垂眸轻嗅，脸颊微红露出偷吃被发现般的窃喜。",
+    "location": "宽敞整洁的现代卧室床沿与零食满溢的床头柜旁",
     "timeOfDay": "深夜突击补刀零食的幸福时刻",
-    "lighting": "床头暖黄色球形小灯散发柔光，照亮了少女微红的脸颊与乌黑柔顺的长发",
-    "camera": "from above, medium shot",
-    "mood": "高挑美少女模特私底下的吃货反差萌，又纯又欲的青春心动与依恋",
+    "lighting": "床头暖黄台灯照亮局部床面与零食袋，窗外深蓝夜色形成柔和冷暖反差",
+    "camera": "略低角度斜侧中近景抓拍，以床头柜和散落抱枕作前景层次",
+    "mood": "慵懒惬意、俏皮温馨、深夜独处的小确幸",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "山田家宽敞整洁的现代卧室，床头柜塞满了各式各样偷偷藏起来的零食包装。抱着一大袋家庭装小熊饼干坐在床沿，双腿微曲踩在毛毯上，高挑优美的身形微微蜷缩，嘴里正含着一块饼干鼓着腮帮，看到市川进来时瞬间羞红了脸。 她微微抬眸轻语——“市川……！唔……这个，不是夜宵……是给明天的拍摄补充能量的！给你一块……不准告诉别人哦！”",
+    "description": "深夜温暖台灯下，她抱着大袋家庭装小熊饼干蜷坐在整洁卧室的床沿，腮帮微微鼓起，眉眼弯弯地看向手中的饼干包装。",
     "outfitId": "sensual_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,39 @@
       "high_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "on bed",
+      "sitting on bed edge",
+      "knees tucked up",
       "hugging snack bag",
-      "eating",
-      "cookie",
-      "puffed cheeks",
-      "blush",
-      "looking up",
-      "snacks",
-      "bedroom",
-      "bedside lamp",
-      "warm lighting",
-      "from above",
-      "medium shot"
+      "looking down at cookie",
+      "off-camera gaze",
+      "modern bedroom",
+      "quilted blanket",
+      "wooden nightstand",
+      "colorful snack pouches",
+      "ceramic bedside lamp",
+      "warm amber glow",
+      "milk carton",
+      "paper napkin",
+      "coiled charging cable",
+      "paperback book",
+      "sheer curtains",
+      "night window",
+      "upholstered headboard",
+      "plush pillows",
+      "framed wall prints",
+      "cool indigo twilight",
+      "warm cool contrast",
+      "floating dust motes",
+      "candid angled shot",
+      "low side perspective",
+      "shallow depth of field",
+      "cozy midnight mood",
+      "playful quiet atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from slightly above in her tidy night bedroom lit by a warm bedside lamp, Anna tucks her long legs onto the blanket hugging a family-size snack bag with cheeks stuffed full of cookies and a caught-in-the-act blush.",
-    "animaCaption": "Curled on the edge of her modern bedroom bed surrounded by her hidden midnight snack stash, she hugs a giant bag of bear cookies with puffed cheeks and a guilty rosy blush wearing a relaxed pale-mint pinstriped cotton slip dress.",
+    "promptProse": "She perches sideways along the cushioned edge of a modern bed, knees tucked neatly up as she hugs a large family-sized biscuit bag and gazes sheepishly down at a cookie in her fingertips. Foreground and midground props feature a plump quilted blanket, a wooden nightstand piled high with colorful hidden snack pouches, and a small ceramic lamp glowing warmly. Everyday clutter fills the corner with a half-empty carton of milk, a crumpled paper napkin, and a charging cable coiled carelessly near a paperback book. To the left, sheer curtains hang over a dark night window; to the right, a soft plush pillow rests against the upholstered headboard, and neatly framed wall prints recede into the quiet bedroom background. Amber lamplight carves soft shadows against cool indigo twilight from the window as dust motes drift gently, captured in a candid angled low-side view.",
+    "animaCaption": "She perches sideways on the edge of a soft bed, knees tucked close while hugging a large biscuit bag and looking down at a cookie between her fingers. Around her lie a quilted blanket, a wooden nightstand crowded with snack pouches, and a glowing ceramic bedside lamp. A milk carton, a crumpled napkin, and a coiled charging cable clutter the surface beside a paperback book. Sheer curtains frame a dark window on the left, while pillows and framed prints anchor the right and background. Warm amber lamplight meets cool night blue shadows in a candid angled low-side frame.",
     "nsfwTokens": [
       "green slip",
       "striped dress",
@@ -69,6 +84,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a breezy oversized pale-mint pinstriped cotton slip dress with thin shoulder straps and a soft ruffled hem over her bare shoulders and legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden nightstand crowded with snack pouches and a glowing ceramic lamp",
+        "bbox": [
+          0.38,
+          0.04,
+          0.78,
+          0.27
+        ]
+      },
+      {
+        "caption": "open family-sized biscuit bag hugged in her lap",
+        "bbox": [
+          0.5,
+          0.42,
+          0.76,
+          0.62
+        ]
+      },
+      {
+        "caption": "sheer curtains hanging beside the dark bedroom window",
+        "bbox": [
+          0.12,
+          0.74,
+          0.65,
+          0.96
+        ]
+      }
+    ]
   }
 }

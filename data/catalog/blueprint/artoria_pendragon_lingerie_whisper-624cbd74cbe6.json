@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "artoria_pendragon_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3212,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "artoria_pendragon_lingerie_whisper",
     "characterId": "artoria_pendragon",
-    "title": "阿尔托莉雅 · 剑鞘入柜后的片刻安宁",
+    "title": "阿尔托莉雅 · 剑鞘入柜后的庭院安宁",
     "category": "私密内衣",
-    "action": "刚刚将誓约胜利之剑妥善收纳在剑架上，转身单手拢紧胸前的蓝白真丝睡袍，头顶的呆毛在微风中轻颤，眼神温和从容地看着你",
-    "location": "迦勒底英灵寝室日式和风庭院侧廊",
+    "action": "端坐在廊下木缘，目光温和从容地望向静谧庭院中刚刚安置在木架上的长剑与月色",
+    "location": "晚间微风轻拂的日式和风庭院侧廊",
     "timeOfDay": "晚间",
     "lighting": "走廊悬挂的竹编暖灯将温润光晕洒在青石台阶与少女身上，背景是夜色沉寂的枯山水庭院",
-    "camera": "regal slightly low three-quarter side veranda angle framing hanging bamboo lantern, rested sword rack, and cobalt silk robe, medium shot",
+    "camera": "serene architectural veranda framing looking from shadowed timber eaves out onto a moonlit garden courtyard",
     "mood": "圣洁高雅、骑士从容、静谧心安的伴侣时光",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "夜风穿过日式木回廊。阿尔托莉雅将圣剑安放完毕，换上一件宝蓝与雅白拼接的和风真丝系带睡袍。长发自然披落，头顶标志性的呆毛在晚风中轻轻晃动。她转过身来，双手端庄拢在睡袍前襟，碧绿的眼眸透出如平静湖水般的安详——「士郎……啊，御主。剑已经收纳妥当。今夜没有圣杯战争的喧嚣，如果可以的话……能陪我在这里吹吹晚风吗？」",
     "outfitId": "royal_cobalt_silk_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,25 +41,72 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "royal blue silk robe",
-      "ahoge",
-      "blonde hair down",
-      "wooden engawa",
-      "sword rack",
-      "gentle smile",
-      "lantern",
-      "warm lighting",
-      "soft lighting",
-      "from side",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "traditional wooden veranda",
+      "seated on timber edge",
+      "stowed sword on rack",
+      "lantern-lit night garden",
+      "stone garden lanterns",
+      "swaying maple branches",
+      "still dark koi pond",
+      "polished cedar flooring",
+      "cool blue evening dusk",
+      "warm amber reflections",
+      "calm dignified gaze",
+      "off-camera serene profile",
+      "open shoji partition",
+      "weathered wooden eaves",
+      "shallow depth of field",
+      "peaceful evening relief",
+      "composed resting hands",
+      "rich indigo and amber",
+      "veranda scenic framing",
+      "gentle evening breeze",
+      "quiet noble sanctuary",
+      "crisp wood grain detail",
+      "soft twilight mist",
+      "tranquil dusk stillness",
+      "ornate scabbard rack",
+      "serene courtyard calm"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from a regal slightly low three-quarter side perspective along a traditional wooden veranda at night, Artoria wears an elegant royal-blue and white silk wrap robe cinched with a satin obi beside her racked sword, emerald eyes serene beneath a hanging bamboo lantern and moonlit dry garden.",
-    "animaCaption": "Framed from a regal slightly low three-quarter side angle along the moonlit wooden veranda with Excalibur resting quietly on its rack, Artoria wears a satin-belted royal-blue and white silk wrap robe bathed in serene amber glow from a woven bamboo lantern.",
+    "promptProse": "Calm evening breezes whisper across a quiet traditional wooden veranda overlooking a dark garden glowing softly beneath warm stone lanterns. Seated gracefully along the polished timber step with her hands resting composedly in her lap, she glances sideways toward an ornate dark wood rack positioned nearby where her gleaming sword and scabbard rest safely stowed for the night. Her gentle regal gaze lingers peacefully across the still koi pond and rustling maple leaves beyond, remaining completely off-camera. Cool blue dusk blends harmoniously with amber lantern light along the weathered eaves. Balanced dusk light and hushed courtyard reflections grant dignified peace to the quiet evening veranda.",
+    "animaCaption": "She sits composedly along the polished wooden edge of a traditional veranda overlooking a lantern-lit evening garden. Resting nearby against the shoji partition sits an ornate dark rack holding her sheathed sword securely for the night. Her calm dignified gaze turns gently outward toward swaying maple branches and faint pond ripples rather than looking at the frame. Warm amber glow from garden stone lanterns reflects softly along the timber flooring. Deep dusk serenity and quiet relief infuse the architectural scene.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden sword rack",
+        "bbox": [
+          0.34,
+          0.08,
+          0.72,
+          0.32
+        ]
+      },
+      {
+        "caption": "stone garden lantern",
+        "bbox": [
+          0.36,
+          0.72,
+          0.72,
+          0.9
+        ]
+      },
+      {
+        "caption": "polished veranda edge",
+        "bbox": [
+          0.64,
+          0.1,
+          0.92,
+          0.94
+        ]
+      }
+    ]
   }
 }

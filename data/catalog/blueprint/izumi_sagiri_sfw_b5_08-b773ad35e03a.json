@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_08",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1527,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_08",
-    "title": "和泉纱雾 · 取材海滩的防晒武装",
+    "title": "和泉纱雾 · 海边遮阳伞下的写生时光",
     "category": "日常生活",
     "characterId": "izumi_sagiri",
     "outfitId": "sfw_beach",
-    "description": "海边取材，她被遮阳帽、防晒袖套、大墨镜全副武装到只剩一小截手指握着速写本；面对大海认真速写的样子与其说是度假不如说是出任务。",
-    "location": "海边遮阳伞下",
-    "action": "戴宽檐帽与墨镜坐着，认真在速写本上描画海岸。",
+    "description": "晴朗海滨的遮阳伞荫下，她安静坐在折叠帆布椅上，低头在速写本上认真描绘远处的海岸线与波光。",
+    "location": "日间海边沙滩遮阳伞阴凉处",
+    "action": "坐在遮阳伞下的低矮折叠椅上，一手稳住膝上的纸质速写本，另一手执木铅笔仔细勾勒远方海景。",
     "timeOfDay": "日间",
-    "lighting": "daylight",
-    "camera": "over-the-shoulder angle, three-quarter view, medium shot",
-    "mood": "自然日常、细腻表情",
+    "lighting": "遮阳伞滤出清爽凉阴，伞外金色沙滩与蔚蓝海面明亮刺眼，形成舒适的明暗过渡。",
+    "camera": "斜侧贴近椅边的自然抓拍，同时带出速写本上的铅笔线条与远处海浪。",
+    "mood": "专注、安静、清爽、夏日海边",
     "sceneTags": [
       "beach",
       "umbrella",
@@ -31,24 +31,37 @@
       "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Viewed from an over-the-shoulder three-quarter angle under a shaded beach umbrella, Sagiri wears her broad sunhat and dark sunglasses as she sketches diligently in her notebook, the bright sunlit ocean sparkling across the horizon behind her.",
+    "promptProse": "She sits curled neatly on a low folding canvas chair beneath a wide beach umbrella, bending slightly over a spiral sketchbook in her lap while focusing intently on the pencil lines tracing the distant shoreline. A small insulated water flask, a tin box of graphite pencils, and a smooth white pebble paperweight sit beside her on a low slatted camp table. Casual beach clutter includes fine sand grains dusting the chair edge, a kneaded eraser, and curled paper shavings resting near the notebook spine. To the left shimmering blue waves break softly along the shore, to the right tall beach grass sways on low dunes, and sunlit sailboats dot the horizon in the background. Cool umbrella shade contrasts sharply with blazing midday glare over the ocean as wind flutters the page corner, shot from a candid angled seat view.",
     "promptTokens": [
-      "sketchbook",
-      "beach",
-      "sitting",
-      "drawing",
-      "pencil",
-      "sunhat",
-      "sunglasses",
-      "beach umbrella",
-      "sunlight",
-      "ocean",
-      "over-the-shoulder",
-      "three-quarter view",
-      "medium shot"
+      "sitting in folding chair",
+      "sketching in notebook",
+      "off-camera gaze",
+      "looking down at sketchbook",
+      "beach umbrella shade",
+      "spiral sketchbook",
+      "graphite pencil",
+      "pencil tin box",
+      "insulated water flask",
+      "pebble paperweight",
+      "slatted camp table",
+      "kneaded eraser",
+      "sand grains",
+      "shimmering blue sea",
+      "gentle waves",
+      "coastal dunes",
+      "swaying beach grass",
+      "distant sailboats",
+      "bright midday sun",
+      "cool shade contrast",
+      "fluttering page corner",
+      "focused calm mood",
+      "summer sketching trip",
+      "candid side angle",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from an over-the-shoulder three-quarter angle beneath a beach parasol, Sagiri leans intently over her sketchbook in a wide sunhat and sunglasses while bright surf glitters beyond her shoulder."
+    "animaCaption": "She sits on a low folding chair under a beach umbrella, leaning over a spiral sketchbook while tracing coastal lines with a pencil. An insulated flask, graphite pencil tin, and pebble paperweight sit on a slatted table. Fine sand, a kneaded eraser, and paper shavings rest near the page. Shimmering waves roll on the left, beach grass sways on the right, and distant sailboats dot the horizon. Cool umbrella shade meets bright sea glare in a candid angled shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide beach umbrella canopy casting cool shade overhead",
+        "bbox": [
+          0.04,
+          0.1,
+          0.28,
+          0.88
+        ]
+      },
+      {
+        "caption": "low slatted camp table holding water flask and pencil tin",
+        "bbox": [
+          0.58,
+          0.68,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "sunlit turquoise waves and distant sailboats on the left",
+        "bbox": [
+          0.22,
+          0.04,
+          0.66,
+          0.3
+        ]
+      }
+    ]
   }
 }

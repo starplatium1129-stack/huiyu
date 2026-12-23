@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_r18_b8_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1686,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "tachibana_mikari_r18_b8_02",
-    "title": "橘美花莉 · 酒店顶楼无边泳池的水光湿身",
+    "title": "橘美花莉 · 顶层无边泳池的夜色水光",
     "category": "水光湿身",
     "characterId": "tachibana_mikari",
-    "description": "夜空下的波光粼粼。美花莉斜靠在池壁边，身上的金色微型比基尼与透明薄纱披肩湿透贴在肌肤上。单手在波光下轻抚着自己被浸得滚烫的密穴，粉眸波光流转——「奥村君总是在看漫画里的女主角……现实里的美花莉……身材难道不够性感吗？」",
-    "location": "顶层无边泳池·深夜闭馆",
-    "action": "斜靠无边泳池边薄纱湿透透肉，水下抚弄丰腴身段，湿润栗棕长发贴颈，仰头娇吟水珠顺锁骨滑落",
+    "description": "深夜闭馆后的酒店顶楼静谧无声，无边泳池的水面倒映着远方都市灯海，她斜倚在温热池畔石沿，指尖轻划过泛起微澜的水面。",
+    "location": "酒店顶层无边泳池畔",
+    "action": "斜倚在无边泳池冰凉光滑的深灰石沿边，双臂交叠枕在池壁上，侧头望向城市远处流动的霓虹光晕，发梢微微滴着水珠。",
     "timeOfDay": "night",
-    "lighting": "neon_cinematic_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "池底幽蓝水灯映照水波与她的侧脸，与远方城市暖金灯火及深邃夜空交相辉映。",
+    "camera": "低角度斜侧水贴近构图，利用波光倒影拉出纵深城市夜景。",
+    "mood": "静谧奢华、水波微凉、都市夜色、放松微醺",
     "sceneTags": [
       "wet",
       "adult",
@@ -32,29 +32,40 @@
       "brown_hair",
       "pink_eyes"
     ],
-    "promptProse": "Mikari lounges at the pool edge in her soaked gold bikini and sheer sarong, touching herself underwater while her chestnut hair trails over the rim. City neon reflects across the infinity-pool water.",
+    "promptProse": "She leans athe smooth dark basalt coping of a rooftop infinity pool after closing hours, resting her forearms on the wet ledge as her fingertips brush through glassy water, her serene gaze drifting out toward distant shimmering city lights. The pool edge holds two crystal flutes of sparkling mineral water, a tray of chilled citrus slices, and a waterproof deck lantern glowing beside wet flagstones. Clutter sits nearby, including a folded canvas lounge cushion, a pair of tinted sunglasses resting, and water droplets beading astainless deck drainage grates. On the left glass windbreak panels catch reflections of skyline towers, while on the right minimalist stone planters frame swaying ornamental grasses, and a vast nocturnal cityscape stretches across the horizon behind her. Cool cyan underwater lighting shimmers against warm golden urban gas gentle ripples move across the surface, from a candid water-level angle.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "gold bikini",
-      "micro bikini",
-      "sarong",
-      "wet clothes",
-      "see-through",
-      "masturbation",
-      "infinity pool",
-      "rooftop",
-      "city lights",
-      "night",
-      "reclining",
-      "wet hair",
-      "water reflection",
-      "neon lights",
-      "medium shot"
+      "rooftop infinity pool",
+      "leaning on stone coping",
+      "wet basalt ledge",
+      "off-camera gaze",
+      "looking at city skyline",
+      "crystal glasses",
+      "sparkling mineral water",
+      "chilled citrus slices",
+      "waterproof deck lantern",
+      "wet flagstones",
+      "folded lounge cushion",
+      "tinted sunglasses",
+      "water droplets",
+      "glass windbreak panels",
+      "stone planters",
+      "ornamental grasses",
+      "nocturnal cityscape",
+      "horizon skyline lights",
+      "cyan underwater lighting",
+      "warm golden city glow",
+      "warm cool contrast",
+      "gentle water ripples",
+      "water surface reflections",
+      "after-hours serenity",
+      "candid low angle",
+      "water-level perspective",
+      "shallow depth of field",
+      "photo background",
+      "cinematic night photography"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -67,6 +78,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Her chestnut hair trails over the infinity-pool rim beneath the city neon reflections."
+    "animaCaption": "She leans along the dark basalt edge of a quiet rooftop infinity pool at night, forearms resting on the wet ledge as she gazes toward distant city lights. Beside her sit two crystal glasses of sparkling water, chilled citrus slices, and a glowing deck lantern. Poolside clutter includes a folded cushion, resting tinted sunglasses, and beaded droplets on stone grates. Glass windbreaks reflect towers on the left, stone planters sit right, and a wide night skyline fills the background. Cool cyan underwater light contrasts warm urban glow across rippling water in a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal glasses and deck lantern on pool edge",
+        "bbox": [
+          0.46,
+          0.58,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "shimmering nocturnal city skyline",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.96
+        ]
+      },
+      {
+        "caption": "stone planter with ornamental grasses",
+        "bbox": [
+          0.3,
+          0.02,
+          0.78,
+          0.24
+        ]
+      }
+    ]
   }
 }

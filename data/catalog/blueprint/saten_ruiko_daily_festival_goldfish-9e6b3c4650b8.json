@@ -1,36 +1,51 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_daily_festival_goldfish",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2022,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "saten_ruiko_daily_festival_goldfish",
     "title": "佐天泪子 · 纸网还没破",
     "description": "夏夜的小摊前，泪子把纸网慢慢伸进水里，耐心等一条金鱼游近。她侧过脸冲你笑，手腕却一点也没乱动。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "crouching",
-      "summer festival",
-      "goldfish scooping",
-      "paper scoop",
-      "water basin",
-      "smile",
-      "yukata",
-      "lantern light"
+      "photo background",
+      "summer festival night stall",
+      "crouching by water basin",
+      "thin paper fish scoop",
+      "swimming red goldfish",
+      "shallow wooden water trough",
+      "glowing red paper lanterns",
+      "rippling water reflections",
+      "focused playful gaze",
+      "warm crimson highlights",
+      "dark summer night sky",
+      "blurred festival booths",
+      "clear bowl splash",
+      "lively candid framing",
+      "shallow depth of field",
+      "realistic night festival",
+      "amber lantern bokeh",
+      "wooden stall counter",
+      "leaning eager posture",
+      "vivid orange and indigo",
+      "gentle water ripples",
+      "nostalgic summer joy",
+      "low waterside angle",
+      "warm festive glow",
+      "crisp surface shimmer",
+      "cheerful evening pause"
     ],
-    "promptProse": "Ruiko kneels at a festival goldfish stall in a pale lilac floral yukata and teal obi. She lowers a paper scoop into the shallow water basin and smiles sideways toward the viewer without moving her wrist. The stall lanterns reflect on the water and small goldfish.",
-    "animaCaption": "Her paper scoop is partly submerged beside a goldfish, with its delicate surface still intact.",
-    "camera": "medium shot",
-    "recommendedSize": "1216x832",
+    "promptProse": "Under rows of warm glowing paper lanterns lining a lively summer festival alley, she crouches happily beside a wide wooden trough filled with clear rippling water. Leaning forward carefully with elbows balanced near her knees, she lowers a delicate circular paper scoop just beneath the surface as bright vermilion goldfish dart gracefully near the rim. Her sparkling eyes stay intently fixed on the shimmering water, smiling slightly in playful concentration away from the camera. Warm crimson booth reflections, glowing plastic bowls, and cheerful festival bokeh shimmer richly behind her. Warm rippling lantern glow and dark summer air preserve the bright anticipation of a festival evening.",
+    "animaCaption": "She crouches eagerly beside a shallow wooden water basin at a lantern-lit summer festival stall. Carefully dipping a delicate round paper scoop into the rippling surface, she watches bright orange goldfish glide closer with playful focus. Overhead red paper lanterns cast shimmering amber and crimson reflections across the clear water and wooden stall edges. Blurred festival tents and soft warm crowd lights glow in the night sky behind her. Lively nocturnal sparkle brings joyful summer energy to the candid moment.",
+    "camera": "low waterside stall framing looking across rippling lantern-lit water toward glowing festival booths",
+    "recommendedSize": "1536x960",
     "lighting": "warm stall lanterns",
-    "location": "夏日祭的捞金鱼摊",
+    "location": "夏夜红灯笼摇曳的祭典捞金鱼摊",
     "characterId": "saten_ruiko",
     "outfitId": "summer_yukata",
-    "action": "把纸网慢慢放进浅水盆等金鱼靠近",
+    "action": "蹲在浅水木盆边缘，双手屏息将薄纸捞网缓缓探入水中静候游近的红金鱼",
     "timeOfDay": "夏夜",
     "mood": "屏息又忍不住笑",
     "category": "日常相处",
@@ -50,6 +65,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "shallow water basin",
+        "bbox": [
+          0.56,
+          0.36,
+          0.94,
+          0.9
+        ]
+      },
+      {
+        "caption": "paper fish scoop",
+        "bbox": [
+          0.54,
+          0.44,
+          0.72,
+          0.6
+        ]
+      },
+      {
+        "caption": "glowing festival lanterns",
+        "bbox": [
+          0.04,
+          0.1,
+          0.28,
+          0.88
+        ]
+      }
     ]
   }
 }

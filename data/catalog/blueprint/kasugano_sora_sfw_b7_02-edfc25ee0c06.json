@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_sfw_b7_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1614,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kasugano_sora_sfw_b7_02",
     "title": "春日野穹 · 缘侧的麦茶与零食",
     "category": "日常生活",
     "characterId": "kasugano_sora",
     "outfitId": "sfw_home",
-    "description": "老家缘侧，她盘腿坐着，面前摊着 Pocky、薯片和倒好的麦茶，笔记本放在膝上看视频；电风扇摇头吹过她的长发，是无聊又安心的夏日午后。",
-    "location": "旧居午后缘侧",
-    "action": "老家缘侧，她盘腿坐着，面前摊着 Pocky、薯片和倒好的麦茶，笔记本放在膝上看视频",
+    "description": "乡间旧居的午后缘侧木廊上，她盘腿坐着看膝上的笔记本屏幕，面前摆着冰麦茶与拆开的小零食，蝉鸣在绿荫里荡漾。",
+    "location": "旧居午后缘侧与庭院边缘",
+    "action": "盘腿坐在阳光微暖的旧居木质缘侧上，膝上放着摊开的笔记本电脑，面前木托盘里摆着麦茶杯与零食盒，视线安静地落在屏幕上。",
     "timeOfDay": "日间",
-    "lighting": "shade",
-    "camera": "horizontal medium shot",
-    "mood": "自然日常",
+    "lighting": "庭院树荫筛下斑驳日光，缘侧木板亮处微暖、室内拉门深处保持凉爽阴影。",
+    "camera": "沿木廊微斜拍摄，前景庭院石阶与风铃形成轻盈层次。",
+    "mood": "慵懒、怀旧、带着盛夏乡村独处的宁静。",
     "sceneTags": [
       "veranda",
       "cross-legged",
@@ -31,23 +31,40 @@
       "shade",
       "horizontal_composition"
     ],
-    "promptProse": "Sora watches the laptop balanced on her crossed legs, with snacks and barley tea within reach on the shaded veranda. The electric fan stirs her long hair beside the sunlit garden.",
+    "promptProse": "She sits cross-legged on the weathered wooden veranda of an old countryside house, balancing an open laptop on her lap while looking down toward the bright screen. Spread across the sun-dappled planks before her are a tall glass of chilled barley tea glistening with condensation, an opened paper box of chocolate sticks, and a half-finished bag of potato chips. summer clutter enriches the scene, including a folded paper fan, a stray tea coaster, a small ceramic saucer, and a wrapper edge stirring in the breeze. Left, lush garden shrubs overhang mossy stepping stones, on the right dark tatami interior retreats behind pushed-open wooden doors, and in the background a glass wind chime hangs above a sunlit hedge. Dappled golden daylight contrasts with cool indoor shade as leaves rustle overhead, in a candid angled veranda view.",
     "promptTokens": [
-      "cross-legged",
-      "laptop",
-      "snacks",
-      "electric fan",
-      "veranda",
-      "medium shot",
+      "wooden veranda",
+      "engawa",
+      "summer afternoon",
+      "photo background",
+      "cross-legged pose",
+      "seated on floor",
+      "off-camera gaze",
       "looking at laptop",
-      "barley tea",
-      "wind",
-      "shade",
-      "sunlight",
-      "soft lighting"
+      "open laptop",
+      "barley tea glass",
+      "condensation droplets",
+      "snack box",
+      "potato chips",
+      "paper fan",
+      "cork coaster",
+      "glass wind chime",
+      "mossy stepping stones",
+      "garden shrubs",
+      "tatami interior",
+      "sliding wooden doors",
+      "dappled sunlight",
+      "cool indoor shade",
+      "rustling leaves",
+      "nostalgic mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "quiet afternoon",
+      "natural clutter",
+      "rural house"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The laptop balances on her crossed legs beside snacks and barley tea."
+    "animaCaption": "She sits cross-legged on a weathered wooden veranda, holding an open laptop on her lap while gazing quietly at the screen. Before her sit a chilled glass of barley tea with condensation, a box of chocolate sticks, and an open bag of chips. A folded paper fan, coaster, and small saucer add cozy summer clutter. Lush shrubs line mossy stones on the left, open wooden doors reveal cool tatami shadows on the right, and a glass wind chime sways in the background. Dappled sunlight meets deep shade in a candid angled shot.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.89,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall glass of chilled barley tea with condensation droplets",
+        "bbox": [
+          0.62,
+          0.56,
+          0.86,
+          0.68
+        ]
+      },
+      {
+        "caption": "opened snack box and chip bag on wooden veranda planks",
+        "bbox": [
+          0.68,
+          0.68,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "glass wind chime hanging beside swaying sunlit garden leaves",
+        "bbox": [
+          0.09,
+          0.06,
+          0.36,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,44 +1,59 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_r18_kimono_slip",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 642,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "跪坐草席，双手轻扶腰带结，抬头微笑。",
+    "action": "安静跪坐在平整的榻榻米草席上，双手轻轻交叠在漆木矮桌边缘，侧首望向柔和纸灯微笑。",
     "adult": false,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "",
-    "camera": "gentle slightly high three-quarter tatami angle looking down in soft candlelight as she kneels neatly gazing up, medium shot",
+    "camera": "略低斜侧近景，借矮几茶碗与纸灯层次展现温婉安宁",
     "category": "日常生活",
     "characterId": "suzuran_arknights",
-    "description": "和室烛光下，铃兰穿领口整齐的白色和服跪坐在草席上，双手轻扶腰带结，九条尾巴绕在身侧。她抬头向近处的人微笑。",
+    "description": "夜晚温暖宁静的宿舍和室里，她乖巧跪坐在清香榻榻米草席上，轻手抚平桌旁和纸茶托，抬头望向纸窗微光露出甜笑。",
     "id": "suzuran_arknights_r18_kimono_slip",
     "kreaStyleHint": "",
-    "lighting": "candlelight",
-    "location": "罗德岛·铃兰宿舍",
-    "mood": "温和安静",
+    "lighting": "低矮和纸台灯透出温润琥珀光晕，纸窗外夜色泛着幽静冷青",
+    "location": "铺着草席、灯光温馨的和室宿舍角落",
+    "mood": "乖巧、治愈、让人心静的温馨和室夜晚",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "small_kimono",
-    "promptProse": "Seen from a gentle slightly elevated three-quarter perspective inside the candlelit tatami room, Suzuran kneels properly in her closed white kimono with hands resting at her obi knot and nine fluffy tails settled around her cushion as she looks up smiling.",
+    "promptProse": "She kneels neatly on woven tatami mats inside a peaceful traditional room, resting both hands on a low cedar table while smiling toward the glowing paper lantern. A small round clay teapot, two delicate painted teacups, and a tiny wooden dish of sugar candies anchor the serene table arrangement. An origami crane, woven mat seam, coaster, and faint rings enrich the calm space. On the left soft glowing shoji panels reveal faint silhouettes of bamboo leaves outside, on the right a low wooden shelf holds tidy folded scrolls and ceramic vases, and in the background a simple painted folding screen softens the dim corner. Warm amber paper-lantern glow contrasts delicately with cool indigo night accents as gentle shadows fall across the woven reeds, captured from a candid angled perspective.",
     "promptTokens": [
-      "white kimono",
-      "seiza",
-      "hands on obi",
-      "tatami",
-      "candlelight",
-      "looking up",
-      "smile",
-      "medium shot",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "kneeling on tatami",
+      "hands on low table",
+      "gentle bright smile",
+      "looking sideways",
+      "off-camera gaze",
+      "peaceful tatami room",
+      "woven tatami mats",
+      "low cedar table",
+      "glowing paper lantern",
+      "small clay teapot",
+      "painted ceramic teacups",
+      "sugar candies dish",
+      "paper origami crane",
+      "wooden coaster",
+      "shoji sliding panels",
+      "bamboo leaf shadows",
+      "low wooden shelf",
+      "ceramic flower vases",
+      "painted folding screen",
+      "quiet night atmosphere",
+      "warm amber lighting",
+      "cool indigo accents",
+      "soft woven shadows",
+      "gentle cozy mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "fantasy dorm room"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "white_kimono",
@@ -53,11 +68,46 @@
       "looking_up"
     ],
     "timeOfDay": "夜晚",
-    "title": "铃兰 · 和室小憩",
+    "title": "铃兰 · 和室草席的暖灯小憩",
     "coverageTags": [
       "daily"
     ],
     "styleHint": "",
-    "animaCaption": "Seen from a gentle slightly elevated three-quarter angle in warm tatami candlelight, Suzuran kneels neatly in her closed white kimono with hands resting beside the obi knot and nine tails curled calmly around her cushion."
+    "animaCaption": "She kneels neatly on woven tatami mats, hands resting lightly along a low cedar table while smiling softly toward a glowing paper lantern. A clay teapot, two painted teacups, and dish of sugar candies anchor the tabletop. An origami crane, woven mat seams, coaster, and faint rings add quiet charm. Shoji panels show bamboo shadows on the left, a scroll shelf sits right, and a folding screen softens the background corner. Warm amber lamplight contrasts with cool night shadows from a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing low paper lantern casting warm amber light across the left tatami mat",
+        "bbox": [
+          0.36,
+          0.04,
+          0.82,
+          0.26
+        ]
+      },
+      {
+        "caption": "small clay teapot, painted teacups, and sugar candy dish on the low cedar table",
+        "bbox": [
+          0.6,
+          0.56,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "shoji sliding panels etched with soft bamboo leaf shadows along the upper left",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.36
+        ]
+      }
+    ]
   }
 }

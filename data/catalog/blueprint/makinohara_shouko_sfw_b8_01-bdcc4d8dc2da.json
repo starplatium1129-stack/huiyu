@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_sfw_b8_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 52,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "makinohara_shouko_sfw_b8_01",
-    "title": "牧之原翔子 · 七里滨的白色连衣裙",
+    "title": "牧之原翔子 · 七里滨暮色潮畔",
     "category": "日常生活",
     "characterId": "makinohara_shouko",
     "outfitId": "sfw_coast",
-    "description": "傍晚的七里滨海岸，她赤脚踩在湿沙上，白色连衣裙下摆被海风轻轻掀起，单手拢着被吹散的长发；回头时笑容很浅，像一段随时会消失的回忆。远景海面只做暖色光带，人物保持中近景。",
-    "location": "傍晚七里滨湿沙岸边",
-    "action": "傍晚的七里滨海岸，她赤脚踩在湿沙上，白色连衣裙下摆被海风轻轻掀起，单手拢着被吹散的长发",
+    "description": "暮色渐染的七里滨湿沙海岸边，她轻屈双膝蹲在退潮的浅水线旁，微抬手拢住被海风吹散的发丝，凝望金红海面波光。",
+    "location": "傍晚金橙夕照下的七里滨湿沙海岸",
+    "action": "屈膝蹲在退潮的湿润沙滩边缘，一手轻扶膝头一手拢住被风吹起的长发，眺望远处海面落日",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "evening_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "低垂夕阳洒下琥珀色逆光，与海天渐暗的靛蓝暮色交织",
+    "camera": "斜侧角低机位长景深构图，浪花泡沫在前景微散",
+    "mood": "澄澈温柔、暮色眷恋",
     "sceneTags": [
       "beach",
       "wet_sand",
@@ -30,25 +30,43 @@
       "evening_light",
       "medium_shot"
     ],
-    "promptProse": "Shouko gathers her windblown hair with one hand and looks back toward the viewer, smiling as she walks along wet sand. The distant sea forms a low band of warm evening light behind her.",
+    "promptProse": "Crouching gracefully near the glistening wet sand edge where shallow waves retreat, she rests one hand lightly on her knee while brushing windblown strands aside to gaze out over the sparkling horizon. A small woven paper tote and a clear half-empty water bottle rest safely beside a smooth patch of dry driftwood slightly uphill. Scattered pale seashells, delicate foam ridges, and a thin trail of footprints mark the glistening shoreline tide line. To the left, shimmering golden surf rolls in from the open bay, while distant dark coastal hills and faint harbor lights line the right background beneath pastel clouds. Warm amber sunset clashes with cool violet twilight shadows as fine sea spray rises softly in a candid low-angle frame.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "tucking hair",
-      "wet sand",
-      "evening",
-      "barefoot",
-      "walking",
-      "looking back",
-      "small smile",
-      "wind",
-      "evening light",
-      "medium shot"
+      "shichirigahama beach sunset",
+      "photo background",
+      "crouching near shoreline",
+      "off-camera gaze",
+      "looking at ocean horizon",
+      "glistening wet sand",
+      "retreating shallow waves",
+      "white sea foam",
+      "woven paper tote",
+      "clear water bottle",
+      "weathered driftwood",
+      "scattered seashells",
+      "shoreline footprints",
+      "distant coastal hills",
+      "tiny harbor lights",
+      "pastel dusk clouds",
+      "amber sunset backlight",
+      "cool violet twilight",
+      "ocean horizon reflections",
+      "gentle sea breeze",
+      "windblown hair motion",
+      "fine sea spray",
+      "candid low angle",
+      "wide depth of field",
+      "serene bittersweet mood",
+      "coastal evening atmosphere",
+      "soft rim lighting",
+      "naturalistic detail",
+      "warm-cool color balance",
+      "evening"
     ],
     "negativeTokens": [
       "transparent dress"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +75,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She gathers her windblown hair with one hand above the wet shoreline sand."
+    "animaCaption": "She crouches lightly beside the glistening tide line, steadying herself with one hand on her knee while looking out toward the shimmering sea horizon. A woven paper tote and clear water bottle sit nearby next to weathered driftwood on drier sand. Small seashells, delicate white sea foam, and faint footprints scatter across the wet shore. Golden sunset waves roll in on the left while dark coastal hills and tiny harbor lights stretch along the right horizon. Amber evening backlight blends with cool violet shadows as ocean breeze sweeps softly across a candid low angled shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven paper tote and clear water bottle resting near weathered driftwood",
+        "bbox": [
+          0.62,
+          0.66,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "shallow golden sunset waves and lacy white sea foam rolling onto wet sand",
+        "bbox": [
+          0.52,
+          0.03,
+          0.92,
+          0.34
+        ]
+      },
+      {
+        "caption": "distant dark coastal hills and faint twinkling harbor lights beneath dusk clouds",
+        "bbox": [
+          0.18,
+          0.56,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

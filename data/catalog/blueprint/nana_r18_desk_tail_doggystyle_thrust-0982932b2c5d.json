@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "nana_r18_desk_tail_doggystyle_thrust",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1274,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "水手服解扣露浅紫抹胸靠坐窗台，百褶裙撩起尾巴缠腿，单手探入自抚含泪傲娇娇喘",
+    "action": "屈膝靠坐于夕照窗台软垫上，微偏羞红侧脸望向窗外渐暗的玫瑰色晚霞",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, seated window perspective, focus on blushing tsundere face and twintails",
+    "camera": "warm intimate three-quarter shot framed along the sunlit studio window seat",
     "category": "深层欢愉",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
@@ -19,32 +19,46 @@
     "id": "nana_r18_desk_tail_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "夕阳穿透窗户倾泻的浓郁金红逆光与教室桌椅长阴影形成的强烈氛围感",
-    "location": "黄昏夕阳洒照的私人工作室窗台软垫上",
+    "location": "黄昏夕阳洒照的私人工作室宽敞窗台软垫上",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "Adult Nana sits on the studio sill with one leg folded, lifting her skirt to touch herself while her tail curls around her thighs; a tube top remains beneath her open shirt. Golden-hour backlight enters through the window, casting long desk and chair shadows across the floor.",
+    "promptProse": "Nestled snugly atop cushioned seating built along a tall studio window at dusk, she leans sideways against the wooden casing with both knees drawn gently close. One hand rests lightly over the textured linen pillow beside her while her slender tail curls smoothly along the sunlit bench corner. A soft shy blush tints her cheeks as her eyes wander off-camera out through gleaming panes toward rose-gold clouds drifting over quiet rooftops. Deep amber shafts illuminate faint dust motes and potted ivy vines trailing down from the upper frame. Rich golden-hour warmth wraps the secluded window nook in nostalgic, quiet tenderness.",
     "promptTokens": [
-      "teal pleated skirt",
-      "school uniform",
-      "open white sailor shirt",
-      "lavender tube top",
-      "skirt lift",
-      "demon tail",
-      "masturbation",
-      "sitting",
-      "windowsill",
-      "sunset",
-      "bent leg",
-      "tail around thighs",
-      "heavy blush",
-      "backlighting",
-      "long shadows",
-      "cowboy shot"
+      "1girl",
+      "solo",
+      "curled on window seat",
+      "knees drawn up",
+      "slender tail",
+      "shy blush",
+      "off-camera gaze",
+      "window sill",
+      "studio nook",
+      "linen cushions",
+      "golden sunset",
+      "rose-gold clouds",
+      "evening rooftops",
+      "dust motes",
+      "potted ivy",
+      "wooden casing",
+      "amber rim light",
+      "warm shadows",
+      "quiet tenderness",
+      "twilight glow",
+      "three-quarter shot",
+      "shallow depth of field",
+      "cozy atmosphere",
+      "warm palette",
+      "intimate corner",
+      "crisp glass glare",
+      "peaceful dusk",
+      "soft texture",
+      "nostalgic mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "private_studio",
@@ -60,7 +74,42 @@
       "heavy_blush"
     ],
     "timeOfDay": "黄昏",
-    "title": "娜娜 · 课后私人工作室窗台水手服微解露浅紫抹胸与敏感尾巴轻颤",
-    "animaCaption": "One leg folds along the sill as she lifts her skirt, her tail curled around her thighs."
+    "title": "娜娜 · 黄昏工作室窗台软垫的静谧依靠",
+    "animaCaption": "She sits curled sideways on padded linen cushions lining a wide studio window seat flooded with golden evening sunset light. Her slender tail arcs softly along the cushioned edge while her fingertips press lightly against a plush bolster beside her. A gentle blush warms her profile as she gazes off-camera through sparkling glass panes toward glowing dusk rooftops. Trailing ivy leaves and drifting golden dust soften the warm amber shadows stretching across the wooden sill. An intimate three-quarter angle frames quiet reflection inside a cozy twilight hideaway.",
+    "mossCharacterBox": [
+      0.18,
+      0.26,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "padded linen window seat cushions and bolster pillow",
+        "bbox": [
+          0.56,
+          0.04,
+          0.99,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall sunset-lit studio window with rose-gold sky outside",
+        "bbox": [
+          0.02,
+          0.56,
+          0.62,
+          0.98
+        ]
+      },
+      {
+        "caption": "trailing potted ivy vines framing upper window casing",
+        "bbox": [
+          0,
+          0.02,
+          0.34,
+          0.3
+        ]
+      }
+    ]
   }
 }

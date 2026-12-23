@@ -1,41 +1,54 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_kitchen_cooking_lesson",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1857,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "nakano_nino_kitchen_cooking_lesson",
     "characterId": "nakano_nino",
-    "title": "中野二乃 · 厨房私教的傲娇便当",
+    "title": "中野二乃 · 公寓厨房的傲娇便当",
     "category": "现代日常",
     "outfitId": "asahi_high_school_uniform",
-    "description": "温馨的公寓厨房案台前，二乃将宽大的毛衣袖子挽至手肘。她手里拿着木质料理筷，嘴上虽然抱怨着「真拿你没办法」，却细心地将金黄松软的厚蛋烧整齐装进便当盒里，眼角藏着掩饰不住的关切。",
-    "action": "在厨房案台前用筷子夹着厚蛋烧装盒，转头带着轻微傲娇神情",
-    "location": "温馨公寓明亮厨房内",
+    "description": "早晨阳光明亮的现代公寓厨房案台前，她倚靠大理石台面用长筷熟练地夹起金黄厚蛋烧装入便当盒，微偏头带着些许认真傲娇的神色。",
+    "action": "微倚大理石料理台，手中木筷稳稳夹起一块刚出锅的金黄厚蛋烧放入木质便当盒",
+    "location": "采光通透、摆满厨具的现代温馨公寓厨房",
     "timeOfDay": "早晨",
-    "mood": "温馨傲娇",
-    "lighting": "厨房清晨通透明澈的柔和日光",
-    "camera": "candid three-quarter side kitchen-counter angle capturing wooden chopsticks placing tamagoyaki into bento box and tsundere sidelong pout, medium shot",
+    "mood": "骄傲认真、生活甜暖",
+    "lighting": "明媚清晨阳光洒进百叶窗，在不锈钢台面与金黄蛋卷上泛起诱人光泽",
+    "camera": "斜侧角近中景抓拍，前景番茄切盘与调味罐虚化",
     "promptTokens": [
-      "kitchen",
-      "cooking",
-      "holding chopsticks",
-      "bento",
-      "tamagoyaki",
-      "rolled omelet",
-      "tsundere",
-      "slight blush",
-      "morning light",
-      "medium shot",
-      "rolled sleeves",
-      "looking aside",
-      "pout",
-      "from side",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "bright apartment kitchen",
+      "photo background",
+      "leaning on marble counter",
+      "off-camera gaze",
+      "packing bento lunchbox",
+      "dark wooden chopsticks",
+      "golden rolled omelet",
+      "wooden bento box",
+      "rectangular skillet pan",
+      "sliced cherry tomatoes",
+      "small sauce cups",
+      "salt shaker",
+      "digital kitchen timer",
+      "open recipe notebook",
+      "steaming kettle",
+      "white backsplash tiles",
+      "overhead kitchen cabinets",
+      "spice jars rack",
+      "tilted window blinds",
+      "bright morning sunlight",
+      "rising food steam",
+      "proud careful mood",
+      "cozy domestic energy",
+      "candid angled framing",
+      "shallow depth of field",
+      "appetizing golden sheen",
+      "authentic home clutter",
+      "crisp daylight contrast",
+      "indoors",
+      "morning"
     ],
     "sceneTags": [
       "kitchen",
@@ -51,12 +64,47 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Caught from a candid slightly high three-quarter side perspective at the sunlit morning kitchen counter, Nino places golden rolled omelet into a bento box with wooden chopsticks and glances aside with a charming tsundere blush.",
+    "promptProse": "Leaning lightly against the spotless marble kitchen countertop, she guides a pair of dark wooden chopsticks with steady precision and glances down proudly while tucking a golden rolled omelet slice into an open lunchbox. The rectangular wooden bento box rests beside a square tamagoyaki pan, a tiny glass bowl of sliced cherry tomatoes, and two small green sauce cups. Everyday kitchen clutter includes a salt shaker, a folded kitchen timer, a handwritten recipe notebook propped against the backsplash, and a steaming kettle slightly behind. To the left, bright morning sunshine slices across clean white sink tiles from tilted blinds, while neat overhead cabinets and spice jars fill the right background. Fresh golden daylight highlights rising steam curls against cool tile shadows in a candid angled shot.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Caught from a candid slightly high three-quarter side angle beside the morning kitchen counter, she rolls up her sleeves placing golden tamagoyaki into the bento box with chopsticks while glancing aside in a slight tsundere pout."
+    "animaCaption": "She leans casually against the clean marble counter, using wooden chopsticks carefully to nestle a golden omelet slice into an open wooden lunchbox. A rectangular skillet, small bowl of cherry tomatoes, and sauce cups line the bright prep zone. A salt shaker, small kitchen timer, open recipe notebook, and steaming kettle complete the cozy morning clutter. Bright morning sunlight cuts across white tiles on the left while overhead cabinets and spice racks frame the right background. Warm daylight emphasizes crisp food sheen and faint steam in a candid angled frame.",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open wooden bento box filled with golden omelet slices and cherry tomatoes",
+        "bbox": [
+          0.56,
+          0.44,
+          0.86,
+          0.76
+        ]
+      },
+      {
+        "caption": "rectangular skillet pan, recipe notebook, and steaming kettle on counter",
+        "bbox": [
+          0.46,
+          0.72,
+          0.82,
+          0.95
+        ]
+      },
+      {
+        "caption": "tilted window blinds spilling bright morning sun onto white kitchen sink",
+        "bbox": [
+          0.06,
+          0.03,
+          0.56,
+          0.26
+        ]
+      }
+    ]
   }
 }

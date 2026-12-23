@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_pendragon_alter_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3278,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "artoria_pendragon_alter_swimsuit_allure",
     "characterId": "artoria_pendragon_alter",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "obsidian_gothic_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -22,11 +22,11 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "title": "阿尔托莉雅·Alter · 暮色海角悬崖上的冰食审断",
-    "action": "背靠着悬崖顶部的黑色风化岩，单手托着插有小伞的超大份黑加仑碎冰芭菲，冷冽金瞳睥睨海平线",
+    "action": "斜倚黑色风化玄武岩，单手托着插有纸伞的超大份黑加仑碎冰芭菲，金瞳冷冽远眺海平线",
     "location": "临海高耸的玄武岩悬崖顶端与孤立观景台",
     "timeOfDay": "黄昏暮色",
     "lighting": "冷艳凄绝的紫红晚霞与渐暗天光交汇，在苍白雪肌上投下分明的冷暖阴影轮廓",
-    "camera": "imperious dramatic low-angle three-quarter cliffside shot looking up past fluttering black lace wrap against deep violet sunset sky, cowboy shot",
+    "camera": "Dramatic wide cliffside framing at dusk, deep twilight ocean sweeping behind the silhouetted basalt rock.",
     "mood": "孤傲霸道、冰冷威严与对垃圾食品的绝对执着",
     "description": "海风在百米悬崖边缘撕扯着黑色的蕾丝罩衫。阿尔托莉雅·Alter稳稳立在崖石之上，神情凛然地咬下冰勺里的深紫碎冰，金瞳在渐沉的暮色中闪烁着掠食者般的冷光。她斜睨向你，语气毫无转圜余地——「站到顺风处去，御主。这海风太吵，妨碍我品尝这杯甜度合格的冷饮。……另外，别以为一份甜点就能抵消今天行程的延误。第二杯呢？」",
     "sceneTags": [
@@ -46,25 +46,67 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "artoria pendragon alter",
-      "pale blonde hair",
-      "black bikini",
-      "choker collar",
+      "leaning",
+      "basalt cliff",
       "holding parfait",
-      "clifftop edge",
-      "dramatic purple sunset",
-      "gothic black lace",
-      "windblown wrap",
-      "sharp gaze",
-      "depth of field",
-      "cinematic lighting",
-      "from below",
-      "low angle",
-      "three-quarter view",
-      "looking down",
-      "cowboy shot"
+      "shaved ice",
+      "paper umbrella",
+      "looking at horizon",
+      "stoic expression",
+      "golden eyes",
+      "sea cliff",
+      "lookout platform",
+      "metal railing",
+      "twilight ocean",
+      "sunset clouds",
+      "crashing waves",
+      "ocean wind",
+      "dusk",
+      "outdoor",
+      "dramatic lighting",
+      "rim light",
+      "slate blue palette",
+      "amber horizon",
+      "wide framing",
+      "volcanic rock",
+      "regal mood"
     ],
-    "promptProse": "Shot from an imperious low-angle three-quarter perspective looking up at her clifftop perch at dusk, Artoria Pendragon Alter stands in her obsidian strappy bikini holding a gourmet ice parfait while glaring down with piercing yellow eyes under a dramatic purple sunset.",
-    "animaCaption": "Shot from an imperious low-angle three-quarter cliffside view against a bruised violet sunset, fierce coastal wind whips her black lace wrap around her gothic strappy bikini as she holds an ice parfait judging downward with cold golden eyes."
+    "promptProse": "She leans aloofly against a jagged shelf of dark weathered basalt atop a windswept sea cliff overlooking a vast twilight ocean. One hand raises a towering glass cup filled with crushed blackcurrant shaved ice crowned by a tiny paper umbrella, resting it casually near her shoulder. Her cool golden gaze sweeps horizontally across the darkening waves where fiery sunset streaks dissolve into deep slate blue. Sharp ocean winds stir loose strands of hair as distant sea spray drifts below the lone concrete lookout railing. High-contrast dusk lighting chisels austere highlights across the volcanic rock and gleaming glass parfait.",
+    "animaCaption": "Perched at the edge of a towering black basalt sea cliff at dusk, she leans back coolly against weathered volcanic stone. In one hand she holds a tall glass parfait overflowing with deep purple blackcurrant shaved ice and a miniature cocktail umbrella. She gazes silently toward the far horizon where amber sunset ribbons fade beneath heavy indigo clouds. Brisk coastal wind sweeps across the isolated lookout platform and rough guardrail overlooking dark churning waves. Dramatic twilight palette, sharp rim light, regal stoic mood, expansive coastal framing.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall glass cup of blackcurrant shaved ice with paper umbrella",
+        "bbox": [
+          0.34,
+          0.5,
+          0.58,
+          0.64
+        ]
+      },
+      {
+        "caption": "dark weathered basalt cliff formation rising behind her",
+        "bbox": [
+          0.04,
+          0.02,
+          0.92,
+          0.36
+        ]
+      },
+      {
+        "caption": "concrete lookout railing overlooking the twilight sea",
+        "bbox": [
+          0.64,
+          0.58,
+          0.88,
+          0.98
+        ]
+      }
+    ]
   }
 }

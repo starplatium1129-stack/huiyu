@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_flower_delivery",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3081,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-06T14:56:43.020Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "angelina_arknights_flower_delivery",
     "characterId": "angelina_arknights",
     "outfitId": "distinguished_visitor",
-    "title": "安洁莉娜 · 一束送到的花",
+    "title": "安洁莉娜 · 花店廊檐下的花束",
     "category": "泰拉日常",
-    "description": "花店请她帮忙送一束花。她双手接好，问清楚收花人的地址，出门前又看了看天气。",
-    "location": "花店门口",
-    "action": "接过包装好的花束",
+    "description": "下午阳光暖融融地照在街角花店外廊，她轻坐在木质阶梯花架旁，双手欣喜地抱紧刚包装好的鲜花。",
+    "location": "下午温馨街角花店门口廊檐下",
+    "action": "安静坐在花店门前的矮木凳上，双手稳稳接住牛皮纸包裹的缤纷花束，低头轻嗅清新花香。",
     "timeOfDay": "下午",
-    "lighting": "街道柔光",
-    "camera": "中景，花束和纸包装同框",
-    "mood": "温暖",
+    "lighting": "午后暖阳穿过条纹遮阳篷洒下明快阴影，各色花瓣在柔和光线里显得饱满通透。",
+    "camera": "斜侧贴近花架的自然抓拍，前景层叠绿植衬托出浓郁街头生活感。",
+    "mood": "轻快、欣喜、明朗、街角午后",
     "sceneTags": [
       "standing",
       "holding bouquet",
@@ -25,27 +25,78 @@
       "soft daylight",
       "medium shot"
     ],
-    "promptProse": "Outside a vibrant florist shop, Angelina holds an abundant bouquet of fresh sunflowers and wildflowers wrapped in crisp butcher paper. Her messenger satchel and delivery receipt clipboard rest securely across her shoulder in the warm morning sunshine.",
-    "animaCaption": "Cradling the sunflower bouquet in both arms, she checks the recipient's address on her clip with a bright, beaming smile.",
+    "promptProse": "She sits lightly on a small wooden bench tucked beneath the striped awning of a neighborhood flower shop, cradling a freshly wrapped kraft-paper bouquet in both arms while looking down happily at the bright blooms. Galvanized buckets packed with sunflowers, pale roses, and trailing ivy fill the foreground steps. Charming storefront clutter includes a hand-lettered chalkboard sign, a coiled green watering hose, and stray clipped stems scattered over damp cobblestones. To the left glass display windows mirror sunlit street trees, to the right wrought-iron planters cascade with lavender, and a quiet sunlit lane curves softly into the background. Warm afternoon sunlight dances beneath striped awning shadows as gentle breeze stirs the wrapping paper corners, captured from a candid angled view.",
+    "animaCaption": "She sits on a small bench under a flower shop awning, cradling a kraft-paper bouquet while smiling down at bright blooms. Buckets of sunflowers, pale roses, and ivy crowd the foreground. A chalkboard sign, coiled hose, and clipped stems rest on damp cobblestones. Display windows reflect trees on the left, iron planters hold lavender on the right, and a sunny lane curves behind. Afternoon sun meets awning shade amid fluttering paper in a candid angled shot.",
     "promptTokens": [
-      "standing outside flower shop",
-      "holding fresh bouquet",
-      "wrapped sunflowers",
-      "daisies",
-      "delivery clipboard",
-      "courier bag",
-      "potted flowers",
-      "sunny street",
-      "morning daylight",
-      "medium shot"
+      "sitting on wooden bench",
+      "cradling flower bouquet",
+      "off-camera gaze",
+      "looking down at blooms",
+      "neighborhood flower shop",
+      "striped awning",
+      "kraft-paper bouquet",
+      "galvanized buckets",
+      "bright sunflowers",
+      "pale roses",
+      "trailing ivy",
+      "chalkboard sign",
+      "coiled watering hose",
+      "clipped stems",
+      "damp cobblestones",
+      "glass display window",
+      "wrought-iron planters",
+      "blooming lavender",
+      "quiet sunny lane",
+      "afternoon sunlight",
+      "striped awning shadows",
+      "light street breeze",
+      "cheerful lively mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "galvanized flower buckets filled with sunflowers and pale roses",
+        "bbox": [
+          0.54,
+          0.08,
+          0.92,
+          0.44
+        ]
+      },
+      {
+        "caption": "hand-lettered chalkboard sign beside damp cobblestones on the right",
+        "bbox": [
+          0.46,
+          0.72,
+          0.9,
+          0.95
+        ]
+      },
+      {
+        "caption": "striped fabric shop awning casting afternoon shade overhead",
+        "bbox": [
+          0.04,
+          0.08,
+          0.24,
+          0.92
+        ]
+      }
+    ]
   }
 }

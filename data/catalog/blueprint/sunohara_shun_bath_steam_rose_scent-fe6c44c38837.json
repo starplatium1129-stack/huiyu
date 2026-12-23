@@ -1,43 +1,57 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_bath_steam_rose_scent",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2670,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sunohara_shun_bath_steam_rose_scent",
     "characterId": "sunohara_shun",
     "outfitId": "nsfw_nude",
-    "title": "春原瞬 · 私家温泉的白汽红晕回首",
+    "title": "春原瞬 · 梅林私汤的白汽回眸",
     "category": "私密温存",
     "description": "隐秘竹林私汤内泉水滚烫，水面上漂着初绽的梅花花瓣。瞬浸在清澈的水波中，双手轻搭在池边岩石上。湿润的长长黑发贴在白玉般滑腻的脊背上，蒸汽将她成熟妩媚的面庞蒸得如桃花般绯红娇艳。虎耳垂在水雾中轻颤，她侧过脸颊回首凝视，绿色眼眸中满是令人心醉的缠绵情意。",
-    "recommendedSize": "832x1216",
-    "location": "private outdoor hot spring surrounded by plum blossom trees and bamboo",
-    "action": "虎耳垂在水雾中轻颤，她侧过脸颊回首凝视，绿色眼眸中满是令人心醉的缠绵情意",
+    "recommendedSize": "1536x960",
+    "location": "梅花与翠竹环绕的私家露天岩石温泉池",
+    "action": "肩部浸润在温暖乳白水雾中，轻倚在圆润光滑的温泉岩石边缘，侧过脸庞望向枝头梅花，绿色眼眸满含温润笑意",
     "timeOfDay": "night",
     "lighting": "warm lantern glow piercing through rising steam and night air",
-    "camera": "from behind, three quarter view, cowboy shot",
+    "camera": "soft atmospheric side framing across misty stone-lined hot spring water toward blooming plum branches overhead",
     "mood": "温存与柔媚",
-    "promptProse": "In a secluded outdoor hot spring bordered by dark bamboo and floating plum blossoms, Shun rests her hands on the smooth poolside rocks and turns back over her shoulder with a warm, captivating gaze under moonlight and lantern glow.",
+    "promptProse": "She rests serenely inside a secluded outdoor stone hot spring surrounded by slender bamboo and blooming plum trees at night. One arm leans gracefully along a warm mossy boulder at the pool rim while delicate tendrils of steam curl upward around her shoulders. Turning her face gently sideways, she looks toward a drifting plum blossom floating nearby with warm affection shimmering in her green eyes. Smooth river stones, bamboo fencing, pale petals scattered on the steaming water, and an angled wooden lantern create an idyllic garden hideaway. Warm lantern light weaves softly through the dense ivory mist, lending a dreamy, tender radiance to the quiet nighttime bath.",
     "promptTokens": [
-      "hot spring",
-      "onsen",
-      "bamboo",
+      "1girl",
+      "solo",
+      "green eyes",
+      "gentle smile",
+      "leaning on boulder",
+      "soaking in bath",
+      "side glance",
+      "looking at petals",
+      "night",
+      "outdoor hot spring",
+      "rock bath",
+      "mossy stones",
+      "rising steam",
       "plum blossoms",
-      "soaking",
-      "steam",
-      "wet hair",
-      "wet skin",
-      "looking back",
-      "blush",
-      "lantern",
-      "moonlight",
-      "from behind",
-      "cowboy shot"
+      "floating petals",
+      "bamboo fence",
+      "stone lantern",
+      "water ripples",
+      "warm amber glow",
+      "silvery mist",
+      "night garden",
+      "water reflections",
+      "dreamy atmosphere",
+      "intimate calm",
+      "serene mood",
+      "soft focus background",
+      "side framing",
+      "atmospheric lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "Soaking nude in a steaming bamboo-ringed private hot spring scattered with drifting plum petals under moonlight, she rests both hands on the wet stone rim and glances back over her bare wet shoulder with flushed, affectionate eyes.",
+    "animaCaption": "Inside a secluded outdoor rock bath at night, she leans comfortably against a smooth mossy boulder while warm steam rises around her. Her head turns sideways as her gentle green eyes follow floating plum petals drifting across the water surface. A soft, affectionate smile lingers on her lips beneath the quiet glow of garden lanterns. Blooming plum branches, slender bamboo stalks, and dark natural stones encircle the peaceful steaming pool. Soft amber lantern rays pierce the silvery vapor and reflect delicately along the rippling water.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +66,41 @@
       "submerged",
       "water"
     ],
-    "nsfwProse": "Completely unclothed in the steaming clear hot spring up to her chest, wet hair clings along her bare flushed back and bare shoulders."
+    "nsfwProse": "Completely unclothed in the steaming clear hot spring up to her chest, wet hair clings along her bare flushed back and bare shoulders.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.8,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "smooth mossy boulder rim and steaming bath water",
+        "bbox": [
+          0.44,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "blooming plum blossom branches overhead",
+        "bbox": [
+          0.02,
+          0.04,
+          0.42,
+          0.64
+        ]
+      },
+      {
+        "caption": "bamboo garden fence and stone lantern",
+        "bbox": [
+          0.12,
+          0.72,
+          0.56,
+          0.94
+        ]
+      }
+    ]
   }
 }

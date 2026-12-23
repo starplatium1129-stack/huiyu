@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3512,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:28:58.740024100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "gamma_shadow_swimsuit_allure",
     "characterId": "gamma_shadow",
-    "title": "伽玛 · 豪华泳池木栈道边的惊险平地摔倒计",
+    "title": "伽玛 · 泳池木栈道上的惊险失衡",
     "category": "夏日海滩",
-    "action": "一手端着放有精致鸡尾酒的高脚杯，脚踩细高跟沙滩凉鞋在木栈道上脚下一滑、身体微倾惊呼出声",
-    "location": "五星级悬崖度假酒店豪华无边泳池边的光滑防腐木栈道",
+    "action": "在光滑微湿的泳池木栈道上失衡半跪跌坐，一手稳稳高举盛有精致鸡尾酒的高脚杯竭力护住酒水，脸上带着慌张俏皮惊呼",
+    "location": "五星悬崖度假酒店无边泳池边湿润防腐木栈道",
     "timeOfDay": "午后阳光",
     "lighting": "通透奢华的热带晴空光线照亮大理石池水，金链与缎面泳装折射出华贵夺目的反光",
-    "camera": "medium full shot, Dutch angle, comedic elegant suspense, dynamic movement",
+    "camera": "dynamic slightly tilted sunny poolside boardwalk shot catching bright splashes and azure cliff vista",
     "mood": "表面高贵霸气、转瞬间破功的极致反差笨拙萌",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "悬崖泳池的防腐木栈道上散发着精油香气。伽玛一身高定墨黑缎面泳装尽显总裁风范，手托鸡尾酒杯优雅巡视，但脚下的细跟凉鞋刚碰到水渍就猛地一滑！高脚杯里的冰块飞向半空，眼镜险险歪在鼻梁上，威严的表情瞬间崩塌成眼角含泪的慌乱——「呀啊啊——！地、地面为什么会涂了蜡？！暗影大人……不，快接住我！酒洒了没关系，绝对不要让我直接栽进水里啊啊！」",
     "outfitId": "luna_resort_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,26 +37,73 @@
       "resort_luxury"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "gamma (the eminence in shadow)",
-      "long blue hair",
-      "glasses",
-      "black satin monokini",
-      "gold chain belt",
-      "slipping on wooden deck",
-      "spilling cocktail glass",
-      "panicked flustered expression",
-      "luxury pool background",
-      "bright sunny day",
-      "curvy mature body",
-      "depth of field",
-      "cinematic lighting"
+      "cliffside infinity pool",
+      "wet teak boardwalk",
+      "half-kneeling slip",
+      "raised cocktail glass",
+      "citrus garnish drink",
+      "startled flustered look",
+      "upward anxious gaze",
+      "bracing wet wood",
+      "puddled deck reflections",
+      "sunny afternoon glare",
+      "potted resort palms",
+      "white patio loungers",
+      "panoramic sea cliffs",
+      "endless turquoise ocean",
+      "lighthearted humor",
+      "tilted dynamic angle",
+      "vibrant summer light",
+      "glossy water beads",
+      "breezy luxury resort",
+      "crisp shadows",
+      "bright azure sky",
+      "playful energy",
+      "clear open horizon",
+      "natural teak grain",
+      "vivid daylight palette",
+      "comic storytelling",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Gamma loses her footing with comic elegance on a slippery luxury pool deck in her plunging black satin monokini and gold chain belt, glasses askew as she flails while clutching a cocktail.",
-    "animaCaption": "Polished resort teakwood proves perilous as the brilliant commercial mastermind stumbles into another adorable disaster.",
+    "promptProse": "She catches herself awkwardly seated-kneeling midway onto damp teak boardwalk planks curving alongside a cliffside infinity pool during sparkling afternoon sun. One hand shoots dramatically upward to hold a vibrant citrus cocktail high and perfectly level, desperately keeping golden liquid steady inside the delicate stemware. Her opposite palm braces firmly onto wet sunlit wood while her flustered, comically startled expression turns swiftly toward the wobbling garnished glass above her. Tiny glossy water puddles scatter bright sky reflections beside potted palms, white patio loungers, and dramatic panoramic cliff drop-offs overlooking endless turquoise sea. Playful tilted framing injects lively comedic warmth, vivid summer glare, and crisp sunny storytelling.",
+    "animaCaption": "On damp sunlit timber decking edging a dramatic cliffside infinity pool, she lands unexpectedly in a startled half-kneeling slip. Holding one arm high overhead with heroic focus, she keeps an ornate tropical cocktail glass perfectly upright while bracing her other palm tightly on wet wood planks. Wide flustered eyes lock anxiously onto the shimmering garnished drink hovering safely above her head. Sparkling azure pool water, white cabana chairs, and lush coastal greenery spill outward toward dazzling sunny sea cliffs. Lively dynamic framing celebrates lighthearted humor, crisp water highlights, and breezy resort luxury.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.89,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "vibrant citrus cocktail glass held carefully upright",
+        "bbox": [
+          0.06,
+          0.56,
+          0.25,
+          0.7
+        ]
+      },
+      {
+        "caption": "wet glistening teak boardwalk decking beside pool",
+        "bbox": [
+          0.64,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "panoramic cliffside infinity pool overlooking azure ocean",
+        "bbox": [
+          0.16,
+          0.04,
+          0.56,
+          0.34
+        ]
+      }
+    ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3140,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_lingerie_whisper",
     "characterId": "wakaba_mutsumi_arknights",
     "title": "若叶睦 · 青瓜藤蔓后的无言凝望",
     "category": "私密内衣",
-    "action": "蜷坐在阳台小折叠椅上，怀里抱着一只新鲜的小青瓜，墨绿短发被微风吹动，金黄眼眸空洞而深邃地注视着窗外，在看到你的那一瞬泛起微不可察的涟漪。",
-    "location": "高级公寓阳台温室角落，花盆里整齐攀爬着绿意葱茏的黄瓜藤架",
+    "action": "蜷坐在阳台小折叠椅上，双臂轻抱着一只新鲜小青瓜，墨绿短发被微风轻拂，金黄眼眸平静而深邃地望向窗外夜色。",
+    "location": "高层公寓阳台温室角落，花盆里攀爬着绿意葱茏的黄瓜藤架",
     "timeOfDay": "深夜独处无言时分",
     "lighting": "城市远景的冷白高楼光线与阳台暗处形成静止的剪影，绿叶反光透出淡淡生机",
-    "camera": "slightly high angle, three-quarter view, medium shot",
+    "camera": "wide horizontal framing from slightly inside the glass sliding door, soft shallow focus through trailing leaves",
     "mood": "沉默寡言吉他手的内向孤寂与笨拙真挚的心意，带着独特的植物系忧郁",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "高级公寓阳台温室角落，花盆里整齐攀爬着绿意葱茏的黄瓜藤架。蜷坐在阳台小折叠椅上，怀里抱着一只新鲜的小青瓜，墨绿短发被微风吹动，金黄眼眸空洞而深邃地注视着窗外，在看到你的那一瞬泛起微不可察的涟漪。 她微微抬眸轻语——“……给。这个……很好吃。今晚……能陪我坐一会儿吗。”",
     "outfitId": "raw_linen_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,25 +39,37 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "folding chair",
-      "knees up",
-      "holding cucumber",
-      "quiet expression",
-      "looking up",
-      "balcony",
-      "potted plants",
-      "trellis vines",
-      "city lights",
-      "night",
-      "cool ambient light",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "high-rise balcony conservatory",
+      "late night atmosphere",
+      "curled on folding chair",
+      "cradling fresh cucumber",
+      "dark green short hair",
+      "golden eyes",
+      "gazing out window",
+      "off-camera gaze",
+      "bamboo trellis",
+      "climbing cucumber vines",
+      "broad green leaves",
+      "terracotta planters",
+      "ceramic watering can",
+      "slate balcony tiles",
+      "sliding glass door",
+      "condensation on glass",
+      "distant blurred skyline",
+      "cool moonlight",
+      "warm interior spill light",
+      "soft leaf shadows",
+      "gentle night breeze",
+      "shallow depth of field",
+      "quiet solitude",
+      "botanical shadows",
+      "serene melancholic mood",
+      "natural contact pose",
+      "crisp nocturnal air"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from an intimate slightly high three-quarter angle in a quiet apartment balcony corner at night, Wakaba Mutsumi curls barefoot on a small folding chair wearing her minimalist pale sage-green raw linen short slip dress with thin straps and a square neckline. Holding a fresh green cucumber beside trellised planter vines, she meets the viewer with a calm, silent gaze under cool distant city lights.",
-    "animaCaption": "Viewed from a quiet slightly high three-quarter angle on a secluded night balcony among potted cucumber vines, Mutsumi curls barefoot on a folding chair in her plain sage-green raw linen slip dress, holding a fresh cucumber in both hands with an understated upward glance. Distant cool city lights outline the dark leaves behind her.",
+    "promptProse": "She sits curled quietly on a slim wooden folding chair tucked into the sheltered corner of a high-rise balcony conservatory late at night. Her arms cradle a fresh crisp cucumber against herself while dark green short hair stirs faintly in the cool evening draft slipping through the louver vents. Her golden eyes stay fixed off-camera toward the distant blue glass and hazy city glow beyond the railing. Terracotta planters, bamboo trellises, and lush climbing cucumber vines frame the foreground with soft dew catching the warm interior spill light. Pale moonlight filters across the tiled balcony floor and glass panes, emphasizing an introspective, hushed nocturnal stillness.",
+    "animaCaption": "She is curled quietly on a narrow wooden folding chair inside a glassed balcony conservatory at midnight. Both arms gently cradle a small green cucumber while dark green short hair lifts slightly in the breeze. Her golden eyes gaze thoughtfully out past the balcony railing toward the quiet dark skyline. Bamboo trellises heavy with broad cucumber leaves and terracotta pots surround her in layered botanical depth. Soft amber room light meets cool blue moonlight across condensation-kissed glass panes and slate floor tiles.",
     "nsfwTokens": [
       "sage green slip dress",
       "linen nightgown",
@@ -67,6 +79,41 @@
       "bare shoulders",
       "barefoot"
     ],
-    "nsfwProse": "She wears a minimalist pale sage-green raw linen short slip dress with ultra-thin straps and a clean square neckline."
+    "nsfwProse": "She wears a minimalist pale sage-green raw linen short slip dress with ultra-thin straps and a clean square neckline.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo trellis with cucumber vines",
+        "bbox": [
+          0.05,
+          0.05,
+          0.92,
+          0.38
+        ]
+      },
+      {
+        "caption": "terracotta planter pots",
+        "bbox": [
+          0.48,
+          0.66,
+          0.94,
+          0.95
+        ]
+      },
+      {
+        "caption": "wooden folding chair",
+        "bbox": [
+          0.44,
+          0.31,
+          0.95,
+          0.71
+        ]
+      }
+    ]
   }
 }

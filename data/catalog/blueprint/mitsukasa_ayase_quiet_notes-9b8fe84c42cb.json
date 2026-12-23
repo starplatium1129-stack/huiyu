@@ -1,42 +1,57 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_quiet_notes",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2433,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mitsukasa_ayase_quiet_notes",
     "characterId": "mitsukasa_ayase",
     "outfitId": "yellow_blazer",
-    "title": "三司绫濑 · 写给自己的备注",
+    "title": "三司绫濑 · 窗边书桌的午后备忘",
     "category": "日常整理",
-    "description": "绫濑把明天的安排写进本子，在一项活动后面添了个问号。想了一会儿，她决定先把这个问题留到明天。",
-    "location": "desk by window",
-    "action": "想了一会儿，她决定先把这个问题留到明天",
+    "description": "午后明亮安静的窗边书桌前，她坐在木椅上轻轻托腮，眼神停留在写满待办事项的便签纸上，安静决定留待明天再想。",
+    "location": "采光柔和、微风透窗的午后窗边书桌",
+    "action": "斜坐在窗畔木质书桌前，一手托腮，一手轻转细杆圆珠笔，垂眼端详摊开的备忘纸。",
     "timeOfDay": "afternoon",
-    "lighting": "window light",
-    "camera": "slightly high over-the-shoulder three-quarter angle across sunlit window desk and open planner, medium shot",
-    "mood": "思索",
-    "promptProse": "Shot from a slightly high over-the-shoulder three-quarter angle across her sunlit window desk, Ayase pauses thoughtfully with a pen hovering above her open leather planner as bright afternoon rays catch her stationery clips, ceramic mug, and potted succulent.",
+    "lighting": "午后白亮天光穿过纱帘均匀洒满桌面，纸页与铅笔阴影细腻清透",
+    "camera": "桌侧斜前方平视微俯拍，将前景咖啡杯与绿植作为柔和虚化遮挡",
+    "mood": "恬淡、清醒、懂得适时停下的午后节奏",
+    "promptProse": "Seated thoughtfully at a pale wooden desk pushed beneath a bright afternoon window, she gazes quietly downward away from the camera toward an open grid notebook filled with neat bullet notes while propping her chin on one palm and resting a slim ballpoint pen across the margin. Right beside the notebook sit a small white espresso cup, a compact ceramic tray with paper clips, and a potted mini cactus. Scattered pastel sticky notes, faint pencil eraser dust, and a half-closed desk stapler provide everyday working clutter. Pale breezy sheer curtains ripple along the left window, cork memo panels line the right wall, and a tidy chair rack sits dimly in the background. Soft diffused sunlight balances gentle indoor shadows as fine curtain fabric sways slowly inside a slightly elevated diagonal candid frame.",
     "promptTokens": [
-      "window-side study desk",
-      "open leather-bound planner",
-      "pausing with pen in hand",
-      "stationery clips",
-      "pastel ceramic mug",
-      "potted succulent on windowsill",
-      "bright afternoon sunlight",
-      "window shadows",
-      "pensive expression",
-      "slightly high angle",
-      "over-the-shoulder",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "seated",
+      "window desk",
+      "photo background",
+      "looking down",
+      "off-camera gaze",
+      "grid notebook",
+      "chin on hand",
+      "ballpoint pen",
+      "espresso cup",
+      "paper clip tray",
+      "mini cactus",
+      "sticky notes",
+      "eraser dust",
+      "stapler",
+      "sheer curtains",
+      "cork memo panel",
+      "afternoon daylight",
+      "diffused sun",
+      "soft shadows",
+      "swaying curtain",
+      "calm thought",
+      "unhurried mood",
+      "slightly elevated angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "airy aesthetic",
+      "minimalist",
+      "serene"
     ],
-    "animaCaption": "Shot from a slightly high over-the-shoulder angle across her sunlit window desk, she pauses with a pen poised over her open leather planner beside a mug and windowsill succulent.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "Seated thoughtfully at a pale desk below a bright window, she looks down at a neat grid notebook while resting her chin on one hand beside a slim pen. A white espresso cup, paper clip tray, and tiny cactus share the desk edge. Pastel sticky notes, eraser dust, and a stapler lend natural clutter. Sheer curtains ripple left, cork memo panels line the right, and a quiet room corner blurs behind. Soft diffused daylight illuminates gentle shadows as fabric drifts in a slightly elevated diagonal candid view.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -53,6 +68,41 @@
       "slightly_high_angle",
       "over_the_shoulder",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright sheer white curtains rippling along the window",
+        "bbox": [
+          0.02,
+          0.02,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "a cork memo panel pinned with neat notes",
+        "bbox": [
+          0.08,
+          0.72,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "a white espresso cup and tiny potted cactus on the desk",
+        "bbox": [
+          0.58,
+          0.64,
+          0.88,
+          0.88
+        ]
+      }
     ]
   }
 }

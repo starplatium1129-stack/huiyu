@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_bird_reference",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3071,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mon3tr_arknights_bird_reference",
     "characterId": "mon3tr_arknights",
     "outfitId": "library_graphite",
-    "title": "Mon3tr · 鸟类参考书",
+    "title": "Mon3tr · 图书馆窗畔的鸟类图鉴",
     "category": "泰拉日常",
     "description": "她在图鉴里找到窗外那只鸟，比较羽毛上的花纹后，把书轻轻转向你。",
-    "location": "图书馆",
-    "action": "翻看鸟类图鉴",
+    "location": "阳光静谧的图书馆深色木桌与高耸书架旁",
+    "action": "伏身坐在厚重阅览桌前的木椅上，一手轻按摊开的鸟类生态图鉴书页，一手轻扶下颌专注端详彩绘插图",
     "timeOfDay": "上午",
     "lighting": "书架柔光",
-    "camera": "中景，书页与书架同框",
+    "camera": "elevated three-quarter reading-table composition framed by tall arched bookcases and diagonal shafts of morning sun",
     "mood": "好奇",
     "sceneTags": [
       "sitting",
@@ -26,27 +26,79 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "Sitting at a cluttered research desk in a quiet Rhodes Island laboratory, Mon3tr rests one hand on an open ornithology reference book filled with anatomical sketches of seabirds under the focused warm beam of an adjustable brass task lamp.",
-    "animaCaption": "Seated at a cluttered laboratory research desk, she rests one hand on an open ornithology book of seabird sketches. A focused warm beam from an adjustable brass task lamp illuminates the illustrated pages and her quiet concentration.",
+    "promptProse": "She sits absorbed at a sturdy dark oak reading table inside a quiet sunlit library during the morning. One hand rests flat on the margin of an open illustrated bird reference book while her opposite hand props lightly beneath her chin in thoughtful study. Her gaze remains lowered intently across the finely printed pages filled with feathered silhouettes and handwritten botanical notes. Tall wooden bookshelves, a green-shaded brass desk lamp, neatly stacked encyclopedias, and a small notebook populate the surrounding study nook. Clean morning light beams down from tall windows behind the stacks, illuminating drifting dust motes and polishing the grain of the timber desk.",
+    "animaCaption": "Inside a peaceful library in the morning, she sits at a dark oak reading table absorbed in a thick open bird encyclopedia. One hand holds down the illustrated page while her chin rests lightly on her opposite fingers. She looks downward in quiet curiosity at the detailed drawings of wings and nesting birds. Towering bookshelves, stacked reference volumes, and a classic brass desk lamp enclose the warm study corner. Sunbeams pierce diagonally through high windows, casting crisp highlights across the wooden table and dust motes.",
     "promptTokens": [
-      "sitting",
-      "research desk",
-      "open book",
-      "bird sketches",
-      "laboratory",
-      "brass task lamp",
-      "desk lamp",
-      "reading",
-      "cat ears",
-      "medium close-up"
+      "1girl",
+      "solo",
+      "seated at desk",
+      "reading book",
+      "chin on hand",
+      "focused expression",
+      "looking down",
+      "open encyclopedia",
+      "bird illustrations",
+      "library",
+      "tall bookshelves",
+      "dark oak table",
+      "brass desk lamp",
+      "stacked books",
+      "notebook",
+      "wooden chair",
+      "high windows",
+      "morning",
+      "sunbeams",
+      "dust motes",
+      "warm wood tones",
+      "quiet atmosphere",
+      "scholarly mood",
+      "elevated angle",
+      "three-quarter view",
+      "depth of field",
+      "crisp paper texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open illustrated bird reference book on desk",
+        "bbox": [
+          0.62,
+          0.34,
+          0.88,
+          0.72
+        ]
+      },
+      {
+        "caption": "dark oak table with brass reading lamp",
+        "bbox": [
+          0.42,
+          0.7,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "towering wooden bookshelves in sunlit background",
+        "bbox": [
+          0.02,
+          0.02,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

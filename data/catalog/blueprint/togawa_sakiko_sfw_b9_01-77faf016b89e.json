@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_sfw_b9_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1748,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "togawa_sakiko_sfw_b9_01",
-    "title": "丰川祥子 · 观众席上的乐团起点",
+    "title": "丰川祥子 · 侧席上的乐团起点",
     "category": "日常生活",
     "characterId": "togawa_sakiko",
     "outfitId": "sfw_school",
-    "description": "祥子穿整齐校服坐在学校礼堂第一排侧边的观众椅上，膝上放着折好的节目单。她双手轻压节目单，抬起金黄色眼睛注视画面外的舞台；一束柔和侧光照亮微微扬起的嘴角，前后相邻的空座椅明确表现她是听众。",
-    "location": "学校礼堂侧区观众席",
-    "action": "双手压着膝上的节目单，抬眼专注聆听舞台演奏。",
+    "description": "傍晚的学校礼堂侧区木椅上，她端坐着双手轻压膝上的演出节目单，专注凝望远处灯光通明的舞台。",
+    "location": "傍晚灯光渐暗的学校礼堂侧区座席",
+    "action": "端坐于礼堂侧席天鹅绒座椅上，双手轻压展开的折页节目单，抬眼专注望向侧前方舞台方向。",
     "timeOfDay": "evening",
-    "lighting": "gentle side spotlight",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "舞台方向倾泻而来柔和的暖金色漫射光，后排座位渐次隐入幽暗深红阴影",
+    "camera": "微低斜侧视角，利用一排排扶手座椅拉出纵深感",
+    "mood": "专注、憧憬、梦想悄然启程的庄重感",
     "sceneTags": [
       "auditorium",
       "audience_chair",
@@ -30,16 +30,36 @@
       "soft_spotlight",
       "medium_shot"
     ],
-    "promptProse": "Sakiko sits in the first-row side seat with both hands on the program in her lap, looking toward the offscreen stage; nearby empty seats frame the foreground, and rows recede behind her as a side spotlight reaches her inspired smile.",
+    "promptProse": "She sits upright in a plush crimson auditorium seat along the side aisle, resting both hands smoothly across an open folded concert program while her focused gaze reaches toward the illuminated stage off-camera. Curved polished wooden armrests, a brass row plaque, and a dim aisle marker anchor the rows. A ticket stub, penciled margin note, and scuffed carpet step provide realistic texture. On the left dark acoustic wall panels rise beside tall velvet drapes, on the right empty tiers of red seats slope gently downward, and in the background warm golden stage haze glows softly across distant curtains. Luminous amber stage spill contrasts starkly with deep burgundy shadows as tiny floating dust specks twinkle in the overhead beams, captured from a candid angled side perspective.",
     "promptTokens": [
-      "program",
-      "sitting",
-      "auditorium",
-      "medium shot",
-      "hands on lap",
-      "looking up",
-      "inspired smile",
-      "soft spotlight"
+      "sitting upright",
+      "hands on program",
+      "looking at stage",
+      "off-camera gaze",
+      "focused expression",
+      "school auditorium",
+      "crimson velvet seat",
+      "concert program booklet",
+      "wooden armrests",
+      "brass row plaque",
+      "aisle floor light",
+      "paper ticket stub",
+      "carpeted aisle steps",
+      "acoustic wall panels",
+      "heavy velvet drapes",
+      "empty auditorium rows",
+      "warm stage haze",
+      "distant stage glow",
+      "evening concert",
+      "amber spill light",
+      "deep burgundy shadows",
+      "twinkling dust specks",
+      "anticipatory serene mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic indoor",
+      "slice of life",
+      "photo background"
     ],
     "negativeTokens": [
       "piano",
@@ -47,7 +67,7 @@
       "microphone",
       "standing on stage"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +75,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands rest on the program as she listens toward the offscreen stage from a front side seat."
+    "animaCaption": "She sits upright in a crimson auditorium seat, pressing both hands lightly on a folded concert program while gazing intently toward the off-camera stage. Polished wooden armrests, a brass row plaque, and a dim aisle marker ground the row. A tucked ticket stub, penciled program notes, and scuffed carpet steps add realistic detail. Acoustic wall panels and velvet drapes frame the left, empty red seats slope down the right, and warm stage haze glows in the background. Amber stage light cuts through deep burgundy shadows and twinkling dust from a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rows of empty crimson velvet auditorium seats sloping toward the lower right",
+        "bbox": [
+          0.46,
+          0.66,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark acoustic wood paneling and heavy velvet curtain draping the left wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "softly glowing golden stage haze emerging behind distant upper-right curtains",
+        "bbox": [
+          0.08,
+          0.68,
+          0.4,
+          0.94
+        ]
+      }
+    ]
   }
 }

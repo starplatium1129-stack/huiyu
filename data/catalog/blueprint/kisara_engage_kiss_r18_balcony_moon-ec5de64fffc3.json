@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kisara_engage_kiss_r18_balcony_moon",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 514,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kisara_engage_kiss_r18_balcony_moon",
-    "title": "木更 · 阳台月色",
+    "title": "木更 · 公寓阳台的静夜月色",
     "category": "成人",
     "characterId": "kisara_engage_kiss",
-    "description": "深夜海风轻拂的公寓小阳台上，只披着薄纱里衣的木更倚靠在铁栏杆旁，清冷月光将她曼妙诱人的身躯线条勾勒得如梦似幻。她轻咬着下唇回眸望你——「外面的风有点冷呢……修，不过来从背后抱紧我，替我挡住夜风吗？」",
-    "location": "公寓阳台",
-    "action": "倚在栏杆上",
+    "description": "清凉夜风拂过高层公寓阳台，她单肘轻倚在冰凉的金属栏杆上，安静眺望远方灯火与悬在云端的明月。",
+    "location": "夜晚高层公寓的露天阳台与栏杆边",
+    "action": "斜倚在公寓阳台的金属栏杆旁，一手轻搭玻璃门框旁的小圆桌，仰头侧望夜空清亮月华。",
     "timeOfDay": "夜晚",
-    "lighting": "cool moonlight and warm room glow",
-    "camera": "intimate medium shot, side view",
-    "mood": "夜风心跳",
+    "lighting": "银白色月光勾勒出金属栏杆与远方楼宇轮廓，屋内暖黄灯光透过半掩玻璃门洒在阳台地面。",
+    "camera": "斜侧贴近阳台墙面的自然抓拍，将城市夜景星海与柔和室内余光纳入对比。",
+    "mood": "静谧、深情、清冷、城市月夜",
     "sceneTags": [
       "balcony",
       "railing",
@@ -25,26 +25,37 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Adult Kisara leans against the balcony railing in her pale-pink sheer nightgown and looks back toward the viewer. Cool moonlight defines the outer edge of her silhouette while warm room light reaches her face from inside.",
+    "promptProse": "She leans comfortably against the cool metal railing of a high-rise apartment balcony, resting one elbow lightly on the ledge while gazing off into the silver-lit night skyline and drifting clouds. A small round iron bistro table, two ceramic tea mugs, and a potted trailing ivy sit beside the railing in the foreground. Quiet evening details include faint water rings on the tabletop, tiny brass wind chimes hung near the wall, and reflected moonbeams shimmering along the dark tile floor. To the left a sliding glass door spills warm amber room light, to the right glittering city towers stretch beneath a full moon, and distant bay bridges fade into the hazy blue background. Cool lunar silver contrasts richly with warm doorway glow as night breeze rustles the ivy leaves, captured from a candid side angle.",
     "promptTokens": [
-      "red piping",
-      "1girl",
-      "solo",
-      "pale pink sheer nightgown",
-      "see-through",
-      "leaning",
-      "railing",
-      "looking back",
-      "balcony",
-      "moonlight",
-      "warm light",
-      "thin straps",
-      "night",
-      "medium shot",
-      "side view"
+      "leaning against railing",
+      "off-camera gaze",
+      "looking at skyline",
+      "apartment balcony",
+      "night city lights",
+      "full moon",
+      "cool metal railing",
+      "iron bistro table",
+      "ceramic tea mugs",
+      "potted trailing ivy",
+      "brass wind chimes",
+      "sliding glass door",
+      "warm interior glow",
+      "silver moonlight",
+      "distant bay bridges",
+      "dark tile floor",
+      "water rings",
+      "night breeze",
+      "rustling leaves",
+      "drifting clouds",
+      "blue lunar haze",
+      "quiet romantic mood",
+      "solitary reflection",
+      "candid side angle",
+      "deep urban bokeh",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -53,6 +64,41 @@
     "adultArtistHint": "@xinzoruo",
     "outfitId": "sheer_lingerie",
     "sampleRating": "R15",
-    "animaCaption": "She looks back from the railing, warm room light reaching her face from inside."
+    "animaCaption": "She leans against a high-rise balcony railing, elbow resting lightly while gazing out over the silver-lit night skyline. An iron bistro table, ceramic mugs, and potted ivy fill the foreground. Faint water rings, brass wind chimes, and moonlight reflections dot the dark tile. A sliding glass door glows warm on the left, city towers glitter on the right, and distant bridges fade behind. Cool moonlight contrasts with warm interior spill in a candid side angle.",
+    "mossCharacterBox": [
+      0.15,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "iron bistro table with ceramic mugs and trailing ivy in foreground",
+        "bbox": [
+          0.58,
+          0.14,
+          0.92,
+          0.44
+        ]
+      },
+      {
+        "caption": "sliding glass door casting warm amber light on the left",
+        "bbox": [
+          0.08,
+          0.03,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "glittering city skyline and silver moon beyond the railing on the right",
+        "bbox": [
+          0.08,
+          0.68,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

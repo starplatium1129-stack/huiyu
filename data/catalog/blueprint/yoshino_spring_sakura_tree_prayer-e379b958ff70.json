@@ -1,38 +1,55 @@
 {
   "kind": "blueprint",
   "id": "yoshino_spring_sakura_tree_prayer",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1146,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "在樱花树下双手合十微闭双眼祈祷，樱花如雨落下，巫女衣袖微扬，神圣纯洁",
-    "camera": "medium shot, eye level",
+    "action": "跪坐在百年古樱树下铺满落樱的青苔草坪上，双手合十于胸前微闭双眼安静祈祷。",
+    "camera": "微低斜侧构图，借前景飘落樱花瓣与盘错树根营造深邃神圣感",
     "category": "春樱祈福",
     "characterId": "tomotake_yoshino",
     "coverageTags": [
       "spring"
     ],
-    "description": "朝武神社庭院中盛开如云海的千年吉野樱树下，粉白的花瓣如雨洒落。芳乃伫立在古树斑驳的树荫间，双手在胸前虔诚合十，双眸微闭为穗织镇民与所爱之人默默祈福。微风拂起她宽大的巫女雪白衣袖，一片柔嫩的樱花瓣轻悄悄落在她银白的双马尾发带上，画面神圣而令人摒息。",
+    "description": "清晨的古老吉野樱花瓣纷飞如雨，她安静跪坐在树下青苔石垫与落樱草坪上，双手合十闭目静心祈祷，神圣纯净。",
     "id": "yoshino_spring_sakura_tree_prayer",
-    "lighting": "晨光穿透繁密樱花枝叶洒落的梦幻粉白光斑与丁达尔神光",
-    "location": "古老吉野樱繁茂树冠下草坪",
-    "mood": "神圣宁谧",
+    "lighting": "柔和清晨阳光穿透层层粉白花云，在空气与落樱间洒下清澄光雾",
+    "location": "古老吉野樱繁茂树冠下铺满花瓣的草坪",
+    "mood": "神圣纯洁、春晨静谧、诗意澄明",
     "negativeTokens": [],
     "outfitId": "shrine_maiden",
-    "promptProse": "Yoshino prays beneath the cherry tree as a petal catches on her hair ribbon and the breeze lifts her sleeves. Morning light filters through the flowering canopy in pale patches.",
+    "promptProse": "She kneels reverently upon a patch of petal-blanketed moss beneath the sprawling gnarled roots of a centuries-cherry tree, pressing both palms serenely together with her eyes closed beneath cascading spring blossoms. A mossy stone lantern rests beside a wooden offering box and a shalceramic basin filled with clear rainwater and floating petals. Thick drifts of pink petals gather around root crevices, delicate dew beads sparkle along fresh clover blades, and one stray twig leans against the stone lantern base. A massive ancient dark-barked trunk rises powerfully up the left frame beneath sweeping floral boughs, while the right background opens onto misty shrine rooftops softened by endless drifts of sunlit pink blossoms beneath a pale morning sky. Luminous spring sunrise rays filter softly through drifting petals against cool mossy shadows as wind carries fresh blossoms past, captured from a candid low oblique angle.",
     "promptTokens": [
-      "praying",
-      "hands together",
-      "closed eyes",
-      "cherry blossoms",
-      "petals",
-      "wind",
-      "morning",
-      "medium shot",
-      "dappled sunlight"
+      "kneeling on mossy grass",
+      "eyes closed prayer",
+      "hands pressed together",
+      "ancient cherry tree",
+      "gnarled tree roots",
+      "falling sakura petals",
+      "petal-blanketed moss",
+      "weathered stone lantern",
+      "wooden offering box",
+      "ceramic rainwater basin",
+      "sparkling morning dew",
+      "fresh green clover",
+      "misty shrine rooftops",
+      "pink blossom canopy",
+      "pale morning sky",
+      "luminous sunrise rays",
+      "cool mossy shadows",
+      "drifting spring wind",
+      "sacred pure mood",
+      "peaceful shrine morning",
+      "low oblique angle",
+      "candid foreground petals",
+      "shallow depth of field",
+      "cinematic spring glow",
+      "textured dark bark",
+      "ethereal morning haze"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cherry_blossoms",
       "sakura",
@@ -47,6 +64,41 @@
     "title": "朝武芳乃 · 百年古樱树下的静心祈祷",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "A petal catches on her hair ribbon while the breeze lifts her praying sleeves."
+    "animaCaption": "She kneels calmly on petal-covered moss beneath gnarled ancient cherry roots, pressing both palms together with eyes serenely closed. A weathered stone lantern, wooden offering box, and petal-filled rainwater basin rest quietly beside her spot. Pale pink petals drift thickly between roots, bright dew dots clover leaves, and a slim twig leans near stone. A towering dark cherry trunk rises left while misty shrine roofs fade behind sunlit blossom clouds on the right. Soft golden morning shafts glow through falling petals against cool mossy shade, framed from a candid low angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive gnarled ancient cherry trunk rising beneath sprawling pink boughs",
+        "bbox": [
+          0.02,
+          0.02,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered mossy stone lantern placed beside a petal-filled rainwater basin",
+        "bbox": [
+          0.46,
+          0.64,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "misty distant shrine rooftops surrounded by sunlit spring cherry blossoms",
+        "bbox": [
+          0.16,
+          0.68,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

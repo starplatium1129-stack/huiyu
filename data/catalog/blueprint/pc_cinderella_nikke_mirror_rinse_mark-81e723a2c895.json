@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_cinderella_nikke_mirror_rinse_mark",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3935,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_cinderella_nikke_mirror_rinse_mark",
     "characterId": "cinderella_nikke",
@@ -12,26 +12,44 @@
     "title": "灰姑娘 · 擦掉最后一圈水痕",
     "category": "相伴日常",
     "description": "水晶镜廊的清晨还很安静。灰姑娘坐在窗旁，把缎面外袍的腰带系好，抬起一面小手镜。她捏着软布顺玻璃边缘慢慢擦过，最后才把手镜轻轻转向窗光检查水痕。",
-    "location": "镜廊靠窗的小桌",
-    "action": "一手握住小手镜，另一手沿玻璃边缘用布擦掉水痕。",
+    "location": "镜廊靠窗的小木桌",
+    "action": "坐在小桌前一手握着手镜，另一手用软布轻拭玻璃边缘水痕",
     "timeOfDay": "清晨",
     "lighting": "diffused morning window light",
-    "camera": "medium shot, eye level",
+    "camera": "soft close-wide window view catching mirror reflections and morning light",
     "mood": "专注从容",
     "promptTokens": [
-      "hand mirror",
-      "cloth",
-      "holding",
-      "table",
-      "window",
-      "indoors",
-      "sitting",
-      "looking down",
-      "morning",
-      "medium shot"
+      "mirror gallery corridor",
+      "early morning sunlight",
+      "slender wooden table",
+      "seated graceful pose",
+      "ornate hand mirror",
+      "folded soft cloth",
+      "wiping glass rim",
+      "absorbed downward gaze",
+      "off-camera gaze",
+      "tall casement windows",
+      "beveled wall mirrors",
+      "sparkling glass reflection",
+      "pale marble floor",
+      "long soft shadows",
+      "airy bright interior",
+      "crystalline morning light",
+      "porcelain vase decor",
+      "refined calm ritual",
+      "soft wide side view",
+      "delicate symmetry",
+      "gentle bounce glow",
+      "clean polished surfaces",
+      "serene tranquil mood",
+      "cool white highlights",
+      "subtle dust specks",
+      "detailed glass edges",
+      "quiet elegance",
+      "solo composition"
     ],
-    "promptProse": "In the quiet mirror gallery she sits at a small table with her matching satin robe wrapped and tied over the mist-blue nightdress. She wipes a water mark from the edge of a small hand mirror, then tilts the glass toward the window to check her work. The frame follows her hands and face from across the table.",
-    "animaCaption": "Her outer robe is wrapped and tied as she tips the polished mirror toward the window.",
+    "promptProse": "Inside an airy gallery corridor lined with arched mirrors during crisp early morning, she sits gracefully at a slender wooden side table holding an ornate hand mirror steady in one hand. Her other hand sweeps a folded lint-free cloth delicately around the polished glass rim to erase the final faint water ring. Her calm, absorbed gaze studies the tiny sparkling reflection rather than drifting toward the camera. Sheer pale sunlight streams through adjacent tall casement windows, igniting bright highlights across beveled mirror edges and smooth porcelain table decor. Clean marble flooring reflects long soft shadows down the quiet corridor, crowning the ritual with serene crystal clarity.",
+    "animaCaption": "In a sunlit mirror-lined gallery corridor at dawn, she sits gracefully at a slender wooden table holding a delicate hand mirror. Using a folded soft cloth, she wipes away the last faint water mark along the beveled glass edge. Her serene focus rests entirely on the gleaming surface as pure morning light sweeps through tall side windows. Crisp reflections dance across nearby wall mirrors and pale polished marble tiles. Tranquil brightness and delicate symmetry give the quiet morning routine a refined, crystalline calm.",
     "sceneTags": [
       "hand_mirror",
       "cloth",
@@ -51,6 +69,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate hand mirror",
+        "bbox": [
+          0.46,
+          0.44,
+          0.66,
+          0.6
+        ]
+      },
+      {
+        "caption": "slender wooden table",
+        "bbox": [
+          0.64,
+          0.16,
+          0.94,
+          0.78
+        ]
+      },
+      {
+        "caption": "tall casement window",
+        "bbox": [
+          0.08,
+          0.68,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

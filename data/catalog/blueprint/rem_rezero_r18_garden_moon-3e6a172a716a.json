@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_r18_garden_moon",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 440,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "rem_rezero_r18_garden_moon",
-    "title": "雷姆 · 月光花园",
+    "title": "雷姆 · 月光花园的石凳静思",
     "category": "成人",
     "characterId": "rem_rezero",
-    "description": "深夜万籁俱寂的花园石凳上，换上单薄睡袍的雷姆坐在花丛间，月光将她曼妙诱人的身躯线条勾勒得如梦似幻。她拉开睡袍的一角，眼眸湿润地轻声低语——「夜风有点凉呢……昴君，可以坐到雷姆身边，从背后把雷姆抱紧吗？」",
-    "location": "宅邸花园",
-    "action": "坐在花丛间的石凳上",
+    "description": "静谧的月光花园深处，她坐在被夜露浸润的雕花石凳上，指尖轻触绽放的蓝白花瓣，神情温柔沉静。",
+    "location": "月色笼罩的古典宅邸夜色花园",
+    "action": "坐在花丛环绕的雕花石凳上微微侧身，一手搭在石凳边缘，另一手轻抚身旁盛开的月光花朵。",
     "timeOfDay": "夜晚",
-    "lighting": "silver moonlight",
-    "camera": "intimate medium shot, slightly low-angle side three-quarter view among the moonlit roses",
-    "mood": "月色告白",
+    "lighting": "银白月光穿过枝叶洒下冷冽辉光，远处庭院壁灯透出微弱暖黄点缀",
+    "camera": "微低斜侧视角，透过前景花影构图呈现静谧层次",
+    "mood": "柔美、幽静、月夜奇幻的诗意氛围",
     "sceneTags": [
       "garden",
       "roses",
@@ -28,25 +28,39 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "Viewed from a romantic slightly low side three-quarter perspective beside the stone garden bench wrapped in roses, adult Rem holds one corner of her translucent sleeveless lace-trimmed robe parted as she turns invitingly toward the off-frame viewer under luminous moonlight.",
+    "promptProse": "She sits gracefully on a mossy carved stone bench tucked inside a blooming night garden, leaning gently sideways to brush a dew-damp flower petal while her quiet gaze lingers on the blossoms off-camera. A small wrought-iron garden lantern glowing dimly beside the bench, clusters of pale blue hydrangeas, and a stone pedestal holding a weathered birdbath anchor the immediate space. Dewdrops beading across broad leaves, a few fallen silver-white petals along the flagstones, curling ivy vines, and a forgotten woven basket corner add delicate texture. On the left a trimmed rose archway opens toward a misty lawn, on the right dark cypress trees tower beside a low stone balustrade, and in the background distant manor windows glint beneath a full moon. Cool moonlight contrasts with the warm lantern flame as mist drifts between shrubs, from a candid angled view.",
     "promptTokens": [
-      "lace trim",
-      "adult",
-      "pale sleeveless sheer robe",
-      "see-through clothes",
-      "sitting",
-      "stone bench",
-      "roses",
-      "moonlight",
-      "holding robe",
-      "beckoning",
-      "medium shot",
-      "side view",
-      "three-quarter view",
-      "slightly low angle"
+      "sitting on stone bench",
+      "touching flower petal",
+      "looking at flowers",
+      "off-camera gaze",
+      "serene soft smile",
+      "moonlit garden",
+      "mossy carved stone bench",
+      "wrought-iron lantern",
+      "pale blue hydrangeas",
+      "stone birdbath",
+      "dewdrops on leaves",
+      "fallen white petals",
+      "ivy vines",
+      "woven basket",
+      "flagstone path",
+      "rose archway",
+      "tall cypress trees",
+      "stone balustrade",
+      "distant manor windows",
+      "full moon",
+      "silvery moonlight",
+      "warm lantern accent",
+      "drifting night mist",
+      "poetic tranquil mood",
+      "fantasy night",
+      "candid angled framing",
+      "shallow depth of field",
+      "luminous foliage"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -55,6 +69,41 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "lace_nightgown",
     "sampleRating": "R15",
-    "animaCaption": "Captured from a poetic slightly low side three-quarter angle along the moonlit garden bench surrounded by blooming roses, adult Rem sits in a pale sleeveless sheer lace-trimmed robe, holding one translucent corner open as she turns to beckon softly toward the viewer. Cool silver moonlight outlines the rose petals and stone bench."
+    "animaCaption": "She sits on a mossy carved stone bench in a moonlit garden, gently touching a dew-damp flower petal while gazing down at the blooms. A dim wrought-iron lantern, pale blue hydrangeas, and a weathered stone birdbath frame the spot. Glistening dewdrops, fallen petals, trailing ivy, and a corner of a woven basket enrich the ground. A rose archway marks the left, dark cypresses and a balustrade stand on the right, and distant glowing manor windows sit under the moon behind. Cool moonlight contrasts with warm lantern light and drifting mist from a candid angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "dimly glowing wrought-iron garden lantern resting on the flagstones beside the bench",
+        "bbox": [
+          0.56,
+          0.06,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "clusters of pale blue hydrangeas and stone birdbath on the right",
+        "bbox": [
+          0.36,
+          0.68,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "distant lit manor windows emerging behind misty cypress silhouettes in the background",
+        "bbox": [
+          0.06,
+          0.14,
+          0.36,
+          0.72
+        ]
+      }
+    ]
   }
 }

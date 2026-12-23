@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3358,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "cartethyia_lingerie_whisper",
     "characterId": "cartethyia",
     "title": "卡提希娅 · 礁石露台的潮汐倾听",
     "category": "私密内衣",
-    "action": "侧卧在铺着羊绒毯的木质躺椅上，水蓝丝裙轻裹修长双腿，单手扶着耳朵闭目倾听海浪声，发丝在微风中轻扬",
+    "action": "侧卧在铺着羊绒毯的木质躺椅上，闭目轻抚耳畔安静倾听午夜海浪声",
     "location": "海边孤岛石砌露台的躺椅旁",
     "timeOfDay": "午夜",
     "lighting": "深邃天穹下的群星银辉与荧光水母波光交织，将水蓝丝缎睡裙照出如流动水波般的光泽",
-    "camera": "大景深侧景，突出无垠星海、翻涌潮浪与露台上静美沉思的少女",
+    "camera": "wide serene coastal composition looking across the weathered stone terrace toward a shimmering moonlit sea horizon",
     "mood": "空灵深邃、倾听万物的恬淡与神秘共鸣",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜色吞没浮岛的静谧时分。卡提希娅换上一件水蓝半透真丝吊带裙，裙摆点缀着极细微的潮汐波纹刺绣。她侧卧在露台木榻上，一只手轻触耳垂，闭目捕捉着来自深海频率的呢喃。海风将她轻盈的发丝吹向夜空，她缓缓睁开澄澈的双眼，望向踏月而来的你——「浪潮的脉动今夜格外柔和……靠近些吧，我听到了属于你的频率。」",
     "outfitId": "tidal_silk_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,28 +36,78 @@
       "ethereal_calm"
     ],
     "promptTokens": [
-      "coastal terrace",
-      "lounge chair",
-      "lying",
-      "on side",
-      "azure silk slip",
-      "bare shoulders",
-      "bare legs",
-      "barefoot",
-      "hand to ear",
-      "flowing hair",
+      "stone terrace",
+      "midnight",
+      "reclining sideways",
+      "wooden lounger",
+      "folded knit throw",
+      "closed eyes",
+      "listening to waves",
+      "hand near ear",
+      "hurricane lantern",
+      "moonlit ocean",
+      "silver waves",
+      "coastal cliffs",
+      "stone balustrade",
       "starry sky",
-      "moonlight",
-      "from side",
-      "medium shot"
+      "potted olive tree",
+      "sea breeze",
+      "amber flicker",
+      "cool moonlight",
+      "color contrast",
+      "serene expression",
+      "wide shot",
+      "coastal horizon",
+      "atmospheric depth",
+      "solitary calm",
+      "nocturnal mood",
+      "weathered stone",
+      "quiet night",
+      "poetic stillness",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "promptProse": "Cartethyia resting upon a rustic wooden lounge chair on an open coastal terrace at midnight. Dressed in a fluid azure-blue silk slip dress framed with wave-like lace trims, she reclines on her side listening intently to the acoustic pulse of the tides under a sky laden with shimmering constellations.",
-    "animaCaption": "Reclining on her side along the stone terrace lounger in a sheer azure silk slip, she rests a hand by her ear to listen to the tide. Starlight and pale sea shimmer trace her bare legs beneath the midnight sky.",
+    "promptProse": "Upon a secluded stone terrace perched above dark coastal cliffs at midnight, she reclines sideways on a slatted wooden lounger draped with a thick folded knit throw. Her eyes rest peacefully closed as one slender hand cups softly beside her ear, absorbing the rhythmic wash of distant ocean waves. Gentle sea wind threads quietly across the pale stonework and rustles low potted olive branches lining the terrace rim. Silver moonlight glitters smoothly along the wide rolling tide below, blending against the dim amber flicker of a glass hurricane lantern resting near her elbow. The vast nocturnal seascape wraps the solitary resting place in crystalline stillness and poetic calm.",
+    "animaCaption": "She rests reclined on a cushioned wooden lounge chair draped with a soft blanket along a quiet island stone terrace under midnight stars. With eyes gently shut and a serene expression, she raises one hand lightly near her ear to listen intently to the rising sea tide. A small glass lantern glows softly on the low stone ledge beside her, casting warm highlights against the cool silver moonlit ocean. Far below the weathered stone balustrade, gentle white waves ripple calmly across the dark coastal rocks. The tranquil midnight breeze feels expansive, hushed, and deeply restorative.",
     "nsfwTokens": [
       "sheer fabric",
       "lace trim"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.26,
+      0.22,
+      0.8,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden lounger",
+        "bbox": [
+          0.42,
+          0.12,
+          0.9,
+          0.78
+        ]
+      },
+      {
+        "caption": "hurricane lantern",
+        "bbox": [
+          0.48,
+          0.76,
+          0.74,
+          0.9
+        ]
+      },
+      {
+        "caption": "moonlit ocean horizon",
+        "bbox": [
+          0.04,
+          0.02,
+          0.38,
+          0.98
+        ]
+      }
+    ]
   }
 }

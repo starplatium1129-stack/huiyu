@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amane_rooftop_night_sky_confession_wind",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1181,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "amane_rooftop_night_sky_confession_wind",
     "title": "周防天音 · 学园天台的夜风倾诉",
@@ -15,11 +15,11 @@
       "night"
     ],
     "description": "美浜学园最高处的天台铁丝网边，夜风吹卷着城市的遥远灯火。天音背靠着防护铁丝网，双手背在身后。夜风掀起她雪白的百褶裙角与酒红色的长长卷发，制服衬衫紧贴着丰满诱人的身段。她微微抬起头，那对平日豪爽的大眼睛此刻染上一层淡淡的脆弱与泪光，轻启朱唇向雄二坦白着深埋心底十年的秘密与爱意。",
-    "location": "美浜学园高空天台铁丝网边缘",
-    "action": "背靠铁丝网双手背在身后，夜风掀动裙摆与发环，眼神脆弱深情",
+    "location": "高空天台铁丝网边缘",
+    "action": "背靠高耸金属铁丝网双手轻轻扣在身后，夜风吹拂间微微仰头望向远处闪烁的城市星灯",
     "timeOfDay": "深夜",
     "lighting": "下方城市远景微弱灯火与清冷夜空繁星在发丝上投射的轮廓光",
-    "camera": "cowboy shot, eye level",
+    "camera": "wide vertical-depth side framing, cool moonlight and city glow",
     "mood": "动情凄美",
     "sceneTags": [
       "rooftop",
@@ -32,21 +32,72 @@
       "hair_rings",
       "emotional"
     ],
-    "promptProse": "She looks toward Yuuji beyond the frame with her hands behind her back. Wind moves her hair against the fence, with city lights far below. Cold starlight gives her hair a faint rim.",
+    "promptProse": "Leaning lightly with her shoulders against the diamond pattern of a tall chain-link rooftop fence, she laces her fingers softly behind her back. High-altitude night wind sweeps across the concrete roof deck, stirring loose dust and rippling the quiet air around her. Lifting her chin gently upward and to the side, she gazes out across a shimmering blanket of distant town lights with a tender, vulnerable expression. Pale silver moonlight traces the steel fence posts, rooftop water tank silhouette, and weathered railing edge, while faint amber haze rises from the valley below. Vast deep-blue sky studded with delicate stars opens behind her, evoking quiet nocturnal honesty.",
     "promptTokens": [
+      "photo background",
       "school rooftop",
-      "chain-link fence",
+      "chain link fence",
+      "concrete terrace",
+      "leaning back pose",
       "hands behind back",
-      "tears",
-      "wind",
-      "night",
-      "looking at another",
-      "city lights",
-      "rim light",
-      "cowboy shot"
+      "upward sideways gaze",
+      "vulnerable expression",
+      "starlit night sky",
+      "distant town lights",
+      "cool moonlight",
+      "silver rim light",
+      "amber horizon haze",
+      "steel fence posts",
+      "rooftop parapet",
+      "water tank silhouette",
+      "night breeze",
+      "deep blue palette",
+      "wide side framing",
+      "vast sky",
+      "quiet melancholy",
+      "urban lookout",
+      "soft bokeh",
+      "nocturnal stillness",
+      "crisp night air",
+      "emotional warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "She faces Yuuji just beyond the frame, hands behind her back."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She leans gently back against a tall chain-link rooftop fence overlooking a sparkling night town far below. With hands lightly clasped behind her, she turns her gaze upward and sideways toward the starlit deep-blue sky in quiet emotional vulnerability. Brisk high-altitude wind sweeps across the concrete terrace, illuminated faintly by cool moonlight and distant streetlamp glow along the valley horizon. Steel fence posts, shadowed parapet edges, and a distant water tank frame the elevated lookout cleanly. The wide side framing lets the expansive night sky breathe beside her serene silhouette.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall chain-link rooftop fence overlooking night town",
+        "bbox": [
+          0.02,
+          0,
+          0.86,
+          0.98
+        ]
+      },
+      {
+        "caption": "sparkling city lights stretching along distant horizon",
+        "bbox": [
+          0.46,
+          0.5,
+          0.72,
+          1
+        ]
+      },
+      {
+        "caption": "concrete rooftop parapet deck under moonlight",
+        "bbox": [
+          0.76,
+          0,
+          1,
+          1
+        ]
+      }
+    ]
   }
 }

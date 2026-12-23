@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3410,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "aozaki_aoko_swimsuit_allure",
     "characterId": "aozaki_aoko",
@@ -14,19 +14,19 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "苍崎青子 · 烈日沙滩排球场边的水分补给",
-    "action": "单手握着冰镇运动饮料大口畅饮，另一只手叉在紧致劲瘦的腰侧，汗珠顺着白皙颈项滑向锁骨",
+    "title": "苍崎青子 · 烈日球场边的清凉补水",
+    "action": "坐在球场边木桩上单手举起冰镇运动饮料畅饮，另一手轻搭膝侧，汗珠滑落颈项神采奕奕",
     "location": "沿海公路旁的粗砂沙滩排球场与防风林边缘",
     "timeOfDay": "正午烈日",
     "lighting": "炽烈无遮挡的高空正午强光，在健康红润的肌肤与汗水上打出耀眼的高光反差",
-    "camera": "cowboy shot, heroic low-angle three-quarter view beside the sunlit beach volleyball court",
+    "camera": "Vibrant sunlit low-angle beach court framing casting sharp midday shadows across coarse golden sand and white net.",
     "mood": "昂扬自信、干脆利落与无法忽视的英气魅力",
     "description": "公路旁的沙排网在海风里猎猎作响。刚刚结束一轮畅快扣杀的青子随手把排球踩在脚底，仰头大口灌下半瓶冰运动水，汗珠顺着利落的下颌线滚落进泳衣领口。她抹了一把唇边水渍，抓起挂在脖子上的毛巾，挑眉看向你——「呼——真痛快！怎么样，刚才那一记压线发球很帅吧？休息五分钟，下一局换你来发球，可别想着放水逃跑哦！」",
     "sceneTags": [
@@ -46,24 +46,67 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "blue competition swimsuit",
-      "red accents",
-      "drinking from sports bottle",
-      "towel around neck",
-      "sweat on skin",
-      "beach volleyball court",
-      "bright noon sunlight",
-      "confident smile",
-      "athletic body",
-      "depth of field",
-      "cinematic lighting",
-      "cowboy shot",
+      "perched",
+      "wooden post",
+      "drinking bottle",
+      "sports drink",
+      "tilted head",
+      "sweat sheen",
+      "volleyball court",
+      "beach net",
+      "coarse sand",
+      "boundary rope",
+      "windbreak pines",
+      "sapphire ocean",
+      "clear blue sky",
+      "summer sunlight",
+      "midday",
+      "outdoor",
+      "athletic energy",
+      "bright shadows",
+      "vibrant palette",
+      "breezy day",
+      "refreshing mood",
+      "sharp detail",
       "low angle",
-      "from below",
-      "three-quarter view"
+      "photo background"
     ],
-    "promptProse": "Framed from an energetic low three-quarter angle at the sunlit beach volleyball court, Aozaki Aoko takes a refreshing breather with a cold sports bottle and a towel looped around her neck, her cobalt-and-crimson athletic swimsuit and glistening skin catching sharp midday highlights.",
-    "animaCaption": "Shot from a dynamic low three-quarter angle under blazing noon sun beside the beach volleyball court, Aoko tips back a cold sports bottle in her cobalt-and-crimson competition swimsuit with a sports towel draped around her neck. Crisp sunlight glints off beads of sweat across her athletic frame and triumphant smile."
+    "promptProse": "She perches energetically atop a thick wooden boundary post along a breezy coarse-sand beach volleyball court bordering a sunlit pine windbreak. Tilting her chin gracefully back, she takes a refreshing gulp from a frosted plastic sports drink bottle held high in one hand while her other braces firmly on her knee. Blazing midday summer sun glistens off fine beads of sweat along her neck and paints sharp geometric shadows across the crisp net and loose sand below. Beyond the taut white rope boundary, sparkling sapphire waves crash rhythmically beneath an immense clear summer sky. Vibrant athleticism, brisk sea air, and carefree high-noon brightness radiate powerfully across the coastal court.",
+    "animaCaption": "Perched casually atop a weathered wooden post beside a sunlit coastal volleyball court, she tilts her head back happily to drink from a chilled sports bottle. Bright noon sun sparkles softly on droplets of cool water along her throat and illuminates loose sand dusted around white court boundary ropes. A stretched volleyball net slices diagonally across vivid blue sky filled with crisp cotton clouds and swaying green windbreak pines. Brilliant turquoise surf rolls brightly along the distant sunlit beach beyond the court edge. Energetic summer sports mood, vibrant cobalt and gold palette, crisp midday shadows, breezy outdoor clarity.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered wooden court post supporting her perched posture",
+        "bbox": [
+          0.6,
+          0.28,
+          0.98,
+          0.6
+        ]
+      },
+      {
+        "caption": "stretched beach volleyball net crossing the sunlit sky",
+        "bbox": [
+          0.12,
+          0.02,
+          0.48,
+          0.84
+        ]
+      },
+      {
+        "caption": "frosted plastic sports drink bottle tilted toward her lips",
+        "bbox": [
+          0.24,
+          0.42,
+          0.44,
+          0.56
+        ]
+      }
+    ]
   }
 }

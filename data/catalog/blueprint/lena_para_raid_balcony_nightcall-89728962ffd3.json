@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_para_raid_balcony_nightcall",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1357,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "披军装外套倚栏夜谈，指尖轻抵泛光耳机，侧头露出深夜限定柔笑",
+    "action": "侧身斜倚在阳台冰凉的金属栏杆上，一手轻扶栏杆边缘，另一手抬起指尖轻抵耳畔闪烁淡蓝微光的通讯装置，侧头望向星空下的寂静远山。",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "medium shot, starry night backdrop, intimate quiet atmosphere",
+    "camera": "微低斜侧广角构图，将辽阔星空、微光栏杆与安静背影融为一体。",
     "category": "专属羁绊",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -17,30 +17,46 @@
       "signature",
       "romance"
     ],
-    "description": "万籁俱寂的深夜，蕾娜披着军装外套倚在阳台栏杆上，银白长发与星河一同倾泻。颈侧的Para-RAID耳机泛着温柔蓝光，她把指尖轻抵在耳机上，像是在确认你的心跳频率。夜风拂起她的发梢与外套衣摆，她侧过头对你露出一个只有深夜才允许的、柔软到透明的微笑。",
+    "description": "深夜微凉的基地阳台栏杆边，她轻倚铁栏望向远处灯火零星的营区，指尖轻抵耳侧泛起微蓝荧光的通讯耳机，嘴角扬起安静温柔的笑。",
     "id": "lena_para_raid_balcony_nightcall",
     "kreaStyleHint": "anime_slice_of_life",
-    "lighting": "星河冷蓝环境光与耳机暖蓝辉光相映",
-    "location": "基地宿舍阳台栏杆边",
-    "mood": "私密静谧、深情羁绊",
+    "lighting": "远方苍白月色与耳机发出的清冷蓝光映亮她温柔的侧颜，与背后阳台门缝漏出的暖橙室内光形成鲜明冷暖反差。",
+    "location": "基地宿舍深夜阳台栏杆边",
+    "mood": "深夜温柔、遥远羁绊、宁静守候、浪漫星夜",
     "negativeTokens": [],
     "outfitId": "official_republic_military_uniform",
-    "promptProse": "Lena rests one forearm on the balcony rail and touches the glowing Para-RAID with her other hand during the call. Night wind lifts the jacket draped over her shoulders beneath the quiet stars.",
+    "promptProse": "She leans against the steel railing of a dormitory balcony late at night, resting one hand on the bar while touching fingertips to a glowing blue earpiece, her tender gaze lifted toward distant stars above the base. Along the concrete ledge sit a porcelain mug of herbal tea, a clipped leather field journal, and a dimmed folding lantern. Clutter gathers nearby, including a potted herb plant, a spare battery pack beside the door track, and condensation beading on metal rails. Half-open glass doors spill warm amber room light on the left, dark rolling hills frame the right, and a starry indigo sky spans behind her. Cool cyan earpiece light contrasts amber interior spill as night breeze lifts hair strands, from a candid low angle.",
     "promptTokens": [
-      "Para-RAID",
-      "jacket on shoulders",
-      "leaning",
-      "railing",
-      "balcony",
-      "starry sky",
-      "touching headset",
-      "wind",
-      "smile",
-      "blue lighting",
-      "night",
-      "medium shot"
+      "dormitory night balcony",
+      "leaning on steel railing",
+      "off-camera gaze",
+      "looking at distant stars",
+      "touching glowing earpiece",
+      "blue light earpiece",
+      "concrete balcony ledge",
+      "porcelain herbal tea mug",
+      "leather field journal",
+      "brass paper clip",
+      "dimmed folding lantern",
+      "potted herb plant",
+      "spare battery pack",
+      "sliding door track",
+      "metal rail condensation",
+      "warm amber room spill",
+      "half-open glass door",
+      "concrete parapet column",
+      "dark rolling hills",
+      "starry indigo night sky",
+      "cool cyan radiance",
+      "warm cool contrast",
+      "gentle night breeze",
+      "tender quiet bond mood",
+      "candid low angle",
+      "wide angled perspective",
+      "shallow depth of field",
+      "cinematic night lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "balcony",
@@ -53,7 +69,42 @@
       "romance"
     ],
     "timeOfDay": "深夜",
-    "title": "芙拉蒂蕾娜 · 深夜阳台的专属同调",
-    "animaCaption": "One forearm rests on the railing while her other hand touches the glowing Para-RAID."
+    "title": "芙拉蒂蕾娜 · 深夜阳台的微光通讯",
+    "animaCaption": "She leans against a steel dormitory balcony railing late at night, resting one hand on the bar while touching a glowing blue earpiece and gazing tenderly toward distant stars. The ledge holds herbal tea, a clipped field journal, and a dimmed folding lantern. Clutter includes a potted herb plant, a spare battery pack, and rail condensation. Half-open doors spill warm amber light left, dark hills stretch right, and a starry indigo sky fills the background. Cool blue radiance contrasts warm room glow in a candid low angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "half-open glass door spilling amber room light",
+        "bbox": [
+          0.08,
+          0.02,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "tea mug and journal on balcony ledge",
+        "bbox": [
+          0.58,
+          0.56,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "caption": "starry indigo sky over dark rolling hills",
+        "bbox": [
+          0.04,
+          0.34,
+          0.44,
+          0.97
+        ]
+      }
+    ]
   }
 }

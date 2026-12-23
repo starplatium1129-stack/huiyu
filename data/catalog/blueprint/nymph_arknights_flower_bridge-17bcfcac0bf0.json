@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_flower_bridge",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2888,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "nymph_arknights_flower_bridge",
     "characterId": "nymph_arknights",
@@ -12,11 +12,11 @@
     "title": "妮芙 · 小桥边的花",
     "category": "泰拉日常",
     "description": "小桥边开出一朵她没见过的花。妮芙弯下腰看了半天，没有摘走，只记下它长在哪一块石头旁。",
-    "location": "花园小桥",
-    "action": "弯腰观察桥边的花",
+    "location": "白日微风轻拂的花园木质小桥边",
+    "action": "在木桥畔石阶旁蹲下身来，指尖轻触绽放的蓝色野花花瓣，低首露出好奇温柔的笑意",
     "timeOfDay": "白日",
     "lighting": "柔和日光",
-    "camera": "bright three-quarter medium shot on rustic wooden garden footbridge overlooking blooming creek",
+    "camera": "wide sunlit garden shot along the arched wooden footbridge, shallow stream, and blooming border，宽画幅",
     "mood": "好奇",
     "sceneTags": [
       "bending forward",
@@ -26,33 +26,80 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Leaning over the rustic wooden railing of an arched footbridge in a sun-drenched botanical park, Nymph peers down at vibrant water lilies and yellow irises blooming along the babbling creek. Dappled sunlight sparkles across the moving water ripples, while weeping willow branches and stone stepping stones frame her curious, youthful exploration.",
-    "animaCaption": "Resting her hands along the rustic wooden footbridge rail, she leans forward to gaze curiously at water lilies and yellow irises blooming along the creek. Dappled sunlight sparkles on the ripples beneath swaying willow boughs.",
+    "promptProse": "She crouches gently on flat mossy stepping stones beside the low arched wooden bridge of a sunlit botanical garden during midday. Leaning delicately closer to a cluster of pale blue wildflowers blooming beside the water's edge, she hovers her fingertip near one sunlit petal. Clear stream ripples sparkle brightly beneath smooth curved timber rails, reflecting drifting white clouds and overhanging willow fronds. Warm dappled sunlight filters through verdant foliage across manicured gravel paths and distant stone lanterns. With head tilted softly downward and a gentle delighted smile, she lingers over the fragile springtime blossom.",
+    "animaCaption": "Crouching softly beside the curved wooden footbridge of a bright garden in daytime, she leans close to a small patch of blooming wildflowers. One fingertip hovers delicately above vibrant pale blue petals growing along the damp mossy creek edge. Sparkling shallow water slips quietly beneath the bridge railing, mirroring lush green leaves and drifting sky. Bright dappled sunlight warms the gravel walkway and lush hedgerows stretching quietly behind her. Her downward smiling gaze radiates gentle springtime curiosity and peaceful outdoor warmth.",
     "promptTokens": [
       "botanical garden",
-      "arched wooden footbridge",
-      "leaning over railing",
-      "looking down",
-      "water lilies",
-      "yellow irises",
-      "babbling creek ripples",
-      "weeping willow branches",
-      "stone stepping stones",
-      "curious youthful smile",
-      "daytime",
-      "dappled sunlight",
-      "sparkling water",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "daytime sunlight",
+      "wooden arched bridge",
+      "crouching pose",
+      "mossy stepping stones",
+      "blue wildflowers",
+      "fingertip near petal",
+      "shallow sparkling stream",
+      "willow branches",
+      "timber bridge railing",
+      "dappled foliage light",
+      "gravel walkway",
+      "lush greenery",
+      "downward smile",
+      "gentle curiosity",
+      "springtime bloom",
+      "clear water ripples",
+      "wide garden shot",
+      "shallow depth of field",
+      "bright airy daylight",
+      "fresh natural colors",
+      "soft cloud reflection",
+      "peaceful atmosphere",
+      "delicate nature",
+      "warm highlights",
+      "tranquil outdoors",
+      "crisp shadows",
+      "serene charm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "blue wildflowers",
+        "bbox": [
+          0.6,
+          0.56,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "wooden arched bridge",
+        "bbox": [
+          0.14,
+          0.04,
+          0.58,
+          0.6
+        ]
+      },
+      {
+        "caption": "sparkling stream",
+        "bbox": [
+          0.48,
+          0.44,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

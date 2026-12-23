@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3229,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "dusk_arknights_lingerie_whisper",
     "characterId": "dusk_arknights",
-    "title": "夕 · 巨幅画卷上的赤足留墨",
+    "title": "夕 · 巨幅画卷上的墨韵独坐",
     "category": "私密内衣",
-    "action": "盘坐在铺满房间地板的巨大宣纸中央，手里倒提着沾墨的狼毫画笔，身上墨色睡袍随意敞着，百无聊赖地抬眼看你",
-    "location": "罗德岛画室铺满整层地板的巨幅山水画卷上",
+    "action": "盘坐在巨大宣纸中央，手里倒提沾墨狼毫画笔，眉眼疏离慵懒地垂眸端详墨痕",
+    "location": "画室铺满整层地板的巨幅山水画卷上",
     "timeOfDay": "深夜",
     "lighting": "悬挂的宣纸灯笼投射下温润微暗的墨黄色烛光，在浓淡交织的真丝睡袍与泼墨山水上形成浑然天成的意境",
-    "camera": "expansive high-angle wide overhead studio shot integrating negative-space scroll composition, barefoot ink stains, and cross-legged painter",
+    "camera": "elevated wide studio shot across the sprawling floor scroll showing bold ink mountains, brushes, and cool moonlight windows",
     "mood": "隐逸避世、慵懒孤傲、水墨丹青中的仙家真意",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛深处那间从不拉开窗帘的画室。夕穿着一件泼墨渐变斜襟真丝睡袍，毫无拘束地盘坐在铺满整座房间的百米巨幅宣纸上。长长的墨绿发丝与龙角倒映着烛影，脚趾踩在未干的浓淡水墨之中。她单手托腮，另一只手倒提着长毫毛笔，懒洋洋地斜睨着跨过门槛的博士——「吵死了……大半夜不睡跑来本真人的画里做什么？……既然进来了就别踩坏刚画好的山峦。过来坐这儿，替我研墨。」",
     "outfitId": "sumi_cloud_silk_wrap_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,27 +42,75 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "dragon horns",
-      "ink wash silk robe",
-      "sitting cross-legged",
-      "giant painting on floor",
-      "barefoot with ink",
-      "holding brush",
-      "calligraphy brush",
-      "aloof gaze",
-      "candlelight",
-      "lantern",
-      "glow",
-      "from above",
-      "high angle",
+      "1girl",
+      "solo",
+      "painting studio",
+      "giant floor scroll",
+      "cross-legged",
+      "seated",
+      "holding ink brush",
+      "wolf-hair brush",
+      "ink mountain painting",
+      "aloof expression",
+      "looking down",
+      "slate inkstone",
+      "paperweights",
+      "ceramic water bowl",
+      "rice paper",
+      "rolled scrolls",
+      "moonlit windows",
+      "silver moonlight",
+      "ink shadows",
+      "wood studio floor",
+      "elevated angle",
       "wide shot",
-      "looking up",
-      "depth of field"
+      "monochrome accents",
+      "eastern fantasy",
+      "poetic solitude",
+      "brushwork texture",
+      "quiet night",
+      "refined depth",
+      "artistic atmosphere"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed in an expansive high-angle wide overhead perspective across her vast studio floor scroll bathed in warm lantern glow, barefoot Dusk sits cross-legged in an ink-wash gradient silk wrap robe twirling a long calligraphy brush amidst wet sumi pools and glancing up aloofly.",
-    "animaCaption": "Framed in an expansive high-angle wide overhead shot across her vast unfinished floor scroll, barefoot Dusk sits cross-legged amid scattered brushes and wet sumi pools in a loosely draped ink-wash silk robe glancing up with reclusive curiosity.",
+    "promptProse": "She sits cross-legged in the broad center of an enormous unpainted rice-paper scroll spread completely across the wooden studio floor. One hand rests casually near her ankle while the other gently suspends a thick wolf-hair ink brush inverted above a ceramic dish, dark ink glistening at its tip. Her aloof expression tilts downward as she studies sweeping black mountain strokes unfolding across the paper around her seat. Beside her lie carved inkstones, stacked paper weights, porcelain water bowls, and half-rolled parchment scrolls catching cool nocturnal window light. Shot from a gentle elevated vantage, the expansive composition turns the artist and her monumental landscape into one tranquil monochrome painting.",
+    "animaCaption": "She sits cross-legged amid a colossal landscape scroll carpeting the studio floor, surrounded by swirling washes of charcoal ink. Holding a heavy calligraphy brush carelessly inverted between her fingertips, she gazes down idly at drying brushwork curving near her knees. Carved slate inkstones, brass paperweights, and ceramic rinse bowls cluster softly along the raw paper borders. Cool moonlight spills from tall latticed windows above, blending pale silver highlights with deep velvety ink shadows across the floorboards. The elevated wide frame evokes poetic artistic solitude, fluid brushwork motion, and quiet eastern fantasy elegance.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.82,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "enormous rice-paper landscape scroll painted with bold charcoal ink washes",
+        "bbox": [
+          0.44,
+          0.02,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "caption": "carved slate inkstone beside porcelain rinse bowl and rolled paper scrolls",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "heavy wolf-hair ink brush suspended lightly above the drying paper edge",
+        "bbox": [
+          0.42,
+          0.5,
+          0.6,
+          0.6
+        ]
+      }
+    ]
   }
 }

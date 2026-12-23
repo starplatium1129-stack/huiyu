@@ -1,52 +1,61 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_bunny_cafe",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 874,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "端托盘站立",
+    "action": "单侧斜倚在大理石吧台边，一手轻扶桌面稳住银色圆托盘，目光垂向玻璃杯里的琥珀色饮品。",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly low three-quarter lounge angle past velvet banquette foreground, medium shot, bokeh",
+    "camera": "斜侧低位抓拍，透过前景玻璃杯虚影带出吧台曲线与远处海面晚霞。",
     "category": "兔女郎日常",
     "characterId": "asuma_toki",
     "coverageTags": [
       "daily"
     ],
-    "description": "潜入豪华游轮伪装任务中，时换上了一身引人注目的高叉白色兔女郎装，头顶一对兔耳随着步伐轻轻摇曳。她端着香槟托盘走到你身旁，面不改色地低声耳语——「伪装潜入一切正常……主人，这套兔女郎装束能够吸引98%的目标注意力。以及……请看，Peace Peace ✌️✌️。」",
+    "description": "傍晚金色余晖洒入游轮休息厅，她斜倚在大理石服务台边缘，神情冷静地确认手边金属托盘上的饮品。",
     "id": "asuma_toki_bunny_cafe",
     "kreaStyleHint": "",
-    "lighting": "水晶吊灯的暖光映在香槟杯与银托盘上",
-    "location": "豪华游轮休息厅的伪装服务区",
-    "mood": "认真又脱线",
+    "lighting": "傍晚暖金余晖透过舷窗与厅内黄铜吊灯交映，玻璃杯与金属边缘泛出细腻高光。",
+    "location": "豪华游轮休息厅的吧台服务区",
+    "mood": "冷静、优雅、克制、微醺暮色",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "bunny_suit",
-    "promptProse": "Framed from a sleek, slightly low three-quarter angle beside a velvet cruise-ship banquette, Toki steps gracefully forward in her bunny disguise supporting opposite edges of the silver tray as chandelier lights sparkle across the champagne glasses.",
+    "promptProse": "She leans gracefully against the curved edge of a polished marble service counter, gazing downward at a chilled glass resting on a silver serving tray beneath her fingertips. In the foreground, faceted crystal tumblers, brass coasters, and a small carafe sit arranged neatly along the counter ledge. Subtle clutter includes a folded paper cocktail napkin, a stainless stirring spoon, and tiny condensation rings on the dark stone. To the left extends a softly lit lounge booth, to the right rise arched porthole windows overlooking the darkening sea, and mirrored shelves gleam behind the bar in the background. Warm sunset light clashes with amber pendant lamps while liquid ripples faintly inside the glass, framed from a candid angled perspective.",
     "promptTokens": [
-      "cruise ship",
-      "lounge",
-      "tray",
-      "champagne glass",
-      "chandelier",
-      "holding tray",
-      "both hands",
-      "velvet sofa",
-      "evening",
-      "warm lighting",
-      "medium shot",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "blurred foreground",
-      "depth of field",
-      "bokeh"
+      "leaning against counter",
+      "off-camera gaze",
+      "looking down at tray",
+      "cruise ship lounge",
+      "marble bar counter",
+      "silver serving tray",
+      "crystal glass",
+      "brass coaster",
+      "amber drink",
+      "glass carafe",
+      "paper napkin",
+      "stirring spoon",
+      "condensation rings",
+      "arched porthole window",
+      "sunset over ocean",
+      "pendant brass lamps",
+      "mirrored shelves",
+      "warm golden lighting",
+      "deep blue twilight",
+      "liquid ripple",
+      "polished reflections",
+      "candid angled framing",
+      "foreground bokeh",
+      "shallow depth of field",
+      "refined atmosphere",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "cruise_ship",
@@ -61,7 +70,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "傍晚",
-    "title": "飞鸟马时 · 兔女郎潜入伪装",
-    "animaCaption": "Framed from a sleek slightly low three-quarter lounge angle past the velvet banquette edge, both hands balance the silver champagne tray at waist height."
+    "title": "飞鸟马时 · 游轮休息厅的吧台值守",
+    "animaCaption": "She leans against a curved marble counter, looking down at a chilled glass on a silver tray beneath her fingers. Crystal tumblers, brass coasters, and a small carafe sit in the foreground. A paper napkin, a stirring spoon, and wet condensation rings dot the stone surface. Lounge booths line the left, arched portholes frame the dusk sea on the right, and lit mirrored shelves glow behind. Amber pendant lamps blend with sunset glow in a candid angled view.",
+    "mossCharacterBox": [
+      0.15,
+      0.35,
+      0.87,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver serving tray holding a chilled glass on the marble counter",
+        "bbox": [
+          0.56,
+          0.14,
+          0.86,
+          0.56
+        ]
+      },
+      {
+        "caption": "arched porthole window showing dusk sea glow on the right",
+        "bbox": [
+          0.14,
+          0.72,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "warmly lit mirrored shelves behind the lounge counter",
+        "bbox": [
+          0.12,
+          0.06,
+          0.48,
+          0.32
+        ]
+      }
+    ]
   }
 }

@@ -1,44 +1,63 @@
 {
   "kind": "blueprint",
   "id": "nana_r18_bedroom_solo_tail_fingering",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1277,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "斜倚卧室地毯，一手扶着尾巴，另一手留在身前。",
+    "action": "斜倚在厚实床边地毯与软垫上，一手轻撑地面，另一手无意识摩挲地毯边缘，垂眼望向暖灯微光。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, eye level, reclining figure and rug visible",
+    "camera": "低角度斜侧近景，柔和景深突出地毯纹理与光影层次",
     "category": "私密探索",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜卧室里，娜娜穿着敞开的睡衣斜倚在地毯上，尾巴留在手边。床头小夜灯照亮她的粉色发梢与地毯边缘。",
+    "description": "深夜私密卧室的床边长毛地毯上，她慵懒地斜倚在床沿靠垫旁，指尖轻拨身旁的毛绒尾饰，神情微醺放空。",
     "id": "nana_r18_bedroom_solo_tail_fingering",
     "kreaStyleHint": "",
-    "lighting": "warm orange bedside lamp on the face, hair tips and rug edge",
-    "location": "深夜私密卧室床边地毯",
-    "mood": "极乐沉沦",
+    "lighting": "床头微弱琥珀色夜灯洒下暖雾般的轮廓光，室内大面积浸入深蓝暗影",
+    "location": "深夜柔和暗光的私密卧室床边地毯",
+    "mood": "慵懒、静谧、深夜独处的微醺氛围",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sleeping_shirt",
-    "promptProse": "Adult Nana reclines on the bedroom rug in an open sleeping shirt, stroking her tail’s base with one hand and fingering herself with the other. A warm orange bedside lamp lights her face, pink hair tips and the rug edge.",
+    "promptProse": "She reclines sideways against the cushioned edge of a low bed on a plush woven rug, bracing one hand on the soft carpet while her quiet gaze drifts toward the floor lamp glow off-camera. A stack of tumbled velvet cushions, a bedside wooden nightstand holding a dim amber nightlight, and a clear glass carafe with water anchor the foreground and midground. A half-empty tumbler, a closed hardcover diary with a ribbon bookmark, a tiny ceramic dish, and loose hairpins sit scattered near the nightstand corner. On the left sheer curtains sway faintly across a dark balcony door, on the right the low bedframe extends beneath rumpled linen quilts, and in the background framed prints melt into velvety shadow. Soft amber nightlight carves warm rim contours against deep midnight-blue darkness as faint shadows tremble along the curtain hem, shot from a candid low-angled perspective.",
     "promptTokens": [
-      "open shirt",
-      "topless",
-      "demon tail",
-      "fingering",
-      "reclining",
-      "rug",
-      "night",
-      "hand on tail",
-      "bedside lamp",
-      "medium shot"
+      "reclining on rug",
+      "leaning against bed",
+      "hand on carpet",
+      "looking sideways",
+      "off-camera gaze",
+      "relaxed sleepy expression",
+      "dim bedroom",
+      "plush woven rug",
+      "velvet cushions",
+      "wooden nightstand",
+      "amber nightlight",
+      "glass water carafe",
+      "water tumbler",
+      "closed hardcover diary",
+      "ceramic dish",
+      "loose hairpins",
+      "sheer curtains",
+      "dark balcony door",
+      "rumpled linen quilts",
+      "framed wall art",
+      "late night",
+      "warm rim lighting",
+      "deep blue shadows",
+      "soft shadows",
+      "tranquil intimate mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic indoor",
+      "photo background"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "bedroom",
@@ -50,7 +69,42 @@
       "lamplight"
     ],
     "timeOfDay": "深夜",
-    "title": "娜娜 · 闺房暗夜捏尾敏感点自慰",
-    "animaCaption": "One hand rests at the base of her tail while the other remains between her thighs above the rug."
+    "title": "娜娜 · 深夜地毯边的静谧斜倚",
+    "animaCaption": "She reclines against the cushioned side of a low bed on a thick rug, one hand braced on the carpet as her gaze drifts toward the dim nightlight. Velvet cushions, a wooden nightstand with an amber lamp, and a glass water carafe sit nearby. A water tumbler, a closed diary, a tiny dish, and loose hairpins clutter the corner. Sheer curtains cover a dark balcony door on the left, rumpled linen quilts fill the right bedframe, and dim framed art recedes into the background. Warm amber glow contrasts with deep midnight shadows and softly swaying curtains from a candid low angle.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden nightstand holding a warm amber nightlight and glass carafe on the left",
+        "bbox": [
+          0.26,
+          0.04,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "stacked velvet cushions tucked along the edge of the low bed on the right",
+        "bbox": [
+          0.42,
+          0.66,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "sheer dark curtains framing the moonlit balcony door in the background",
+        "bbox": [
+          0.06,
+          0.14,
+          0.44,
+          0.46
+        ]
+      }
+    ]
   }
 }

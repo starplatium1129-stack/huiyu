@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mikan_veranda_watermelon_summer_breeze",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1777,
   "createdAt": "2026-10-21T15:20:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "mikan_veranda_watermelon_summer_breeze",
-    "title": "结城美柑 · 休日午后的庭院清凉西瓜",
+    "title": "结城美柑 · 午后缘侧的清凉西瓜",
     "characterId": "yuuki_mikan",
     "outfitId": "summer_sunflower_onepiece",
     "adult": false,
     "category": "盛夏清凉",
-    "action": "坐在木质缘侧连廊上双腿悬空晃动，双手捧着切片红西瓜，微风吹拂发丝，浅笑惬意",
-    "camera": "medium shot, eye-level, relaxing summer garden perspective",
+    "action": "坐在温润木质缘侧连廊边双腿轻晃，双手捧着一瓣鲜红冰凉的西瓜，微风拂动发丝，眉眼弯弯望向蝉鸣庭院。",
+    "camera": "wide sunny side view framed along the wooden veranda looking into the lush green garden",
     "lighting": "庭院青翠树木透下的斑驳阳光与夏日晴空漫射光",
-    "location": "结城家庭院木质缘侧与绿意盎然的夏日庭园",
+    "location": "绿意盎然的日式木质缘侧与夏日庭园",
     "mood": "清爽闲适",
     "timeOfDay": "下午",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "veranda",
       "garden",
@@ -36,25 +36,71 @@
     ],
     "description": "盛夏的蝉鸣声中，美柑换上明媚的黄色吊带裙坐在庭院缘侧。光着脚丫在木阶边缘前后悠闲晃悠，双手捧着切好的冰镇红西瓜轻轻小咬一口，微风拂动单侧发辫，紫褐眼眸里满是假日悠闲的惬意舒畅。",
     "promptTokens": [
-      "veranda",
-      "garden",
-      "sitting",
-      "eating watermelon",
-      "holding food",
-      "short hair",
-      "single side bun",
-      "cheerful smile",
-      "breeze",
-      "summer light",
-      "dappled sunlight",
-      "greenery",
-      "both hands",
-      "medium shot"
+      "wooden veranda",
+      "japanese garden",
+      "seated pose",
+      "watermelon slice",
+      "holding fruit",
+      "off-camera gaze",
+      "warm smile",
+      "summer breeze",
+      "maple leaves",
+      "dappled shadows",
+      "glass wind chime",
+      "stone pond",
+      "stepping stones",
+      "ceramic plate",
+      "pitcher",
+      "shaded eaves",
+      "afternoon sun",
+      "emerald green",
+      "bright daylight",
+      "nostalgic summer",
+      "wide framing",
+      "weathered timber",
+      "airy mood",
+      "crisp colors",
+      "photo background"
     ],
-    "promptProse": "Seated on the wooden porch of the traditional garden veranda with her bare legs swinging leisurely, Mikan holds a fresh crescent slice of red watermelon in both hands. Summer breeze stirs her brown side bun as she smiles contentedly in the dappled garden sunshine.",
+    "promptProse": "She sits comfortably along the sun-warmed edge of a traditional wooden veranda facing a vibrant Japanese summer garden. Both hands hold a crisp chilled wedge of bright red watermelon while her relaxed posture leans slightly into the swaying breeze. Her cheerful eyes turn happily toward the dappled green foliage and rippling stone garden pond off-camera. Brilliant afternoon sunlight filters through broad maple leaves, casting dancing leaf shadows across the weathered timber deck, hanging glass wind chime, and wooden garden tray. Emerald greens, ruby melon tones, and bright cerulean sky capture pure nostalgic summer ease.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands hold the crescent watermelon slice as her legs swing below the veranda."
+    "animaCaption": "She sits along the edge of a warm wooden veranda overlooking a lush sunlit garden. Both hands lift a crisp wedge of red watermelon as her smiling gaze turns outward toward the swaying foliage. Bright summer sunlight filters through maple branches, throwing dappled shadows across the timber planks and a glass wind chime. Ceramic plates, a small pitcher, and garden stepping stones sit calmly beside the shaded eaves. Vivid greens, warm sunlight, and clear sky hues radiate carefree afternoon warmth.",
+    "mossCharacterBox": [
+      0.2,
+      0.32,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "watermelon slice",
+        "bbox": [
+          0.46,
+          0.42,
+          0.64,
+          0.58
+        ]
+      },
+      {
+        "caption": "wind chime",
+        "bbox": [
+          0.12,
+          0.16,
+          0.34,
+          0.26
+        ]
+      },
+      {
+        "caption": "garden pond",
+        "bbox": [
+          0.58,
+          0.66,
+          0.92,
+          0.96
+        ]
+      }
+    ]
   }
 }

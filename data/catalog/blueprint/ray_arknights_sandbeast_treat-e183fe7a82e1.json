@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_sandbeast_treat",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2912,
   "createdAt": "2026-11-04T04:21:58.632181200+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ray_arknights_sandbeast_treat",
     "characterId": "ray_arknights",
@@ -12,11 +12,11 @@
     "title": "莱伊 · 下午的小奖励",
     "category": "泰拉日常",
     "description": "沙地兽从沙箱边钻出来，她把一小份兽粮倒进碗里。等它开始吃，莱伊才坐到旁边打开自己的书。",
-    "location": "休息室",
-    "action": "把兽粮放进沙地兽的小碗",
+    "location": "阳光温润的安静休息室木地板旁",
+    "action": "跪坐于柔软地毯边缘微微前倾，小心将小块干粮放进一只圆润沙地兽身旁的小陶碗中",
     "timeOfDay": "下午",
     "lighting": "柔和室内日光",
-    "camera": "中景，碗与小动物在前景",
+    "camera": "wide warm low-angle lounge shot framing the cozy corner, ceramic bowl, and small resting creature",
     "mood": "温和",
     "sceneTags": [
       "sitting",
@@ -26,21 +26,40 @@
       "soft daylight",
       "medium shot"
     ],
-    "promptProse": "Sitting on a plush woven floor rug in a sunlit lounge, Ray holds out a small ceramic bowl of dried berry treats, watching with an affectionate, beaming smile as her fluffy sandbeast nibbles happily. Floor cushions, trailing houseplants, and bright afternoon sunbeams pool around the pair in a peaceful domestic afternoon.",
-    "animaCaption": "Seated on a woven floor rug, she lowers a small ceramic bowl of dried berry treats and watches with an affectionate, beaming smile as her fluffy sandbeast nibbles happily. Broad afternoon sunbeams warm the cushions and plants.",
+    "promptProse": "She kneels comfortably beside a low woven rug inside a bright, quiet lounge drenched in gentle afternoon sun. Reaching softly forward, she places a neat handful of crisp dried treats into a tiny glazed stoneware bowl set before a curled little sandbeast. The small round desert creature twitches its ears eagerly while warm golden rays illuminate dusty sunlit tiles and potted succulents along the windowsill. Padded lounge benches, folded linen cushions, and warm muted tapestries soften the serene background chamber. Her focused, affectionate gaze rests quietly downward on the little creature, radiating gentle everyday warmth.",
+    "animaCaption": "Kneeling gently on a soft rug inside a sunlit afternoon lounge, she leans forward with careful tenderness. One hand drops a few small crunchy treats into a round ceramic dish right beside a tiny curled sandbeast. Soft window rays wash across potted desert plants, low wooden benches, and warm tiled flooring. Watching the eager little companion with a calm affectionate smile, she pauses quietly in the warm light. The wide low-angle framing captures cozy afternoon care, soft desert tones, and peaceful rest.",
     "promptTokens": [
-      "sitting",
-      "woven floor rug",
-      "holding ceramic treat bowl",
-      "feeding pet sandbeast",
-      "affectionate beaming smile",
-      "sunlit lounge interior",
-      "floor cushions and plants",
-      "bright afternoon sunbeams",
-      "medium shot"
+      "cozy lounge room",
+      "afternoon sunlight",
+      "kneeling pose",
+      "woven rug",
+      "small sandbeast creature",
+      "ceramic pet bowl",
+      "placing treats",
+      "potted succulents",
+      "sunlit windowsill",
+      "tiled flooring",
+      "padded wooden bench",
+      "linen cushions",
+      "warm tapestry",
+      "affectionate downward gaze",
+      "gentle smile",
+      "golden window beams",
+      "desert earth tones",
+      "wide low-angle shot",
+      "shallow depth of field",
+      "peaceful care",
+      "quiet afternoon",
+      "soft dust motes",
+      "cozy textures",
+      "warm shadows",
+      "calm atmosphere",
+      "charming companion",
+      "warm highlights",
+      "restorative mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -49,6 +68,41 @@
     "compositionIntent": "single",
     "characterTokens": [
       "sandbeast (arknights)"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "small sandbeast",
+        "bbox": [
+          0.56,
+          0.64,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "ceramic treat bowl",
+        "bbox": [
+          0.72,
+          0.44,
+          0.9,
+          0.62
+        ]
+      },
+      {
+        "caption": "potted succulents",
+        "bbox": [
+          0.14,
+          0.7,
+          0.46,
+          0.94
+        ]
+      }
     ]
   }
 }

@@ -1,40 +1,52 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_daily_travel_inventory",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2023,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "faln_touden_daily_travel_inventory",
     "title": "法琳 · 把药草留在最上层",
     "description": "旅店的木桌上铺开了旅行包。法琳把晒干的药草包放到最容易拿到的位置，再用布带束好，免得和餐具撞在一起。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "sitting",
-      "inn",
-      "wooden table",
-      "backpack",
-      "herb pouch",
-      "packing",
-      "cloth ribbon",
-      "focused",
-      "window light",
-      "high angle",
-      "three-quarter view",
-      "medium shot"
+      "rustic inn room",
+      "pine wooden table",
+      "seated on stool",
+      "open leather travel pack",
+      "dried herb bundle",
+      "cord drawstring",
+      "corked glass vials",
+      "water canteen",
+      "folded paper map",
+      "square paned window",
+      "late morning sunlight",
+      "whitewashed plaster wall",
+      "downward gaze",
+      "gentle focused expression",
+      "calm posture",
+      "tactile wood grain",
+      "elevated three-quarter angle",
+      "soft natural shadows",
+      "preparation ritual",
+      "unhurried atmosphere",
+      "warm earthy palette",
+      "subtle dust motes",
+      "fantasy adventure inn",
+      "anime illustration",
+      "crisp linework",
+      "detailed props",
+      "cozy stillness"
     ],
-    "promptProse": "Framed from a high three-quarter angle inside a modest inn room, Falin wears her blue-and-white mage robe and brown belt as she sits at a wooden table. She tucks a small dried-herb pouch at the top of her open travel pack and ties its cloth ribbon while quiet window light washes over the neatly folded supplies.",
-    "animaCaption": "Viewed from a gentle high three-quarter angle at a wooden inn table, Falin ties a cloth ribbon around a dried-herb pouch perched atop her open travel pack beside neatly wrapped utensils.",
-    "camera": "high angle, three-quarter view, medium shot",
-    "recommendedSize": "1216x832",
+    "promptProse": "Clean late-morning light streams gently through thick square-paned glass into a humble timber-framed inn room. Seated comfortably on a three-legged stool beside a scratched pine table, she leans slightly forward to tuck a neat linen-wrapped bundle of dried herbs gently into the top compartment of an open weathered pack. Her calm gaze traces the drawstring cords as her fingers tighten a neat bow to keep the fragile leaves safe during travel. A ceramic water canteen, small corked vials, and a folded parchment map rest orderly beside the pack straps. Soft shadows drape across whitewashed plaster walls, keeping the packing ritual tranquil and grounded.",
+    "animaCaption": "She sits patiently beside a plain pine table inside a sunlit rustic inn room. Leaning gently forward, her fingertips nestle a neatly bundled pouch of dried herbs safely into the upper layer of an open travel pack. Her eyes stay lowered calmly on the cords as she secures the top knot carefully. Small glass vials, a sturdy cork canteen, and a neatly folded paper map lie ready across the pale wood planks nearby. Warm morning light pours through the timber window behind her, lending soft natural warmth to every weathered surface.",
+    "camera": "quiet elevated three-quarter framing angled down toward the open leather pack and sunlit wooden tabletop",
+    "recommendedSize": "1536x960",
     "lighting": "soft inn window light",
     "location": "旅店客房的木桌旁",
     "characterId": "faln_touden",
     "outfitId": "mage_travel",
-    "action": "把药草包放进旅行包最上层并系好布带",
+    "action": "坐在木凳上俯身将绑好的药草小包安稳放进旅行包最上层，眼神柔和专注",
     "timeOfDay": "白昼",
     "mood": "细致妥帖",
     "category": "日常相处",
@@ -56,6 +68,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open travel pack",
+        "bbox": [
+          0.5,
+          0.36,
+          0.86,
+          0.72
+        ]
+      },
+      {
+        "caption": "herb bundle",
+        "bbox": [
+          0.4,
+          0.44,
+          0.54,
+          0.58
+        ]
+      },
+      {
+        "caption": "folded paper map",
+        "bbox": [
+          0.58,
+          0.72,
+          0.78,
+          0.9
+        ]
+      }
     ]
   }
 }

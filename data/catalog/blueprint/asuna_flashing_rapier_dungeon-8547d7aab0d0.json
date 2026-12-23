@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "asuna_flashing_rapier_dungeon",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1362,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "asuna_flashing_rapier_dungeon",
     "characterId": "asuna_yuuki",
     "outfitId": "cream_home_sweater",
-    "title": "结城明日奈 · 厨房烘焙的暖心甜意投喂",
+    "title": "结城明日奈 · 阳光烘焙台的暖心甜点",
     "category": "温馨居家",
-    "description": "温暖明亮的厨房台前，刚出炉的黄油手工曲奇散发着诱人焦香。亚丝娜身着柔软宽松的燕麦色罗纹高领毛衣，栗色长发自然垂在胸前与肩后，脸颊泛着淡淡的红晕。她纤细的手指轻捏着一块金黄酥脆的烤饼干，眉眼盈盈地递到你的唇边：“吹凉啦，快尝尝看合不合你的口味？”满是温柔体贴的女友娇羞与宠溺。",
-    "location": "warm sunlit domestic kitchen beside baking counter and oven",
-    "action": "手指轻捏着烤饼干，眉眼盈盈递到唇边投喂",
+    "description": "洒满午后阳光的木质厨房里，烘焙台散发着黄油与香草气息，她坐在高凳上指尖轻捏一块松脆饼干，眼角眉梢皆是温柔笑意。",
+    "location": "阳光温馨厨房烘焙台与烤箱旁",
+    "action": "安静坐在温暖的原木烘焙台旁高脚凳上微向前倾，一手轻稳住铺着烘焙纸的木托盘，另一手轻捏起一块刚烤好的焦糖曲奇，温柔微笑着端详。",
     "timeOfDay": "afternoon",
-    "lighting": "soft afternoon window light blending with warm amber kitchen pendant glow",
-    "camera": "sweet first-person slightly low three-quarter kitchen-counter angle with warm golden cookie extended forward toward viewer, medium shot",
-    "mood": "温存与治愈",
+    "lighting": "通透午后阳光穿透窗棂洒满原木烘焙台与面粉微尘，烤箱小窗透出温暖柔和的橘色光晕。",
+    "camera": "略高斜侧角度，突出精致烘焙器具、焦黄饼干与温柔阳光下的生活质感。",
+    "mood": "暖心烘焙、温柔居家、阳光午后、幸福烟火",
     "sceneTags": [
       "kitchen",
       "counter",
@@ -35,26 +35,39 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "Viewed from a warm first-person slightly low three-quarter perspective in the sunlit kitchen, Asuna Yuuki in her cozy cream knit sweater offers a freshly baked golden cookie toward the viewer with affectionate, adoring warmth.",
+    "promptProse": "She perches on a wooden stool beside a sunlit baking counter inside a warm kitchen, steadying a lined oak cooling board while pinching a golden baked cookie between her fingertips, her affectionate smile appreciating its browned edges. The countertop holds a glass jar of brown sugar, a ceramic butter dish beside a wooden spatula, and a steaming teapot with two pale cups. Clutter adds warmth, including fine flour dusting around a baking mat, a handwritten recipe card clipped beneath a magnet, and folded striped linen cloths by the rail. Glowing oven glass casts amber warmth on the left, sunlit double windows show garden shrubs on the right, and hanging copper pans gleam softly behind her. Golden sunbeams illuminate warm dust against cool shadows, from a candid elevated angle.",
     "promptTokens": [
-      "sunlit kitchen",
-      "wooden counter",
-      "cozy cream knit sweater",
-      "holding freshly baked golden cookie",
-      "offering food toward viewer",
-      "soft blush",
-      "sweet affectionate smile",
-      "warm indoor lighting",
-      "morning sunlight",
-      "pov",
-      "slightly low angle",
-      "three-quarter view",
-      "foreshortening",
-      "medium shot",
-      "depth of field"
+      "warm domestic kitchen",
+      "sunlit baking counter",
+      "perching on wooden stool",
+      "off-camera gaze",
+      "smiling at baked cookie",
+      "freshly baked cookie",
+      "lined cooling board",
+      "brown sugar jar",
+      "ceramic butter dish",
+      "wooden spatula",
+      "steaming ceramic teapot",
+      "two pale teacups",
+      "fine flour dusting",
+      "silicone baking mat",
+      "handwritten recipe card",
+      "striped linen cloths",
+      "glowing oven glass",
+      "tiled kitchen backsplash",
+      "sunlit double windows",
+      "leafy garden shrubs",
+      "hanging copper pans",
+      "golden afternoon beams",
+      "cool recessed shadows",
+      "floating flour dust",
+      "warm affectionate mood",
+      "candid elevated angle",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -69,6 +82,41 @@
       "cooking",
       "feeding"
     ],
-    "animaCaption": "Viewed from a warm first-person slightly low three-quarter angle across the sunlit kitchen counter, Asuna leans closer extending a freshly baked golden cookie toward your lips with a sweet blushing smile."
+    "animaCaption": "She perches on a wooden stool beside a sunlit baking counter, steadying a cooling board while pinching a golden baked cookie with a gentle affectionate smile. The counter holds brown sugar, a butter dish, a wooden spatula, and a steaming teapot. Clutter includes flour dusting, a clipped recipe card, and folded striped linen cloths. Glowing oven glass warms the left, sunlit garden windows open right, and copper pans hang behind her. Golden sunbeams illuminate floating dust against cool shadows in a candid elevated shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "baking counter with cookies sugar jar and teapot",
+        "bbox": [
+          0.54,
+          0.16,
+          0.92,
+          0.8
+        ]
+      },
+      {
+        "caption": "glowing oven glass and warm tiled wall",
+        "bbox": [
+          0.14,
+          0.02,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit double windows showing leafy garden",
+        "bbox": [
+          0.06,
+          0.7,
+          0.58,
+          0.97
+        ]
+      }
+    ]
   }
 }

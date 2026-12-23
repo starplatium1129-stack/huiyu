@@ -1,37 +1,51 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_daily_balcony_soil",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1985,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "togakushi_touko_daily_balcony_soil",
     "title": "户隐憧子 · 换个大一点的花盆",
     "description": "阳台铺着旧报纸。憧子扶稳刚移栽的小苗，用小铲把松土拢到根边，袖口卷得整整齐齐。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "kneeling",
-      "balcony",
-      "gardening",
-      "flower pot",
-      "seedling",
-      "trowel",
-      "rolled up sleeves",
-      "focused",
-      "morning light"
+      "photo background",
+      "sunny apartment balcony",
+      "crouching by planters",
+      "terracotta clay pots",
+      "young green seedling",
+      "dark loose potting soil",
+      "metal hand trowel",
+      "galvanized watering can",
+      "textured balcony tiles",
+      "iron balcony railing",
+      "morning golden sunlight",
+      "pale blue sky",
+      "potted green herbs",
+      "downward tender gaze",
+      "fresh morning breeze",
+      "shallow depth of field",
+      "natural domestic warmth",
+      "damp earth texture",
+      "canvas work mat",
+      "bright soft shadows",
+      "low-angle outdoor framing",
+      "calm gardening moment",
+      "crisp leafy details",
+      "airy coastal light",
+      "peaceful home morning",
+      "organic terracotta palette"
     ],
-    "promptProse": "On a balcony covered with old newspaper, Touko kneels in a cream linen overshirt and green wide-leg trousers. She steadies a newly potted seedling with one hand and brings loose soil toward its base with a small trowel. Morning light falls over the clay pots.",
-    "animaCaption": "The trowel touches the soil beside the stem while her other hand steadies the pot.",
-    "camera": "medium shot",
-    "recommendedSize": "1216x832",
+    "promptProse": "Fresh early-morning sunlight washes across a tidy apartment balcony where she crouches comfortably beside a cluster of clay planters on textured tile flooring. Steadying a freshly repotted green seedling with one palm, she scoops dark, crumbly potting soil carefully around the exposed roots using a small hand trowel. Her gaze remains tenderly fixed on the young leaves and damp earth below, bathed in soft golden breeze. Nearby sit terracotta spare pots, a galvanized watering can, canvas gardening mat, and potted herbs lining the iron railing against a bright pale-blue morning sky. Gentle morning air lifts faint scents of damp earth and fresh green herbs across the bright terrace.",
+    "animaCaption": "She crouches on a sunlit apartment balcony floor next to a small green seedling resting in a fresh terracotta pot. Using a hand trowel, she gathers dark loose potting soil around the base of the plant while her other hand steadies the clay rim. Her serene gaze looks gently down at the leaves and damp earth. Extra clay pots, a metal watering can, and leafy herbs frame the bright railing edge. Crisp dawn light and cool sky tones create a refreshing domestic scene.",
+    "camera": "low-angle balcony framing along the railing line, highlighting sunlit terracotta pots and fresh soil",
+    "recommendedSize": "1536x960",
     "lighting": "morning daylight",
-    "location": "家中的种植阳台",
+    "location": "清晨微风拂过的居家种植阳台",
     "characterId": "togakushi_touko",
     "outfitId": "garden_linen",
-    "action": "扶稳苗盆，把松土拢到根边",
+    "action": "蹲在阳光洒落的阳台地砖上，双手扶稳新陶盆把松软腐叶土轻拢到幼苗根边",
     "timeOfDay": "清晨",
     "mood": "安静专注",
     "category": "日常相处",
@@ -52,6 +66,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "terracotta plant pot",
+        "bbox": [
+          0.56,
+          0.42,
+          0.86,
+          0.64
+        ]
+      },
+      {
+        "caption": "metal watering can",
+        "bbox": [
+          0.52,
+          0.72,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "hand trowel",
+        "bbox": [
+          0.66,
+          0.3,
+          0.8,
+          0.44
+        ]
+      }
     ]
   }
 }

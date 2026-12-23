@@ -1,50 +1,58 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_balcony_night_wine_toast",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2666,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rikuhachima_aru_balcony_night_wine_toast",
     "characterId": "rikuhachima_aru",
     "outfitId": "silk_camisole_nightwear",
-    "title": "陆八魔阿露 · 露台夜色的红酒硬派高光",
+    "title": "陆八魔阿露 · 露台夜色的红酒高光",
     "category": "私密温存",
     "description": "事务所顶楼小天台，夜空下微风轻拂。阿露穿着精致黑蕾丝吊带睡衣外搭轻薄披肩，手里端着一杯无酒精葡萄汁假装红酒。她自鸣得意地靠着护栏朝你举杯，试图展露出冷酷硬派的黑道女霸总风度，但微红的双颊和头顶不安分摇动的羊角，却彻底暴露了她渴望得到认可的小女生心思。",
-    "recommendedSize": "832x1216",
-    "location": "rooftop terrace under starry sky with cityscape backdrop",
-    "action": "她自鸣得意地靠着护栏朝你举杯，试图展露出冷酷硬派的黑道女霸总风度",
+    "recommendedSize": "1536x960",
+    "location": "星空与城市夜景环绕的屋顶露台",
+    "action": "斜靠在露台金属护栏旁，单手微举盛着红酒的高脚杯，得意扬眉侧眸望向万家灯火",
     "timeOfDay": "night",
     "lighting": "ambient starlight and cool rooftop string fairy lights",
-    "camera": "low dutch angle on rooftop balcony framing raised wine glass against night skyline bokeh, cowboy shot",
+    "camera": "wide glamorous rooftop shot framing the glowing panoramic skyline, iron terrace rail, and crisp bokeh city lights",
     "mood": "硬撑温存",
-    "promptProse": "Shot from a sleek low dutch angle on the night rooftop terrace with glittering skyline bokeh behind her, Rikuhachima Aru raises a wine glass in a black lace camisole and shawl, her villainous proud smirk betrayed by rosy cheeks and sparkling golden eyes.",
+    "promptProse": "She leans stylishly with one hip braced against the sleek iron railing of an elevated rooftop terrace overlooking a sparkling nocturnal metropolis. Her hand raises a slender crystal wineglass brimming with deep ruby liquid slightly forward in a proud playful toast toward the glowing city horizon. A confident, slightly dramatic smirk curves her lips while her other palm rests coolly atop the rail beside a small bistro table. Thousands of golden, cyan, and magenta skyscraper lights blur into rich shimmering bokeh beneath a clear starry sky and fluttering night breeze. The expansive wide framing mixes playful swagger with cinematic rooftop glamour and vibrant midnight cityscape energy.",
     "promptTokens": [
       "1girl",
       "solo",
-      "adult",
-      "black lace camisole",
-      "shawl",
-      "bare shoulders",
-      "collarbone",
-      "raising wine glass",
-      "toast",
       "rooftop terrace",
-      "night skyline",
-      "city lights",
-      "proud smirk",
-      "blush",
-      "from below",
-      "low angle",
-      "dutch angle",
-      "three-quarter view",
-      "cowboy shot",
-      "bokeh",
-      "depth of field"
+      "iron railing",
+      "leaning on rail",
+      "holding wineglass",
+      "red wine",
+      "confident smirk",
+      "looking at skyline",
+      "city night lights",
+      "panoramic skyline",
+      "rich bokeh",
+      "starry sky",
+      "terrace string lights",
+      "bistro table",
+      "night breeze",
+      "urban glamour",
+      "amber and cyan",
+      "crimson highlights",
+      "deep night blue",
+      "wide shot",
+      "cinematic framing",
+      "playful swagger",
+      "dramatic poise",
+      "midnight energy",
+      "crisp reflections",
+      "open rooftop",
+      "depth perspective",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a sleek low tilted three-quarter balcony angle against glowing city bokeh, Aru raises a wine glass in her black lace camisole with a proud, blushing outlaw smirk.",
+    "animaCaption": "She leans back smoothly against the dark iron railing of a scenic rooftop balcony framed by twinkling city towers far below. Lifting a glistening crystal stem glass of dark red wine toward the distant skyline, she wears an amused, self-assured outlaw grin. Her free hand grips the cool railing smoothly while warm terrace string lights glow softly behind her shoulders. Vivid amber, cyan, and crimson city bokeh washes smoothly across the deep midnight horizon under crisp distant stars. Shot widely along the balcony edge, the upbeat night scene blends dramatic swagger with polished urban skyline glamour.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -63,6 +71,41 @@
       "low_angle",
       "dutch_angle",
       "bokeh"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal stem wineglass brimming with shimmering dark ruby red wine",
+        "bbox": [
+          0.34,
+          0.5,
+          0.52,
+          0.62
+        ]
+      },
+      {
+        "caption": "sleek iron rooftop balcony railing overlooking the sparkling skyline",
+        "bbox": [
+          0.54,
+          0.02,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "glowing panoramic cityscape twinkling with amber and cyan bokeh lights",
+        "bbox": [
+          0.06,
+          0.02,
+          0.52,
+          0.98
+        ]
+      }
     ]
   }
 }

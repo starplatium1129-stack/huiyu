@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_coffee",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2384,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "touma_kazusa_coffee",
     "characterId": "touma_kazusa",
@@ -12,32 +12,85 @@
     "title": "冬马和纱 · 窗边的黑咖啡",
     "category": "休息",
     "description": "她把咖啡杯捧在手里，望着窗外慢慢停下的雪，暂时没有翻开面前的谱子。",
-    "location": "cafe window",
-    "action": "她把咖啡杯捧在手里，望着窗外慢慢停下的雪，暂时没有翻开面前的谱子",
+    "location": "飘雪午后的安静咖啡馆靠窗卡座",
+    "action": "坐在窗边木椅上双手捧着温热的黑咖啡杯，静静望着窗外渐渐停下的雪花，暂时没有翻开面前的乐谱",
     "timeOfDay": "afternoon",
     "lighting": "overcast window light",
-    "camera": "medium shot",
+    "camera": "wide side-angle cafe table composition through subtle glass reflections toward the snowy street outside",
     "mood": "休息",
-    "promptProse": "Sitting alone by the steamed-up window of a quiet, jazz-filled second-floor cafe, Kazusa holds a steaming ceramic mug of black coffee with both hands, watching silent snowflakes drift past glowing streetlamps outside. Condensation drips down the glass, framing her guarded, wistful gaze as soft amber cafe lighting reflects in her dark eyes.",
+    "promptProse": "Seated beside a broad pane window inside a hushed afternoon cafe, she cups a warm ceramic mug of dark coffee between both palms. Her calm, distant gaze follows the last stray snowflakes drifting past the frost-edged glass toward the quiet pavement outside. A closed sheet music folio and a fountain pen rest untouched beside a small porcelain saucer on the polished walnut tabletop. Pale overcast winter daylight blends with the soft amber spill of a pendant lamp overhead, sketching crisp curls of steam rising from the brew. Blurred wooden booths, espresso glass jars, and quiet street trees outside create a contemplative, refined winter sanctuary.",
     "promptTokens": [
-      "sitting",
-      "cafe window seat",
-      "steamed-up glass window",
-      "holding black coffee mug",
-      "falling snowflakes outside",
-      "glowing streetlamps",
-      "condensation drips",
-      "guarded wistful gaze",
-      "jazz cafe interior",
-      "amber lighting",
-      "medium shot"
+      "1girl",
+      "seated",
+      "cafe window",
+      "holding mug",
+      "black coffee",
+      "ceramic cup",
+      "rising steam",
+      "looking outside",
+      "quiet expression",
+      "sheet music",
+      "fountain pen",
+      "porcelain saucer",
+      "walnut table",
+      "frost on glass",
+      "falling snow",
+      "overcast daylight",
+      "pendant lamp",
+      "amber interior",
+      "cool exterior",
+      "winter afternoon",
+      "wooden booth",
+      "side angle",
+      "wide framing",
+      "shallow depth of field",
+      "high detail",
+      "calm atmosphere",
+      "soft reflections",
+      "photo background",
+      "muted palette"
     ],
-    "animaCaption": "Alone by the misted cafe window, she cradles a steaming mug of black coffee with both hands, watching snow drift past streetlamps outside. Soft amber cafe light catches her wistful gaze against the condensation-streaked glass.",
+    "animaCaption": "She sits comfortably at a polished walnut booth by a large cafe window, cradling a ceramic mug of black coffee with both hands. Her serene gaze drifts past the frost-rimmed glass toward delicate snowflakes tapering off above the quiet winter street. Beside her saucer lies an unopened sheet music binder paired with a slim dark pen resting still on the wood. Soft overcast daylight mingles with warm overhead pendant light, illuminating faint tendrils of steam rising above the mug. Muted espresso tones and layered window reflections create a peaceful, introspective afternoon mood.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "coffee mug",
+        "bbox": [
+          0.5,
+          0.44,
+          0.66,
+          0.58
+        ]
+      },
+      {
+        "caption": "sheet music",
+        "bbox": [
+          0.68,
+          0.54,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "cafe window",
+        "bbox": [
+          0.04,
+          0.02,
+          0.68,
+          0.52
+        ]
+      }
+    ]
   }
 }

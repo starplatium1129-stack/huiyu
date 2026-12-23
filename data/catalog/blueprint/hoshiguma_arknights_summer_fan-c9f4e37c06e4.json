@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_summer_fan",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2990,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "hoshiguma_arknights_summer_fan",
     "characterId": "hoshiguma_arknights",
@@ -12,11 +12,11 @@
     "title": "星熊 · 借来的扇子",
     "category": "泰拉日常",
     "description": "天气热得连路边的猫都躲进树荫。她坐下摇了几下纸扇，转手递给你，自己拿起冰饮。",
-    "location": "街边长椅",
-    "action": "用纸扇给自己扇风",
+    "location": "树荫街边木长椅",
+    "action": "舒展靠坐在树荫木长椅上轻摇折扇纳凉，侧目望向明亮街道",
     "timeOfDay": "午后",
     "lighting": "树荫下日光",
-    "camera": "中景，长椅与树影同框",
+    "camera": "relaxed wide street perspective framing dappled shade and wooden bench",
     "mood": "惬意",
     "sceneTags": [
       "sitting",
@@ -26,27 +26,80 @@
       "summer daylight",
       "medium shot"
     ],
-    "promptProse": "On a sweltering summer afternoon, Hoshiguma relaxes on a weathered wooden park bench tucked under the dense green shade of a camphor tree. Dappled sunlight filters through the fluttering leaves, dancing across her skin as she offers an ornate paper folding fan toward the viewer, with a sweating glass of iced citrus soda resting on the bench beside her.",
-    "animaCaption": "Relaxing on a shaded wooden park bench beneath a camphor tree with an iced soda beside her, she holds an ornate paper folding fan out toward the viewer. Dappled summer sunlight shifts through the leaves overhead.",
+    "promptProse": "Along a quiet tree-lined sidewalk on a bright summer afternoon, she sits leaned comfortably back against a sturdy wooden street bench sheltered beneath sweeping leafy shade. One hand waves a simple borrowed paper folding fan leisurely near her collar while her relaxed eyes drift off sideways down the sunlit avenue. A cold bottle of barley tea rests beside her on the slatted plank seat next to bright patches of dancing cicada-season light. Low neighborhood fences, potted porch greenery, and pale summer cumulus clouds rise softly beyond the shaded curb. Crisp dappled sunlight ripples playfully across concrete tiles, capturing the unhurried ease of a breezy midday pause.",
+    "animaCaption": "On a breezy summer afternoon under leafy street trees, she relaxes back on a sturdy wooden bench waving a simple paper folding fan. Her unhurried gaze glances sideways down the bright avenue rather than turning toward the lens. A chilled bottle of tea sits quietly beside her on the warm slatted wood bench. Dappled tree shadows ripple across pale concrete pavement framed by tidy low fences and green potted shrubs. Bright summer clouds and airy blue skies complete the easygoing, sun-warmed pause.",
     "promptTokens": [
-      "sitting on park bench",
-      "holding ornate folding fan",
-      "offering fan",
-      "glass of iced soda",
-      "dense tree shade",
-      "dappled sunlight",
-      "fluttering leaves",
-      "sweltering summer daylight",
-      "relaxed expression",
-      "medium shot"
+      "tree-lined summer sidewalk",
+      "bright afternoon",
+      "wooden street bench",
+      "seated leaned back",
+      "waving paper folding fan",
+      "relaxed side gaze",
+      "off-camera gaze",
+      "chilled bottle of tea",
+      "sweeping leafy shade",
+      "dappled sunlight patches",
+      "pale concrete pavement",
+      "low neighborhood fence",
+      "potted porch greenery",
+      "cumulus clouds",
+      "airy blue sky",
+      "wide street perspective",
+      "unhurried summer ease",
+      "breezy midday pause",
+      "warm sunlit glare",
+      "cool leaf shadows",
+      "slatted wood grain",
+      "crisp daylight contrast",
+      "quiet urban side street",
+      "natural bounce glow",
+      "nostalgic heat haze",
+      "clean open composition",
+      "relaxed mood",
+      "solo composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "paper folding fan",
+        "bbox": [
+          0.36,
+          0.44,
+          0.54,
+          0.6
+        ]
+      },
+      {
+        "caption": "wooden street bench",
+        "bbox": [
+          0.58,
+          0.12,
+          0.92,
+          0.84
+        ]
+      },
+      {
+        "caption": "chilled tea bottle",
+        "bbox": [
+          0.54,
+          0.68,
+          0.72,
+          0.78
+        ]
+      }
+    ]
   }
 }

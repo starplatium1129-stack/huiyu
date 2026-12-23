@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "momo_harem_plan_notebook_scheming",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1241,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "交叠双腿端坐长椅翻阅秘密笔记本，钢笔抵唇微笑，爱心尾巴晃动，眼神充满小恶魔狡黠",
-    "camera": "cowboy shot, seated eye level",
+    "action": "交叠双腿端坐长椅翻阅秘密笔记本，钢笔轻抵唇畔微笑，细长尾巴在木椅边缘轻晃，目光斜掠向手帐纸页与远方花坛",
+    "camera": "wide three-quarter environmental shot at bench height with ivy archway framing",
     "category": "小恶魔策士",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
@@ -20,20 +20,39 @@
     "mood": "腹黑娇媚",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "One hand keeps the notebook open on her lap while the other rests the capped pen against her lips, a knowing smile warmed by the sunset through the ivy.",
+    "promptProse": "She sits cross-legged on a weathered wooden bench beside an ivy-draped brick planter in a quiet high school courtyard at dusk. Her left hand holds open a thick leather-bound notebook filled with inked diagrams, while her right hand rests a brass fountain pen lightly against her smiling lips. A slender heart-tipped tail curls playfully along the slatted wood edge behind her as she turns her gaze downward toward the scribbled pages and sideways across the courtyard shadows. Warm amber light from the setting sun filters through hanging vines, casting crisp lattice patterns across the stone walkway and distant glass classroom windows. The frame maintains clear negative space around the iron lamppost and blooming hedgerows, balancing intimate plotting mood with quiet twilight depth.",
     "promptTokens": [
-      "crossed legs",
-      "notebook",
-      "pen",
-      "bench",
-      "ivy",
-      "sunset",
-      "sitting",
-      "pen to lips",
+      "high school courtyard",
+      "wooden bench",
+      "ivy vines",
+      "brick planter",
+      "dusk light",
+      "amber sunset",
+      "cross-legged seating",
+      "open notebook",
+      "fountain pen",
+      "handwritten diagrams",
       "mischievous smile",
-      "cowboy shot"
+      "downward gaze",
+      "heart-tipped tail",
+      "slatted wood",
+      "stone walkway",
+      "dappled shadows",
+      "iron lamppost",
+      "blooming shrubs",
+      "glass windows",
+      "school facade",
+      "three-quarter framing",
+      "warm rim light",
+      "lavender twilight",
+      "quiet atmosphere",
+      "soft background blur",
+      "deep depth of field",
+      "natural wood grain",
+      "brass pen nib",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "courtyard",
       "bench",
@@ -48,6 +67,50 @@
     ],
     "timeOfDay": "黄昏",
     "title": "梦梦 · 乐园计划秘密手帐的腹黑小恶魔",
-    "animaCaption": "One hand keeps the notebook open on her lap; the other rests the capped pen at her lips."
+    "animaCaption": "At dusk, she rests seated on a wooden courtyard bench framed by trailing ivy and low brick flowerbeds. She flips through a dense notebook with one hand while gently tapping a metal fountain pen against her chin, smiling with mischievous focus at the open pages. Her slender curved tail drifts over the bench slats as warm sunset shafts cross the flagstones and illuminate distant window frames. A wide three-quarter angle captures both the handwritten pages in sharp foreground relief and the empty schoolyard stretching softly into lavender shadows. Subtle rim light highlights her profile against darkened greenery.",
+    "mossCharacterBox": [
+      0.24,
+      0.31,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "open leather-bound notebook and brass fountain pen",
+        "bbox": [
+          0.51,
+          0.43,
+          0.65,
+          0.59
+        ]
+      },
+      {
+        "caption": "weathered slatted wooden courtyard bench",
+        "bbox": [
+          0.58,
+          0.14,
+          0.94,
+          0.86
+        ]
+      },
+      {
+        "caption": "ivy-draped brick flowerbed planter along the walkway",
+        "bbox": [
+          0.16,
+          0.04,
+          0.72,
+          0.36
+        ]
+      },
+      {
+        "caption": "black iron courtyard lamppost under dusk light",
+        "bbox": [
+          0.06,
+          0.76,
+          0.88,
+          0.91
+        ]
+      }
+    ]
   }
 }

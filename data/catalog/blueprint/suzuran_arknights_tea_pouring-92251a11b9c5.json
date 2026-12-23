@@ -1,40 +1,57 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_tea_pouring",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 640,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "跪坐奉茶，低眉顺眼",
-    "camera": "serene slightly high three-quarter veranda angle looking down across tatami cushion as she bows offering matcha bowl, medium shot",
+    "action": "端正跪坐在廊下草编坐垫上，双手稳稳捧起一只温热的青瓷茶碗放在漆木矮几前，微微低头专注看着茶面轻轻飘散的热气。",
+    "camera": "略高斜侧角度，将茶席、跪坐身影与庭院青苔石径收入同一画幅。",
     "category": "泰拉古风",
     "characterId": "suzuran_arknights",
-    "description": "古朴雅致的和室茶席前，身着传统小和服的丽萨端正地跪坐在草席上，神情极其认真地用小木勺舀起抹茶粉，双手稳稳端起茶盏向你躬身奉上——「博士请用茶。妈妈教导过我，无论身处何地，都要用心对待身边每一个重要的人。」",
+    "description": "阳光洒满的木质回廊上，她乖巧地跪坐在草编蒲团旁，双手稳稳托着温热的青瓷茶杯，低眉专注地看着壶嘴倾泻而出的茶汤。",
     "id": "suzuran_arknights_tea_pouring",
-    "lighting": "soft veranda light",
-    "location": "罗德岛廊下",
-    "mood": "温婉有礼",
+    "lighting": "柔和午后天光映亮木地板与青瓷釉面，庭院竹影在纸拉门上轻盈摇曳。",
+    "location": "古风木质回廊庭院边",
+    "mood": "乖巧温柔、清雅茶香、宁静午后、和风雅致",
     "negativeTokens": [
       "standing pose"
     ],
     "outfitId": "small_kimono",
-    "promptProse": "Framed from a serene slightly elevated three-quarter perspective along the afternoon tea-room veranda, Suzuran kneels in seiza bowing politely while extending a warm matcha bowl in both hands under soft diffused light.",
+    "promptProse": "She kneels on a round woven straw cushion aa sunlit timber veranda, cradling a celadon teacup in both careful hands above a lacquered serving tray, her downcast gaze watching delicate steam curls from the tea. The tray carries a matte clay teapot with a bamboo handle, a caddy of loose tea leaves, and two folded linen coasters. Clutter rests nearby, including a miniature glazed dish holding pastel wagashi sweets, a small wooden scoop, and a few dried maple leaves drifted onto the deck planks. On the left open shoji sliding doors reveal soft tatami shadows indoors, while on the right sunlit veranda pillars frame a courtyard of raked gravel and stepping stones, and green bamboo stalks sway in the background. Filtered sunlight dapples against cool woodgrain shadows as pale tea steam rises gently, captured from a candid angled elevated perspective.",
     "promptTokens": [
-      "seiza",
-      "matcha",
-      "tea room",
-      "medium shot",
-      "holding bowl",
-      "both hands",
-      "bowing",
-      "soft lighting",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "wooden veranda corridor",
+      "kneeling on straw cushion",
+      "holding celadon teacup",
+      "off-camera gaze",
+      "downcast gentle expression",
+      "lacquered serving tray",
+      "clay teapot",
+      "bamboo teapot handle",
+      "ceramic tea caddy",
+      "folded linen coasters",
+      "wagashi sweets dish",
+      "wooden tea scoop",
+      "drifted maple leaves",
+      "open shoji sliding doors",
+      "tatami room interior",
+      "veranda timber pillars",
+      "raked gravel courtyard",
+      "stepping stones",
+      "swaying green bamboo",
+      "rising tea steam",
+      "dappled afternoon sunlight",
+      "cool woodgrain shadows",
+      "warm cool contrast",
+      "serene polite mood",
+      "candid angled framing",
+      "slightly elevated view",
+      "shallow depth of field",
+      "cinematic lighting",
+      "traditional wood architecture"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "veranda",
       "tea",
@@ -47,7 +64,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "午后",
-    "title": "铃兰 · 奉茶",
-    "animaCaption": "Framed from a serene slightly elevated three-quarter angle across the sunlit tea-room veranda, Suzuran bows politely in seiza from her cushion offering a freshly whisked matcha bowl with both hands."
+    "title": "铃兰 · 廊下奉茶的午后",
+    "animaCaption": "She kneels on a woven straw cushion along a sunlit timber veranda, cradling a warm celadon teacup in both hands above a lacquered tray while watching delicate steam rise. The tray holds a clay teapot, a ceramic tea caddy, and folded linen coasters. Nearby clutter includes a dish of wagashi sweets, a wooden scoop, and drifted maple leaves. Open shoji doors sit left, veranda pillars and a mossy courtyard lie right, and swaying bamboo fills the background. Dappled sunlight contrasts cool wood shadows with rising steam in a candid angled view.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "lacquered tray with clay teapot and sweets",
+        "bbox": [
+          0.58,
+          0.08,
+          0.9,
+          0.46
+        ]
+      },
+      {
+        "caption": "open shoji sliding doors",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "swaying green bamboo in sunny courtyard",
+        "bbox": [
+          0.08,
+          0.7,
+          0.82,
+          0.97
+        ]
+      }
+    ]
   }
 }

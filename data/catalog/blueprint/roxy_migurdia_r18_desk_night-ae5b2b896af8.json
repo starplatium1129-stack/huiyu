@@ -1,46 +1,61 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_r18_desk_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 461,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:55:25.190699800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "深夜伏在书桌前，单薄睡衣滑落肩头",
+    "action": "伏坐在木质书桌前将下巴轻枕在交叠双臂上，神情略显倦意，目光安静凝视跳动的暖色烛火。",
     "adult": true,
     "adultArtistHint": "@jazz_jack",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "side view, medium shot, horizontal framing",
+    "camera": "略高斜侧构图，借前景墨水瓶与羽毛笔虚化勾勒安静深夜氛围",
     "category": "成人",
     "characterId": "roxy_migurdia",
-    "description": "深夜书房昏黄的油灯下，洛琪希伏在堆满羊皮纸的书桌前，睡眼惺忪中单薄的睡衣滑落肩头。她揉了揉泛酸的眼睛，声音软糯迷糊——「唔……这道水系复合术式终于推导完成了……好困，抱我回床上去睡嘛……」",
+    "description": "深夜的教师宿舍安静微凉，她伏在铺满手稿的木书桌前稍作小憩，脸颊轻枕手臂望向跳动微光的蜡烛与星夜窗台。",
     "id": "roxy_migurdia_r18_desk_night",
     "kreaStyleHint": "",
-    "lighting": "warm oil lamp",
-    "location": "教师宿舍",
-    "mood": "深夜温柔",
+    "lighting": "黄铜烛台洒下摇曳温暖的橘色光圈，与窗外深蓝夜色形成温柔冷暖反差",
+    "location": "深夜微光中的教师宿舍木书桌旁",
+    "mood": "静谧倦意、深夜求索、温柔灯火",
     "negativeTokens": [
       "long ears"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "blue_nightgown",
-    "promptProse": "Roxy rests one hand on the finished water-magic notes and rubs a tired eye with the other. The oil lamp lights the parchment and the nightgown slipped at one shoulder.",
+    "promptProse": "She rests drowsily forward against a cluttered oak writing desk on folded arms, tilting her face sideways as her sleepy eyes watch a golden candle flame flicker inside a worn brass holder. An open leather lecture notebook lies flat beside a glass inkwell, a trimmed white quill pen, and a cooling ceramic tea mug ringed on a cork coaster. Curled parchment notes spill soff the left blotter, wax drippings harden into pale pools around the dish, and dark ink blots dot a spare blotting sheet. A narrow wooden shelf filled with bottled dried herbs and rolled maps shadows the left wall, while small diamond-paned dormer windows on the right open toward quiet midnight rooftops glowing faintly beneath scattered stars. Intimate warm candlelight melts smoothly into cool indigo night shadows as the small flame sways softly, shot from a candid elevated side angle.",
     "promptTokens": [
-      "light blue nightgown",
-      "off shoulder",
-      "leaning on desk",
-      "rubbing eyes",
-      "parchment",
-      "scroll",
-      "oil lamp",
-      "hand on notes",
-      "tired",
-      "night",
-      "medium shot",
-      "from side"
+      "resting on oak desk",
+      "off-camera gaze",
+      "looking at candle flame",
+      "brass candle holder",
+      "flickering warm candle",
+      "open lecture notebook",
+      "glass inkwell bottle",
+      "white quill pen",
+      "ceramic tea mug",
+      "curled parchment notes",
+      "hardened wax drippings",
+      "blotting paper specks",
+      "wooden herb shelf",
+      "rolled parchment maps",
+      "diamond-paned window",
+      "quiet starry rooftops",
+      "warm amber candlelight",
+      "cool indigo shadows",
+      "sleepy late night mood",
+      "scholarly quiet stillness",
+      "gentle flame flicker",
+      "elevated oblique angle",
+      "candid desk framing",
+      "shallow depth of field",
+      "cinematic chiaroscuro",
+      "cozy medieval dormitory",
+      "textured aged oak"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "wooden_study",
@@ -51,7 +66,42 @@
       "intimate"
     ],
     "timeOfDay": "深夜",
-    "title": "洛琪希 · 书桌夜读",
-    "animaCaption": "One hand rests on the finished notes while the other rubs a tired eye."
+    "title": "洛琪希 · 教师宿舍的深夜伏案",
+    "animaCaption": "She rests forward across a cluttered oak desk on folded arms, gazing sleepily toward a flickering candle in a brass holder. An open lecture notebook, glass inkwell, trimmed quill pen, and cooling ceramic mug crowd the warm lamplit center. Curled parchment sheets spill near the blotter, pale wax pools harden nearby, and ink specks mark blotting paper. Herb bottles and rolled maps line the left wall while diamond-paned windows show quiet starry rooftops on the right. Warm candlelight softens deep indigo night shadows as the flame sways lightly, framed from a candid elevated angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass candle holder with flickering flame and hardened wax pools",
+        "bbox": [
+          0.46,
+          0.62,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "wooden wall shelf crowded with rolled maps and glass herb jars",
+        "bbox": [
+          0.08,
+          0.02,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "diamond-paned dormer window overlooking quiet starry midnight rooftops",
+        "bbox": [
+          0.08,
+          0.7,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

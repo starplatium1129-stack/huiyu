@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1536,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_05",
-    "title": "宝多六花 · 哥哥住处的漫画借阅",
+    "title": "宝多六花 · 周末公寓书架前的漫画借阅",
     "category": "日常生活",
     "characterId": "takarada_rikka",
     "outfitId": "sfw_casual",
     "description": "周末，她盘腿坐在哥哥公寓的书架前翻漫画，头发随意别到耳后，手边放着借来的罐装咖啡；被哥哥念叨时头也不抬地敷衍，是兄妹间松弛的日常。",
-    "location": "周末公寓书架前",
-    "action": "盘腿翻看借来的漫画，将一侧头发别到耳后。",
+    "location": "摆放整排木质书架与绿植的周末公寓客厅角落",
+    "action": "盘腿坐在宽敞木地板书架前，一手稳稳托着借来的旧漫画翻页，一手轻柔将滑落的一缕黑发别到耳后。",
     "timeOfDay": "日间",
     "lighting": "daylight",
-    "camera": "cowboy shot",
+    "camera": "Side-angle three-quarter framing down the sunlit apartment corridor, soft daylight falling across neat rows of colorful manga spines and floorboards.",
     "mood": "自然日常、细腻表情",
     "sceneTags": [
       "sitting",
@@ -31,25 +31,38 @@
       "low_angle",
       "medium_shot"
     ],
-    "promptProse": "Cross-legged before the bookshelf, she holds the borrowed manga in one hand and tucks her hair behind an ear with the other, coffee can beside her in daylight.",
+    "promptProse": "Seated cross-legged calmly directly in front of a tall open wooden bookcase inside a peaceful weekend apartment, she leans forward slightly over an open borrowed manga resting across her lap. One slender hand tucks a stray lock of dark hair neatly behind her ear while her opposite thumb eases gently across a softly creased paper corner. Her clear dark eyes remain lowered in unhurried contentment, soaking in every quiet printed page beneath gentle diffused daylight. Tall rows of colorful comic spines, framed snapshots, and a cascading potted pothos line the shelving behind her shoulders. Warm afternoon rays reflect calmly across smooth oak floorboards, framing a quiet understated weekend pause.",
     "promptTokens": [
-      "sitting",
-      "cross-legged",
-      "holding book",
-      "manga",
-      "reading",
-      "hair tuck",
-      "coffee can",
-      "bookshelf",
-      "apartment",
-      "indoors",
-      "daylight",
-      "window light",
-      "cowboy shot",
-      "high angle"
+      "apartment living room",
+      "daytime",
+      "wooden bookcase",
+      "seated cross-legged",
+      "oak floorboards",
+      "reading manga",
+      "open comic",
+      "tucking hair behind ear",
+      "dark hair",
+      "downward gaze",
+      "peaceful expression",
+      "colorful book spines",
+      "framed photos",
+      "potted pothos",
+      "diffused daylight",
+      "weekend quiet",
+      "side-angle three-quarter",
+      "natural light",
+      "shallow depth of field",
+      "warm wood tones",
+      "soft shadows",
+      "casual serenity",
+      "tidy shelving",
+      "slice of life",
+      "gentle composition",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Cross-legged before the apartment bookshelf, she holds an open manga with one hand while lazily tucking hair behind her ear. Soft window daylight warms the canned coffee resting at her knee."
+    "animaCaption": "Seated cross-legged before a tall wooden bookcase in a calm sunlit apartment, she leans softly over a borrowed manga resting in her lap. One hand gently tucks a stray lock of dark hair behind her ear while the other turns a soft creased page. Her lowered eyes reflect peaceful weekend concentration beneath diffused natural daylight pouring across the living room. Rows of colorful book spines, small framed photos, and trailing green pothos fill the shelves behind her. Side-angle three-quarter framing captures crisp everyday calm.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bookcase",
+        "bbox": [
+          0.06,
+          0.04,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "open manga",
+        "bbox": [
+          0.6,
+          0.36,
+          0.82,
+          0.64
+        ]
+      },
+      {
+        "caption": "potted pothos",
+        "bbox": [
+          0.1,
+          0.72,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

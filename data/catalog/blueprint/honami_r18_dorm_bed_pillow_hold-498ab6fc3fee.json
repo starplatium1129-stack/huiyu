@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "honami_r18_dorm_bed_pillow_hold",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1891,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "honami_r18_dorm_bed_pillow_hold",
     "characterId": "ichinose_honami",
-    "title": "一之濑帆波 · 宿舍单人床上的丰腴温存",
+    "title": "一之濑帆波 · 宿舍床畔的柔暖微光",
     "category": "私密情欲",
     "outfitId": "private_dorm_pink_camisole",
     "adult": true,
@@ -16,30 +16,40 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "深夜反锁的宿舍卧室内，粉色吊带睡衣被推至胸口上方，丰满白嫩的胸部在暖光下随呼吸起伏，粉嫩乳尖轻颤。帆波怀抱着枕头侧卧在床上，丰腴迷人的双腿微张，眼含秋水娇喘微张樱唇——「只要是清隆君想要的……帆波的一切……都可以全都给你……」",
-    "action": "抱着枕头侧卧在床上，吊带半褪露出饱满双胸，双腿微张深情求欢",
-    "location": "一之濑私人温馨宿舍单人床",
+    "action": "侧卧在柔软蓬松的浅色床榻上，双臂温柔环抱着大号抱枕，长发散落在枕畔，眼神柔情温和望向微暗窗边。",
+    "location": "深夜亮着暖黄小夜灯的私人温馨宿舍床铺",
     "timeOfDay": "深夜",
     "mood": "温润顺从",
     "lighting": "床头台灯洒在丰润肌肤上的柔和暖黄色调",
-    "camera": "cowboy shot, from above, intimate framing",
+    "camera": "Gentle close-angle diagonal three-quarter framing skimming softly across rumpled cream linens and warm golden night-light glow.，宽画幅",
     "promptTokens": [
-      "adult",
-      "camisole lift",
-      "large breasts",
-      "bare breasts",
-      "pink nipples",
-      "hugging pillow",
-      "lying on bed",
-      "spread legs",
-      "blush",
-      "bedroom",
-      "intimate",
-      "cowboy shot",
-      "lying on side",
-      "heavy blush",
-      "bedside lamp",
-      "warm lighting",
-      "from above"
+      "cozy dormitory bed",
+      "late night",
+      "reclining on side",
+      "hugging plump pillow",
+      "cream bedsheets",
+      "strawberry-blonde hair",
+      "gentle gaze",
+      "side gaze",
+      "off-camera gaze",
+      "warm expression",
+      "small amber nightlight",
+      "soft golden glow",
+      "sheer curtains",
+      "pale blue moonlight",
+      "wooden shelf",
+      "ceramic mug",
+      "ruffled linens",
+      "warm shadows",
+      "comforting stillness",
+      "intimate warmth",
+      "close-angle diagonal",
+      "three-quarter framing",
+      "shallow depth of field",
+      "warm cool contrast",
+      "soft pastel tones",
+      "peaceful rest",
+      "anime illustration"
     ],
     "sceneTags": [
       "bedroom",
@@ -52,12 +62,47 @@
       "spread_legs",
       "heavy_blush"
     ],
-    "promptProse": "Hugging a plush pillow while reclining on her private dorm bed, her soft pink camisole pushed up to reveal lush bare breasts and curvaceous hips in warm, devoted surrender.",
+    "promptProse": "Reclining serenely on her side across plush cream-colored sheets inside a cozy dormitory room late at night, she cradles a plump white sleeping pillow fondly against her chest with both slender arms. Soft flowing strawberry-blonde hair drapes warmly across the ruffled pillowcase as faint amber glow from a compact bedside nightlight warms the soft curve of her cheek. Her deep gentle eyes gaze calmly sideways toward sheer fluttering curtains glowing faintly with silver moonlight outside. A small plush mascot, closed notebook, and warm glass mug rest tidily along the wooden shelf in the softly blurred background. Quiet tender affection lingers smoothly through every shadowed fold.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "From above, she holds the pillow against herself while lying on her side on the bed with her legs parted beneath the bedside lamp."
+    "animaCaption": "Reclining gently on her side across soft cream bedding in a quiet dormitory late at night, she hugs a plump white pillow snugly with both arms. Cascading strawberry-blonde hair softens neatly over ruffled linens as a small amber nightlight glows warmly across her cheek. Her gentle eyes drift peacefully sideways toward sheer curtains washed dimly in pale blue moonlight outside. A small bedside mug and tidy shelf ornaments blur softly into warm nocturnal bokeh. Close-angle diagonal framing captures tender, comforting late-night warmth.",
+    "mossCharacterBox": [
+      0.2,
+      0.26,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "plump white pillow",
+        "bbox": [
+          0.38,
+          0.34,
+          0.82,
+          0.66
+        ]
+      },
+      {
+        "caption": "bedside nightlight",
+        "bbox": [
+          0.36,
+          0.76,
+          0.62,
+          0.9
+        ]
+      },
+      {
+        "caption": "sheer window curtains",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.28
+        ]
+      }
+    ]
   }
 }

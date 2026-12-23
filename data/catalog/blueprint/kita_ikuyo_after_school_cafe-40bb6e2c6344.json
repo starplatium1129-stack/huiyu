@@ -1,39 +1,51 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_after_school_cafe",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1825,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kita_ikuyo_after_school_cafe",
     "characterId": "kita_ikuyo",
-    "title": "喜多郁代 · 放学后的甜品自拍",
+    "title": "喜多郁代 · 放学后的复古甜品时光",
     "category": "校园日常",
     "outfitId": "shuka_sailor_uniform",
     "description": "下北泽咖啡馆的靠窗座位上，草莓芭菲放在木桌上。穿水手服的喜多右手举着手机自拍，左手在脸旁比出V字，俏皮地眨眼。黄昏阳光透过木质百叶窗洒在红发上。",
-    "action": "坐在咖啡桌前右手举手机自拍、左手在脸旁比V字，芭菲放在桌上",
-    "location": "下北泽复古风格甜品咖啡馆",
+    "action": "坐于靠窗复古木桌前，右手轻举手机角度倾斜记录桌边草莓芭菲，左手在颊边俏皮轻点比心微笑",
+    "location": "暖光洒落的下北泽复古风格甜品咖啡馆",
     "timeOfDay": "傍晚",
     "mood": "甜美活泼",
     "lighting": "百叶窗透入的金色黄昏夕阳与室内柔光",
-    "camera": "playful high-angle tilted smartphone-selfie three-quarter perspective across sunset cafe table and strawberry parfait, cowboy shot",
+    "camera": "wide cheerful cafe table framing capturing the sunlit window, vintage booth, and tall parfait",
     "promptTokens": [
-      "sitting at table",
-      "peace sign",
-      "holding smartphone",
-      "parfait",
-      "cafe",
-      "sunset light",
-      "cowboy shot",
-      "wink",
-      "blinds shadows",
+      "retro cafe",
+      "afternoon sunlight",
+      "marble-top table",
+      "cushioned booth",
+      "seated pose",
+      "smartphone raised",
+      "cheerful gesture",
       "strawberry parfait",
-      "from above",
-      "high angle",
-      "dutch angle",
-      "three-quarter view",
-      "depth of field"
+      "bright smile",
+      "off-camera gaze",
+      "whipped cream",
+      "patterned window glass",
+      "brass pendant lamp",
+      "framed posters",
+      "chalkboard menu",
+      "wide cozy framing",
+      "golden dusk",
+      "warm vintage palette",
+      "soft window bokeh",
+      "shallow depth of field",
+      "photo background",
+      "natural lighting",
+      "detailed dessert",
+      "upbeat energy",
+      "after-school joy",
+      "lived-in clutter",
+      "sweet mood"
     ],
     "sceneTags": [
       "cafe",
@@ -51,12 +63,47 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Shot from a playful high-angle, gently tilted selfie perspective beside the sunset-striped cafe window, Kita holds her smartphone in her right hand and flashes a peace sign beside her winking cheek next to a tall strawberry parfait.",
+    "promptProse": "Inside a cozy retro café in late afternoon, warm honey-colored sunlight filters through vintage patterned window glass onto dark checkered tiles. She sits brightly perched across a cushioned wooden booth beside a small marble-top table, holding a pastel smartphone lifted diagonally to snap a candid angle. Her free hand frames her cheerful cheek playfully while her radiant eyes look happily toward the tall layered strawberry parfait gleaming right beside her elbow. Framed vinyl records, brass hanging lamps, and chalkboard drink menus crowd the warmly cluttered café interior behind her. Golden dusk rays highlight whipped cream swirls and condensation pearls for sweet after-school delight.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Shot from a playful high-angle tilted selfie three-quarter view across the sunset cafe table, Kita holds her phone in one hand and flashes a winking peace sign by her cheek beside a tall strawberry parfait."
+    "animaCaption": "Warm late-afternoon rays glow through patterned glass inside a charming retro neighborhood café. She sits eagerly at a small marble table, raising her smartphone slightly upward while flashing a cheerful gesture beside her bright cheek. Looking delightedly toward the tall layered strawberry parfait sparkling nearby, she beams with upbeat after-school energy. Vintage framed posters, warm brass pendant lights, and cozy booth seating enrich the lived-in backdrop. Rich honey tones, crisp dessert highlights, and soft window bokeh craft an inviting everyday charm.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall layered strawberry parfait with whipped cream on table",
+        "bbox": [
+          0.54,
+          0.56,
+          0.88,
+          0.74
+        ]
+      },
+      {
+        "caption": "vintage brass pendant lamp above framed café wall",
+        "bbox": [
+          0.02,
+          0.06,
+          0.36,
+          0.34
+        ]
+      },
+      {
+        "caption": "warm sunlit patterned café window behind booth",
+        "bbox": [
+          0.08,
+          0.68,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

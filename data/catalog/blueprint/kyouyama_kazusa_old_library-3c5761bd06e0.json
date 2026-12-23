@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_old_library",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 856,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "抱书差点绊倒扶住书架",
+    "action": "微弯着身子单手紧扶高大的木质书架边缘稳住重心，另一臂稳稳抱住几本险些滑落的旧书，轻蹙眉心低头检查书册",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly low tilted full-body aisle angle catching clerestory sunbeams, dutch angle, depth of field",
+    "camera": "narrow atmospheric aisle framing down towering antique bookshelves with warm amber reading lamps in depth",
     "category": "甜点日常",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -20,32 +20,43 @@
     "id": "kyouyama_kazusa_old_library",
     "kreaStyleHint": "",
     "lighting": "天窗斜光与尘埃",
-    "location": "崔尼蒂旧古书馆",
+    "location": "书卷林立、光线柔和的旧古书馆深处走廊",
     "mood": "冒失可爱",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "trinity_uniform",
-    "promptProse": "Caught from a slightly low, gently tilted full-body angle down the narrow library aisle, she traps thick recipe books against her chest and catches the shelf with one unsteady foot lifted as slanted clerestory sunbeams light up dancing dust motes.",
+    "promptProse": "She leans quickly into the sturdy frame of a towering antique bookshelf inside the quiet narrow aisle of an old archive library. One hand braces firmly against the carved dark wood shelf to catch her balance while her opposite arm clutches a teetering bundle of thick leather-bound volumes. With slightly furrowed brows and faint startled relief, she glances downward at the books to make sure none have slipped loose. Soaring floor-to-ceiling shelves, rolling wooden library ladders, dusty arched windows, and brass aisle sconces frame the hushed corridor. Soft amber lamplight mingles with cool afternoon shadows, highlighting swirling dust and worn gold lettering on aged spines.",
     "promptTokens": [
-      "recipe books",
-      "stumbling",
-      "bookshelf",
-      "library",
-      "full body",
-      "books against chest",
-      "hand on shelf",
-      "foot up",
-      "skylight",
-      "sunbeam",
-      "god rays",
-      "window light",
-      "from below",
-      "slightly low angle",
-      "dutch angle",
-      "depth of field"
+      "1girl",
+      "solo",
+      "leaning on bookshelf",
+      "bracing hand",
+      "hugging books",
+      "flustered expression",
+      "looking down",
+      "caught balance",
+      "afternoon",
+      "old library",
+      "antique bookshelves",
+      "narrow aisle",
+      "leather-bound books",
+      "wooden ladder",
+      "brass wall lamp",
+      "arched window",
+      "dust motes",
+      "warm amber glow",
+      "deep wood shadows",
+      "gold book spines",
+      "cozy solitude",
+      "atmospheric haze",
+      "narrow framing",
+      "depth of field",
+      "scholarly mood",
+      "rich textures",
+      "warm palette"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",
@@ -59,7 +70,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "下午",
-    "title": "杏山和纱 · 古书馆的秘密角落",
-    "animaCaption": "Caught from a slightly low tilted full-body angle between towering archive shelves, one arm traps her recipe books as her free palm catches the shelf beneath dusty golden sunbeams."
+    "title": "杏山和纱 · 古书馆角落的惊险一扶",
+    "animaCaption": "Inside a narrow aisle of an old archive library, she steadies herself with one hand firmly braced against a tall dark bookshelf. Her other arm hugs a heavy stack of leather-bound books safely close after nearly stumbling over the wooden step. She looks down with a relieved, slightly flustered expression as she checks the tilted volumes. Rolling wooden ladders, stacked tomes, and warm brass wall lamps line the quiet towering corridor. Golden afternoon haze drifts between the shelves and softens the deep wood-toned shadows.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall dark antique wooden bookshelf",
+        "bbox": [
+          0.02,
+          0.02,
+          0.96,
+          0.36
+        ]
+      },
+      {
+        "caption": "stack of thick leather-bound books in arm",
+        "bbox": [
+          0.4,
+          0.4,
+          0.62,
+          0.6
+        ]
+      },
+      {
+        "caption": "rolling wooden library ladder and aisle lamp",
+        "bbox": [
+          0.08,
+          0.7,
+          0.9,
+          0.96
+        ]
+      }
+    ]
   }
 }

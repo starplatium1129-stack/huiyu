@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_butler_desk_undressed",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1842,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yamada_ryo_r18_butler_desk_undressed",
     "characterId": "yamada_ryo",
-    "title": "山田凉 · 文化祭后的执事台前放纵",
+    "title": "山田凉 · 文化祭后的夕阳讲台",
     "category": "私密情欲",
     "outfitId": "cultural_festival_butler",
     "adult": true,
@@ -16,31 +16,39 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "文化祭闭门后黄昏的讲台上，黑白执事西装外套被随意扔在一旁，修身白衬衫扣子完全解开，露出冷白纤瘦的胸膛与粉嫩乳头。黑色西裤褪至大腿根，凉散漫地倚在讲桌边缘分腿而坐，琥珀色眼眸带着微醺的挑逗——「执事的服务还没结束哦……现在才是VIP特别专场。」",
-    "action": "坐在讲桌边缘，衬衫敞开露出胸部，西裤半褪，双腿大张神情挑逗",
-    "location": "秀华高中黄昏封闭教室讲台",
+    "action": "慵懒坐在木质讲桌边缘轻晃小腿，单手撑在桌面托腮望向窗外晚霞，神态淡定随性",
+    "location": "黄昏无人的秀华高中封闭教室木质讲台前",
     "timeOfDay": "黄昏",
     "mood": "不羁诱惑",
     "lighting": "斜照在讲台上的金红落日余晖",
-    "camera": "low dutch angle looking up at classroom podium, three-quarter cowboy shot",
+    "camera": "Low diagonal classroom perspective looking up across empty rows of wooden desks toward the amber-lit podium.",
     "promptTokens": [
-      "adult",
-      "butler suit",
-      "open shirt",
-      "bare breasts",
-      "pink nipples",
-      "pants pulled down",
-      "sitting on desk",
-      "spread legs",
-      "blush",
-      "mole under eye",
-      "sunset",
-      "cowboy shot",
-      "smirk",
-      "from below",
-      "low angle",
-      "dutch angle",
-      "three-quarter view",
-      "depth of field"
+      "1girl",
+      "solo",
+      "perched",
+      "wooden lectern",
+      "desk edge",
+      "leaning hand",
+      "aloof expression",
+      "looking at window",
+      "empty classroom",
+      "green chalkboard",
+      "chalk dust",
+      "vacant desks",
+      "tall windows",
+      "sunset clouds",
+      "amber beams",
+      "long shadows",
+      "dust motes",
+      "dusk",
+      "indoor",
+      "nostalgic mood",
+      "post festival",
+      "orange palette",
+      "geometric lines",
+      "quiet atmosphere",
+      "cool poise",
+      "photo background"
     ],
     "sceneTags": [
       "empty_classroom",
@@ -59,12 +67,47 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Shot from a bold low dutch angle looking up toward the wooden classroom podium in red sunset light, she lounges with her butler shirt unbuttoned over bare breasts and trousers pulled down her thighs, gazing down with a lazy, teasing smirk.",
+    "promptProse": "She perches casually along the front edge of a tall wooden lectern inside an empty high school classroom bathed in rich amber dusk after a busy festival. One hand leans flat beside chalk dust and forgotten flyers while her other arm rests lazily across her knee as she gazes coolly out toward the glowing sunset windows. Long crimson shadows stretch across neat rows of vacant wooden desks and across the wide green chalkboard flecked with faded chalk sketches. Tiny golden motes float lazily through thick orange beams pouring across the floor tiles. Effortless detachment and wistful post-festival stillness color the quiet room.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Shot from a bold low tilted three-quarter angle below the classroom podium, she lounges with her butler shirt unbuttoned and trousers resting at her thighs."
+    "animaCaption": "Inside an empty school classroom glowing with deep orange sunset, she sits effortlessly perched atop the edge of the front wooden lectern. Leaning one palm gently beside scattered festival flyers and chalk dust, she turns her calm aloof gaze toward bright amber clouds outside the row of tall windows. Long dramatic shadows slice past quiet wooden desks toward a green chalkboard marked with faint scribbled drawings. Warm golden atmosphere fills the silent room with lingering nostalgia and quiet cool poise. Cinematic dusk palette, clean geometric desk lines, serene detached mood, crisp natural light.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall wooden classroom lectern dusted with chalk and flyers",
+        "bbox": [
+          0.58,
+          0.24,
+          0.96,
+          0.72
+        ]
+      },
+      {
+        "caption": "wide green chalkboard covered in faint festival doodles",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.7
+        ]
+      },
+      {
+        "caption": "row of tall windows pouring rich amber sunset light",
+        "bbox": [
+          0.06,
+          0.74,
+          0.66,
+          0.98
+        ]
+      }
+    ]
   }
 }

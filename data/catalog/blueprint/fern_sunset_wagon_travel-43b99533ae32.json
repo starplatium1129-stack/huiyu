@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "fern_sunset_wagon_travel",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 119,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "fern_sunset_wagon_travel",
     "characterId": "fern_frieren",
-    "title": "菲伦 · 落日马车·旅途书卷与知性侧颜",
-    "description": "黄昏行进的木轮马车车厢内，夕阳余晖将菲伦深紫色的长发与知性的侧颜镀上一层温暖的光泽。她膝上摊着厚厚的魔法书，微微侧过头望向你——「在颠簸的车上看书容易头晕，请您也稍微休息一下吧。茶壶里刚煮好了温热的花草茶。」",
+    "title": "菲伦 · 落日马车里的旅途书卷",
+    "description": "落日余晖洒进缓缓前行的旅行马车厢内，她安坐在木长凳上膝间摊开魔法书，翻页时安静抬眸望向窗外橘红原野。",
     "outfitId": "journey_robe",
     "sceneTags": [
       "wagon_interior",
@@ -24,34 +24,84 @@
       "sunset_light",
       "medium_shot"
     ],
-    "promptProse": "She pauses mid-page to look toward the companion opposite her, steadying the spellbook on her knees; sunset entering the wagon warms her profile, with the staff and teapot secured beside her.",
+    "promptProse": "She sits steadily along the cushioned timber bench of a swaying covered travel wagon, resting one fingertip on the turned page of a thick spellbook while her calm gaze drifts past the rolled canvas flap toward golden grasslands. Her wooden magic staff rests lashed upright beside a worn leather travel satchel and a corked tin water canteen. Road dust swirls through golden window beams, a braided bookmark cord trails over the binding, and dried grass wisps stick near floorboard cracks. Curved arched wagon ribs and strapped supply crates fill the left interior, while the open rear archway on the right glows with sunset plains framed by rolling hills beneath crimson clouds. Rich amber dusk light cuts across cool interior shadows as grass bends in travel motion, captured from a candid low oblique angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "book",
-      "staff",
-      "teapot",
-      "wagon",
-      "sunset",
-      "medium shot",
-      "holding book",
-      "looking to companion",
-      "sunset light"
+      "sitting in travel wagon",
+      "off-camera gaze",
+      "looking at sunset plains",
+      "thick open spellbook",
+      "braided bookmark cord",
+      "wooden magic staff",
+      "worn leather satchel",
+      "corked tin canteen",
+      "covered wooden wagon",
+      "curved timber ribs",
+      "strapped supply crates",
+      "rolled canvas flap",
+      "floating road dust",
+      "golden sunset grasslands",
+      "distant rolling hills",
+      "crimson evening clouds",
+      "amber dusk sunlight",
+      "cool interior shadows",
+      "quiet journey mood",
+      "nostalgic fantasy travel",
+      "subtle travel motion",
+      "low oblique angle",
+      "candid wagon framing",
+      "shallow depth of field",
+      "cinematic sunset glow",
+      "weathered wood texture"
     ],
     "negativeTokens": [],
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "落日下的旅行马车",
-    "action": "车厢内坐着将魔法书摊在膝上，翻页时停下来望向同行者，法杖固定在座位旁",
+    "location": "落日余晖中行驶的木质旅行马车厢内",
+    "action": "坐在旅行马车车厢长凳上，膝间摊开古老魔法书，指尖轻捏书页，侧眸安静望向窗外落日草原。",
     "timeOfDay": "sunset",
-    "lighting": "golden_hour",
-    "camera": "medium_portrait",
-    "mood": "怅惘追忆",
-    "recommendedSize": "1152x1536",
+    "lighting": "低沉浓烈的琥珀夕阳穿过敞开的马车帘窗，在木板与纸页间铺满温暖金红",
+    "camera": "斜侧微低构图，借前景固定在车壁的法杖与帘布框出旅途层次",
+    "mood": "旅途宁静、悠远怀旧、沉稳知性",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The spellbook rests on her knees; the staff and teapot stay secured beside her."
+    "animaCaption": "She sits steadily inside a swaying travel wagon, pausing on an open spellbook page while gazing out toward golden sunset plains. Her slender wooden staff is lashed beside a worn leather satchel and a corked tin canteen along the side wall. Road dust sparkles inside warm sunbeams, a braided bookmark hangs over leather edges, and dry grass bits dot floorboards. Curved wooden ribs and supply crates shadow left while the open rear frames glowing crimson dusk grasslands right. Warm amber sunlight cuts sharply across deep wagon shade as dust drifts softly, shot from a candid low angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender wooden magic staff lashed upright beside a leather travel satchel",
+        "bbox": [
+          0.14,
+          0.06,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "open thick leather spellbook resting quietly on the bench side",
+        "bbox": [
+          0.56,
+          0.36,
+          0.82,
+          0.62
+        ]
+      },
+      {
+        "caption": "open wagon rear framing sweeping sunset grasslands and crimson clouds",
+        "bbox": [
+          0.1,
+          0.66,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

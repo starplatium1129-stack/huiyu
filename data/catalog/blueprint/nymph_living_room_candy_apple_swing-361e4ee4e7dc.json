@@ -1,62 +1,94 @@
 {
   "kind": "blueprint",
   "id": "nymph_living_room_candy_apple_swing",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2268,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "nymph_living_room_candy_apple_swing",
     "characterId": "nymph",
     "outfitId": "junior_high_navy_sailor_suit",
-    "title": "妮姆芙 · 客厅沙发的苹果糖晃脚依偎",
+    "title": "妮姆芙 · 客厅沙发的苹果糖晃脚",
     "category": "现代日常",
     "description": "午后明媚的日式客厅沙发上，穿着水手服的妮姆芙双手捧着一颗晶莹红润的苹果糖小口舔着。双脚一晃一晃，小脑袋轻轻靠在你的手臂上，透明的双翼微微舒展，满溢着被宠溺的幸福。",
-    "recommendedSize": "832x1216",
-    "location": "sunny Japanese suburban living room with tatami mats",
-    "action": "双手捧着一颗晶莹红润的苹果糖小口舔着，双脚一晃一晃，小脑袋轻轻靠在你的手臂上",
+    "recommendedSize": "1536x960",
+    "location": "洒满阳光的日式客厅沙发",
+    "action": "坐在低矮沙发边晃动双脚，双手捧着晶莹红润的苹果糖小口品尝，眼神愉悦望向窗外晴空",
     "timeOfDay": "afternoon",
     "lighting": "warm peaceful afternoon sunshine flooding through glass doors",
-    "camera": "warm eye-level medium shot across sunlit living-room sofa framing candy apple and swinging legs",
+    "camera": "warm cheerful three-quarter framing across the sunlit tatami-adjacent lounge, crisp sky light reflecting off glossy sugar glaze，宽画幅",
     "mood": "温存与治愈",
-    "promptProse": "Framed in a cozy eye-level medium shot on a sunlit suburban living-room sofa beside glass doors, Nymph sits happily swinging her legs while cradling a glossy red candy apple in both hands to take a small lick, her translucent wings fluttering lightly with a warm, pampered blush. Peaceful afternoon sunlight floods across the sofa and tatami floor.",
+    "promptProse": "Bright afternoon sunshine pours effortlessly across a welcoming Japanese suburban living room accented with pale woven tatami flooring and sliding garden glass. Seated joyfully perched along the cushioned edge of a cozy fabric sofa with feet swinging lightly above the mat edge, she holds a gleaming ruby-red candy apple on a wooden stick tightly between both hands. Her happy gaze drifts contentedly toward bright green garden hedges swaying softly outside the veranda rather than looking at the lens. A crisp paper napkin, a squat glass of iced barley tea, and a woven straw tray rest undisturbed along the sunny low table. Crisp sugar-glaze highlights twinkle cleanly in the afternoon warmth, radiating effortless sweet domestic cheer.",
     "promptTokens": [
-      "sunny japanese living room",
-      "tatami",
-      "glass sliding doors",
-      "sofa",
-      "sitting on sofa",
-      "swinging legs",
-      "holding candy apple",
-      "both hands",
-      "licking red candy apple",
-      "translucent wings fluttering",
-      "soft blush",
-      "happy pampered smile",
-      "afternoon",
-      "warm afternoon sunlight",
-      "cozy indoor glow",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "japanese living room",
+      "woven tatami flooring",
+      "sliding garden door",
+      "fabric sofa edge",
+      "perched swinging feet",
+      "glossy red candy apple",
+      "wooden skewer stick",
+      "delighted happy smile",
+      "off-camera gaze",
+      "bright afternoon sun",
+      "green garden hedges",
+      "low cedar table",
+      "iced barley tea",
+      "woven straw tray",
+      "crisp glaze glint",
+      "airy clean interior",
+      "three-quarter framing",
+      "warm natural shadows",
+      "cheerful slice of life",
+      "soft bounce light",
+      "shallow depth of field",
+      "sweet cozy mood",
+      "suburban home",
+      "anime illustration",
+      "crisp linework",
+      "vibrant warm palette",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a warm eye-level medium shot on a sunlit living-room sofa, she sits swinging her legs while holding a glossy red candy apple in both hands with fluttering translucent wings and a happy blush.",
+    "animaCaption": "She sits cheerfully on the edge of a soft sunlit sofa inside a bright airy Japanese living room. Both hands cradle a glossy bright-red candied apple on a slender wooden stick as she takes a tiny delighted taste. Soft eyes curve pleasantly sideways toward lush green hedges shimmering gently outside the sliding glass garden doors. Woven tatami mats, a low cedar coffee table, and a frosty glass of barley tea anchor the sunny foreground neatly. Crisp natural afternoon light pours brightly across clean wood frames, wrapping the sweet pause in cheerful calm.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "living_room",
-      "sofa",
-      "sitting",
-      "candy_apple",
-      "swinging_legs",
-      "translucent_wings",
-      "soft_blush",
-      "happy_smile",
-      "afternoon_sunlight",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "red candy apple",
+        "bbox": [
+          0.36,
+          0.42,
+          0.56,
+          0.56
+        ]
+      },
+      {
+        "caption": "iced barley tea",
+        "bbox": [
+          0.56,
+          0.72,
+          0.76,
+          0.84
+        ]
+      },
+      {
+        "caption": "sliding garden door",
+        "bbox": [
+          0.06,
+          0.04,
+          0.74,
+          0.32
+        ]
+      }
     ]
   }
 }

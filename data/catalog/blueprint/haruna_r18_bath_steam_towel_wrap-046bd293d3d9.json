@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "haruna_r18_bath_steam_towel_wrap",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1768,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "haruna_r18_bath_steam_towel_wrap",
-    "title": "西连寺春菜 · 雾气浴室的毛巾轻挽",
+    "title": "西连寺春菜 · 雾气沐浴后的静谧微歇",
     "characterId": "sairenji_haruna",
     "outfitId": "bath_towel",
     "adult": true,
     "category": "水汽氤氲",
-    "action": "坐在木质更衣长凳上，一手拢住身上的纯白大毛巾，另一手用干毛巾擦拭微湿短发",
-    "camera": "medium shot, eye-level, soft misty atmosphere",
+    "action": "安静坐在温暖水汽氤氲的木质长凳上，轻闭双眸享受沐浴后的柔和热气",
+    "camera": "soft high-angle wide framing across the damp cedar bench, thick luminous steam softening the frosted glass bath door behind",
     "lighting": "透过磨砂玻璃的暖黄壁灯在腾起的水雾中漫射",
-    "location": "沐浴后暖雾缭绕的日式浴室更衣间木质长凳",
+    "location": "沐浴后暖雾缭绕的日式更衣间木质长凳",
     "mood": "温存羞涩",
     "timeOfDay": "夜晚",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bathroom",
       "wooden_bench",
@@ -34,29 +34,77 @@
     ],
     "description": "刚沐浴完的更衣间里暖汽氤氲。春菜坐在光滑的杉木长凳上，身上紧紧裹着洁白的纯棉大毛巾。她一手稳稳拢住胸前的毛巾折口，一手拿着小干毛巾细细擦拭微湿的发梢，水汽模糊了四周镜面，双颊因热气泛起动人的红晕。",
     "promptTokens": [
-      "bathroom",
-      "wooden bench",
-      "steam",
-      "towel wrap",
-      "white towel",
-      "drying hair",
-      "wet hair",
-      "bare shoulders",
-      "short hair",
-      "two hair clips",
-      "soft blush",
-      "misty lighting",
-      "warm glow",
-      "sitting",
-      "holding towel",
-      "frosted glass",
-      "diffused light"
+      "japanese bathhouse",
+      "evening",
+      "seated on bench",
+      "hinoki wooden bench",
+      "warm steam",
+      "rising mist",
+      "frosted glass door",
+      "wooden lattice",
+      "amber globe lamp",
+      "bamboo basket",
+      "wooden bath pail",
+      "slatted floor",
+      "water droplets",
+      "rosy cheeks",
+      "relaxed posture",
+      "downward gaze",
+      "serene expression",
+      "hushed warmth",
+      "soft diffusion",
+      "high-angle",
+      "wide shot",
+      "misty atmosphere",
+      "muted wood tones",
+      "glowing vapor",
+      "quiet retreat",
+      "intimate calm",
+      "natural textures",
+      "peaceful mood",
+      "photo background",
+      "anime illustration"
     ],
-    "promptProse": "Seated on a polished cedar bench in the steamy dressing room, Haruna steadies the folded white bath towel around her chest with one hand while drying her damp purple bangs with a small hand towel. Warm diffused light through frosted glass creates a soft glow in the rising steam.",
+    "promptProse": "Inside a tranquil Japanese bath changing room thick with lingering warm steam, she sits quietly on a smooth weathered hinoki wooden bench. Her posture relaxes gently forward with hands folded peacefully near her side, savoring the comforting warmth after a long evening soak. A soft rosy warmth tints her cheeks as her gaze drops shyly downward toward fine droplets pooling along the slatted cedar floor. Diffused amber light from a frosted wall globe glows softly through curling mist rising past the sliding wooden lattice door. A neatly woven bamboo basket, small wooden bucket, and ceramic flask rest calmly beside her, completing the hushed restorative retreat.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand secures the large towel while the small towel dries her bangs.",
-    "sampleRating": "R15"
+    "animaCaption": "She rests seated on a smooth cypress bench inside a misty Japanese bath anteroom bathed in soft amber evening light. With relaxed shoulders and a gentle flushed smile, she tilts her head slightly downward while enjoying the soothing steam drifting around her. Thick luminous vapor blurs the frosted glass sliding door and warm wooden lattice wall softly into the background. A woven bamboo basket and traditional wooden bath pail sit tidy on the slatted plank floor next to the bench. The tranquil post-bath sanctuary feels deeply serene, warm, and softly intimate.",
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bench",
+        "bbox": [
+          0.56,
+          0.14,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "bamboo basket",
+        "bbox": [
+          0.62,
+          0.72,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "frosted glass door",
+        "bbox": [
+          0.06,
+          0.06,
+          0.52,
+          0.54
+        ]
+      }
+    ]
   }
 }

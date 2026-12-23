@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "chitanda_nsfw_curiosity_runaway_solo",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1494,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "chitanda_nsfw_curiosity_runaway_solo",
-    "title": "千反田爱瑠 · 藏书楼深夜的好奇心失控",
+    "title": "千反田爱瑠 · 藏书楼深夜的星图沉思",
     "category": "私密自持",
     "characterId": "chitanda_eru",
     "description": "私人工作室的静谧深夜。被好奇心驱使的爱瑠反锁了门，只穿着解开衣襟的水手服长裙，独自躺在拼起的书桌上。手指在腿间探索出湿润的水声，紫瞳彻底失去焦点——「平时被奉太郎注视着的地方……只要碰一下就会颤抖……这就是所谓的……恋爱心理吗？」",
-    "location": "神山毕业后地学私人工作室·熄灯后",
-    "action": "仰卧拼合课桌制服裙掀起自抚，另一手停在发间，双腿大开失神高潮",
+    "location": "熄灯后的私人地学与古籍工作室长桌前",
+    "action": "趴伏在拼合木桌边缘轻托下巴，手指轻点泛黄星图与笔记页，望向窗外静夜微露憧憬",
     "timeOfDay": "深夜",
     "lighting": "窗外冷色月光与书桌暖台灯交错，桌沿下保留柔和阴影",
-    "camera": "cowboy shot, first-person view from above",
+    "camera": "Quiet side-angle interior frame across the wide cluttered wooden table, soft moonlight washing across open maps.，宽画幅",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "indoors",
@@ -25,34 +25,38 @@
       "warm_lighting",
       "cowboy_shot"
     ],
-    "promptProse": "She lies across two joined desks with one hand between her thighs and the other in her hair, which falls over the edge beneath the studio windows. Cool moonlight meets a warm desk lamp, leaving soft shadows below the desk edges.",
+    "promptProse": "She rests thoughtfully with both elbows on a wide wooden study table inside a hushed private archive room after the overhead lights have been dimmed. One hand gently cradles her cheek while the fingertips of her other hand trace ink markings across an unfolded celestial chart bathed in cool moonlight. Her dark violet gaze drifts up past the brass desk lamp toward the tall mullioned window, sparkling with quiet, endless curiosity. Stacked leather-bound books, rolled parchment scrolls, and a glass paperweight cast soft intersecting shadows over the worn tabletop. The tranquil midnight library feels hushed, scholarly, and faintly magical beneath silver beams.",
     "nsfwProse": "",
     "promptTokens": [
-      "cowboy shot",
-      "indoors",
-      "bedroom",
-      "night",
-      "moonlight",
-      "warm lighting",
-      "private studio",
-      "desks",
-      "sailor uniform",
-      "white blouse",
-      "navy pleated skirt",
-      "open clothes",
-      "topless",
-      "skirt lift",
-      "crotchless panties",
-      "lying",
-      "on back",
-      "masturbation",
-      "hand in hair",
-      "spread legs",
-      "desk lamp",
-      "from above"
+      "1girl",
+      "solo",
+      "leaning",
+      "wooden desk",
+      "chin on hand",
+      "star chart",
+      "open map",
+      "curious expression",
+      "looking at window",
+      "archive room",
+      "bookshelves",
+      "stacked books",
+      "parchment scrolls",
+      "brass desk lamp",
+      "mullioned window",
+      "silver moonlight",
+      "midnight",
+      "indoor",
+      "glass paperweight",
+      "quiet atmosphere",
+      "scholarly mood",
+      "cool blue palette",
+      "soft shadows",
+      "shallow focus",
+      "tabletop details",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -63,6 +67,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Lying on her back with her legs parted, her hair falls over the joined desk edges beneath the studio windows."
+    "animaCaption": "In a darkened private study room filled with tall bookshelves, she leans forward resting her chin softly on one palm beside an unrolled star chart. Her fingertips linger thoughtfully on delicate printed constellations as her expressive eyes lift toward the moonlit window panes. Pale silver rays mix with the faint warm edge of a switched-off brass lamp, illuminating stacked volumes and scattered pencils. Rich shadows cling to towering wooden shelves packed with quiet archival volumes along the walls. Reflective nocturnal atmosphere, serene scholarly tone, cool silver and warm wood contrast, crisp tabletop textures.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide unfolded celestial star chart spread across the desk",
+        "bbox": [
+          0.62,
+          0.14,
+          0.96,
+          0.84
+        ]
+      },
+      {
+        "caption": "tall wooden bookshelves packed with archival volumes",
+        "bbox": [
+          0.02,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "brass desk lamp beside stacked leather-bound books",
+        "bbox": [
+          0.26,
+          0.7,
+          0.66,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cheshire_r18_couch_cowgirl_paw_straddle",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1099,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:21:23.951428600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "cheshire_r18_couch_cowgirl_paw_straddle",
-    "title": "柴郡 · 沙发戴爪跨坐骑乘与娇憨起伏",
+    "title": "柴郡 · 绒面沙发扶手上的娇憨依偎",
     "category": "深层欢愉",
     "characterId": "cheshire_azur",
     "outfitId": "white_lace_maid_bikini",
@@ -15,11 +15,11 @@
       "cowgirl"
     ],
     "description": "成年柴郡独自跨坐沙发扶手，白蕾丝女仆比基尼松开，一手抓靠背、一手在腿间自抚。",
-    "location": "私密休息室天鹅绒大沙发",
-    "action": "猫娘爪套扶着皮沙发靠背，毛茸茸猫尾摇晃，跨坐在扶手上娇喘低吟",
+    "location": "暮光柔和的私密休息室天鹅绒大沙发",
+    "action": "跪靠在天鹅绒沙发扶手上轻晃猫耳与蓬松长尾，指尖轻戳软垫偏头望向窗边暖光浅笑",
     "timeOfDay": "黄昏",
     "lighting": "遮光窗帘缝隙透入的一抹浓金落日余晖映照在雪肤与猫耳上",
-    "camera": "from below, cowboy shot",
+    "camera": "Playful angled lounge frame highlighting the plush velvet couch curves and warm amber sunset beams.",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -33,22 +33,37 @@
       "smile",
       "heavy_blush"
     ],
-    "promptProse": "Seen from a low angle inside a quiet velvet-furnished lounge, Cheshire sits astride the broad sofa arm with one gloved hand gripping the backrest for balance. A warm ribbon of late sunset falls across the plush cushions and her flushed expression.",
+    "promptProse": "She kneels playfully atop the broad cushioned armrest of a plush velvet sofa inside a quiet lounge bathed in late afternoon dusk. Leaning forward with both hands pressed gently into the soft dark upholstery, she sways her fluffy tail in airy contentment as she gazes sideways toward the sunlit window. Golden sunset beams slice diagonally across polished wood paneling, illuminating drifting dust motes and warm burgundy highlights on the tufted backrest. A small round side table holds a glass carafe and a vase of pale blossoms beside the couch. The cozy private parlor radiates affectionate feline charm, rich velvety textures, and glowing twilight stillness.",
     "promptTokens": [
-      "straddling",
-      "sofa",
-      "hand on sofa",
-      "lounge",
-      "curtains",
-      "sunset",
-      "window light",
-      "heavy blush",
-      "parted lips",
-      "from below",
-      "cowboy shot"
+      "1girl",
+      "solo",
+      "kneeling",
+      "velvet sofa",
+      "sofa armrest",
+      "fluffy tail",
+      "playful smile",
+      "looking at window",
+      "private lounge",
+      "tufted backrest",
+      "wood paneling",
+      "sunset rays",
+      "dust motes",
+      "side table",
+      "glass carafe",
+      "flower vase",
+      "dusk",
+      "indoor",
+      "warm amber light",
+      "burgundy palette",
+      "rim lighting",
+      "soft shadows",
+      "cozy parlor",
+      "plush texture",
+      "shallow depth of field",
+      "affectionate mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -64,7 +79,42 @@
       "masturbation"
     ],
     "nsfwProse": "Her white lace-trimmed maid bikini is loosened off her bare breasts and pulled aside at the hip, while her other white-gloved hand works between her parted thighs.",
-    "animaCaption": "Straddling the velvet lounge sofa armrest in sunset light through parted curtains, she grips the backrest with one white-gloved hand while slipping the other past her shifted white lace bikini between her thighs, her chest bare and cheeks deeply flushed.",
-    "compositionIntent": "single"
+    "animaCaption": "Inside a warm velvet-furnished parlor at sunset, she perches playfully on the cushioned seat of a deep tufted sofa. Her fingers sink gently into the soft armrest while her fluffy tail curls upward in happy motion against the warm backlight. She tilts her head toward the golden window rays with a bright, affectionate smile catching amber reflections. A low side table with a glass pitcher and modest flower vase sits softly blurred in the quiet corner. Plush textures, rich dusk palette, warm rim lighting, intimate playful mood, clean diagonal framing.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep tufted velvet sofa spanning the warm parlor",
+        "bbox": [
+          0.42,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall sunlit window streaming amber sunset beams",
+        "bbox": [
+          0.06,
+          0.72,
+          0.56,
+          0.98
+        ]
+      },
+      {
+        "caption": "small round side table with glass carafe and flowers",
+        "bbox": [
+          0.56,
+          0.04,
+          0.92,
+          0.24
+        ]
+      }
+    ]
   }
 }

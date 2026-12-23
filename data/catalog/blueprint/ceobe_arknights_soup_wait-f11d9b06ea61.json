@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_soup_wait",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3064,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ceobe_arknights_soup_wait",
     "characterId": "ceobe_arknights",
@@ -12,11 +12,11 @@
     "title": "刻俄柏 · 等汤放凉",
     "category": "泰拉日常",
     "description": "汤还在冒热气，她把碗放回桌上，学着朋友的样子耐心等一会儿。",
-    "location": "食堂",
-    "action": "双手捧着汤碗",
+    "location": "晚间食堂长桌",
+    "action": "坐在长桌前双手捧起热腾腾的陶土汤碗轻轻吹气，睁大双眼期待地盯住袅袅白雾",
     "timeOfDay": "傍晚",
     "lighting": "食堂暖光",
-    "camera": "中景，汤碗与餐桌同框",
+    "camera": "warm close three-quarter framing across the wooden canteen bench, soft overhead bulbs catching curling backlit steam",
     "mood": "期待",
     "sceneTags": [
       "sitting",
@@ -25,28 +25,79 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Resting her chin on folded arms atop a sturdy cafeteria table, Ceobe watches a steaming ceramic bowl of hearty meat and vegetable soup with patient, longing eyes. Gentle steam rises in curling tendrils under the warm cafeteria pendant lights, while rows of tidy wooden dining benches and bread baskets in the background frame her adorable, expectant wait.",
-    "animaCaption": "Resting her chin on folded arms atop a wooden cafeteria table, she watches a steaming ceramic bowl of soup with patient, longing eyes. Warm pendant lights illuminate the curling tendrils of steam rising before her.",
+    "promptProse": "Warm kitchen smells and cheerful hum fill a bustling timber-beamed mess hall during early evening dinner service. Seated upright on a stout wooden bench at a scrubbed long table, she braces a deep ceramic soup bowl steadily with both palms right near her chin. Her cheeks puff lightly as she blows delicate ribbons of cooling air across the golden broth, bright eyes locked eagerly on the rippling ripples and rising steam. A wooden spoon, a small wicker basket of bread rolls, and a tin mug rest close beside her elbow. Soft amber ceiling fixtures wash warm glow across distant serving counters and blurred background diners.",
+    "animaCaption": "She sits patiently on a wooden bench inside a cozy candle-warm canteen as evening settles outside. Both hands cradle a wide speckled ceramic bowl brimming with steaming golden stew just inches below her chin. Puffing her cheeks playfully, she blows softly across the shimmering surface while staring eagerly down at the drifting white steam. A carved wooden spoon, salt shaker, and crusty dinner roll sit neatly lined up across the scrubbed oak table. Warm hanging lanterns illuminate textured wood pillars and distant kitchen steam in inviting rustic comfort.",
     "promptTokens": [
-      "sitting",
-      "chin on arms",
-      "sturdy cafeteria table",
-      "soup bowl",
-      "steam",
-      "curling steam tendrils",
-      "patient longing expression",
-      "pendant lighting",
-      "cafeteria",
-      "warm cozy atmosphere",
-      "medium shot"
+      "rustic canteen hall",
+      "long oak table",
+      "wooden bench",
+      "seated upright",
+      "ceramic soup bowl",
+      "golden steaming broth",
+      "blowing steam",
+      "puffed cheeks",
+      "eager downward gaze",
+      "wooden spoon",
+      "dinner roll",
+      "tin mug",
+      "backlit white steam",
+      "hanging warm lanterns",
+      "timber pillars",
+      "serving counter blur",
+      "evening dinner",
+      "three-quarter framing",
+      "warm amber palette",
+      "cozy grit",
+      "tactile ceramics",
+      "shallow depth of field",
+      "cheerful appetite",
+      "rhodes island canteen",
+      "anime illustration",
+      "crisp linework",
+      "inviting warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic soup bowl",
+        "bbox": [
+          0.44,
+          0.38,
+          0.68,
+          0.62
+        ]
+      },
+      {
+        "caption": "wooden spoon",
+        "bbox": [
+          0.6,
+          0.64,
+          0.72,
+          0.82
+        ]
+      },
+      {
+        "caption": "dinner roll basket",
+        "bbox": [
+          0.56,
+          0.1,
+          0.8,
+          0.32
+        ]
+      }
+    ]
   }
 }

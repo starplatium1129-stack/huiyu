@@ -1,45 +1,95 @@
 {
   "kind": "blueprint",
   "id": "acheron_hair_comb",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2066,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "acheron_hair_comb",
     "title": "黄泉 · 梳理长发",
     "category": "私密时光",
     "outfitId": "soft_loungewear",
     "description": "旅途结束后，黄泉坐在镜前梳理长发。梳子停在发梢，她从镜中望向桌上的旅途照片。",
-    "location": "旅店梳妆台",
-    "action": "对镜梳理长发",
+    "location": "暖灯柔和的夜晚旅店梳妆台前",
+    "action": "坐于梳妆圆凳上微微侧身，执木梳轻柔顺理垂落长发，目光垂映在温润镜面之中",
     "timeOfDay": "夜晚",
     "lighting": "梳妆台暖灯",
-    "camera": "medium shot",
+    "camera": "wide moody night vanity shot capturing the illuminated mirror, wooden comb, and quiet bedroom depth",
     "mood": "沉思",
-    "promptProse": "Sitting before an antique mahogany dressing table illuminated by the warm, nostalgic glow of a fringe-shaded lamp, Acheron slowly draws an engraved tortoiseshell comb through her long flowing violet hair. Scattered across the vanity are travel photographs, a small vase of dried flowers, and her sheathed odachi resting quietly against the wall.",
+    "promptProse": "She sits gracefully on a cushioned vanity stool inside a quiet hotel bedroom lit softly by paired warm mirror sconces late at night. Holding a smooth carved wooden comb steadily in one hand, she draws it slowly through long sleek dark strands cascading across her shoulder. The softly lit vanity glass returns a calm downward reflection alongside a clear glass perfume bottle and a small porcelain dish. Deep indigo night shadows gather quietly across the unmade bed and sheer curtains receding gently behind her back. The intimate nocturnal scene lingers in calm solitary ritual, glossy reflection, and effortless elegance.",
     "promptTokens": [
-      "sitting",
-      "dressing table",
-      "mirror",
-      "combing hair",
-      "tortoiseshell comb",
-      "holding comb",
-      "travel photographs",
-      "sheathed sword",
-      "warm lighting",
-      "lamp",
-      "night",
-      "medium shot",
-      "three-quarter view"
+      "hotel vanity",
+      "night interior",
+      "padded stool",
+      "seated side pose",
+      "carved wooden comb",
+      "combing long hair",
+      "warm mirror sconces",
+      "vanity mirror reflection",
+      "glass perfume bottle",
+      "polished tabletop",
+      "deep indigo shadows",
+      "quiet bedroom depth",
+      "drawn curtains",
+      "downward gaze",
+      "solitary ritual",
+      "calm elegance",
+      "warm amber glow",
+      "wide moody framing",
+      "shallow depth of field",
+      "soft rim light",
+      "glossy reflection",
+      "nocturnal stillness",
+      "silky hair texture",
+      "peaceful atmosphere",
+      "muted luxury",
+      "intimate mood",
+      "balanced lighting",
+      "gentle warmth"
     ],
-    "animaCaption": "Her tortoiseshell comb pauses at the ends of her hair as she glances through the vanity mirror toward scattered travel photos. Warm lamplight softens the quiet night room around her.",
+    "animaCaption": "Seated gently on a padded stool before a softly glowing hotel vanity mirror at night, she combs patiently through long dark hair. A smooth wooden comb glides smoothly downward through silky strands illuminated by warm twin wall sconces. A small glass bottle and tidy tray rest quietly along the polished tabletop beneath the clear reflection. Deep shadows drape softly over the tranquil bedroom behind her calm side profile. The wide atmospheric shot captures quiet evening ritual, warm amber light, and serene solitary grace.",
     "characterId": "acheron",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "vanity mirror",
+        "bbox": [
+          0.08,
+          0.06,
+          0.72,
+          0.44
+        ]
+      },
+      {
+        "caption": "wooden comb",
+        "bbox": [
+          0.34,
+          0.44,
+          0.54,
+          0.6
+        ]
+      },
+      {
+        "caption": "glass perfume bottle",
+        "bbox": [
+          0.62,
+          0.14,
+          0.84,
+          0.3
+        ]
+      }
+    ]
   }
 }

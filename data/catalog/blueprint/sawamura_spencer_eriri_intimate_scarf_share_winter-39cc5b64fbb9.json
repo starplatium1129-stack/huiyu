@@ -1,49 +1,59 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_intimate_scarf_share_winter",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2035,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "gallery_beret",
     "id": "sawamura_spencer_eriri_intimate_scarf_share_winter",
-    "title": "英梨梨 · 冬日坡道上的一条长围巾",
+    "title": "英梨梨 · 冬日坡道木椅的暮雪微红",
     "category": "私密温存",
     "description": "大雪初停的坡道长椅旁，寒风呼啸。英梨梨冻得跺着小皮靴，却蛮横地把自己的红格纹羊毛长围巾用力绕了半圈套在少年的脖子上。两人被迫贴在咫尺之间的距离，金色的发丝拂过脸颊，英梨梨咬着小虎牙别过通红的小脸：「这……这只是因为你看起来太冷了而已！别想歪了！」",
-    "recommendedSize": "832x1216",
-    "location": "snow-covered suburban hill slope bench",
-    "action": "将红格长围巾分绕在对方脖子上，咬着虎牙别扭侧头",
+    "recommendedSize": "1536x960",
+    "location": "积雪覆盖的郊外坡道木长椅旁",
+    "action": "缩肩坐于雪白木长椅一端呵出白雾，脸颊微红别扭侧首望向橘红街灯",
     "timeOfDay": "dusk",
     "lighting": "soft winter twilight against pristine white snow",
-    "camera": "slightly low angle, three-quarter view, cowboy shot",
+    "camera": "crisp twilight three-quarter shot overlooking the snowy suburban hill slope",
     "mood": "傲娇与雪景",
-    "promptProse": "Captured from a warm slightly low three-quarter angle beside a snow-dusted hillside bench, Eriri Spencer Sawamura tugs the shared red plaid knitted scarf closer against the falling snow. Amber streetlamp glow highlights her crimson cheeks and tiny fang as she hides her affection behind a stubborn pout.",
+    "promptProse": "Seated lightly near one end of a snow-dusted wooden bench cresting a quiet suburban hill at dusk, she draws her shoulders softly inward against the chilly breeze. Tiny clouds of warm breath drift upward from her lips while a shy rosy blush colors her cheeks as she glances stubbornly sideways off-camera. Fresh powder snow blankets sloped garden roofs, iron fence pickets, and bare cherry twigs stretching down the twilight lane below. The first amber streetlamp flickers softly into life overhead, painting warm gold pools onto blue-tinted winter snowdrifts. Cool crisp air meets gentle evening glow for an endearing, nostalgic winter pause.",
     "promptTokens": [
       "1girl",
       "solo",
-      "twintails",
-      "fang",
-      "coat",
-      "scarf",
-      "shared scarf",
-      "plaid scarf",
-      "close proximity",
-      "snow",
-      "winter",
-      "bench",
-      "pout",
-      "heavy blush",
-      "tsundere",
-      "street light",
-      "warm lighting",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "seated on bench",
+      "cold breath",
+      "shy blush",
+      "off-camera gaze",
+      "averted face",
+      "winter dusk",
+      "snow-covered bench",
+      "suburban hill",
+      "powder snow",
+      "amber streetlamp",
+      "bare branches",
+      "iron fence",
+      "blue snow shadows",
+      "twilight sky",
+      "rooftops",
+      "crisp air",
+      "warm vs cool",
+      "quiet lane",
+      "three-quarter shot",
+      "shallow depth of field",
+      "nostalgic mood",
+      "endearing expression",
+      "winter palette",
+      "evening glow",
+      "outdoor scene",
+      "soft bokeh",
+      "peaceful twilight",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a cozy slightly low three-quarter angle on a snowy hillside bench beneath amber streetlights, Eriri shares her red plaid winter scarf with flushed cheeks and a defiant tsundere pout as snowflakes drift past.",
+    "animaCaption": "She sits sideways on a snow-rimmed wooden bench overlooking a quiet winter hill slope as dusk settles across the suburbs. Soft puffs of warm breath escape into crisp cold air while a faint blush warms her slightly averted profile. Her gaze angles stubbornly off-camera down the sloped street where glowing amber lamps reflect across pale blue snowbanks. Bare winter branches and dusted iron railings frame the tranquil neighborhood twilight softly behind her. This crisp three-quarter composition blends wintry blue stillness with charming shy warmth.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -58,6 +68,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "snow-dusted wooden bench along suburban hill crest",
+        "bbox": [
+          0.58,
+          0.04,
+          0.98,
+          0.88
+        ]
+      },
+      {
+        "caption": "warm glowing amber streetlamp against twilight sky",
+        "bbox": [
+          0.02,
+          0.72,
+          0.42,
+          0.94
+        ]
+      },
+      {
+        "caption": "bare winter branches framed over snowy neighborhood roofs",
+        "bbox": [
+          0.04,
+          0.02,
+          0.44,
+          0.34
+        ]
+      }
     ]
   }
 }

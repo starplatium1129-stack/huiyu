@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "artoria_autumn_park",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 143,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "artoria_autumn_park",
     "title": "阿尔托莉雅 · 银杏长椅边的热茶",
     "category": "现代日常",
     "characterId": "artoria_pendragon",
-    "description": "银杏树下的木长椅上，阿尔托莉雅穿藏蓝牛角扣呢大衣，象牙白围巾垂在胸前，绿蓝格纹中裙整齐铺在并拢的膝上。她双手捧着暖茶纸杯，低头闻茶香，杯口蒸汽在斜阳中显得很轻。椅端放着合拢的小食纸袋，近处木条与落叶清楚可见；石砖步道从椅背后绕过，低矮石栏将步道与更远的草坪分开。左后方夕照穿过黄叶，勾亮围巾和盘发上的蓝丝带，杯子与手指保持柔和亮面，长椅、鞋边和树下各有落影。",
-    "location": "秋日公园银杏树下长椅，后方弯曲步道越过低石栏通向草坪",
-    "action": "双膝并拢坐在长椅上，双手捧暖茶纸杯，低头闻茶香并露出浅笑。",
+    "description": "秋日金黄银杏树下的公园长椅上，她双膝并拢端坐，双手捧着温热纸杯，低头轻嗅散开的茶香露出浅笑。",
+    "location": "秋日公园银杏树下的木质长椅旁",
+    "action": "端正坐在铺满落叶的公园木椅上，双手捧着热茶纸杯凑近嗅闻，目光垂落在袅袅升起的热气上。",
     "timeOfDay": "afternoon",
-    "lighting": "golden-hour sun from the back left through ginkgo leaves; warm rim on scarf and blue hair ribbon",
-    "camera": "warm slightly low three-quarter bench-side angle with golden ginkgo leaves and curving park path illuminated behind her shoulder, medium shot",
-    "mood": "惬意明朗",
+    "lighting": "低斜暖阳穿透金黄银杏叶洒满草坪与长椅，远方林荫步道沉入柔和秋影",
+    "camera": "斜侧平视微低机位，拉出弯曲步道与石栏远近层次",
+    "mood": "澄明、温暖、秋日散步后的宁静惬意",
     "sceneTags": [
       "park_bench",
       "ginkgo_leaves",
@@ -35,36 +35,81 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Framed from a warm slightly low three-quarter perspective beside the autumn park bench, Artoria sits with knees together cupping warm tea beneath her smiling face as golden sunset behind her left shoulder lights falling ginkgo leaves along the curving stone path.",
+    "promptProse": "She sits neatly with knees together on a wooden park bench beneath towering golden ginkgo trees, cradling a paper tea cup while lowering her gaze to breathe in the fragrant steam. A low stone wall curving along the rear meadow, a dark cast-iron bin down the walkway, and carpets of yellow leaves define the scene. Stray dried twigs, two acorns perched beside the bench leg, a small folded napkin tucked beneath her hand, and damp earth patches lend crisp autumn texture. On the left a winding gravel path bends gracefully past shaded shrubberies, on the right expansive lawns shimmer beneath golden canopies, and in the background distant park railings fade into soft sunlit mist. Warm golden afternoon light contrasts cleanly with cool slate tree shadows as slow autumn leaves drift downward past the bench, framed from a candid angled perspective.",
     "promptTokens": [
-      "park",
-      "ginkgo",
-      "bench",
-      "sitting",
-      "tea",
-      "fallen leaves",
-      "golden hour",
-      "medium shot",
-      "holding cup",
-      "both hands",
-      "steam",
-      "knees together",
-      "smile",
-      "path",
-      "railing",
-      "rim light",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "sitting neatly",
+      "holding paper teacup",
+      "smelling steam",
+      "looking down",
+      "off-camera gaze",
+      "gentle serene smile",
+      "autumn park bench",
+      "golden ginkgo trees",
+      "yellow fan leaves",
+      "paper tea cup",
+      "rising steam",
+      "folded napkin",
+      "low stone wall",
+      "winding gravel path",
+      "dried twigs",
+      "acorns on ground",
+      "shaded shrubberies",
+      "sunlit grassy lawn",
+      "distant park railing",
+      "autumn afternoon",
+      "warm golden light",
+      "cool slate shadows",
+      "falling autumn leaves",
+      "crisp peaceful mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic outdoor",
+      "slice of life",
+      "photo background"
     ],
     "negativeTokens": [
       "readable cup marking"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_autumn_duffle",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from a warm slightly low three-quarter angle beside the ginkgo-strewn park bench, she cups steaming hot tea in both hands while golden-hour backlight rims her scarf and blue ribbon."
+    "animaCaption": "She sits neatly on a wooden park bench under golden ginkgo trees, cupping a warm paper teacup while looking down at the rising steam with a soft smile. A curved low stone wall, distant iron bin, and thick carpet of yellow leaves anchor the park. Dried twigs, acorns, and a folded napkin add crisp autumn detail. A gravel walkway curves left past shrubs, sunlit lawns expand right, and distant railings fade into misty haze behind. Warm autumn sun contrasts with cool shadows and falling leaves from a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden park bench covered at the edges with golden fan-shaped ginkgo leaves",
+        "bbox": [
+          0.56,
+          0.06,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "low curved stone wall separating the gravel path from the lawn behind",
+        "bbox": [
+          0.3,
+          0.03,
+          0.56,
+          0.34
+        ]
+      },
+      {
+        "caption": "dense canopy of sunlit golden ginkgo branches spreading across the upper right",
+        "bbox": [
+          0.04,
+          0.58,
+          0.36,
+          0.96
+        ]
+      }
+    ]
   }
 }

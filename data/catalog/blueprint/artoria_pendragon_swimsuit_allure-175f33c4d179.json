@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_pendragon_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3211,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "artoria_pendragon_swimsuit_allure",
     "characterId": "artoria_pendragon",
@@ -14,19 +14,19 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "camelot_azure_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "阿尔托莉雅 · 晨光微熹时的誓约湖畔洗剑",
-    "action": "半跪在平静如镜的海湾潮池边，双手掬起清冽的海水轻拂过脸颊，盘起的金色发髻随动作垂下一缕碎发",
-    "location": "被天然防浪岩礁守护的静谧内海平湖",
+    "title": "阿尔托莉雅 · 晨光微熹时的誓约湖畔",
+    "action": "半跪在平静如镜的清晨潮池旁，双手掬起清冽海水轻拂脸颊，目光沉静望向破晓海平线",
+    "location": "被天然防浪岩礁守护的静谧内海潮池边",
     "timeOfDay": "清晨拂晓",
     "lighting": "破晓第一缕纯净金光划破海平面，薄雾退散，湖面泛起水银般平滑的金色反光",
-    "camera": "serene slightly high three-quarter shoreline angle looking down across mirror-like dawn tide pool as she cups golden water, cowboy shot",
+    "camera": "wide serene coastal perspective low above the glassy dawn tide pool",
     "mood": "圣洁从容、端庄沉静与卸下戎装的纯真释然",
     "description": "潮水被外侧礁石阻隔，内湾平滑得如同阿瓦隆的圣湖。阿尔托莉雅将披纱系在礁石边，半跪在清澈见底的浅水边捧起微凉水花拂面，金发在初阳中流淌着纯正的金辉。她直起身迎着破晓海风，碧绿双眸清澈明亮——「早安，御主。破晓的空气格外清醒，让人心神澄澈。剑刃已封存，今日的海滩不必背负使命……让我们好好享受这难得的盛夏晨光吧。」",
     "sceneTags": [
@@ -46,24 +46,70 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hair bun",
-      "royal blue bikini",
-      "white pareo",
-      "cupping water in hands",
-      "calm tide pool",
-      "early dawn sunrise",
-      "golden morning rays",
-      "noble serene smile",
-      "depth of field",
-      "cinematic lighting",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "cowboy shot"
+      "dawn cove",
+      "tide pool",
+      "breakwater rocks",
+      "pastel sunrise",
+      "kneeling pose",
+      "cupped water",
+      "falling droplets",
+      "calm expression",
+      "off-camera gaze",
+      "morning mist",
+      "mirror-calm water",
+      "wet pebbles",
+      "pale gold sky",
+      "soft rose clouds",
+      "coastal horizon",
+      "gentle ripples",
+      "low wide framing",
+      "tranquil atmosphere",
+      "cool morning light",
+      "rim lighting",
+      "detailed rocks",
+      "serene mood",
+      "soft reflections",
+      "natural shoreline",
+      "cinematic composition",
+      "shallow depth of field",
+      "peaceful stillness"
     ],
-    "promptProse": "Seen from a serene slightly high three-quarter perspective beside a glassy tide pool at early dawn, Artoria Pendragon kneels in her royal-blue and white gold-edged bikini cupping sparkling water in both hands with quiet knightly grace.",
-    "animaCaption": "Seen from a serene slightly high three-quarter angle beside the mirror-like dawn tide pool, Artoria kneels in her royal-blue and white bikini with sheer pareo cupping crystal water as first golden sunrise rays break over the horizon."
+    "promptProse": "At early dawn, pale rose and soft gold spread gently across a sheltered cove enclosed by smooth natural breakwater rocks. She kneels beside a mirror-calm tide pool, cupping clear seawater in both palms as cool droplets slip down near her cheek. Her gaze shifts quietly toward the pale horizon where gentle morning light begins to wake the misty sea. Clusters of dark wet boulders and drifting wisps of sea vapor cradle the tranquil basin behind her. Delicate pastel reflections ripple outward from her fingertips, giving the awakening shore a solemn and refreshing serenity.",
+    "animaCaption": "First light washes a quiet rocky cove in pale gold and muted rose at dawn. She kneels gracefully beside a calm shallow tide pool, cupping clear water in her hands near her face. Looking gently toward the brightening horizon, her expression is peaceful and poised in the cool morning air. Natural breakwater rocks, wet coastal pebbles, and thin sea mist border the glassy pool behind her. Soft sunrise reflections, delicate ripples, and hushed atmospheric depth define the peaceful coastal scene.",
+    "mossCharacterBox": [
+      0.22,
+      0.36,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "natural dark breakwater rocks framing the cove",
+        "bbox": [
+          0.28,
+          0.02,
+          0.72,
+          0.34
+        ]
+      },
+      {
+        "caption": "mirror-calm dawn tide pool reflecting rose sky",
+        "bbox": [
+          0.6,
+          0.14,
+          0.98,
+          0.94
+        ]
+      },
+      {
+        "caption": "pale golden sunrise mist over the horizon",
+        "bbox": [
+          0.06,
+          0.56,
+          0.42,
+          0.98
+        ]
+      }
+    ]
   }
 }

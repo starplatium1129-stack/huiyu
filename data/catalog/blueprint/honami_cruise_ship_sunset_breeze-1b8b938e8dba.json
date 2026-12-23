@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_cruise_ship_sunset_breeze",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1887,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "honami_cruise_ship_sunset_breeze",
     "characterId": "ichinose_honami",
@@ -12,29 +12,41 @@
     "category": "假期出行",
     "outfitId": "summer_resort_white_bikini",
     "description": "海风吹拂的豪华游轮甲板上，身着纯白比基尼的帆波一手按着被海风吹散的粉金长发，另一手轻扶着栏杆回眸。夕阳镀在饱满诱人的雪白身姿上，笑容明朗纯净如海风拂面。",
-    "action": "在游轮栏杆前单手按住被风吹起的长发，侧身回眸展露甜美微笑",
-    "location": "豪华游轮开阔露天甲板",
+    "action": "斜倚在游轮甲板的白色栏杆边，单手轻抚被海风拂乱的长发，侧身回望泛起碎金波纹的晚霞海面，展露温和微笑",
+    "location": "豪华游轮开阔露天甲板与白色护栏旁",
     "timeOfDay": "傍晚",
     "mood": "明朗浪漫",
     "lighting": "海平面落日晚霞映照的金红霞光与反光",
-    "camera": "cowboy shot, slightly low-angle three-quarter deck view looking back along the sunlit rail",
+    "camera": "wide golden-hour deck composition angled along the curved teak promenade and sunlit ocean horizon",
     "promptTokens": [
-      "cruise ship",
-      "deck",
-      "railing",
-      "sunset",
-      "bikini",
-      "white bikini",
-      "holding hair",
-      "turning back",
-      "radiant smile",
-      "wind",
-      "cowboy shot",
+      "1girl",
+      "solo",
       "leaning on railing",
-      "water reflection",
-      "three-quarter view",
-      "slightly low angle",
-      "looking over shoulder"
+      "hand in hair",
+      "wind-blown hair",
+      "warm smile",
+      "side view",
+      "looking at horizon",
+      "cruise ship",
+      "open deck",
+      "white railing",
+      "teak planks",
+      "deck chairs",
+      "string lights",
+      "ship superstructure",
+      "ocean waves",
+      "sunset",
+      "golden hour",
+      "amber reflections",
+      "rim light",
+      "dramatic clouds",
+      "warm palette",
+      "breezy atmosphere",
+      "wide shot",
+      "diagonal lines",
+      "soft lens flare",
+      "peaceful vacation mood",
+      "photo background"
     ],
     "sceneTags": [
       "ship",
@@ -50,12 +62,47 @@
       "low_angle",
       "looking_back"
     ],
-    "promptProse": "Framed from a breezy slightly low three-quarter perspective along the cruise ship railing under blazing evening twilight, Honami holds back her fluttering strawberry-blonde hair in a white bikini and glances back over her shoulder with a dazzling, joyful smile.",
+    "promptProse": "She leans gracefully against the smooth white railing of a spacious open cruise deck at sunset. One hand lifts lightly near her temple to hold back strands of flowing hair tossed by the brisk ocean breeze. Turning her torso slightly along the railing, she looks out toward the molten orange horizon with a warm, radiant smile. Polished teak deck planks, lounge chairs with folded cushions, warm string lights, and the curving white superstructure lead the eye toward the wide expanse of sea. Rich golden sunset glow rims her hair and paints shimmering amber trails across the gentle ocean waves.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Shot from a radiant slightly low three-quarter angle along the cruise ship deck railing at sunset, Honami leans against the rail in her white resort bikini catching her windblown strawberry-blonde hair with one hand. She turns back over her shoulder with a bright, enchanting smile above shimmering twilight waves."
+    "animaCaption": "At sunset on the open deck of a luxury cruise ship, she leans casually against the white railing as ocean winds sweep through her hair. Raising one hand to tuck stray locks aside, she turns toward the glowing horizon with a warm, gentle smile. Golden-orange sunlight washes across the polished teak planks and casts bright rim light along her profile. Wooden deck chairs, warm overhead deck lights, and the curving hull stretch beside her into the evening haze. Calm sapphire waves glint with amber reflections beneath a sweeping twilight sky.",
+    "mossCharacterBox": [
+      0.18,
+      0.36,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "white cruise deck railing",
+        "bbox": [
+          0.46,
+          0.02,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "teak deck floor and wooden lounge chair",
+        "bbox": [
+          0.64,
+          0.06,
+          0.98,
+          0.36
+        ]
+      },
+      {
+        "caption": "glowing sunset ocean horizon",
+        "bbox": [
+          0.12,
+          0,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yor_park_autumn_leaves_stroll",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 806,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yor_park_autumn_leaves_stroll",
     "characterId": "yor_forger",
-    "title": "约尔·福杰 · 长椅边的一枚秋叶",
-    "description": "秋日公园里，约尔穿系好腰带的米色风衣与及膝皮靴，侧坐在木长椅上，双膝自然并拢。一只手举着刚拾起的红枫叶，另一只手扶在长椅边，她把叶片转向阳光，红眸专注地看着透亮的叶脉，露出安静的笑。铺满落叶的小路从椅背后延伸。",
+    "title": "约尔 · 秋日公园长椅红枫",
+    "description": "秋日午后的公园静谧温暖，金黄银杏与火红枫叶铺满林间小道，阳光穿透稀疏枝叶洒下暖光。",
     "outfitId": "beige_trench_boots",
     "sceneTags": [
       "sitting_on_bench",
@@ -25,25 +25,36 @@
       "small_smile",
       "red_leaf"
     ],
-    "promptProse": "Seated sideways on the bench with knees together, Yor holds the maple leaf toward the sun with one hand and braces her other palm on the seat. Afternoon light shines through the red veins as she studies them with a quiet smile.",
+    "promptProse": "She sits sideways along a weathered wooden park bench beneath glowing autumn maples, bracing one palm against the slatted edge while lifting a bright crimson maple leaf toward low sun off-camera. A small canvas shopping bag, a warm paper coffee cup, and a cluster of fallen leaves sit neatly beside her on the bench. Scattered amber twigs, dried pine needles, and crumpled leaf curls blanket the damp gravel path below. Slender dark tree trunks and thick red foliage frame the left side, while a winding sunlit gravel walkway fades peacefully beneath golden ginkgo canopies on the right. Translucent golden afternoon backlight clashes warmly with crisp cool shade as loose autumn leaves drift gently past, framed from a candid angled camera.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "Yor",
-      "fully clothed",
-      "black turtleneck",
-      "belted beige trench coat",
-      "closed coat",
-      "maple leaf",
-      "bench",
-      "autumn",
-      "medium shot",
-      "sitting",
-      "knees together",
-      "hand on seat",
-      "holding leaf",
-      "smile",
-      "sunlight"
+      "sitting on park bench",
+      "hand on bench",
+      "holding maple leaf",
+      "off-camera gaze",
+      "looking at sunlight",
+      "autumn park",
+      "afternoon backlight",
+      "wooden bench",
+      "crimson maple leaf",
+      "paper coffee cup",
+      "canvas tote bag",
+      "fallen leaves",
+      "amber twigs",
+      "gravel path",
+      "maple trees",
+      "ginkgo canopy",
+      "winding walkway",
+      "drifting leaves",
+      "golden sunlight",
+      "cool tree shade",
+      "warm autumn tones",
+      "peaceful mood",
+      "nostalgic stillness",
+      "side angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
@@ -57,17 +68,52 @@
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "秋日公园木长椅",
-    "action": "侧坐长椅，一手将红枫叶举向阳光，另一手撑住椅沿。",
+    "location": "满地落叶的秋日公园木长椅。",
+    "action": "侧坐在略显斑驳的公园木质长椅上，一手轻撑椅沿，另一手将一枚鲜红枫叶举向午后斜阳，偏眼凝望叶脉透光。",
     "timeOfDay": "afternoon",
-    "lighting": "soft afternoon side light",
-    "camera": "medium shot, three-quarter view, seated environmental portrait",
-    "mood": "恬淡平静",
-    "recommendedSize": "1152x1536",
+    "lighting": "暖金色秋日斜阳穿透红枫树冠，逆光照亮叶缘与半透明叶脉。",
+    "camera": "斜侧低角度仰拍，前景红枫叶清晰透亮，林荫步道与远树柔美虚化。",
+    "mood": "温和、宁静、秋韵",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Fully clothed in a belted beige trench coat over a black turtleneck sweater dress, Yor sits neatly on the park bench holding a maple leaf toward the sun with one hand while the other rests on the seat.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits angled on a rustic wooden park bench, steadying one hand on the wood while holding a crimson maple leaf up to sunlight off-camera. A small tote bag and a warm paper cup rest beside her. Amber leaves, tiny twigs, and curled foliage scatter across the gravel path. Red-leaved maples rise along the left border, while a sunlit winding path vanishes under golden ginkgo trees on the right. Bright autumn backlight highlights delicate leaf veins against cool shade as breezes carry drifting leaves, shot from a candid angle.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered wooden park bench scattered with fallen leaves",
+        "bbox": [
+          0.6,
+          0.12,
+          0.9,
+          0.64
+        ]
+      },
+      {
+        "caption": "warm paper coffee cup and small canvas tote on bench",
+        "bbox": [
+          0.58,
+          0.68,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "golden ginkgo canopy glowing above winding gravel path",
+        "bbox": [
+          0.06,
+          0.64,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

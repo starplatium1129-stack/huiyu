@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "vivy_sfw_b9_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1696,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "vivy_sfw_b9_02",
-    "title": "Vivy · 休演日的调音练习",
+    "title": "Vivy · 休演日的排练室调音",
     "category": "日常生活",
     "characterId": "vivy",
     "outfitId": "sfw_refined_daily",
-    "description": "休演日的小排练室，Vivy 穿淡蓝衬衫和白长裤坐在电子琴旁，按下一个琴键后侧耳听余音。她把便签移到谱架边，再调整呼吸准备唱出同一音高，蓝眼里的认真比舞台灯光更清楚。",
-    "location": "小排练室",
-    "action": "按下一个琴键听余音，调整坐姿准备跟唱。",
+    "description": "安静通透的清晨小排练室里，她静坐黑色立式钢琴琴凳上轻按一个琴键聆听余音，目光凝望泛黄乐谱页与窗外柔和晨光。",
+    "location": "木质地板反光、窗光静谧的清晨小型音乐排练室",
+    "action": "端坐黑色钢琴琴凳上微倾身体，单指轻压黑白琴键倾听余音并凝望谱架上的乐谱",
     "timeOfDay": "morning",
-    "lighting": "soft frontal window light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "清爽明亮的清晨斜阳透过宽大玻璃窗洒在钢琴烤漆与乐谱纸上",
+    "camera": "斜侧角低景深抓拍，前景金属节拍器与折页谱夹虚化",
+    "mood": "澄净纯粹、静谧深思",
     "sceneTags": [
       "rehearsal_room",
       "electronic_keyboard",
@@ -28,24 +28,41 @@
       "concentrating",
       "medium_shot"
     ],
-    "promptProse": "Vivy keeps a fingertip on one keyboard key and tilts her head to listen to its fading tone, the note beside the music stand. Soft frontal window light falls over her attentive face and hands.",
+    "promptProse": "Sitting upright on the padded black piano bench in the quiet morning rehearsal room, she rests one finger softly down onto a crisp white key and listens intently while gazing toward the open sheet music. The gleaming dark wood lid supports a small mechanical brass metronome, a sharpened wooden pencil resting across folded notes, and a plain ceramic water cup. Subtle room details include faint chalk marks on the practice board, scuffed hardwood floorboards, and a coiled microphone cable tucked quietly near the wall base. To the left, bright morning daylight streams cleanly through tall frosted practice-room windows, while padded acoustic wall panels and stacked folding chairs rest calmly in the right background. Pure golden window reflections contrast softly with cool indoor shadow in a candid angled shot.",
     "promptTokens": [
-      "sitting",
-      "electronic keyboard",
-      "playing keyboard",
-      "head tilt",
-      "focused",
-      "music stand",
-      "practice room",
+      "quiet music rehearsal room",
+      "photo background",
+      "sitting on piano bench",
+      "off-camera gaze",
+      "listening to piano note",
+      "upright dark wooden piano",
+      "white and black keys",
+      "open sheet music",
+      "mechanical brass metronome",
+      "wooden pencil",
+      "ceramic water cup",
+      "scuffed hardwood floor",
+      "coiled microphone cable",
+      "tall frosted windows",
+      "padded acoustic panels",
+      "stacked folding chairs",
+      "polished wood reflections",
+      "bright morning sunlight",
+      "cool indoor shadows",
+      "serene pure mood",
+      "quiet artistic focus",
+      "candid angled framing",
+      "shallow depth of field",
+      "clean minimalist room",
+      "natural daylight glow",
+      "authentic rehearsal clutter",
+      "calm morning stillness",
+      "subtle sheen detail",
       "indoors",
-      "morning",
-      "window light",
-      "soft lighting",
-      "medium shot",
-      "three-quarter view"
+      "morning"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "At the electronic keyboard in a quiet practice room, she holds one finger on a key and tilts her head to listen to the fading tone. Soft morning window light rests gently on her attentive face."
+    "animaCaption": "She sits gracefully on the padded piano bench inside the quiet rehearsal room, pressing one key gently while listening closely and looking at the open sheet music. A small brass metronome, wooden pencil, and plain ceramic water cup rest atop the dark piano lid. Scuffed hardwood flooring, a coiled microphone cable, and neat practice notes add grounded realism. Tall morning windows brighten the left wall while padded acoustic panels and stacked folding chairs occupy the calm right background. Crisp sunlight reflects softly along polished wood against cool shadows in a candid angled frame.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open sheet music and brass metronome resting atop dark polished piano",
+        "bbox": [
+          0.22,
+          0.56,
+          0.66,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall frosted practice-room window glowing softly with morning sunlight",
+        "bbox": [
+          0.06,
+          0.03,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "stacked metal folding chairs leaning calmly near acoustic wall panels",
+        "bbox": [
+          0.46,
+          0.72,
+          0.86,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "iroha_nsfw_skirt_zipper_malfunction",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 367,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:13:24.962184700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "iroha_nsfw_skirt_zipper_malfunction",
-    "title": "一色彩羽 · 活动室百褶裙拉链卡壳事故",
+    "title": "一色彩羽 · 活动室窗边的暮色余光",
     "category": "更衣事故",
     "characterId": "isshiki_iroha",
-    "description": "换便服时制服百褶裙的侧边拉链突然卡死在丝袜边缘。彩羽双手撑在活动室窗台上，腰部被勒紧，裙摆卡在一半露出蕾丝内裤与饱满臀型。她侧脸回头，娇嗔地咬着下唇——「拉链真的拉不开了啦！前辈如果趁机碰奇怪的地方……我会去成年同事会举报你的哦？」",
-    "location": "奉仕部活动室·放学后",
-    "action": "双手撑住活动室窗台，回头示意卡在丝袜边缘的侧拉链，裙摆停在原来的位置。",
+    "description": "放学后的活动室安静了下来，她轻倚在木质窗台上低头整理散落的笔记卡片，斜阳透过纱帘在桌面上铺开柔和光斑。",
+    "location": "放学后的活动室靠窗木台",
+    "action": "微倾身子倚靠在活动室宽木窗台边缘，双手撑稳台面并偏头望向窗外操场与飘动的窗帘，神情略带羞赧与放松。",
     "timeOfDay": "放学后的黄昏",
-    "lighting": "窗外金色暮光照入活动室，窗台在背光处留下清楚的投影",
-    "camera": "medium shot, horizontal POV",
-    "mood": "唯美动情、私密深情",
+    "lighting": "夕阳从窗口倾泻而入，暖橘逆光勾勒轮廓，室内角落保持沉静的冷蓝色调。",
+    "camera": "微斜侧后方景深构图，以半透明窗帘作为前景虚化层次。",
+    "mood": "柔和、静谧、带有青春独处时的微妙张力。",
     "sceneTags": [
       "indoors",
       "bedroom",
@@ -25,31 +25,41 @@
       "dim_lighting",
       "medium_shot"
     ],
-    "promptProse": "Adult Iroha braces both hands on the windowsill with her skirt zipper caught in her tights and the hem raised over lace underwear. She looks back in the golden dusk light.",
+    "promptProse": "She leans gracefully against the broad wooden windowsill of a quiet clubroom after school, palms resting firmly along the sun-warmed ledge while turning her gaze away toward the swaying sheer curtains and distant trees. Resting on the sill beside her are a stack of banded index cards, a small ceramic teacup, and a brass desk bell. Everyday clubroom clutter settles across the interior, including chalk dust along the tray, a half-empty kettle on a side shelf, a misplaced paperback, and curled masking tape at the bulletin board edge. To the left long wooden tables hold folded folders, to the right tall glass panes glow with late-afternoon amber haze, and in the background tidy bookshelves recede into dim indigo corners. Warm backlit radiance brushes past floating dust motes against cool indoor shadows while the curtains drift softly, framed with a candid angled perspective.",
     "nsfwProse": "",
     "promptTokens": [
-      "medium shot",
-      "indoors",
-      "bedroom",
-      "dusk",
+      "clubroom",
+      "after school",
       "sunset",
-      "dim lighting",
-      "adult",
-      "private studio",
-      "windowsill",
-      "pleated plaid skirt",
-      "stuck zipper",
-      "skirt lift",
-      "black pantyhose",
-      "lace panties",
-      "bent over",
-      "looking back",
-      "blush",
-      "hands on windowsill",
-      "pov"
+      "photo background",
+      "leaning on windowsill",
+      "off-camera gaze",
+      "hands braced on ledge",
+      "sheer curtains",
+      "swaying fabric",
+      "wooden tables",
+      "index cards",
+      "ceramic teacup",
+      "brass bell",
+      "bookshelves",
+      "chalk dust",
+      "bulletin board",
+      "amber backlight",
+      "cool indigo shadows",
+      "dust motes",
+      "tall windows",
+      "distant trees",
+      "candid angled framing",
+      "foreground blur",
+      "quiet atmosphere",
+      "warm glow",
+      "golden hour",
+      "natural clutter",
+      "intimate mood",
+      "window ledge"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -60,6 +70,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Her skirt zipper remains caught in the tights above the lace underwear."
+    "animaCaption": "She leans against a broad wooden windowsill in an after-school clubroom, hands braced on the ledge while gazing off-camera toward swaying sheer curtains and distant trees. Nearby sit banded index cards, a ceramic teacup, and a small brass bell. Chalk dust, a side-shelf kettle, and a misplaced paperback fill out the room. Wooden tables line the left, tall amber-lit windows shine on the right, and bookshelves soften into cool shadows behind her. Warm golden backlight meets dim indigo interiors in a candid angled shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.31,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "small ceramic teacup on sun-warmed wooden windowsill",
+        "bbox": [
+          0.58,
+          0.65,
+          0.72,
+          0.76
+        ]
+      },
+      {
+        "caption": "sheer white window curtain drifting in breeze",
+        "bbox": [
+          0.09,
+          0.72,
+          0.85,
+          0.96
+        ]
+      },
+      {
+        "caption": "wooden clubroom table with stacked folders",
+        "bbox": [
+          0.64,
+          0.05,
+          0.92,
+          0.28
+        ]
+      }
+    ]
   }
 }

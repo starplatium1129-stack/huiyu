@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_r18_b7_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1624,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kasugano_sora_r18_b7_02",
-    "title": "春日野穹 · 乡村老宅深处柏木浴盆的水光湿身",
+    "title": "春日野穹 · 老宅深处柏木浴盆的静谧水光",
     "category": "水光湿身",
     "characterId": "kasugano_sora",
-    "description": "古旧木桶浴缸中水汽弥漫。穹苍白瘦弱的身体浸在温水中，被水泡湿的黑色发带散落开来，银发如浮萍飘在水面。她将单手探入大腿之间，指尖碰触着泛滥的花瓣，灰眸蒙上一层脆弱的水雾——「悠的味道……还留在身体里面呢……哈啊……好想马上见到悠……」",
-    "location": "春日野老宅浴室·夜",
-    "action": "斜坐柏木浴盆水光透白身段，银发浮水，单手探入腿间娇喘，灰眸失神泛泪",
+    "description": "深夜的乡村老宅浴室悄然无声，她安静斜倚在温热的柏木浴盆边，垂眸望着水面泛开的柔和光晕与轻盈水汽。",
+    "location": "春日野老宅柏木浴室·夜",
+    "action": "斜倚在柏木浴盆边缘放松肩膀，指尖轻触温热微漾的水面，神情安静而略带出神。",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "老式磨砂壁灯透出柔和微黄光晕，映亮清澈水面与木纹壁面",
+    "camera": "略高斜侧角度，透过门口薄薄水汽与木桶边缘克制取景",
+    "mood": "静谧微凉、私密沉思、旧宅余韵",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,20 +30,38 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "Adult Sora reclines in the wooden tub and touches herself beneath the water while longing for her brother. Her loosened white hair floats on the water in its reflected light.",
+    "promptProse": "She reclines against the smooth beveled corner of a traditional cypress wood soaking tub, letting her fingertips graze the mirror-still surface while her dreamy downcast gaze traces lamp reflections across drifting ripples. A round hinoki wood stool rests outside the tub beside a porcelain soap dish and a folded bamboo bath mat aligned on flagstones. Beads of condensed moisture cling to frosted wooden window panes, tiny water droplets pool around the brass drain lip, and gentle curls of warm vapor thin out beneath the ceiling beams. Aged dark timber paneling and sliding shoji lattice occupy the left wall in soft shadow, while a frosted glass wall sconce on the right glows faintly above a shallow courtyard garden window. Delicate amber lamp glow melts gently into cool midnight wood shadows as faint ripples radiate outward, framed from a candid slightly elevated side angle.",
     "promptTokens": [
-      "nude",
-      "masturbation",
-      "hand between legs",
-      "wooden bathtub",
-      "steam",
-      "adult",
-      "reclining",
-      "floating hair",
-      "reflected light"
+      "reclining in cypress tub",
+      "off-camera gaze",
+      "looking at water ripples",
+      "traditional hinoki tub",
+      "trailing gentle fingertips",
+      "small wooden bath stool",
+      "porcelain soap dish",
+      "bamboo floor mat",
+      "dark flagstone floor",
+      "frosted window panes",
+      "condensation water beads",
+      "curling warm vapor",
+      "aged timber paneling",
+      "sliding lattice door",
+      "frosted glass sconce",
+      "dim garden silhouette",
+      "soft amber lamp glow",
+      "cool midnight shadows",
+      "expanding water ripples",
+      "quiet dreamlike mood",
+      "old house stillness",
+      "elevated oblique angle",
+      "candid bath framing",
+      "shallow depth of field",
+      "photo background",
+      "delicate moisture gleam",
+      "serene intimate lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -68,6 +86,41 @@
       "hair down"
     ],
     "identityProseOverride": "Sora Kasugano from Yosuga no Sora, with long loose white hair, antenna-like hair strands and grey eyes.",
-    "animaCaption": "Her loosened hair floats on the bathwater beside the wooden rim."
+    "animaCaption": "She reclines softly against the corner of a cypress soaking tub, trailing one fingertip lightly over rippling warm water. A small hinoki wood stool, porcelain soap dish, and bamboo mat rest orderly on the dark flagstone floor. Moisture beads line frosted glass panes, droplets ring the wooden rim, and delicate steam curls toward dark rafters. Aged timber paneling fills the left wall while a warm sconce illuminates misty garden shadows on the right. Soft amber light blends gently into cool quiet shadows as ripples expand slowly, captured from a candid side angle.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "round hinoki wood stool and porcelain soap dish on dark flagstones",
+        "bbox": [
+          0.64,
+          0.06,
+          0.94,
+          0.26
+        ]
+      },
+      {
+        "caption": "frosted glass wall sconce casting warm amber light on timber walls",
+        "bbox": [
+          0.1,
+          0.68,
+          0.36,
+          0.88
+        ]
+      },
+      {
+        "caption": "aged sliding wooden lattice door veiled in pale rising steam",
+        "bbox": [
+          0.14,
+          0.02,
+          0.72,
+          0.24
+        ]
+      }
+    ]
   }
 }

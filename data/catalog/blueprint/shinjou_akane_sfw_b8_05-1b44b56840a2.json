@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_sfw_b8_05",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1543,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "shinjou_akane_sfw_b8_05",
-    "title": "新条茜 · 海边的怪兽沙堡",
+    "title": "新条茜 · 安静海边的怪兽沙雕",
     "category": "海滨度假",
     "characterId": "shinjou_akane",
     "outfitId": "sfw_beach",
-    "description": "茜穿着淡紫泳装蹲在沙堡旁，用贝壳给一只小怪兽沙雕做眼睛；她完成后将承托作品的小平木板轻推向镜头，红色眼睛里映着阳光和海水，笑容比任何社交场合都更自然。",
-    "location": "quiet city beach away from the crowds",
-    "action": "沙滩上用贝壳给怪兽沙雕装眼睛，完成后把承托作品的小平木板轻推向镜头自然微笑",
+    "description": "人迹稀少的日间城市海边，她跪坐在微凉沙滩上细心给怪兽沙堡装上贝壳眼睛，完成后含笑端详小木板。",
+    "location": "远离人群的安静城市沙滩",
+    "action": "安静跪坐在平坦沙滩上，双手轻扶托着怪兽沙雕的小平木板，指尖调整贝壳位置，唇角微弯注视作品",
     "timeOfDay": "日间",
-    "lighting": "strong noon sun with warm sand bounce",
-    "camera": "medium shot, horizontal framing",
-    "mood": "把孤独做成可以分享的沙堡",
+    "lighting": "明朗清澈的日间阳光打亮沙粒质感与贝壳珠光，阴影柔和干净",
+    "camera": "微低斜侧近中景构图，以沙雕怪兽与大海形成趣味前后景",
+    "mood": "专注俏皮、宁静夏日",
     "sceneTags": [
       "swimsuit",
       "lavender_swimsuit",
@@ -31,19 +31,39 @@
       "noon",
       "wooden_board"
     ],
-    "promptProse": "Crouched beside the sandcastle, Akane gently pushes the board bearing her finished monster sand sculpture toward the viewer, shell eyes in place; sun and sand-reflected light brighten her smile.",
+    "promptProse": "She kneels comfortably on smooth sunlit sand along a quiet uncrowded city beach, carefully pressing a pearly seashell into the sculpted head of a miniature monster sandcastle resting atop a flat wooden board while looking off-camera at her handiwork. The whimsical detailed sand sculpture, a bright plastic shovel, and a small bucket half-filled with wet sand anchor the foreground. Casual beach clutter consists of scattered tiny shell fragments, damp clumps clinging around the wooden plank, and a crumpled paper tissue tucked beside the pail. To the left rolls calm blue bay water dotted with distant freighters, to the right curves a concrete seawall lined with low railings, and behind her rises a hazy distant urban skyline. Bright daytime sunlight highlights crisp sandy textures against cool blue sculpture shadows as calm surf laps rhythmically nearby, framed from a candid low diagonal angle.",
     "promptTokens": [
-      "sand sculpture",
-      "beach",
-      "medium shot",
-      "crouching",
-      "offering sculpture",
-      "shell eyes",
-      "smile",
-      "sunlight"
+      "kneeling on sand",
+      "adjusting seashell",
+      "off-camera gaze",
+      "looking at sandcastle",
+      "quiet city beach",
+      "monster sand sculpture",
+      "flat wooden board",
+      "pearly seashells",
+      "plastic sand shovel",
+      "wet sand bucket",
+      "shell fragments",
+      "damp sand clumps",
+      "calm bay water",
+      "distant freighters",
+      "concrete seawall",
+      "hazy urban skyline",
+      "bright daytime sun",
+      "crisp sand texture",
+      "cool blue shadows",
+      "gentle surf",
+      "playful focused mood",
+      "summer solitude",
+      "low diagonal angle",
+      "candid framing",
+      "depth of field",
+      "natural daylight",
+      "slice of life",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +73,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "She pushes the sculpture's board gently toward the viewer beside the sandcastle."
+    "animaCaption": "She kneels on sunlit sand at a quiet city beach, pressing a pearly seashell into a miniature monster sandcastle resting on a wooden board while gazing off-camera. The detailed sand sculpture, plastic shovel, and wet sand bucket anchor the foreground. Shell fragments, damp sand clumps, and a crumpled tissue add playful clutter. Calm bay water with distant freighters spans left, a seawall runs right, and a hazy skyline rises behind. Bright daylight meets cool shadows as gentle surf laps nearby, shot from a low diagonal angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "monster sandcastle with seashell eyes on wooden board",
+        "bbox": [
+          0.56,
+          0.5,
+          0.92,
+          0.86
+        ]
+      },
+      {
+        "caption": "plastic bucket and shovel on sand",
+        "bbox": [
+          0.64,
+          0.04,
+          0.94,
+          0.28
+        ]
+      },
+      {
+        "caption": "concrete seawall and hazy city skyline",
+        "bbox": [
+          0.12,
+          0.68,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

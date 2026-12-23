@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_ikaros_slip_night_veranda_stars",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19037,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "pc_ikaros_slip_night_veranda_stars",
     "characterId": "ikaros",
     "outfitId": "silver_lace_lingerie",
-    "title": "伊卡洛斯 · 星夜缘侧的轻纱守望",
-    "description": "樱井家的老木缘侧在夏夜里格外安静，虫鸣声顺着院子里的瓜藤漫过来。伊卡洛斯穿着轻柔飘逸的纯白抹胸纱裙赤足站在廊下，一手轻轻按在心口倾听逐渐熟悉的心跳节律，抬眼望向满天繁星，身周羽翼泛起微弱柔光。",
-    "location": "繁星满天的樱井家和风木廊缘侧",
-    "action": "赤足立于木廊仰望星空，单手轻覆胸口感受微弱心跳",
+    "title": "伊卡洛斯 · 星夜缘侧静谧守望",
+    "description": "繁星满天的深夜庭院宁静祥和，木造缘侧泛着清凉微光，庭院风铃在夜风中静静轻垂。",
+    "location": "繁星满天的和风木廊缘侧。",
+    "action": "安静坐在面向星空的和风木廊边缘，双手轻覆在温热心口上方，仰首凝望缀满繁星的深蓝天幕。",
     "timeOfDay": "繁星深夜",
-    "lighting": "清透星月银光与身后纸门透出的淡暖室内光",
-    "camera": "ethereal slightly low three-quarter front-side veranda angle capturing billowing white silk dress against starry sky, medium shot",
-    "mood": "空灵、纯粹、安静深沉的守候",
+    "lighting": "满天星辰洒下微弱清冷银辉，纸拉门后透出淡淡昏黄灯光映亮木廊一角。",
+    "camera": "沿木廊斜侧低角度仰拍，前景木檐与玻璃风铃微虚，浩瀚星河铺满深蓝夜空。",
+    "mood": "空灵、静谧、温柔",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "wooden_veranda",
       "starry_sky",
@@ -37,23 +37,35 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "japanese wooden veranda",
+      "sitting on veranda",
+      "hand over chest",
+      "off-camera gaze",
+      "looking at stars",
       "starry night sky",
-      "standing barefoot",
-      "hand over heart",
-      "gentle wind",
-      "moonlight",
-      "warm shoji glow behind",
-      "serene expression",
-      "medium shot",
-      "outdoors",
-      "from side",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "japanese engawa",
+      "milky way",
+      "glass wind chime",
+      "stepping stone",
+      "ceramic teacup",
+      "fallen garden leaves",
+      "dewey grass",
+      "mossy border",
+      "shoji sliding doors",
+      "warm paper screen",
+      "cedar silhouettes",
+      "constellations",
+      "indigo starlight",
+      "amber interior glow",
+      "soft contrast",
+      "ethereal mood",
+      "quiet longing",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting"
     ],
-    "promptProse": "Shot from an ethereal slightly low three-quarter front-side perspective on the quiet wooden veranda under a starry night sky, barefoot Ikaros rests one hand over her heart as warm shoji glow and cool moonlight illuminate her billowing strapless white silk dress and wings.",
-    "animaCaption": "Shot from an ethereal slightly low three-quarter front-side angle along the starlit wooden veranda, barefoot Ikaros rests one hand over her chest as night wind lifts her strapless feather-trimmed white silk slip around her bare shoulders and wings.",
+    "promptProse": "She sits serenely along the edge of a quiet Japanese wooden veranda beneath a star-filled sky, resting one palm gently over her chest while lifting her gaze off-camera toward shimmering constellations. A small glass wind chime, a low wooden step stone, and a ceramic tea cup on a saucer anchor the peaceful foreground. Fallen garden leaves, faint dew sheen, and dark grass tips clutter the mossy border below. Dimly lit shoji sliding doors frame the left corridor, while dark cedar silhouettes open wide toward a vast glittering Milky Way across the right night sky. Cool starlit indigo contrasts softly against faint warm lantern glow inside as gentle breeze nudges the glass chime, framed from a candid low angle.",
+    "animaCaption": "She sits calmly on a wooden engawa under brilliant stars, resting one hand gently over her heart while looking upward off-camera. A glass wind chime, a garden stone, and a small teacup sit peacefully nearby. Dewey grass blades and fallen leaves dot the shadowed edge. Softly glowing shoji doors anchor the left wall, while tall cedar shadows frame a bright starry expanse on the right. Crisp silver starlight balances faint amber interior glow as delicate breeze sways the chime, shot from a candid low angle.",
     "negativeTokens": [],
     "nsfwTokens": [
       "strapless silk slip",
@@ -63,6 +75,41 @@
     "nsfwProse": "The feather-trimmed strapless white silk georgette bodice hugs her figure softly, leaving her shoulders and open back bare around her wings.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "small glass wind chime hanging beneath dark wooden eaves",
+        "bbox": [
+          0.06,
+          0.14,
+          0.34,
+          0.32
+        ]
+      },
+      {
+        "caption": "glowing shoji sliding doors along quiet timber veranda",
+        "bbox": [
+          0.18,
+          0.04,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "glittering starry night sky shining above dark cedar trees",
+        "bbox": [
+          0.04,
+          0.56,
+          0.44,
+          0.96
+        ]
+      }
     ]
   }
 }

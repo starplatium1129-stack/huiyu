@@ -1,44 +1,94 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_rooftop_lunch_smile",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1962,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "nakano_yotsuba_rooftop_lunch_smile",
     "title": "中野四叶 · 晴空天台的元气便当",
     "outfitId": "asahi_high_school_uniform",
     "category": "校园日常",
-    "description": "放学后的明媚天台上微风和煦，四叶坐在木长椅上大口咬着美味饭团。鼓起腮帮子露出天真灿烂的笑容，挥手招呼少年过来一起吃。",
-    "recommendedSize": "832x1216",
-    "location": "school rooftop fence",
-    "action": "鼓起腮帮子露出天真灿烂的笑容，挥手招呼少年过来一起吃",
+    "description": "晴朗午后的校园天台微风轻拂，铁丝网外是蓝天白云，她盘腿坐在水泥长凳上高高举起筷子，笑着垂眸欣赏满满当当的双层便当盒。",
+    "recommendedSize": "1536x960",
+    "location": "晴空朗日微风拂面的高中校园天台",
+    "action": "盘腿坐在阳光晒暖的天台水泥阶梯旁，膝上放着打开的双层木质便当盒，一手捏着筷子轻夹玉子烧，满脸灿烂地垂眸欣赏食物。",
     "timeOfDay": "day",
-    "lighting": "fresh afternoon breeze and clear sky",
-    "camera": "medium_shot",
-    "mood": "日常温存",
-    "promptProse": "Sitting on a wooden bench on the school rooftop, Nakano Yotsuba munches happily on a large rice ball with full puffy cheeks. Her green rabbit ribbon sways softly in the gentle breeze against the chainlink fence and blue sky.",
+    "lighting": "明媚通透的午后阳光铺满整个天台，铁丝网在水泥地上投下利落的菱形光影",
+    "camera": "略低斜侧中近景抓拍，以铁丝网与蓝天白云拉伸画面开阔感",
+    "mood": "明快阳光、朝气蓬勃、校园午餐的治愈幸福",
+    "promptProse": "She sits cross-legged on a sun-warmed concrete rooftop bench with an open two-tier bento box balanced in her lap, lifting chopsticks to pick up a golden rolled omelet while smiling down at her lunch. Nearby rest a bright chain-link safety fence behind her shoulder, a compact stainless thermos bottle set beside the box, and a cheerful patterned cloth bento wrap spread flat underneath. Small details include a small carton of milk with a bent straw, a loose wet wipe wrapper, and a plastic chopstick wrapper fluttering in the breeze. To the left, vast blue sky and billowing cumulus clouds frame distant town rooftops; to the right, a painted rooftop stairwell door and ventilation ducts anchor the sunlit background. Crisp midday sunlight casts diamond fence shadows across cool stairwell shade as wind tugs lightly at paper wrappers, in a candid angled low shot.",
     "promptTokens": [
-      "rooftop",
-      "bench",
-      "chainlink fence",
-      "holding food",
-      "onigiri",
-      "eating",
-      "puffy cheeks",
-      "cheerful smile",
-      "blush",
-      "waving",
-      "sunlight",
+      "sitting cross-legged",
+      "holding bento box",
+      "lifting chopsticks",
+      "smiling down at lunch",
+      "off-camera gaze",
+      "school rooftop",
+      "concrete bench",
+      "chain-link fence",
+      "two-tier bento",
+      "rolled omelet",
+      "stainless thermos",
+      "patterned bento cloth",
+      "milk carton",
+      "fluttering paper wrapper",
       "blue sky",
-      "medium shot"
+      "cumulus clouds",
+      "distant rooftops",
+      "stairwell door",
+      "ventilation ducts",
+      "bright midday sunlight",
+      "diamond fence shadows",
+      "cool shade contrast",
+      "gentle rooftop breeze",
+      "candid angled shot",
+      "slight low angle",
+      "shallow depth of field",
+      "cheerful bright mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sitting on the sunny rooftop bench with cheeks puffed from onigiri, she waves with a bright cheerful smile.",
+    "animaCaption": "She sits cross-legged on a sunlit rooftop bench with a two-tier bento box in her lap, lifting chopsticks toward a golden omelet while smiling down at her meal. A chain-link fence, a stainless thermos bottle, and a patterned cloth bento wrap fill the foreground. A small milk carton, a wet wipe wrapper, and a paper wrapper flutter nearby. Blue sky and fluffy clouds frame rooftops on the left, while a stairwell door and vents anchor the right background. Bright midday sun casts diamond shadows in a candid angled low frame.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_yotsuba"
+    "characterId": "nakano_yotsuba",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open two-tier bento box balanced over a patterned cloth wrap",
+        "bbox": [
+          0.56,
+          0.38,
+          0.82,
+          0.64
+        ]
+      },
+      {
+        "caption": "stainless thermos bottle and small milk carton on the bench",
+        "bbox": [
+          0.58,
+          0.66,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "rooftop stairwell door and painted ventilation ducts",
+        "bbox": [
+          0.16,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

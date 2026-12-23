@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "beta_shadow_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3505,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:39:31.217853800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "beta_shadow_lingerie_whisper",
     "characterId": "beta_shadow",
-    "title": "贝塔 · 鹅毛笔记录暗影大人传奇",
+    "title": "贝塔 · 鹅毛笔记录传奇之夜",
     "category": "私密内衣",
-    "action": "趴在厚厚的天鹅绒大床上，手里握着精致的孔雀羽毛鹅毛笔，在烫金日记本上飞速书写着暗影大人的英姿，脸上洋溢着狂热而花痴的幸福红晕",
-    "location": "暗影庭园研究室起居套间的豪华卧榻",
+    "action": "俯卧在厚实天鹅绒床上，单手轻托腮边，另一手握着孔雀羽毛笔在烫金日志本上飞速书写",
+    "location": "古典研究室起居套间的天鹅绒大床",
     "timeOfDay": "深夜",
     "lighting": "床头欧式古董玻璃罩油灯发出柔和的蜜黄暖光，映照在丰腴傲人的身材与银灰真丝睡衣上",
-    "camera": "high angle, medium shot",
+    "camera": "wide slightly elevated diagonal shot across the velvet bed, gilt journal, and candlelit study",
     "mood": "狂热崇拜、花痴心动、丰腴魅惑下的少女情怀",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "暗影庭园副官贝塔的私密闺房。白日里是以才华横溢闻名帝都的小说家‘夏目老师’，到了深夜，她换上一件银灰缎面深V荷叶边吊带睡裙，整个人趴在松软的大床上。手里握着珍藏的鹅毛笔，银色短发微颤，正在秘密笔记本上奋笔疾书《暗影大人今日伟业记》。看到暗影大人推门，她惊得差点把墨水打翻，立刻红着脸把本子藏在身后，水汪汪的蓝眸闪烁着崇拜的小星星——「暗、暗影大人？！贝塔刚才只是……只是在整理庭园的日常记录！绝对没有在写那种奇怪的狂热小说哦！」",
     "outfitId": "moonlit_satin_chemise",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,24 +40,38 @@
       "high_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "writing desk",
-      "holding pen",
-      "writing",
-      "open notebook",
-      "blush",
-      "happy smile",
-      "armchair",
-      "bookshelves",
-      "study",
-      "warm table lamp",
-      "night",
-      "high angle",
-      "medium shot"
+      "fantasy study suite",
+      "velvet bed",
+      "midnight interior",
+      "reclining on stomach",
+      "propped on elbows",
+      "peacock feather quill",
+      "gilt-edged journal",
+      "handwriting ink",
+      "glass inkwell",
+      "brass candelabrum",
+      "flickering candlelight",
+      "embroidered pillows",
+      "crimson drapes",
+      "mahogany bookshelves",
+      "rolled parchments",
+      "downward gaze",
+      "delighted smile",
+      "flushed cheeks",
+      "warm amber glow",
+      "opulent woodwork",
+      "wide diagonal framing",
+      "shallow depth of field",
+      "rich shadows",
+      "enchanted atmosphere",
+      "cozy fantasy",
+      "soft rim light",
+      "quiet night",
+      "dusty tomes"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated in a plush armchair at her ornate private desk late at night, Beta wears a silver-grey stretch satin slip chemise with a plunging pleated-ruffle neckline. Scribbling excitedly across her secret manuscript with a gold-nibbed pen and a starry-eyed blush, she glows beneath warm antique table lamplight beside towering bookshelves.",
-    "animaCaption": "Seated at her ornate study desk in a plunging silver-grey ruffled satin slip chemise, she scribbles enthusiastically into a gilt-edged notebook with a starry-eyed blush. Warm honey light from an antique glass table lamp shimmers across the smooth satin.",
+    "promptProse": "She reclines on her stomach across a plush velvet bed inside an opulent fantasy study suite late at night. Propped on her elbows over thick embroidered pillows, she guides a delicate peacock-feather quill swiftly across the open pages of a gilt-edged leather journal. Warm candlelight from a nearby brass candelabrum dances over scattered inkwells, rolled parchments, and crimson bed drapes. Her cheeks glow with delighted concentration as her sparkling gaze follows every curved line of fresh ink across the parchment. Deep mahogany shelves lined with dusty tomes dissolve into soft amber shadow behind the serene, enchanted bedroom.",
+    "animaCaption": "Lying comfortably on her stomach across a plush velvet mattress late at night, she leans on her elbows over stacked cushions. Holding an ornate peacock-feather quill, she writes eagerly inside an open gilt-edged journal illuminated by warm candlelight. A small ink bottle and spare parchment sheets rest nearby on the dark embroidered bedcover. Her flushed face carries an enchanted, thrilled smile as she gazes down at the handwritten page. The wide diagonal shot blends opulent fantasy woodwork, flickering amber light, and cozy late-night passion.",
     "nsfwTokens": [
       "grey satin slip dress",
       "plunging neckline",
@@ -67,6 +81,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a fluid silver-grey stretch satin slip chemise with a deep plunging ruffled neckline and high side gather ties.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.84,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "peacock quill and journal",
+        "bbox": [
+          0.56,
+          0.34,
+          0.88,
+          0.66
+        ]
+      },
+      {
+        "caption": "brass candelabrum",
+        "bbox": [
+          0.22,
+          0.78,
+          0.64,
+          0.94
+        ]
+      },
+      {
+        "caption": "velvet pillows",
+        "bbox": [
+          0.3,
+          0.08,
+          0.66,
+          0.4
+        ]
+      }
+    ]
   }
 }

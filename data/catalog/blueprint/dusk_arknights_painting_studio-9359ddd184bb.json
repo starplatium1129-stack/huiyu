@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_painting_studio",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 567,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "盘坐在宣纸中央，手持毛笔悬停沉思，墨龙与山峦从纸面逸出",
-    "camera": "epic low-angle three-quarter wide studio shot looking up from rice-paper floor as luminous cyan ink dragons surge upward from her poised brush",
+    "action": "盘坐在宽阔的宣纸画卷中央，手持蘸满浓墨的狼毫悬停沉思，四周墨龙与淡青山水从纸面徐徐升腾扩散",
+    "camera": "sweeping high-angle fantasy framing expanding across an endless living ink scroll",
     "category": "泰拉古风",
     "characterId": "dusk_arknights",
     "coverageTags": [
@@ -16,30 +16,43 @@
     "description": "堆满万卷水墨长卷与陈年松烟墨锭的画室内，夕赤足盘坐于铺展的宣纸中央，提笔悬停在半空沉思。她回过头斜睨着走近的你，语气傲娇而慵懒——「吵死了……难得有点作画的灵感全被你的脚步声打乱了。罚你坐在这儿给我研墨三个时辰，不准乱动。」",
     "id": "dusk_arknights_painting_studio",
     "lighting": "泼洒的水墨泛着幽冷青蓝微光与金箔碎屑，如梦似幻的东方奇幻大片感",
-    "location": "水墨重叠的画中洞天",
+    "location": "水墨层叠、山岚缭绕的画中洞天",
     "mood": "东方古典与磅礴",
     "negativeTokens": [],
     "outfitId": "atelier_slouchy_loungewear",
-    "promptProse": "Captured from a sweeping low-angle three-quarter wide perspective from floor level across spread rice paper, barefoot Dusk sits cross-legged holding her brush poised as luminous cyan ink dragons and painted peaks rise into the air amid drifting scrolls.",
+    "promptProse": "Cross-legged at the peaceful center of a vast unrolled sheet of translucent xuan paper, she suspends a slender bamboo calligraphy brush calmly above a fresh pool of glistening black ink. Her left palm rests gently near a carved slate inkstone and small celadon water vessel, poised in quiet contemplative balance. Her gaze drifts dreamily sideways toward misty ink-wash peaks and curving silhouettes of dragons peeling smoothly upward off the paper surface into three-dimensional night air. Drifting clouds of pale vermilion, slate indigo, and charcoal wash spiral harmoniously around her seated figure without disturbing her stillness. Soft luminous rice-paper light emanates from beneath the living scroll, merging classical Eastern brushwork with surreal nocturnal wonder.",
     "promptTokens": [
-      "studio",
-      "barefoot",
-      "sitting",
-      "crossed legs",
-      "brush",
-      "rice paper",
-      "ink dragons",
+      "solo",
+      "1girl",
+      "cross-legged",
+      "seated",
       "holding brush",
-      "mountains",
-      "cyan lighting",
-      "gold leaf",
-      "wide shot",
-      "from below",
-      "low angle",
-      "three-quarter view",
-      "depth of field"
+      "calligraphy brush",
+      "looking aside",
+      "contemplative",
+      "calm expression",
+      "poised",
+      "xuan paper",
+      "scroll painting",
+      "ink wash",
+      "sumi-e",
+      "ink dragon",
+      "misty mountains",
+      "inkstone",
+      "celadon bowl",
+      "black ink",
+      "splatter",
+      "floating mist",
+      "night",
+      "eastern fantasy",
+      "jade accents",
+      "vermilion accents",
+      "luminous paper",
+      "atmospheric depth",
+      "surreal landscape",
+      "epic composition"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "ink_wash_painting",
       "ink_dragons",
@@ -55,7 +68,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "夜晚",
-    "title": "夕 · 泼墨画卷·万千水墨腾空起",
-    "animaCaption": "Captured from a sweeping low-angle three-quarter wide view across the studio rice paper, barefoot Dusk sits cross-legged holding her calligraphy brush poised as glowing cyan ink dragons and mountains erupt upward amidst gold-leaf flecks."
+    "title": "夕 · 泼墨画卷的静夜洞天",
+    "animaCaption": "She sits cross-legged in the center of a vast floating xuan paper scroll surrounded by swirling living ink paintings. Holding a slender bamboo brush suspended above dark glistening ink, she pauses quietly in deep artistic reflection. Her eyes watch calmly as inked mountain ridges and wispy curling dragons rise seamlessly from the paper into misty night air. A carved slate inkstone, celadon water bowl, and delicate pale seal stamps rest neatly beside her knee. Subtle luminous paper glow blends cool charcoal shadows with soft jade and vermilion ink washes.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "swirling ink-wash dragons and misty mountain peaks rising off the scroll",
+        "bbox": [
+          0.04,
+          0.54,
+          0.64,
+          0.98
+        ]
+      },
+      {
+        "caption": "a carved slate inkstone beside a celadon water vessel on xuan paper",
+        "bbox": [
+          0.64,
+          0.14,
+          0.92,
+          0.42
+        ]
+      },
+      {
+        "caption": "a suspended bamboo calligraphy brush tipped with glistening wet black ink",
+        "bbox": [
+          0.36,
+          0.44,
+          0.58,
+          0.62
+        ]
+      }
+    ]
   }
 }

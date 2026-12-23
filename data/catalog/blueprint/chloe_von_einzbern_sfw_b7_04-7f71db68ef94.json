@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 286,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_04",
-    "title": "克洛伊 · 爱因兹贝伦的偷跑花嫁",
+    "title": "克洛伊 · 雪原庄园的糖果花束",
     "category": "圣洁花嫁",
     "characterId": "chloe_von_einzbern",
     "outfitId": "sfw_bridal",
     "description": "克洛伊穿着轻盈的白粉婚纱，手里抱着被她偷偷塞满糖果的捧花；她把头纱掀到一侧，棕色肌肤在雪光里闪耀，橙色眼睛带着“这场仪式先从甜点开始”的恶作剧笑。",
-    "location": "Einzbern snowfield manor gallery",
-    "action": "玻璃回廊里掀头纱展示糖果捧花，带着恶作剧笑邀请镜头保守秘密",
+    "location": "雪原庄园明亮的玻璃回廊拱窗旁",
+    "action": "侧坐在雪原庄园落地玻璃回廊的石质长椅上，双手得意举起彩带扎紧的糖果捧花，偏头眨眼露出俏皮恶作剧浅笑",
     "timeOfDay": "午后",
     "lighting": "crisp afternoon snowlight through the glass",
-    "camera": "medium full shot, vertical framing",
+    "camera": "bright three-quarter architectural shot down the sunlit snowy conservatory gallery",
     "mood": "把花嫁仪式变成甜点恶作剧",
     "sceneTags": [
       "wedding_dress",
@@ -29,21 +29,38 @@
       "mischievous_grin",
       "afternoon_light"
     ],
-    "promptProse": "She lifts the veil with one hand and angles the bouquet in the other to show the hidden candy to the viewer. Snowlight through the corridor panes catches the wrappers.",
+    "promptProse": "She sits perched sideways on a sculpted white stone bench inside a gleaming glass-walled manor gallery overlooking endless winter snowfields. Both hands lift a playful bouquet arranged with colorful wrapped candies and pastel paper blooms, tilting it smoothly toward bright window light. A mischievous grin lights her expression as her gaze flicks sideways along the echoing conservatory corridor, savoring a lighthearted secret moment. Tall slender mullions divide panes of pale blue sky and frosted evergreen pines, flooding the checkered marble flooring with crystalline afternoon glare. Ornamental stone urns holding glossy winter greenery punctuate the long symmetrical gallery, leaving bright open reflections sweeping gracefully toward distant doors.",
     "promptTokens": [
-      "glass corridor",
-      "bouquet",
-      "candy",
-      "grin",
-      "veil lift",
-      "holding bouquet",
-      "holding candy",
-      "snow",
-      "reflected light",
-      "cowboy shot"
+      "glass conservatory gallery",
+      "snowfield view",
+      "carved stone bench",
+      "seated sideways",
+      "candy bouquet",
+      "pastel paper blooms",
+      "arched windowpanes",
+      "winter afternoon",
+      "frosted evergreen pines",
+      "checkerboard marble floor",
+      "mischievous grin",
+      "sideways gaze",
+      "ornamental stone urns",
+      "bright blue sky",
+      "crisp sunlight",
+      "gallery reflections",
+      "symmetrical corridor",
+      "tall window mullions",
+      "playful energy",
+      "winter greenery",
+      "airy composition",
+      "crystalline light",
+      "manor architecture",
+      "clean white tones",
+      "soft shadow gradient",
+      "three-quarter framing",
+      "serene estate"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +70,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "One hand lifts her veil while the other angles the bouquet to reveal the hidden candy."
+    "animaCaption": "Within a bright glass manor gallery overlooking snowfields, she rests perched sideways on a carved pale stone bench. Holding up a playful candy bouquet tied neatly with pastel paper petals, she smiles with charming mischief and casts a cheeky sidelong glance down the hall. Tall arched windowpanes reveal untouched white snowdrifts and frosted pines glowing gently under crisp afternoon sunlight. Polished checkerboard marble tiles catch luminous blue reflections beneath ornamental stone planters flanking the symmetrical walkway. Airy framing pairs joyful playful warmth against refined wintry elegance.",
+    "mossCharacterBox": [
+      0.23,
+      0.31,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "playful bouquet made of colorful candies and paper blooms",
+        "bbox": [
+          0.47,
+          0.36,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "carved white stone gallery bench",
+        "bbox": [
+          0.64,
+          0.14,
+          0.94,
+          0.84
+        ]
+      },
+      {
+        "caption": "tall arched glass panes overlooking snowy evergreen pines",
+        "bbox": [
+          0.04,
+          0.04,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

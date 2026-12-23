@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3381,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yamada_ryo_swimsuit_allure",
     "characterId": "yamada_ryo",
-    "title": "山田凉 · 树荫岩石上的夏日蹭饭计划",
+    "title": "山田凉 · 树荫岩石上的夏日小憩",
     "category": "夏日海滩",
-    "action": "盘腿坐在巨大的遮阳岩石上，花衬衫领口敞开，单手拿着一根吃了一半的野生海草，另一只手把太阳镜拉下一半露出死鱼眼，面无表情却极其认真地盯着对方手里的炒面",
-    "location": "海滩公共冲淋区旁的大岩石阴凉处",
+    "action": "盘腿坐在巨大遮阳海岸岩石上咬着一根干脆海带，神色淡然望向树影外明晃晃的海风",
+    "location": "海滩公共冲淋区旁被树荫笼罩的巨大海岸岩石上",
     "timeOfDay": "午后",
     "lighting": "树岩浓荫中的冷影与外围刺目沙滩形成对比",
-    "camera": "cool low three-quarter angle under shaded coastal boulder, deadpan depth of field",
+    "camera": "Sun-dappled coastal shade shot framing cool blue rock shadows against blazing bright turquoise summer surf.",
     "mood": "死鱼眼天然黑、草食系怪人、冷面喜感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "避暑巨岩阴影下。山田凉在深蓝极简运动泳衣外套了一件松垮褪色的复古夏威夷保龄球花衬衫。她盘腿咬着刚从浅滩捞上来的海草，单手把墨镜拉下鼻梁，顶着毫无生气的死鱼眼，极其严肃地提出用岩石阴凉交换你手里炒面的离谱提案。",
     "outfitId": "vintage_bowling_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -41,24 +41,72 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "short blue hair",
-      "unbuttoned hawaiian shirt",
-      "navy bikini",
-      "sunglasses down",
-      "eating seaweed",
-      "deadpan face",
-      "shady rock",
-      "shadow",
-      "sunlight",
-      "from below",
-      "low angle",
-      "three-quarter view",
-      "depth of field"
+      "1girl",
+      "solo",
+      "seated",
+      "cross-legged",
+      "flat boulder",
+      "nibbling seaweed",
+      "deadpan expression",
+      "looking away",
+      "shaded rocks",
+      "coastal pines",
+      "dappled shade",
+      "turquoise surf",
+      "bright beach",
+      "summer ocean",
+      "white clouds",
+      "coastal grass",
+      "afternoon",
+      "outdoor",
+      "shade contrast",
+      "quirky calm",
+      "refreshing palette",
+      "lazy mood",
+      "crisp daylight",
+      "natural stone",
+      "wide framing",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Photographed from a cool low three-quarter angle nestled beneath the deep shadow of a coastal boulder, Ryo crouches cross-legged in an unbuttoned vintage bowling shirt and dark navy bikini, peering over lowered sunglasses with deadpan eyes while chewing wild sea kelp.",
-    "animaCaption": "Photographed from a cool low three-quarter angle inside the coastal boulder shadow, Ryo peers over lowered sunglasses in an open vintage shirt and navy bikini chewing sea kelp.",
+    "promptProse": "She sits cross-legged atop a broad flat granite boulder nestled beneath the cool dappled canopy of coastal pines right beside a sunlit summer beach. With deadpan serene concentration, she nibbles lightly on a slender crisp strip of wild dried seaweed while her other hand rests casually near her ankle. Her calm gaze drifts sideways past the crisp shade boundary toward blinding bright sunlight glittering over rolling turquoise surf. Gentle pine needles cast lacy patterns across warm gray stone, blending refreshing cool shadows with vibrant breezy coastal color. Quirky deadpan humor and unhurried seaside laziness radiate effortlessly from the quiet shaded perch.",
+    "animaCaption": "Relaxing cross-legged atop a wide shaded boulder near the edge of a sunny beach, she calmly nibbles a tiny strand of wild dried seaweed. Deep cool pine shade washes softly over her tranquil face while her aloof gaze wanders out toward blinding sunlit turquoise ocean waves. Lacy tree shadows dapple across rough gray granite and clumps of dry coastal grass along the stone rim. Bright summer surf sparkles vividly beneath puffy white clouds across the background horizon. Dry quirky humor, crisp shade-and-sun contrast, refreshing coastal palette, relaxed outdoor framing.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "broad flat granite boulder shaded by coastal pine branches",
+        "bbox": [
+          0.6,
+          0.04,
+          0.98,
+          0.92
+        ]
+      },
+      {
+        "caption": "overhanging coastal pine canopy casting lacy cool shadows",
+        "bbox": [
+          0.02,
+          0.02,
+          0.36,
+          0.56
+        ]
+      },
+      {
+        "caption": "bright sunlit turquoise ocean waves sparkling beyond the shade",
+        "bbox": [
+          0.32,
+          0.62,
+          0.68,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_tea_spoon",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3029,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "specter_arknights_tea_spoon",
     "characterId": "specter_arknights",
     "outfitId": "abyss_tea",
-    "title": "幽灵鲨 · 茶匙碰杯",
+    "title": "幽灵鲨 · 午后茶室的茶匙碰杯",
     "category": "泰拉日常",
     "description": "茶匙轻轻碰到杯壁，她便停了手。她抬头问你，刚才是不是也听见了很远的潮声。",
-    "location": "茶室",
-    "action": "轻搅杯中的茶",
+    "location": "光影静谧的复古木质茶室窗边圆桌",
+    "action": "静坐窗边木椅轻搅瓷杯热茶，低眸注视茶匙划开琥珀色茶面的细微涟漪",
     "timeOfDay": "下午",
     "lighting": "暖色窗光",
-    "camera": "中景，杯碟与桌面同框",
+    "camera": "quiet eye-level three-quarter shot across the sunlit porcelain tea service",
     "mood": "柔和",
     "sceneTags": [
       "sitting",
@@ -26,28 +26,81 @@
       "warm window light",
       "medium shot"
     ],
-    "promptProse": "In a wood-paneled tea salon, Specter stirs a delicate porcelain teacup with a silver spoon at a wooden table, red eyes quiet as soft afternoon window light filters through lace blinds, casting gentle patterned light across her white hair, the teacup, and an antique mantel clock.",
-    "animaCaption": "Seated at a wooden table in a quiet paneled tea salon, she slowly stirs a porcelain teacup with a silver spoon, her eyes calm and distant. Soft afternoon light filters through lace blinds across the table and mantel clock.",
+    "promptProse": "Seated calmly beside a tall paned window in a hushed tearoom, she holds a slender silver teaspoon between poised fingertips. With a slow circular motion she stirs amber tea inside a delicate white porcelain cup, watching thin curls of steam spiral upward through slanted afternoon sunbeams. A matching saucer, glazed ceramic teapot, and lace coaster sit neatly arranged across the dark polished wood table before her. Her tranquil expression remains angled downward toward the rippling tea surface, completely absorbed in the soft chime of silver on china. Muted cream plaster walls and warm amber light lend timeless stillness to the refined afternoon pause.",
+    "animaCaption": "She sits peacefully at a polished wooden table inside a quiet afternoon tearoom, gently stirring tea with a silver spoon. Wisps of warm steam curl upward from the white porcelain cup as golden window light slices across the saucer and glazed teapot. Her calm gaze rests downward on the swirling amber liquid rather than out toward the room. Tall paned glass behind her casts crisp diagonal window shadows across muted cream walls and dark wood grain. A refined three-quarter composition celebrates delicate motion and unhurried quiet.",
     "promptTokens": [
-      "sitting",
-      "wood-paneled tea salon",
+      "1girl",
+      "solo",
+      "seated at table",
       "stirring tea",
-      "teacup",
+      "silver teaspoon",
       "porcelain teacup",
-      "tea table",
-      "lace blinds",
-      "window light",
-      "soft afternoon light",
-      "antique mantel clock",
-      "medium close-up"
+      "off-camera gaze",
+      "downcast eyes",
+      "calm expression",
+      "afternoon tearoom",
+      "rising steam",
+      "amber tea",
+      "ceramic teapot",
+      "white saucer",
+      "dark wood table",
+      "tall window",
+      "diagonal sunbeams",
+      "cream wall",
+      "soft shadows",
+      "quiet atmosphere",
+      "three-quarter shot",
+      "shallow depth of field",
+      "refined mood",
+      "warm highlights",
+      "gentle ripple",
+      "classic interior",
+      "peaceful moment",
+      "crisp china texture",
+      "balanced framing"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "white porcelain teacup with rising steam and silver spoon",
+        "bbox": [
+          0.56,
+          0.44,
+          0.78,
+          0.66
+        ]
+      },
+      {
+        "caption": "glazed ceramic teapot on polished dark wood table",
+        "bbox": [
+          0.46,
+          0.7,
+          0.74,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall paned window casting slanted afternoon sunlight",
+        "bbox": [
+          0.02,
+          0.02,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

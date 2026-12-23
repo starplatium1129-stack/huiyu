@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_sfw_b8_03",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 60,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "futaba_rio_sfw_b8_03",
     "title": "双叶理央 · 雨夜的一碗热汤",
     "category": "日常生活",
     "characterId": "futaba_rio",
     "outfitId": "sfw_refined_daily",
-    "description": "理央穿深红夹克坐在便利店窗边，先把起雾的眼镜轻轻往上推，再用汤匙搅开热汤。折好的伞放在脚边，玻璃映着雨痕，她看见汤面升起的热气，紧绷的眉头终于舒展开。",
-    "location": "便利店窗边座位",
-    "action": "推好起雾的眼镜，用汤匙轻搅热汤。",
+    "description": "雨夜冷清的便利店靠窗高脚座前，她推好微微起雾的眼镜，用汤匙轻轻搅动冒着热气的纸碗热汤。",
+    "location": "雨夜灯光通明的便利店靠窗座位",
+    "action": "安静地坐在便利店窗边吧台高凳上，一手轻扶起雾的眼镜框，另一手用小勺轻缓搅拌热气腾腾的热汤，视线落在不断扩散的涟漪上。",
     "timeOfDay": "night",
-    "lighting": "soft shop lighting",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "室内清冷明亮的荧光白光与窗外湿润街面反射的橘红车灯形成细腻对比。",
+    "camera": "沿窗台微斜抓拍构图，利用玻璃雨痕与倒影营造孤独又温暖的都市夜色。",
+    "mood": "微凉、治愈、宛如雨夜里手心捂热的一杯温汤。",
     "sceneTags": [
       "sitting_at_counter",
       "soup",
@@ -30,25 +30,40 @@
       "relieved",
       "medium_shot"
     ],
-    "promptProse": "Her glasses settled, she stirs the hot soup with one hand as her brow relaxes. Soft shop light catches the steam against the rain-marked window; the folded umbrella rests below the counter.",
+    "promptProse": "She perches on a tall stool along the window counter of a convenience store on a rainy night, adjusting fogged reading glasses with one hand while stirring a steaming paper cup of hot soup with a plastic spoon and gazing downward. Beside the cup sit a folded paper napkin, a chilled bottled drink, and a printed paper receipt at one corner. late-night clutter adds quiet warmth, including condensation beading along the lower window glass, a cup ring on the faux-wood laminate, a plastic shopping bag tucked near the rail, and rising wisps of fragrant steam. Left, clean white tile shelves glimmer dimly behind glass reflections, right, rain-streaked panes blur passing headlights into golden bokeh, and behind, vacant aisles hum under lights. Crisp fluorescent brightness contrasts with deep indigo rainy pavement outside, in a candid angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "soup",
-      "spoon",
-      "umbrella",
       "convenience store",
-      "rain",
-      "window",
-      "medium shot",
-      "glasses",
+      "rainy night",
+      "photo background",
+      "window counter",
+      "perched on stool",
+      "off-camera gaze",
+      "adjusting glasses",
+      "fogged glasses",
       "stirring soup",
-      "steam",
-      "shop light",
-      "folded umbrella"
+      "paper soup cup",
+      "rising steam",
+      "plastic spoon",
+      "bottled drink",
+      "curled receipt",
+      "paper napkin",
+      "rain-streaked window",
+      "headlight bokeh",
+      "wet street glow",
+      "fluorescent light",
+      "indigo night",
+      "quiet solitude",
+      "urban warmth",
+      "candid angled framing",
+      "window reflections",
+      "natural clutter",
+      "late night",
+      "cozy contrast",
+      "soft depth of field",
+      "reflective mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The folded umbrella rests below the counter while she stirs the soup."
+    "animaCaption": "She perches on a tall stool at a convenience store window counter on a rainy night, adjusting fogged glasses while stirring a steaming cup of hot soup. A napkin, bottled drink, and curled receipt sit beside her. Window condensation, a faint cup ring, and rising steam ground the scene. Bright shelves reflect on the left, rain-streaked glass blurs golden headlights on the right, and quiet aisles recede behind her. Crisp indoor light meets rainy night indigo in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming paper cup of hot soup with small spoon and napkin",
+        "bbox": [
+          0.58,
+          0.44,
+          0.8,
+          0.62
+        ]
+      },
+      {
+        "caption": "rain-streaked window glass blurring glowing golden headlights",
+        "bbox": [
+          0.09,
+          0.68,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "chilled bottled drink and curled paper receipt on counter",
+        "bbox": [
+          0.64,
+          0.12,
+          0.86,
+          0.28
+        ]
+      }
+    ]
   }
 }

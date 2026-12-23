@@ -1,49 +1,55 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_bedroom_plush_oversized_knit",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2636,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "hiuchidani_mei_bedroom_plush_oversized_knit",
     "characterId": "hiuchidani_mei",
     "outfitId": "plush_weekend",
-    "title": "火打谷爱衣 · 周末居室的露肩毛衣独处",
+    "title": "火打谷爱衣 · 周末居室的暖灯独处",
     "category": "私密温存",
     "description": "暖黄色壁灯亮起的私密卧室内，爱衣坐在木质地板坐垫上。宽松的米白色落肩毛衣微微滑落，露出精致锁骨与雪白香肩。她双手抱着曲起的双膝，目光闪烁地望向镜头，眼中带着不加掩饰的依恋与少女独有的心跳张力。",
-    "recommendedSize": "832x1216",
-    "location": "cozy wooden bedroom corner with warm fairy lights",
-    "action": "她双手抱着曲起的双膝，目光闪烁地望向镜头，眼中带着不加掩饰的依恋与少女独有的心跳张力",
+    "recommendedSize": "1536x960",
+    "location": "挂满暖黄串灯的木质卧室角落",
+    "action": "蜷坐在蓬松靠垫间轻抱双膝，目光带着柔和依恋望向窗侧微亮的串灯",
     "timeOfDay": "night",
     "lighting": "warm amber bedside lamp creating intimate golden glow",
-    "camera": "high angle, three-quarter view, medium shot",
+    "camera": "cozy low-angle corner framing surrounded by plush cushions and soft glowing fairy lights",
     "mood": "温存与动情",
-    "promptProse": "Seated on a cozy floor cushion in her softly lit bedroom, Hiuchidani Mei is framed from an intimate high three-quarter angle hugging her knees inside an oversized off-shoulder knit sweater. Warm lamplight highlights her tanned collarbones, short lavender hair, and green eyes brimming with quiet affection.",
+    "promptProse": "Wrapped inside a snug wooden bedroom corner glowing with tiny warm fairy lights at night, she curls sideways atop a thick pile of plush floor cushions. Drawing both knees comfortably toward her torso, she wraps her forearms lightly around them while tilting her head softly toward a strand of sparkling amber bulbs draped along the wall. Her quiet expressive gaze drifts thoughtfully off-camera into the gentle golden shimmer. Warm oak wainscoting, soft woven throws, a small stuffed pillow, and a low wooden shelf frame the intimate, unhurried weekend sanctuary. Soft glowing highlights and rich wood tones linger warmly across the cozy, private evening nook.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short lavender hair",
-      "hair over one eye",
-      "green eyes",
-      "tanned skin",
-      "sweater",
-      "oversized sweater",
-      "off-shoulder sweater",
-      "bare shoulders",
-      "collarbone",
-      "hugging knees",
-      "sitting on floor",
-      "bedroom",
-      "warm lighting",
-      "blush",
-      "looking up",
-      "high angle",
-      "three-quarter view",
-      "medium shot"
+      "photo background",
+      "cozy wooden bedroom",
+      "curled on plush cushions",
+      "hugging folded knees",
+      "warm glowing fairy lights",
+      "string bulb amber bokeh",
+      "oak wall wainscoting",
+      "soft woven throw blanket",
+      "low wooden corner shelf",
+      "gentle tilted head",
+      "off-camera soft gaze",
+      "intimate weekend night",
+      "shallow depth of field",
+      "warm golden highlights",
+      "rich velvet shadows",
+      "realistic home interior",
+      "relaxed tender posture",
+      "snug corner sanctuary",
+      "muted cream and amber",
+      "subtle lamp glow",
+      "peaceful nighttime calm",
+      "low-angle corner framing",
+      "delicate light reflections",
+      "soft pillow textures",
+      "quiet affectionate mood",
+      "serene nocturnal warmth"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a soft high three-quarter angle in her warm bedroom, Mei sits on a floor cushion hugging her knees in an oversized off-shoulder knit sweater, gazing upward with tanned bare collarbones and a tender blush.",
+    "animaCaption": "She sits curled on plush floor cushions in a cozy wooden bedroom corner lit by delicate warm fairy lights at night. Both arms rest loosely around her raised knees as she tilts her chin toward the glowing string bulbs along the timber wall. Her soft gaze stays gently off-camera, brimming with quiet evening warmth. Folded knitted throws, soft pillows, and dim shadowed shelves enrich the snug interior. Golden bokeh and shallow depth of field create tender domestic intimacy.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -58,6 +64,41 @@
       "high_angle",
       "three_quarter_view",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "fairy light strand",
+        "bbox": [
+          0.06,
+          0.1,
+          0.34,
+          0.9
+        ]
+      },
+      {
+        "caption": "plush floor cushions",
+        "bbox": [
+          0.56,
+          0.14,
+          0.94,
+          0.86
+        ]
+      },
+      {
+        "caption": "low wooden shelf",
+        "bbox": [
+          0.34,
+          0.7,
+          0.78,
+          0.96
+        ]
+      }
     ]
   }
 }

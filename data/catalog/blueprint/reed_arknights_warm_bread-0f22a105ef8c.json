@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_warm_bread",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3088,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.115Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "reed_arknights_warm_bread",
     "characterId": "reed_arknights",
     "outfitId": "bread_linen",
-    "title": "焰影苇草 · 带回来的面包",
+    "title": "焰影苇草 · 晨光餐桌的刚烤面包",
     "category": "泰拉日常",
-    "description": "她把刚买的面包放到桌上，切好后用布盖住，等大家到齐再一起吃。",
-    "location": "厨房",
-    "action": "把面包放到餐桌上",
+    "description": "清早洒满阳光的木质餐桌旁，她坐着双手轻托装有温热面包的牛皮纸袋，低头嗅着麦香露出安心浅笑。",
+    "location": "采光温暖清新的居家厨房木餐桌",
+    "action": "坐于厨房餐桌前轻轻倾身，双手展开微温的牛皮纸袋口将烤得金黄的面包放上木板，神情柔和专注。",
     "timeOfDay": "清晨",
-    "lighting": "窗边暖光",
-    "camera": "中景，面包和木桌同框",
-    "mood": "温暖",
+    "lighting": "斜照晨光穿透玻璃窗洒在面包金黄表皮上，木纹桌面泛着柔亮暖意",
+    "camera": "斜侧平视近景，借前景黄油皿与果酱罐增添温润质感",
+    "mood": "朴实、治愈、充满麦香的宁静早晨",
     "sceneTags": [
       "standing",
       "bread",
@@ -26,27 +26,80 @@
       "morning",
       "medium shot"
     ],
-    "promptProse": "In a cozy sunlit kitchen, Reed places a freshly baked round artisanal loaf onto an oiled wooden cutting board. A checkered linen cloth, an earthen bread crock, and a steaming kettle on the hearth add warmth to the rustic morning scene.",
-    "animaCaption": "Covering the sliced crusty loaf with a clean linen cloth, she sets the bread basket in the center of the sunlit table with a tranquil smile.",
+    "promptProse": "She sits gently forward at a sunlit wooden kitchen table, guiding a crusty golden loaf from a kraft paper bag onto a breadboard with a fond downward gaze. A small ceramic butter dish, a glass jar of amber marmalade, and a simple white mug steaming with morning tea sit arranged right within reach. Toasted crumbs scattered along the grain, a blunt wooden butter knife, a folded cotton napkin, and faint steam condensation on the window corner add cozy breakfast authenticity. On the left sheer kitchen curtains glow softly beside potted fresh rosemary, on the right simple wooden pantry shelves hold stacked ceramic plates, and in the background a quiet sunlit sink awaits beneath clean tiles. Soft golden morning sunlight contrasts pleasantly with cool creamy shadows as delicate warm steam drifts lazily upward, captured from a candid angled perspective.",
+    "animaCaption": "She sits at a sunlit wooden table, guiding a warm golden loaf from an open kraft paper bag onto a breadboard while smiling down softly. A butter dish, glass jar of marmalade, and steaming white tea mug rest neatly nearby. Scattered crumbs, a wooden butter knife, and folded cotton napkin enrich the table. Sheer curtains and potted rosemary sit left, pantry shelves with plates stand right, and a sunlit sink glows behind. Golden morning rays contrast with soft shadows and gentle steam from a candid angle.",
     "promptTokens": [
-      "standing at kitchen table",
-      "placing rustic bread",
-      "wooden cutting board",
-      "bread knife",
-      "linen cloth",
-      "wicker basket",
-      "ceramic teapot",
-      "rustic kitchen",
-      "warm morning sunlight",
-      "medium shot"
+      "sitting at table",
+      "handling warm bread",
+      "looking downward",
+      "off-camera gaze",
+      "soft gentle smile",
+      "sunny home kitchen",
+      "wooden dining table",
+      "kraft paper bag",
+      "crusty golden loaf",
+      "wooden breadboard",
+      "ceramic butter dish",
+      "amber marmalade jar",
+      "steaming white mug",
+      "scattered bread crumbs",
+      "butter knife",
+      "folded cotton napkin",
+      "sheer kitchen curtains",
+      "potted rosemary",
+      "pantry dish shelves",
+      "clean tiled backsplash",
+      "golden morning sunlight",
+      "cool creamy shadows",
+      "gentle rising steam",
+      "warm cozy mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "grooved wooden breadboard holding a warm golden loaf and open kraft paper bag",
+        "bbox": [
+          0.6,
+          0.3,
+          0.9,
+          0.68
+        ]
+      },
+      {
+        "caption": "sheer sunlit kitchen curtains beside potted rosemary on the left windowsill",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "open pantry shelves lined with stacked ceramic plates on the right wall",
+        "bbox": [
+          0.1,
+          0.7,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

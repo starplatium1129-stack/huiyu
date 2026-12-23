@@ -1,42 +1,57 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_book_corner",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2418,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "shiiba_tsumugi_book_corner",
     "characterId": "shiiba_tsumugi",
     "outfitId": "plaid_casual",
-    "title": "椎叶紬 · 书里夹着的清单",
+    "title": "椎叶紬 · 客厅扶手椅上的书页清单",
     "category": "居家日常",
-    "description": "翻到书页中间时，一张购物清单滑了出来。紬把纸摊在膝上，给已经找到的东西画了个圈。",
-    "location": "living room armchair",
-    "action": "紬把纸摊在膝上，给已经找到的东西画了个圈",
+    "description": "午后阳光静静铺在客厅角落的软垫扶手椅上，她蜷坐在椅中，把夹在旧书里的手写清单摊在膝前细细画圈。",
+    "location": "午后安静温暖的居家客厅阅读角",
+    "action": "斜靠在宽大的布艺扶手椅里，低头用细笔在摊开的清单纸上轻轻画下圆圈。",
     "timeOfDay": "afternoon",
-    "lighting": "window light",
-    "camera": "cozy slightly high three-quarter armchair angle peering down over open book and penciled shopping slip, medium shot",
-    "mood": "放松",
-    "promptProse": "Seen from a cozy slightly elevated three-quarter perspective beside the sunlit armchair, Tsumugi sits comfortably with an open book on her lap, circling an item on a slipped shopping list with her pencil in gentle window daylight.",
+    "lighting": "侧窗透入柔和斜阳，照亮米色椅垫与微黄纸页，墙角书柜沉在温润暗影里",
+    "camera": "扶手椅侧前方低机位微斜拍，前景略带茶几绿植虚化，营造私密阅读角落感",
+    "mood": "安心、恬静、带着整理旧物的满足",
+    "promptProse": "Curled comfortably inside a plush upholstered living room armchair, she leans slightly forward with her eyes fixed on a folded handwritten list spread over an open hardcover book. Across the adjacent wooden side table rest a ceramic teapot, a small saucer with dried biscuits, and a slim mechanical pencil poised beside a brass bookmark. A stray hairclip, an uncoiled yarn end, and a crumpled paper receipt add unforced domestic clutter along the tabletop edge. Tall bookcases crammed with paperbacks stand along the left wall, a sheer curtained window casts grid shadows from the right, and a woven rug stretches toward a dim doorway in the background. Soft golden afternoon light contrasts against cool room shadows while floating dust motes drift across a low side-angled candid frame.",
     "promptTokens": [
-      "cozy sunlit reading corner",
-      "plush armchair",
-      "sitting tucked comfortably",
-      "open book on lap",
-      "circling item on paper shopping list with pencil",
-      "quiet concentrated smile",
-      "warm afternoon window light",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
+      "curled in armchair",
+      "sitting",
+      "living room",
+      "photo background",
       "looking down",
-      "medium shot",
-      "depth of field"
+      "off-camera gaze",
+      "open hardcover book",
+      "handwritten list",
+      "mechanical pencil",
+      "brass bookmark",
+      "ceramic teapot",
+      "biscuit saucer",
+      "side table",
+      "household clutter",
+      "woven rug",
+      "bookcase",
+      "sheer curtain",
+      "afternoon sunlight",
+      "grid shadows",
+      "floating dust motes",
+      "cozy interior",
+      "peaceful mood",
+      "low angle",
+      "side view",
+      "candid framing",
+      "shallow depth of field",
+      "warm tones",
+      "quiet home"
     ],
-    "animaCaption": "Seen from a cozy slightly elevated three-quarter angle beside the sunlit armchair, she curls up with an open book in her lap circling an item on a slipped shopping list in pencil.",
+    "animaCaption": "Curled inside a plush living room armchair, she looks down at a handwritten list laid over an open hardcover book while tracing a neat circle. A ceramic teapot, biscuit saucer, and slim pencil rest beside a brass bookmark on the side table. A tiny stray clip, loose yarn, and folded receipt add quiet household clutter. Full bookcases stand left, a sheer-curtained window brightens the right, and a woven rug leads into the background. Golden afternoon light meets gentle shadows as dust motes drift through a low side-angled candid view.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -52,6 +67,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "looking_down"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall wooden bookcases packed with paperbacks",
+        "bbox": [
+          0.04,
+          0.02,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "a wooden side table with a ceramic teapot",
+        "bbox": [
+          0.54,
+          0.66,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "a sheer curtained window casting soft daylight",
+        "bbox": [
+          0.06,
+          0.74,
+          0.56,
+          0.98
+        ]
+      }
     ]
   }
 }

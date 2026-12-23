@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_rehearsal_sofa",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1833,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yamada_ryo_r18_rehearsal_sofa",
     "characterId": "yamada_ryo",
-    "title": "山田凉 · 排练室旧沙发的慵懒沉溺",
+    "title": "山田凉 · 排练室旧沙发的午夜沉静",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
@@ -16,29 +16,39 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "演出散场后空无一人的隔音排练室，褪去一切衣物的成年凉慵懒地靠在旧皮沙发深处。修长匀称的冷白身躯在昏暗暖光下泛着微光，泪痣在潮红的面庞上愈发引人注目。少女微张双腿、散漫地抬眼勾住你的视线——「难得单独留下来……不想只听我弹琴吧？」",
-    "action": "靠在旧皮沙发上，双腿微敞，眼神迷离慵懒地看着前方",
-    "location": "空无一人的隔音排练室角落",
+    "action": "陷坐在磨损旧皮沙发里轻抱木吉他琴颈，双目半阖侧靠扶手，听着空气里的余音发呆",
+    "location": "空无一人的隔音乐队排练室旧皮沙发角落",
     "timeOfDay": "深夜",
     "mood": "迷离慵懒",
     "lighting": "昏暗温暖的排练室顶灯与阴影交错",
-    "camera": "moody high angle looking down over studio leather sofa, looking up, cowboy shot",
+    "camera": "Moody wide studio corner frame surrounded by dark acoustic foam panels, guitar amps, and warm neon floor lamp glow.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "sitting on leather sofa",
-      "spread legs",
-      "slender",
-      "mole under eye",
-      "blush",
-      "dim lighting",
-      "intimate",
-      "cowboy shot",
-      "half-closed eyes",
-      "warm lighting",
-      "from above",
-      "high angle",
-      "looking up",
-      "depth of field"
+      "1girl",
+      "solo",
+      "slouched",
+      "leather sofa",
+      "armrest",
+      "bass guitar",
+      "sleepy gaze",
+      "looking away",
+      "rehearsal room",
+      "acoustic foam",
+      "guitar amplifier",
+      "coiled cables",
+      "microphone stand",
+      "floor lamp",
+      "amber glow",
+      "indigo shadows",
+      "midnight",
+      "indoor",
+      "quiet studio",
+      "indie mood",
+      "relaxed poise",
+      "melancholic calm",
+      "textured walls",
+      "shallow focus",
+      "warm dark palette",
+      "photo background"
     ],
     "sceneTags": [
       "rehearsal_room",
@@ -55,16 +65,51 @@
       "looking_up",
       "depth_of_field"
     ],
-    "promptProse": "Captured from a moody high-angle perspective looking down over the worn leather sofa in the soundproof studio corner, she reclines languidly with arms resting along the cushions and glances up through half-closed eyes as dim lamplight grazes her pale flushed skin.",
+    "promptProse": "She sinks effortlessly into the worn cushions of an aging dark leather sofa tucked into the dim corner of an empty soundproof music rehearsal room. One arm drapes casually across the scuffed armrest while a weathered bass guitar leans securely against the couch beside her knee. With heavy-lidded calm eyes gazing vaguely toward the opposite wall, she drifts quietly inside the muffled late-night stillness after practice ends. Warm amber glow from a low floor lamp brushes lightly over coiled instrument cables, amplifier knobs, and textured dark acoustic foam panels. Cool indie solitude and relaxed artistic melancholy fill the intimate midnight studio.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Captured from a moody high-angle perspective over the worn leather sofa, her arms rest along the cushions as she gazes up in the dim soundproof studio corner.",
+    "animaCaption": "Slouched comfortably into a worn leather couch inside a silent late-night rehearsal room, she leans sideways against the soft armrest lost in quiet thought. A well-used bass guitar rests upright beside her knee next to coiled black audio cables pooling across the floor. Low golden lamp light illuminates brushed metal amplifier dials, a resting microphone stand, and patterned dark acoustic wall foam. Deep indigo shadows embrace the cramped indie studio in peaceful post-jam exhaustion. Moody alternative atmosphere, warm amber and slate contrast, authentic studio clutter, calm detached poise.",
     "nsfwTokens": [
       "nipples",
       "pussy"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "worn dark leather sofa tucked against acoustic wall foam",
+        "bbox": [
+          0.38,
+          0.06,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "weathered electric bass guitar leaning beside the couch",
+        "bbox": [
+          0.34,
+          0.7,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "vintage guitar amplifier and coiled cables on the floor",
+        "bbox": [
+          0.56,
+          0.02,
+          0.94,
+          0.28
+        ]
+      }
     ]
   }
 }

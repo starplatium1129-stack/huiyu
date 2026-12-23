@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_shower",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 856,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "坐在长椅上，一手用布擦角，另一手留在毛巾下。",
+    "action": "坐在温热木质长椅上微微低头，一手轻扶身旁木桶边缘，静静听着流水与雾气声响，晨光透入磨砂高窗。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "high-angle three-quarter view through steam haze, looking up, medium shot, depth of field",
+    "camera": "serene atmospheric wide framing looking softly through drifting morning steam and slatted wood",
     "category": "成人私密",
     "characterId": "sorasaki_hina",
     "coverageTags": [
@@ -20,38 +20,41 @@
     "id": "sorasaki_hina_shower",
     "kreaStyleHint": "",
     "lighting": "soft morning light through high window, gentle steam haze, clean bright glow",
-    "location": "歌赫娜风纪委员宿舍浴室",
+    "location": "蒸气轻漫的歌赫娜风纪委员宿舍浴室",
     "mood": "清爽认真",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "shower_towel",
-    "promptProse": "Seen from a soft high-angle three-quarter perspective beside the private shower bench, Hina sits with one knee raised drying her horn with a cloth while her other hand slips beneath the damp purple-edged towel. Morning light enters from a high window through swirling steam.",
+    "promptProse": "She sits quietly perched on a smooth cedar bench inside a serene steam-filled morning bathhouse room, shoulders relaxed in the gentle warmth. One hand rests lightly along the carved rim of a cypress water basin beside her, while her head tilts calmly downward away from the lens. Wisps of translucent mist drift across pale slate tiles and frosted high transom windows lit by cool crisp dawn rays. Rippling reflections shimmer inside a dark stone soaking tub beside copper fixtures and softly glowing glass sconces. Silvery steam, warm cedar grain, and hushed blue shadows evoke restful morning solitude.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "wet towel",
-      "see-through",
-      "sitting",
-      "knee up",
-      "horns",
-      "wings",
-      "bench",
-      "steam",
-      "morning",
-      "white towel",
-      "purple edging",
-      "holding cloth",
-      "drying horn",
-      "window light",
-      "medium shot",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "depth of field"
+      "bathhouse interior",
+      "cedar bench",
+      "seated pose",
+      "drifting steam",
+      "wooden basin",
+      "lowered gaze",
+      "relaxed shoulders",
+      "slate tiles",
+      "frosted window",
+      "dawn rays",
+      "stone tub",
+      "water ripples",
+      "copper fixtures",
+      "glass sconces",
+      "misty atmosphere",
+      "silvery vapor",
+      "warm cedar",
+      "cool blue shadows",
+      "wide framing",
+      "restful solitude",
+      "soft focus",
+      "early morning",
+      "airy haze",
+      "gentle contrast",
+      "serene mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -67,7 +70,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "清晨",
-    "title": "空崎日奈 · 风纪委员长的晨浴",
-    "animaCaption": "Seen from a soft high-angle three-quarter perspective through morning bath steam, one hand dries her horn with a cloth while the other rests beneath her damp towel."
+    "title": "空崎日奈 · 晨雾浴室的静谧片刻",
+    "animaCaption": "She sits calmly on a smooth cedar bench inside a misty morning bath room, resting one hand gently on a wooden basin rim. Her gaze stays softly lowered away from the camera while drifting steam curls gently around her shoulders. Crisp dawn light breaks through frosted high windows, illuminating slate wall tiles and shimmering ripples in the stone tub. Copper taps and warm muted sconces softly glow through the airy vapor. Cool morning blues and cedar warmth craft serene quiet solitude.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden basin",
+        "bbox": [
+          0.56,
+          0.14,
+          0.78,
+          0.34
+        ]
+      },
+      {
+        "caption": "frosted window",
+        "bbox": [
+          0.1,
+          0.6,
+          0.38,
+          0.94
+        ]
+      },
+      {
+        "caption": "stone tub",
+        "bbox": [
+          0.52,
+          0.64,
+          0.88,
+          0.96
+        ]
+      }
+    ]
   }
 }

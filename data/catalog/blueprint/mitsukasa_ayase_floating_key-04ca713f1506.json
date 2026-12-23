@@ -1,44 +1,55 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_floating_key",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2432,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mitsukasa_ayase_floating_key",
     "characterId": "mitsukasa_ayase",
     "outfitId": "yellow_blazer",
-    "title": "三司绫濑 · 够不到的钥匙",
+    "title": "三司绫濑 · 狭小房间的悬浮钥匙",
     "category": "能力日常",
-    "description": "钥匙掉到了柜子后面。绫濑蹲下查看，确认周围没人后，让它轻轻浮到自己伸出的手边。",
-    "location": "small room",
-    "action": "绫濑蹲下查看，确认周围没人后，让它轻轻浮到自己伸出的手边",
+    "description": "安静午后的小房间里，阳光从高窗洒在木地板上，她蹲下身子微微前倾，目光警觉又专注地盯着正轻轻悬浮在掌心上方的金属钥匙。",
+    "location": "午后安静微尘漂浮的狭小木质房间",
+    "action": "屈膝蹲在木地板旁，身形略微压低并伸出一只手掌，视线紧盯着正从低矮柜缝间缓缓漂浮起的一串银色小钥匙。",
     "timeOfDay": "afternoon",
-    "lighting": "window light",
-    "camera": "slightly high three-quarter angle down sunlit cabinet corner with foreshortened reaching hand and floating key, medium shot",
-    "mood": "谨慎",
-    "promptProse": "Viewed from a slightly elevated three-quarter angle in the secluded space beside a wooden cabinet, Ayase crouches cautiously and extends her hand forward as a brass key levitates toward her fingertips in faint telekinetic motes under slanted afternoon sunbeams.",
+    "lighting": "斜射午后日光从百叶高窗透入，照亮漂浮微尘与悬浮钥匙折射出的细碎银光",
+    "camera": "极低角度斜侧近景抓拍，以矮柜缝隙与漂浮钥匙作视觉焦点",
+    "mood": "神秘奇趣、屏息凝神的小小秘密",
+    "promptProse": "She crouches low beside a narrow wooden storage cabinet in a quiet small room, extending one open palm as she gazes at a small brass key levitating gently just inches above her fingertips. Nearby rest the dusty timber cabinet baseboard, a woven straw storage basket pulled slightly ajar, and a warm wooden stool tucked beside the wall. Small details include a stray rubber band, a folded cotton rag lying flat on the oak planks, and faint lint caught along the skirting gap. To the left, angled sunlight streams through a high slatted window; to the right, a closed interior door and a plain wall calendar fade into quiet shadow. Bright golden afternoon beams carve sharp light strips across cool floor shade as faint dust motes shimmer around the floating key, in a candid angled low perspective.",
     "promptTokens": [
-      "quiet room interior",
-      "crouching beside wooden cabinet",
-      "reaching hand forward",
+      "crouching on wood floor",
+      "extending open palm",
+      "watching floating key",
+      "off-camera gaze",
       "levitating brass key",
-      "faint telekinetic shimmer",
-      "sparkling light motes",
-      "slanted afternoon sunbeams",
-      "floating dust",
-      "wooden floorboards",
-      "cautious focused expression",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "foreshortening",
-      "medium shot",
-      "depth of field"
+      "small wooden room",
+      "narrow storage cabinet",
+      "woven straw basket",
+      "plain wooden stool",
+      "rubber band",
+      "folded cotton rag",
+      "oak floorboards",
+      "high slatted window",
+      "closed interior door",
+      "wall calendar",
+      "golden afternoon beams",
+      "sharp light strips",
+      "cool floor shade",
+      "floating dust motes",
+      "glinting metal key",
+      "quiet secret mood",
+      "candid angled shot",
+      "low ground perspective",
+      "shallow depth of field",
+      "subtle magical realism",
+      "hushed atmosphere",
+      "photo background"
     ],
-    "animaCaption": "Viewed from a slightly elevated three-quarter angle beside the wooden cabinet, she crouches with one foreshortened hand extended as a brass key floats toward her fingertips through sunlit dust motes.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She crouches beside a narrow wooden cabinet, holding out one open palm while watching a small brass key levitate slightly above her fingertips. The dusty cabinet baseboard, a woven storage basket, and a plain wooden stool sit in the foreground. A stray rubber band, a folded cotton rag, and tiny floor lint ground the everyday scene. Slatted high-window sunlight cuts across from the left, while a door and wall calendar fade rightward. Golden afternoon beams contrast cool floor shadows as dust drifts around the hovering key in a candid angled low shot.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -55,6 +66,41 @@
       "from_above",
       "slightly_high_angle",
       "foreshortening"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "small brass key hovering gently above her open palm",
+        "bbox": [
+          0.46,
+          0.56,
+          0.62,
+          0.72
+        ]
+      },
+      {
+        "caption": "narrow wooden storage cabinet and woven straw basket",
+        "bbox": [
+          0.36,
+          0.04,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "plain wooden stool resting beside the closed door",
+        "bbox": [
+          0.54,
+          0.72,
+          0.88,
+          0.94
+        ]
+      }
     ]
   }
 }

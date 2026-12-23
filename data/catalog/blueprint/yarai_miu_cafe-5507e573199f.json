@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_cafe",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2396,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
   "data": {
     "id": "yarai_miu_cafe",
     "characterId": "yarai_miu",
     "outfitId": "lavender_knit",
-    "title": "矢来美羽 · 咖啡馆的临窗位",
+    "title": "矢来美羽 · 咖啡馆的临窗席",
     "category": "休息",
-    "description": "美羽在窗边坐下，将点好的饮料放在桌上，望了一会儿外面的街道。",
-    "location": "cafe by a window",
-    "action": "美羽在窗边坐下，将点好的饮料放在桌上，望了一会儿外面的街道",
+    "description": "午后安静的街角咖啡馆里，她坐在临窗卡座木桌旁，指尖轻碰玻璃杯壁，静静望着窗外微风拂过的街道。",
+    "location": "采光柔和的街角咖啡馆临窗木桌",
+    "action": "端坐于临窗咖啡桌旁，单手轻轻扶着玻璃杯，侧首凝望窗外明亮的街景与行人树影。",
     "timeOfDay": "afternoon",
-    "lighting": "window light",
-    "camera": "first-person slightly high three-quarter terrace-table angle past coffee mug with sunlit harbor water beyond, medium shot",
-    "mood": "悠闲",
-    "promptProse": "Seen from a breezy first-person slightly elevated perspective across a round quayside terrace table, Miu holds her porcelain coffee cup in both hands and turns toward the viewer with a gentle smile under crisp morning sun and calm harbor waters.",
+    "lighting": "通透午后阳光穿过玻璃窗洒在桌面木纹上，室内深处保留温暖柔和的木质阴影",
+    "camera": "斜侧微低机位，以窗框与玻璃杯反射营造安静纵深，宽画幅",
+    "mood": "惬意、从容、午后放空的文艺气息",
+    "promptProse": "She sits quietly in a cushioned window booth at a cozy corner cafe, resting one hand loosely beside a tall glass of iced coffee while her relaxed gaze follows the sunlit street outside off-camera. A small ceramic saucer with a silver spoon, a folded paper menu card, and a tiny glass bud vase holding a single white daisy sit across the warm oak tabletop. Condensation rings beneath the cork coaster, a tucked sugar packet, a brass napkin dispenser, and a half-read paperback notebook add everyday café charm. On the left broad mullioned windows frame brick sidewalks and leafy trees, on the right dark wood wainscoting borders neighboring empty booths, and in the background a chalkboard menu glows dimly above the espresso counter. Bright afternoon window light contrasts with warm amber indoor shadows as faint glass reflections shimmer gently, photographed from a candid angled view.",
     "promptTokens": [
-      "quayside cafe terrace",
-      "round outdoor table",
-      "sitting",
-      "cupping coffee mug",
-      "both hands",
-      "turning toward viewer",
-      "gentle smile",
-      "striped terrace awning",
-      "calm harbor water",
-      "crisp morning sunlight",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "sitting in booth",
+      "resting hand on table",
+      "looking out window",
+      "off-camera gaze",
+      "calm relaxed mood",
+      "corner cafe interior",
+      "oak tabletop",
+      "iced coffee glass",
+      "cork coaster",
+      "ceramic saucer",
+      "folded menu card",
+      "glass bud vase",
+      "white daisy",
+      "sugar packet",
+      "napkin dispenser",
+      "paperback notebook",
+      "mullioned glass window",
+      "leafy street view",
+      "wood wainscoting",
+      "chalkboard menu",
+      "espresso bar background",
+      "afternoon sunlight",
+      "amber indoor shadow",
+      "window reflections",
+      "gentle quiet atmosphere",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
-    "animaCaption": "Seen from a breezy first-person slightly elevated angle across the sunlit quayside terrace table, she cups her porcelain mug with both hands and smiles warmly against the calm morning harbor.",
+    "animaCaption": "She sits quietly in a cafe window booth, resting one hand near an iced coffee glass while looking out at the sunlit street. A ceramic saucer, folded menu card, and small bud vase with a single daisy anchor the oak table. Cork coaster rings, a sugar packet, napkin dispenser, and paperback notebook add subtle clutter. Broad mullioned windows frame trees on the left, wood wainscoting lines the right, and a chalkboard espresso bar recedes behind. Warm afternoon light contrasts with soft amber shadows and window reflections from a candid angle.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -54,6 +68,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "broad mullioned cafe window looking out onto sunlit leafy street trees on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "iced coffee glass beside a tiny bud vase and napkin dispenser on the oak table",
+        "bbox": [
+          0.58,
+          0.06,
+          0.9,
+          0.34
+        ]
+      },
+      {
+        "caption": "distant chalkboard menu glowing dimly above the wooden espresso bar on the right",
+        "bbox": [
+          0.12,
+          0.7,
+          0.54,
+          0.96
+        ]
+      }
     ]
   }
 }

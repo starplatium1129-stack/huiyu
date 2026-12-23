@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "rapi_red_hood_awakening_flame_resonance",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1802,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rapi_red_hood_awakening_flame_resonance",
-    "title": "拉毗 · 绯红风暴中小红帽核心共鸣觉醒",
+    "title": "拉毗 · 绯红风暴中的重装共鸣",
     "category": "觉醒绝唱",
     "characterId": "rapi_nikke",
     "outfitId": "red_hood_resonating_overcoat",
     "adult": false,
     "description": "狂暴的钢铁废墟与雷暴中心，地底升腾起灼热滚烫的狂烈气流。拉毗身上的军装外衣在风中狂猎舞动，体内的核心过载轰鸣，双眸爆发出如同红莲烈火般耀眼的灼目金红辉光。身后浮现出传奇怪兽般的巨狼能量幻影，深红风衣下摆飞卷，单手持枪冷傲睥睨一切强敌，完美展现出方舟最强兵器觉醒瞬间的无敌霸气。",
-    "location": "地表焦黑的巨坑战场中心、能量肆虐的废墟雷暴中",
-    "action": "单手持巨型重装突击炮，周身烈焰缠绕，双眼燃起炽红光焰，霸气睥睨全场",
+    "location": "地表焦黑的巨坑战场中心与能量肆虐的废墟雷暴中",
+    "action": "单膝稳稳跪踞在龟裂焦黑的巨坑岩石上，单手紧握重型突击炮撑地稳住身形，周身缠绕炽热火光，昂首望向雷云翻涌的战场深处",
     "timeOfDay": "黑夜",
     "lighting": "炽烈的绯红等离子烈焰与环绕的血红电弧形成的超强戏剧性高动态光效",
-    "camera": "dramatic low-angle heroic three-quarter shot from below, wind-blown coat spreading outward",
+    "camera": "epic low battlefield angle framed through swirling crimson sparks, shattered rubble, and roaring dark storm clouds",
     "mood": "霸气觉醒",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "action",
       "iconic",
@@ -47,32 +47,72 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "devastated battlefield",
-      "crimson lightning",
-      "energy sparks",
-      "wolf aura",
-      "glowing red eyes",
-      "fiery glow",
-      "wind blown hair",
-      "heavy rifle",
-      "holding weapon",
-      "confident smirk",
-      "intense gaze",
-      "trench coat",
-      "flame effects",
-      "epic composition",
-      "dynamic angle",
+      "kneeling",
+      "one knee down",
+      "heavy assault cannon",
+      "gripping weapon",
+      "fierce expression",
+      "glowing eyes",
+      "looking away",
+      "night",
+      "thunderstorm",
+      "crater battlefield",
+      "scorched rock",
+      "glowing fissures",
+      "flying embers",
+      "crimson flames",
+      "swirling sparks",
+      "shattered rubble",
+      "steel wreckage",
+      "dark storm clouds",
+      "lightning flash",
+      "scarlet lighting",
+      "indigo shadows",
+      "dramatic contrast",
       "low angle",
-      "from below",
-      "three-quarter view",
-      "red lightning",
-      "debris",
-      "coat billowing"
+      "epic composition",
+      "high energy",
+      "cinematic lighting"
     ],
-    "promptProse": "Captured from a dramatic low heroic three-quarter angle on a devastated battlefield, Rapi blazes with Red Hood resonance as red lightning and a roaring spectral wolf aura surge behind her billowing scarlet coat and firm grip on her heavy rifle.",
+    "promptProse": "She kneels powerfully on one knee atop fractured scorched rock at the center of a devastated crater battlefield beneath a roaring night storm. One hand grips the heavy frame of a massive assault cannon resting firmly against the cracked ground to anchor her resolute posture. Crimson energy wisps and swirling embers spiral upward around her shoulders as she raises her gaze fiercely toward the turbulent horizon of distant lightning. Shattered concrete debris, glowing fissures cutting across the earth, jagged steel wreckage, and towering black storm clouds frame the dramatic climax. Fiery red illumination clashes violently with cool violet lightning flashes, sculpting crisp blazing highlights across her determined profile.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Shot from an epic low three-quarter angle from below amidst burning debris and raging crimson lightning, Rapi stands unshakeable gripping her heavy rifle as a blazing spectral wolf aura roars behind her. Fiery shockwaves whip her scarlet coat and hair outward around her glowing red eyes."
+    "animaCaption": "At the center of a scorched crater battlefield at night, she kneels solidly on one knee gripping a massive heavy assault cannon. Fiery crimson sparks and swirling flame wisps dance wildly around her silhouette against the dark storm. Her glowing eyes lift firmly sideways toward jagged lightning tearing through the towering thunderclouds. Broken concrete rubble, glowing ground cracks, and twisted steel debris encircle the dramatic ruined terrain. Intense scarlet firelight collides with deep indigo storm shadows in stark cinematic contrast.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive heavy assault cannon resting on rock",
+        "bbox": [
+          0.34,
+          0.42,
+          0.88,
+          0.78
+        ]
+      },
+      {
+        "caption": "cracked scorched crater ground with glowing fissures",
+        "bbox": [
+          0.68,
+          0,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "caption": "towering storm clouds with distant lightning flash",
+        "bbox": [
+          0.02,
+          0,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3528,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "marcille_donato_lingerie_whisper",
     "characterId": "marcille_donato",
     "title": "玛露希尔 · 地底石室的娇羞抗议",
     "category": "私密内衣",
-    "action": "坐在铺着毛皮的石台上，双手捂着通红的双颊，修长精灵耳羞耻地向下耷拉，金色双马尾辫散落，眼角带泪地跺着脚大声抗议。",
-    "location": "迷宫深处带有古老壁画的安全石室，晶石灯在天花板上散发温和黄光",
+    "action": "坐在铺满柔软毛皮的石台上双手捂住泛红双颊，精灵耳害羞地微微耷拉并侧眸气鼓鼓抗议",
+    "location": "绘有古老壁画的安全石室",
     "timeOfDay": "地下城营地休息时间",
     "lighting": "发光的魔法矿石散发出柔和的暖黄天光，驱散了地底原本的阴暗湿冷",
-    "camera": "eye level, medium shot",
+    "camera": "cozy warm three-quarter framing inside the crystal-lit stone chamber, glowing amber sconces softening ancient carved murals",
     "mood": "高傲精灵少女沦落搞笑境地的羞恼与可爱，充满冒险营地的生动趣味",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "迷宫深处带有古老壁画的安全石室，晶石灯在天花板上散发温和黄光。坐在铺着毛皮的石台上，双手捂着通红的双颊，修长精灵耳羞耻地向下耷拉，金色双马尾辫散落，眼角带泪地跺着脚大声抗议。 她微微抬眸轻语——“讨厌讨厌！地下的换洗衣物全弄脏了只能穿这件啦！莱欧斯……绝对不准把这写进魔物探险日记里！”",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,27 +37,40 @@
       "eye_level"
     ],
     "promptTokens": [
-      "sitting",
-      "hands on own cheeks",
-      "heavy blush",
-      "teary eyes",
-      "embarrassed",
-      "stone",
-      "fur",
-      "ancient ruins",
-      "stone wall",
-      "lantern",
-      "glowing",
-      "warm lighting",
-      "eye level",
-      "medium shot"
+      "underground stone chamber",
+      "ancient carved murals",
+      "glowing crystal lanterns",
+      "fur covered stone ledge",
+      "seated cross legged",
+      "hands covering cheeks",
+      "flushed rosy cheeks",
+      "drooping elf ears",
+      "exasperated sideways gaze",
+      "comedic protest",
+      "bundled bedrolls",
+      "camp cookware",
+      "honey amber lighting",
+      "deep rock shadows",
+      "subterranean shelter",
+      "three-quarter framing",
+      "warm cool contrast",
+      "tactile stone grain",
+      "plush pelt texture",
+      "shallow depth of field",
+      "dungeon camp rest",
+      "lively expression",
+      "fantasy adventure",
+      "anime illustration",
+      "crisp linework",
+      "expressive mood",
+      "cozy warmth"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Seated on a fur-draped stone ledge inside a safe dungeon camp chamber lined with ancient murals, Marcille wears a semi-transparent forest-green chiffon elven slip dress embroidered with gold ivy vines. Clapping both hands over her crimson cheeks with drooping pointed ears and teary embarrassment, she protests flusteredly beneath the warm yellow glow of overhead magic crystal lanterns.",
-    "animaCaption": "Seated on the fur-draped stone camp ledge in her sheer forest-green gold-embroidered elven slip, Marcille covers her flushed cheeks with both hands and drooping ears in tearful embarrassment. Overhead glowing magic crystal lanterns cast warm yellow light across the stone chamber.",
+    "promptProse": "Gentle honey-colored light radiates from glowing crystal lanterns suspended overhead inside a sheltered subterranean stone chamber. Seated squarely atop a low carved stone ledge draped neatly with thick plush animal pelts, she presses both palms firmly against her warmly flushed cheeks in flustered protest. Her pointed elf ears droop slightly downward while her wide eyes glance exasperatedly off toward the campfire corner rather than facing the lens. Ancient faded murals etched with geometric reliefs curve quietly along the rounded cavern wall behind her alongside stacked travel bedrolls and tin camp cookware. Warm firelight flickers gently across cool dusty masonry, creating lively comedic warmth deep underground.",
+    "animaCaption": "She sits cross-legged atop a plush fur-covered stone bench inside an ancient underground sanctuary illuminated by glowing crystal lamps. Pressing both hands tightly against her bright rosy cheeks, she expresses loud, embarrassed protest with adorably drooping elf ears. Her teary wide eyes slant dramatically sideways toward the off-camera campfire edge rather than toward the open foreground. Weathered stone murals, neatly bundled bedrolls, and a hanging iron lantern texture the cozy subterranean alcove behind her. Soft warm crystal glow balances against deep earthy rock shadows, lending expressive charm to the quiet camp rest.",
     "nsfwTokens": [
       "green nightgown",
       "chiffon",
@@ -69,6 +82,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a delicate forest-green sheer chiffon elven slip dress embroidered with gold ivy vines and secured by tiny leaf clasps over her bare shoulders and legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing crystal lantern",
+        "bbox": [
+          0.08,
+          0.72,
+          0.36,
+          0.9
+        ]
+      },
+      {
+        "caption": "fur covered ledge",
+        "bbox": [
+          0.56,
+          0.1,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "bundled bedroll",
+        "bbox": [
+          0.44,
+          0.08,
+          0.68,
+          0.28
+        ]
+      }
+    ]
   }
 }

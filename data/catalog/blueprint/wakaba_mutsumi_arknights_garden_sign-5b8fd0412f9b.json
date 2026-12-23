@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_garden_sign",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2975,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_garden_sign",
     "characterId": "wakaba_mutsumi_arknights",
@@ -12,11 +12,11 @@
     "title": "若叶睦 · 菜畦的小木牌",
     "category": "泰拉日常",
     "description": "她把写好名字的小木牌插进土里，调整到不会挡住叶子的位置。做完后，她退开一步看了看。",
-    "location": "温室",
-    "action": "把手写木牌插进花盆",
+    "location": "阳光通透的温室菜畦旁",
+    "action": "蹲坐在苗床花盆旁，将手写的小木牌轻柔插进松软的湿土中",
     "timeOfDay": "上午",
     "lighting": "温室透射日光",
-    "camera": "high angle, three-quarter view, medium shot",
+    "camera": "low-angle wide shot running along the row of terracotta pots, sunlit glass greenhouse panes glowing overhead with misty morning light",
     "mood": "满足",
     "sceneTags": [
       "kneeling",
@@ -28,32 +28,82 @@
       "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Captured from a calm high three-quarter angle inside a bright glass greenhouse, Mutsumi kneels beside a soil bed and firms the earth around a small wooden plant stake next to a tender sprout. Sunbeams filter through misty glass panes across rows of terracotta pots and her garden trowel.",
-    "animaCaption": "Viewed from a gentle high three-quarter angle inside a sunbeam-filled greenhouse, Mutsumi kneels beside a seedling bed and presses a small carved wooden plant marker upright into the dark soil.",
+    "promptProse": "Inside a bright glasshouse brimming with neatly arranged terracotta planters, she crouches comfortably beside a long wooden bench holding young green seedlings. Using both hands carefully, she presses a small hand-lettered wooden marker straight into the dark, freshly watered potting soil. Her quiet, thoughtful expression stays turned downward toward the delicate sprouts and tidy inked characters. A metal watering can, stacked clay pots, and coiled garden twine line the lower slatted shelf beneath misty arched glass panes. Diffused morning sunshine fills the humid botanical space with soft jade reflections and serene, patient stillness.",
+    "animaCaption": "Crouched peacefully next to a row of damp terracotta pots inside a sunlit greenhouse, she gently inserts a handwritten wooden marker into the dark soil. Her soft gaze rests quietly on the tender green seedlings sprouting beside the small wooden sign. Metal watering cans, spare clay saucers, and trailing potted vines crowd the weathered timber shelves around her. Soft morning light filters through slightly fogged glass roof panels, casting gentle luminous highlights across the leafy interior. The tranquil botanical setting breathes calm focus, freshness, and quiet care.",
     "promptTokens": [
-      "kneeling",
-      "greenhouse",
-      "planting",
-      "wooden sign",
-      "potted plant",
-      "soil",
-      "trowel",
-      "looking down",
-      "gentle smile",
+      "glass greenhouse",
       "morning",
-      "sunlight",
-      "dappled sunlight",
-      "high angle",
-      "three-quarter view",
-      "medium shot"
+      "crouching",
+      "terracotta pots",
+      "wooden marker",
+      "handwritten sign",
+      "dark soil",
+      "green seedlings",
+      "watering can",
+      "wooden bench",
+      "clay saucers",
+      "trailing vines",
+      "fogged glass panes",
+      "diffused sunlight",
+      "jade reflections",
+      "downward gaze",
+      "quiet expression",
+      "gentle hands",
+      "botanical room",
+      "low-angle",
+      "wide shot",
+      "soft mist",
+      "fresh greenery",
+      "serene mood",
+      "slatted shelf",
+      "natural light",
+      "depth of field",
+      "peaceful atmosphere",
+      "morning calm",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "terracotta planter",
+        "bbox": [
+          0.56,
+          0.44,
+          0.88,
+          0.72
+        ]
+      },
+      {
+        "caption": "wooden sign",
+        "bbox": [
+          0.46,
+          0.48,
+          0.62,
+          0.6
+        ]
+      },
+      {
+        "caption": "watering can",
+        "bbox": [
+          0.48,
+          0.72,
+          0.8,
+          0.94
+        ]
+      }
+    ]
   }
 }

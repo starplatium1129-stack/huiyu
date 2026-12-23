@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "lucy_cyberpunk_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3196,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "lucy_cyberpunk_lingerie_whisper",
     "characterId": "lucy_cyberpunk",
     "title": "露西 · 月轨残像的夜城霓虹",
     "category": "私密内衣",
-    "action": "坐在落地全景飘窗前，双膝曲起环抱在胸前，多色短发被霓虹染上幻彩，指间夹着细支香烟，眼神迷离注视远方夜空中的虚拟满月，神情寂寞而深情。",
-    "location": "夜之城摩天豪宅高层飘窗，脚下是无边无际的赛博霓虹灯海与悬浮穿梭机",
+    "action": "曲膝环抱坐在冰冷的窗台软垫上，侧首透过巨大的玻璃幕墙凝望夜空深处的圆月与穿梭流光",
+    "location": "高耸入云的未来都市顶层落地飘窗前，窗外是无边赛博霓虹灯海",
     "timeOfDay": "凌晨四点的电子霓虹深处",
     "lighting": "窗外品红与青蓝色的巨幅全息霓虹广告，将冰冷反光切进室内黑暗中",
-    "camera": "low angle, medium shot",
+    "camera": "tall vertical architectural framing emphasizing the soaring panoramic window and neon city abyss below",
     "mood": "赛博朋克的末世孤寂与属于两人的纯净浪漫",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜之城摩天豪宅高层飘窗，脚下是无边无际的赛博霓虹灯海与悬浮穿梭机。坐在落地全景飘窗前，双膝曲起环抱在胸前，多色短发被霓虹染上幻彩，指间夹着细支香烟，眼神迷离注视远方夜空中的虚拟满月，神情寂寞而深情。 她微微抬眸轻语——“大卫……看啊，月亮就在那里。无论这个城市有多烂，至少现在……你就在我身边。”",
     "outfitId": "silver_silk_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,27 +40,42 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "hugging own legs",
-      "holding cigarette",
-      "cigarette",
-      "looking away",
-      "window",
-      "city lights",
-      "neon lights",
-      "full moon",
-      "blue light",
-      "magenta light",
-      "night",
-      "low angle",
-      "medium shot"
+      "cyberpunk penthouse",
+      "panoramic window",
+      "neon city skyline",
+      "holographic billboards",
+      "floating traffic trails",
+      "cushioned window sill",
+      "curled seated pose",
+      "knees drawn up",
+      "pale full moon",
+      "pre-dawn night sky",
+      "magenta cyan glow",
+      "window reflections",
+      "dark polished floor",
+      "towering spires",
+      "urban mist",
+      "quiet solitude",
+      "profile view",
+      "off-camera gaze",
+      "melancholic atmosphere",
+      "high altitude view",
+      "minimalist interior",
+      "dramatic rim light",
+      "indigo shadows",
+      "vertical framing",
+      "deep perspective",
+      "sci-fi aesthetic",
+      "detailed cityscape",
+      "atmospheric lighting",
+      "1girl"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Perched atop the deep panoramic window sill of a dark Night City penthouse before dawn, Lucy wears a shimmering holographic sheer cutout monokini bodysuit catching cyan and violet reflections. Drawing her bare knees close to her chest with a slender cigarette between her fingers, she gazes wistfully toward the luminous moon hanging above endless neon towers and distant hovering traffic.",
-    "animaCaption": "Perched on the high-rise penthouse sill in her iridescent sheer cutout monokini bodysuit, Lucy hugs her bare knees with a cigarette between her fingers and gazes wistfully toward the moon. Cyan and magenta Night City neon reflects across her pale skin and the dark glass.",
+    "promptProse": "High above a sprawling futuristic metropolis at pre-dawn, colossal glass windowpanes overlook an endless abyss of holographic billboards and drifting sky-lane traffic. She sits curled on the wide cushioned sill with both knees drawn gently close, resting one cheek lightly against her folded forearm. Iridescent cyan and magenta neon reflections glide across the dark flooring and trace the soft contours of her profile. Far above the towering spires and misted haze, a crisp pale moon hangs suspended in the deep indigo night sky. The towering vertical framing isolates her quiet silhouette in melancholy stillness against the luminous cybernetic skyline.",
+    "animaCaption": "She sits curled on a cushioned panoramic window sill high inside a darkened futuristic penthouse at four in the morning. Drawing her knees loosely near her chest, she rests her side profile quietly while gazing outward toward the distant pale moon. Endless neon city towers, holographic haze, and streaking traffic lights glow far below the towering floor-to-ceiling glass. Soft magenta and cyan light washes thinly over the window frame and dark polished flooring around her. The vertical architectural composition captures vast urban scale paired with tender nocturnal solitude.",
     "nsfwTokens": [
       "bodysuit",
       "iridescent",
@@ -72,6 +87,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a holographic iridescent sheer monokini bodysuit with bold geometric waist and back cutouts and a high-cut leg line shimmering under the neon skyline.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.42,
+      0.24,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "panoramic window",
+        "bbox": [
+          0.04,
+          0.04,
+          0.78,
+          0.96
+        ]
+      },
+      {
+        "caption": "window sill cushion",
+        "bbox": [
+          0.72,
+          0.1,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "full moon",
+        "bbox": [
+          0.1,
+          0.62,
+          0.26,
+          0.84
+        ]
+      }
+    ]
   }
 }

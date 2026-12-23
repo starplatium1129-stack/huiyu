@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "firefly_r18_warm_bath_petals",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1873,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "firefly_r18_warm_bath_petals",
     "characterId": "firefly_hsr",
-    "title": "流萤 · 芳香私汤中的水雾娇吟",
+    "title": "流萤 · 芳香私汤中的花瓣水雾",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
@@ -16,27 +16,40 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "水汽氤氲的热水私汤中，晶莹剔透的水珠顺着流萤纤细的脖颈与白皙小腹滑落。少女全裸仰靠在浴池边缘，银灰湿发黏在胸口与玉肩上，双手轻挡在柔嫩胸前却欲迎还拒，满眼潮红地唤着恋人的名字——「水温……让身体变得好烫……请靠近我一点……」",
-    "action": "全裸泡在水汽氤氲的浴池中，湿发贴身，双手微遮胸前娇羞仰视",
-    "location": "私密豪华浴室暖水浴池",
+    "action": "半靠在温润的石池水阶上，双手轻拢在浮满花瓣的清透泉水前，仰起泛着淡红水光的侧脸静望飘落蒸汽。",
+    "location": "飘满柔粉花瓣与温热白雾的私密豪华石浴池",
     "timeOfDay": "夜晚",
     "mood": "温润迷醉",
     "lighting": "暖黄壁灯穿透水雾的柔和漫射",
-    "camera": "cowboy shot, slightly high angle, intimate framing",
+    "camera": "Soft elevated three-quarter framing skimming across drifting pink petals and shimmering water reflections lit warmly by recessed golden sconces.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "in bathtub",
-      "wet body",
-      "wet hair",
-      "steam",
-      "water droplets",
-      "covering breasts",
-      "blush",
-      "intimate",
-      "cowboy shot",
-      "looking up",
-      "warm lighting",
-      "high angle"
+      "luxury thermal pool",
+      "nighttime",
+      "floating flower petals",
+      "rose petals",
+      "resting on stone step",
+      "warm turquoise water",
+      "rising luminous steam",
+      "damp pale hair",
+      "upward gaze",
+      "off-camera gaze",
+      "serene expression",
+      "gentle hands",
+      "travertine ledge",
+      "recessed golden light",
+      "dark stone walls",
+      "amber reflections",
+      "soft rippling water",
+      "misty sanctuary",
+      "dreamy atmosphere",
+      "intimate warmth",
+      "elevated three-quarter",
+      "shallow depth of field",
+      "warm pastel highlights",
+      "quiet respite",
+      "soft glow",
+      "tranquil mood",
+      "anime illustration"
     ],
     "sceneTags": [
       "bath",
@@ -48,12 +61,47 @@
       "covering_breasts",
       "heavy_blush"
     ],
-    "promptProse": "Immersed in steamy, fragrant warm waters with glistening droplets running down her porcelain skin, her silvery hair clings to bare shoulders as she looks upward with tender, flushed longing.",
+    "promptProse": "Resting quietly against the curved smooth travertine step of a secluded luxury thermal pool filled with fragrant floating rose and cherry petals, she lets soft ripples lap gently around her shoulders. Delicate silver-green hair clings lightly near her damp cheeks as her gentle teal-tinted eyes tilt peacefully upward toward drifting ribbons of warm luminous steam. Slender hands rest lightly beneath floating blossoms glowing coral-pink across the clear turquoise surface. Recessed golden floor lamps and dark polished stone walls surround the tranquil sanctuary with velvety amber reflections. An intimate dreamy respite lingers across the mist-softened stone basin in calm warmth.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Her wet hair clings to her shoulders above the steaming bath."
+    "animaCaption": "Resting softly against a smooth travertine step inside a secluded thermal bath strewn with floating pink flower petals, she relaxes quietly amid clear steaming turquoise water. Damp pale hair brushes gently along her cheek as serene shimmering eyes look peacefully upward toward curling wisps of luminous mist. Delicate blossoms drift around her resting hands across warm rippling reflections. Recessed golden lights softly illuminate polished dark stone walls and hushed corners of the misty sanctuary. Soft elevated three-quarter framing captures tender serenity and glowing floral warmth.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating flower petals",
+        "bbox": [
+          0.56,
+          0.08,
+          0.92,
+          0.9
+        ]
+      },
+      {
+        "caption": "stone pool edge",
+        "bbox": [
+          0.16,
+          0.04,
+          0.48,
+          0.96
+        ]
+      },
+      {
+        "caption": "recessed golden lamp",
+        "bbox": [
+          0.26,
+          0.76,
+          0.48,
+          0.92
+        ]
+      }
+    ]
   }
 }

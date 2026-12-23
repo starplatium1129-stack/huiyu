@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_record_player",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2899,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "hoolheyak_arknights_record_player",
     "characterId": "hoolheyak_arknights",
@@ -12,11 +12,11 @@
     "title": "霍尔海雅 · 旧唱片的旋律",
     "category": "泰拉日常",
     "description": "唱片有一点轻微的杂音，她却没有换掉。旋律走到熟悉的一段时，霍尔海雅用指尖轻轻跟着拍了两下。",
-    "location": "音乐室",
-    "action": "在唱片机旁侧耳听音乐",
+    "location": "傍晚余晖洒入的安静音乐室",
+    "action": "坐于木制边桌旁微微倾耳，指尖轻停在旋转的黑胶唱片机旁，陶醉聆听柔和旋律",
     "timeOfDay": "傍晚",
     "lighting": "桌灯暖光",
-    "camera": "中景，唱片机在画面一侧",
+    "camera": "wide warm evening shot angled across the vintage turntable, vinyl sleeves, and sunset window",
     "mood": "闲适",
     "sceneTags": [
       "sitting",
@@ -25,27 +25,80 @@
       "lamplight",
       "medium shot"
     ],
-    "promptProse": "Sitting comfortably in a velvet armchair beside a vintage brass-horned phonograph in a listening room, Ho'olheyak rests one hand near a spinning vinyl record. A warm table lamp casts golden light across her face and the polished turntable, while stacked record sleeves rest on a credenza under gentle evening ambient light.",
-    "animaCaption": "Settled in a velvet armchair beside a brass-horned phonograph, she rests one hand near the spinning vinyl record as she listens calmly. Warm evening lamplight glows over her face, the turntable, and stacked sleeves.",
+    "promptProse": "She sits lightly inclined beside a dark wooden sideboard inside a quiet music room illuminated by glowing late-afternoon sunbeams. Tilting her ear attentively toward a gleaming brass-accented vintage turntable, she watches a black vinyl record spin steadily beneath the slender tonearm. Her fingertips rest gently along the warm mahogany edge right beside neatly stacked cardboard record sleeves and a ceramic vase. Long golden beams slant through tall curtained windows behind her, warming dusty floating motes and polished acoustic paneling. A serene, nostalgic smile touches her lips as she immerses herself in warm crackling evening melodies.",
+    "animaCaption": "Seated attentively beside a classic wooden turntable in a sunlit evening music room, she leans slightly closer to the spinning vinyl. Her fingertips linger softly against the polished cabinet edge while the slender tonearm rides smoothly over dark grooves. Stacks of vintage album covers rest nearby in slanting amber light pouring through tall windows. Tilting her head gently sideways with closed-smile serenity, she listens intently to the quiet melody. The wide atmospheric framing highlights rich mahogany wood, glowing dusk dust motes, and nostalgic warmth.",
     "promptTokens": [
-      "sitting",
-      "velvet armchair",
-      "vintage brass phonograph",
+      "music room",
+      "late afternoon",
+      "vintage turntable",
       "spinning vinyl record",
-      "listening room",
-      "warm lamplight",
-      "table lamp",
-      "record sleeves",
-      "evening",
-      "medium shot"
+      "tonearm needle",
+      "mahogany sideboard",
+      "seated leaning pose",
+      "tilted listening ear",
+      "resting fingertips",
+      "stacked vinyl sleeves",
+      "tall curtained windows",
+      "amber sunset beams",
+      "floating dust motes",
+      "wood paneling",
+      "serene smile",
+      "sideways gaze",
+      "nostalgic mood",
+      "brass accents",
+      "warm evening glow",
+      "wide angled shot",
+      "shallow depth of field",
+      "rich wood textures",
+      "deep soft shadows",
+      "quiet melody",
+      "peaceful atmosphere",
+      "classic interior",
+      "golden highlights",
+      "refined calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage turntable",
+        "bbox": [
+          0.48,
+          0.56,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "vinyl record sleeves",
+        "bbox": [
+          0.72,
+          0.68,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "sunset window",
+        "bbox": [
+          0.08,
+          0.04,
+          0.58,
+          0.28
+        ]
+      }
+    ]
   }
 }

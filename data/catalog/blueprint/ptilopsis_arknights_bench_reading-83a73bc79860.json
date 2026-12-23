@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_bench_reading",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3050,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-06T14:56:43.088Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "ptilopsis_arknights_bench_reading",
     "characterId": "ptilopsis_arknights",
     "outfitId": "feather_trench",
-    "title": "白面鸮 · 长椅上的一页",
+    "title": "白面鸮 · 午后公园长椅的静默翻页",
     "category": "泰拉日常",
-    "description": "风把书页吹回前一章。她按住纸角，重新找到读到的位置，继续看下去。",
-    "location": "公园长椅",
-    "action": "坐着阅读",
+    "description": "午后树荫婆娑的公园长椅上，她安稳端坐，双手摊开厚实的精装书，目光安静停留在斑驳阳光映亮的书页行间。",
+    "location": "树荫斑驳、微风轻拂的午后公园木质长椅",
+    "action": "安静端坐在木质公园长椅一端，膝上平放摊开的书本，一手轻压微翘页角低头阅读。",
     "timeOfDay": "下午",
-    "lighting": "树荫散射光",
-    "camera": "中景，长椅与落叶同框",
-    "mood": "安静",
+    "lighting": "树叶间筛下碎金般的午后阳光，在长椅木纹与书页上跳动出温和光斑",
+    "camera": "长椅侧前方低视角斜拍，利用前景虚化的树干与落叶，烘托安静悠长的午后",
+    "mood": "宁静、澄澈、远离喧嚣的阅读时光",
     "sceneTags": [
       "sitting",
       "reading book",
@@ -26,26 +26,80 @@
       "dappled light",
       "medium shot"
     ],
-    "promptProse": "Ptilopsis sits centered on a slatted wooden park bench, absorbed in a thick bound document beneath a golden ginkgo canopy. Crisp yellow leaves dot the bench and gravel pathway as dappled autumn sunlight filters through the fluttering branches.",
-    "animaCaption": "Holding the page corner steady against a light autumn breeze, she continues reading without breaking her tranquil analytical focus.",
+    "promptProse": "Seated calmly toward one end of a weathered wooden park bench, she directs her serene off-camera gaze straight down onto an open thick book resting gently across her knees while smoothing a curled page with two fingers. Placed on the slatted wood right beside her sit a small steel thermos, a folded paper leaflet, and a slender brass bookmark. Scattered dry leaves nestled between bench slats, faint twig fragments, and tiny sunlit dust dots frame the quiet outdoor moment. Thick leafy oak trunks anchor the left edge, dappled sunlit lawn stretches smoothly across the right, and distant park lampposts fade into soft green foliage in the background. Golden afternoon leaf shadows contrast cool mossy undertones as soft breeze turns a loose leaf across a low diagonal candid shot.",
+    "animaCaption": "Seated peacefully on a weathered wooden park bench, she reads downward into an open thick book resting neatly across her knees. A small steel thermos, folded leaflet, and brass bookmark sit beside her on the slats. Dry leaves, twigs, and tiny specks gather along the bench edge. Thick oak trunks frame the left, sunlit lawn spreads right, and distant lampposts fade into green background bokeh. Dappled golden light balances cool mossy shade as breeze nudges nearby leaves in a low diagonal candid frame.",
     "promptTokens": [
-      "sitting on park bench",
-      "reading book",
-      "ginkgo leaves",
-      "autumn trees",
+      "seated",
+      "park bench",
+      "looking down",
+      "off-camera gaze",
+      "open book",
+      "steel thermos",
+      "folded leaflet",
+      "brass bookmark",
+      "weathered wood",
+      "dry leaves",
+      "twig fragments",
+      "oak trunks",
+      "sunlit lawn",
+      "park lampposts",
+      "foliage bokeh",
       "dappled sunlight",
-      "stone pathway",
-      "folded scarf",
-      "quiet outdoor park",
-      "medium shot"
+      "cool shade",
+      "leaf shadows",
+      "gentle breeze",
+      "quiet afternoon",
+      "serene mood",
+      "peaceful solitude",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic light",
+      "calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a thick leafy oak trunk framing the left edge",
+        "bbox": [
+          0.02,
+          0.02,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "a small steel thermos and leaflet on the wooden bench",
+        "bbox": [
+          0.58,
+          0.6,
+          0.84,
+          0.84
+        ]
+      },
+      {
+        "caption": "sunlit green lawn and distant park lampposts",
+        "bbox": [
+          0.08,
+          0.68,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

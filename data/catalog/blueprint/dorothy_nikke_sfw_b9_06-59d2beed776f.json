@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_sfw_b9_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1732,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "dorothy_nikke_sfw_b9_06",
     "title": "桃乐丝 · 旧照片的指尖",
     "category": "日常生活",
     "characterId": "dorothy_nikke",
     "outfitId": "sfw_private",
-    "description": "她的房间，她坐在床边翻看一张旧照片，指尖悬在画面上方没有落下；千年等一回的真心瞬间——随后她把照片收进抽屉，恢复了向导的表情。",
-    "location": "私人房间床边书柜",
-    "action": "她的房间，她坐在床边翻看一张旧照片，指尖悬在画面上方没有落下",
+    "description": "傍晚的私人房间安静微凉，她坐在床沿低头凝望一张泛黄旧照片，指尖轻悬在纸面上方迟迟没有落下。",
+    "location": "私人房间床边与木质书柜旁",
+    "action": "坐在床沿微垂双肩，指尖悬停在泛黄旧照片上方，神情轻柔而惆怅。",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "lamplight",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "傍晚渐暗的天光从纱窗透入，与床头小台灯洒下的微弱暖光轻柔相映",
+    "camera": "斜侧近景构图，前景留出床沿与台灯边缘，烘托克制的寂静感",
+    "mood": "怀旧怅惘、克制温柔、静谧深沉",
     "sceneTags": [
       "bedroom",
       "old_photograph",
@@ -30,25 +30,38 @@
       "lamplight",
       "medium_shot"
     ],
-    "promptProse": "Seated at the bed edge, she studies the old photograph held in one hand, the other fingertip hovering above its surface. Lamplight warms the worn paper beside the open drawer.",
+    "promptProse": "She sits quietly along the edge of an unmade bed with one finger hovering delicately above a slightly faded photograph resting on her palm, her downcast eyes fixed on the worn paper border. A sleek wooden nightstand beside her holds a warm globe lamp, a porcelain teacup gone cold, and an open hardcover journal flattened with a brass bookmark. A second empty photo frame leans softly against the lamp base, loose paper clips scatter near a shallow wooden tray, and wrinkled linen sheets pool beside the headboard. Tall bookshelves packed with neatly spined volumes stand along the left wall, while the right opens toward sheer evening curtains glowing dimly with cool dusk light over distant muted silhouettes. Soft amber lamplight pools over her hands against dusty twilight shadows as sheer curtains stir faintly, captured from a candid side oblique angle.",
     "promptTokens": [
-      "bedroom",
-      "bed",
-      "open drawer",
-      "sitting",
-      "holding photograph",
-      "photograph",
-      "looking down",
-      "wistful",
-      "reaching hand",
-      "evening",
-      "warm lamp light",
-      "dim lighting",
-      "three-quarter view",
-      "medium shot"
+      "sitting on bed edge",
+      "off-camera gaze",
+      "looking at old photograph",
+      "faded paper photograph",
+      "hovering gentle fingertips",
+      "wooden nightstand",
+      "warm globe lamp",
+      "porcelain teacup",
+      "open hardcover journal",
+      "brass bookmark",
+      "tilted photo frame",
+      "shallow wooden tray",
+      "wrinkled linen sheets",
+      "tall wooden bookshelves",
+      "sheer evening curtains",
+      "cool twilight glow",
+      "amber bedside light",
+      "muted indigo shadows",
+      "subtle curtain motion",
+      "melancholic quiet mood",
+      "nostalgic stillness",
+      "candid oblique angle",
+      "soft side framing",
+      "shallow depth of field",
+      "photo background",
+      "cinematic dusk palette",
+      "delicate intimate light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seated on her bed edge beside an open wooden drawer, she holds a faded photograph in one palm while her other fingertip hovers wistfully above it. Warm bedside lamp light softens her rare, unguarded expression."
+    "animaCaption": "She sits on the edge of a quiet bed, holding a faded photograph while her gaze lingers softly on the paper. A wooden nightstand holds a globe lamp, a cool porcelain teacup, and an open journal with a brass bookmark. A tilted photo frame leans beside the lamp, stray clips lie in a tray, and creased linens gather behind her. Tall bookshelves line the left wall while sheer evening curtains filter dim twilight blue on the right. Warm bedside glow contrasts against cool dusk shadows as curtain edges sway lightly, framed from a candid side angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden nightstand with a glowing globe lamp and porcelain teacup",
+        "bbox": [
+          0.36,
+          0.66,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall shadowed bookshelf packed with neatly arranged books",
+        "bbox": [
+          0.06,
+          0.02,
+          0.9,
+          0.26
+        ]
+      },
+      {
+        "caption": "sheer evening curtains diffusing dim blue twilight light",
+        "bbox": [
+          0.08,
+          0.72,
+          0.54,
+          0.98
+        ]
+      }
+    ]
   }
 }

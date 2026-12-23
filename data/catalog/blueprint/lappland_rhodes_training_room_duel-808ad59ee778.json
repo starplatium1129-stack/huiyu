@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lappland_rhodes_training_room_duel",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 671,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:28:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
-    "action": "穿宽松白T恤蜷缩在沙发上求摸头顺毛，白狼耳舒适微耷，双眼微眯神态满足放松",
-    "camera": "medium shot, seated eye level, first-person view",
+    "action": "蜷靠在阳光洒落的转角沙发上微眯双眼，神态放松惬意",
+    "camera": "soft diagonal lounge view emphasizing sunlight across sofa corner，宽画幅",
     "category": "居家女友",
     "characterId": "lappland_arknights",
     "coverageTags": [
@@ -16,31 +16,42 @@
     "description": "罗德岛干员私人休息室内，阳光透过百叶窗洒下斑驳暖意。拉普兰德脱下了沉重冰冷的佣兵皮风衣，只穿一件松垮的大号白色T恤与浅蓝牛仔短裤，懒洋洋地整个人蜷缩在软沙发里。她那一头原本狂乱的白银长发柔顺垂落，蓬松的白狼耳舒适地向后微耷，双眼眯成满足的细缝，任由博士伸手温柔抚摸着狼耳根部与发丝。像被彻底顺毛驯服的白狼，喉咙里发出舒服的轻哼——「呼……博士的手好暖和……就这样多摸一会儿吧……」",
     "id": "lappland_rhodes_training_room_duel",
     "lighting": "百叶窗透射入的暖黄色阳光与室内柔和漫反射",
-    "location": "干员休息室阳光沙发转角",
+    "location": "阳光休息室转角软沙发",
     "mood": "治愈甜宠",
     "negativeTokens": [],
     "outfitId": "sfw_lounge_white_tee",
-    "promptProse": "Framed in a cozy seated eye-level POV medium shot on the corner sofa of a quiet operator lounge in the afternoon, Lappland curls up comfortably in a loose lounge tee with her wolf ears relaxed back and eyes half-closed in a blissful, tamed smile, leaning gently into the warmth. Striped golden sunlight through window blinds softens the room.",
+    "promptProse": "Inside a bright lounge corner during a drowsy afternoon, she curls comfortably along the plush seat of a deep charcoal sofa bathed in diagonal sunlight. Her white wolf ears droop softly in contentment as her eyes narrow into a lazy, tranquil smile turned toward the warm beam drifting over the cushions. A small round side table holds a half-empty glass of iced tea, resting beside a neatly potted indoor ficus near the wide metal-framed window. Pale concrete panels and soft curtain folds bounce diffuse golden light throughout the modern resting area. Drifting dust specks glisten over the cozy fabric texture, capturing a rare pocket of peaceful stillness.",
     "promptTokens": [
-      "operator lounge",
-      "soft sofa",
-      "curled up on sofa",
-      "sitting",
-      "relaxed drooped wolf ears",
-      "half-closed eyes",
-      "content peaceful smile",
-      "gentle blush",
-      "window blinds",
-      "striped sunlight",
-      "afternoon",
-      "warm golden daylight",
-      "soft indoor glow",
-      "pov",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "modern lounge corner",
+      "deep charcoal sofa",
+      "curled lounging pose",
+      "relaxed wolf ears",
+      "lazy contented smile",
+      "eyes half-closed",
+      "off-camera gaze",
+      "diagonal afternoon sunlight",
+      "metal-framed window",
+      "flowing sheer curtains",
+      "potted indoor plant",
+      "round side table",
+      "glass of iced tea",
+      "concrete wall panel",
+      "soft cushion folds",
+      "drifting dust motes",
+      "warm golden light",
+      "diffuse cool shadows",
+      "peaceful nap mood",
+      "soft diagonal angle",
+      "sci-fi base lounge",
+      "minimalist interior",
+      "tactile fabric detail",
+      "calm rare stillness",
+      "airy composition",
+      "natural bounce glow",
+      "cozy resting spot",
+      "solo composition"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "lounge",
       "sofa",
@@ -53,7 +64,7 @@
       "content_smile"
     ],
     "timeOfDay": "午后",
-    "title": "拉普兰德 · 罗德岛休息室被顺毛的居家日常",
+    "title": "拉普兰德 · 休息室午后的惬意打盹",
     "compositionIntent": "single",
     "identityTokensOverride": [
       "lappland (arknights)",
@@ -69,6 +80,41 @@
       "arknights"
     ],
     "identityProseOverride": "Lappland from Arknights, a Lupo with long smooth silver-white hair worn loose, wolf ears, a bushy tail, grey eyes and sharp teeth.",
-    "animaCaption": "In a cozy eye-level medium shot on a sunlit lounge sofa, she curls up lazily with relaxed wolf ears, half-closed eyes, and a blissful content smile bathed in warm striped afternoon window light."
+    "animaCaption": "In a sunlit modern lounge corner, she curls comfortably against the corner of a deep charcoal sofa, basking in warm afternoon rays. Her relaxed white wolf ears droop gently as she squints contentedly toward the drifting window light. A round side table holding an iced drink stands beside soft flowing curtains and a potted green plant. Tall metal-framed windows pour soft golden brightness across smooth concrete walls and sofa cushions. Quiet dust motes and warm highlights give the scene a serene, lazy afternoon restfulness.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep charcoal sofa",
+        "bbox": [
+          0.44,
+          0.12,
+          0.94,
+          0.84
+        ]
+      },
+      {
+        "caption": "round side table",
+        "bbox": [
+          0.62,
+          0.72,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall lounge window",
+        "bbox": [
+          0.08,
+          0.56,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

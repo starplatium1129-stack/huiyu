@@ -1,47 +1,92 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_intimate_fireworks_handhold",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2029,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "characterId": "fujiwara_chika",
     "outfitId": "weekend_parka",
     "id": "fujiwara_chika_intimate_fireworks_handhold",
-    "title": "藤原千花 · 烟花祭散场后的紧紧抓住",
+    "title": "藤原千花 · 烟花祭散场后的灯笼石阶",
     "category": "私密温存",
     "description": "在人海如潮的夏夜花火大会走散后，少年终于在神社鸟居旁的石灯笼下找到了眼眶泛红的千花。看到熟悉身影的瞬间，千花立刻扑上前去，紧紧攥住少年的衣袖不肯松手。烟花在她身后次第盛放，她吸了吸小鼻子，眼里满是委屈又庆幸的泪花。",
-    "recommendedSize": "832x1216",
-    "location": "shrine lantern pathway during fireworks",
-    "action": "烟花在她身后次第盛放，她吸了吸小鼻子，眼里满是委屈又庆幸的泪花",
+    "recommendedSize": "1536x960",
+    "location": "夜空绽放烟花的神社石灯笼参道阶梯旁",
+    "action": "坐在青苔石阶上轻揉眼角，仰望身后次第盛放的金色烟花，眼眶微润露出释然笑意",
     "timeOfDay": "night",
     "lighting": "explosions of colorful fireworks illuminating tears",
-    "camera": "cowboy_shot",
+    "camera": "Atmospheric wide night shot placing her on the lantern-lit stone steps while colorful fireworks bloom high overhead.",
     "mood": "娇羞动情",
-    "promptProse": "Found under a stone lantern pathway as fireworks boom overhead, Fujiwara Chika clutches the viewer's sleeve tightly with both hands. Tears sparkle in her blue eyes after being separated in the festival crowd, her black bow fluttering in the festive breeze.",
+    "promptProse": "She perches gently on a weathered stone step along a quiet shrine pathway bordered by glowing paper lanterns as festival crowds drift away. One hand softly dabs the corner of her slightly glistening eye while she turns her face toward the night sky, wearing a fragile, relieved smile. High above the dark cedar treetops, vibrant bursts of gold and rose fireworks blossom vividly across the velvet indigo horizon. Warm orange lantern glow washes across worn cobblestones and highlights fallen blossom petals gathered along the curb. The lingering festival night balances fleeting spectacle with quiet, heartfelt tenderness.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "black bow",
-      "hair bow",
-      "holding sleeve",
-      "clutching",
-      "tears",
-      "teary eyes",
+      "seated",
+      "stone steps",
+      "shrine pathway",
+      "wiping eye",
+      "relieved smile",
+      "looking up",
       "fireworks",
-      "lantern",
-      "shrine",
-      "night",
-      "reunion",
-      "blushing",
-      "cowboy shot"
+      "night sky",
+      "paper lanterns",
+      "cedar trees",
+      "glowing path",
+      "golden sparks",
+      "pink fireworks",
+      "cobblestones",
+      "festival night",
+      "outdoor",
+      "warm lantern glow",
+      "indigo sky",
+      "color contrast",
+      "nostalgic mood",
+      "emotional atmosphere",
+      "bokeh",
+      "wide framing",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Chika crying happy tears clutching a sleeve under fireworks.",
+    "animaCaption": "Seated on aged stone steps beside glowing shrine lanterns, she turns slightly sideways as glittering fireworks burst across the dark sky behind her. She lightly wipes a tear of relief from her cheek, her gentle smile reflecting warm golden sparks overhead. Rows of softly lit wooden lanterns guide the narrow pathway upward beneath towering silhouettes of cedar trees. Deep indigo twilight contrasts richly with bright peony blooms of amber, pink, and crimson fireworks. Emotional festival ending, shimmering bokeh, warm and cool color balance, heartfelt nostalgic mood.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.28,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing shrine paper lanterns lining the stone pathway",
+        "bbox": [
+          0.36,
+          0.06,
+          0.84,
+          0.26
+        ]
+      },
+      {
+        "caption": "vibrant golden and pink fireworks blooming in the night sky",
+        "bbox": [
+          0.02,
+          0.42,
+          0.44,
+          0.94
+        ]
+      },
+      {
+        "caption": "weathered stone shrine steps beneath cedar silhouettes",
+        "bbox": [
+          0.68,
+          0.04,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

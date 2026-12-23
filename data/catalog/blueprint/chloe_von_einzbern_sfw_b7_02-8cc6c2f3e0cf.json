@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_02",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 284,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_02",
     "title": "克洛伊 · 厨房里的星星饭团",
     "category": "日常生活",
     "characterId": "chloe_von_einzbern",
     "outfitId": "sfw_refined_daily",
-    "description": "克洛伊穿橙色格纹衬衫和藏蓝围裙，坐在矮桌前将饭团模具轻轻倒扣。星形饭团完好落在盘中，她得意地扬起眉毛，双手停在盘边像是在展示自己的小小杰作。",
-    "location": "厨房矮工作桌",
-    "action": "倒扣出完整星形饭团，得意地把双手停在盘边。",
+    "description": "晨光洒进温暖的厨房，她伏靠在矮工作桌旁刚倒扣出一颗完整的星形饭团，得意地垂眼端详着瓷盘里的成品。",
+    "location": "阳光明媚的家庭厨房矮工作桌旁",
+    "action": "伏靠矮工作桌将星形饭团倒扣在白瓷盘上，双手轻撑盘边低头端详。",
     "timeOfDay": "morning",
-    "lighting": "clear morning daylight",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "柔和的清晨日光从窗台斜照，在瓷盘与木桌表面泛出清澈高光",
+    "camera": "略高斜侧角度，聚焦桌面饭团与食材纹理，背景自然虚化",
+    "mood": "轻快温馨、成就满满、日常治愈",
     "sceneTags": [
       "rice_ball",
       "star_shape",
@@ -30,23 +30,41 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "The empty star mold rests beside the plate while she presents the intact rice ball with both hands held at the plate's edges. Clear morning light catches its star-shaped shadow.",
+    "promptProse": "She leans cheerfully over a low birch kitchen prep table on bent elbows, smiling slightly downward at a freshly unmolded star-shaped rice ball resting squarely on a white ceramic plate. A wooden rice paddle rests upright inside an open ceramic bowl beside a shiny plastic star mold and a small dish of toasted sesame seeds. Stray grains of warm rice cling to the cutting board corner, a folded kitchen cloth sits rumpled by the edge, and a tiny salt shaker rests near an open seaweed packet. Pale tiled kitchen walls and hanging copper ladles frame the left side, while sunlit window blinds on the right illuminate potted herbs lined along the sill above a quiet garden view. Crisp morning sunbeams cut across soft indoor shade as steam drifts faintly from the warm rice, captured from a candid elevated side angle.",
     "promptTokens": [
-      "kitchen",
-      "rice mold",
-      "rice ball",
-      "grin",
-      "star shape",
-      "holding plate",
-      "both hands",
-      "proud",
-      "morning light",
-      "medium shot"
+      "leaning over kitchen table",
+      "off-camera gaze",
+      "looking at rice ball",
+      "star-shaped onigiri",
+      "white ceramic plate",
+      "wooden rice paddle",
+      "ceramic rice bowl",
+      "star plastic mold",
+      "toasted sesame dish",
+      "stray rice grains",
+      "wooden cutting board",
+      "small salt shaker",
+      "seaweed snack packet",
+      "pale ceramic tile wall",
+      "hanging copper ladles",
+      "potted windowsill herbs",
+      "morning window blinds",
+      "bright morning sunlight",
+      "soft indoor shadows",
+      "rising faint steam",
+      "cheerful cozy mood",
+      "domestic warmth",
+      "elevated side angle",
+      "candid kitchen framing",
+      "shallow depth of field",
+      "photo background",
+      "natural sunlit highlights",
+      "slice of life"
     ],
     "negativeTokens": [
       "extra hands"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands rest at the plate's edges beside the empty star-shaped mold."
+    "animaCaption": "She leans happily over a low birch kitchen table, looking down at a star-shaped rice ball on a white ceramic plate. A wooden rice paddle sits inside a bowl beside a plastic star mold and a dish of sesame seeds. Stray rice grains dot the cutting board, a rumpled cloth rests nearby, and a salt shaker touches a seaweed packet. Tiled kitchen walls with copper ladles occupy the left while sunlit blinds illuminate windowsill herbs on the right. Fresh morning light contrasts with gentle kitchen shade as faint steam rises, shot from a candid elevated oblique angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "star-shaped rice ball resting on a white ceramic plate beside a mold",
+        "bbox": [
+          0.6,
+          0.36,
+          0.86,
+          0.66
+        ]
+      },
+      {
+        "caption": "ceramic bowl with wooden rice paddle on the birch prep table",
+        "bbox": [
+          0.54,
+          0.08,
+          0.82,
+          0.3
+        ]
+      },
+      {
+        "caption": "potted green herbs glowing on the sunlit kitchen windowsill",
+        "bbox": [
+          0.16,
+          0.72,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

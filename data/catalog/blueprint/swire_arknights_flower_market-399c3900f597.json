@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_flower_market",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3107,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.138Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "swire_arknights_flower_market",
     "characterId": "swire_arknights",
     "outfitId": "honor_and_splendor",
-    "title": "诗怀雅 · 花市挑选",
+    "title": "诗怀雅 · 龙门花市白日的花枝挑选",
     "category": "泰拉日常",
-    "description": "她挑中一枝颜色鲜亮的花，请店主包好。临走前，她又回头替朋友选了一束。",
-    "location": "龙门花市",
-    "action": "挑选节庆花枝",
+    "description": "白日热闹明朗的花市里，她斜倚在摆满陶瓶的木质花架旁，指尖轻托一枝含苞待放的鲜花，目光兴致盎然地细看花瓣色泽。",
+    "location": "阳光明媚、繁花似锦的龙门白日露天花市",
+    "action": "轻靠在木质花摊台边，微微俯身用指尖轻扶一束节庆花枝，认真比较色泽层次。",
     "timeOfDay": "白日",
-    "lighting": "节日暖光",
-    "camera": "中景，花摊与花枝同框",
-    "mood": "开心",
+    "lighting": "明朗日光穿过花市布棚，将各色花瓣映得晶莹鲜艳，地上洒满活泼光影",
+    "camera": "摊位侧前方斜角构图，借前景成桶鲜花虚化边缘，凸显繁茂市井活力",
+    "mood": "明快、精致、充满节庆筹备喜悦的午后",
     "sceneTags": [
       "standing",
       "holding flowering branch",
@@ -25,27 +25,80 @@
       "warm festive light",
       "medium shot"
     ],
-    "promptProse": "Navigating the vibrant corridor of a festive flower market, Swire holds an elegant budding peach blossom branch against her shoulder. Rows of potted orchids, miniature citrus trees, and fluttering crimson banners glow warmly under strings of market lanterns.",
-    "animaCaption": "Holding the flowering peach branch upright, she inspects the tightness of the pink buds with practiced, festive enthusiasm.",
+    "promptProse": "Leaning lightly against the edge of a tiered wooden flower stall beneath a sunlit market canopy, she turns her delighted off-camera gaze thoughtfully downward toward a freshly cut branch of crimson festival blossoms held gently between her fingertips. Crowded along the wet timber planks sit galvanized metal buckets overflowing with peonies, two glazed porcelain vases, and a small spool of red twine. Fallen petal fragments, damp water streaks trailing down painted wood, and handwritten wooden price tags lend crisp market energy. Bright hanging paper decorations festoon the left beams, lush stacked planters sweep along the right aisle, and bustling lantern-lit arcades shimmer softly in the sunny background. Vibrant daylight filtered through pale canvas clashes cleanly against cool damp stall shadows as light breeze stirs hanging petals in a low diagonal candid shot.",
+    "animaCaption": "Leaning casually against a tiered wooden flower stall, she looks down brightly at a freshly cut branch of red festival blossoms held gently in her fingers. Galvanized buckets of peonies, porcelain vases, and red twine line the damp wood ledge. Fallen petals, wet streaks, and wooden price tags add lively market detail. Paper decorations hang left, stacked planters border the right, and sunlit arcades recede behind. Crisp canvas-filtered daylight balances cool stall shade in a low diagonal candid frame.",
     "promptTokens": [
-      "standing at flower market",
-      "holding flowering branch",
-      "peach blossoms",
-      "potted orchids",
-      "festive red banners",
-      "hanging lanterns",
-      "crowded flower stalls",
-      "holiday market",
-      "warm lighting",
-      "medium shot"
+      "leaning against stall",
+      "flower market",
+      "looking down",
+      "off-camera gaze",
+      "festival blossoms",
+      "peonies",
+      "metal buckets",
+      "porcelain vases",
+      "red twine",
+      "fallen petals",
+      "wet wood",
+      "price tags",
+      "paper decorations",
+      "stacked planters",
+      "market canopy",
+      "sunlit arcades",
+      "bright daylight",
+      "cool shadows",
+      "light breeze",
+      "vivid colors",
+      "cheerful mood",
+      "bustling energy",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic clarity",
+      "festive"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal buckets overflowing with vivid peonies and blossoms",
+        "bbox": [
+          0.54,
+          0.04,
+          0.9,
+          0.34
+        ]
+      },
+      {
+        "caption": "bright hanging festival paper decorations beneath the canopy",
+        "bbox": [
+          0.02,
+          0.02,
+          0.36,
+          0.32
+        ]
+      },
+      {
+        "caption": "sunlit market arcades lined with stacked planters",
+        "bbox": [
+          0.16,
+          0.68,
+          0.84,
+          0.98
+        ]
+      }
+    ]
   }
 }

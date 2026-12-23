@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "amane_r18_biker_leather_solo_fingering",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1189,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "amane_r18_biker_leather_solo_fingering",
-    "title": "周防天音 · 车库独处机车旁私密自抚情愫",
+    "title": "周防天音 · 深夜车库的重型机车旁倚坐",
     "category": "私密探索",
     "characterId": "suou_amane",
     "outfitId": "leather_riding_suit",
@@ -15,11 +15,11 @@
       "solo_nsfw"
     ],
     "description": "深夜私人车库里，成年天音靠着停放的机车，一只靴子踩在维修支架上；连体皮衣拉链松开，工作灯映在镀铬部件上。",
-    "location": "私人车库重型机车旁倚坐",
-    "action": "一手扶车把，另一手伸入松开的连体衣下，一脚踩维修架。",
+    "location": "暖黄工业吊灯照亮的私人车库与重型机车旁",
+    "action": "斜坐在金属维修矮架上轻靠重型机车油箱，单手轻扶宽阔车把，另一手自然垂于膝侧，偏头凝望暖灯下的机械轮廓",
     "timeOfDay": "深夜",
     "lighting": "车库昏黄工作灯与机车镀铬配件反射的温暖金属光泽",
-    "camera": "full body, eye level",
+    "camera": "low dramatic garage three-quarter framing across gleaming chrome exhaust pipes and concrete tool shelves",
     "mood": "极乐沉沦",
     "sceneTags": [
       "masturbation",
@@ -30,23 +30,39 @@
       "heavy_blush",
       "teary_eyes"
     ],
-    "promptProse": "Inside a quiet private garage at night, Amane leans beside her parked motorcycle with one knee-high boot planted on a metal service stand and one hand steadying the handlebar. Overhead work light glints off chrome parts and her flushed skin.",
+    "promptProse": "She perches confidently on a sturdy metal repair stool right beside a heavy parked motorcycle inside a quiet private garage late at night. One hand grips the smooth black handlebar gently while her posture leans slightly sideways against the glossy curve of the fuel tank. With relaxed confidence and a faint, quiet half-smile, she glances down along the gleaming chrome pipes rather than outward. Organized pegboard tool walls, steel rolling cabinets, spare rubber tires, and a coiled air hose line the concrete workspace. Warm amber light from an overhead industrial pendant lamp reflects sharply off the metallic engine parts and carves deep moody shadows across the garage floor.",
     "promptTokens": [
-      "garage",
-      "motorcycle",
-      "leaning",
-      "leg up",
-      "holding handlebar",
-      "heavy blush",
-      "teary eyes",
-      "parted lips",
-      "sweat",
+      "1girl",
+      "solo",
+      "perched on stool",
+      "leaning by motorcycle",
+      "hand on handlebar",
+      "looking away",
+      "looking down",
+      "composed expression",
+      "slight smile",
       "night",
-      "work light",
-      "full body"
+      "private garage",
+      "heavy motorcycle",
+      "chrome exhaust",
+      "glossy fuel tank",
+      "metal repair stool",
+      "tool cabinet",
+      "pegboard wall",
+      "spare tires",
+      "coiled hose",
+      "concrete floor",
+      "pendant lamp",
+      "warm amber light",
+      "specular reflections",
+      "deep shadows",
+      "moody atmosphere",
+      "low angle",
+      "three-quarter view",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -61,7 +77,42 @@
       "masturbation"
     ],
     "nsfwProse": "Her front-zip black leather riding bodysuit is unzipped wide to bare her breasts and waist, while her free hand slips down past the loosened leather between her thighs.",
-    "animaCaption": "Leaning against her parked motorcycle in the night garage with one booted foot propped on the service stand, she grips the handlebar with one hand while her other slips inside her unzipped black leather riding suit as her bare chest heaves.",
-    "compositionIntent": "single"
+    "animaCaption": "Late at night inside a dimly lit private garage, she sits on a low metal stool leaning slightly beside a heavy parked motorcycle. One hand rests naturally on the handlebar while her gaze lowers quietly along the gleaming chrome engine frame. A subtle, composed half-smile softens her expression beneath the warm glow of an overhead industrial lamp. Rolling tool chests, pegboard wrenches, and stacked tires fade softly into the shadowed concrete background. Crisp amber reflections shimmer across the dark painted fuel tank and brushed steel exhaust.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy parked motorcycle with chrome exhaust",
+        "bbox": [
+          0.28,
+          0.42,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "rolling steel tool cabinet and pegboard wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "warm overhead industrial pendant lamp",
+        "bbox": [
+          0.02,
+          0.44,
+          0.22,
+          0.62
+        ]
+      }
+    ]
   }
 }

@@ -1,39 +1,55 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_border_camp",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 651,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "披银甲玄袍立于帐前望月",
-    "camera": "full-body shot, low angle",
+    "action": "斜倚于边关军帐前的木质栏柱上，一手轻握青瓷酒壶，微仰起头迎着清冷夜风凝望悬于关山之上的皎洁满月",
+    "camera": "atmospheric wide nocturnal shot framing billowing canvas tents and silver moon",
     "category": "泰拉古风",
     "characterId": "ling_arknights",
     "description": "万里边关的深夜军帐外，更夫的梆子声遥遥传来。令身披银甲玄袍立在帐门前，翠玉配饰在月光下泛着温润的光，兽纹白襟被夜风吹动。她望着远处苍茫的群山，轻声自语——「千载长路不过须臾，万般虚实无非一梦。」",
     "id": "ling_arknights_border_camp",
     "lighting": "大荒边关营地篝火熊熊烈焰与漠北朗月",
-    "location": "边关军帐前",
+    "location": "边关高坡军帐外的青石平台",
     "mood": "苍茫逍遥",
     "negativeTokens": [
       "daylight"
     ],
     "outfitId": "fangqiu_juan",
-    "promptProse": "She stands at the open tent flap and watches the midnight moon. Silver moonlight outlines her face and the tent edge, contrasting with the low warmth of the distant campfire.",
+    "promptProse": "She leans languidly sideways against a dark timber pillar outside a sweeping canvas command tent perched along a rugged border ridge at midnight. One hand rests lightly around a cool celadon wine gourd poised calmly against her knee, while cool highland wind ripples crimson pennants hanging overhead. Tilting her serene profile softly upward toward a luminous full moon suspended above jagged mountain silhouettes, she lingers in quiet poetic solitude. Low iron braziers cast warm trembling amber light onto weathered flagstones and distant timber barricades, contrasting vividly with frosty silver moonlight. Broad misty valleys stretch endlessly below the watchpoint, giving serene monumental scale and contemplative eastern frontier mood.",
     "promptTokens": [
-      "sitting by campfire",
-      "holding wine cup",
-      "gourd",
-      "crackling fire",
-      "warm firelight",
-      "desert night",
-      "bright full moon",
-      "floating water dragons",
-      "relaxed smile",
-      "embers",
-      "rim light"
+      "frontier camp tent",
+      "border mountain ridge",
+      "midnight full moon",
+      "leaning against pillar",
+      "celadon wine gourd",
+      "iron camp brazier",
+      "warm ember glow",
+      "silver moonlight",
+      "crimson camp banners",
+      "stone watchpoint",
+      "layered mountain peaks",
+      "valley mist",
+      "serene upward gaze",
+      "poetic solitude",
+      "timber barricades",
+      "canvas tent folds",
+      "thin drifting clouds",
+      "starry night sky",
+      "eastern ink mood",
+      "warm-cool contrast",
+      "highland wind",
+      "weathered flagstones",
+      "wide scenic framing",
+      "quiet frontier watch",
+      "flickering shadows",
+      "contemplative calm",
+      "monumental depth"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "armor",
       "moonlight",
@@ -44,7 +60,42 @@
       "campfire"
     ],
     "timeOfDay": "深夜",
-    "title": "令 · 边关军帐",
-    "animaCaption": "Vibrant firelight from the campsite blaze mingles with clear desert moonlight as Ling takes a serene sip of wine."
+    "title": "令 · 边关军帐夜月",
+    "animaCaption": "On a high misty frontier ridge under midnight moonlight, she leans gracefully against a wooden post beside a grand canvas camp tent. Holding a smooth celadon ceramic flask loosely in one hand, she gazes upward toward a radiant full moon drifting cleanly through thin silver clouds. Glowing embers from an iron camp brazier paint warm flickering shadows across stone tiles, wooden barricades, and rustling banners. Layered ink-blue mountain peaks roll quietly into cold valley mist beneath a vast starry sky. Wide poetic framing balances solitary calm, frontier grandeur, and crisp warm-cool nocturnal contrast.",
+    "mossCharacterBox": [
+      0.23,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "sweeping canvas frontier tent with timber pillar",
+        "bbox": [
+          0.06,
+          0.04,
+          0.86,
+          0.38
+        ]
+      },
+      {
+        "caption": "glowing iron camp brazier casting warm ember light",
+        "bbox": [
+          0.64,
+          0.68,
+          0.92,
+          0.86
+        ]
+      },
+      {
+        "caption": "luminous full moon above jagged misty mountain peaks",
+        "bbox": [
+          0.04,
+          0.56,
+          0.42,
+          0.95
+        ]
+      }
+    ]
   }
 }

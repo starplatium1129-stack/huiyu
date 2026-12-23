@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_park_bench_script_reading",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1879,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "chizuru_park_bench_script_reading",
     "characterId": "mizuhara_chizuru",
@@ -12,26 +12,40 @@
     "category": "现代日常",
     "outfitId": "college_casual_turtleneck",
     "description": "树影斑驳的公园长椅上，千鹤戴着知性眼镜，全神贯注地看着手中的台词剧本。被微风吹乱发丝时，她单手轻轻撩起耳边碎发，转头微笑着请你帮忙对台词——「接下来是男女主角告白的段落……可以陪我练习一下吗？」",
-    "action": "坐在公园长椅上单手捧着剧本，一手整理耳边发丝微笑相邀",
-    "location": "绿树成荫的宁静街心公园木长椅",
+    "action": "安静坐在公园木质长椅上，一手捧着摊开的纸质剧本，另一手将耳边碎发轻别耳后，垂眸温柔微笑研读台词",
+    "location": "绿树成荫、阳光斑驳的宁静街心公园木长椅",
     "timeOfDay": "午后",
     "mood": "知性认真",
     "lighting": "树叶间漏下的明澈金色斑驳光影",
-    "camera": "cowboy shot, slightly high-angle three-quarter view beside the shaded bench",
+    "camera": "soft leafy three-quarter park framing angled past wrought-iron bench armrests down a shaded gravel footpath",
     "promptTokens": [
-      "sitting on bench",
-      "park",
+      "1girl",
+      "solo",
+      "seated on bench",
       "holding script",
-      "paper",
-      "adjusting hair",
-      "glasses",
+      "tucking hair",
+      "gentle smile",
+      "looking down",
+      "focused expression",
+      "afternoon",
+      "city park",
+      "wooden bench",
+      "iron armrest",
+      "open script",
+      "gravel path",
+      "maple trees",
+      "lush foliage",
+      "park lamppost",
       "dappled sunlight",
-      "trees",
-      "cowboy shot",
-      "looking up",
-      "earnest expression",
-      "slightly high angle",
-      "three-quarter view"
+      "filtered light",
+      "warm highlights",
+      "green canopy",
+      "tranquil atmosphere",
+      "three-quarter view",
+      "shallow depth of field",
+      "peaceful mood",
+      "natural palette",
+      "photo background"
     ],
     "sceneTags": [
       "park",
@@ -46,12 +60,47 @@
       "three_quarter_view",
       "looking_up"
     ],
-    "promptProse": "Framed from a slightly high three-quarter angle beneath shaded park trees, Chizuru sits on a wooden bench holding script papers in one hand while tucking chestnut hair behind her ear, looking up through her glasses with an earnest, focused gaze.",
+    "promptProse": "She sits poised on a weathered wooden park bench tucked beneath lush arching maple trees during a tranquil afternoon. One hand cradles a slim open printed script steadily in her lap while her opposite fingers neatly tuck a stray lock of hair behind her ear. Her gaze drops calmly across the annotated lines of dialogue, accompanied by a gentle, focused half-smile. Curved iron bench arms, a quiet gravel walkway, wooden lampposts, and layered emerald park foliage frame her softly in depth. Warm filtered sunlight dances through the swaying overhead leaves, scattering bright dappled gold across the script pages and bench slats.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Viewed from a slightly high three-quarter angle beside the dappled-sunlight park bench, Chizuru holds her open script papers and tucks a strand of chestnut hair behind one ear. She looks up through her glasses with a bright, earnest expression."
+    "animaCaption": "Seated calmly on a wooden bench beneath leafy green trees in a quiet afternoon park, she holds an open printed script neatly in one hand. Her free hand brushes gently upward to tuck stray hair behind her ear as she reads downward with a soft, focused smile. Curved iron armrests, scattered fallen leaves, and a winding gravel path surround the peaceful bench. Warm golden sunlight filters through the dense canopy, dappling light across the script paper and timber slats. Layered summer greenery softens gently behind her calm, poised silhouette.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered wooden park bench with iron armrests",
+        "bbox": [
+          0.52,
+          0.06,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "open printed script held in hand",
+        "bbox": [
+          0.46,
+          0.34,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "sunlit maple tree canopy and gravel path",
+        "bbox": [
+          0.02,
+          0.02,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

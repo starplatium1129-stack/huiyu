@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_r18_b8_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1423,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "一手撑壁橱回眸，另一手伸后扯拉链，水手服掀起露出条纹胖次，羞怒瞪视泛泪",
+    "action": "单手扶靠浅木壁橱门板，微蹲身子整理矮柜上的帆布提包与信件，侧脸带有一丝轻微懊恼",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "intimate horizontal medium shot",
+    "camera": "微低斜向构图，突出温馨紧凑的居家玄关空间感",
     "category": "更衣事故",
     "characterId": "shirogane_kei",
     "coverageTags": [
@@ -17,35 +17,47 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "description": "换便服时秀知院水手服背后的隐形拉链意外咬死在裙边。圭一手撑住壁橱，另一手伸到背后拉扯，过紧的水手服勒得小腹深陷，水手服下摆被高高掀起，露出浅蓝条纹纯棉内裤与白嫩细腿。她气急败坏地回头瞪视，眼角挂着羞怒的泪珠——「不要站在那里发呆啦！快过来帮我把咬住的布拉出来啊笨蛋！」",
+    "description": "放学后的温馨玄关旁，她轻倚在浅木色壁橱门板边，微垂眼帘查看挂架上的钥匙串与待收信件。",
     "id": "shirogane_kei_r18_b8_03",
     "kreaStyleHint": "",
-    "lighting": "warm late-afternoon light across the entryway closet",
-    "location": "白银家玄关壁橱前·放学后",
-    "mood": "意外失控与羞赧",
+    "lighting": "玄关斜射的琥珀色夕阳与室内暖白吸顶灯交错，拉长门板上的木纹阴影",
+    "location": "放学后的居家玄关壁橱前",
+    "mood": "日常微窘、温馨鲜活",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sailor_uniform",
-    "promptProse": "Kei braces one palm against the entryway closet, the other reaching for the jammed back zipper. Her lifted skirt reveals striped underwear as she looks back for help.",
+    "promptProse": "She crouches lightly beside a recessed wooden closet door in a modest home entryway, steadying one palm against the warm timber panel while glancing off-camera toward a jumbled rack of keys and envelopes. A low wooden bench, a canvas tote leaning against the baseboard, and a porcelain umbrella stand define the foreground. Everyday clutter includes a stack of unopened flyers, a loose ballpoint pen on the console ledge, and a neatly placed spare notepad tucked beside the wall switch. To the left stands the frosted glass front door diffusing golden dusk light, to the right stretches a cream plastered corridor wall, and behind her rises a framed wall calendar near the stairs. Warm sunset glow leaking past the frosted panes contrasts with neutral indoor ceiling light as dust drifts quietly overhead, framed from a candid low three-quarter angle.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "navy sailor uniform",
-      "stuck zipper",
-      "skirt lift",
-      "light blue striped panties",
-      "bent over",
-      "looking back",
-      "closet",
-      "hallway",
-      "white collar",
-      "pleated skirt",
-      "hand on closet",
-      "hand behind back"
+      "crouching by closet",
+      "hand against wooden door",
+      "off-camera gaze",
+      "looking at ledge",
+      "japanese home entryway",
+      "wooden closet door",
+      "low wooden bench",
+      "canvas tote bag",
+      "umbrella stand",
+      "unopened mail flyers",
+      "key rack",
+      "wall calendar",
+      "frosted glass door",
+      "golden dusk light",
+      "warm ceiling light",
+      "wood grain texture",
+      "cream plaster wall",
+      "domestic clutter",
+      "soft long shadows",
+      "quiet evening",
+      "slightly flustered mood",
+      "cozy lived-in space",
+      "low angle",
+      "three-quarter candid framing",
+      "depth of field",
+      "natural tones",
+      "photo background"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",
@@ -61,7 +73,42 @@
       "stuck_zipper"
     ],
     "timeOfDay": "night",
-    "title": "白银圭 · 秀知院成年后部制服拉链卡壳事故",
-    "animaCaption": "One palm braces against the closet while the other reaches for the jammed zipper."
+    "title": "白银圭 · 放学后玄关壁橱前的微窘停顿",
+    "animaCaption": "She crouches lightly beside a wooden closet door in a modest entryway, resting one palm on the panel while glancing off-camera at keys and envelopes. A low wooden bench, leaning canvas tote, and porcelain umbrella stand anchor the foreground. Unopened flyers, a stray pen, and a notepad clutter the ledge. A frosted glass door glows left, a cream wall stretches right, and stairs with a calendar recede behind. Dusk light meets warm indoor illumination across the wood floor, shot from a low three-quarter angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "recessed wooden closet door panel",
+        "bbox": [
+          0.08,
+          0.62,
+          0.88,
+          0.95
+        ]
+      },
+      {
+        "caption": "porcelain umbrella stand and canvas tote",
+        "bbox": [
+          0.58,
+          0.04,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "frosted glass front door glowing with dusk",
+        "bbox": [
+          0.08,
+          0.03,
+          0.56,
+          0.26
+        ]
+      }
+    ]
   }
 }

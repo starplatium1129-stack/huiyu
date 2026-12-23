@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_street_festival",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 320,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "hatsune_miku_street_festival",
-    "title": "初音未来 · 街头庆典",
+    "title": "初音未来 · 街头庆典灯廊",
     "category": "都市日常",
     "characterId": "hatsune_miku",
-    "description": "悬挂着千百盏红色灯笼的夏日传统祭典长廊下，身穿改良版葱绿短浴衣的初音未来在喧闹的人潮中轻盈漫步。她手里拿着一枝象征性的大葱棒棒糖，转过身开心地冲你眨眨眼——「祭典的章鱼烧和炒面太香啦！Master，快牵好我的手，我们去前面的太鼓舞台跳舞吧！」",
-    "location": "日本街头庆典",
-    "action": "穿葱绿改良浴衣在灯笼长廊中漫步，一手拿大葱造型棒棒糖，回头眨眼",
+    "description": "夜晚的日本街头庆典灯笼高挂，她坐在石阶矮栏上轻握造型糖果，侧眸望向随晚风轻晃的纸灯笼与暖光倒影。",
+    "location": "灯笼高挂的日本街头庆典长廊",
+    "action": "坐在灯笼长廊旁的石阶边沿，一手轻握造型棒棒糖，微偏头望向晃动的暖色纸灯笼。",
     "timeOfDay": "夜晚",
-    "lighting": "暖色灯笼光",
-    "camera": "medium shot",
-    "mood": "活泼明亮",
+    "lighting": "连串暖黄与绯红纸灯笼照亮石阶与檐角，与深蓝夏夜天空形成柔和对比",
+    "camera": "略低斜侧构图，沿着灯笼透视线延伸至热闹街巷深处",
+    "mood": "明快欢愉、夏夜奇遇、璀璨温情",
     "sceneTags": [
       "festival_walkway",
       "walking",
@@ -30,28 +30,79 @@
       "lantern_light",
       "medium_shot"
     ],
-    "promptProse": "Walking toward the distant taiko stage, she turns back with the leek-shaped lollipop in one hand and reaches her other hand toward the viewer; lantern light warms her green yukata.",
+    "promptProse": "She perches gracefully along a smooth stone step beneath a lantern-lined arcade, tilting her head gently sideways as her bright gaze follows a swaying crimson paper lantern glowing nearby while one hand holds a whimsical green swirl lollipop. A small painted wooden plaque hangs from a bamboo pole beside a cooling paper fan resting flat against the ledge. Bright confetti flecks dot the damp stone surface, faint footprints trace around a ceramic ashtray stand, and crinkled candy wrap peeks neatly from her spare fingertips. Dense wooden festival booths with warm illuminated curtains border the left alley, while the right background opens onto receding strings of paper lanterns floating above blurred evening festivalgoers. Vibrant amber lantern radiance mixes with cool indigo night sky as paper tassels drift in summer breeze, captured from a candid low oblique angle.",
     "promptTokens": [
-      "lollipop",
-      "looking back",
-      "wink",
-      "lantern",
-      "festival",
-      "night",
-      "medium shot",
-      "walking",
-      "holding candy",
-      "outstretched hand",
-      "warm lighting"
+      "perching on stone step",
+      "off-camera gaze",
+      "looking at paper lantern",
+      "holding swirl lollipop",
+      "Japanese street festival",
+      "glowing paper lanterns",
+      "swaying red tassels",
+      "painted wooden plaque",
+      "bamboo festival pole",
+      "folding paper fan",
+      "confetti on damp stone",
+      "illuminated booth curtains",
+      "receding lantern corridor",
+      "blurred evening crowds",
+      "indigo night sky",
+      "warm amber radiance",
+      "vibrant bokeh lights",
+      "gentle summer breeze",
+      "cheerful festive mood",
+      "magical summer evening",
+      "low oblique angle",
+      "leading lantern perspective",
+      "candid side framing",
+      "shallow depth of field",
+      "photo background",
+      "rich nocturnal contrast",
+      "nostalgic street warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "festival_yukata",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She holds the leek-shaped lollipop in one hand and reaches the other toward the viewer."
+    "animaCaption": "She perches on a stone step beneath a lantern arcade, gazing brightly at a swaying paper lantern while holding a green lollipop. A painted wooden plaque hangs from bamboo beside a resting folding paper fan along the ledge. Paper confetti dots the damp pavers, subtle marks ring a stall base, and candy wrapper glints lightly. Warm glowing festival booths line the left alley while receding lantern strings float over blurred crowds on the right. Warm amber glow meets deep indigo night air as tassels sway gently, framed from a candid low side angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing row of crimson and amber paper festival lanterns",
+        "bbox": [
+          0.04,
+          0.04,
+          0.34,
+          0.44
+        ]
+      },
+      {
+        "caption": "wooden festival booth with warm illuminated fabric curtains",
+        "bbox": [
+          0.34,
+          0.02,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "receding corridor of floating lanterns above blurred crowds",
+        "bbox": [
+          0.16,
+          0.66,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,38 +1,58 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_fox_garden",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 636,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "提着裙角，九尾轻摆",
-    "camera": "gentle slightly low three-quarter greenhouse path angle among dewy morning blossoms and swaying golden tails, medium shot",
+    "action": "安坐于庭院石径旁的青苔石阶上，俯身轻接飘落的淡粉花瓣，九尾在身旁柔软舒展",
+    "camera": "微低斜侧角抓拍，前景青草与飘落花瓣营造通透层次",
     "category": "泰拉古风",
     "characterId": "suzuran_arknights",
-    "description": "清晨薄雾初散的罗德岛温室花园内，身穿洁白连衣裙的九尾小狐狸丽萨轻轻提起裙摆穿梭在花丛间，身后九条蓬松硕大的金色狐尾在晨光中欢快摆动。她转过身露出世间最纯洁治愈的微笑——「博士，早上好！今天的花儿喝饱了露水，开得特别漂亮呢！」",
+    "description": "晨雾渐散的和风庭院石径旁，她安静坐在青苔石灯笼底座上，伸手轻触飘落的淡粉花瓣，毛茸茸的尾梢在晨光中轻摆。",
     "id": "suzuran_arknights_fox_garden",
-    "lighting": "soft morning light",
-    "location": "罗德岛庭院",
-    "mood": "温柔治愈",
+    "lighting": "柔和金白晨光穿透高大树冠与薄雾，在花瓣与石面上洒下斑驳光点",
+    "location": "晨曦微雾笼罩的静谧和风庭院石径与池畔",
+    "mood": "纯澈宁静、奇幻温柔",
     "negativeTokens": [
       "winter snow"
     ],
     "outfitId": "white_garden_dress",
-    "promptProse": "Seen from a gentle slightly low three-quarter perspective along the sunlit morning greenhouse path, Suzuran lifts her white dress clear of dewy blossoms and smiles warmly while mist catches her swaying nine golden tails.",
+    "promptProse": "Sitting lightly atop a weathered mossy stepping stone along the winding garden path, she tilts her head gently downward while catching drifting pale pink petals in her outstretched palm. Her fluffy fox tails sweep softly across the damp stone surface beside a tiny carved ceramic charm dish and a dew-covered stone lantern. Scattered blossoms, rounded river pebbles, and curling fern fronds edge the shallow koi pond beside her seat. To the left, shimmering golden sunlight filters through arching maple branches, while a dark timber garden gate and quiet mist-veiled pavilion frame the right background. Luminous dawn beams contrast with cool emerald garden shadows as petals swirl gently in a candid angled frame.",
     "promptTokens": [
-      "walking",
-      "flowers",
-      "greenhouse",
-      "medium shot",
-      "skirt hold",
-      "smile",
-      "morning light",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "quiet traditional garden",
+      "sitting on mossy stone",
+      "off-camera gaze",
+      "catching falling petals",
+      "fluffy fox tails",
+      "weathered stone lantern",
+      "winding stone path",
+      "shallow koi pond",
+      "pale pink petals",
+      "curling fern fronds",
+      "river pebbles",
+      "arching maple branches",
+      "dark timber gate",
+      "mist-veiled pavilion",
+      "morning mist",
+      "golden dawn sunlight",
+      "dappled tree shadows",
+      "cool emerald greens",
+      "luminous rim lighting",
+      "drifting blossom motion",
+      "candid angled framing",
+      "low garden angle",
+      "shallow depth of field",
+      "pure serene mood",
+      "gentle fantasy atmosphere",
+      "dewy stone textures",
+      "tranquil morning air",
+      "soft bokeh highlights",
+      "naturalistic composition",
+      "morning"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "garden",
       "morning",
@@ -44,7 +64,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "清晨",
-    "title": "铃兰 · 庭院晨曦",
-    "animaCaption": "Seen from a gentle slightly low three-quarter angle along the dewy morning greenhouse path, Suzuran gathers her white garden dress clear of the flower beds smiling brightly beside her swaying nine tails."
+    "title": "铃兰 · 庭院晨曦下的九尾",
+    "animaCaption": "She sits gracefully on a mossy garden stone along the path, looking softly down as drifting pale pink petals settle onto her open palm. Soft fluffy tails curve across damp stones beside a weathered lantern and small carved charm dish. Fallen blossoms, smooth pebbles, and fern fronds border the calm pond edge nearby. Golden dawn sunlight filters through maple branches on the left while a timber gate and misty pavilion sit quietly on the right background. Bright morning rays contrast with cool green shadows as petals float lazily through a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.9,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered mossy stone lantern resting beside the shallow pond edge",
+        "bbox": [
+          0.28,
+          0.72,
+          0.8,
+          0.92
+        ]
+      },
+      {
+        "caption": "smooth river pebbles, fern fronds, and scattered pale pink petals on path",
+        "bbox": [
+          0.72,
+          0.14,
+          0.94,
+          0.5
+        ]
+      },
+      {
+        "caption": "mist-veiled wooden garden pavilion partially framed by arching maple branches",
+        "bbox": [
+          0.06,
+          0.56,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1461,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "樱树下抱紧捧花兴奋靠近，粉绿长辫与头纱落在腰间，眼神闪亮",
+    "action": "安静跪坐在樱花树下铺满落英的青石板边，双手激动抱紧满怀浅粉花束，眼眸闪亮迎着纷飞花瓣露齿灿烂甜笑",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "cowboy shot, eye level",
+    "camera": "soft radiant springtime garden shot beneath arching blooming cherry boughs",
     "category": "圣洁花嫁",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -21,22 +21,41 @@
     "id": "kanroji_mitsuri_sfw_b6_04",
     "kreaStyleHint": "anime_portrait_sharp",
     "lighting": "rosy spring sunlight through falling petals",
-    "location": "Butterfly Mansion cherry garden",
+    "location": "樱花盛开的传统木质庭院石灯笼旁",
     "mood": "热烈而温柔的恋柱誓约",
     "negativeTokens": [],
     "outfitId": "sfw_bridal",
-    "promptProse": "Mitsuri approaches the viewer beneath the cherry tree, both hands holding the bouquet close. Rosy spring light catches her veil and the green ends of her braids through the drifting petals.",
+    "promptProse": "She kneels joyfully on sunlit pale stone paving beneath sprawling blossoming cherry branches inside a tranquil traditional garden courtyard on a crisp spring afternoon. Both arms hug a generous fresh bouquet of soft pink peonies and white blossoms snugly near her chest, loose blush petals settling gently onto her outstretched wrists and knees. Her sparkling delighted eyes shine warmly toward swirling ribbons of falling cherry blossoms drifting gracefully across bright pastel sky. Weathered wooden veranda eaves, a mossy carved stone lantern, and softly rippling koi pond edges frame the serene blooming estate behind her. Airy warm daylight floods the drifting petal storm, radiating heartfelt sweetness, gentle motion, and overflowing seasonal charm.",
     "promptTokens": [
-      "bouquet",
-      "cherry tree",
-      "cowboy shot",
-      "holding bouquet",
-      "both hands",
-      "heavy blush",
-      "petals",
-      "sunlight"
+      "cherry blossom garden",
+      "kneeling on stone",
+      "pink peony bouquet",
+      "falling cherry petals",
+      "spring afternoon",
+      "mossy stone lantern",
+      "traditional wooden veranda",
+      "sparkling delighted eyes",
+      "radiant sweet smile",
+      "upward side gaze",
+      "arching cherry boughs",
+      "pastel sky",
+      "pale stepping stones",
+      "koi pond edge",
+      "blossom flurries",
+      "lush green shrubs",
+      "warm sunlit air",
+      "gentle breeze motion",
+      "overflowing charm",
+      "airy seasonal framing",
+      "soft bokeh petals",
+      "harmonious pink tones",
+      "quiet estate courtyard",
+      "luminous daylight",
+      "delicate light bounce",
+      "heartfelt warmth",
+      "joyful stillness"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "wedding_dress",
@@ -51,7 +70,42 @@
       "spring_light"
     ],
     "timeOfDay": "春日午后",
-    "title": "甘露寺蜜璃 · 樱色庭院的恋柱花嫁",
-    "animaCaption": "Both hands hold the bouquet close as she approaches the viewer beneath the cherry tree."
+    "title": "甘露寺蜜璃 · 樱色庭院的春日花束",
+    "animaCaption": "In a blooming springtime courtyard framed by ancient cherry trees, she kneels happily beside stone stepping tiles scattered thickly with pale pink petals. Hugging a lush fresh bouquet of peonies and delicate blooms closely in both arms, she beams joyfully with sparkling eyes turned toward drifting sunlit blossom flurries. Soft afternoon breeze carries delicate pink ribbons of petals past dark wooden veranda eaves and a moss-grown carved stone lantern. Tranquil shimmering pond water reflects lush green garden shrubs beyond the open bright garden path. Warm balanced framing conveys cheerful tenderness, luminous color, and breezy spring serenity.",
+    "mossCharacterBox": [
+      0.23,
+      0.3,
+      0.9,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "lush fresh bouquet of soft pink peonies and blossoms",
+        "bbox": [
+          0.47,
+          0.38,
+          0.66,
+          0.59
+        ]
+      },
+      {
+        "caption": "arching cherry blossom boughs dropping sunlit petals",
+        "bbox": [
+          0.02,
+          0.04,
+          0.44,
+          0.96
+        ]
+      },
+      {
+        "caption": "mossy carved stone lantern beside wooden veranda eaves",
+        "bbox": [
+          0.44,
+          0.72,
+          0.92,
+          0.94
+        ]
+      }
+    ]
   }
 }

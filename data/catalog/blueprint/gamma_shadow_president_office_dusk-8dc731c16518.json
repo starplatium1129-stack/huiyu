@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_president_office_dusk",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2795,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "gamma_shadow_president_office_dusk",
     "characterId": "gamma_shadow",
@@ -12,50 +12,85 @@
     "title": "伽玛 · 黄昏会长办公室的签批",
     "category": "商会帝国",
     "description": "四越商会总部的会长办公室里，伽玛身着靛蓝晚礼服坐在堆满账本与契约的高背椅前。夕阳透过落地窗洒在她的长发上，她提笔签下新一季的扩张计划，唇角带着运筹帷幄的微笑。",
-    "recommendedSize": "832x1216",
-    "location": "president office of a grand trading company with tall windows, stacks of ledgers and contracts on a mahogany desk",
-    "action": "身着靛蓝晚礼服坐在堆满账本与契约的高背椅前，夕阳透过落地窗洒在她的长发上",
+    "recommendedSize": "1536x960",
+    "location": "黄昏夕阳穿透落地高窗的宏伟商会会长办公室",
+    "action": "坐在高背皮椅前倾身执笔，在堆满账本与契约的桃花心木长桌上专注签批文件",
     "timeOfDay": "evening",
     "lighting": "落地窗透入的黄昏金光与桌面烛台的暖光",
-    "camera": "refined three-quarter medium shot across mahogany president desk bathed in golden sunset light",
+    "camera": "wide grand architectural interior framing towering dusk windows, stacked ledgers, and her poised seated silhouette，宽画幅",
     "mood": "宁静祥和",
-    "promptProse": "Framed in a stately three-quarter medium shot behind a mahogany executive desk stacked with ledgers and contracts at dusk, Gamma sits poised in her high-backed chair signing the new season plan with a quill, a confident, calculating smile touching her lips. Golden sunset light pouring through tall windows blends with warm desk candlelight.",
+    "promptProse": "Inside an opulent trading company office crowned by soaring arched windows, she sits composed in a high-backed carved chair before an expansive mahogany desk. Leaning subtly forward, she guides a gilded quill pen across an open parchment contract while tall neat stacks of leather-bound ledgers flank either side of her elbow. Blazing amber sunset pours horizontally through tall mullioned glass, igniting floating dust motes and gleaming smoothly along brass inkwells, wax seal stamps, and polished wood grain. Floor-to-ceiling bookcases, velvet drapes, and a distant city skyline receding in golden mist frame the monumental space. Rich mahogany depth and dramatic dusk backlighting establish serene authority and timeless mercantile grandeur.",
     "promptTokens": [
-      "grand office",
-      "tall windows",
-      "mahogany desk",
-      "stacked ledgers",
-      "sitting",
-      "holding quill",
-      "signing document",
-      "confident slight smile",
+      "1girl",
+      "seated",
+      "high-backed chair",
+      "leaning forward",
       "looking down",
-      "candlelight on desk",
-      "evening",
-      "golden sunset light",
-      "warm rim light",
-      "rich shadows",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "focused expression",
+      "mahogany desk",
+      "quill pen",
+      "parchment contract",
+      "leather ledgers",
+      "brass inkwell",
+      "wax seal stamp",
+      "tall arched windows",
+      "sunset light",
+      "backlighting",
+      "golden dusk",
+      "dust motes",
+      "bookshelves",
+      "velvet drapes",
+      "distant skyline",
+      "grand office",
+      "fantasy architecture",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "rich wood grain",
+      "warm amber palette",
+      "stately mood",
+      "dramatic shadows"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a stately three-quarter medium shot at a grand office desk, she sits signing contracts with a quill and a confident smile among stacked ledgers as golden sunset window light meets warm desk candlelight.",
+    "animaCaption": "Seated upright in a carved high-backed chair behind a vast mahogany desk, she leans slightly over an open contract parchment in a grand office at dusk. Her poised hand moves a fine quill pen steadily across the page, eyes downcast among neat stacks of thick leather ledgers and brass wax stamps. Brilliant golden sunset rays stream through towering arched windows, rim-lighting her profile and scattering glowing dust across the dark polished wood. Tall bookcases and heavy draped curtains border the hazy skyline fading outside. Sweeping architectural lines and warm sunset contrast lend stately elegance to the evening scene.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "office",
-      "mahogany_desk",
-      "ledgers",
-      "quill",
-      "writing",
-      "sitting",
-      "sunset",
-      "candlelight",
-      "evening",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "mahogany desk",
+        "bbox": [
+          0.56,
+          0.08,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "leather ledgers",
+        "bbox": [
+          0.42,
+          0.14,
+          0.64,
+          0.34
+        ]
+      },
+      {
+        "caption": "arched window",
+        "bbox": [
+          0.04,
+          0.04,
+          0.5,
+          0.96
+        ]
+      }
     ]
   }
 }

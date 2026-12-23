@@ -1,41 +1,57 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_unfinished_book",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2502,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_unfinished_book",
     "characterId": "mitsukasa_ayase",
     "outfitId": "blue_jacket",
-    "title": "三司绫濑 · 把书留到明天",
+    "title": "三司绫濑 · 深夜客厅沙发上的合书小憩",
     "category": "恋爱后日谈",
-    "description": "绫濑在沙发上读书，你坐到她身边时，她把书签夹回那一页。她轻轻靠过来，说剩下的明天再看，今晚想和你待一会儿。",
-    "location": "living room sofa",
-    "action": "她轻轻靠过来，说剩下的明天再看，今晚想和你待一会儿",
+    "description": "深夜柔暗的客厅里，她轻倚在松软的布艺沙发靠背上，指尖合住夹着书签的半本书籍，带着温柔笑意望向窗外静夜。",
+    "location": "暖灯轻柔、氛围安静的深夜居家客厅沙发",
+    "action": "斜靠在沙发柔软靠背与抱枕间，双手轻抚膝上合拢的书本与露出的丝线书签，神情放松。",
     "timeOfDay": "night",
-    "lighting": "floor lamp",
-    "camera": "cozy slightly low three-quarter sofa-side angle under golden floor lamp as she leans closer, medium shot",
-    "mood": "安心",
-    "promptProse": "Captured from a cozy slightly low three-quarter perspective beside the plush living room sofa at night, Ayase marks her page and closes her hardcover book, leaning affectionately toward her partner under the golden glow of the floor lamp.",
+    "lighting": "角落落地灯投出暖黄光圈，照亮沙发抱枕与茶几轮廓，远端保持沉静暗色",
+    "camera": "沙发斜侧前方低角度取景，前景虚化茶几花瓶，营造安静依偎的夜色氛围",
+    "mood": "安心、温柔、留待明日继续的夜晚松弛",
+    "promptProse": "Reclining softly against plush fabric cushions along the corner of a living room sofa, she directs her relaxed off-camera gaze toward the dim glass window while resting both hands lightly over a half-finished book marked with a protruding paper slip. Right across the low oak coffee table sit two ceramic mugs with faint tea rings, a wooden coaster set, and a small brass candle holder burning quietly. Loose paperbacks stacked askew, a crumpled tissue, and a tiny woven basket holding remote controls complete the grounded evening clutter. Warm pleated floor lamp glow anchors the left side, soft drawn drapes line the right window wall, and a dim bookshelf alcove recedes across the quiet background. Cozy amber light balances cool midnight blue glass reflections as delicate candle flicker dances subtly in a low diagonal candid shot.",
     "promptTokens": [
-      "tranquil living room",
-      "plush sofa",
-      "sitting cozy",
-      "closing hardcover book with bookmark",
-      "leaning softly toward viewer",
-      "warm golden floor lamp",
-      "soft cushion textures",
-      "content affectionate expression",
-      "night",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "reclining",
+      "living room sofa",
+      "photo background",
+      "looking away",
+      "off-camera gaze",
+      "half-finished book",
+      "paper bookmark",
+      "fabric cushions",
+      "oak coffee table",
+      "ceramic mugs",
+      "wooden coasters",
+      "brass candle",
+      "stacked paperbacks",
+      "woven basket",
+      "floor lamp",
+      "drawn drapes",
+      "bookshelf alcove",
+      "amber light",
+      "midnight blue glass",
+      "candle flicker",
+      "cozy night",
+      "gentle mood",
+      "relaxed warmth",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic softness",
+      "quiet"
     ],
-    "animaCaption": "Captured from a cozy slightly low three-quarter angle beside the lamplit sofa, she slips a bookmark into her closed hardcover and leans softly toward you in quiet evening warmth.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "Reclining softly against plush living room sofa cushions, she looks away toward a dark quiet window while resting her hands over a half-read book with a tucked bookmark. Two ceramic mugs, wooden coasters, and a glowing brass candle sit on the oak coffee table. Stacked paperbacks, a basket of remotes, and soft creases add authentic evening clutter. A glowing floor lamp stands left, drawn drapes frame the right, and a dim bookshelf fades behind. Warm amber light meets cool midnight reflections in a low diagonal candid frame.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -52,6 +68,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing pleated floor lamp beside the sofa",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "a low oak coffee table with two mugs and a candle",
+        "bbox": [
+          0.6,
+          0.48,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "soft drawn curtains covering the night window",
+        "bbox": [
+          0.06,
+          0.7,
+          0.62,
+          0.98
+        ]
+      }
     ]
   }
 }

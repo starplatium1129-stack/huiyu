@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_r18_hotel_suit",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 565,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "坐在落地窗前的轮椅上侧身回眸，夜色与微光交织",
+    "action": "安静坐在落地窗前的轮椅上微微侧身，一手轻搭扶手，柔和夜光勾勒出宁静侧颜，望向窗外层叠的城市灯火。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "three quarter view, medium shot",
+    "camera": "elegant horizontal framing from behind the window drapery toward the expansive night cityscape",
     "category": "成人",
     "characterId": "lemuen_arknights",
     "description": "五星级酒店落地窗前俯瞰着城市璀璨夜色，蕾缪安穿着松开的西装与长裤坐在轮椅上侧身回眸，夜色与头顶光环交织成梦幻的光晕。她轻咬朱唇低语——「今夜的巡逻与职责已经全部结束了……抱我到床上去吧，我的指挥官。」",
     "id": "lemuen_arknights_r18_hotel_suit",
     "kreaStyleHint": "",
     "lighting": "city lights through the window",
-    "location": "拉特兰旅店",
+    "location": "高雅古典旅店的落地窗前",
     "mood": "都市夜色",
     "negativeTokens": [
       "nude",
@@ -34,23 +34,36 @@
       "pants"
     ],
     "outfitId": "hotel_trouser_suit",
-    "promptProse": "Beside the panoramic window of a darkened luxury hotel suite overlooking glittering night city lights, Lemuen sits in her wheelchair wearing her tailored trouser suit with the jacket open and blouse unbuttoned over her collarbone. Turning back over her shoulder with a soft blush and lightly bitten lip, she meets the viewer's gaze as distant skyline lights and her warm halo rim her profile in the quiet dark room.",
+    "promptProse": "She sits gracefully in her sleek wheelchair positioned directly beside towering floor-to-ceiling windows inside an upscale hotel suite at night. Turning slightly sideways, one hand rests softly along the cushioned armrest while the other gathers near the edge of a thin linen curtain. Her serene gaze drifts off-camera over the sweeping grid of warm amber city lights glowing beneath the distant dark sky. Tall pale stone window mullions, a marble side table with a glass carafe, and thick folded drapes frame the tranquil interior. Soft bedside lamplight meets cool sapphire glass reflections, creating a dignified, deeply atmospheric nocturnal portrait.",
     "promptTokens": [
-      "sitting",
-      "wheelchair",
-      "looking over shoulder",
-      "biting lip",
-      "blush",
-      "window",
-      "city lights",
-      "night",
-      "hotel room",
-      "rim light",
-      "dim lighting",
-      "three quarter view",
-      "medium shot"
+      "luxury hotel suite",
+      "tall floor-to-ceiling windows",
+      "night cityscape view",
+      "seated in sleek wheelchair",
+      "hand resting on armrest",
+      "gentle sideways posture",
+      "serene calm expression",
+      "off-camera gaze",
+      "gazing at city lights",
+      "warm amber skyline",
+      "sapphire glass reflections",
+      "sheer linen curtains",
+      "pale stone window mullions",
+      "marble side table",
+      "glass water carafe",
+      "thick draped curtains",
+      "soft bedside lamplight",
+      "refined atmospheric interior",
+      "quiet nocturnal dignity",
+      "elegant horizontal framing",
+      "shallow depth of field",
+      "smooth architectural lines",
+      "warm cool light balance",
+      "tranquil evening mood",
+      "spacious suite depth",
+      "delicate window glow"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "hotel",
@@ -60,8 +73,43 @@
       "wheelchair"
     ],
     "timeOfDay": "夜晚",
-    "title": "蕾缪安 · 旅店夜装",
-    "animaCaption": "Seated in her wheelchair by the panoramic hotel window with her tailored suit jacket open and collar unbuttoned, Lemuen looks back over her shoulder with a soft blush and parted lips. Distant night city lights and her glowing halo outline her profile.",
-    "compositionIntent": "single"
+    "title": "蕾缪安 · 旅店窗边的夜色回眸",
+    "animaCaption": "She is seated gracefully in a refined wheelchair beside tall floor-to-ceiling windows in a quiet luxury hotel room at night. Angling her torso gently toward the glass, one hand rests upon the smooth armrest with calm poise. Her soft eyes gaze off-camera across glowing amber boulevards stretching far below the horizon. Classic carved window frames, sheer pale curtains, and a small marble side table anchor the peaceful suite. Warm interior lamplight blends softly with deep sapphire night reflections across the expansive window panes.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.9,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall glass night windows",
+        "bbox": [
+          0.04,
+          0.04,
+          0.88,
+          0.72
+        ]
+      },
+      {
+        "caption": "marble side table with carafe",
+        "bbox": [
+          0.56,
+          0.72,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "sleek wheelchair frame",
+        "bbox": [
+          0.44,
+          0.3,
+          0.94,
+          0.7
+        ]
+      }
+    ]
   }
 }

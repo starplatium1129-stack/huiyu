@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_r18_studio_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 325,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "hatsune_miku_r18_studio_night",
-    "title": "初音未来 · 录音室深夜",
+    "title": "初音未来 · 深夜录音室的调音微光",
     "category": "成人",
     "characterId": "hatsune_miku",
-    "description": "深夜录音室中，初音戴着监听耳机坐在调音台边，一只脚放在空椅上，一手撑住身旁台面；台灯的青绿色微光照亮她的脸。",
-    "location": "录音室",
-    "action": "坐在调音台边，一脚放在空椅上，一手撑住台面。",
+    "description": "深夜幽静的录音室里只有调音台指示灯闪烁着柔和彩光，她坐在控制台边一手撑着台面，目光专注落在微调的推子与跳动的电平表上。",
+    "location": "深夜微光闪烁的专业录音室控制台旁",
+    "action": "斜坐在调音控制台边缘的高脚凳上，一手撑住木质台面支撑身体，另一手轻拨金属推子，神情专注凝视着亮起青绿色荧光的波形屏幕。",
     "timeOfDay": "深夜",
-    "lighting": "dim mixing console lights",
-    "camera": "intimate medium shot, low angle",
-    "mood": "演出后的慵懒",
+    "lighting": "调音台LED推子与监控屏幕发出迷幻青蓝微光，背景吸音海绵墙在昏暗暖灯下形成冷暖反差",
+    "camera": "斜侧广角近景构图，以成排推子与监听音箱作为前景引导",
+    "mood": "专注沉静、深夜创作的孤寂浪漫、电子微光",
     "sceneTags": [
       "recording_studio",
       "mixing_console",
@@ -24,24 +24,39 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She sits at the mixing-console edge with one foot resting on an empty chair, one hand braced on the surface beside her and the other resting on her knee. Dim teal console lights illuminate her monitoring headphones and face.",
+    "promptProse": "She perches sideways along the edge of a wide studio mixing console, bracing one palm against the wooden armrest while her other fingers nudge a glowing metal fader as she studies the pulsing waveform monitor. Nearby rest rows of illuminated sliders and knobs, a pair of heavy studio monitor speakers, and a condenser microphone resting inside its shock mount across the glass. Small details include a half-empty insulated tumbler, tangled braided audio cables coiled beside a notepad, and a marker pen lying atop printed sheet music. To the left, acoustic foam panels climb a dark charcoal wall; to the right, a wide double-paned control window reveals the dimly lit vocal booth in the background. Cool cyan LED console glow contrasts subtle amber overhead track lights as audio bars flicker silently, in a candid angled side shot.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "headphones",
-      "sitting",
-      "blush",
+      "perched beside console",
+      "hand bracing armrest",
+      "adjusting metal fader",
+      "looking at monitor screen",
+      "off-camera gaze",
+      "recording studio",
       "mixing console",
-      "studio",
-      "night",
-      "teal lighting",
-      "chair",
-      "hand on knee",
-      "medium shot",
-      "low angle"
+      "illuminated sliders",
+      "waveform monitor",
+      "studio monitor speakers",
+      "condenser microphone",
+      "shock mount",
+      "insulated tumbler",
+      "coiled audio cables",
+      "printed sheet music",
+      "marker pen",
+      "acoustic foam panels",
+      "control room window",
+      "dim vocal booth",
+      "cyan LED glow",
+      "amber track lights",
+      "warm cool contrast",
+      "midnight creative mood",
+      "candid angled shot",
+      "shallow depth of field",
+      "cinematic night vibe",
+      "focused calm atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -53,6 +68,41 @@
     "adultArtistHint": "@rella",
     "outfitId": "nsfw_nude",
     "sampleRating": "R15",
-    "animaCaption": "One foot rests on an empty chair and one hand braces on the console edge."
+    "animaCaption": "She perches beside a wide mixing console, bracing one palm on the armrest while nudging a glowing fader and studying the waveform monitor. Illuminated sliders, studio monitor speakers, and a condenser microphone behind glass anchor the foreground. An insulated tumbler, coiled audio cables, a notepad, and printed sheet music clutter the desk corner. Acoustic foam panels line the left wall, while a wide window reveals the dim vocal booth rightward. Cool cyan LED light contrasts faint amber track lighting in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated mixing console sliders and glowing waveform monitor",
+        "bbox": [
+          0.46,
+          0.56,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "condenser microphone inside a shock mount behind the studio window",
+        "bbox": [
+          0.18,
+          0.04,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "insulated tumbler and coiled audio cables on the console edge",
+        "bbox": [
+          0.68,
+          0.14,
+          0.88,
+          0.34
+        ]
+      }
+    ]
   }
 }

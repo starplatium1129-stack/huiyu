@@ -1,47 +1,62 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_r18_bath_halo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 563,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "倚着浴缸边沿，湿发贴在肩头",
+    "action": "安静斜坐在白色浴缸圆润边缘，单手轻触微凉陶瓷台面，另一手轻划泛起波纹的水面，视线落向窗边雾气",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "side view, medium shot, horizontal framing",
+    "camera": "斜侧微低构图，留出大片洁净留白与细腻水雾层次",
     "category": "成人",
     "characterId": "lemuen_arknights",
-    "description": "弥漫着温热白汽的无障碍浴室里，蕾缪安赤身倚靠在浅底浴缸边缘，头顶的光环在水雾中泛着柔和的金色微光。湿透的长发贴在雪白的后背上，她向你伸出颤抖的指尖——「能麻烦你……抱我进水池里吗？只有在你的怀里，我才不会觉得自己是残缺的。」",
+    "description": "静谧夜晚的圣堂宿舍浴间内，她安静倚坐在洁白陶瓷浴缸外沿，目光温柔垂落于水面映出的细碎光晕。",
     "id": "lemuen_arknights_r18_bath_halo",
     "kreaStyleHint": "",
-    "lighting": "soft steam light",
-    "location": "拉特兰圣堂宿舍浴间",
-    "mood": "湿润慵懒",
+    "lighting": "顶部微光灯带与高处磨砂窗透出的淡蓝月色交错，在水汽与瓷砖上晕开柔光",
+    "location": "柔和微光笼罩的圣堂宿舍洁净浴间",
+    "mood": "安详圣洁、温柔沉静",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nude_state",
-    "promptProse": "Lemuen reclines at the shallow accessible bath rim, reaching toward her off-frame companion for assistance. Her halo reflects gold on the water while steam veils the wall behind her.",
+    "promptProse": "She rests serenely sideways along the smooth rim of a deep white porcelain bathtub, letting one hand trail near warm rippling water while gazing off-camera toward steam on frosted glass. A ceramic soap dish, an amber glass bottle of bath oil, and folded linen cloths anchor the foreground. Subtle details include fine condensation beads on cool wall tiles, faint white bubbles drifting quietly, and a wooden brush on the ledge. To the left stands a tall arched frosted window diffusing silver moonlight, to the right stretches cream masonry lined with brass fixtures, and behind her glows a halo-shaped wall sconce. Warm amber bounce contrasts softly with cool pale blue mist as steam rises, framed from a candid low three-quarter angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "reclining",
-      "reaching out",
-      "bathtub",
-      "steam",
-      "halo",
-      "wet hair",
-      "water reflection",
-      "golden glow",
-      "medium shot",
-      "from side"
+      "sitting on bathtub rim",
+      "trailing hand near water",
+      "off-camera gaze",
+      "looking at window",
+      "quiet serene bathroom",
+      "white porcelain bathtub",
+      "ceramic soap dish",
+      "amber bath oil bottle",
+      "folded linen cloths",
+      "wooden bath brush",
+      "drifting white bubbles",
+      "tile condensation",
+      "arched frosted window",
+      "cream masonry wall",
+      "brass fixtures",
+      "recessed wall sconce",
+      "silver moonlight",
+      "warm amber bounce",
+      "delicate rising steam",
+      "water ripples",
+      "peaceful solitude",
+      "soft holy glow",
+      "minimalist elegance",
+      "low three-quarter angle",
+      "candid framing",
+      "depth of field",
+      "airy mist",
+      "clean textures"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -51,7 +66,42 @@
       "wet_hair"
     ],
     "timeOfDay": "夜晚",
-    "title": "蕾缪安 · 浴室的微光",
-    "animaCaption": "She reaches toward her offscreen companion for assistance from the shallow accessible bath rim."
+    "title": "蕾缪安 · 宿舍浴室的微光水雾",
+    "animaCaption": "She rests sideways along a smooth white porcelain bathtub rim, trailing one hand near rippling water while gazing off-camera at frosted glass. A ceramic soap dish, amber bath oil bottle, and folded linen cloths anchor the foreground. Tile condensation droplets, faint drifting bubbles, and a wooden brush add quiet detail. An arched frosted window diffuses moonlight left, cream masonry with brass fixtures stands right, and a glowing wall sconce fades behind. Warm amber bounce meets cool mist as steam rises, shot from a low three-quarter angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "arched frosted window glowing with moonlight",
+        "bbox": [
+          0.06,
+          0.03,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "ceramic soap dish and amber oil bottle",
+        "bbox": [
+          0.6,
+          0.64,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "cream masonry wall with brass fixture",
+        "bbox": [
+          0.12,
+          0.72,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

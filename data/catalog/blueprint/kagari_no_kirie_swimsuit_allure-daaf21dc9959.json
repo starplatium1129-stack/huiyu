@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kagari_no_kirie_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3487,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kagari_no_kirie_swimsuit_allure",
     "characterId": "kagari_no_kirie",
-    "title": "篝之雾枝 · 月夜潮池边的万华镜幻影",
+    "title": "篝之雾枝 · 月夜潮池边的幻影沉思",
     "category": "夏日海滩",
-    "action": "半跪在海蚀黑岩围成的平静潮池边，单手托着一支古旧的纯铜烟斗，任由月光穿透烟雾在清澈水面上倒映出苍白绝美的倒影",
-    "location": "夜间静谧空灵的隐秘黑礁海蚀潮池与孤绝沙洲",
+    "action": "半跪在平静海蚀潮池边的湿润黑岩上，指尖轻托古旧黄铜小提灯，凝望水面银月倒影神色空灵",
+    "location": "月夜静谧的黑礁海蚀潮池与沙洲",
     "timeOfDay": "盛夏月夜",
     "lighting": "清冷幽邃的银白高空满月直射平滑潮池水面，泛起如同水银镜面般的纯净反光，烟雾在冷光中缭绕如梦",
-    "camera": "medium full shot, eye level, mystical Japanese gothic romanticism, exquisite nocturnal beauty",
+    "camera": "low serene wide framing, ethereal moonlight and sea mist",
     "mood": "凄美空灵、超脱凡世的幽艳与永恒岁月的寂寥",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜海的潮水平息在黑礁石围成的天然水镜里。雾枝半跪在水边，朱黑相间的和风泳衣与如墨长发铺散在岩石上，雪白肌肤在皎洁月华下泛着玉石般的微光。她轻吐出一缕薄如蝉翼的青白烟雾，赤红双瞳注视着水底游动的银鱼，唇角泛起若有若无的缥缈浅笑——「凡人的盛夏如此喧嚣短暂，唯有这月夜下的退潮之水，还能保留几分永恒的清凉。……坐到妾身身边来吧。这万华镜中倒映的海景，若是少了你，终究只是一场虚妄。」",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,24 +37,72 @@
       "ethereal_pale_skin"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "very long black hair",
-      "black gothic kimono bikini",
-      "crimson tassels",
-      "holding slender kiseru pipe",
-      "kneeling beside dark tide pool",
-      "full moon reflection",
-      "night sky",
-      "ethereal pale beauty",
-      "spider lily sheer wrap",
-      "depth of field",
-      "cinematic lighting"
+      "secluded tide pool",
+      "black volcanic rocks",
+      "half kneeling pose",
+      "antique brass lantern",
+      "golden lantern glow",
+      "silver moonlight",
+      "mirror water reflection",
+      "sideways downward gaze",
+      "ethereal expression",
+      "delicate sea mist",
+      "crescent sandbar",
+      "starlit indigo sky",
+      "distant rock arch",
+      "wet basalt edge",
+      "nocturnal stillness",
+      "quiet mystery",
+      "cool blue shadows",
+      "amber accent light",
+      "serene wide framing",
+      "low angle",
+      "glassy water surface",
+      "lunar shimmer",
+      "austere beauty",
+      "calm reflections",
+      "shallow depth",
+      "hushed atmosphere"
     ],
     "negativeTokens": [],
-    "promptProse": "Kagari no Kirie kneels beside a mirror-still black reef pool beneath the full moon in her gothic Japanese black-and-crimson kimono bikini, holding an antique smoking pipe as silvery mist drifts across the water.",
-    "animaCaption": "Pristine moonlight turns the nocturnal tide pool into liquid silver as the immortal beauty gazes into the dark depths.",
+    "promptProse": "Kneeling on one knee at the quiet dark edge of a secluded tide pool ringed by weathered black sea rock, she rests one hand lightly on damp volcanic stone. Her other hand lifts an antique brass pocket lantern near the calm mirror-like water, scattering tiny flecks of warm gold against cool silver moonlight. Lowering her gaze gracefully sideways into the shimmering pool surface, she maintains a serene, otherworldly expression wrapped in hushed stillness. Delicate sea mist curls across the glassy pool and pale crescent sandbar, blurring distant cliff arches under a vast starlit indigo sky. The austere contrast of silver water and single brass ember creates quiet nocturnal enchantment.",
+    "animaCaption": "She kneels softly beside a secluded black-rock tide pool glowing beneath clear silver moonlight. Balancing on one knee, she holds an antique brass lantern low over the calm glassy water where golden ripples mingle with lunar reflections. Gazing sideways down into the mirror-like pool, she wears a pale, ethereal expression wrapped in hushed mystery. Delicate sea mist hugs the dark volcanic basin and distant crescent sandbar beneath an expansive starlit sky. The serene wide framing emphasizes stillness, cool lunar shadows, and luminous water reflection.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "calm black-rock tide pool mirroring silver moonlight",
+        "bbox": [
+          0.54,
+          0.02,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "antique brass lantern glowing warmly above water",
+        "bbox": [
+          0.42,
+          0.56,
+          0.6,
+          0.68
+        ]
+      },
+      {
+        "caption": "misty distant rock arch beneath starlit night sky",
+        "bbox": [
+          0.06,
+          0.54,
+          0.42,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "lappland_r18_training_room_floor_ravish",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 677,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "踩在长凳上风衣背心大敞露伤痕紧致胸腹，战术皮带勒大腿，一手抓胸另一手深层自抚娇喘狂笑",
+    "action": "单膝屈起斜倚在厚实木质训练长凳上，一手撑住凳沿，另一手轻抚额前碎发，侧首扬起桀骜不羁的冷笑",
     "adult": true,
     "adultArtistHint": "@mizuryu kei",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot",
+    "camera": "dramatic low side perspective across the scuffed gym bench with stark moonlight and overhead fluorescent bars",
     "category": "深层欢愉",
     "characterId": "lappland_arknights",
     "coverageTags": [
@@ -20,29 +20,42 @@
     "id": "lappland_r18_training_room_floor_ravish",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "训练室冷灰低照度防眩光灯带与金属墙壁高反光的狂野氛围",
-    "location": "深夜反锁的训练室内长木凳上",
+    "location": "深夜反锁、冷光投射在厚木长凳上的空旷训练室",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "standard_mercenary",
-    "promptProse": "Lappland props a boot on the bench with her coat open, kneading her chest while her other hand moves beneath her shorts. Low cool-gray strip lights reflect from the metal walls beside the bench.",
+    "promptProse": "She reclines sharply along a scuffed heavy timber training bench inside a locked, silent sparring hall late at night. With one knee drawn up tightly against the grain and one palm braced solidly against the bench edge, she leans back with coiled athletic tension. Her other hand sweeps loosely near her temple as her head angles off-camera toward the tall barred clerestory windows, curving into a wild, fearless smirk. Stark cool blue light cuts diagonally from above, throwing crisp dramatic shadows across concrete walls and rubber floor mats. Muted dust motes hover in the chilled air, echoing the restless energy of an empty midnight arena.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "open gray trench coat",
-      "torn white tank top",
-      "bare breasts",
-      "boot on bench",
-      "hand on own breast",
-      "masturbation",
-      "training room",
-      "black shorts",
-      "thigh harness",
-      "strip lighting",
-      "metal wall"
+      "empty training hall",
+      "midnight locked room",
+      "heavy wooden bench",
+      "reclining athletic pose",
+      "one knee drawn up",
+      "palm gripping bench",
+      "wild fearless smirk",
+      "sharp off-camera gaze",
+      "concrete wall texture",
+      "high clerestory windows",
+      "diagonal cool moonlight",
+      "rubber floor mats",
+      "steel-blue shadows",
+      "high contrast lighting",
+      "muted dust motes",
+      "metal gear rack",
+      "low side perspective",
+      "restless intense mood",
+      "dramatic rim highlights",
+      "weathered timber grain",
+      "solitary sparring room",
+      "overhead light bar",
+      "charcoal shadow depth",
+      "coiled tense posture",
+      "cinematic gritty tone",
+      "crisp geometric shadows"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "training_room",
@@ -61,7 +74,42 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "拉普兰德 · 训练室长凳破损风衣大敞露伤痕美胸腹与狂野自抚",
-    "animaCaption": "Her raised boot rests on the bench beside the cool-lit metal wall."
+    "title": "拉普兰德 · 深夜训练室长凳的狂气独处",
+    "animaCaption": "Inside an empty locked training room late at night, she sits angled back on a sturdy worn wooden bench with one knee bent upward. One hand grips the bench edge firmly while her other arm rises loosely near her brow in a confident, restless posture. Looking sharply off-frame toward the dark concrete corridor, she carries an untamed, exhilarated smirk. Pale overhead light strips and cool moonlight from high windows cast harsh graphic shadows across scuffed floor mats and metal racks. High contrast steel-blue and charcoal tones evoke fierce solitary tension and quiet midnight focus.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "scuffed heavy wooden training bench angled across floor mats",
+        "bbox": [
+          0.56,
+          0.08,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "high barred clerestory windows casting pale cool moonlight",
+        "bbox": [
+          0.02,
+          0.14,
+          0.26,
+          0.82
+        ]
+      },
+      {
+        "caption": "shadowed metal equipment rack against bare concrete wall",
+        "bbox": [
+          0.24,
+          0.74,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

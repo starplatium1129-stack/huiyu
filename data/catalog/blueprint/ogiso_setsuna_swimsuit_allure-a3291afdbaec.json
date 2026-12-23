@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3488,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "ogiso_setsuna_swimsuit_allure",
     "characterId": "ogiso_setsuna",
-    "title": "小木曾雪菜 · 栈桥扶手边按住长发回望的落寞浅笑",
+    "title": "小木曾雪菜 · 夏末栈桥的落寞回望",
     "category": "夏日海滩",
-    "action": "倚在延伸向大海的白色木质栈道木桩旁，海风吹起及腰的乌黑长发，单手轻轻按在胸前领巾上回首凝视",
-    "location": "夏末空旷海滩的长条木质入海栈桥尽头",
+    "action": "安静斜倚在白色木质栈桥护栏木桩旁，海风轻扬起乌黑长发，单手轻按胸前回首凝望夕阳映照的暮色海面",
+    "location": "夏末黄昏空旷海滩上延伸入海的白色木质栈桥尽头",
     "timeOfDay": "夏末黄昏",
     "lighting": "泛着淡紫与深橘的晚霞倒映在渐渐平静的海面上，斜阳给黑发与水手领镀上一层柔和感伤的金色轮廓",
-    "camera": "cowboy shot, three quarter view, nostalgic cinematic visual novel atmosphere, bittersweet tone",
+    "camera": "melancholic wide coastal sunset angle stretching along the receding white timber pier and glassy peach sea reflections",
     "mood": "温婉落寞、欲言又止与渴望三人时光停驻的感伤",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海风带上了夏末特有的微凉。雪菜停在长长木栈道的尽头，水手领泳装衬出如同昔日校园般的纯粹与青涩，海风将她浓密的黑发吹得如同海浪般翻滚。她回过头看着跟在身后的你，眼底藏着浅浅的水光，却依然竭力维持着最温柔的笑颜——「海风有点凉了呢……如果这个夏天永远不会结束，如果我们三个人能一直像这样在一起……那该有多好啊。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,24 +39,73 @@
       "nostalgic"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long black hair",
-      "sailor collar swimsuit",
-      "white and navy",
-      "standing on wooden seaside pier",
-      "wind blowing hair",
-      "hand on chest ribbon",
-      "bittersweet gentle smile",
-      "sunset ocean horizon",
-      "golden twilight",
-      "nostalgic visual novel style",
-      "depth of field"
+      "photo background",
+      "late summer ocean pier",
+      "white wooden boardwalk",
+      "leaning on timber post",
+      "weathered pier bollard",
+      "hand near collarbone",
+      "bittersweet wistful smile",
+      "off-camera horizon gaze",
+      "glassy sunset waves",
+      "peach lavender sky",
+      "burnt gold cloudlight",
+      "gentle coastal breeze",
+      "empty twilight beach",
+      "wide sunset perspective",
+      "melancholic serene mood",
+      "sun-bleached wood grain",
+      "slender rope railing",
+      "mirror sea reflections",
+      "soft hazy dusk mist",
+      "poetic nostalgic calm",
+      "warm backlit rimlight",
+      "shallow depth of field",
+      "quiet solitary shore",
+      "refined evening palette",
+      "peaceful ending summer",
+      "spacious oceanic depth",
+      "delicate drifting air"
     ],
     "negativeTokens": [],
-    "promptProse": "Ogiso Setsuna stands near the end of a weathered wooden ocean pier at dusk in her navy-collared sailor swimsuit, wind rippling through her long black hair as she turns back with a bittersweet, tender gaze.",
-    "animaCaption": "Late-summer sunset hues bathe the quiet wooden boardwalk as her soft, sorrowful melody lingers on the wind.",
+    "promptProse": "She leans softly against a weathered whitewashed timber bollard at the far quiet end of a wooden ocean pier during late summer sunset. The gentle evening breeze lifts delicate dark strands across her cheek as one hand presses lightly near her collarbone in quiet reflection. Turning calmly back over her shoulder off-camera toward the melting amber horizon, she holds a bittersweet, tender half-smile tinged with nostalgia. Endless glassy waves roll softly beneath the wooden planks, mirroring streaks of peach, lavender, and burnt gold cloudlight. Distant empty beach sands fade softly into hazy dusk serenity, completing the quiet cinematic farewell to summer.",
+    "animaCaption": "At the tranquil end of an empty white wooden pier stretching into calm late-summer seas, she leans gracefully against a weathered corner post. Warm evening winds stir loose dark strands near her face as one slender hand rests softly against her collarbone. Her pensive, gently wistful gaze turns off-frame across glowing ripples reflecting a fading peach and lavender horizon. Sun-bleached pier planks, slender rope railings, and vast shimmering ocean reflections recede cleanly into soft coastal mist. Rich bittersweet dusk colors frame the solitary poetic seaside moment.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered whitewashed timber bollard at the ocean pier edge",
+        "bbox": [
+          0.34,
+          0.56,
+          0.96,
+          0.78
+        ]
+      },
+      {
+        "caption": "receding wooden pier planks lined with slender rope railings",
+        "bbox": [
+          0.58,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "glassy twilight sea reflecting peach and lavender sunset clouds",
+        "bbox": [
+          0.06,
+          0.04,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

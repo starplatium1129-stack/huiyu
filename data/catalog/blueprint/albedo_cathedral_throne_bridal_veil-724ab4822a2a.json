@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "albedo_cathedral_throne_bridal_veil",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1302,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "albedo_cathedral_throne_bridal_veil",
-    "title": "雅儿贝德 · 纯白圣堂的魔后花嫁",
+    "title": "雅儿贝德 · 纯白圣堂的圣光誓约",
     "category": "纯白誓约",
     "characterId": "albedo_overlord",
     "description": "在铺满万朵白玫瑰的圣坛尽头，雅儿贝德身穿神圣华丽的纯白拖地婚纱，纤细的腰肢被束腰勾勒出极致的沙漏曲线。透明的蕾丝长头纱轻覆在她白角与如云长发上，黑色的羽翼在婚纱背后缓缓舒展，圣洁与恶魔的极致冲突美感震撼人心。她眼中闪烁着幸福到极致的泪花，双手紧扣在心前走向你——「这一天……雅儿贝德终于成为了您真正的唯一妻子……」",
-    "location": "铺满万朵白玫瑰的宏伟神圣婚礼圣坛",
-    "action": "身着纯白婚纱与蕾丝头纱，双手交扣在胸前，泪光盈盈展颜露出至高幸福微笑",
+    "location": "铺满万朵白玫瑰、圣光倾泻的宏伟哥特大圣堂圣坛",
+    "action": "跪坐在白玫瑰花簇环绕的石阶圣坛前，双手交扣轻贴胸口，眼眶微润望向穹顶圣光微笑",
     "timeOfDay": "正午圣光",
     "lighting": "神圣彩窗投下的璀璨七彩天光",
-    "camera": "slightly low angle, three-quarter view, cowboy shot",
+    "camera": "Soaring vertical cathedral composition emphasizing towering stained-glass arches and diagonal shafts of pure golden light.",
     "mood": "神圣幸福",
     "sceneTags": [
       "church",
@@ -29,30 +29,78 @@
       "three_quarter_view",
       "cowboy_shot"
     ],
-    "promptProse": "Captured from a grand slightly low three-quarter perspective along the rose-lined cathedral aisle, Albedo approaches the altar with hands clasped tightly beneath her white lace veil and spread black wings. Multicolored stained-glass light washes over her bridal train and joyful, glistening eyes.",
+    "promptProse": "She kneels with radiant devotion upon marble altar steps blanketed in thousands of freshly bloomed white roses inside a soaring Gothic sanctuary. Clasping both hands tightly over her heart, she lifts her glistening, joyful eyes upward toward monumental beams of heavenly golden noon light pouring through stained glass. Soft luminous dust motes shimmer around her serene, blissfully smiling face as pure ivory petals curl gently across her dark sweeping wings resting on the stone. Towering carved limestone pillars rise majestically into vaulted cathedral ceilings lost in ethereal mist. Solemn grandeur, radiant purity, and transcendent devotion fill the towering vertical space.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "kneeling",
+      "marble altar",
       "white roses",
-      "cathedral",
-      "walking",
-      "hands clasped",
-      "bridal veil",
-      "teary eyes",
-      "smile",
-      "altar",
+      "clasped hands",
+      "blissful smile",
+      "glistening eyes",
+      "looking up",
+      "dark feathered wings",
+      "gothic cathedral",
       "stained glass",
-      "colored light",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "heavenly light",
+      "golden beams",
+      "vaulted ceiling",
+      "limestone pillars",
+      "dust motes",
+      "flower petals",
+      "noon",
+      "indoor",
+      "vertical framing",
+      "tall architecture",
+      "sacred atmosphere",
+      "ivory gold palette",
+      "ethereal glow",
+      "majestic"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "outfitId": "sfw_white_bridal_veil",
     "coverageTags": [
       "bridal",
       "romantic",
       "vow"
     ],
-    "animaCaption": "Shot from a reverent slightly low three-quarter angle before a stained-glass cathedral altar, Albedo advances in her white bridal gown and lace veil draped over her curved horns, clasping her hands with happy tears and a radiant smile."
+    "animaCaption": "Inside a monumental white marble cathedral flooded with radiant midday light, she kneels gracefully amid overflowing banks of pristine white roses along the altar steps. Both hands clasp tightly against her chest as radiant tears of pure happiness glisten softly along her smiling face turned upward toward the soaring vault. Majestic shafts of golden sunlight pour down from towering stained-glass lancets, illuminating swirling specks of luminous dust and delicate petals resting on dark feathered wings. Grand carved stone arches ascend symmetrically into luminous atmospheric heights. Sacred cathedral majesty, glowing ivory and gold palette, vertical awe, deeply emotional radiance.",
+    "mossCharacterBox": [
+      0.38,
+      0.24,
+      0.88,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "soaring Gothic stained-glass arches pouring heavenly golden shafts",
+        "bbox": [
+          0.02,
+          0.14,
+          0.44,
+          0.86
+        ]
+      },
+      {
+        "caption": "overflowing banks of fresh white roses lining marble steps",
+        "bbox": [
+          0.68,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "towering carved limestone pillars rising into luminous haze",
+        "bbox": [
+          0.04,
+          0.02,
+          0.74,
+          0.22
+        ]
+      }
+    ]
   }
 }

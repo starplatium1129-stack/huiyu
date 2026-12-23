@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_coffee_morning",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 343,
   "createdAt": null,
-  "updatedAt": "2026-10-28T04:03:33.409Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yukinoshita_yukino_coffee_morning",
-    "title": "雪之下雪乃 · 便利店热咖啡",
+    "title": "雪之下雪乃 · 车站清晨的热咖啡",
     "category": "现代日常",
     "characterId": "yukinoshita_yukino",
-    "description": "清晨薄雾未散的校道旁，雪乃从便利店走出，双手捧着冒着热气的纸杯咖啡。她转过身将另一杯热拿铁递到你面前，视线微微游移——「路过时顺手多买了一杯。黑咖啡太苦不适合你，所以给你选了加糖拿铁……别多想，只是顺便而已。」",
-    "location": "车站前便利店",
-    "action": "走出便利店后，一手拿自己的纸杯咖啡，另一手将另一杯拿铁递给同行者",
+    "description": "清凉的清晨微光照亮车站前街道，她安静坐在便利店外的金属长椅上，双手轻捧温热纸杯咖啡，神情清冷而平和。",
+    "location": "清晨车站前便利店门外长椅旁",
+    "action": "端坐在便利店门外的长椅上，一手轻握自己的热咖啡纸杯，另一手轻推身旁另一杯热拿铁，目光平视街角晨雾。",
     "timeOfDay": "清晨",
-    "lighting": "明亮晨光",
-    "camera": "medium shot",
-    "mood": "清冷利落",
+    "lighting": "清透的初升晨光斜照人行道与便利店玻璃窗，热咖啡升起淡淡白雾与凉爽空气交融。",
+    "camera": "斜侧贴近长椅的纪实感构图，玻璃窗倒映着宁静街道与浅金朝阳。",
+    "mood": "清冷、温柔、静谧、初晨微暖",
     "sceneTags": [
       "convenience_store_exit",
       "morning_school_route",
@@ -28,29 +28,78 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "Yukino offers the latte toward the viewer in her right hand while keeping her own coffee upright in her left. Clear morning light catches the steam against the lingering street mist as she glances shyly aside.",
+    "promptProse": "She sits upright on a metal bench outside a station-front convenience store, cradling one steaming paper coffee cup while gently nudging a second latte beside her as she gazes down the sunlit street. A small canvas tote bag, a folded commuter timetable, and a plastic sugar stirrer rest on the bench edge. Crisp morning details include delicate condensation beneath the cup lids, golden ginkgo leaves on the sidewalk, and bright reflections across the glass storefront. To the left glowing store signage illuminates chilled racks inside, to the right crosswalk markings stretch past leafy trees, and station buildings fade into morning haze in the background. Pale amber sunrise mixes with cool shadows as steam rises into crisp air, shot from a candid side angle.",
     "promptTokens": [
-      "coffee",
-      "paper cups",
-      "offering",
-      "slight smile",
-      "convenience store",
-      "mist",
-      "morning",
-      "offering latte",
-      "holding coffee",
-      "shy",
-      "steam",
-      "morning light"
+      "sitting on metal bench",
+      "holding coffee cup",
+      "off-camera gaze",
+      "looking down street",
+      "convenience store exterior",
+      "station-front sidewalk",
+      "steaming paper coffee",
+      "second latte cup",
+      "canvas tote bag",
+      "commuter timetable",
+      "sugar stirrer",
+      "golden ginkgo leaves",
+      "glass storefront reflection",
+      "crosswalk markings",
+      "leafy street trees",
+      "station buildings",
+      "morning haze",
+      "pale amber sunrise",
+      "cool blue shadows",
+      "rising steam",
+      "crisp morning air",
+      "calm poised mood",
+      "candid side angle",
+      "shallow depth of field",
+      "authentic urban morning",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her right hand offers the latte while her left keeps her own coffee upright."
+    "animaCaption": "She sits on a metal bench outside a convenience store, holding a steaming coffee cup beside a second latte while gazing down the sunlit street. A canvas tote, commuter timetable, and sugar stirrer rest nearby. Fallen ginkgo leaves, cup condensation, and bright storefront reflections add morning detail. Glowing glass displays sit on the left, crosswalks and street trees stretch on the right, and distant station buildings fade behind. Pale sunrise meets cool morning air and rising steam in a candid side angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing glass storefront of convenience store along the left",
+        "bbox": [
+          0.08,
+          0.03,
+          0.68,
+          0.3
+        ]
+      },
+      {
+        "caption": "steaming paper coffee cups and canvas tote on the metal bench",
+        "bbox": [
+          0.58,
+          0.42,
+          0.88,
+          0.78
+        ]
+      },
+      {
+        "caption": "sunlit sidewalk with crosswalk and leafy street trees on the right",
+        "bbox": [
+          0.22,
+          0.72,
+          0.82,
+          0.96
+        ]
+      }
+    ]
   }
 }

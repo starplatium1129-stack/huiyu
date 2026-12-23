@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "cinderella_r18_silk_cheongsam_slit_intimacy",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1906,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "cinderella_r18_silk_cheongsam_slit_intimacy",
     "characterId": "cinderella_nikke",
-    "title": "灰姑娘 · 幽蓝丝绸旗袍开衩间的屏风幽会",
+    "title": "灰姑娘 · 屏风暖榻的幽蓝夜色",
     "description": "幽静寝殿的刺绣屏风后，灰姑娘身着一袭极高开叉的暗蓝丝绸旗袍斜坐雕花木榻。旗袍侧边盘扣解开数枚，白玉般的修长美腿无遮袒露，她玉手轻扶榻沿，微扬着高傲的天鹅颈，红眸中满是压抑不住的温热渴望。",
     "category": "成人",
     "location": "中式典雅行宫屏风后的雕花暖榻",
-    "action": "侧卧暖榻，旗袍侧衩轻撩，仰颈喘息凝视",
+    "action": "侧卧于软垫雕花暖榻上，一手轻支面颊，另一手拨弄榻边微光流苏，眼神迷离望向屏风透出的灯影",
     "mood": "幽暗冷艳",
     "lighting": "屏风旁宫灯透出的微弱暖黄烛光",
     "timeOfDay": "深夜",
-    "camera": "cowboy shot, low angle",
+    "camera": "intimate wide horizontal framing partially veiled by a lacquered folding screen",
     "outfitId": "slender_glass_cheongsam",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "folding_screen",
       "cheongsam",
@@ -31,23 +31,36 @@
       "lantern_light"
     ],
     "promptTokens": [
-      "ornate screen",
-      "carved couch",
-      "slender glass cheongsam",
-      "blue silk qipao",
-      "high slit unbuttoned",
-      "reclining on side",
-      "bare thighs",
-      "cleavage",
-      "arching neck",
-      "flushed cheeks",
-      "parted lips",
-      "cowboy shot",
-      "warm lantern light",
-      "shadowy background"
+      "palace alcove",
+      "folding screen",
+      "carved rosewood daybed",
+      "reclining pose",
+      "hand under cheek",
+      "languid expression",
+      "off-camera gaze",
+      "paper lantern glow",
+      "midnight blue cushions",
+      "lattice shadows",
+      "celadon incense burner",
+      "incense smoke",
+      "lacquered tea tray",
+      "jade box",
+      "warm amber light",
+      "deep indigo shadow",
+      "wide horizontal framing",
+      "intimate atmosphere",
+      "eastern architecture",
+      "detailed wood carving",
+      "soft focus foreground",
+      "midnight stillness",
+      "rich contrast",
+      "poetic mood",
+      "cinematic lighting",
+      "delicate smoke",
+      "tranquil chamber"
     ],
-    "promptProse": "Reclining along the lacquered settee behind the silk screen, the side slit of her dark blue cheongsam parts along her porcelain thigh. Lantern light glimmers along her arched collarbone as she breathes softly into the stillness.",
-    "animaCaption": "She reclines on the carved couch with her silk cheongsam slit parted, breathing softly.",
+    "promptProse": "Behind a tall lacquered folding screen in a quiet eastern palace chamber, warm paper lantern light glows softly across carved dark rosewood. She reclines sideways along a low cushioned wooden daybed draped in deep midnight-blue patterned throws, propping her cheek comfortably on one palm. Her gaze drifts slowly toward the delicate lattice shadows cast over the silk screen panels, her expression soft and languid. A slender porcelain incense burner releases thin curls of pale smoke beside a low tea tray and jade ornament box. Rich indigo darkness balances warm candlelight, wrapping the secluded alcove in poetic midnight stillness.",
+    "animaCaption": "A secluded palace alcove glows warmly behind an ornate painted folding screen at midnight. She reclines gracefully sideways on a carved rosewood daybed lined with soft midnight-blue cushions. Resting her cheek against one palm, she gazes quietly toward flickering shadows along the translucent lattice panels. Thin trails of smoke rise from a celadon incense burner beside a lacquered tea tray on a low side table. Warm lantern amber, deep indigo shadows, and intricate woodwork compose an intimate atmospheric night scene.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -55,6 +68,41 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.28,
+      0.28,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall painted folding screen diffusing warm lantern light",
+        "bbox": [
+          0.04,
+          0.04,
+          0.72,
+          0.42
+        ]
+      },
+      {
+        "caption": "low carved rosewood daybed with midnight-blue cushions",
+        "bbox": [
+          0.54,
+          0.14,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "celadon incense burner releasing delicate curling smoke",
+        "bbox": [
+          0.46,
+          0.74,
+          0.72,
+          0.92
+        ]
+      }
+    ]
   }
 }

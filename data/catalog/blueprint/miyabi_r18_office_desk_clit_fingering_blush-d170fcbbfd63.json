@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "miyabi_r18_office_desk_clit_fingering_blush",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1078,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "靠在办公桌松开长袴自慰，手指轻抚私处自我探索，深色狐耳后贴，面红耳赤紧咬嘴唇",
+    "action": "微倚着宽大办公桌边缘低头静坐，指尖轻抚桌面温热茶杯与未竟卷宗，面颊微泛红晕屏息凝神",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, slightly high-angle three-quarter view beside the moonlit executive desk",
+    "camera": "wide moody late-night office shot angled past glowing city blinds and stacked folders toward the sleek dark desk",
     "category": "私密探索",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -19,37 +19,45 @@
     "id": "miyabi_r18_office_desk_clit_fingering_blush",
     "kreaStyleHint": "",
     "lighting": "落地窗外霓虹夜景与桌上台灯冷暖交织的静谧光晕",
-    "location": "深夜紧闭的对空六课课长办公室桌前",
+    "location": "深夜紧闭窗帘的办公桌前",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "section6_uniform",
-    "promptProse": "Captured from a hushed slightly high three-quarter perspective beside the executive desk at night, Miyabi leans on one hand with her coat open and black hakama loosened, fingering herself discreetly while biting her lip with folded fox ears and flushed cheeks as her sheathed katana rests untouched between city neon and warm lamplight.",
+    "promptProse": "Inside a hushed executive office closed off from the midnight city below, she leans back lightly against the polished corner of a broad dark wooden desk. Her fingers brush slowly along the rim of a still-warm porcelain teacup beside neatly bound report folders, while a delicate flush softens her cheeks as she lowers her gaze into thought. Narrow bands of cool silver streetlight pierce Venetian blinds across the wall, mixing subtly with the warm golden cone of a low banker's desk lamp. Stacked archival boxes, a quiet desktop monitor asleep in dark standby, and distant skyscraper glow fill the layered nocturnal room. Taut stillness and luminous warm-cool contrast give the late-night office moment an intimate, composed atmosphere.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "open blue gray coat",
-      "wide sleeves",
-      "white shirt",
-      "black vest",
-      "loosened hakama",
-      "black hakama",
-      "fingering",
-      "desk",
-      "night",
-      "hand on desk",
-      "folded ears",
-      "heavy blush",
-      "biting lip",
-      "sheathed katana",
-      "neon lights",
+      "leaning on desk",
+      "relaxed posture",
+      "looking down",
+      "soft blush",
+      "quiet expression",
+      "dark wooden desk",
+      "porcelain teacup",
+      "report folders",
       "desk lamp",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view"
+      "amber cone light",
+      "venetian blinds",
+      "city light strips",
+      "executive office",
+      "midnight",
+      "archival shelves",
+      "standby monitor",
+      "cool shadows",
+      "warm contrast",
+      "polished wood",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "intimate mood",
+      "taut stillness",
+      "photo background",
+      "late night",
+      "muted palette",
+      "cinematic lighting"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -63,7 +71,42 @@
       "three_quarter_view"
     ],
     "timeOfDay": "深夜",
-    "title": "星见雅 · 课长桌前的私密情愫抚弄",
-    "animaCaption": "Framed from an intimate slightly high three-quarter angle beside her night-lit executive desk, Miyabi braces one hand on the tabletop with her coat parted and black hakama loosened, slipping her fingers beneath the folds to pleasure herself. Biting her lip with folded fox ears and a deep blush, she leaves her sheathed katana resting just out of reach between city neon and warm desk lamplight."
+    "title": "星见雅 · 课长桌前的深夜独处",
+    "animaCaption": "Leaning lightly against the edge of a polished office desk deep at night, she lowers her head thoughtfully with a faint warm blush across her cheeks. One hand rests delicately beside a warm porcelain teacup and neatly stacked dossiers while her quiet gaze drifts downward along the dark wood grain. Warm amber light from a shaded desk lamp glows against crisp lines of cool city light filtering through half-drawn Venetian blinds. Tall archival shelves and sleeping monitors settle deep into velvet room shadows. Refined contrast and hushed late-night lighting establish a poised, intimate nocturnal mood.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden desk",
+        "bbox": [
+          0.54,
+          0.12,
+          0.94,
+          0.9
+        ]
+      },
+      {
+        "caption": "desk lamp",
+        "bbox": [
+          0.24,
+          0.68,
+          0.56,
+          0.88
+        ]
+      },
+      {
+        "caption": "porcelain teacup",
+        "bbox": [
+          0.48,
+          0.56,
+          0.6,
+          0.66
+        ]
+      }
+    ]
   }
 }

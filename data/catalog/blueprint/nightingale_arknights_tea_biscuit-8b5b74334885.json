@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_tea_biscuit",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3044,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "nightingale_arknights_tea_biscuit",
     "characterId": "nightingale_arknights",
@@ -12,11 +12,11 @@
     "title": "夜莺 · 点心盘",
     "category": "泰拉日常",
     "description": "她把饼干整齐地排在盘里，给你留了最喜欢的那一块。",
-    "location": "茶室",
-    "action": "把点心盘推到桌子中央",
+    "location": "午后静谧温暖的茶室桌畔",
+    "action": "安坐在木质茶桌前，双手轻扶瓷盘边缘将其稳稳推向桌面中央",
     "timeOfDay": "下午",
     "lighting": "暖色窗光",
-    "camera": "中景，茶杯与饼干同框",
+    "camera": "calm table-level framing centered on the porcelain biscuit plate, warm teapot, and sunlit alcove",
     "mood": "平和",
     "sceneTags": [
       "sitting",
@@ -26,28 +26,78 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Seated across an intimate round table set with vintage porcelain teacups, Nightingale offers a small floral plate of almond biscuits toward the viewer with a shy, heartwarming smile. Steaming chamomile tea, silver teaspoons, and afternoon sunbeams warming the linen tablecloth create a comforting, restorative tea-time atmosphere.",
-    "animaCaption": "Seated across a linen-draped table set with steaming porcelain teacups, she gently pushes a floral plate of almond biscuits toward the viewer with a shy, warm smile. Afternoon sunbeams brighten the comforting tea setting.",
+    "promptProse": "Inside a quiet sunlit tea room filled with soft amber warmth, she sits gently at a dark timber table with both palms nudging a white porcelain plate of golden baked biscuits smoothly toward the center. Beside the plate rest matching ceramic teacups filled with pale amber infusion and a rounded glazed teapot emitting a delicate thread of steam. Her tranquil eyes remain lowered warmly on the neatly arranged treats, projecting quiet hospitality away from the camera. Soft linen curtains sway slightly by a side window, diffusing afternoon glare across the polished tabletop. Balanced ceramic reflections and golden window glow complete the simple calm of a quiet afternoon tea.",
+    "animaCaption": "She sits quietly beside a wooden tea table, guiding a porcelain plate of golden biscuits smoothly toward the center with gentle hands. Warm translucent tea fills two delicate cups next to a rounded glazed teapot resting on a woven coaster. Soft afternoon light slides past billowing linen curtains, gleaming lightly along the polished table grain. Her serene gaze remains focused gently on the arranged pastries rather than outward. Muted amber and ivory hues create an inviting, restful afternoon mood.",
     "promptTokens": [
-      "sitting",
-      "intimate round table",
-      "offering plate of biscuits",
-      "shy heartwarming smile",
-      "porcelain teacups",
-      "steaming chamomile tea",
-      "silver teaspoons",
-      "linen tablecloth",
-      "afternoon sunbeams",
-      "comforting restorative mood",
-      "medium shot"
+      "quiet sunlit tea room",
+      "seated at timber table",
+      "pushing porcelain plate",
+      "golden baked biscuits",
+      "glazed ceramic teapot",
+      "delicate ceramic teacups",
+      "pale amber tea",
+      "rising faint steam",
+      "billowing linen curtains",
+      "polished wood tabletop",
+      "woven table coaster",
+      "lowered hospitable gaze",
+      "warm afternoon light",
+      "soft ivory shadows",
+      "shallow depth of field",
+      "peaceful domestic calm",
+      "calm table-level framing",
+      "gentle graceful hands",
+      "muted cream and amber",
+      "soft diffused daylight",
+      "inviting quiet sanctuary",
+      "fine ceramic sheen",
+      "relaxed upright posture",
+      "simple tasteful arrangement",
+      "tranquil afternoon tea",
+      "serene sunlit warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "biscuit porcelain plate",
+        "bbox": [
+          0.6,
+          0.36,
+          0.82,
+          0.62
+        ]
+      },
+      {
+        "caption": "glazed teapot",
+        "bbox": [
+          0.46,
+          0.66,
+          0.74,
+          0.84
+        ]
+      },
+      {
+        "caption": "ceramic teacups",
+        "bbox": [
+          0.62,
+          0.16,
+          0.8,
+          0.34
+        ]
+      }
+    ]
   }
 }

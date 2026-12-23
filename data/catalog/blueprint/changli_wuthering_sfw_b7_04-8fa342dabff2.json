@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_sfw_b7_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1636,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "changli_wuthering_sfw_b7_04",
-    "title": "长离 · 今州红绸的花嫁授课",
+    "title": "长离 · 山庭红绸间的清晨礼仪课",
     "category": "圣洁花嫁",
     "characterId": "changli_wuthering",
     "outfitId": "sfw_bridal",
     "description": "长离穿着红白层叠婚纱站在山庭长廊，一手拿着由凤凰羽毛与白花装饰的花扇；她将另一手伸向镜头示范礼仪步伐，在花瓣飘落间微笑，像把耐心也变成了誓约。",
-    "location": "mountain pavilion above Jinzhou",
-    "action": "山庭长廊示范一段礼仪步伐，花瓣落下时收势微笑",
+    "location": "晨曦微露的高山古典亭阁木质长廊",
+    "action": "优雅倚坐于朱漆廊柱旁的木栏上，轻抬手掌接住飘落的绯色花瓣，侧首垂眸带着温润从容的微笑",
     "timeOfDay": "清晨",
     "lighting": "clear morning light on red railings",
-    "camera": "medium full shot, vertical framing",
+    "camera": "graceful side-three-quarter angle down the receding pavilion colonnade with sunlit petals drifting diagonally",
     "mood": "老师把耐心教成花嫁誓约",
     "sceneTags": [
       "wedding_dress",
@@ -29,20 +29,37 @@
       "patient_smile",
       "morning_light"
     ],
-    "promptProse": "She extends one hand toward the viewer to demonstrate a ceremonial step, holding the flower fan at her side with the other. Morning light crosses the red railing and phoenix embroidery as petals fall.",
+    "promptProse": "She sits poised along the carved wooden balustrade of a high mountain pavilion bathed in crisp early morning sunlight. Long crimson silk banners draped between lacquered pillars sway gently in the ridge breeze, casting soft undulating shadows across polished timber floorboards. Extending one graceful hand open beneath drifting scarlet blossoms, she watches a delicate petal settle near her palm with a calm, knowing smile turned off-camera. Layered misty mountain peaks rise softly beyond the upturned tiled eaves in the cool morning distance. Warm golden sunbeams pierce the corridor openings, illuminating floating pollen motes and quiet ceremonial stillness.",
     "promptTokens": [
-      "mountain corridor",
-      "floral fan",
-      "petals",
-      "morning",
-      "outstretched hand",
-      "holding fan",
-      "smile",
-      "morning light",
-      "cowboy shot"
+      "mountain pavilion corridor",
+      "early morning sunlight",
+      "perched on balustrade",
+      "crimson silk banners",
+      "lacquered wooden pillars",
+      "drifting scarlet petals",
+      "open palm gesture",
+      "off-camera downward gaze",
+      "composed gentle smile",
+      "polished timber floor",
+      "carved wooden railing",
+      "upturned tiled eaves",
+      "misty mountain peaks",
+      "diagonal golden sunbeams",
+      "floating pollen motes",
+      "highland morning breeze",
+      "eastern classic architecture",
+      "cool valley mist",
+      "warm crimson accents",
+      "receding colonnade depth",
+      "serene ceremonial mood",
+      "three-quarter side view",
+      "soft ambient shadows",
+      "bright horizon glow",
+      "tranquil nature harmony",
+      "delicate blossoms"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +69,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "One hand demonstrates the step toward the viewer; the other holds the flower fan."
+    "animaCaption": "Along a serene mountain pavilion corridor at sunrise, she perches lightly against the carved timber railing beside tall crimson-draped pillars. One hand lifts softly to catch drifting scarlet flower petals carried by the brisk highland breeze. Her gaze stays lowered toward her palm off-camera, accompanied by a gentle, composed smile of quiet mastery. Polished wooden floorboards catch warm streaks of golden morning light pouring beneath sweeping ceramic roof eaves. Layers of distant blue-green mountain ridges fade softly into cool valley mist beyond the open colonnade.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall lacquered pavilion pillar draped with flowing crimson silk banners",
+        "bbox": [
+          0.02,
+          0.06,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "carved wooden balustrade running along the sunlit corridor",
+        "bbox": [
+          0.52,
+          0.14,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "distant misty mountain peaks visible beyond the upturned eaves",
+        "bbox": [
+          0.08,
+          0.64,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

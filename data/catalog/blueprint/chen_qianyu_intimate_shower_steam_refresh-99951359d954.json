@@ -1,48 +1,93 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_intimate_shower_steam_refresh",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2021,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "characterId": "chen_qianyu",
     "outfitId": "tea_linen",
     "id": "chen_qianyu_intimate_shower_steam_refresh",
-    "title": "陈千语 · 拓荒归来的水汽回眸",
+    "title": "陈千语 · 拓荒归来的水汽轻憩",
     "category": "私密温存",
     "description": "高强度拓荒任务结束后，基地浴室的水蒸气弥漫开来。洗去满身风尘的千语披着宽松素雅的墨绿斜襟居家居服，未完全擦干的发丝贴在白皙修长的后颈上。水汽氤氲中她回过头，向来干练锋芒的眼眸此刻泛着罕见的温软水润。",
-    "recommendedSize": "832x1216",
-    "location": "steamy outpost base shower room",
-    "action": "水汽氤氲中她回过头，向来干练锋芒的眼眸此刻泛着罕见的温软水润",
+    "recommendedSize": "1536x960",
+    "location": "雾气氤氲、暖灯微亮的前哨基地洗漱间",
+    "action": "坐在靠墙长凳上微偏头望向暖雾缭绕的水镜，向来锋芒毕露的眼眸此刻柔和温润",
     "timeOfDay": "night",
     "lighting": "diffuse warm fluorescent lights through dense steam",
-    "camera": "cowboy_shot",
+    "camera": "Soft atmospheric washroom angle peering gently through curling mist toward warm wall sconces and cool tiled stone.",
     "mood": "浪漫温存",
-    "promptProse": "Stepping out from a hot shower at the forward operating base, Chen Qianyu wears a loose dark green linen tunic. Damp black hair clings to the nape of her neck as she looks back through the misty steam with softened, affectionate eyes.",
+    "promptProse": "She sits quietly upon a smooth stone bench inside a hushed outpost washroom blanketed with soft pearly vapor after a long expedition outside. One hand rests lazily beside her knee while water droplets shimmer softly across damp strands of dark hair brushed calmly back from her cheek. Turning her head slightly toward the fogged mirror surface, she wears a rare, unguarded gentleness that softens the keen sharpness usually carried in her eyes. Muted amber wall lamps glow warmly through dense swirling steam, catching cool slate-blue reflections along glossy ceramic wall tiles. Quiet relief and restorative nocturnal serenity envelop the compact sanctuary.",
     "promptTokens": [
       "1girl",
       "solo",
+      "seated",
+      "stone bench",
       "damp hair",
-      "tunic",
-      "linen",
-      "steam",
-      "bathroom",
-      "towel",
-      "wet skin",
-      "water droplets",
-      "collarbone",
-      "looking back",
+      "gentle gaze",
+      "looking sideways",
       "soft expression",
-      "cowboy shot",
-      "warm lighting",
-      "soft lighting"
+      "rising steam",
+      "warm mist",
+      "outpost washroom",
+      "slate ceramic tile",
+      "brass piping",
+      "glass partition",
+      "wall sconce",
+      "amber glow",
+      "water droplets",
+      "indoor",
+      "night",
+      "restorative mood",
+      "quiet relief",
+      "hazy lighting",
+      "cool warm contrast",
+      "shallow focus",
+      "intimate calm",
+      "atmospheric"
     ],
     "negativeTokens": [],
-    "animaCaption": "Qianyu looking back through refreshing shower steam at the outpost base.",
+    "animaCaption": "Resting peacefully on a sleek stone bench inside a steam-clouded outpost washroom at night, she lets damp dark hair rest loosely along her cheek. Turning gently sideways through swirling ribbons of warm mist, her normally sharp gaze softens into rare calm relief. Amber wall fixtures diffuse softly across slate-gray ceramic tiles, brass shower piping, and delicate droplets clinging to polished glass partitions. Deep cozy shadows contrast subtly with cool pearly steam floating upward into quiet air. Intimate restorative atmosphere, warm and cool haze contrast, tranquil night mood, soft cinematic focus.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "sceneTags": []
+    "sceneTags": [],
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "sleek stone washroom bench glistening with fine condensation",
+        "bbox": [
+          0.64,
+          0.08,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "warm amber wall sconce glowing softly through swirling steam",
+        "bbox": [
+          0.06,
+          0.68,
+          0.34,
+          0.88
+        ]
+      },
+      {
+        "caption": "glass partition beaded with glistening warm water droplets",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.26
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "taihou_r18_nurse_exam_table_cowgirl_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1088,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:21:23.951428600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "taihou_r18_nurse_exam_table_cowgirl_straddle",
-    "title": "大凤 · 诊疗台护士服半解跨坐主动骑乘",
+    "title": "大凤 · 黄昏诊疗室的安静独坐",
     "category": "深层欢愉",
     "characterId": "taihou_azur",
     "outfitId": "school_nurse",
@@ -15,11 +15,11 @@
       "cowgirl"
     ],
     "description": "成年大凤独自跨坐诊疗软凳，护士裙敞开至腰际，一手抓凳沿、一手在白色长袜覆着的双腿间自抚。",
-    "location": "医务室皮质诊疗床中央",
-    "action": "独自跨坐诊疗软凳，一手抓凳沿、一手腿间自抚",
+    "location": "夕阳斜照的医务室皮质诊疗床与圆凳旁",
+    "action": "独自坐在诊疗软凳上微微前倾，双手轻扶凳沿，目光落在窗边暖橘色暮光上",
     "timeOfDay": "黄昏",
     "lighting": "拉帘缝隙投射下的暖橙色斜阳打在起伏的雪肤与黑长双马尾上",
-    "camera": "from below, cowboy shot",
+    "camera": "wide side-angle environmental framing with shallow depth of field across the clinic room",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -30,22 +30,41 @@
       "twintails",
       "heavy_blush"
     ],
-    "promptProse": "Seen from a low angle inside a quiet clinic lit by warm orange sunlight slanting past the curtain gap, Taihou sits astride the padded examination stool gripping its rim with flushed cheeks and breathless focus.",
+    "promptProse": "Inside a quiet clinic room at dusk, warm amber sunlight slices through dusty Venetian blinds and settles across a cushioned leather examination bench. She rests seated on a low padded rolling stool beside the bench, leaning slightly forward with both palms pressed gently along the curved vinyl rim. Her gaze drifts sideways toward the glowing window slats, her expression hushed and absorbed in the stillness of the late afternoon. Metal instrument trays, amber glass bottles, and a neatly rolled paper dispenser sit in soft focus along the cream-tiled wall behind her. Long copper shadows stretch over the linoleum floor, giving the intimate interior a calm, moody cinematic atmosphere.",
     "promptTokens": [
-      "straddling",
-      "stool",
-      "hand on stool",
-      "infirmary",
-      "curtains",
-      "sunlight",
-      "warm lighting",
-      "heavy blush",
-      "parted lips",
-      "from below",
-      "cowboy shot"
+      "clinic room",
+      "dusk light",
+      "venetian blinds",
+      "amber sunlight",
+      "leather exam bench",
+      "padded stool",
+      "seated pose",
+      "leaning forward",
+      "hands on rim",
+      "off-camera gaze",
+      "quiet expression",
+      "warm rim light",
+      "ceramic wall tiles",
+      "steel tray",
+      "glass bottles",
+      "paper roll dispenser",
+      "linoleum floor",
+      "long shadows",
+      "soft focus background",
+      "intimate mood",
+      "side angle",
+      "wide composition",
+      "cinematic lighting",
+      "shallow depth of field",
+      "warm palette",
+      "copper tones",
+      "still atmosphere",
+      "photo background",
+      "detailed interior",
+      "late afternoon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_sensual_cg",
@@ -62,7 +81,42 @@
       "masturbation"
     ],
     "nsfwProse": "Her pink nurse dress is unbuttoned and lifted around her waist to bare her chest above white thigh-high stockings and garter straps, her free hand slipping beneath the gathered hem.",
-    "animaCaption": "Straddling the clinic examination stool in warm sunlight through parted curtains, she grips the stool edge with one hand while fingering herself between her white-stockinged thighs as her pink nurse dress hangs opened and gathered at her waist.",
-    "compositionIntent": "single"
+    "animaCaption": "A tranquil clinic interior glows with late dusk light filtered through angled Venetian blinds. She sits on a low cushioned stool near the leather examination bench, leaning forward while resting her hands along the stool edge. Looking gently away toward the bright window slats, her face catches a soft rim of warm orange light. Background shelves hold steel trays, small glass vials, and folded chart folders against pale ceramic tiles. Soft film grain, deep warm shadows, and clean environmental framing create an intimate atmospheric mood.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "cushioned leather examination bench under warm dusk light",
+        "bbox": [
+          0.46,
+          0.08,
+          0.86,
+          0.56
+        ]
+      },
+      {
+        "caption": "venetian blinds casting amber stripes on the wall",
+        "bbox": [
+          0.06,
+          0.62,
+          0.54,
+          0.96
+        ]
+      },
+      {
+        "caption": "metal instrument tray with amber glass bottles",
+        "bbox": [
+          0.32,
+          0.05,
+          0.52,
+          0.28
+        ]
+      }
+    ]
   }
 }

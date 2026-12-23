@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_route_map",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2394,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "yarai_miu_route_map",
     "characterId": "yarai_miu",
@@ -12,32 +12,46 @@
     "title": "矢来美羽 · 路线图上的标记",
     "category": "工作",
     "description": "出发前，美羽把路线图摊在桌上，用铅笔圈出需要查看的路口。",
-    "location": "security office desk",
-    "action": "出发前，美羽把路线图摊在桌上，用铅笔圈出需要查看的路口",
+    "location": "整洁的安保值班室办公桌与挂墙值班板旁",
+    "action": "伏身坐在安保办公桌前的转椅上，一手轻压摊开的街区路线图边缘，一手握着木质铅笔认真圈出需要巡查的路口",
     "timeOfDay": "afternoon",
     "lighting": "window light",
-    "camera": "focused high-angle three-quarter desk close-up looking down across unfolded street map and warm brass lamp pool",
+    "camera": "diagonal overhead three-quarter framing across the desk map surface toward neatly organized monitors and window blinds，宽画幅",
     "mood": "准备",
-    "promptProse": "Captured from a focused high-angle three-quarter perspective looking down over her wooden office desk, Miu marks patrol checkpoints on an unfolded street map with a pen while a brass lamp bathes her notes and concentrated face in warm light.",
+    "promptProse": "She sits focused at a tidy security office desk during a quiet afternoon, leaning slightly forward over an unfolded street map. One hand anchors the curled paper corner while her right hand guides a sharpened wooden pencil to circle a specific intersection neatly. Her gaze stays lowered intently on the hand-drawn patrol route with composed, reliable concentration. A small desk calendar, ceramic coffee mug, neatly coiled radio cable, and a row of dark security monitors sit arranged cleanly in the background. Balanced afternoon daylight slips through tilted horizontal blinds, brightening the crisp map paper and casting soft shadows across the laminated desk.",
     "promptTokens": [
-      "security office",
-      "wooden desk",
-      "sitting",
-      "unfolded street map",
-      "marking patrol map",
-      "warm brass lamp",
-      "scattered office files",
-      "concentrated expression",
-      "from above",
-      "high angle",
-      "three-quarter view",
+      "1girl",
+      "solo",
+      "seated at desk",
+      "leaning forward",
+      "holding pencil",
+      "marking map",
+      "focused expression",
       "looking down",
-      "medium close-up",
-      "depth of field"
+      "calm mood",
+      "afternoon",
+      "security office",
+      "folded street map",
+      "wooden pencil",
+      "desk calendar",
+      "ceramic mug",
+      "desk radio",
+      "coiled cable",
+      "dark monitors",
+      "horizontal blinds",
+      "clipboard",
+      "laminated desk",
+      "balanced daylight",
+      "soft shadows",
+      "clean workspace",
+      "overhead angle",
+      "three-quarter view",
+      "shallow depth of field",
+      "photo background"
     ],
-    "animaCaption": "Captured from a focused high-angle three-quarter view over the wooden security desk, she leans into warm brass lamplight marking patrol checkpoints across an unfolded street map.",
+    "animaCaption": "Inside a neat security office in the afternoon, she sits leaned forward over a large unfolded street map at her desk. One hand holds down the paper margin while her other hand circles patrol intersections carefully with a wooden pencil. She looks downward in calm concentration at the detailed grid of streets and landmarks. A desk radio, ceramic mug, wall clipboard, and sleek dark monitors sit cleanly arranged around the workspace. Even afternoon light filters through window blinds across the smooth surface of the map.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -54,6 +68,41 @@
       "high_angle",
       "three_quarter_view",
       "looking_down"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "unfolded street map and wooden pencil on desk",
+        "bbox": [
+          0.6,
+          0.24,
+          0.94,
+          0.78
+        ]
+      },
+      {
+        "caption": "security monitors and desk radio",
+        "bbox": [
+          0.12,
+          0.7,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "ceramic coffee mug and desk calendar",
+        "bbox": [
+          0.54,
+          0.04,
+          0.84,
+          0.24
+        ]
+      }
     ]
   }
 }

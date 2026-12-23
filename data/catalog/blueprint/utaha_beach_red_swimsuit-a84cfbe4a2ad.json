@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "utaha_beach_red_swimsuit",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1429,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "utaha_beach_red_swimsuit",
-    "title": "霞之丘诗羽 · 海边的成熟邀请",
+    "title": "霞之丘诗羽 · 湘南正午的沙滩发箍",
     "category": "海滨度假",
     "characterId": "kasumigaoka_utaha",
-    "description": "石榴红的连体泳装衬得诗羽的成熟曲线一览无余。她背对着你坐在沙地上，把白发箍递到手里把玩，金色的阳光洒在她拉开的后颈拉链上——「愣着做什么。拉链够不到……帮你涂防晒是报酬的一部分哦，前辈可是很会给后辈添麻烦的♪」",
-    "location": "湘南海岸沙滩",
-    "action": "背身坐在沙滩拉开背链，递白发箍，红瞳回头挑眉",
+    "description": "夏日正午炽烈的湘南海岸沙滩上，她侧坐在干爽沙面轻扶微热太阳镜盒，指尖将洁白发箍递向一旁，侧目望向翻涌的湛蓝浪花。",
+    "location": "夏日正午晴空碧海的湘南海岸沙滩",
+    "action": "屈膝侧坐在温暖干燥的海岸沙滩上，单手轻撑沙地另一手拿起洁白发箍轻望翻涌海浪",
     "timeOfDay": "夏日正午",
-    "lighting": "炽白阳光与海面反光",
-    "camera": "medium shot, rear three-quarter view, back zipper and hand-held hairband visible",
-    "mood": "成熟撩拨、前辈特权",
+    "lighting": "明艳炽烈的正午阳光垂直洒向金色沙粒与泛白碎浪",
+    "camera": "斜侧角低机位海景抓拍，前景遮阳伞影与冰饮杯虚化",
+    "mood": "成熟优雅、盛夏微醺",
     "sceneTags": [
       "beach",
       "swimsuit",
@@ -27,21 +27,41 @@
       "summer",
       "ocean"
     ],
-    "promptProse": "Utaha sits partly turned away on the sand, offering her white hairband to the viewer with one hand and indicating the unreachable back zipper with the other. Bright reflected sea light catches her turned face.",
+    "promptProse": "Sitting lightly sideways across a woven straw beach mat spread on the sunlit golden sand, she rests one hand back for balance while holding up a clean white headband and glancing coolly toward the sparkling surf. Beside her knees sit a tall clear iced-coffee cup beading with condensation, a glossy hardcover paperback tucked open, and a sleek matte bottle of sunscreen. Everyday summer clutter includes scattered small shell fragments, a folded paper sun fan, and the dark diagonal edge of a striped canvas umbrella shadow. To the left, shimmering cobalt ocean waves crest cleanly into foamy white ribbons along the wet shore, while distant green headlands and drifting summer clouds rise over the right horizon. Blazing midday sun contrasts sharply with cool deep umbrella shade as sea wind stirs loose sand in a candid angled shot.",
     "promptTokens": [
-      "hairband",
-      "zipper",
-      "beach",
-      "medium shot",
-      "sitting",
-      "holding hairband",
-      "pointing",
-      "smirk",
-      "sunlight",
-      "rear three-quarter view"
+      "shonan sunny beach",
+      "photo background",
+      "sitting on straw mat",
+      "off-camera gaze",
+      "glancing toward ocean surf",
+      "clean white headband",
+      "woven straw beach mat",
+      "golden sunlit sand",
+      "iced-coffee plastic cup",
+      "open hardcover book",
+      "matte sunscreen bottle",
+      "scattered shell fragments",
+      "folded paper sun fan",
+      "striped beach umbrella shadow",
+      "cobalt ocean waves",
+      "white foamy shore",
+      "distant green headlands",
+      "fluffy summer clouds",
+      "blazing midday sunlight",
+      "crisp dark umbrella shade",
+      "poised mature mood",
+      "vibrant summer clarity",
+      "candid angled framing",
+      "low coastal perspective",
+      "shallow depth of field",
+      "high contrast daylight",
+      "subtle breeze motion",
+      "bright seaside colors",
+      "outdoors",
+      "daytime"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -52,6 +72,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "One hand offers the white hairband; the other indicates the unreachable back zipper."
+    "animaCaption": "She sits sideways on a straw beach mat over warm golden sand, bracing one hand behind her while holding a white headband and gazing out toward the bright surf. A beaded iced-coffee cup, open hardcover book, and matte sunscreen bottle rest neatly beside her. Tiny shell fragments, a paper fan, and striped umbrella shade add effortless coastal clutter. Cobalt waves curl onto the wet left shoreline while distant green headlands rise beneath bright clouds on the right horizon. Crisp midday sun clashes strongly with deep umbrella shadows in a candid angled frame.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "beaded iced-coffee cup, open hardcover book, and sunscreen bottle on mat",
+        "bbox": [
+          0.6,
+          0.64,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "shimmering cobalt ocean waves breaking into white foam along shoreline",
+        "bbox": [
+          0.16,
+          0.03,
+          0.64,
+          0.34
+        ]
+      },
+      {
+        "caption": "distant green coastal headlands framed under fluffy bright summer clouds",
+        "bbox": [
+          0.06,
+          0.6,
+          0.34,
+          0.96
+        ]
+      }
+    ]
   }
 }

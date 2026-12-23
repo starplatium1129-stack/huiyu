@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "makina_dorm_bear_kigurumi_snack_raid",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1908,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "makina_dorm_bear_kigurumi_snack_raid",
     "characterId": "irisu_makina",
-    "title": "入巢莳菜 · 宿舍粉绒小熊睡衣深夜搜刮零食",
+    "title": "入巢莳菜 · 宿舍厨房的深夜零食突击",
     "description": "美浜学园宿舍厨房的冰箱前，莳菜套着宽大松垮的粉色小熊连体睡衣。连衣帽子上的圆熊耳朵耷拉着，她半蹲在冰箱冷光前，嘴里叼着一包小熊饼干，怀里塞满了果汁和布丁，被突然开灯的你抓了个正着，心虚地眨巴着大眼睛。",
     "category": "相伴日常",
     "location": "美浜学园宿舍深夜厨房",
-    "action": "蹲在开着的冰箱前偷抱零食，心虚愣住",
+    "action": "蹲在敞开的冰箱门前，怀里紧紧抱着几袋偷拿的小零食，被冷白灯光照亮后心虚地僵住侧望",
     "mood": "诙谐可爱",
     "lighting": "冰箱内部冷白光照亮脸庞与昏暗厨房对比",
     "timeOfDay": "深夜",
-    "camera": "low angle, three-quarter cowboy shot",
+    "camera": "wide low-angle kitchen composition anchored by the brightly illuminated open refrigerator door casting long blue-white floor shadows",
     "outfitId": "pastel_bear_kigurumi",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kitchen",
       "refrigerator",
@@ -32,28 +32,76 @@
       "cowboy_shot"
     ],
     "promptTokens": [
-      "kitchen",
-      "pastel bear kigurumi",
-      "pink bear onesie",
-      "hood with bear ears",
-      "crouching",
+      "1girl",
+      "solo",
+      "dorm kitchen",
       "open refrigerator",
-      "holding juice and snacks",
-      "biscuit in mouth",
-      "wide eyes",
-      "guilty blush",
-      "looking up",
-      "cool refrigerator light",
-      "dim room background",
+      "crouching",
+      "holding snack bags",
+      "juice carton",
+      "startled expression",
+      "guilty glance",
+      "looking sideways",
+      "bright fridge light",
+      "cool cyan glow",
+      "long floor shadows",
+      "tiled floor",
+      "kitchen cabinets",
+      "stainless sink",
+      "kettle on stove",
+      "glass jars",
+      "midnight raid",
+      "dark hallway",
       "low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "wide shot",
+      "comedic tension",
+      "dramatic chiaroscuro",
+      "slice of life",
+      "crisp highlights",
+      "playful mood",
+      "interior depth",
+      "photo background"
     ],
-    "promptProse": "Captured from a comedic low three-quarter angle on the dark kitchen floor before the open refrigerator, Makina crouches in her fluffy pink bear onesie cradling puddings and juices. Cold fridge light catches her wide red-violet eyes and guilty blush as she freezes mid-raid.",
-    "animaCaption": "Shot from a playful low three-quarter angle beside the glowing open dorm refrigerator at night, Makina crouches in her oversized pink bear kigurumi clutching snacks with a biscuit in her mouth, freezing with a wide-eyed guilty blush.",
+    "promptProse": "She crouches guiltily right in front of an open humming refrigerator inside a dark dormitory kitchen well after lights-out. Both arms clutch a precarious bundle of colorful foil snack bags and a small juice carton tight against her chest as if frozen mid-escape. Her wide startled eyes dart nervously sideways toward the shadowed hallway, caught completely off guard inside the bright wedge of fridge light. Chilled pale cyan illumination spills starkly across tiled flooring, stacked pantry shelves, stainless counters, and a drying rack retreating into darkness. The playful low-angle wide shot turns an ordinary midnight snack raid into sharp comedic chiaroscuro bursting with personality.",
+    "animaCaption": "She crouches awkwardly before an open white refrigerator inside a darkened school dorm kitchen during the quiet midnight hours. Cradling a pile of crinkly snack bags nervously in her arms, she freezes abruptly and glances guiltily sideways into the dark corridor. Crisp cool interior fridge light floods over her startled profile, glowing glass jars, chilled cartons, and checkerboard kitchen tiles. Long dramatic shadows stretch across dark cabinets, stainless steel sinks, and a silent kettle resting on the stove. Captured widely from near floor height, the humorous slice-of-life scene delivers sharp midnight light contrast and lively charm.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open white refrigerator brightly lit inside with stacked jars and cartons",
+        "bbox": [
+          0.06,
+          0.56,
+          0.92,
+          0.96
+        ]
+      },
+      {
+        "caption": "colorful foil snack bags clutched tightly inside her arms",
+        "bbox": [
+          0.42,
+          0.36,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "dark kitchen countertop with stainless sink and silent kettle behind her",
+        "bbox": [
+          0.34,
+          0.02,
+          0.72,
+          0.32
+        ]
+      }
     ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shinobu_mansion_breakfast_morning",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1450,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "和服跪坐盛汤合十，微笑督促吃饭",
+    "action": "跪坐在矮木餐桌前的榻榻米上，一手扶住漆碗一手握木勺缓缓盛起热气腾腾的早餐汤",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "medium shot, kneeling at table, breakfast steam, homey mood",
+    "camera": "斜侧角温和俯视构图，前景冒热气的碗盏形成自然层次",
     "category": "居家日常",
     "characterId": "kochou_shinobu",
     "coverageTags": [
@@ -17,27 +17,48 @@
       "girlfriend",
       "morning"
     ],
-    "description": "晨光里的食堂飘着白饭与烤鱼的香气。忍穿着淡紫色的居家着物替你盛好味噌汤，在自己的位置上端正跪坐，双手合十——「我要开动了。挑食的孩子不可以哦，蔬菜也要全部吃完——放心，香奈乎做的腌菜，比药好喝多了。」",
+    "description": "清晨阳光通透的和式食堂内，她端庄跪坐在矮木餐桌前，用木勺将冒着白汽的味噌汤轻轻盛入漆碗，眉眼含笑温静从容。",
     "id": "shinobu_mansion_breakfast_morning",
     "kreaStyleHint": "anime_slice_of_life",
-    "lighting": "障子门透进的明亮晨光",
-    "location": "蝶屋敷食堂",
-    "mood": "姐姐感满溢、治愈日常",
+    "lighting": "清冽柔和的清晨斜射阳光穿过院落绿植洒上榻榻米",
+    "location": "障子门洒满晨光的和式大宅食堂",
+    "mood": "温雅明净、晨间宁和",
     "negativeTokens": [],
     "outfitId": "home_lavender_kimono",
-    "promptProse": "Shinobu sits neatly at the low table with her palms together, the served miso soup in front of her. Morning light filters through the shoji and the thin steam rising between the breakfast bowls.",
+    "promptProse": "Kneeling neatly on a woven cushion beside a low timber dining table, she guides a wooden ladle carefully over a small ceramic pot and watches soft steam curl into a lacquered soup bowl. The polished tabletop displays matching pairs of wooden chopsticks on ceramic rests, two small pickle dishes, and a rounded earthenware teapot. A folded linen napkin, a tiny brass bell, and a woven tray holding morning rice bowls complete the crisp breakfast arrangement. To the left, open sliding paper doors frame sunlit green courtyard foliage glowing brightly with morning dew, while wooden pantry shelves fill the calm right interior wall. Fresh golden dawn beams contrast with pale indoor shadows as delicate steam wisps drift upward in a candid angled shot.",
     "promptTokens": [
-      "seiza",
-      "hands together",
-      "breakfast",
-      "tatami",
-      "medium shot",
-      "miso soup",
-      "steam",
-      "smile",
-      "morning light"
+      "traditional dining hall",
+      "kneeling on floor cushion",
+      "off-camera gaze",
+      "looking down at soup bowl",
+      "low timber dining table",
+      "wooden soup ladle",
+      "lacquered soup bowl",
+      "ceramic cooking pot",
+      "rising breakfast steam",
+      "wooden chopsticks",
+      "ceramic chopstick rests",
+      "small pickle dishes",
+      "earthenware teapot",
+      "rice bowls on tray",
+      "folded linen napkin",
+      "open sliding paper doors",
+      "sunlit garden foliage",
+      "morning dew glow",
+      "wooden pantry shelves",
+      "woven tatami mat",
+      "fresh golden morning light",
+      "soft indoor shadows",
+      "warm serene contrast",
+      "candid angled framing",
+      "gentle high angle",
+      "shallow depth of field",
+      "peaceful graceful mood",
+      "crisp breakfast atmosphere",
+      "refined woodwork",
+      "morning"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "breakfast",
@@ -50,7 +71,42 @@
       "daily"
     ],
     "timeOfDay": "清晨",
-    "title": "蝴蝶忍 · 蝶屋敷的早餐时刻",
-    "animaCaption": "Her joined palms rest above the served breakfast as steam rises between the bowls."
+    "title": "蝴蝶忍 · 蝶屋敷的晨间热汤",
+    "animaCaption": "She kneels gracefully on a floor cushion beside a low wooden dining table, dipping a ladle carefully to pour steaming soup into a lacquered bowl. Wooden chopsticks on small rests, pickle dishes, and a rounded earthenware teapot occupy the neat tabletop. A linen napkin, tiny bell, and woven serving tray with rice bowls add quiet morning detail. Open sliding paper doors reveal dew-lit green garden leaves on the left while wooden pantry shelves line the right wall. Crisp morning sunlight contrasts against soft interior shade as gentle steam rises upward in a candid angled composition.",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic soup pot with wooden ladle and steaming lacquered bowl on table",
+        "bbox": [
+          0.56,
+          0.44,
+          0.84,
+          0.74
+        ]
+      },
+      {
+        "caption": "rounded earthenware teapot and small pickle dishes beside wooden chopsticks",
+        "bbox": [
+          0.56,
+          0.74,
+          0.78,
+          0.94
+        ]
+      },
+      {
+        "caption": "open sliding paper doors looking out toward sunlit green garden leaves",
+        "bbox": [
+          0.06,
+          0.03,
+          0.72,
+          0.26
+        ]
+      }
+    ]
   }
 }

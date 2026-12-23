@@ -1,36 +1,53 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_sengoku_museum_date",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1847,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "nakano_miku_sengoku_museum_date",
     "characterId": "nakano_miku",
     "title": "中野三玖 · 战国展馆的历女光彩",
     "category": "现代日常",
     "outfitId": "sengoku_warlord_haori",
-    "description": "历史博物馆古朴庄严的战国武将展柜前，三玖穿着深蓝武将纹羽织，手握战国图鉴折纸，平日里低垂沉默的眼眸此刻闪烁着罕见的耀目光芒。她指着展柜中的名刀与战甲，兴奋地为你细述川中岛合战的风云传奇——「看！这就是武田信玄的风林火山印记……真的很帅气吧！」",
-    "action": "在展柜玻璃前手持折扇指着展品，双眼放光滔滔不绝讲解",
+    "description": "安静的历史展厅里，她在玻璃展柜前微微屈膝俯身，打开折叠纸扇指向古物铭牌，眼中满是对战国故事的专注与热情。",
+    "action": "单膝微屈靠在展柜低矮木护栏旁，一手轻握展开的竹骨折扇指向玻璃内的陈列品，另一手扶着摊开的展馆导览册，目光专注地落在展品说明上。",
     "location": "战国历史博物馆展厅",
     "timeOfDay": "午后",
-    "mood": "兴奋从容",
-    "lighting": "展柜内部专业射灯与展厅沉静暗调",
-    "camera": "medium shot, slightly low angle",
+    "mood": "知性、热烈专注、静谧博物馆氛围、午后",
+    "lighting": "展柜内温暖聚光灯照亮古旧器物与她的侧脸，与展厅深处幽暗柔和的环境光形成戏剧性反差。",
+    "camera": "微斜侧身过肩角度，借玻璃反光呈现展品与她专注的侧颜。",
     "promptTokens": [
-      "museum",
-      "display case",
-      "samurai armor",
-      "holding folding fan",
-      "pointing",
-      "bright eyes",
-      "enthusiastic",
-      "medium shot",
+      "history museum gallery",
+      "crouching by wooden rail",
       "leaning forward",
-      "spotlight",
-      "dark background",
-      "from below"
+      "off-camera gaze",
+      "looking at display case",
+      "paper folding fan",
+      "glass showcase",
+      "ancient tea caddy",
+      "weathered scroll",
+      "brass nameplate plaques",
+      "dark linen pedestal",
+      "exhibition pamphlet",
+      "audio guide",
+      "tabbed notebook",
+      "timeline wall panels",
+      "dim amber alcoves",
+      "museum archway background",
+      "warm exhibit spotlight",
+      "cool slate shadows",
+      "glass reflection",
+      "quiet afternoon atmosphere",
+      "focused scholarly mood",
+      "candid angled framing",
+      "over-shoulder perspective",
+      "shallow depth of field",
+      "cinematic lighting",
+      "polished dark floor",
+      "photo background",
+      "detailed wood texture"
     ],
     "sceneTags": [
       "museum",
@@ -42,12 +59,47 @@
       "excited",
       "cultural"
     ],
-    "promptProse": "Inside the dimly lit samurai museum gallery, she leans excitedly near a glass display of ancient armor, gesturing with a folded paper fan as her eyes light up with spirited historical enthusiasm.",
+    "promptProse": "She crouches beside a wooden barrier rail in front of a glass museum display case, resting one elbow on the rail while pointing a half-open paper folding fan toward an illuminated historical plaque, her gaze locked onto the relic inside. The spotless glass showcase frames an ancient wooden tea caddy, a scroll, and brass nameplate plaques mounted on dark linen pedestals. Around her hands lie a creased exhibition pamphlet with penciled margins, a lanyard audio guide resting on the rail, and a small notebook slipped with sticky tabs. On the left dark timber wall panels carry timeline graphics, while on the right adjacent display alcoves recede into dim amber shadows, and a quiet hall archway opens behind her. Warm exhibit spotlights gleam against cool slate shadows as subtle reflections drift across the glass pane, from a candid angled over-shoulder view.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She gestures toward the armor display with her folded fan, leaning close to explain the exhibit."
+    "animaCaption": "She crouches beside a low wooden rail before a tall glass museum case, pointing a half-open folding fan toward an illuminated plaque while focusing intently on the historical display. Inside the case rest an ancient tea caddy, a weathered scroll, and brass plaques on dark pedestals. Everyday clutter includes a creased pamphlet, a resting audio guide, and a tabbed notebook. Timeline panels line the left wall, dim display alcoves recede to the right, and a quiet archway lies in the background. Warm exhibit spotlights contrast against cool dark shadows with soft glass reflections from a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.91,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated glass museum display case",
+        "bbox": [
+          0.08,
+          0.04,
+          0.86,
+          0.42
+        ]
+      },
+      {
+        "caption": "low wooden gallery barrier rail",
+        "bbox": [
+          0.58,
+          0.04,
+          0.92,
+          0.56
+        ]
+      },
+      {
+        "caption": "receding dim display alcoves",
+        "bbox": [
+          0.12,
+          0.74,
+          0.78,
+          0.97
+        ]
+      }
+    ]
   }
 }

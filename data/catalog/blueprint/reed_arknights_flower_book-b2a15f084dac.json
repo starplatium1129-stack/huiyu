@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_flower_book",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3089,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "reed_arknights_flower_book",
     "characterId": "reed_arknights",
@@ -12,11 +12,11 @@
     "title": "焰影苇草 · 花卉图鉴",
     "category": "泰拉日常",
     "description": "她在图鉴里找到花园里的植物，读完习性，又翻到下一页看相似的品种。",
-    "location": "图书馆",
-    "action": "低头细致翻阅湿润石桌上摊开的湿地水生花卉图鉴",
+    "location": "静谧的石砌图书馆庭院",
+    "action": "坐在湿润石桌旁的木凳上低头俯身，纤指细致翻阅摊开的湿地水生花卉图鉴",
     "timeOfDay": "下午",
     "lighting": "书架柔光",
-    "camera": "中近景，书页与花卉插画清晰",
+    "camera": "quiet wide conservatory shot framing mossy stone table, botanical encyclopedia, soaring bookshelves, and soft rainy light",
     "mood": "安静",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,81 @@
       "soft light",
       "medium close-up"
     ],
-    "promptProse": "Reed sits quietly at an oak library table, carefully studying an open botanical encyclopedia filled with delicate watercolor depictions of marsh flora. A dried lavender blossom marks the adjacent page beside a brass reading lamp that casts gentle amber light across the paper.",
-    "animaCaption": "Studying painted marsh wildflowers in an open botanical book at the oak library table, she pauses beside a pressed lavender blossom. Soft afternoon lamplight warms the illustrated pages and quiet bookshelves.",
+    "promptProse": "She sits quietly upon a smooth stone stool beside a damp carved garden table tucked beneath the glass alcove of an old library. Leaning gently forward, her fingertips carefully turn a thick illustrated page of a sprawling botanical guide depicting delicate wetland flora. Her peaceful eyes stay lowered in absorbed wonder while cool silvery daylight filters across soft botanical sketches and pressed dried petals. Around her stretch damp flagstones, tall arched bookcases visible through glass doors, potted ferns, and glistening rain droplets on the sill. The expansive wide framing pairs quiet scholarly delicacy with soft mossy green tones and hushed overcast serenity.",
+    "animaCaption": "She perches peacefully by a mossy stone table in a quiet conservatory-library corner, leaning gently over a heavy open botanical encyclopedia. Her delicate fingers turn a textured illustrated page showing wetland water lilies and reeds while her gaze remains quietly absorbed. Dewy potted ferns, glass specimen jars, and tiny pressed flowers rest neatly beside the wide stone slab. Soft overcast daylight pours through tall arched windows, reflecting off damp slate tiles and warm wooden bookshelves beyond. Composed widely in calm side view, the serene scene evokes gentle scholarship, mossy botanical charm, and hushed afternoon peace.",
     "promptTokens": [
-      "sitting",
-      "wooden desk",
-      "open book",
-      "flower illustration",
-      "pressed flower",
-      "bookmark",
-      "library",
-      "bookshelves",
+      "1girl",
+      "solo",
+      "library conservatory",
+      "stone table",
+      "seated",
+      "leaning forward",
+      "turning book page",
+      "botanical encyclopedia",
+      "flower illustrations",
+      "absorbed expression",
       "looking down",
-      "indoors",
-      "afternoon",
-      "lamplight",
-      "soft lighting",
-      "upper body",
-      "from above"
+      "pressed petals",
+      "potted ferns",
+      "specimen jars",
+      "arched windows",
+      "overcast daylight",
+      "damp flagstones",
+      "wooden bookcases",
+      "rain droplets",
+      "mossy green",
+      "wide shot",
+      "side view",
+      "scholarly calm",
+      "botanical charm",
+      "fantasy library",
+      "soft shadows",
+      "quiet afternoon",
+      "clean depth",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy open botanical encyclopedia displaying delicate painted wetland flowers",
+        "bbox": [
+          0.54,
+          0.44,
+          0.78,
+          0.74
+        ]
+      },
+      {
+        "caption": "carved mossy stone garden table darkened faintly by ambient dampness",
+        "bbox": [
+          0.58,
+          0.14,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall arched conservatory glass window overlooking damp leafy ferns",
+        "bbox": [
+          0.02,
+          0.6,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

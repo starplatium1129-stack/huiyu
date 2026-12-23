@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_goldfish_scooping_festival",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1047,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sparkle_goldfish_scooping_festival",
     "title": "花火 · 和风游园的金鱼池笑靥",
@@ -12,10 +12,10 @@
     "characterId": "sparkle_hsr",
     "description": "夏日祭典红灯笼摇曳的金鱼摊位前，花火蹲在水池边，身穿一袭轻盈的金鱼花纹红浴衣。她手中握着破了一半的纸网，另一手托着一个装着一条活泼红金鱼的小塑料水袋高高举向你，眼角笑得弯弯的，在水池反光下如同一只贪玩的小猫——「当当当当！看我抓到了什么！这只金鱼长得笨笨的，简直跟你一模一样，今天就归我养咯~」",
     "location": "热闹夏日祭典金鱼摊位浅水池边",
-    "action": "蹲在水池边一手举着装有金鱼的小水袋，仰头露出元气灿烂的恶作剧笑容",
+    "action": "蹲在浅水池石沿边一手高高举起装有红金鱼的小透明水袋，仰头偏望灯影露出灿烂俏皮笑意",
     "timeOfDay": "夏夜祭典",
     "lighting": "红色纸灯笼暖光与水池波光倒影",
-    "camera": "full body, high angle, crouching figure and basin visible",
+    "camera": "slightly low diagonal framing, vivid festival bokeh",
     "mood": "元气灵动",
     "sceneTags": [
       "festival",
@@ -28,27 +28,78 @@
       "radiant_smile",
       "twintails"
     ],
-    "promptProse": "Sparkle crouches beside the basin, raising a bag with one red goldfish toward the viewer, torn paper net lowered in her other hand; warm lanterns reflect in the water beneath her grin.",
+    "promptProse": "Crouching beside the low tiled edge of a glowing summer festival goldfish pool, she keeps one hand balanced lightly near the rippling surface. Her other arm lifts a clear knotted water bag right into the warm lantern light, a tiny red goldfish curving vividly inside the suspended sphere. Tilting her head up and sideways toward the shimmering lantern canopy, she flashes an exuberant, mischievous grin. Strings of red and gold lanterns blur into glowing circles behind wooden booth frames, colorful pinwheels, and shimmering water caustics. Rich evening blues deepen the upper edges while bright water highlights glint across the foreground pool.",
     "promptTokens": [
-      "crouching",
-      "paper net",
-      "fish bag",
-      "festival",
-      "full body",
-      "high angle",
-      "holding bag",
-      "grin",
-      "lantern light",
-      "water reflection"
+      "summer festival",
+      "goldfish pool",
+      "clear water bag",
+      "red goldfish",
+      "raised arm",
+      "crouching pose",
+      "mischievous grin",
+      "upward sideways gaze",
+      "red paper lanterns",
+      "gold bokeh",
+      "water caustics",
+      "rippling pool",
+      "tiled pool edge",
+      "wooden stall",
+      "colorful pinwheels",
+      "night festival",
+      "vibrant contrast",
+      "indigo evening sky",
+      "wet stone rim",
+      "lantern reflections",
+      "low diagonal framing",
+      "festive atmosphere",
+      "sparkling droplets",
+      "playful energy",
+      "shallow depth",
+      "warm glow"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "festive_goldfish_yukata",
     "coverageTags": [
       "date",
       "festival",
       "cute"
     ],
-    "animaCaption": "One hand raises the goldfish bag while the other lowers the torn paper net."
+    "animaCaption": "She crouches at the rim of a shallow goldfish scooping pool surrounded by vivid summer festival booths. Raising a clear knotted water bag into the lantern glow, she watches a tiny red goldfish swirl inside while grinning mischievously upward and sideways. Bright red and gold lanterns reflect intensely across the rippling turquoise pool water, wooden stall boards, and damp tile edge. Colorful paper pinwheels and festive banners fade into soft amber bokeh behind her. The low diagonal framing emphasizes playful energy and rich nocturnal festival glow.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.92,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear knotted water bag containing a red goldfish",
+        "bbox": [
+          0.12,
+          0.56,
+          0.34,
+          0.72
+        ]
+      },
+      {
+        "caption": "shallow festival goldfish pool with rippling reflections",
+        "bbox": [
+          0.62,
+          0.04,
+          0.98,
+          0.94
+        ]
+      },
+      {
+        "caption": "row of glowing red and gold festival lanterns",
+        "bbox": [
+          0,
+          0.02,
+          0.26,
+          0.96
+        ]
+      }
+    ]
   }
 }

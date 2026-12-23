@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_magic_note",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2415,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "shiiba_tsumugi_magic_note",
     "characterId": "shiiba_tsumugi",
@@ -12,32 +12,47 @@
     "title": "椎叶紬 · 魔法记事本",
     "category": "魔女时刻",
     "description": "紬把今天遇到的事记进本子，末尾画了一颗小星星。墨迹还没干，她小心地捏着纸页一角。",
-    "location": "wooden desk",
-    "action": "墨迹还没干，她小心地捏着纸页一角",
+    "location": "暮光柔和的旧木质书桌前",
+    "action": "安静坐在矮木椅上轻俯桌面，指尖小心捏起墨迹未干的记事本纸页一角，微偏头轻声呼气",
     "timeOfDay": "evening",
     "lighting": "desk lamp",
-    "camera": "intimate slightly high three-quarter desk close-up looking down at open notebook, fresh ink, and warm lamp",
+    "camera": "Warm evening desk framing angled softly toward open glowing notebook",
     "mood": "专注",
-    "promptProse": "Seen from an intimate slightly high three-quarter close-up over her wooden desk at night, Tsumugi leans gently over her open notebook in her white witch hat and cape, holding her pen paused while pinching the page edge clear of glistening ink in warm desk lamplight.",
+    "promptProse": "Inside a quiet cozy room during early evening twilight, she sits neatly at a warm dark-wood desk illuminated softly by a shaded brass table lamp. Cautiously pinching the curled corner of a fresh notebook page with her fingertips, she leans lightly close to inspect glistening dark ink still drying across fine ruled lines. Her serene gaze stays carefully focused on the delicate calligraphy while a small smile hovers lightly near her lips. Beside the open leather journal rest an uncapped glass ink bottle, wooden pen tray, dried lavender sprig, and folded brass bookmark. Rich amber shadows soften the quiet wooden shelves behind her, turning a tiny evening habit into a moment of hushed enchantment.",
     "promptTokens": [
-      "wooden study desk",
-      "sitting",
-      "leaning over small open notebook",
-      "holding pen paused",
-      "pinching page corner",
-      "ink bottle",
-      "focused gaze",
+      "1girl",
+      "solo",
+      "seated",
+      "leaning forward",
+      "pinching page",
       "looking down",
-      "warm evening desk lamp",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "close-up",
-      "depth of field"
+      "gentle smile",
+      "open notebook",
+      "leather journal",
+      "wet ink",
+      "glass inkwell",
+      "wooden desk",
+      "brass desk lamp",
+      "lavender sprig",
+      "brass bookmark",
+      "pen tray",
+      "evening",
+      "twilight window",
+      "warm amber light",
+      "indigo shadows",
+      "cozy study",
+      "dust motes",
+      "soft bokeh",
+      "horizontal framing",
+      "shallow depth of field",
+      "fantasy slice of life",
+      "nostalgic mood",
+      "quiet focus",
+      "intimate warmth"
     ],
-    "animaCaption": "Seen from an intimate slightly high three-quarter desk close-up under warm lamplight, Tsumugi pauses with pen poised in her white witch cape, delicately pinching the page corner clear of fresh ink.",
+    "animaCaption": "She sits composed beside a dark wooden desk during a peaceful evening, carefully holding the corner of a freshly written notebook page. Her gentle eyes watch closely as faint glistening wet ink dries slowly across smooth cream paper under a warm amber desk lamp. A glass inkwell, wooden pen rest, dried lavender stem, and tiny brass bookmark crowd harmoniously beside the open leather cover. Deep twilight indigo outside a curtained window balances the inviting gold light washing across the cozy study corner. Soft nostalgic shadows frame the unhurried moment with gentle charm and quiet magical stillness.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -55,6 +70,50 @@
       "slightly_high_angle",
       "three_quarter_view",
       "looking_down"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open leather notebook with glistening wet ink",
+        "bbox": [
+          0.6,
+          0.36,
+          0.88,
+          0.68
+        ]
+      },
+      {
+        "caption": "brass shaded table lamp radiating amber glow",
+        "bbox": [
+          0.14,
+          0.7,
+          0.56,
+          0.94
+        ]
+      },
+      {
+        "caption": "glass inkwell and dried lavender on wooden desk",
+        "bbox": [
+          0.62,
+          0.68,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "curtained window showing deep twilight sky",
+        "bbox": [
+          0.02,
+          0.04,
+          0.48,
+          0.3
+        ]
+      }
     ]
   }
 }

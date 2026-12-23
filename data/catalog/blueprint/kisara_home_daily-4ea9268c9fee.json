@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "kisara_home_daily",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 507,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "kisara_home_daily",
     "title": "木更 · 居家日常",
     "category": "近未来",
     "characterId": "kisara_engage_kiss",
     "description": "凌乱却温馨的单身公寓里，穿着修宽大白衬衫的木更正坐在沙发上认真翻看当月的支出账单。看见你推门进来，她立刻像只粘人的小猫一样扑进你怀里——「修！欢迎回家！今天我不仅把屋子打扫干净了，还煮了你最喜欢的味增汤哦，快夸夸我！」",
-    "location": "契约者公寓客厅",
-    "action": "穿着居家白衬衫在沙发上",
+    "location": "采光明亮的现代公寓客厅沙发旁",
+    "action": "慵懒侧坐在宽大布艺沙发上，单肘轻搭扶手托着下巴，长发散落在靠垫旁，温柔地望向窗台阳光。",
     "timeOfDay": "白天",
     "lighting": "明亮室内光",
-    "camera": "three quarter view, medium shot",
+    "camera": "relaxed wide interior framing across the coffee table toward the sunlit balcony window",
     "mood": "傲娇温柔",
     "sceneTags": [
       "apartment",
@@ -25,29 +25,76 @@
       "daily",
       "bright"
     ],
-    "promptProse": "Curled neatly on the cozy sofa of a lived-in bachelor apartment on a bright morning, Kisara wears an oversized white button-up shirt with relaxed sleeves over burgundy lounge shorts. Holding open a stack of monthly household utility bills in both hands, she furrows her brow slightly in earnest focus before noticing the doorway. Clean morning daylight pours across the apartment couch, coffee table, and white cotton folds.",
+    "promptProse": "She lounges comfortably on a wide soft fabric sofa inside a bright modern apartment living room during the lazy afternoon. One elbow leans into the plush armrest to prop up her chin while her free hand rests casually across a woven throw pillow. Her long glossy hair spreads neatly over the cushion backrest, and her eyes drift off-camera toward warm sunbeams slanting through sheer white curtains. A low oak coffee table holding a ceramic mug, a small potted succulent, and stacked magazines anchors the foreground. Dust motes float slowly in the golden window light, giving the uncluttered domestic space an effortless, peaceful warmth.",
     "promptTokens": [
-      "sitting",
-      "couch",
-      "holding paper",
-      "paper",
-      "looking down",
-      "focused",
-      "living room",
-      "apartment",
-      "table",
-      "window light",
-      "morning",
-      "indoors",
-      "three quarter view",
-      "medium shot"
+      "modern apartment living room",
+      "bright afternoon sunlight",
+      "photo background",
+      "lounging on fabric sofa",
+      "elbow on armrest",
+      "chin resting on hand",
+      "long smooth hair",
+      "off-camera gaze",
+      "gazing at window",
+      "plush throw pillows",
+      "sheer white curtains",
+      "low oak coffee table",
+      "ceramic coffee mug",
+      "potted succulent plant",
+      "stacked magazines",
+      "hardwood floor planks",
+      "woven area rug",
+      "floating dust motes",
+      "diagonal sunbeams",
+      "warm natural daylight",
+      "soft indoor shadows",
+      "uncluttered domestic interior",
+      "calm cozy mood",
+      "wide interior framing",
+      "shallow foreground blur",
+      "airy spacious composition"
     ],
     "negativeTokens": [
       "readable bills"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_home_white_shirt",
-    "animaCaption": "Seated on the apartment sofa in her oversized white shirt and burgundy shorts, Kisara holds open the monthly household bills in both hands with focused care. Bright morning window light fills the tidy living room around her.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits relaxed against plush cushions on a wide fabric sofa in a sunlit modern apartment. Resting one elbow on the padded armrest, she cradles her chin while gazing toward the bright balcony window. Her long smooth hair drapes gently behind her shoulder across a soft textured throw pillow. In front, a low oak coffee table holds a steaming ceramic mug, small green plant, and neatly stacked magazines. Golden afternoon sun pours through sheer curtains, illuminating floating dust motes and warm wooden flooring.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide fabric sofa",
+        "bbox": [
+          0.38,
+          0.12,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "oak coffee table with mug",
+        "bbox": [
+          0.68,
+          0.22,
+          0.96,
+          0.78
+        ]
+      },
+      {
+        "caption": "sunlit balcony window",
+        "bbox": [
+          0.04,
+          0.74,
+          0.66,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_lab_self_experiment",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2843,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "eta_shadow_r18_lab_self_experiment",
     "characterId": "eta_shadow",
     "outfitId": "researcher_lab_coat",
-    "title": "埃塔 · 自体愉悦反应实验",
+    "title": "埃塔 · 地下实验室的深夜记录",
     "category": "私密自持",
     "description": "《实验记录·第玖拾柒号：自体愉悦反应测定》。埃塔赤裸着躺在实验台上，白大褂垫在身下，双腿在无影灯下分开，指尖有条不紊地碾磨着自己，另一只手还举着秒表。她盯着天花板面无表情地读数：「心率一百三十二……分泌量，超出预期……结论——」笔尖顿了顿，「……暗影的智慧，果然什么都包括。」",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "location": "阴影庭园地下实验室·深夜",
-    "action": "赤裸仰躺实验台，双腿分开，指尖在腿间动作，一手举着秒表读数",
+    "action": "斜倚在宽大的实验台边缘，手持怀表与羽毛笔静静核对深夜观测数据",
     "timeOfDay": "深夜",
     "lighting": "shadowless surgical lamp over the lab table",
-    "camera": "medium shot, slightly high-angle side three-quarter view beside the lab table",
+    "camera": "high-angle oblique wide shot over the cluttered stone workbench, cool moonlight spilling across glassware while a warm desk lamp anchors her figure",
     "mood": "平淡疯狂",
     "sceneTags": [
       "laboratory",
@@ -30,22 +30,38 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Captured from a slightly high side three-quarter perspective beside her stainless laboratory table under a stark shadowless lamp, adult Eta lies completely naked with legs spread wide, steadily pleasuring herself with one hand while timing her own pulse on a stopwatch in the other with clinical deadpan focus.",
+    "promptProse": "Late at night inside a secluded subterranean laboratory, she reclines sideways along a padded dark table framed by brass instruments and glass coils. One hand raises a ticking silver pocket stopwatch close to her narrowed, sleepy eyes while the other rests beside an open leather-bound ledger. Amber candlelight from a clamped swing lamp contrasts sharply with the cool cerulean glow pulsing inside tall liquid-filled cylinders behind her. Scattered parchment charts, calibrated vials, and chalk diagrams crowd the weathered slate desk below. The silent underground chamber hums faintly with clockwork energy, capturing her quiet, absorbed nocturnal focus.",
     "promptTokens": [
-      "laboratory",
-      "lab table",
-      "nude",
-      "masturbation",
-      "spread legs",
-      "stopwatch",
-      "clipboard",
-      "deadpan",
-      "lamp",
-      "shadow",
-      "medium shot",
-      "side view",
-      "slightly high angle",
-      "three-quarter view"
+      "underground lab",
+      "midnight",
+      "reclining",
+      "laboratory table",
+      "brass stopwatch",
+      "glass flasks",
+      "reagent cylinders",
+      "glowing liquid",
+      "leather ledger",
+      "parchment charts",
+      "chalk diagrams",
+      "desk lamp",
+      "amber light",
+      "cool shadows",
+      "blue glow",
+      "vaulted stone",
+      "sleepy gaze",
+      "focused expression",
+      "off-camera gaze",
+      "brass instruments",
+      "slate workbench",
+      "clockwork mood",
+      "high-angle",
+      "wide shot",
+      "quiet solitude",
+      "chiaroscuro",
+      "dramatic lighting",
+      "dark interior",
+      "mysterious atmosphere",
+      "anime illustration"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -59,6 +75,41 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "Seen from a slightly high side three-quarter angle beneath the stark shadowless lab lamp, adult Eta lies completely nude on her laboratory table with legs spread, one hand masturbating with clinical steadiness while the other holds a stopwatch. She keeps a totally deadpan, analytical gaze beside her clipboard."
+    "animaCaption": "She leans back comfortably against the cushioned edge of a wide laboratory table during a quiet midnight experiment. Holding a small brass stopwatch up in the warm lamplight, she studies its moving second hand with drowsy concentration. Rows of glass flasks, glowing reagent tubes, and neatly stacked research journals stretch across the surrounding dark stone benches. Cool blue shadows pool in the vaulted stone corners while a single golden lamp carves soft highlights along her profile and fingers. The hushed subterranean study radiates mysterious calm and scholarly solitude.",
+    "mossCharacterBox": [
+      0.24,
+      0.26,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "laboratory table",
+        "bbox": [
+          0.48,
+          0.08,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "brass stopwatch",
+        "bbox": [
+          0.3,
+          0.56,
+          0.42,
+          0.66
+        ]
+      },
+      {
+        "caption": "glowing cylinders",
+        "bbox": [
+          0.14,
+          0.72,
+          0.64,
+          0.95
+        ]
+      }
+    ]
   }
 }

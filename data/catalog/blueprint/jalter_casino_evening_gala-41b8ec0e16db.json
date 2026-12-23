@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "jalter_casino_evening_gala",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 182,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "jalter_casino_evening_gala",
-    "title": "贞德[Alter] · 晚宴酒杯",
+    "title": "贞德[Alter] · 晚宴露台酒杯",
     "category": "现代日常",
     "characterId": "jeanne_alter",
     "outfitId": "evening_black_dress",
     "adult": false,
-    "description": "灯红酒绿的豪华赌场露台上，身着一袭优雅露背深黑晚礼服的黑贞单手摇晃着盛满红酒的高脚杯，冷艳的眼妆在夜色下格外魅惑。她转过身将酒杯递向你——「今晚在赌桌上赢了整整一千万筹码。走吧，去把这家赌场最贵的香槟全包下来！」",
-    "location": "赌场外侧夜间露台的栏杆旁",
-    "action": "站在夜间露台栏杆边，一手将红酒杯递向同行者，另一手轻扶栏杆",
+    "description": "夜幕下的高层露台石栏边，她轻倚栏杆侧望远处灯火，指尖轻晃高脚杯中的深红酒液，晚风吹动杯面微光。",
+    "location": "夜间高层建筑外侧石栏露台",
+    "action": "斜倚露台石栏，一手轻扶栏面，一手轻摇高脚红酒杯望向远方城市灯火",
     "timeOfDay": "night",
-    "lighting": "warm terrace wall lamps with chandelier glow through the open doors",
-    "camera": "medium_portrait",
-    "mood": "优雅从容",
+    "lighting": "室内暖金吊灯溢出与室外冷蓝夜色霓虹形成强烈对比",
+    "camera": "斜后侧角构图，虚化远处城市光斑与室内落地窗灯影",
+    "mood": "冷艳疏离、微醺优雅",
     "sceneTags": [
       "casino_terrace",
       "night",
@@ -31,26 +31,79 @@
       "warm_wall_lamps",
       "medium_shot"
     ],
-    "promptProse": "Jeanne Alter offers the wine glass toward the viewer with one hand while the other rests on the terrace rail. Wall lamps warm her silver hair against the chandelier glow through the open doors.",
+    "promptProse": "Leaning one forearm along the cool stone terrace balustrade, she turns her gaze outward across the glittering skyline while gently swirling a stemmed glass of deep red wine. On the wide ledge beside her rest a small metal coaster, a folded paper cocktail napkin, and a frosted ice bucket glowing faintly from nearby lamps. Scattered amber table candles and two abandoned champagne flutes dot the quiet outdoor bar rail further along the terrace. To the left, glowing tall glass doors reveal warm golden chandelier light inside the hall, while the right opens onto dark night sky and distant city towers. Crisp indigo moonlight clashes with warm interior gold as evening breezes ripple faint reflections across the wine in a candid angled shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "wine glass",
-      "railing",
-      "casino",
-      "terrace",
-      "night",
-      "medium shot",
-      "offering wine glass",
-      "hand on railing",
-      "warm lighting",
-      "chandelier"
+      "nighttime outdoor terrace",
+      "photo background",
+      "leaning on stone balustrade",
+      "off-camera gaze",
+      "looking at city skyline",
+      "stemmed wine glass",
+      "deep red wine",
+      "metal coaster",
+      "paper napkin",
+      "frosted ice bucket",
+      "table candles",
+      "champagne flutes",
+      "tall glass doors",
+      "golden chandelier glow",
+      "distant city lights",
+      "neon bokeh",
+      "dark indigo night sky",
+      "stone railing",
+      "warm cool lighting contrast",
+      "evening breeze",
+      "liquid reflections",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic night lighting",
+      "high-rise balcony",
+      "sophisticated mood",
+      "quiet aloof atmosphere",
+      "urban panorama",
+      "soft rim light",
+      "night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand offers the wine glass while the other rests on the terrace rail."
+    "animaCaption": "She leans against the stone terrace railing, gazing off toward the distant night skyline with a stemmed glass of red wine held loosely in one hand. A metal coaster, folded paper napkin, and small frosted ice bucket sit along the broad stone ledge. Flickering table candles and spare glassware add subtle clutter along the shaded terrace border. Warm golden hall light glows through glass doors on the left while dark towers rise against the night sky to the right. Cool moonlight contrasts with amber spill light in a candid angled frame as breeze ripples the wine surface.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.91,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "stemmed glass of deep red wine resting near a metal coaster on the ledge",
+        "bbox": [
+          0.48,
+          0.56,
+          0.72,
+          0.72
+        ]
+      },
+      {
+        "caption": "frosted ice bucket and small flickering table candle on the stone balcony edge",
+        "bbox": [
+          0.56,
+          0.72,
+          0.8,
+          0.92
+        ]
+      },
+      {
+        "caption": "warm glowing glass doors revealing chandelier light inside the evening hall",
+        "bbox": [
+          0.06,
+          0.04,
+          0.84,
+          0.26
+        ]
+      }
+    ]
   }
 }

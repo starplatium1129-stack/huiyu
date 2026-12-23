@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_r18_b6_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1470,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "一手撑住更衣长凳，另一手抬向脸侧掩饰羞意，回头寻找落在凳旁的纽扣。",
+    "action": "坐在打磨温润的木质长凳上，一手轻扶凳面稳住重心，另一手微掩颊边，偏头循声望向凳脚旁的木地板。",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "intimate horizontal medium shot",
+    "camera": "微低斜侧视角，前景木凳边缘与纸窗格栅营造安静的纵深感。",
     "category": "更衣事故",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -17,36 +17,48 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "description": "换装时因为胸围再次发育导致队服特制纽扣啪的一声崩飞。蜜璃一手撑住更衣长凳，另一手抬向发烫的脸侧，整件黑色鬼杀队制服完全大门洞开，两团沉甸甸的惊人雪峰完全弹跳在外，短百褶裙掀起露出勒在白嫩大腿肉里的草绿条纹袜。她羞得眼泪汪汪回头——「呜哇哇……裁缝隐先生肯定又要生气了……快帮我找找纽扣掉去哪里了啦！」",
+    "description": "午后静谧的木造和室长凳边，她轻坐着回头寻找滚落在一旁的黄铜小扣，窗外紫藤影随风摇曳。",
     "id": "kanroji_mitsuri_r18_b6_03",
     "kreaStyleHint": "",
-    "lighting": "warm_cinematic_lighting",
-    "location": "蝶屋敷更衣室·午后",
-    "mood": "意外失控与羞赧",
+    "lighting": "柔和午后阳光透过障子纸窗洒入，木纹与空气中的微尘泛着温暖蜂蜜色。",
+    "location": "木造和室更衣长凳与廊窗角落",
+    "mood": "羞赧又明快、充满日式午后的温柔气息。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "demon_slayer_uniform",
-    "promptProse": "After the uniform button breaks, Mitsuri braces one hand on the dressing bench and raises the other in embarrassment, looking back. Warm room light catches the fallen button beside the bench.",
+    "promptProse": "She sits perched on a polished wooden bench inside a quiet sunlit timber room, bracing one palm against the warm plank while lifting the other hand near her cheek and looking downward off-camera toward the floor beside the bench leg. Resting along the bench and low side chest are a rolled brass fastener, a lacquered comb box, and a folded bundle of pale dried herbs. room details add warmth, including stray blossom petals near the sliding track, a bamboo floor cushion pushed askew, a porcelain dish, and faint grain scuffs along the cedar floorboards. Left, translucent paper shoji screens filter bright daylight, right, dark wooden pillars support a hanging scroll, and behind, a garden edge shows swaying green foliage. Honey-toned afternoon light contrasts with cool shaded wood as dust drifts lazily, in a candid angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "open black uniform",
-      "broken button",
-      "bare breasts",
-      "green striped thighhighs",
-      "leaning forward",
-      "looking over shoulder",
-      "three-quarter view",
-      "blush",
-      "dressing room",
-      "short pleated skirt",
-      "hand on bench",
-      "embarrassed",
-      "warm lighting",
-      "medium shot"
+      "traditional wooden room",
+      "afternoon",
+      "wooden bench",
+      "seated pose",
+      "off-camera gaze",
+      "looking down",
+      "hand near cheek",
+      "bracing palm",
+      "shoji screens",
+      "cedar floorboards",
+      "lacquered comb box",
+      "brass fastener",
+      "dried herbs",
+      "bamboo cushion",
+      "porcelain dish",
+      "hanging scroll",
+      "wooden pillars",
+      "stray petals",
+      "garden foliage",
+      "honey sunlight",
+      "cool wood shadows",
+      "dust motes",
+      "warm atmosphere",
+      "shy expression",
+      "candid angled framing",
+      "low angle view",
+      "natural clutter",
+      "serene mood"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",
@@ -62,7 +74,42 @@
       "cleavage_spill"
     ],
     "timeOfDay": "afternoon",
-    "title": "甘露寺蜜璃 · 队服金扣崩飞的更衣溢乳事故",
-    "animaCaption": "One hand braces on the bench; the fallen button lies beside it."
+    "title": "甘露寺蜜璃 · 蝶屋敷长凳旁的午后微风",
+    "animaCaption": "She sits on a polished wooden bench inside a sunlit timber room, bracing one hand on the plank and touching her cheek while looking off-camera toward the floor. A small brass fastener, a lacquered comb box, and dried herbs rest nearby. Stray petals, an askew floor cushion, and a porcelain dish dot the cedar boards. Paper shoji screens glow on the left, wooden pillars frame a hanging scroll on the right, and garden foliage softens behind her. Honey sunlight meets cool wood shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "lacquered comb box and small porcelain dish on low chest",
+        "bbox": [
+          0.58,
+          0.7,
+          0.8,
+          0.92
+        ]
+      },
+      {
+        "caption": "translucent shoji paper screens filtering soft afternoon sun",
+        "bbox": [
+          0.09,
+          0.04,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "polished wooden bench end with stray blossom petals",
+        "bbox": [
+          0.68,
+          0.14,
+          0.92,
+          0.36
+        ]
+      }
+    ]
   }
 }

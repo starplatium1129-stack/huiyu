@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "cinderella_tea_salon_glass_maid_service",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1904,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "cinderella_tea_salon_glass_maid_service",
     "characterId": "cinderella_nikke",
-    "title": "灰姑娘 · 水晶红茶沙龙女仆端托微礼",
+    "title": "灰姑娘 · 水晶红茶沙龙的优雅微礼",
     "description": "水晶回廊下午茶沙龙中，灰姑娘换上极具古典气质的黑白长裙玻璃女仆装。她单手托着银质托盘上的精致骨瓷茶具与冒着热气的伯爵红茶，另一只手优雅提裙行微礼，清冷尊贵的面庞上浮现一丝专注的温和。",
     "category": "相伴日常",
-    "location": "浮空城水晶沙龙观景窗旁",
-    "action": "托着红茶托盘优雅提裙微礼，沉静垂眸",
+    "location": "浮空城阳光璀璨的水晶沙龙观景窗旁",
+    "action": "安静坐在铺着丝绒软垫的水晶窗台座上，双手稳稳托着银质红茶托盘，沉静垂眸注视杯中闪烁的水晶折射光斑",
     "mood": "典雅清冷",
     "lighting": "午后高空云层透射进来的纯净天光",
     "timeOfDay": "下午",
-    "camera": "cowboy shot, eye level",
+    "camera": "ethereal airy wide framing beside soaring glass arches above sunlit clouds",
     "outfitId": "glass_curtsy_maid",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "salon",
       "maid_dress",
@@ -31,24 +31,76 @@
       "window_light"
     ],
     "promptTokens": [
+      "solo",
+      "1girl",
+      "seated",
+      "window alcove",
+      "graceful pose",
+      "holding tray",
+      "silver tray",
+      "looking down",
+      "serene expression",
+      "gentle smile",
       "crystal salon",
-      "glass curtsy maid",
-      "long maid dress",
-      "white frilled apron",
-      "holding silver tea tray",
-      "porcelain cup",
-      "curtsying slightly",
-      "composed serene expression",
-      "large panoramic window",
-      "sky view",
-      "cowboy shot",
-      "crisp natural lighting"
+      "floating city",
+      "glass arches",
+      "marble pillar",
+      "velvet bench",
+      "crystal teapot",
+      "porcelain teacup",
+      "pastries",
+      "rainbow prism",
+      "sheer curtains",
+      "sea of clouds",
+      "afternoon light",
+      "bright sky",
+      "airy atmosphere",
+      "luminous glow",
+      "sci-fi fantasy",
+      "crystalline reflections",
+      "refined mood",
+      "depth of field"
     ],
-    "promptProse": "Balancing a polished silver tea service on one gloved hand, she dips into an immaculate curtsy beside the panoramic cloud view. Bright sky light illuminates her silver low twintails and the crisp pleats of her formal maid uniform.",
-    "animaCaption": "She curtsies gracefully while holding a silver tea tray beside the salon window.",
+    "promptProse": "Inside an airy floating-city tea salon constructed from gleaming white marble and towering glass arches, she sits gracefully upon a pale velvet window alcove overlooking a sea of sunlit clouds. Both hands balance a finely engraved silver tea tray holding a crystalline teapot, delicate porcelain cups, and two tiny plated confections. Her lashes lower serenely as she watches miniature rainbow prisms shimmer across the silver edge and steaming amber tea surface. Gossamer curtains billow faintly beneath soaring translucent ribs while cool sky-blue light illuminates polished alabaster floors. Delicate sparkling dust motes float calmly in the crystalline afternoon radiance, blending regal fantasy grace with tranquil quiet hospitality.",
+    "animaCaption": "She sits gracefully in a sunlit velvet alcove inside a floating city crystal tea salon surrounded by soaring glass arches. Both hands balance a polished silver tray carrying a gleaming teapot, fine porcelain cups, and dainty pastries. Her calm gaze lowers peacefully toward rainbow prisms dancing softly across the steaming amber tea. Billowing pale curtains and white marble pillars frame an endless bright sea of clouds far beyond the glass. Luminous sky-blue reflections and delicate sparkles bathe the entire salon in serene crystalline elegance.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "an engraved silver tea tray with crystal teapot and gilded porcelain cups",
+        "bbox": [
+          0.48,
+          0.34,
+          0.72,
+          0.64
+        ]
+      },
+      {
+        "caption": "soaring transparent glass arches overlooking a bright sea of clouds",
+        "bbox": [
+          0.02,
+          0.58,
+          0.66,
+          0.98
+        ]
+      },
+      {
+        "caption": "gleaming white marble columns framed by softly billowing sheer curtains",
+        "bbox": [
+          0.04,
+          0.04,
+          0.74,
+          0.3
+        ]
+      }
     ]
   }
 }

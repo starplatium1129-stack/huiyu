@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_archive_ledger",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 531,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:41:25.094970500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "执笔在账册上批注",
-    "camera": "three quarter view, medium shot",
+    "action": "端坐在皮质转椅上微微倾身，一手按住厚重档案账册的纸页，一手执黑色钢笔在空白栏细致批注。",
+    "camera": "Elevated three-quarter framing down the quiet aisle of towering metal archive shelves, cool green banker-lamp illumination pooling cleanly across the ledger desk.",
     "category": "泰拉日常",
     "characterId": "kaltsit_arknights",
     "coverageTags": [
@@ -16,30 +16,44 @@
     "description": "深夜办公室的台灯光晕下，厚重的罗德岛收支账目与干员档案堆叠整齐。凯尔希执笔在纸页上做出严谨的批注，听见你的脚步声头也不抬——「我以为你早该在三个小时前进入深度睡眠。既然来了，就坐下把这份物资调配协议过目一遍。」",
     "id": "kaltsit_arknights_archive_ledger",
     "lighting": "绿罩台灯照亮纸页，灯光余晕掠过铜拉手",
-    "location": "罗德岛档案室",
+    "location": "深夜灯火冷清的罗德岛多层档案室长桌",
     "mood": "专注沉稳",
     "negativeTokens": [
       "readable records"
     ],
     "outfitId": "victorian_traveler_coat",
-    "promptProse": "Late at night in the Rhodes Island records room, Kal'tsit sits in her belted Victorian wool coat. A brass clasp catches the light above its double row of buttons. Her left hand pins a supply slip to the open ledger while she writes a correction on the opposite page. Seen from the visitor's end of the desk, two tied dossiers lead toward her wrist and the green-shaded lamp. Beyond the circle of warm light, rows of box files and filing drawers recede along the ship's dark bulkhead. Frame her profile, both hands and the open ledger together.",
+    "promptProse": "Seated upright yet slightly leaned forward in a high-backed swivel chair, she rests one palm gently across the stiff edge of an open hardcover archive ledger. Her right hand glides a slender dark fountain pen across crisp ruled columns, annotating rows of neatly indexed entries with calm precision. Cool mint-toned light from a shaded desk lamp illuminates her pale silver-green hair, pointed feline ears, and the sharp line of her downward gaze. Towering steel filing stacks fade into deep slate shadows behind her, crammed with labeled document boxes, bound dossiers, and rolled schematic tubes. Absolute nocturnal silence hangs across the archive hall, broken only by the steady scratch of ink on thick paper.",
     "promptTokens": [
-      "sitting",
-      "writing",
-      "holding pen",
-      "open book",
-      "folder",
-      "papers",
-      "desk",
-      "desk lamp",
-      "bookshelf",
-      "cabinet",
-      "night",
-      "looking down",
-      "three quarter view",
-      "medium shot"
+      "archive room",
+      "late night",
+      "seated pose",
+      "leaning forward",
+      "open ledger",
+      "fountain pen",
+      "writing annotations",
+      "feline ears",
+      "silver-green hair",
+      "downward gaze",
+      "calm expression",
+      "banker lamp",
+      "cool green light",
+      "steel filing shelves",
+      "document boxes",
+      "bound dossiers",
+      "rolled schematics",
+      "wooden desk",
+      "slate shadows",
+      "quiet atmosphere",
+      "elevated three-quarter",
+      "crisp paper texture",
+      "ink lines",
+      "rim lighting",
+      "symmetrical shelves",
+      "shallow depth of field",
+      "serious mood",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "archive",
       "desk_lamp",
@@ -49,7 +63,42 @@
     ],
     "timeOfDay": "夜晚",
     "title": "凯尔希 · 档案核录",
-    "animaCaption": "Holding a loose requisition slip flat against the left page of the open ledger, she enters a concise correction on the right with her fountain pen. The green-shaded desk lamp illuminates the tied dossiers and brass drawer pulls receding along the dark bulkhead.",
-    "compositionIntent": "single"
+    "animaCaption": "Seated at a heavy desk inside a quiet nocturnal archive room, she leans slightly forward over a thick open ledger. One palm steadies the ruled page while her right hand writes careful annotations with a dark fountain pen. A shaded banker lamp casts focused cool-toned light over her silver-green hair, feline ears, and lowered gaze. Towering steel shelves packed with labeled document boxes and bound dossiers recede into deep shadows behind her. Elevated three-quarter framing captures the hushed order of late-night cataloging.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.32,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "open ledger",
+        "bbox": [
+          0.6,
+          0.36,
+          0.84,
+          0.66
+        ]
+      },
+      {
+        "caption": "banker lamp",
+        "bbox": [
+          0.34,
+          0.16,
+          0.66,
+          0.34
+        ]
+      },
+      {
+        "caption": "filing shelves",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

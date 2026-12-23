@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akeno_morning_shrine_bento_box",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1286,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "akeno_morning_shrine_bento_box",
     "title": "姬岛朱乃 · 神社晨间的特制便当",
@@ -12,10 +12,10 @@
     "characterId": "akeno_himejima",
     "description": "清晨的神社走廊，阳光洒在光洁的木地板上。朱乃刚完成晨间洒扫，身穿整齐的巫女服，双手将一个精心包扎的花布双层便当盒递到你手中。她倾身向前，黑发发丝从肩头滑落，紫瞳带着温柔与狡黠——「今天的便当是我亲手做的哦，里面全是你爱吃的菜……如果不全部吃完的话，晚上可是会有惩罚的呢，呵呵。」",
     "location": "阳光斑驳的神社传统木质回廊",
-    "action": "双手托着精致花布便当盒微倾身递上，面带温柔又带着一丝小恶魔的微笑",
+    "action": "端庄跪坐在洒满晨光的木质回廊上，双手轻捧精致便当盒微微前倾，眉眼弯起温柔俏皮的笑意",
     "timeOfDay": "清晨",
     "lighting": "穿过松柏枝桠的清澈金色晨曦",
-    "camera": "warm first-person slightly low three-quarter veranda angle with wrapped two-tier bento extended forward through pine shadows, cowboy shot",
+    "camera": "eye-level side three-quarter framing, crisp morning shrine sunlight",
     "mood": "温婉贤淑",
     "sceneTags": [
       "shrine",
@@ -33,36 +33,78 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "Seen from a warm first-person slightly low three-quarter perspective along the sunlit wooden shrine veranda, Akeno leans forward offering a wrapped two-tier bento box in both hands while morning pine shadows dapple the floorboards.",
+    "promptProse": "Kneeling gracefully on the polished wooden veranda of a traditional hillside shrine bathed in morning sun, she leans lightly forward over her heels. Both hands present a neatly wrapped lacquered bento box tied cleanly with crisp floral cloth, resting delicately above the gleaming cedar boards. Turning her head softly sideways toward the sunlit empty veranda cushion beside her, she wears a warm, playfully affectionate smile brightening her eyes. Dappled golden sunbeams slice past vermilion torii beams and thick cedar eaves, dancing over raked courtyard gravel and lush moss. Crisp fresh air and serene birdsong stillness fill the luminous morning scene.",
     "promptTokens": [
-      "bento",
-      "offering",
+      "photo background",
+      "traditional wooden shrine",
+      "polished veranda floor",
+      "kneeling pose",
       "leaning forward",
-      "shrine",
-      "veranda",
-      "morning",
-      "cowboy shot",
-      "holding bento",
-      "both hands",
-      "gentle smile",
-      "blush",
-      "sunlight",
-      "dappled sunlight",
-      "wood floor",
-      "pov",
-      "slightly low angle",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "lacquered bento box",
+      "floral wrapped cloth",
+      "presenting hands",
+      "playful warm smile",
+      "sideways gaze",
+      "dappled morning sun",
+      "vermilion shrine pillar",
+      "cedar eaves",
+      "raked courtyard gravel",
+      "mossy garden stones",
+      "green cedar foliage",
+      "crisp morning air",
+      "clear blue sky",
+      "golden sunbeams",
+      "wholesome charm",
+      "eye level framing",
+      "three quarter composition",
+      "tactile wood sheen",
+      "serene shrine",
+      "soft shadows",
+      "shallow depth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_miko_robe",
     "coverageTags": [
       "daily",
       "sweet",
       "domestic"
     ],
-    "animaCaption": "Seen from a warm first-person slightly low three-quarter angle on the sunlit shrine veranda, Akeno leans in offering a wrapped two-tier bento box with both hands and a gentle blushing smile."
+    "animaCaption": "She kneels warmly on a polished wooden shrine veranda illuminated by slanted golden morning light. Presenting a neatly wrapped floral-cloth bento box gently with both hands, she smiles sideways with tender, playful charm. Crisp sunbeams filter through cedar leaves and vermilion shrine pillars, casting crisp dappled patterns across aged floorboards and mossy garden stones. Raked gravel pathways and green foliage glow brightly beneath clear blue sky beyond the veranda overhang. The side three-quarter framing captures wholesome morning warmth and classic shrine tranquility.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished wooden shrine veranda bathed in sunbeams",
+        "bbox": [
+          0.56,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "caption": "lacquered bento box wrapped in neat floral cloth",
+        "bbox": [
+          0.46,
+          0.48,
+          0.64,
+          0.66
+        ]
+      },
+      {
+        "caption": "vermilion shrine pillar and sunlit mossy garden beyond",
+        "bbox": [
+          0,
+          0.62,
+          0.58,
+          1
+        ]
+      }
+    ]
   }
 }

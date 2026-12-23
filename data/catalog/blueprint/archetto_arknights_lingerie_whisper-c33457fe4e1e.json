@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3130,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "archetto_arknights_lingerie_whisper",
     "characterId": "archetto_arknights",
     "title": "空弦 · 烛台前的晚祷与啤酒配方沉思",
     "category": "私密内衣",
-    "action": "单膝跪在祷告木凳前双手合十，羽耳在烛光下微微泛光，祈祷完毕后起身，视线偷偷瞟向桌上写着修道院特产啤酒改良配方的羊皮纸",
-    "location": "罗德岛宗教区兼兰赛尔办事处静室",
+    "action": "单膝跪于木凳前双手合十晚祷，余光却悄悄瞟向桌上的羊皮纸配方",
+    "location": "宗教区安静祷告木凳与烛台前",
     "timeOfDay": "睡前",
     "lighting": "两支粗黄铜烛台点燃的明暖烛光，照亮圣洁蓝白睡袍与修道院木雕十字架",
-    "camera": "side view, medium shot",
+    "camera": "warm candlelit side angle balancing prayer stool and parchment desk",
     "mood": "虔诚神圣与精明修道院商业头脑的奇妙反差萌",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛静谧的祷告室。空弦换上一袭兰赛尔修道院天青圣洁亚麻长款睡袍，羽翼般纤秀的鸟耳在烛火下轻轻摇曳。她刚刚完成每日例行的祈祷，手掌尚未松开，蓝灰色的瞳眸却忍不住偷偷溜向旁边摆着的“兰赛尔特酿麦芽啤酒改良方案”。她察觉到门口的视线，立刻正襟危坐，脸颊微红——「咳！博士……修道院的复兴也是神圣事业的一部分！这、这绝对不是在祈祷时分心哦！」",
     "outfitId": "monastic_linen_nightrobe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,24 +37,38 @@
       "charming_purity"
     ],
     "promptTokens": [
-      "kneeling",
-      "praying",
-      "clasped hands",
-      "sideways glance",
-      "blush",
-      "prayer bench",
-      "wooden desk",
-      "parchment",
-      "brass candlesticks",
-      "candlelight",
-      "quiet room",
-      "night",
-      "side view",
-      "medium shot"
+      "stone chapel study",
+      "late night candlelit",
+      "wooden prayer stool",
+      "kneeling reverent pose",
+      "palms joined prayer",
+      "playful sneaking side gaze",
+      "off-camera gaze",
+      "brass candelabra",
+      "flickering beeswax candles",
+      "nearby wooden desk",
+      "unrolled parchment recipe",
+      "inkwell and quill",
+      "small wooden mug",
+      "arched masonry walls",
+      "cool slate shadows",
+      "honey-gold candlelight",
+      "warm side angle",
+      "whimsical gentle humor",
+      "quiet devotion contrast",
+      "tactile stone texture",
+      "soft wax glow",
+      "feathered ear silhouette",
+      "fantasy monastery room",
+      "rich shadow depth",
+      "peaceful charming mood",
+      "detailed wooden desk",
+      "cozy stillness",
+      "solo composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Archetto finishes evening devotions inside a serene monastery-style chamber aboard Rhodes Island, wearing a sky-blue and bleached-white organic linen night robe with wide sleeves and a gold-stitched rope belt. Kneeling at a wooden prayer bench with clasped hands, she betrays her pious posture with a faint blush and a cheeky sideways glance toward brewing parchments lit by two brass candlesticks.",
-    "animaCaption": "Kneeling beside a wooden prayer bench in her sky-blue and white linen monastic night robe, she keeps her hands clasped while sneaking a sheepish blush and sideways glance toward brewery parchments on the desk. Two brass candlesticks bathe the quiet chamber in warm flickering light.",
+    "promptProse": "Inside a hushed stone chapel study late at night, she kneels gracefully on a polished timber prayer stool with her palms joined delicately before a flickering brass candelabra. Though her posture stays reverent and earnest, her bright feathered ears twitch slightly as her side glance sneaks curiously over toward a wooden table nearby. Sprawled softly across that side desk lies a weathered parchment sheet sketched with cheerful notes on monastery brew recipes, accompanied by an ink pot and wooden mug. Warm honey-gold candlelight shimmers across arched masonry walls and cool deep slate shadows rising into the silent vault. Whimsical warmth mixes effortlessly with quiet devotion, giving the late-night room endearing human charm.",
+    "animaCaption": "Late at night in a quiet stone study, she kneels neatly on a wooden prayer stool with hands folded before a glowing brass candelabra. While her posture stays respectful, her eyes sneak playfully off to the side toward a nearby wooden desk. On that table rests an unrolled parchment sheet covered with brew recipe notes beside a small wooden mug and inkwell. Flickering amber candlelight dances over curved stone walls and calm evening shadows. The gentle contrast between quiet devotion and cheerful curiosity lends the room cozy fantasy humor.",
     "nsfwTokens": [
       "light blue robe",
       "white linen robe",
@@ -64,6 +78,41 @@
       "gold cross",
       "nightgown"
     ],
-    "nsfwProse": "She wears a sky-blue and bleached-white monastic linen night robe with wide flowing sleeves, a loose hood, and a gold-stitched rope belt with a small cross clasp."
+    "nsfwProse": "She wears a sky-blue and bleached-white monastic linen night robe with wide flowing sleeves, a loose hood, and a gold-stitched rope belt with a small cross clasp.",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass candelabra",
+        "bbox": [
+          0.26,
+          0.1,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden prayer stool",
+        "bbox": [
+          0.64,
+          0.2,
+          0.92,
+          0.58
+        ]
+      },
+      {
+        "caption": "parchment recipe desk",
+        "bbox": [
+          0.48,
+          0.64,
+          0.86,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3443,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T18:01:27.986195900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "scarlet_nikke_lingerie_whisper",
     "characterId": "scarlet_nikke",
     "title": "红莲 · 花树月下的拔刀酣饮",
     "category": "私密内衣",
-    "action": "盘腿坐在飘落樱瓣的木走廊上，一手搭在膝上，一手将酒盏凑在唇边，微醺的眼眸泛着迷离水光，白发在落英中随风飘扬。",
-    "location": "方舟外地表荒野的古风日式庭院，盛开的古樱树在月夜下落英缤纷",
+    "action": "盘腿坐在飘落樱瓣的木走廊上，一手搭在膝上，一手将酒盏凑至唇边，微醺双眸望向月色庭院",
+    "location": "荒野古风日式庭院，盛开的古樱树在月夜下落英缤纷",
     "timeOfDay": "春夜花好月圆时",
     "lighting": "皎洁满月的冷银霜光照亮古樱与白皙双肩，红木酒盏反射出温润的朱红光斑",
-    "camera": "wide shot, low angle, 侧低角度全景仰拍，古树落樱与拔刀横卧的姿态充满古典浪人美学",
+    "camera": "wide nocturnal veranda framing with ancient blossoming cherry boughs curving above the timber deck and moonlit garden",
     "mood": "流浪剑客的旷达不羁与醉眼看人间的无尽风流，孤傲而浪漫",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "方舟外地表荒野的古风日式庭院，盛开的古樱树在月夜下落英缤纷。盘腿坐在飘落樱瓣的木走廊上，一手搭在膝上，一手将酒盏凑在唇边，微醺的眼眸泛着迷离水光，白发在落英中随风飘扬。 她微微抬眸轻语——“哈哈……花前月下，若无美酒与佳人，岂不辜负了这良辰？长官，过来与在下干了这杯！”",
     "outfitId": "cozy_summer_camisole",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,24 +38,75 @@
       "low_angle"
     ],
     "promptTokens": [
-      "cherry blossoms",
-      "japanese garden",
+      "1girl",
+      "solo",
+      "wooden veranda",
+      "japanese courtyard",
+      "cross-legged",
+      "seated",
+      "drinking sake",
+      "ceramic cup",
+      "sake flask",
+      "half-lidded eyes",
+      "dreamy gaze",
+      "ancient cherry tree",
+      "falling cherry petals",
+      "full moonlight",
+      "stone lantern",
+      "moss garden",
+      "scattered petals",
+      "dark timber planks",
+      "night sky",
+      "misty background",
+      "cool silver light",
+      "soft shadows",
       "wide shot",
-      "low angle",
-      "night",
-      "moonlight",
-      "cool lighting",
-      "sitting",
-      "smile",
-      "glowing",
-      "single bare shoulder",
-      "red cord tassel knot",
-      "silk floral trim"
+      "poetic mood",
+      "tranquil night",
+      "drifting blossoms",
+      "atmospheric depth",
+      "serene solitude",
+      "gentle breeze"
     ],
     "negativeTokens": [],
-    "promptProse": "Scarlet sits cross-legged on wooden veranda beneath cherry blossom tree, wearing a scarlet and white asymmetrical kimono-style tube robe. Sipping sake from lacquered cup, long silver-white hair fluttering with falling petals, flushed tipsy cheeks amidst serene wandering swordsman smile, glowing moonlit night.",
-    "animaCaption": "Scarlet sits cross-legged on wooden veranda beneath cherry blossom tree, wearing a scarlet and white asymmetrical kimono-style tube robe.",
+    "promptProse": "She sits cross-legged along the edge of a weathered wooden veranda overlooking a moonlit wilderness courtyard, leaning slightly back in relaxed ease. One hand rests casually on her knee while the other lifts a shallow ceramic sake cup to her lips, her eyes slightly hazy and half-lidded as she watches petals drift across the yard. An ancient cherry tree sprawls overhead, raining pale blossoms across the dark timber floorboards, stone lantern, and quiet moss garden. Cool silvery moonlight filters through dense flowering branches, highlighting the glossy surface of a ceramic flask sitting beside her on the planks. The tranquil wide composition balances dark nocturnal wood tones with drifting luminous petals and solitary poetic calm.",
+    "animaCaption": "She sits cross-legged on an aged wooden courtyard veranda beneath towering cherry branches in bright moonlight, radiating unhurried ease. One hand rests against her knee while she raises a shallow ceramic cup slowly to her lips, gazing out into the drifting blossoms. Beside her sits a rounded sake flask resting atop scattered pale petals that dust the polished floorboards. Beyond the veranda, a carved stone lantern and mossy rocks glow faintly under silvery night light and misty wilderness skies. Framed widely along the deck, the quiet scene weaves luminous falling petals through cool shadows and serene solitude.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.28,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rounded ceramic sake flask resting beside scattered cherry petals on wood planks",
+        "bbox": [
+          0.68,
+          0.56,
+          0.84,
+          0.68
+        ]
+      },
+      {
+        "caption": "sprawling ancient cherry tree canopy heavy with pale moonlit blossoms",
+        "bbox": [
+          0.02,
+          0.02,
+          0.44,
+          0.98
+        ]
+      },
+      {
+        "caption": "carved mossy stone garden lantern glowing softly in the moonlit yard",
+        "bbox": [
+          0.42,
+          0.72,
+          0.76,
+          0.88
+        ]
+      }
+    ]
   }
 }

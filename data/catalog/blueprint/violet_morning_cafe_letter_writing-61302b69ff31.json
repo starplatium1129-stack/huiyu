@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "violet_morning_cafe_letter_writing",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1384,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐在白色铁艺椅上，身前摆放着复古打字机，双手端正托起写好的信纸递向你，面带温柔微笑",
+    "action": "坐在白色铁艺椅上微倾身体，指尖轻抚刚从复古打字机卷出的信纸边缘，目光低垂专注审阅纸上的字迹。",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "medium shot, eye level, letter and typewriter visible",
+    "camera": "四分之三斜角微俯近景构图，以打字机与咖啡杯作前景引导，浅景深虚化远处街道",
     "category": "现代日常",
     "characterId": "violet_evergarden",
     "coverageTags": [
@@ -17,26 +17,46 @@
       "casual",
       "girlfriend"
     ],
-    "description": "清晨的莱顿港微风和煦。薇尔莉特在咖啡馆的白色铸铁圆桌上端正摆放着便携式机械打字机，修长的银白金属指节在键帽上轻快跳跃。打完最后一朵花体的收尾句后，她双手托起散发着墨香的信纸递向你，瓷白的面庞上露出一抹浅浅却极尽温柔的微笑。",
+    "description": "清晨阳光洒在邮政公司旁的露天咖啡座，她坐在白色铁艺椅上垂眸整理刚打完的信纸，金属打字机与温热红茶在晨风中静候。",
     "id": "violet_morning_cafe_letter_writing",
     "kreaStyleHint": "anime_slice_of_life",
-    "lighting": "明净澄澈的晨曦直射，树影与白色蕾丝桌布交织出透亮光斑",
-    "location": "C.H.邮政公司旁阳光露天咖啡座",
-    "mood": "宁静优雅、甜润治愈",
+    "lighting": "柔和金黄色清晨斜射阳光穿过露台花棚，在桌面投下细碎树影与冷暖明暗对比",
+    "location": "邮政公司旁洒满晨光的露天咖啡座",
+    "mood": "宁静致远、温和克制、晨间书信的仪式感",
     "negativeTokens": [],
     "outfitId": "official_auto_memories_doll_attire",
-    "promptProse": "Violet offers the finished letter toward the viewer with both silver hands across the cafe table, her typewriter resting behind the page. Clear morning light filters through the leaves onto the white lace tablecloth and her small smile.",
+    "promptProse": "She sits poised on a white wrought-iron terrace chair beside a cafe table, leaning slightly forward with her gaze lowered to a freshly typed letter held gently between her fingers. In the foreground and midground rest a heavy vintage metal typewriter, a porcelain teacup steaming beside its saucer, and a crisp stack of cream stationery envelopes. Everyday clutter dots the table edge, including a wax seal stamp, a half-used glass ink bottle, and a folded linen napkin weighted by a brass teaspoon. To the left, stone balustrades frame potted ivy, while on the right an arched terrace doorway leads inside and the sunlit brick facade of the postal building glows softly in the background. Warm golden morning rays cut across cool shaded stonework as faint steam curls upward from the cup, captured in a candid angled three-quarter shot.",
     "promptTokens": [
-      "typewriter",
-      "letter",
-      "cafe",
-      "medium shot",
-      "holding letter",
-      "both hands",
-      "gentle smile",
-      "dappled sunlight"
+      "sitting on wrought-iron chair",
+      "leaning forward",
+      "looking down at letter",
+      "off-camera gaze",
+      "holding paper gently",
+      "outdoor terrace cafe",
+      "vintage typewriter",
+      "porcelain teacup",
+      "rising steam",
+      "cream envelopes",
+      "wax seal stamp",
+      "glass ink bottle",
+      "brass teaspoon",
+      "folded napkin",
+      "stone balustrade",
+      "potted ivy",
+      "brick postal facade",
+      "early morning sunlight",
+      "warm golden rays",
+      "dappled foliage shadows",
+      "cool stone shade",
+      "candid angled composition",
+      "three-quarter view",
+      "shallow depth of field",
+      "cinematic framing",
+      "peaceful atmosphere",
+      "nostalgic mood",
+      "refined daylight"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "cafe",
@@ -50,6 +70,41 @@
     ],
     "timeOfDay": "清晨",
     "title": "薇尔莉特 · 邮政露台的打字机晨光",
-    "animaCaption": "Both silver hands offer the finished letter across the table, the typewriter resting behind it."
+    "animaCaption": "She sits on a white wrought-iron terrace chair, leaning slightly forward with eyes lowered to inspect a freshly typed letter in her hands. On the round cafe table rest a vintage metal typewriter, a steaming porcelain teacup, and cream stationery envelopes. A wax seal stamp, a small glass ink bottle, and a brass teaspoon resting on a napkin scatter across the surface. Leftward stone railings hold potted ivy, while a shadowed cafe doorway opens rightward before the sunlit postal facade. Warm morning sunlight contrasts cool stone shadows as teacup steam drifts upward in a candid angled three-quarter frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage metal typewriter resting on the round terrace cafe table",
+        "bbox": [
+          0.5,
+          0.56,
+          0.78,
+          0.82
+        ]
+      },
+      {
+        "caption": "steaming porcelain teacup and saucer beside cream stationery",
+        "bbox": [
+          0.6,
+          0.14,
+          0.82,
+          0.3
+        ]
+      },
+      {
+        "caption": "stone balustrade with potted green ivy along the left terrace edge",
+        "bbox": [
+          0.22,
+          0.03,
+          0.7,
+          0.22
+        ]
+      }
+    ]
   }
 }

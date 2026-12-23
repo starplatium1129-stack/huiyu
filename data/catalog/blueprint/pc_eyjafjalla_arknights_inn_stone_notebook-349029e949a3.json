@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_eyjafjalla_arknights_inn_stone_notebook",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3920,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_eyjafjalla_arknights_inn_stone_notebook",
     "characterId": "eyjafjalla_arknights",
@@ -12,28 +12,42 @@
     "title": "艾雅法拉 · 旅店廊下的火山石",
     "category": "泰拉日常",
     "description": "艾雅法拉在温泉旅店外的木廊坐了一会儿，把一块火山石举到翻开的笔记本旁。纸灯笼刚亮，映过雾粉浴衣的樱花纹、织带腰封和木簪，也照出了标本上的细孔。她在决定要把哪个轮廓画进下一页。",
-    "location": "汐斯塔温泉旅店木廊",
-    "action": "把火山石标本托到笔记本上方，对照手绘的气孔剖面。",
+    "location": "黄昏暖光倾泻的海滨温泉旅店木质回廊",
+    "action": "安静跪坐在温润的木廊地板上，双手托起一块多孔火山石标本至摊开的笔记本上方，仔细对照手绘气孔剖面",
     "timeOfDay": "黄昏",
     "lighting": "lantern light at dusk",
-    "camera": "cowboy shot, from side",
+    "camera": "warm intimate low side angle focusing on the held volcanic rock sample, detailed field notebook, and golden harbor sunset",
     "mood": "安静",
     "promptTokens": [
-      "veranda",
-      "sitting",
-      "book",
-      "holding",
-      "rock",
-      "lantern",
-      "yukata",
-      "looking down",
-      "evening",
-      "dusk",
-      "cowboy shot",
-      "from side"
+      "seaside inn veranda",
+      "golden hour sunset",
+      "kneeling on cedar deck",
+      "volcanic rock specimen",
+      "porous dark stone",
+      "open field notebook",
+      "pencil cross-section sketch",
+      "absorbed downward gaze",
+      "gentle scholarly smile",
+      "sliding paper doors",
+      "warm hanging lanterns",
+      "steaming garden edge",
+      "honey-gold sunlight",
+      "cedar wood grain",
+      "ocean horizon haze",
+      "low side perspective",
+      "tranquil dusk warmth",
+      "curious research mood",
+      "detailed rock texture",
+      "soft amber shadows",
+      "cozy coastal sanctuary",
+      "courtyard roof eaves",
+      "crisp natural highlights",
+      "peaceful study moment",
+      "warm wooden corridor",
+      "subtle dusk mist"
     ],
-    "promptProse": "Seated on the wooden veranda of a hot-spring inn, she holds a porous volcanic stone next to an open field notebook. A paper lantern lights the little cavities that she is trying to draw.",
-    "animaCaption": "She compares the stone's tiny cavities with the sketch on the page.",
+    "promptProse": "She kneels comfortably on smooth sunlit cedar decking along the quiet veranda of a seaside hot-spring inn during golden hour. Lifting a dark porous volcanic stone specimen carefully in one hand just above an open field notebook, she compares its tiny pitted cavities against intricate pencil cross-sections drawn across the page. Her gentle, absorbed gaze rests peacefully downward on the rock off-camera, lit by a soft scholarly smile. Steaming rock garden edges, paper sliding doors, and amber hanging lanterns glow warmly along the wooden walkway behind her. Crisp golden sunset light gilds the cedar grain and faint ocean horizon haze drifting beyond the courtyard eaves.",
+    "animaCaption": "Seated calmly on the sunlit wooden veranda of a peaceful coastal inn at dusk, she focuses intently over an open field notebook spread before her knee. One hand raises a rough dark volcanic rock specimen lightly to inspect its porous surface beside detailed hand-drawn geological sketches. Her warm attentive gaze looks gently downward off-axis with quiet scholarly delight. Sliding shoji panels, warm paper lanterns, and dark volcanic garden boulders line the cozy corridor behind her. Rich honey-gold sunset light drapes across the wooden deck and distant tranquil sea mist.",
     "sceneTags": [
       "veranda",
       "sitting",
@@ -55,6 +69,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark porous volcanic rock specimen held carefully in hand",
+        "bbox": [
+          0.46,
+          0.44,
+          0.6,
+          0.58
+        ]
+      },
+      {
+        "caption": "open field notebook showing detailed pencil cross-section sketches",
+        "bbox": [
+          0.64,
+          0.3,
+          0.88,
+          0.68
+        ]
+      },
+      {
+        "caption": "warm hanging paper lantern glowing beside sliding shoji panels",
+        "bbox": [
+          0.06,
+          0.04,
+          0.48,
+          0.3
+        ]
+      }
+    ]
   }
 }

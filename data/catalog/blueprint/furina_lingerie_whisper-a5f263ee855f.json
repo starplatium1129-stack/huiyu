@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "furina_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3283,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "furina_lingerie_whisper",
     "characterId": "furina",
     "title": "芙宁娜 · 独处时的小蛋糕与无声叹息",
     "category": "私密内衣",
-    "action": "坐在枫丹剧院化妆室镜前，手里拿着银叉吃着小巧的歌剧院蛋糕，卸下面具后的蓝白眼眸中流露出一丝脆弱与解脱",
-    "location": "枫丹歌剧院顶层首席化妆室内复古梳妆镜前",
+    "action": "坐在化妆室复古软椅上，轻捏银叉品尝精致歌剧院蛋糕，卸下喧嚣后垂眸轻叹望向镜边烛火",
+    "location": "歌剧院顶层首席化妆室内复古梳妆镜前",
     "timeOfDay": "深夜",
     "lighting": "梳妆镜旁数盏柔和灯泡投下温暖的光圈，在深海群青丝缎吊带礼服睡裙上折射出水波般的流动光泽",
-    "camera": "slightly high three-quarter side angle beside backstage vanity mirror, intimate depth of field",
+    "camera": "wide backstage dressing-room view framing the ornate illuminated vanity mirror, plush velvet chair, and quiet midnight glow",
     "mood": "脆弱凄美、卸下面具的释然、渴望被拥抱的真实自我",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "大剧院帷幕落下的空旷深夜。水之神‘芙宁娜’摘下高礼帽与繁复的礼服，换上一件深海群青色真丝吊带裙，胸前缀着精致的水仙花蕾丝荷叶边。她独自坐在化妆镜前，银叉尖挑着一块甜巧的歌剧院蛋糕送入口中。镜子里倒映着她异色的蓝白双瞳，失去了舞台上的高亢夸张，只剩下属于普通少女的疲惫与柔和。她轻轻叹息一声，侧头迎着你的视线，眼中泛起微光——「今天的审判大剧……芙宁娜大人的表演，也依然毫无破绽对吧？……嗯，能留下来陪我吃完这最后一口蛋糕吗？只有现在……我可以不用当‘神明’了。」",
     "outfitId": "sensual_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,22 +41,75 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "ultramarine satin slip",
-      "eating cake with fork",
-      "vanity mirror",
-      "heterochromia eyes",
-      "white blue hair",
-      "vulnerable smile",
-      "warm lighting",
-      "from side",
-      "three-quarter view",
-      "slightly high angle",
-      "depth of field"
+      "1girl",
+      "solo",
+      "opera dressing room",
+      "vintage vanity",
+      "velvet armchair",
+      "seated",
+      "holding silver fork",
+      "opera cake",
+      "porcelain plate",
+      "gentle relief",
+      "looking sideways",
+      "illuminated mirror",
+      "round vanity bulbs",
+      "marble countertop",
+      "dried bouquet",
+      "glass flacons",
+      "silver teacup",
+      "stage scripts",
+      "gilded frame",
+      "warm golden light",
+      "deep shadows",
+      "wide shot",
+      "backstage quiet",
+      "intimate serenity",
+      "refined fantasy",
+      "ornate interior",
+      "soft bokeh",
+      "tender atmosphere",
+      "midnight calm"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from an intimate, slightly elevated three-quarter side angle beside her illuminated backstage makeup mirror, Furina unwinds after a long trial in a deep ultramarine satin slip dress trimmed with narcissus lace, holding a fork over an opera cake slice with quiet vulnerability.",
-    "animaCaption": "Captured from an intimate side-angled perspective beside her lit backstage vanity mirror, Furina sits in a deep ultramarine satin slip dress quietly eating an opera cake slice.",
+    "promptProse": "She sits quietly curled on a tufted velvet armchair before an ornate vintage vanity inside a hushed opera dressing room long after final curtain. Her fingers lift a delicate silver fork poised beside a tiny layered opera cake served on gilt-edged porcelain. Dropping every theatrical flourish, her expressive eyes lower softly toward warm vanity bulbs flickering along the beveled glass mirror. Scattered along the marble countertop sit dried stage bouquets, brass perfume flacons, folded paper programs, and a silver teacup cooling gently in the hush. The expansive wide framing surrounds her unguarded quiet relief with golden mirror light, soft backstage shadows, and tender theatrical elegance.",
+    "animaCaption": "She perches softly on a velvet armchair beside a grand illuminated dressing-room vanity once the midnight opera house has fallen silent. Holding a slender silver fork, she nibbles thoughtfully at a small glazed cake set upon fine gilded porcelain. Her gentle gaze drifts sideways toward warm spherical mirror bulbs, showing fragile serenity and unmasked quiet relief. A marble vanity top holds dried floral bouquets, vintage glass flacons, and neatly folded stage scripts receding into deep shadow. Framed widely from across the room, the intimate scene blends gilded theater nostalgia with warm candlelit calm.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate beveled vanity mirror ringed with glowing warm spherical bulbs",
+        "bbox": [
+          0.06,
+          0.56,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "gilt-edged porcelain plate holding a small glazed opera cake and fork",
+        "bbox": [
+          0.56,
+          0.44,
+          0.72,
+          0.62
+        ]
+      },
+      {
+        "caption": "dried floral bouquet beside vintage glass perfume flacons on marble",
+        "bbox": [
+          0.42,
+          0.72,
+          0.76,
+          0.94
+        ]
+      }
+    ]
   }
 }

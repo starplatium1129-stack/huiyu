@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3517,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-26T12:33:33.025688300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "tokisaki_kurumi_lingerie_whisper",
     "characterId": "tokisaki_kurumi",
     "title": "时崎狂三 · 时计阴影中的猩红狂想",
     "category": "私密内衣",
-    "action": "斜倚在古典哥特红丝绒贵妃榻上，单手掩住右眼，左眼的金色时钟之瞳在阴影中发出齿轮运转的幽光，朱唇噙着魅惑癫狂的浅笑，黑发双马尾垂落胸前。",
-    "location": "刻刻帝时之结界内，无数巨大悬空的古老座钟与飞舞的赤黑羽毛",
+    "action": "斜倚在古典哥特红丝绒贵妃榻上，单手轻掩右眼，左眼金色时钟之瞳微光流转噙着浅笑",
+    "location": "无数古老座钟悬空、赤黑羽毛飞舞的时之结界",
     "timeOfDay": "时间的夹缝维度",
     "lighting": "血月般猩红的背景光芒与金色时计光纹交织，在哥特蕾丝裙上投下瑰丽阴影",
-    "camera": "dutch angle, wide shot",
+    "camera": "Theatrical wide Gothic composition framed by hovering antique clock faces and drifting crimson feathers.",
     "mood": "梦魇精灵的致命魅惑与危险魔性，华丽哥特式的狂乱浪漫",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@tsunako",
     "description": "刻刻帝时之结界内，无数巨大悬空的古老座钟与飞舞的赤黑羽毛。斜倚在古典哥特红丝绒贵妃榻上，单手掩住右眼，左眼的金色时钟之瞳在阴影中发出齿轮运转的幽光，朱唇噙着魅惑癫狂的浅笑，黑发双马尾垂落胸前。 她微微抬眸轻语——“啊啦啊啦……士道先生，在时间的尽头，您是打算成为我的晚餐呢，还是……永远沉溺在狂三的怀抱里呢？”",
     "outfitId": "zafkiel_gothic_babydoll",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,23 +40,36 @@
       "wide_shot"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
-      "chaise lounge",
-      "covering own eye",
-      "seductive smile",
-      "smirk",
-      "giant clock",
-      "gears",
-      "feathers",
-      "red velvet",
-      "dark background",
-      "red lighting",
-      "dutch angle",
-      "wide shot"
+      "velvet chaise",
+      "crimson chaise",
+      "covering one eye",
+      "golden eye",
+      "enigmatic smile",
+      "floating clocks",
+      "antique gears",
+      "roman numerals",
+      "falling feathers",
+      "red feathers",
+      "black feathers",
+      "timeless realm",
+      "gothic interior",
+      "ruby backlight",
+      "dramatic shadows",
+      "chiaroscuro",
+      "surreal fantasy",
+      "smoky mist",
+      "bronze highlights",
+      "burgundy palette",
+      "theatrical mood",
+      "wide framing",
+      "ornate frame"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen in a tilted wide angle inside the shadowy Zafkiel clock dimension filled with colossal Roman-numeral faces, floating gears, and falling crimson feathers, Kurumi lounges on a gothic velvet chaise with one hand near her eye and a lethal, teasing smirk.",
-    "animaCaption": "Reclining languidly across a crimson velvet gothic chaise amid giant suspended clocks, golden gears, and swirling red-black feathers, she shields one eye with a predatory smirk wearing a crimson-and-black rose-lace corseted babydoll slip.",
+    "promptProse": "She reclines gracefully along a tufted crimson velvet chaise longue floating inside a surreal timeless chamber filled with towering suspended antique clocks. One hand gently veils her right eye while her left golden clock-patterned iris gleams sharply through deep shadow, curving her lips into an enigmatic, playful smile. Countless drifting red and obsidian feathers swirl lazily around monumental rotating brass gears and faintly luminous Roman numerals suspended in mist. Rich burgundy light radiates upward from the ornate carved frame, throwing dramatic chiaroscuro silhouettes across dark hanging drapes behind her. The ornate surreal realm pulses with timeless theatrical elegance and mesmerizing crimson intrigue.",
+    "animaCaption": "Resting languidly across a Gothic crimson velvet chaise inside an ethereal realm of suspended antique clocks, she gently covers one eye with a poised hand. Her glowing golden eye peeks softly through dark shadows as a knowing, mischievous smile touches her lips. Drifting red and black feathers float past giant hovering clock faces and shimmering bronze gears vanishing into deep smoky twilight. Rich ruby backlight gilds the carved wooden curves and plush upholstery with hypnotic warmth. Surreal Gothic grandeur, dramatic crimson and gold palette, theatrical chiaroscuro, captivating fantasy atmosphere.",
     "nsfwTokens": [
       "red babydoll",
       "black corset",
@@ -66,6 +79,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears an opulent crimson-and-black gothic corseted babydoll slip layered with black rose lace over a boned waist cincher and a sheer trailing chiffon hem.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.84,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "tufted crimson velvet chaise longue with ornate carved frame",
+        "bbox": [
+          0.46,
+          0.08,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "monumental floating antique clock face with Roman numerals",
+        "bbox": [
+          0.04,
+          0.04,
+          0.44,
+          0.36
+        ]
+      },
+      {
+        "caption": "drifting red and obsidian feathers swirling in dark mist",
+        "bbox": [
+          0.08,
+          0.64,
+          0.48,
+          0.94
+        ]
+      }
+    ]
   }
 }

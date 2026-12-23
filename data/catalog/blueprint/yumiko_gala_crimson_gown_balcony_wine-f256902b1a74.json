@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "yumiko_gala_crimson_gown_balcony_wine",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1920,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yumiko_gala_crimson_gown_balcony_wine",
     "characterId": "sakaki_yumiko",
     "title": "榊由美子 · 名门夜宴露台红酒与幽冷凝眸",
     "description": "财阀名流云集的高级宴会厅露台外，夜风习习。由美子身着剪裁大胆的露背绯红晚礼服，单手轻托高脚郁金香红酒杯倚靠在大理石雕栏边。如瀑的紫色长发垂落光滑美背，她侧过冰冷而孤高的容颜，在夜色与香槟灯火中静静注视着你。",
     "category": "戏剧瞬间",
-    "location": "海滨豪华庄园宴会厅室外大理石露台",
-    "action": "手持红酒杯轻倚石栏，露背侧身回眸，神情孤傲清冷",
+    "location": "海滨庄园宴会厅外月色笼罩的大理石露台",
+    "action": "斜倚在大理石露台石栏旁，指尖轻晃盛着深红葡萄酒的高脚杯，微侧脸颊神情清冷地望向远处月光闪烁的海平面",
     "mood": "孤高冷艳",
     "lighting": "宴会厅内透出的金色吊灯光芒与室外银色月光交相辉映",
     "timeOfDay": "夜晚",
-    "camera": "cowboy shot, from behind, looking over shoulder",
+    "camera": "elegant horizontal wide framing along the moonlit seaside stone balustrade",
     "outfitId": "gala_backless_crimson_gown",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "balcony",
       "evening_gown",
@@ -31,25 +31,76 @@
       "city_lights"
     ],
     "promptTokens": [
-      "mansion balcony",
-      "gala backless crimson gown",
-      "red velvet gown",
-      "backless dress",
+      "solo",
+      "1girl",
+      "leaning",
+      "balustrade",
+      "elegant pose",
       "holding wine glass",
       "red wine",
-      "leaning on marble railing",
-      "very long black hair",
-      "aloof proud gaze",
-      "bare back",
-      "cowboy shot",
-      "chandelier glow from doorway",
-      "starry night background"
+      "looking away",
+      "aloof expression",
+      "composed",
+      "marble balcony",
+      "stone railing",
+      "estate terrace",
+      "french doors",
+      "chandelier glow",
+      "stone urn",
+      "tiled floor",
+      "dark ocean",
+      "moonlight reflection",
+      "night sky",
+      "coastal breeze",
+      "warm spill light",
+      "cool shadows",
+      "refined architecture",
+      "high contrast",
+      "nocturnal mood",
+      "sophisticated atmosphere",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Leaning against the terrace marble balustrade away from the gala crowds, her backless crimson gown gleams under the moon. Her long raven-black hair tumbles past her shoulder as she raises her wine glass in quiet, piercing scrutiny.",
-    "animaCaption": "She leans against the balcony railing in a backless crimson gown, holding a glass of wine.",
+    "promptProse": "High on a grand seaside estate balcony overlooking the dark bay, she leans gracefully against a carved white marble balustrade beneath soft golden chandelier spill from the ballroom behind her. Her right hand rests lightly along the chilled stone ledge while her left fingers gently swirl a crystal stemware glass filled with deep ruby wine. She turns her head cleanly away toward the distant moonlit horizon, holding a poised, aloof expression as cool coastal air stirs loose locks across her shoulder. Warm glowing French doors, potted stone urns, and long shadows across checkered tiles anchor the refined architectural depth. Silver reflections shimmer softly across the dark sea below, blending aristocratic brilliance with quiet midnight solitude.",
+    "animaCaption": "She leans calmly against a carved marble balustrade on a grand coastal estate terrace at night. One hand rests on the stone rail while her other gently holds a crystal wine glass catching faint golden reflections. Her gaze drifts coolly out over the moonlit dark sea rather than toward the brightly lit ballroom doors behind her. Glowing arched windows, ornate stone planters, and patterned balcony tiles line the spacious evening terrace. Warm ballroom spill balances crisp silver moonlight across the quiet ocean horizon.",
     "negativeTokens": [],
     "coverageTags": [
       "dramatic"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a crystal stemware glass holding deep ruby wine in warm golden light",
+        "bbox": [
+          0.42,
+          0.46,
+          0.62,
+          0.6
+        ]
+      },
+      {
+        "caption": "a carved white marble balustrade lining the seaside estate terrace",
+        "bbox": [
+          0.54,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "glowing arched ballroom doors opening onto the dark balcony",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.3
+        ]
+      }
     ]
   }
 }

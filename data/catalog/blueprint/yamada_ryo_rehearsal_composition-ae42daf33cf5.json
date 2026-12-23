@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_rehearsal_composition",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1840,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yamada_ryo_rehearsal_composition",
     "characterId": "yamada_ryo",
@@ -12,25 +12,39 @@
     "category": "现代日常",
     "outfitId": "shimokitazawa_vintage",
     "description": "深夜静悄悄的排练室地毯上，四周散落着空白五线谱、和弦指引书和黑胶唱片。凉戴着黑色监听耳机，一只手臂环抱着贝斯琴身，另一手用铅笔托着下巴若有所思，琥珀色的双眸在谱纸上游移——「旋律已经有了……接下来需要后藤的吉他，让它真正活过来。」",
-    "action": "坐在地毯上抱着贝斯咬着铅笔头思考，身前铺满五线谱",
-    "location": "STARRY 深夜隔音排练室角落",
+    "action": "盘腿坐在地毯上怀抱电贝斯，指尖抵着木质铅笔轻轻思索，身前散落满页手写五线谱",
+    "location": "深夜隔音排练室角落",
     "timeOfDay": "深夜",
     "mood": "沉静专注",
     "lighting": "排练室暖黄台灯与乐谱反射的柔光",
-    "camera": "cowboy shot, slightly high angle",
+    "camera": "slightly high corner framing, moody tungsten studio light",
     "promptTokens": [
-      "sitting on floor",
-      "headphones",
-      "holding bass",
-      "pencil in mouth",
-      "sheet music",
-      "studio",
-      "thoughtful",
-      "night",
-      "warm lighting",
-      "cowboy shot",
-      "crossed legs",
-      "high angle"
+      "photo background",
+      "soundproof rehearsal room",
+      "acoustic foam panels",
+      "electric bass",
+      "cross legged pose",
+      "patterned carpet",
+      "wooden pencil",
+      "handwritten sheet music",
+      "musical notation",
+      "guitar amplifier",
+      "coiled audio cables",
+      "thoughtful gaze",
+      "sideways look",
+      "tungsten floor lamp",
+      "amber light pool",
+      "slate shadows",
+      "late night studio",
+      "solitary focus",
+      "microphone stand",
+      "muted colors",
+      "corner framing",
+      "elevated angle",
+      "indie band room",
+      "tactile textures",
+      "shallow depth",
+      "quiet creativity"
     ],
     "sceneTags": [
       "rehearsal_room",
@@ -43,12 +57,47 @@
       "night",
       "dim_light"
     ],
-    "promptProse": "Sitting cross-legged on the studio floor surrounded by scattered sheet music, she cradles her bass guitar with one arm and rests a pencil thoughtfully at her lips under the warm floor lamp.",
+    "promptProse": "Seated cross-legged on a worn patterned carpet in the quiet corner of a soundproofed rehearsal room, she cradles a sleek electric bass across her lap. One hand steadies the wooden neck along the frets while her other fingers gently tap a yellow pencil tip near her lower lip in quiet thought. Her cool, absorbed gaze drifts sideways across scattered manuscript sheets filled with inked musical notation and penciled chord edits. Sound-dampening foam panels, stacked guitar amplifiers, and coiled black audio cables surround her inside the dim studio alcove. A single warm tungsten desk lamp pools amber light over the paper pages against deep slate shadows.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One arm cradles the bass while the pencil rests at her lips above the scattered score."
+    "animaCaption": "She sits cross-legged on a patterned rug in a dim soundproofed rehearsal room, resting an electric bass across her lap. Pausing mid-composition, she lightly holds a wooden pencil near her chin while staring sideways over scattered sheets of handwritten musical notation. Warm light from a small floor lamp grazes stacked amplifiers, coiled black cables, and textured acoustic foam tiles lining the walls. Dark chrome stands and empty mic clips fade quietly into the muted background shadows. The corner framing captures solitary midnight focus and authentic studio clutter.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "electric bass cradled across her lap",
+        "bbox": [
+          0.4,
+          0.22,
+          0.78,
+          0.66
+        ]
+      },
+      {
+        "caption": "scattered handwritten sheet music pages on carpet",
+        "bbox": [
+          0.68,
+          0.34,
+          0.96,
+          0.84
+        ]
+      },
+      {
+        "caption": "stacked guitar amplifier and coiled cables against foam wall",
+        "bbox": [
+          0.16,
+          0.66,
+          0.66,
+          0.98
+        ]
+      }
+    ]
   }
 }

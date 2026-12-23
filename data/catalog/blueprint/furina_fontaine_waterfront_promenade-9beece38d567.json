@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "furina_fontaine_waterfront_promenade",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 13,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "furina_fontaine_waterfront_promenade",
-    "title": "芙宁娜 · 海滨漫步与甜点时光",
+    "title": "芙宁娜 · 海滨露台甜点午后",
     "category": "现代日常",
     "characterId": "furina",
-    "description": "海滨大道的露天咖啡座上，阳伞流苏随风轻轻摇动。芙宁娜坐在白色铸铁桌旁，黑色贝雷帽压住发梢，深蓝针织开衫的袖口贴在桌边。她一手托着脸颊，另一手举起银色甜点叉，把一小块草莓千层蛋糕送到唇边，尝到奶油后满足地眯起眼睛。",
-    "location": "枫丹廷海滨露天咖啡座",
-    "action": "坐在白色铸铁桌旁，一手托腮，另一手用银叉品尝草莓千层蛋糕。",
+    "description": "晴朗早晨的海滨石砌步道微风轻拂，海面碎金闪烁，露天圆桌上摆着精致草莓甜点。",
+    "location": "面向碧蓝港湾的海滨露天咖啡座。",
+    "action": "坐在白色铸铁靠椅上，一手轻托面颊，另一手握着小银叉缓慢挑起草莓千层酥一角，目光垂向餐盘。",
     "timeOfDay": "morning",
-    "lighting": "clear morning sunlight and sea reflections",
-    "camera": "bright high-angle waterfront terrace view beneath parasol, looking up, medium shot",
-    "mood": "欢快甜美",
+    "lighting": "柔和明亮的清晨海面天光从侧前方洒落，白色遮阳伞在桌面投下通透的淡蓝阴影。",
+    "camera": "斜侧抓拍视角，前景瓷盘与花瓶轻虚，远处帆影与海堤在阳光中铺展。",
+    "mood": "明朗、优雅、悠闲",
     "sceneTags": [
       "waterfront_cafe",
       "white_cast_iron_table",
@@ -38,33 +38,79 @@
       "looking_up",
       "depth_of_field"
     ],
-    "promptProse": "Shot from a bright high-angle terrace perspective looking slightly down beneath the tasseled parasol, she savors a forkful of strawberry layer cake while resting her cheek in her free hand as morning sunlight and ocean reflections dance across the white cast-iron table.",
+    "promptProse": "She sits comfortably at a white wrought-iron cafe table along a sunlit harbor promenade, propping her chin on one palm while guiding a silver fork toward a layered strawberry pastry off-camera. A scalloped porcelain plate, a glass teapot steeping pale tea, and a tiny vase with white daisies rest on the tabletop. A folded paper menu, a sugar bowl, and stray pastry crumbs scatter natural morning clutter. Stone balustrades border the left edge overlooking sparkling azure water, while striped awning shadows and cafe chairs recede behind her on the right. Crisp morning sea light clashes gently with cool umbrella shade as gentle coastal breeze lifts nearby petals, captured from a candid angled camera.",
     "promptTokens": [
-      "cake",
-      "strawberry",
-      "fork",
-      "hand on cheek",
-      "cafe terrace",
-      "waterfront",
-      "morning",
-      "medium shot",
-      "sitting",
-      "holding fork",
-      "satisfied smile",
-      "parasol",
-      "sunlight",
-      "sea reflection",
-      "from above",
-      "high angle",
-      "looking up",
-      "depth of field"
+      "sitting at cafe table",
+      "chin on palm",
+      "holding silver fork",
+      "off-camera gaze",
+      "looking at dessert",
+      "waterfront promenade",
+      "morning sunlight",
+      "wrought-iron table",
+      "strawberry pastry",
+      "porcelain plate",
+      "glass teapot",
+      "daisy vase",
+      "paper menu",
+      "sugar bowl",
+      "pastry crumbs",
+      "stone balustrade",
+      "sparkling sea",
+      "striped awning",
+      "outdoor cafe chairs",
+      "coastal breeze",
+      "bright daylight",
+      "soft blue shade",
+      "gentle contrast",
+      "airy mood",
+      "elegant atmosphere",
+      "diagonal framing",
+      "candid angle",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual_director",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Shot from a bright high-angle cafe perspective beneath the parasol, she savors a forkful of strawberry cake while resting her cheek in her free hand."
+    "animaCaption": "She sits at a white wrought-iron table on a sunny waterfront terrace, resting her chin in hand while eyeing a strawberry pastry off-camera. A porcelain plate, a clear teapot, and a small daisy vase decorate the table. A paper menu, a sugar dish, and fine crumbs add casual morning clutter. Carved stone railings line the left overlooking glistening blue water, while awning shade and terrace chairs stretch behind on the right. Bright coastal sunlight balances soft blue shade as a breeze nudges flower petals, framed from a candid diagonal angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "white wrought-iron table holding strawberry pastry and glass teapot",
+        "bbox": [
+          0.58,
+          0.14,
+          0.9,
+          0.64
+        ]
+      },
+      {
+        "caption": "stone waterfront balustrade overlooking sparkling harbor water",
+        "bbox": [
+          0.22,
+          0.04,
+          0.66,
+          0.24
+        ]
+      },
+      {
+        "caption": "small glass vase with white daisies beside folded menu",
+        "bbox": [
+          0.54,
+          0.7,
+          0.82,
+          0.92
+        ]
+      }
+    ]
   }
 }

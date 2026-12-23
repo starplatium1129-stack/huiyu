@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "akeno_nsfw_hot_spring_translucent_solo",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1299,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "akeno_nsfw_hot_spring_translucent_solo",
-    "title": "姬岛朱乃 · 露天温泉的湿身紫纱低语",
+    "title": "姬岛朱乃 · 竹林秘汤雾夜低语",
     "category": "水光私语",
     "characterId": "akeno_himejima",
-    "description": "夜雾缭绕的露天秘境温泉中，天然岩石池水冒着温暖蒸汽。朱乃身上仅穿一件极薄的半透明深紫蕾丝晨袍斜靠在光滑石壁上，温水浸透薄纱紧紧吸附在胸脯与细腰上，粉嫩乳晕若隐若现。她的单手轻按在浸在水下的两腿之间，水珠顺着下巴与修长的锁骨滴落，微张樱唇发出按捺不住的甜美喘息——「啊啦……泡得太久，身体都要被热气化掉了……要不要进来，帮朱乃好好降一降温呢？」",
-    "location": "深山竹林深处的露天秘境温泉石池",
-    "action": "斜靠在温泉池壁边，浸水半透明紫纱吸附在娇躯上，单手在水面下自抚，眼神迷离微喘",
+    "description": "深夜竹林掩映的露天石池热雾缭绕，灯笼微光照亮水波与湿润石沿。",
+    "location": "深山竹林深处的露天石砌温泉池。",
+    "action": "斜倚在温热温泉石池边缘，指尖轻拨浮在水面的红叶与涟漪，目光安静垂向荡漾的水面。",
     "timeOfDay": "深夜温泉",
-    "lighting": "岩石旁竹制油灯与月色交织的光雾",
-    "camera": "steamy slightly high three-quarter rock-pool angle peering through night vapor over clinging translucent purple lace negligee, medium shot",
-    "mood": "唯美水光",
+    "lighting": "岸边石灯笼的暖橘烛光穿透乳白雾气，在深青水面与竹叶间晕出柔和光斑。",
+    "camera": "低机位斜侧构图，近处湿润青石与水雾虚化，竹林剪影铺满后景。",
+    "mood": "朦胧、静谧、幽微",
     "sceneTags": [
       "onsen",
       "hot_springs",
@@ -34,28 +34,39 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Captured from a steamy slightly high three-quarter perspective above the secluded stone hot spring ringed by bamboo at night, Akeno reclines against smooth wet rocks as cool moonlight and amber lanterns glint over water droplets and her clinging translucent purple lace negligee.",
+    "promptProse": "She leans comfortably against the curved mossy stone rim of an outdoor hot spring pool, trailing her fingertips across drifting ripples while gazing off-camera at floating autumn leaves. A carved stone lantern, a lacquered wooden tray holding a ceramic flask, and a smooth hinoki bucket rest along the wet ledge. Scattered maple petals, tiny condensation droplets, and mossy river pebbles clutter the dark basalt edge. Dense bamboo stalks rise sharply along the left border, while a dark timber privacy fence and misty hillside boulders frame the right and deep background. Warm amber lantern light slices through cool bluish night steam as pale mist curls upward, captured with a candid low angled camera.",
     "promptTokens": [
-      "hot spring",
-      "steam",
-      "rock",
-      "bamboo",
-      "reclining",
-      "wet hair",
-      "wet skin",
-      "blush",
-      "parted lips",
-      "moonlight",
-      "lantern",
-      "night",
-      "medium shot",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "reclining in hot spring",
+      "leaning against stone rim",
+      "trailing fingertips in water",
+      "off-camera gaze",
+      "looking at water ripples",
+      "outdoor onsen",
+      "nighttime bamboo forest",
+      "rising steam",
+      "carved stone lantern",
+      "wooden tray",
+      "ceramic flask",
+      "hinoki bucket",
+      "maple leaves on water",
+      "mossy rocks",
+      "wet basalt ledge",
+      "water droplets",
+      "bamboo stalks",
+      "wooden fence",
+      "misty background",
+      "warm lantern glow",
+      "cool night shadows",
+      "steam diffusion",
+      "serene atmosphere",
+      "mysterious mood",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "purple_lace_negligee",
     "coverageTags": [
       "nsfw",
@@ -67,7 +78,7 @@
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
     "animaStyleHint": "r18_explicit_h_cg",
-    "animaCaption": "Captured from a steamy slightly high three-quarter angle over the moonlit bamboo rock spring, Akeno leans back in her soaked see-through purple-and-black lace negligee clinging transparently to her nipples while slipping one hand beneath steaming water between her thighs with parted lips.",
+    "animaCaption": "She reclines against the mossy stone rim of a steaming outdoor bath, brushing ripples gently as she watches floating leaves off-camera. On the wet ledge sit a carved stone lantern, a wooden tray with ceramic drinkware, and a hinoki bucket. Fallen maple petals, wet pebbles, and water droplets speckle the dark stone. Tall bamboo stalks crowd the left edge while mist-wrapped rocks and a dark wooden fence anchor the right background. Warm orange lantern glow cuts through cool night steam while mist rises slowly, shot from a candid low angle.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "purple negligee",
@@ -78,6 +89,41 @@
       "hand between legs",
       "masturbation"
     ],
-    "nsfwProse": "Her sheer violet silk negligee with black lace trim is soaked through and clings transparently over her chest and waist, while one hand rests submerged between her parted thighs."
+    "nsfwProse": "Her sheer violet silk negligee with black lace trim is soaked through and clings transparently over her chest and waist, while one hand rests submerged between her parted thighs.",
+    "mossCharacterBox": [
+      0.28,
+      0.3,
+      0.9,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved stone lantern glowing softly on wet rock ledge",
+        "bbox": [
+          0.16,
+          0.06,
+          0.58,
+          0.24
+        ]
+      },
+      {
+        "caption": "lacquered wooden tray with ceramic flask and small cup",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "dense bamboo stalks fading into swirling night mist",
+        "bbox": [
+          0.06,
+          0.76,
+          0.68,
+          0.97
+        ]
+      }
+    ]
   }
 }

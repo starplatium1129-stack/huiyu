@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "misaki_nsfw_dress_fitting_malfunction",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 409,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "双手反剪够背后拉链，裙身勒肉挤压，脸红求助",
+    "action": "微侧身子倚靠在试衣间丝绒圆凳边缘，单手轻扶墙面扶手，偏头望向三面镜中斜影，唇边带着略显困扰却可爱的浅笑。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, three-quarter rear view",
+    "camera": "略偏侧的斜角镜像构图，利用厚重幕帘形成私密且有纵深的框景。",
     "category": "单人成人",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
@@ -17,31 +17,48 @@
       "solo",
       "special_nsfw"
     ],
-    "description": "为约会准备的黑色修身连衣裙在背后卡住了金色拉链。狭窄的试衣间里，女王蜂双手反剪到背后够不着拉链，裙身把丰盈的曲线勒出跌宕起伏的弧度，黑色蕾丝在内衬里挤压出雪白的勒痕——「别、别用看的！用手帮本小姐拉开……嗯啊……轻、轻一点……布料好紧……」",
+    "description": "傍晚安静的精品试衣间内，她轻倚在矮软凳边缘偏头望向斜侧镜面，柔和暖光勾勒出精致的木纹与帘影。",
     "id": "misaki_nsfw_dress_fitting_malfunction",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "试衣间顶灯的狭窄暖光",
-    "location": "试衣间窄间",
-    "mood": "女王狼狈、勒肉事故",
+    "lighting": "镜周琥珀色柔光灯珠与微缝透入的冷色走廊光形成温柔层次。",
+    "location": "傍晚柔和灯光的精品店试衣间窄间",
+    "mood": "精致、微羞、带着傍晚安静独处的柔和质感。",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "black_fitting_dress",
-    "promptProse": "Misaki reaches behind for the jammed gold back zipper and asks for help, the tight neckline pressing against her lace lingerie. Narrow warm overhead light falls into the small fitting room.",
+    "promptProse": "She leans sideways against the edge of a cushioned round ottoman inside a quiet boutique fitting room at dusk, resting one palm on the brass handrail while turning her gaze off-camera toward the angled side mirror with a sflustered smile. Along the low vanity shelf sit a ceramic ring dish, a coiled measuring tape, and a sleek glass perfume atomizer. boutique clutter dots the tight corner, including two blank paper tags, a stray brass safety pin in the tray, dust along the baseboard, and slight folds pressed into the rug edge. Left, thick pleated curtains block the dim store aisle, right, tall beveled mirrors multiply glowing warm bulbs, and behind, paneled wood walls sink into gentle shadow. Honeyed vanity lighting contrasts with dusk tones seeping beneath the curtain as subtle reflections shimmer, in a candid angled perspective.",
     "promptTokens": [
-      "black sheath dress",
-      "lace trim",
-      "stuck zipper",
-      "hands behind back",
-      "cleavage",
       "fitting room",
-      "gold zipper",
-      "blush",
-      "overhead lighting",
-      "warm lighting",
-      "medium shot",
-      "rear three-quarter view"
+      "evening",
+      "photo background",
+      "cushioned ottoman",
+      "leaning pose",
+      "off-camera gaze",
+      "looking at mirror",
+      "brass handrail",
+      "beveled mirrors",
+      "warm vanity bulbs",
+      "pleated curtains",
+      "ceramic dish",
+      "measuring tape",
+      "perfume atomizer",
+      "paper tags",
+      "paneled wood wall",
+      "soft rug",
+      "flustered smile",
+      "warm honey light",
+      "cool dusk shadows",
+      "subtle reflections",
+      "candid angled framing",
+      "intimate space",
+      "natural clutter",
+      "boutique interior",
+      "shallow depth of field",
+      "soft glow",
+      "calm mood",
+      "elegant detail"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -54,8 +71,43 @@
       "cleavage"
     ],
     "timeOfDay": "傍晚",
-    "title": "食蜂操祈 · 试衣间的裙链事故",
+    "title": "食蜂操祈 · 试衣间暖灯下的微羞片刻",
     "nsfwTokens": [],
-    "animaCaption": "Both hands reach for the jammed gold zipper behind her fitted dress."
+    "animaCaption": "She leans against a cushioned round ottoman in a quiet boutique fitting room, bracing one hand on a brass handrail while gazing off-camera toward a side mirror with a flustered smile. A ceramic dish, coiled measuring tape, and perfume atomizer rest on the shelf. Blank paper tags, a stray brass pin, and rug folds add authentic detail. Thick curtains hang on the left, glowing beveled mirrors line the right, and paneled wood fades behind her. Warm bulb light meets cool dusk shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall beveled mirror framed with warm glowing vanity bulbs",
+        "bbox": [
+          0.09,
+          0.68,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "coiled measuring tape and glass perfume atomizer on narrow shelf",
+        "bbox": [
+          0.62,
+          0.7,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "thick pleated curtain hanging along dim boutique entrance",
+        "bbox": [
+          0.09,
+          0.04,
+          0.9,
+          0.24
+        ]
+      }
+    ]
   }
 }

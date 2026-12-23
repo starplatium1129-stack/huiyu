@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hashima_izumi_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3476,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:33:33.025688300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "hashima_izumi_lingerie_whisper",
     "characterId": "hashima_izumi",
-    "title": "波岛出海 · 数位板前的原稿截稿日挣扎",
+    "title": "波岛出海 · 数位板前的深夜原稿",
     "category": "私密内衣",
-    "action": "趴在桌上双手紧握数位笔，双马尾乱蓬蓬地支棱着，大号T恤领口滑下露出肩膀，满脸疲惫却精神亢奋地疯狂画线",
-    "location": "波岛家出海房间画桌前与散落的同人本原稿堆中",
+    "action": "趴在凌乱画桌边缘握着数位笔微微蹙眉，双马尾散落桌面，专注盯着发光的绘图屏幕",
+    "location": "堆满草稿纸的书桌前与暖灯卧室",
     "timeOfDay": "深夜",
     "lighting": "巨大液晶数位屏散发的高色准白光，将房间照得通明，桌上散落着喝空的能量饮料罐",
-    "camera": "from above, medium close-up",
+    "camera": "Slightly elevated angled side framing across cluttered wooden desk",
     "mood": "截稿狂化、热血执着、同人女战士的燃烧之夜",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夏季Comic Market截稿日前夕的深夜。同人社团画师波岛出海直接套了一件松垮的大号深蓝涂鸦T恤当睡衣，领口歪向一侧，露出雪白的单侧香肩。茶色双马尾因为疯狂抓头发而乱成鸡窝，双眼布满血丝却闪烁着创作者的狂热之火。数位笔在液晶屏上划出残影，看到伦也学长端着宵夜走进来，她像抓到救命稻草一样抬起头大喊——「伦也前辈！还差三张彩页！只要再给我两罐能量饮料和你的鼓励……我今晚绝对能创造奇迹把原稿全部交出去啊啊啊！」",
     "outfitId": "cobalt_sketch_tshirt_dress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,22 +37,39 @@
       "doujin_artist"
     ],
     "promptTokens": [
-      "leaning forward",
-      "drawing",
-      "stylus",
-      "graphics tablet",
+      "1girl",
+      "solo",
+      "leaning on desk",
+      "resting chin",
+      "holding stylus",
+      "looking at screen",
+      "focused expression",
+      "tired smile",
+      "twin tails",
       "messy hair",
-      "desk",
-      "energy drink",
-      "papers",
-      "monitor light",
+      "wooden desk",
+      "drawing tablet",
+      "glowing screen",
+      "manuscript pages",
+      "scattered papers",
+      "ceramic mug",
+      "desk lamp",
+      "warm amber light",
+      "cool blue glow",
+      "bookshelf",
       "night",
-      "from above",
-      "medium close-up"
+      "cozy bedroom",
+      "cluttered room",
+      "shallow depth of field",
+      "high angle side view",
+      "realistic lighting",
+      "soft shadows",
+      "photo background",
+      "quiet atmosphere"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from slightly above in her chaotic late-night bedroom studio, Izumi leans across her desk gripping her digital stylus with wild disheveled hair and manic deadline focus. Cool white glow from the large pen display lights the scattered doujinshi pages and energy drink cans.",
-    "animaCaption": "Leaning furiously over her cluttered bedroom desk in a slouchy cobalt-blue graphic t-shirt dress slipped off one bare shoulder, she grips her stylus against the glowing tablet surrounded by scattered manuscripts and empty energy drink cans.",
+    "promptProse": "Late at night in a cramped bedroom workspace, she lies half-propped across the edge of a cluttered wooden drawing desk, gripping a slim stylus tightly in her right hand. Her tousled twin tails spread over scattered sketch sheets as she squints intensely toward the bright pen display, tired yet absorbed in every ink stroke. Stacks of loose manuscript pages, half-empty ceramic mugs, and open reference binders crowd both sides of the narrow tabletop. A cool blue glow from the drawing screen meets the soft amber halo of a clamped desk lamp overhead, casting layered shadows across the wooden grain. The quiet room outside the pool of light fades into muted shelving and stacked cardboard boxes filled with finished paper.",
+    "animaCaption": "She rests her torso against the edge of a messy wooden desk late at night, holding a digital stylus over a glowing drawing tablet. Her messy twin tails spill across loose manuscript pages while her focused gaze stays locked on the illuminated canvas in front of her. Paper stacks, ceramic mugs, marker cups, and open binders crowd the cramped tabletop beside the monitor. Cool screen light blends with the warm cone of a clipped desk lamp, throwing gentle shadows over her tired expression. Dark bookshelves and stacked sketch boxes recede softly into the quiet bedroom background.",
     "nsfwTokens": [
       "oversized shirt",
       "blue t-shirt",
@@ -62,6 +79,50 @@
       "loungewear"
     ],
     "nsfwProse": "She wears an oversized boyfriend-fit cobalt-blue graphic jersey t-shirt dress whose wide boatneck slips loosely off one bare shoulder and collarbone.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated pen display tablet on wooden desk",
+        "bbox": [
+          0.46,
+          0.46,
+          0.82,
+          0.82
+        ]
+      },
+      {
+        "caption": "clamped amber desk lamp casting warm light",
+        "bbox": [
+          0.06,
+          0.66,
+          0.44,
+          0.9
+        ]
+      },
+      {
+        "caption": "stacked manuscript sheets and scattered sketches",
+        "bbox": [
+          0.58,
+          0.04,
+          0.94,
+          0.34
+        ]
+      },
+      {
+        "caption": "wooden bookshelf filled with binders in background",
+        "bbox": [
+          0.06,
+          0.04,
+          0.5,
+          0.28
+        ]
+      }
+    ]
   }
 }

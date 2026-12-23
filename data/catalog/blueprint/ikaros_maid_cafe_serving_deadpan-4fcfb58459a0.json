@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ikaros_maid_cafe_serving_deadpan",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1211,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "双手端着茶壶与西瓜的银质托盘立正端立，白羽翼收拢在后，神态严肃呆萌",
-    "camera": "slightly low three-quarter cafe table angle with silver tea tray and watermelon slices gently foreshortened forward, cowboy shot",
+    "action": "微屈身姿靠在窗边木桌旁，双手稳稳放下载有茶壶与西瓜切片的银质托盘，白羽翼轻敛于身后",
+    "camera": "Calm eye-level cafe interior shot across sunlit wooden tabletop",
     "category": "日常反差",
     "characterId": "ikaros",
     "coverageTags": [
@@ -16,28 +16,43 @@
     "description": "空美町复古和洋风咖啡厅内，伊卡洛斯换上了一身荷叶边女仆装，白色围裙浆洗得笔挺。她双手平端着一只放着红茶壶与两片西瓜的银托盘走来，羽翼乖巧地紧紧收在身后避免碰落杯碟。她直挺挺地站在主人身旁，面无表情却极度认真地低头请示——「主人，这是为您准备的下午茶与今日份切片西瓜。请问还有其他命令需要执行吗？」",
     "id": "ikaros_maid_cafe_serving_deadpan",
     "lighting": "咖啡厅彩色玻璃窗洒入的斑驳柔和光斑与红木反光",
-    "location": "复古木质装潢咖啡厅靠窗座席前",
+    "location": "复古木质咖啡茶舍靠窗木座旁",
     "mood": "呆萌反差",
     "negativeTokens": [],
     "outfitId": "maid_uniform",
-    "promptProse": "Framed from a crisp slightly low three-quarter perspective from the seated guest’s table, Ikaros extends a silver tray holding a teapot and two watermelon slices with both hands and solemn deadpan devotion while stained-glass light dances across her maid apron and neatly folded wings.",
+    "promptProse": "Beside a sunlit window booth inside a vintage wooden cafe, she perches gently on the edge of the cushioned bench and sets a gleaming silver tray onto the table. Both hands steady the tray holding a porcelain teapot and two chilled wedges of red watermelon while her wide white wings fold neatly behind her shoulders. Her calm, deadpan gaze rests intently on the rim of the teacup as afternoon sunlight streams obliquely through tall paned glass. Warm walnut paneling, potted ferns, and brass wall sconces lend the quiet tea room an inviting nostalgic warmth. Crisp highlights sparkle across the polished silver surface while soft dust motes drift gently across the golden window beam.",
     "promptTokens": [
-      "tray",
-      "teapot",
-      "watermelon",
-      "folded wings",
-      "cafe",
-      "stained glass",
-      "cowboy shot",
-      "both hands",
-      "expressionless",
-      "dappled light",
-      "slightly low angle",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "1girl",
+      "solo",
+      "perched",
+      "leaning forward",
+      "deadpan",
+      "calm expression",
+      "looking down",
+      "holding tray",
+      "silver tray",
+      "porcelain teapot",
+      "sliced watermelon",
+      "white wings",
+      "feathered wings",
+      "wooden cafe",
+      "window booth",
+      "paned window",
+      "afternoon sunlight",
+      "light beams",
+      "walnut paneling",
+      "potted plant",
+      "brass sconce",
+      "teacup",
+      "warm tones",
+      "dust motes",
+      "nostalgic mood",
+      "shallow depth of field",
+      "soft shadows",
+      "interior lighting",
+      "quiet atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cafe",
       "maid_dress",
@@ -53,9 +68,53 @@
       "depth_of_field"
     ],
     "timeOfDay": "下午",
-    "title": "伊卡洛斯 · 咖啡茶舍的忠犬端茶",
+    "title": "伊卡洛斯 · 木质茶舍的午后端茶",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a crisp slightly low three-quarter table-side angle with the silver tray subtly foreshortened forward, she presents teapot and watermelon slices with earnest deadpan poise while keeping folded wings neatly clear."
+    "animaCaption": "She leans softly near a sunlit wooden booth inside a vintage cafe, placing a silver tray with a porcelain teapot and sliced watermelon onto the table. Her white feathered wings fold neatly behind her back as she studies the neatly arranged tea service with a quiet, deadpan expression. Tall paned windows let warm afternoon sun pour across the dark timber tabletop and cushioned booth seating. Potted greenery, brass sconces, and framed prints decorate the cozy walnut-paneled interior behind her. Golden dust motes drift through the diagonal light beam, lending peaceful warmth to the unhurried afternoon scene.",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver serving tray with teapot and watermelon",
+        "bbox": [
+          0.54,
+          0.44,
+          0.74,
+          0.72
+        ]
+      },
+      {
+        "caption": "tall sunlit paned window with warm glare",
+        "bbox": [
+          0.04,
+          0.04,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark walnut cafe table and cushioned booth",
+        "bbox": [
+          0.68,
+          0.14,
+          0.98,
+          0.92
+        ]
+      },
+      {
+        "caption": "potted green fern on window ledge",
+        "bbox": [
+          0.4,
+          0.08,
+          0.64,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_letter_window",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3092,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "reed_arknights_letter_window",
     "characterId": "reed_arknights",
     "outfitId": "letter_cardigan",
-    "title": "焰影苇草 · 写好的信",
+    "title": "焰影苇草 · 窗边写好的信",
     "category": "泰拉日常",
     "description": "信里写了花园和最近的天气。她读过一遍，折好装进信封，准备明天寄出。",
-    "location": "窗边书桌",
-    "action": "将信纸折进信封",
+    "location": "傍晚微风拂过的木质窗边书桌",
+    "action": "安静坐在窗边扶手椅上，双手细心将写好的信纸折入信封，低垂双眸映着金色夕光",
     "timeOfDay": "傍晚",
     "lighting": "落日侧光",
-    "camera": "中近景，信纸与双手清晰",
+    "camera": "Soft diagonal window-side framing across wooden writing desk",
     "mood": "温柔",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,81 @@
       "sunset light",
       "medium close-up"
     ],
-    "promptProse": "Beside a sun-warmed window sill, Reed folds a neatly penned letter into a heavy cream paper envelope. A glass inkwell, a wooden dip pen, and a brass sealing wax stamp rest on the oak desk as sunset casts elongated amber rays across the room.",
-    "animaCaption": "Creasing a finished letter beside the sun-warmed window, she slides it into a cream envelope next to her glass inkwell and wax seal. Low golden sunset light slants warmly across her hands and oak desk.",
+    "promptProse": "Beside an open arched window at late afternoon, she sits quietly at a carved wooden writing desk, folding a cream sheet of correspondence cleanly into a thick envelope. Her slender fingertips smooth the crisp paper crease while her calm, gentle gaze remains lowered over the unfinished seal waiting nearby. A brass inkwell, dipped wooden quill, stick of burgundy sealing wax, and glass paperweight sit grouped neatly in the angled golden beam. Outside the weathered stone sill, pale wildflowers sway against soft rolling meadows glowing softly beneath amber evening clouds. Quiet warmth settles over the sunlit tabletop, preserving the sincere hush of unspoken words sent across long miles.",
+    "animaCaption": "She sits peacefully at a carved wooden writing desk beside an open window during late evening glow. With lowered, tender eyes, she carefully folds a cream-colored letter and slides it neatly inside a textured paper envelope. A brass inkwell, slender quill, sealing wax stick, and clear glass paperweight lie arranged across the sunlit wood grain nearby. Past the stone windowsill, gentle hills and swaying meadow grasses glow beneath amber dusk clouds. Warm directional light catches the delicate paper edges and dust motes, crafting a sincere and tranquil storybook moment.",
     "promptTokens": [
-      "sitting",
+      "1girl",
+      "solo",
+      "seated",
+      "folding letter",
+      "looking down",
+      "gentle expression",
       "wooden desk",
-      "folding paper",
-      "letter",
-      "envelope",
-      "wax seal",
-      "dip pen",
-      "inkwell",
-      "window",
-      "indoors",
-      "sunset",
+      "cream envelope",
+      "paper letter",
+      "brass inkwell",
+      "quill pen",
+      "sealing wax",
+      "glass paperweight",
+      "arched window",
+      "stone sill",
+      "wildflowers",
+      "rolling hills",
+      "evening clouds",
       "golden hour",
-      "window light",
-      "upper body",
-      "from side"
+      "warm sunlight",
+      "dust motes",
+      "soft shadows",
+      "quiet mood",
+      "nostalgic",
+      "horizontal framing",
+      "shallow depth of field",
+      "fantasy countryside",
+      "crisp paper texture",
+      "serene atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved wooden desk with folded cream letter",
+        "bbox": [
+          0.58,
+          0.14,
+          0.96,
+          0.9
+        ]
+      },
+      {
+        "caption": "brass inkwell, quill, and sealing wax stick",
+        "bbox": [
+          0.6,
+          0.64,
+          0.82,
+          0.88
+        ]
+      },
+      {
+        "caption": "arched open window framing sunlit meadows",
+        "bbox": [
+          0.04,
+          0.04,
+          0.6,
+          0.36
+        ]
+      }
+    ]
   }
 }

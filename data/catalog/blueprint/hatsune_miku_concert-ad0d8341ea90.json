@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_concert",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 318,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "hatsune_miku_concert",
-    "title": "初音未来 · 演唱会舞台",
+    "title": "初音未来 · 璀璨巨蛋的星海舞台",
     "category": "舞台演出",
     "characterId": "hatsune_miku",
     "description": "数万人狂热欢呼的巨蛋体育馆中央，苍绿色的荧光棒汇聚成汹涌澎湃的翡翠光海。初音未来手握麦克风高高跃起，标志性的葱绿色超长双马尾在舞台射灯下耀眼夺目，向全场绽放出穿透灵魂的电子天籁——「大家的热情我都收到啦！准备好了吗？让我们一起把歌声传递到世界的每一个角落！」",
-    "location": "巨蛋演唱会",
-    "action": "手持麦克风跃起歌唱，双脚离台，另一手向观众展开",
+    "location": "夜间荧光棒如海、光束纵横的大型巨蛋演唱会舞台",
+    "action": "活力十足地轻倚在舞台前沿音箱上，单手高举发光麦克风引燃气氛，另一手指向漫天光束闪耀的看台高处",
     "timeOfDay": "夜晚",
     "lighting": "舞台灯光与全息投影",
-    "camera": "full-body dynamic shot, stage jump and handheld microphone visible",
+    "camera": "dynamic low concert perspective capturing dramatic volumetric spotlights, shimmering confetti, and glowing arena sea",
     "mood": "元气闪耀",
     "sceneTags": [
       "concert_stage",
@@ -29,29 +29,81 @@
       "green_glowsticks",
       "full_body"
     ],
-    "promptProse": "Miku springs upward with both feet clear of the stage, the microphone held at her mouth and her free arm open toward the audience; stage spotlights rim her flowing twin-tails above the distant green glowsticks.",
+    "promptProse": "She perches dynamically forward against the sleek illuminated edge of a grand concert stage monitor beneath roaring beams of cyan and magenta spotlights. Gripping a glowing wireless microphone cheerfully in one hand, she lifts her other arm high toward the soaring arena rafters filled with floating sparkling confetti. Her exuberant, radiant smile turns off-camera across the sweeping sea of glowing turquoise lights stretching into the upper stadium tiers. Dramatic volumetric light cones slice cleanly through shimmering concert haze, reflecting vibrantly across the polished dark stage floor. Brilliant lens flares, drifting ribbons, and electric stadium energy elevate the unforgettable nocturnal performance.",
     "promptTokens": [
-      "singing",
-      "microphone",
-      "jumping",
-      "stage",
-      "spotlight",
-      "glowstick",
-      "full body",
-      "feet off ground",
-      "open arm",
-      "rim light"
+      "photo background",
+      "massive concert dome",
+      "glowing live stage",
+      "leaning on stage monitor",
+      "wireless microphone hand",
+      "arm raised skyward",
+      "exuberant radiant smile",
+      "off-camera stadium gaze",
+      "cyan laser spotlights",
+      "magenta stage beams",
+      "volumetric concert haze",
+      "sparkling falling confetti",
+      "polished dark stage floor",
+      "overhead lighting trusses",
+      "turquoise light sea",
+      "dynamic low angle",
+      "vivid electric energy",
+      "dramatic rim lighting",
+      "shimmering lens flare",
+      "festive arena spectacle",
+      "crisp backlit silhouette",
+      "high contrast color",
+      "euphoric night show",
+      "vibrant glowing reflections",
+      "soaring stadium depth",
+      "floating bright ribbons",
+      "intense live atmosphere"
     ],
     "negativeTokens": [
       "readable background text"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "stage",
     "coverageTags": [
       "iconic"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The microphone stays at her mouth while her free arm opens toward the audience."
+    "animaCaption": "On a massive glowing stadium concert stage at night, she leans energetically against a sleek low stage monitor amid bursts of sparkling confetti. One hand raises a bright microphone mid-song while her other arm sweeps dramatically upward toward swirling cyan laser beams. Her joyful, radiant grin directs brightly off-frame across the vast glittering arena packed with shimmering light glows. Crisp overhead trusses, dense volumetric spotlights, and dark mirrored stage decking explode with electric teal and magenta color. Dynamic low-angle framing captures the soaring euphoria and vivid spectacle of a live dome show.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "sleek illuminated black stage monitor speaker edge",
+        "bbox": [
+          0.68,
+          0.08,
+          0.98,
+          0.62
+        ]
+      },
+      {
+        "caption": "wireless glowing microphone lifted brightly in one hand",
+        "bbox": [
+          0.28,
+          0.56,
+          0.46,
+          0.7
+        ]
+      },
+      {
+        "caption": "dramatic cyan and magenta volumetric spotlights cutting concert haze",
+        "bbox": [
+          0.02,
+          0.04,
+          0.46,
+          0.96
+        ]
+      }
+    ]
   }
 }

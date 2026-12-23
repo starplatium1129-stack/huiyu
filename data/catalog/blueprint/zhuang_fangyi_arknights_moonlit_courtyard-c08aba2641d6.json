@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_moonlit_courtyard",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 746,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_moonlit_courtyard",
     "characterId": "zhuang_fangyi_arknights",
-    "title": "庄方宜 · 雨天把沙发的位置让给你",
-    "description": "外面下雨，庄方宜穿玉绿盘扣开衫坐在家中沙发边，把身旁靠垫挪开给你腾出位置。她回头带笑看你，膝上有一条叠好的薄毯，茶几上放着两杯茶与一盘切好的梨。",
+    "title": "庄方宜 · 雨天客厅沙发小憩",
+    "description": "雨天午后的客厅温暖安静，窗外雨痕斜落，她窝在沙发一角轻轻挪开身旁的靠垫。",
     "category": "相伴日常",
-    "location": "雨天家中客厅沙发",
-    "action": "挪开身旁靠垫，回头邀请你坐近",
-    "mood": "含蓄而自然的依恋",
-    "lighting": "雨天窗光与客厅暖灯",
+    "location": "雨天家中客厅沙发，木质茶几与落地窗位于近处。",
+    "action": "斜坐在软沙发一角，单手把身旁的针织靠垫往旁边挪开，侧眸望向雨水滑落的窗面。",
+    "mood": "静谧、温润、安心",
+    "lighting": "窗外阴天冷色天光与室内暖黄落地灯形成柔和冷暖对比。",
     "timeOfDay": "下午",
-    "camera": "medium shot, slightly high-angle three-quarter living-room sofa view looking back beside rainy glass",
+    "camera": "斜侧低角度抓拍，近景沙发扶手虚化，窗面雨痕在景深后方自然散开。",
     "outfitId": "jade_city_cardigan",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "living_room",
       "couch",
@@ -37,30 +37,78 @@
       "looking_back"
     ],
     "promptTokens": [
-      "cushion",
-      "blanket",
-      "tea",
-      "sliced pears",
-      "sofa",
-      "rain",
-      "window",
-      "moving cushion",
-      "looking back",
-      "smile",
-      "blanket on knees",
-      "rainy window light",
-      "lamp",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view"
+      "sitting on sofa",
+      "leaning back",
+      "shifting cushion",
+      "off-camera gaze",
+      "looking at window",
+      "rainy afternoon",
+      "living room interior",
+      "plush sofa",
+      "wooden coffee table",
+      "ceramic teapot",
+      "porcelain teacup",
+      "folded magazine",
+      "glass of water",
+      "wooden coaster",
+      "citrus fruits",
+      "floor lamp",
+      "potted fern",
+      "rain streaks on glass",
+      "courtyard foliage",
+      "overcast daylight",
+      "warm lamp glow",
+      "cool and warm contrast",
+      "shallow depth of field",
+      "low angle",
+      "candid framing",
+      "quiet atmosphere",
+      "cozy mood",
+      "cinematic lighting",
+      "photo background"
     ],
-    "promptProse": "Seen from a cozy slightly high three-quarter perspective beside the living-room couch on a rainy evening, Zhuang Fangyi moves a pillow aside to invite the viewer closer, glancing back warmly above a folded knee blanket beside steaming tea and sliced pears.",
+    "promptProse": "She settles deep into the corner of a plush sofa, angled slightly while shifting a cushioned pillow aside, her gaze resting off-camera on rain-streaked glass. A low timber coffee table holds a ceramic teapot, two small porcelain cups, and a folded magazine. A half-empty glass of water, a wooden coaster, and a ceramic dish with small citrus fruits scatter nearby clutter. On the left stands a slender floor lamp beside a potted fern, while the right opens to tall window panes facing wet courtyard foliage behind her. Cool overcast daylight collides with warm amber lamp glow as fine raindrops slide slowly down the pane, captured from a candid low angled perspective.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a comforting slightly high three-quarter angle across the rain-lit living room sofa, Zhuang Fangyi shifts a cushion aside to make space for the viewer and looks back with a warm smile above the folded blanket on her knees. Cool rainy window glow blends with warm lamplight over two cups of tea and sliced pears."
+    "animaCaption": "She sits nestled into the corner of a soft sofa, nudging a cushion aside as she looks off-camera toward the rainy window. In front, a low wooden table displays a ceramic teapot, two teacups, and a stacked book. A damp coaster, a small plate, and a brass tray add gentle household clutter. A warm floor lamp sits left beside greenery, and tall wet window frames line the right wall above the dark courtyard. Cool storm light meets warm lamp glow while raindrops drift downward, framed from a candid low angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden coffee table with ceramic teapot and porcelain cups",
+        "bbox": [
+          0.64,
+          0.14,
+          0.94,
+          0.62
+        ]
+      },
+      {
+        "caption": "slender floor lamp glowing warm amber beside potted fern",
+        "bbox": [
+          0.12,
+          0.04,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall rain-streaked window overlooking wet courtyard foliage",
+        "bbox": [
+          0.08,
+          0.72,
+          0.74,
+          0.96
+        ]
+      }
+    ]
   }
 }

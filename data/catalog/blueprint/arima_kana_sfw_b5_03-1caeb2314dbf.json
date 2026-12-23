@@ -1,43 +1,59 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 970,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "手指抵着下巴默读剧本，帽子放在荧光笔与便签旁。",
+    "action": "安静坐在会议长桌旁的办公椅上微微低头，一手食指轻抵下巴陷入思索，另一手轻搭翻开剧本边缘，目光专注扫过台词行间。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, environmental portrait",
+    "camera": "斜侧微俯近景抓拍，以荧光笔筒与剧本折页作前景引导",
     "category": "日常生活",
     "characterId": "arima_kana",
     "coverageTags": [
       "daily"
     ],
-    "description": "事务所会议室，她面前摊着画满荧光笔与便签的剧本，手指抵着下巴默读台词；围读还没有开始，她已经完全沉浸在角色里——努力家的素颜。",
+    "description": "日间安静明亮的事务所会议桌前，她坐在软垫椅上手指轻抵下巴默读厚厚剧本，桌上散落着荧光笔、贴满标记的便签与温热杯水。",
     "id": "arima_kana_sfw_b5_03",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "soft overhead studio light",
-    "location": "演艺事务所会议桌",
-    "mood": "自然日常、细腻表情",
+    "lighting": "百叶窗过滤进柔和匀净的午间自然光，长桌木纹呈现出清爽明净的现代质感",
+    "location": "日间采光通透的演艺事务所会议桌旁",
+    "mood": "专注认真、年轻演员排练时的沉静干劲",
     "negativeTokens": [],
     "outfitId": "sfw_casual",
-    "promptProse": "She silently rehearses from the annotated script with one finger resting at her chin before the table read. Her beret lies beside the highlighter and sticky notes, and soft overhead light falls on the pages with empty chairs behind her.",
+    "promptProse": "She sits thoughtfully at a sleek agency conference table, resting her forefinger on her chin while reading intently down the densely annotated pages of an open bound script. Nearby rest a bright pastel highlighter capped beside colorful page tabs, a neatly arranged notepad filled with handwritten cues, and a slender glass of chilled water sitting on a paper coaster. Small details include an extra ballpoint pen rolling gently near a stack of sticky notes, a folded tissue packet, and subtle curled corners marking heavily rehearsed pages. To the left, wide Venetian blinds diffuse soft daytime city light across pale drywall; to the right, spare conference chairs and a framed acoustic panel stretch into the clean background. Bright crisp daylight casts gentle muted shadows across smooth tabletop laminate as quiet concentration holds the room, in a candid angled side view.",
     "promptTokens": [
-      "meeting room",
-      "script",
-      "highlighter",
-      "sticky notes",
-      "beret on table",
-      "hand on chin",
-      "reading",
-      "medium shot",
-      "focused",
-      "soft lighting",
-      "empty chair"
+      "sitting at conference table",
+      "finger resting on chin",
+      "reading open script",
+      "looking down at pages",
+      "off-camera gaze",
+      "talent agency office",
+      "annotated script book",
+      "pastel highlighter",
+      "colorful page tabs",
+      "handwritten notepad",
+      "glass of water",
+      "paper coaster",
+      "ballpoint pen",
+      "sticky note stack",
+      "folded tissue packet",
+      "venetian window blinds",
+      "pale office wall",
+      "spare conference chairs",
+      "acoustic wall panel",
+      "bright neutral daylight",
+      "soft muted shadows",
+      "candid angled shot",
+      "three-quarter side view",
+      "shallow depth of field",
+      "focused calm mood",
+      "daytime rehearsal vibe",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "meeting_room",
@@ -54,6 +70,41 @@
     ],
     "timeOfDay": "日间",
     "title": "有马加奈 · 剧本围读的荧光笔",
-    "animaCaption": "Her beret rests beside the highlighter while one finger touches her chin above the script."
+    "animaCaption": "She sits at a clean conference table, fingertip resting against her chin as she reads intently down the marked pages of an open script. A pastel highlighter, colorful page tabs, a cue notepad, and a glass of water rest beside her. A stray pen, stacked sticky notes, and folded tissues scatter naturally across the laminate. Wide Venetian blinds soften daytime light on the left, while spare chairs and acoustic panels recede rightward. Crisp neutral daylight creates soft shadows in a candid angled side frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open annotated script book and pastel highlighter on the table",
+        "bbox": [
+          0.58,
+          0.44,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "glass of chilled water beside stacked sticky notes",
+        "bbox": [
+          0.54,
+          0.76,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "wide venetian blinds diffusing daylight along the left wall",
+        "bbox": [
+          0.08,
+          0.03,
+          0.64,
+          0.26
+        ]
+      }
+    ]
   }
 }

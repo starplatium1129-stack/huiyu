@@ -1,43 +1,105 @@
 {
   "kind": "blueprint",
   "id": "atago_beachside_sunscreen_apply",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2156,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "atago_beachside_sunscreen_apply",
     "characterId": "atago_azur",
     "outfitId": "midsummer_march_bikini",
-    "title": "爱宕 · 海滨遮阳伞下的防晒互动",
+    "title": "爱宕 · 海滨遮阳伞下的午后轻语",
     "category": "日常约会",
     "description": "碧海蓝天下白色遮阳伞下，身着纯白比基尼的爱宕跪坐在沙滩垫上。她手持防晒乳液，眉眼弯弯地俯身为你涂抹肩颈，雪白肌肤与碧蓝海水在阳光下交相辉映。",
-    "recommendedSize": "832x1216",
-    "location": "white sand beach under parasol",
-    "action": "跪坐在沙滩垫上，手持防晒乳液，眉眼弯弯地俯身为你涂抹肩颈",
+    "recommendedSize": "1536x960",
+    "location": "明媚白沙滩与条纹遮阳伞阴影下",
+    "action": "跪坐在宽大沙滩席上轻握白色防晒乳液瓶，眉眼弯弯侧望碧蓝海浪与闪光水面",
     "timeOfDay": "day",
     "lighting": "brilliant tropical summer sunlight with blue sea reflections",
-    "camera": "cowboy_shot",
+    "camera": "Bright horizontal coastal framing under striped beach parasol shade",
     "mood": "温存与俏皮",
-    "promptProse": "Kneeling on a beach mat under a parasol, Atago applies sunscreen to partner shoulder with an affectionate loving smile by the turquoise sea. Bright tropical summer sunlight reflects off the dazzling white sand and turquoise sea, casting warm shimmering caustic reflections beneath the beach parasol.",
+    "promptProse": "Beneath a wide striped canvas parasol on a bright white-sand beach, she kneels comfortably across a woven coastal mat shaded from the midday sun. Cradling a sleek white lotion bottle loosely in both palms, she turns her head sideways with a warm, affectionate smile directed out toward the sparkling turquoise surf. Crisp golden sunlight floods the pale dunes just beyond the umbrella shadow, casting clear sharp outlines beside a tilted woven basket and folded pale blanket. Far across the bright bay, white foam crests curl lazily beneath scattered cumulus clouds drifting through an expansive azure sky. The gentle rhythm of breeze and light lends the sunlit afternoon an effortless, joyful coastal clarity.",
     "promptTokens": [
-      "beach",
-      "parasol",
+      "1girl",
+      "solo",
       "kneeling",
       "holding bottle",
-      "sunscreen",
-      "sweet smile",
+      "gentle smile",
+      "looking aside",
+      "off-camera gaze",
+      "beach parasol",
+      "striped umbrella",
+      "white sand",
+      "woven mat",
+      "turquoise ocean",
+      "gentle waves",
+      "summer sky",
+      "cumulus clouds",
+      "wicker basket",
+      "seashells",
+      "midday sun",
+      "crisp shadows",
+      "cool shade",
+      "warm sand glow",
+      "coastal breeze",
+      "horizontal framing",
+      "bright palette",
+      "shallow depth of field",
+      "photo background",
+      "joyful mood",
       "sunny day",
-      "cowboy shot",
-      "sunlight",
-      "water reflection",
-      "bright lighting"
+      "clear horizon"
     ],
     "negativeTokens": [],
-    "animaCaption": "Atago applying sunscreen under a beach parasol with a sweet summer smile. Bright tropical summer sunlight reflects off the dazzling white sand and turquoise sea, casting warm shimmering caustic reflections beneath the beach parasol.",
+    "animaCaption": "She kneels calmly on a woven mat beneath the cool shade of a striped canvas parasol along a sunlit white beach. Holding a white lotion bottle loosely between her hands, she gazes sideways with a gentle, smiling expression toward bright turquoise ocean waves. Beyond the crisp diagonal edge of shade, radiant midday sun glitters over smooth pale sand, a wicker basket, and scattered seashells. Soft cumulus clouds float high above the calm blue horizon line stretching wide across the background. Airy summer light and breezy coastal reflections shape a lively, unhurried seaside afternoon.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide striped canvas beach parasol overhead",
+        "bbox": [
+          0.02,
+          0.06,
+          0.34,
+          0.88
+        ]
+      },
+      {
+        "caption": "woven coastal mat on white sand",
+        "bbox": [
+          0.68,
+          0.04,
+          0.98,
+          0.9
+        ]
+      },
+      {
+        "caption": "wicker basket resting beside folded blanket",
+        "bbox": [
+          0.56,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "sparkling turquoise ocean waves at horizon",
+        "bbox": [
+          0.3,
+          0.02,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "mimori_byakuya_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3263,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mimori_byakuya_swimsuit_allure",
     "characterId": "mimori_byakuya",
-    "title": "深森白夜 · 遮阳棚下轻吹贝壳口哨的纯真微笑",
+    "title": "深森白夜 · 遮阳棚下的螺旋海螺声",
     "category": "夏日海滩",
-    "action": "坐在铺着粉蓝相间毯子的沙滩垫上，手捧一枚螺旋海螺放在唇边轻试吹响，仰头露出单纯无暇的笑颜",
-    "location": "童话般纯净的马卡龙色系海滨度假沙滩",
+    "action": "安静地侧坐在铺满细腻阳光的沙滩垫上，双手轻捧一枚淡粉白螺旋海螺放在唇边轻吹，眉眼弯弯望向天际薄云。",
+    "location": "阳光初晴的清新度假海滩遮阳棚下",
     "timeOfDay": "上午初晴",
-    "lighting": "通透柔和的晴空漫射光，白云倒映在海面上，洋溢着梦幻般轻盈明快的马卡龙色调",
-    "camera": "medium shot, slightly high angle, cute and dreamy perspective, pastel palette",
-    "mood": "纯真治愈、梦幻美好与无忧无虑的孩童般快乐",
+    "lighting": "上午澄澈柔光穿过遮阳布，在细白沙滩与粉蓝毯面投下明亮而轻透的阴影。",
+    "camera": "略低角度斜侧构图，借由遮阳棚流苏与前景贝壳增添童话质感。",
+    "mood": "纯真、明亮、如海风吹过铃铛般清脆欢快。",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "细软的白沙如同糖霜般绵延。白夜小心翼翼地捧起刚捡到的漂亮螺旋海螺，凑在唇边试着吹出呜呜的海潮声，浅金发丝在微风里像绒毛般轻轻飘动。她高兴地抬起头，纯净的蓝眼睛里满是星星般的光芒——「呜——吹响了！听到了吗？米拉先生说海螺里装着大海的心跳……今天能看到这么平静的大海，真的太幸福了！」",
+    "description": "初晴海滨的马卡龙色遮阳棚下，她安静坐在浅蓝毯垫上轻捧螺旋海螺贴近唇边试吹，眼神望向远处发亮的海浪。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,25 +39,75 @@
       "cheerful"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "blonde hair",
-      "long hair",
-      "pink swimdress",
-      "lace ruffles",
-      "sitting on beach blanket",
-      "holding seashell to mouth",
-      "pure radiant smile",
-      "sunny beach",
-      "pastel colors",
-      "gentle sea breeze",
-      "depth of field",
-      "soft lighting"
+      "resort beach",
+      "morning",
+      "photo background",
+      "sun canopy",
+      "pastel beach mat",
+      "seated pose",
+      "off-camera gaze",
+      "spiral conch shell",
+      "cupping shell",
+      "lemonade bottle",
+      "fruit drop tin",
+      "wooden scoop",
+      "small starfish",
+      "bleached shells",
+      "fine white sand",
+      "canopy tassels",
+      "aquamarine shallows",
+      "gentle foam",
+      "white clouds",
+      "airy pastel shadows",
+      "crisp morning light",
+      "swaying fabric",
+      "innocent smile",
+      "candid angled framing",
+      "low angle view",
+      "refreshing atmosphere",
+      "natural clutter",
+      "bright palette",
+      "summer morning"
     ],
     "negativeTokens": [],
-    "promptProse": "Mimori Byakuya sits happily on a colorful beach mat in her ruffled pink swimdress, playfully holding a spiral seashell to her lips with an innocent, radiant smile under soft morning skies.",
-    "animaCaption": "Pastel morning skies and gentle tides frame her joyful smile as she discovers seaside treasures.",
+    "promptProse": "She sits with her knees tucked to one side on a pastel patterned beach mat beneath a breezy sun canopy, cupping a pearlescent spiral conch shell near her lips to test a soft note while looking brightly off-camera toward the sparkling morning sea. Nearby on the woven mat rest a frosted glass bottle of lemonade, a open tin of fruit drops, and two round sun-shielded frames. seaside details scatter across the warm sand edge, including pastel starfish, stray sand grains clinging to the corner fringe, a wooden sand scoop, and fluttering canopy tassels. Left, translucent cream fabric softens bright sky glare, right, gentle foam laps at smooth bleached shells, and behind, aquamarine shallows glow under drifting white clouds. Crisp morning sunshine contrasts with airy pastel shadows as the canopy sways softly, in a candid angled perspective.",
+    "animaCaption": "She sits tucked on a pastel beach mat beneath a breezy canopy, cupping a spiral conch shell near her lips while looking brightly off-camera toward the morning sea. A lemonade bottle, an open tin of fruit drops, and small frames rest nearby. Tiny starfish, stray sand grains, and fluttering tassels add delicate seaside charm. Cream canopy fabric glows on the left, foamy waves kiss shells on the right, and aquamarine shallows shine behind her. Crisp sunlight meets soft pastel shadows in a candid angled shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "pearlescent spiral conch shell cupped near the center",
+        "bbox": [
+          0.42,
+          0.42,
+          0.56,
+          0.54
+        ]
+      },
+      {
+        "caption": "frosted glass lemonade bottle and small open tin on mat",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "breezy cream sun canopy with fluttering tassels",
+        "bbox": [
+          0.09,
+          0.04,
+          0.34,
+          0.6
+        ]
+      }
+    ]
   }
 }

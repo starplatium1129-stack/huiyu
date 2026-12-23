@@ -1,46 +1,56 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_rainy_street_panic",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2107,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rikuhachima_aru_rainy_street_panic",
     "characterId": "rikuhachima_aru",
     "outfitId": "problem_solver_outlaw_suit",
-    "title": "陆八魔阿露 · 雨夜街巷的狼狈颜艺抓包",
+    "title": "陆八魔阿露 · 雨夜街巷的慌乱瞬间",
     "category": "反差时刻",
     "description": "大雨滂沱的后街暗巷，积水倒映着昏黄路灯。任务彻底搞砸的阿露怀抱着浸湿的委托文件箱，双手手忙脚乱地护住账单。看到迎面打伞赶来的老师，这位硬派社长当场破防，眼眶泛着泪花、双颊滚烫通红，露出了灵魂出窍般的招牌绝望颜艺。",
-    "recommendedSize": "832x1216",
-    "location": "rain-soaked dark city back alley",
-    "action": "看到迎面打伞赶来的老师，这位硬派社长当场破防，眼眶泛着泪花、双颊滚烫通红",
+    "recommendedSize": "1536x960",
+    "location": "夜间霓虹倒映、细雨绵绵的湿漉城市小巷",
+    "action": "略显狼狈地蹲避在窄小店招屋檐下躲雨，双手抱住膝头瑟缩抬头，眼眶泛起晶莹泪花、双颊滚烫通红望向巷口灯影",
     "timeOfDay": "night",
     "lighting": "rain-slicked amber streetlight reflection through downpour",
-    "camera": "tilted dutch angle three-quarter alley shot, wet pavement reflections, cowboy shot",
+    "camera": "expressive slightly elevated side angle along the rain-soaked neon alley with sparkling puddles and blurred falling rain",
     "mood": "手忙脚乱",
-    "promptProse": "Caught from a dynamic tilted dutch-angle three-quarter perspective in a rain-drenched night alley, Rikuhachima Aru clutches soggy plans in utter flustered panic with comic tears welling up as warm lantern light reflects in the puddles.",
+    "promptProse": "She crouches anxiously beneath a narrow glowing awning overhang along a slick rain-drenched city back alley late at night. Hugging both arms nervously around her tucked knees to dodge splashing puddles, she looks abruptly off-camera toward the glistening alley entrance where bright reflections pool. A hilariously flustered crimson flush paints her cheeks beneath glistening teary eyes, shattering every ounce of cool composure into endearing panic. Vibrant magenta and cyan neon signage mirrors cleanly across textured wet asphalt and rippling rain puddles. Diagonal silver streaks of pouring rain catch glowing alley bulbs, emphasizing lively night drama and comedic warmth.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "rain",
-      "wet street",
-      "city alley",
-      "holding damp papers",
-      "panicked expression",
-      "comic tears",
-      "heavy blush",
-      "night",
-      "street lantern",
-      "warm lighting",
-      "water reflection",
-      "dutch angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "photo background",
+      "rain-soaked city alley",
+      "night neon reflections",
+      "crouching under awning",
+      "arms hugging knees",
+      "flustered scarlet blush",
+      "glistening teary eyes",
+      "off-camera startled gaze",
+      "narrow storefront overhang",
+      "rippling rain puddles",
+      "pouring diagonal rain",
+      "wet asphalt mirror",
+      "cyan magenta signage",
+      "vertical glowing signs",
+      "elevated side angle",
+      "expressive comedic mood",
+      "saturated urban bokeh",
+      "shallow depth of field",
+      "dramatic night contrast",
+      "endearing clumsy panic",
+      "shimmering rain streaks",
+      "cozy glowing alley",
+      "crisp water splashes",
+      "vivid city reflections",
+      "lively midnight atmosphere",
+      "dark alley shadows",
+      "intense neon glow"
     ],
     "negativeTokens": [],
-    "animaCaption": "Caught from a tilted dutch-angle three-quarter view in the rain-slick night alley, Aru clutches damp papers in wide-eyed flustered panic.",
+    "animaCaption": "Huddled tightly beneath a cramped corrugated awning in a rain-soaked neon back alley at night, she crouches anxiously above glistening wet paving. Wrapping both arms protectively across her drawn knees, she snaps her eyes wide off-frame toward the dark shimmering street corner. Her cheeks burn bright scarlet while comical glistening tears brim softly along her lower lashes in total embarrassed meltdown. Glowing red and blue vertical street signs melt smoothly across dark puddles rippled by falling midnight droplets. Crisp rain streaks and saturated urban bokeh frame the unforgettable comedic rainy-night scene.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -55,6 +65,41 @@
       "dutch_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "narrow glowing storefront awning sheltering her from night rain",
+        "bbox": [
+          0.02,
+          0.04,
+          0.28,
+          0.72
+        ]
+      },
+      {
+        "caption": "wet asphalt rain puddles mirroring vivid neon street signs",
+        "bbox": [
+          0.7,
+          0.04,
+          0.99,
+          0.96
+        ]
+      },
+      {
+        "caption": "vertical glowing cyan and magenta neon signs along brick wall",
+        "bbox": [
+          0.08,
+          0.72,
+          0.62,
+          0.96
+        ]
+      }
     ]
   }
 }

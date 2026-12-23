@@ -1,50 +1,94 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_intimate_rainy_ginger_tea",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2037,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "characterId": "shirai_kuroko",
     "outfitId": "training_pants",
     "id": "shirai_kuroko_intimate_rainy_ginger_tea",
-    "title": "白井黑子 · 暴雨巡逻后的温手姜茶",
+    "title": "白井黑子 · 暴雨之夜的温热姜茶",
     "category": "私密温存",
     "description": "在暴雨中执行完风纪委员防卫任务后，黑子全身湿透地回到安全屋。换上宽松深色居家服的她双手捧着滚烫的姜茶，雨水打湿的碎发贴在绯红的面颊旁。当少年的大掌包裹住她冻得冰凉的指尖时，黑子眼睫轻轻一颤，顺从地将微凉的身子靠进对方胸膛。",
-    "recommendedSize": "832x1216",
-    "location": "cozy safehouse apartment",
-    "action": "当少年的大掌包裹住她冻得冰凉的指尖时，黑子眼睫轻轻一颤，顺从地将微凉的身子靠进对方胸膛",
+    "recommendedSize": "1536x960",
+    "location": "窗外暴雨敲打的温馨安全屋木桌与暖黄台灯旁",
+    "action": "安静坐在安全屋木桌前的柔软坐垫上，双手紧捧冒起热汽的陶瓷姜茶杯取暖，轻垂眼睫微红脸颊望着窗外雨痕放松喘息",
     "timeOfDay": "night",
     "lighting": "warm fireplace heater glow against rain beating on glass",
-    "camera": "cowboy_shot",
+    "camera": "cozy intimate tabletop framing angled past the steaming ceramic cup toward rain-streaked dark night window glass",
     "mood": "娇羞动情",
-    "promptProse": "Exhausted after a storm patrol, Shirai Kuroko sips hot ginger tea inside a warm safehouse. Damp curls frame her blushing face as the viewer gently holds her cold hands to warm them, prompting her to lean softly against their chest.",
+    "promptProse": "She sits tucked comfortably on a soft floor cushion beside a low wooden table inside a warm hushed apartment during a heavy rainstorm at night. Both hands wrap tightly around a steaming ceramic mug of hot ginger tea to warm her chilled fingertips as gentle vapor curls past her chin. With lowered eyelashes and a faint grateful flush across her cheeks, she turns her gaze peacefully toward the rain-streaked glass windowpane. A small glowing brass table lamp, folded cotton coasters, a wooden tray holding a teapot, and blurred blue streetlamps outside enrich the sanctuary. Rich amber lamplight bathes her hair and warms the room, contrasting tenderly with the cold storm slashing across the dark glass.",
     "promptTokens": [
       "1girl",
       "solo",
-      "damp hair",
-      "loungewear",
-      "holding mug",
-      "tea",
-      "holding hands",
+      "seated on cushion",
+      "holding ceramic mug",
       "warming hands",
-      "rainy night",
-      "window",
-      "blushing",
-      "leaning",
-      "intimate",
-      "cowboy shot",
-      "campfire",
-      "warm lighting",
-      "glowing",
-      "soft lighting",
-      "overcast"
+      "ginger tea",
+      "rising steam",
+      "soft blush",
+      "lowered gaze",
+      "looking at window",
+      "relaxed expression",
+      "night",
+      "rainstorm",
+      "cozy apartment",
+      "low wooden table",
+      "tea tray",
+      "brass table lamp",
+      "rain-streaked window",
+      "wet glass",
+      "distant blue glow",
+      "warm amber light",
+      "cool blue contrast",
+      "soft shadows",
+      "intimate calm",
+      "tabletop angle",
+      "shallow depth of field",
+      "peaceful refuge",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kuroko warming her cold hands with hot tea in a cozy safehouse.",
+    "animaCaption": "Inside a cozy warmly lit apartment during a heavy night rainstorm, she sits relaxed on a floor cushion cupping a steaming mug of ginger tea. Both chilled hands draw warmth from the smooth ceramic cup as delicate white steam drifts gently upward. With softened eyelids and a faint warm blush, she gazes quietly sideways toward the rain-streaked windowpane. A wooden tea tray, a glowing table lamp, and dark storm shadows outside frame the tranquil retreat. Golden amber interior light contrasts intimately against the cool slate-blue rain sliding down the glass.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming ceramic mug of hot ginger tea",
+        "bbox": [
+          0.48,
+          0.44,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "low wooden table with glowing brass lamp",
+        "bbox": [
+          0.34,
+          0.7,
+          0.9,
+          0.96
+        ]
+      },
+      {
+        "caption": "rain-streaked dark night window glass",
+        "bbox": [
+          0.02,
+          0.04,
+          0.58,
+          0.36
+        ]
+      }
+    ]
   }
 }

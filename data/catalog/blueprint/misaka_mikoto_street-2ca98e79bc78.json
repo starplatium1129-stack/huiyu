@@ -1,38 +1,54 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_street",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 392,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "站在售货机旁将一罐呱太椰奶递向画外，另一罐留在出口",
-    "camera": "medium shot, slightly low-angle three-quarter view beside the sunlit vending machine",
+    "action": "懒洋洋地斜靠在蓝色自动贩卖机侧面，单手拎起一罐刚掉出的椰奶饮料，目光望向街边树荫。",
+    "camera": "人行道斜前方低视角取景，前景虚化自行车车把一角，带出鲜活的街头日常感",
     "category": "学园都市",
     "characterId": "misaka_mikoto",
-    "description": "街角自动售货机前，美琴熟练地飞起一记招牌式的回旋侧踢，沉闷的撞击声后两罐印着呱太图案的限量版椰奶稳稳滚落出口。她接住饮料递向你，耳根微红地哼了一声——「看什么看！售货机吞钱是不可抗力！喏，这罐分给你，今天看到的事情绝对不准告诉别人！」",
+    "description": "晴朗明快的街头便利店门前，她惬意斜倚在自动贩卖机侧边，一手轻握冰凉的绿色易拉罐，侧首望向阳光明媚的街道。",
     "id": "misaka_mikoto_street",
-    "lighting": "明亮日光",
-    "location": "学园都市第七学区便利店门口",
-    "mood": "元气日常",
+    "lighting": "午后晴朗日光把便利店玻璃门与贩卖机外壳照得明快通透，树荫在地面摇曳",
+    "location": "阳光明亮、铺着整齐地砖的街头便利店门口",
+    "mood": "爽朗、活力、带着夏日午后清爽感",
     "negativeTokens": [],
     "outfitId": "railgun_windbreaker_casual",
-    "promptProse": "Seen from a lively slightly low three-quarter perspective next to a sunlit street vending machine, Mikoto holds out a Gekota coconut-milk can with a shy blush while a second can waits inside the lower dispenser tray behind her.",
+    "promptProse": "Leaning effortlessly back against the cool metal flank of a bright street vending machine outside a convenience store, she turns her energetic off-camera gaze down the sunlit sidewalk while lifting a chilled beverage can slightly outward with one hand. Nestled behind the clear plastic flap below sit a second freshly dropped can, beside a narrow recycling bin parked flush with the curb. Scattered fallen blossoms, faint pavement scuffs, and a stray store flyer folded into the bin rail add grounded urban realism. Glowing convenience store glass doors filled with snack posters line the left wall, leafy street trees cast swaying shadows from the right, and low crosswalk railings fade softly down the bright afternoon road background. Crisp natural sunlight highlights crisp metallic reflections against cool canopy shade as breeze moves stray leaves in a low diagonal candid shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "leaning against machine",
       "vending machine",
-      "canned drink",
-      "offering",
-      "sunny street",
-      "holding can",
-      "blush",
-      "sunlight",
-      "medium shot",
-      "three-quarter view",
-      "slightly low angle"
+      "convenience store",
+      "photo background",
+      "looking away",
+      "off-camera gaze",
+      "chilled drink can",
+      "recycling bin",
+      "sidewalk",
+      "storefront glass",
+      "posters",
+      "street trees",
+      "crosswalk rails",
+      "fallen blossoms",
+      "pavement scuffs",
+      "folded flyer",
+      "bright daylight",
+      "tree shadows",
+      "metallic reflections",
+      "breezy street",
+      "energetic mood",
+      "urban slice of life",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic clarity",
+      "refreshing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "convenience_store",
       "vending_machine",
@@ -46,7 +62,42 @@
       "low_angle"
     ],
     "timeOfDay": "白天",
-    "title": "御坂美琴 · 街头便利店",
-    "animaCaption": "Captured from a crisp slightly low three-quarter angle beside a sunny Academy City vending machine, Mikoto extends a cold coconut-milk can toward the viewer with a faint embarrassed blush. A second can rests inside the dispenser slot behind her in bright daylight."
+    "title": "御坂美琴 · 街头便利店门前的午后汽水",
+    "animaCaption": "Leaning casually against the side of a street vending machine, she looks off-camera along a bright sidewalk while holding a chilled beverage can. A second can rests inside the dispenser flap beside a slim recycling bin. Fallen blossoms, scuffs, and a folded flyer lend vivid urban texture. Storefront glass lined with posters stands left, leafy street trees shade the right, and crosswalk rails recede down the road behind. Bright afternoon sun contrasts cool tree shade in a low diagonal candid view.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a bright street vending machine with drink dispenser flap",
+        "bbox": [
+          0.06,
+          0.02,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "glass convenience store doors covered with colorful posters",
+        "bbox": [
+          0.1,
+          0.7,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "a slim metal recycling bin beside the curb",
+        "bbox": [
+          0.58,
+          0.24,
+          0.92,
+          0.38
+        ]
+      }
+    ]
   }
 }

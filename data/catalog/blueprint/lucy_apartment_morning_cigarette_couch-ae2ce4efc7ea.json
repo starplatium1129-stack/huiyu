@@ -1,39 +1,57 @@
 {
   "kind": "blueprint",
   "id": "lucy_apartment_morning_cigarette_couch",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1098,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "赤足抱膝蜷坐在旧皮沙发上抽烟，神情清冷疏离，烟圈在晨光中升腾",
-    "camera": "medium shot, eye-level, intimate atmospheric realism",
+    "action": "屈膝蜷缩在深色旧皮沙发一角，手指夹着微燃香烟搭在膝侧，偏头凝视百叶窗外的城市天际",
+    "camera": "偏低侧向宽幅构图，突出都市清晨的孤独疏离感",
     "category": "日常清冷",
     "characterId": "lucy_cyberpunk",
     "coverageTags": [
       "daily"
     ],
-    "description": "杂乱而充满科技感的高层小公寓内，清晨惨淡的阳光透过带有雨痕的百叶窗在地板上划出道道光栅。露西身穿宽松的无袖背心和工装慢跑裤，赤足抱膝蜷缩在皮质沙发一角。烟灰缸里落着几根烟蒂，她微眯起眼睛凝视着升腾的淡蓝烟圈，整个人散发着猫一般的警惕与片刻安宁。",
+    "description": "清晨高层公寓的昏暗客厅内，她抱膝蜷坐在旧皮沙发角落，侧望百叶窗缝隙间透入的细长晨光。",
     "id": "lucy_apartment_morning_cigarette_couch",
-    "lighting": "百叶窗投射出的清冷水平光栅与屋内全息投影的幽蓝微光",
-    "location": "高层公寓客厅百叶窗边皮沙发",
-    "mood": "疏离静谧",
+    "lighting": "清冷清晨日光穿过水平百叶窗，在墙面与沙发靠背投下锐利条纹光影",
+    "location": "高层公寓客厅百叶窗边旧皮沙发",
+    "mood": "清冷疏离、静谧克制",
     "negativeTokens": [],
     "outfitId": "apartment_streetwear_barefoot",
-    "promptProse": "Lucy hugs her knees with one arm and holds a cigarette in the other hand on the leather sofa. Cool blind-cast light crosses her feet and the smoke.",
+    "promptProse": "She curls sideways with knees drawn up in the corner of a worn leather sofa, lightly holding a slender glowing cigarette near her resting hand while gazing off-camera through horizontal window blinds. The cracked leather cushion, a heavy glass ashtray, and a low metal coffee table anchor the foreground. Small clutter includes a half-empty glass of water, a stray lighter on the tabletop, and a folded newspaper corner left beside the remote. To the left rise wide floor-to-ceiling blinds silhouetting distant high-rise towers, to the right stretches a stark concrete wall, and behind her sits a minimalist kitchen counter in deep shadow. Crisp morning shafts slice through cool slate interior gloom as thin gray smoke curls lazily upward, captured from a candid low wide side angle.",
     "promptTokens": [
-      "hugging knees",
-      "cigarette",
-      "sofa",
-      "morning",
-      "holding cigarette",
-      "barefoot",
-      "smoke",
-      "window blinds",
-      "striped light",
-      "medium shot"
+      "curling on sofa",
+      "knees drawn up",
+      "off-camera gaze",
+      "looking through blinds",
+      "high-rise apartment",
+      "worn leather couch",
+      "horizontal window blinds",
+      "morning light stripes",
+      "glass ashtray",
+      "thin curling smoke",
+      "metal coffee table",
+      "water glass",
+      "stray lighter",
+      "folded newspaper",
+      "concrete wall",
+      "shadowed kitchen",
+      "city skyline outside",
+      "cool slate palette",
+      "high contrast lighting",
+      "quiet morning",
+      "solitary mood",
+      "cyberpunk slice of life",
+      "low side angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "dusty air",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "apartment",
       "couch",
@@ -46,7 +64,42 @@
       "sunlight_rays"
     ],
     "timeOfDay": "清晨",
-    "title": "露西 · 安全屋清晨的抱膝浅思",
-    "animaCaption": "One arm hugs her knees while her other hand holds the cigarette above the sofa."
+    "title": "露西 · 安全屋清晨的百叶窗光影",
+    "animaCaption": "She curls up on a worn leather sofa beside window blinds, holding a slender glowing cigarette while gazing off-camera toward the city skyline. Cracked leather cushions, a glass ashtray, and a low metal table anchor the foreground. A half-empty water glass, stray lighter, and folded newspaper edge clutter the table. Tall horizontal blinds rise left, a stark concrete wall sits right, and a shadowed kitchen fades behind. Crisp morning light slices through slate gloom as smoke rises, shot from a low wide side angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall horizontal window blinds with morning light",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "glass ashtray and water glass on metal table",
+        "bbox": [
+          0.64,
+          0.56,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "stark concrete wall behind couch",
+        "bbox": [
+          0.08,
+          0.68,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

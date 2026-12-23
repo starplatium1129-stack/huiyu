@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "frieren_graveyard",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 108,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "frieren_graveyard",
-    "title": "芙莉莲 · 墓地回忆",
+    "title": "芙莉莲 · 晨雾墓园的静默追思",
     "category": "奇幻",
     "characterId": "frieren",
-    "description": "白色野花盛开的静谧墓园里，古旧的石十字架在清晨薄雾中静默伫立。芙莉莲在勇者的墓碑前驻足，指尖轻轻抚过冰冷的石面，绿色眼眸里流露追思。她想起旅途中新找到的魔法，也想起尚未说完的话。",
-    "location": "勇者之墓",
-    "action": "站在勇者墓碑前，以指尖轻触石面，安静追思",
+    "description": "清晨薄雾漫过青草坡地，她单膝跪在布满青苔的石碑旁，指尖轻触冰凉石面，低垂眼帘安静追忆。",
+    "location": "晨雾缭绕的宁静山坡墓园与旧石碑前",
+    "action": "屈膝跪坐在青苔石碑前的草地上，伸出指尖轻轻抚过刻着微浅纹路的石面，神情柔和而悠远。",
     "timeOfDay": "清晨",
-    "lighting": "柔和天光",
-    "camera": "three-quarter side view, medium shot, softly blurred wildflower foreground, depth of field",
-    "mood": "温柔感伤",
+    "lighting": "清冷的黎明第一缕微光穿透薄雾，在露水打湿的野花与灰色石面上折射出淡淡银辉。",
+    "camera": "低机位斜侧远景感抓拍，前景草叶轻虚，留出宽广雾气与天际空间。",
+    "mood": "悠远、怀念、清冷、静谧晨曦",
     "sceneTags": [
       "cemetery",
       "stone_memorial",
@@ -33,31 +33,78 @@
       "depth_of_field",
       "blurred_foreground"
     ],
-    "promptProse": "Framed from a quiet three-quarter side angle past softly blurred white wildflowers in the foreground, she rests her fingertips on Himmel's memorial while holding her cloak edge. Soft morning light reaches the weathered stone through mist.",
+    "promptProse": "She kneels quietly on the dewy grass beside a weathered stone monument, resting her fingertips gently against the mossy carved surface while keeping her gaze lowered in silent remembrance. A small cluster of pale blue wildflowers, a worn brass lantern, and scattered fallen petals lie along the stone base in the foreground. Subtle ground details include damp clover leaves, tiny pebbles nestled in moss, and beads of morning dew clinging to grass blades. On the left slope older leaning markers fade into mist, on the right gnarled oak branches arch overhead, and rolling hills dissolve beneath a pale dawn sky in the background. Cool silver morning light breaks gently through drifting fog while wind stirs the wildflowers, captured from a candid low side angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "gravestone",
-      "wildflowers",
-      "cemetery",
-      "morning mist",
-      "medium shot",
-      "hand on gravestone",
-      "holding cloak",
-      "morning light",
-      "from side",
-      "three-quarter view",
-      "depth of field",
-      "blurred foreground"
+      "kneeling on grass",
+      "touching stone monument",
+      "off-camera gaze",
+      "lowered eyes",
+      "misty graveyard",
+      "weathered stone grave",
+      "mossy surface",
+      "blue wildflowers",
+      "brass lantern",
+      "fallen petals",
+      "morning dew",
+      "damp clover",
+      "gnarled oak branches",
+      "rolling hills",
+      "drifting morning fog",
+      "pale dawn sky",
+      "cool silver lighting",
+      "soft atmospheric haze",
+      "quiet wind motion",
+      "melancholic serenity",
+      "timeless fantasy mood",
+      "candid low angle",
+      "wide horizontal framing",
+      "foreground grass bokeh",
+      "muted pastel tones",
+      "gentle remembrance"
     ],
     "negativeTokens": [
       "bouquet"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "travel_clothes",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Framed from a quiet three-quarter side angle past soft foreground wildflowers, one hand rests on Himmel's memorial while the other holds her cloak."
+    "animaCaption": "She kneels quietly on dewy grass beside a weathered stone monument, fingertips resting on the mossy carved surface with lowered eyes. Pale blue wildflowers, a worn brass lantern, and fallen petals sit near the stone base. Damp clover, small mossy pebbles, and bright morning dew dot the grass. Older stones fade into left mist, gnarled oak branches arch from the right, and soft hills vanish behind. Cool silver dawn light pierces drifting fog in a candid low angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.42,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered mossy stone monument with carved surface on the left",
+        "bbox": [
+          0.16,
+          0.14,
+          0.86,
+          0.46
+        ]
+      },
+      {
+        "caption": "pale blue wildflowers and worn brass lantern resting on the grass",
+        "bbox": [
+          0.68,
+          0.24,
+          0.94,
+          0.56
+        ]
+      },
+      {
+        "caption": "gnarled oak branch arching across the upper right mist",
+        "bbox": [
+          0.06,
+          0.68,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

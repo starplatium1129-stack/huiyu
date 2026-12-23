@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_komine_sachi_gray_shark_laundry_fold",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19039,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_komine_sachi_gray_shark_laundry_fold",
     "characterId": "komine_sachi",
     "outfitId": "gray_shark_loungewear",
-    "title": "小岭幸 · 宿舍晴窗边的折衣收纳",
+    "title": "小岭幸 · 宿舍晴窗边的织物折叠",
     "description": "周末午后的美浜宿舍洒满暖阳，小岭幸换上松软的灰鲨拉链居家服，跪坐在铺着薄垫的地板上，把刚从阳台收进来的白毛巾叠得棱角分明。她听见夸赞后郑重地点点头，双颊透出认真的愉悦，活像一只收到奖励的乖巧小鲨鱼。",
-    "location": "铺着阳光的周末宿舍木地板与藤编洗衣篮旁",
-    "action": "跪坐地板认真折叠晒干的毛巾，抬头等待夸奖",
+    "location": "阳光铺满的周末宿舍木地板与藤编篮旁",
+    "action": "端正跪坐在暖阳洒落的木地板上，认真折叠晒干的洁白棉织方巾，目光微仰望向身前藤篮",
     "timeOfDay": "晴朗午后",
     "lighting": "窗边通透温暖的日光与淡淡织物柔影",
-    "camera": "微俯中景，洗衣篮与整齐毛巾堆自然入画",
+    "camera": "bright sunny floor-level framing focusing on the woven laundry basket, neat white linens, and warm floorboards",
     "mood": "乖巧、认真、软萌居家",
     "category": "居家日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dorm_room",
       "folding_laundry",
@@ -33,24 +33,75 @@
       "afternoon"
     ],
     "promptTokens": [
-      "sunny dorm room",
-      "kneeling on floor mat",
-      "folding white towels",
-      "wicker laundry basket",
-      "earnest happy smile",
-      "warm afternoon sunlight",
-      "window light",
-      "slightly from above",
-      "medium shot",
-      "indoors"
+      "photo background",
+      "sunny dormitory wooden floor",
+      "kneeling by wicker basket",
+      "folding white cotton linens",
+      "neat tidy folded stack",
+      "polished warm floorboards",
+      "sheer billowing curtains",
+      "bright weekend sunlight",
+      "earnest calm expression",
+      "sideways gentle gaze",
+      "woven wicker basket",
+      "fresh sun-dried fabric",
+      "floating sunlit dust motes",
+      "shallow depth of field",
+      "realistic home dorm",
+      "clean crisp daylight",
+      "soft ivory and cedar",
+      "diligent poised posture",
+      "floor-level cozy framing",
+      "airy breezy window",
+      "wholesome domestic calm",
+      "fine cotton fiber detail",
+      "warm peaceful shadows",
+      "simple tidy interior",
+      "serene weekend chore",
+      "bright clear harmony"
     ],
-    "promptProse": "Kneeling on a woven mat in her sunlit dormitory room beside a wicker basket of fresh laundry, Sachi Komine folds warm white towels into crisp, symmetrical squares. Wearing her soft grey fleece shark hoodie and shorts, she looks up with earnest pride at a word of praise.",
-    "animaCaption": "Kneeling in the sunlit dorm room beside a laundry basket, she folds white towels with earnest pride.",
+    "promptProse": "Crisp golden weekend sunlight streams across polished timber floorboards inside a tidy bright dormitory room. Kneeling neatly beside a large woven wicker basket heaped with fresh sun-dried white cotton linens, she folds a fluffy square piece with practiced precision along crisp straight creases. Neat tidy stacks already sit aligned on the warm wood beside her knees as her earnest, calm gaze lifts faintly sideways toward a stray sunlit dust mote near the sill. Sheer breezy curtains billow softly behind, wrapping the humble domestic chore in wholesome peaceful clarity. Clean cotton warmth and luminous daylight lend wholesome clarity to the quiet weekend routine.",
+    "animaCaption": "She kneels diligently on sunlit wooden floorboards beside a woven wicker basket full of freshly dried white cotton linens. With both hands carefully smoothing neat folds, she adds each crisp square to a tidy stack resting beside her. Bright afternoon light pours past airy window curtains, illuminating soft fabric fibers and warm polished wood grain. Her earnest quiet gaze lifts slightly sideways with innocent calm rather than looking outward. Fresh ivory hues and bright natural sunlight bring gentle harmony to the dorm room.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven wicker basket",
+        "bbox": [
+          0.42,
+          0.62,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "neat linen stack",
+        "bbox": [
+          0.56,
+          0.14,
+          0.84,
+          0.36
+        ]
+      },
+      {
+        "caption": "sunlit wooden floor",
+        "bbox": [
+          0.72,
+          0.08,
+          0.96,
+          0.94
+        ]
+      }
     ]
   }
 }

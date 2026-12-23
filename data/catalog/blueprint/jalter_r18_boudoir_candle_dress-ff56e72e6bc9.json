@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "jalter_r18_boudoir_candle_dress",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 184,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "jalter_r18_boudoir_candle_dress",
-    "title": "贞德[Alter] · 闺阁烛光",
+    "title": "贞德[Alter] · 闺阁烛光沉思",
     "category": "私密写真",
     "characterId": "jeanne_alter",
     "outfitId": "evening_black_dress",
     "adult": true,
-    "description": "黑贞独坐在奢华卧室床沿，黑色晚礼服两侧吊带滑落，紧绷胸衣被她向下拉到乳下。她一手撑住天鹅绒床褥，另一手沿高叉裙摆探向腿间，黑色蕾丝与吊带袜在大腿留下勒痕。烛火映亮银发与金色眼睛，她倔强地偏开脸，却藏不住湿润眼角和咬紧的唇。",
-    "location": "私密闺阁",
-    "action": "独坐床沿将黑色胸衣拉至乳下，一手撑床、一手沿高叉裙摆探向腿间，烛光下倔强含泪",
+    "description": "幽暗静谧的木质内室里，她独坐床沿微俯身子，单手撑住床面，目光凝望矮桌上摇曳的蜡烛火苗与微融烛泪。",
+    "location": "烛光摇曳的古典私密木质卧室",
+    "action": "独坐床沿一手撑床一手轻触烛台边缘，低眸静望摇曳的温暖烛火",
     "timeOfDay": "night",
-    "lighting": "candlelight",
-    "camera": "medium_shot",
-    "mood": "柔媚诱人",
+    "lighting": "昏暗室内以暖橙烛火为主光源，墙面与床幔投下深邃暗影",
+    "camera": "微低斜侧角抓拍，前景烛光形成柔和暖色散景",
+    "mood": "静谧深沉、倔强孤寂",
     "sceneTags": [
       "boudoir",
       "candlelight",
@@ -29,32 +29,82 @@
       "night",
       "warm_glow"
     ],
-    "promptProse": "Jeanne Alter sits on the canopy bed with her gown below her chest, bracing one hand on the mattress while the other touches herself beneath its slit. She looks aside with a stubborn blush.",
+    "promptProse": "Sitting quietly on the edge of the softly rumpled bed, she braces one hand beside her on the mattress while gazing down at the trembling flame of a tall brass candle. A small carved side table holds the brass candlestick, a shallow wax dish flecked with cooled drips, and a dark glass bottle catching amber highlights. Nearby clutter includes a brass matchbox, two burnt wooden matches, and an overturned porcelain teacup resting beside a folded letter. On the left, heavy draped bed curtains retreat into deep indigo shadow, while to the right an arched wooden cabinet and dark wall mirror reflect distant flickering embers. Stark warm candlelight contrasts with velvet darkness as fine wisps of smoke rise upward in a candid low-angle frame.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "black dress",
-      "bare breasts",
-      "garter straps",
-      "sitting",
-      "canopy bed",
-      "hand between legs",
-      "blush",
-      "candlelight",
-      "stockings",
-      "hand on bed",
-      "looking aside",
-      "night",
-      "medium shot"
+      "dim classical bedroom",
+      "seated on bed edge",
+      "off-camera gaze",
+      "watching candle flame",
+      "hand bracing mattress",
+      "brass candlestick",
+      "melting wax drips",
+      "carved side table",
+      "dark glass bottle",
+      "brass matchbox",
+      "burnt wooden matches",
+      "porcelain teacup",
+      "folded letter",
+      "rumpled bedding",
+      "heavy draped curtains",
+      "arched wooden cabinet",
+      "dark wall mirror",
+      "flickering embers",
+      "rising smoke wisp",
+      "warm orange candlelight",
+      "deep chiaroscuro shadows",
+      "amber highlights",
+      "candlelit bokeh",
+      "candid low angle",
+      "shallow depth of field",
+      "moody intimate atmosphere",
+      "quiet solitude",
+      "defiant calm",
+      "indoor night scene",
+      "rich dark tones"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "nsfwProse": "",
     "nsfwTokens": [],
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
     "adultArtistHint": "@rella",
     "sampleRating": "R15",
-    "animaCaption": "One hand braces on the mattress while her lowered gown rests beneath her chest."
+    "animaCaption": "She sits on the edge of the rumpled bed, bracing one hand on the mattress while watching the flickering flame of a nearby brass candlestick. The carved wooden side table supports the candleholder, a wax-flecked dish, and a dark glass bottle. A matchbox, burnt matches, and an unused porcelain teacup scatter quietly beside a folded note. Heavy curtains darken the left side while an arched wooden cabinet and dim mirror reflect warm sparks on the right background. Warm orange candlelight cuts across deep shadows as thin smoke drifts upward from a candid low angled camera.",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brass candlestick with trembling flame on a carved wooden side table",
+        "bbox": [
+          0.42,
+          0.62,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "dark glass bottle, brass matchbox, and porcelain teacup beside folded note",
+        "bbox": [
+          0.58,
+          0.76,
+          0.82,
+          0.95
+        ]
+      },
+      {
+        "caption": "heavy draped bed curtains fading into deep indigo bedroom shadows",
+        "bbox": [
+          0.05,
+          0.03,
+          0.88,
+          0.23
+        ]
+      }
+    ]
   }
 }

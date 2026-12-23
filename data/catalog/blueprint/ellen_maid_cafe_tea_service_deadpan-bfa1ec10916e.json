@@ -1,43 +1,60 @@
 {
   "kind": "blueprint",
   "id": "ellen_maid_cafe_tea_service_deadpan",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1057,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "单手端托盘奉茶，面无表情俯视客人，女仆围裙与鲨鱼尾相得益彰",
-    "camera": "medium shot, slightly low angle from the guest's seat",
+    "action": "略微倾身倚靠在铺着白桌布的圆茶桌边沿，单手稳稳扶住黄铜茶盘边缘，低眼淡然地审视着刚倒好的红茶与小方糖。",
+    "camera": "略偏侧的斜角近景，前景瓷茶壶与甜点架自然形成典雅层次。",
     "category": "工作日常",
     "characterId": "ellen_joe",
     "coverageTags": [
       "cafe"
     ],
-    "description": "高档欧式红木装潢的执事咖啡厅内，艾莲身穿精致女仆装，单手端着银质托盘走来。红茶杯升腾着热气，她脸上带着标准“被迫营业”的无口厌世表情，红宝石般的双眸居高临下地俯视——「您的伯爵红茶，主人。趁热喝，凉了我可不负责换新的。」",
+    "description": "欧式典雅咖啡厅的静谧包间里，她微微倚在茶桌边缘单手稳托茶盘，神情淡然地垂目确认杯沿与热茶水位。",
     "id": "ellen_maid_cafe_tea_service_deadpan",
-    "lighting": "典雅水晶吊灯与壁炉火焰晕染的暖金室内光",
-    "location": "欧式典雅执事咖啡厅包间",
-    "mood": "反差傲娇",
+    "lighting": "午后柔和窗光与复古吊灯暖光交叠，瓷器与黄铜托盘泛着精致高光。",
+    "location": "欧式典雅咖啡厅的静谧午后包间",
+    "mood": "慵懒、微厌世的反差可爱，充满午后红茶与奶油的细腻气息。",
     "negativeTokens": [
       "weapon"
     ],
     "outfitId": "maid_uniform",
-    "promptProse": "She approaches the seated viewer with Earl Grey balanced on a silver tray in one hand, her gaze professionally deadpan. Chandelier light catches the steam as fireplace glow warms the cafe interior.",
+    "promptProse": "She leans against the edge of a round cafe table draped in crisp white linen inside a quiet European-style parlor, balancing a polished brass serving tray firmly with one hand while looking down deadpan at a steaming porcelain teacup. Arranged on the table are a tiered platter holding dainty scones, a gilded teapot with rising vapor, and a sugar bowl with silver tongs. cafe clutter grounds the sunlit room, including two biscuit crumbs on a saucer, a folded printed menu card, a glass bud vase holding a cream rose, and sunlight dust drifting near the glass. Left, tall arched windows filter afternoon daylight through sheer drapes, right, dark wainscoting displays framed botanical prints, and behind, tufted booth seating recedes into calm shadow. Warm chandelier highlights balance window tones as steam curls upward, in a candid angled perspective.",
     "promptTokens": [
-      "tray",
-      "teacup",
-      "steam",
-      "expressionless",
-      "cafe",
-      "medium shot",
-      "from below",
-      "holding tray",
-      "one hand",
-      "chandelier",
-      "fireplace",
-      "warm lighting"
+      "european cafe",
+      "afternoon",
+      "photo background",
+      "private parlor",
+      "leaning on table",
+      "off-camera gaze",
+      "deadpan expression",
+      "brass serving tray",
+      "porcelain teacup",
+      "steam rising",
+      "tiered scone platter",
+      "gilded teapot",
+      "sugar bowl",
+      "rose bud vase",
+      "printed menu",
+      "white linen table",
+      "arched windows",
+      "sheer drapes",
+      "wainscoting",
+      "botanical prints",
+      "tufted booth",
+      "warm chandelier light",
+      "cool window glow",
+      "dust motes",
+      "candid angled framing",
+      "foreground depth",
+      "refined atmosphere",
+      "natural clutter",
+      "cozy contrast"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cafe",
       "tea_service",
@@ -51,7 +68,42 @@
       "service"
     ],
     "timeOfDay": "下午",
-    "title": "艾莲·乔 · 营业微死感的端茶执事",
-    "animaCaption": "She carries Earl Grey toward the seated viewer on a one-handed silver tray."
+    "title": "艾莲 · 午后茶室的冷淡奉茶",
+    "animaCaption": "She leans against a white-draped cafe table in a quiet European parlor, steadying a brass serving tray while gazing deadpan down at a steaming teacup. A tiered scone platter, gilded teapot, and tiny sugar bowl fill the center. Biscuit crumbs, a printed menu, and a rose bud vase add cozy detail. Tall arched windows brighten the left, botanical prints line wainscoting on the right, and tufted booths soften behind her. Warm chandelier light meets cool window tones in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished brass serving tray with steaming porcelain teacup",
+        "bbox": [
+          0.54,
+          0.44,
+          0.72,
+          0.66
+        ]
+      },
+      {
+        "caption": "tiered platter of dainty scones and gilded teapot on linen",
+        "bbox": [
+          0.62,
+          0.68,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall arched cafe window filtering soft afternoon light",
+        "bbox": [
+          0.09,
+          0.04,
+          0.6,
+          0.26
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mikan_school_pool_sukumizu_stretches",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1925,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mikan_school_pool_sukumizu_stretches",
     "characterId": "yuuki_mikan",
-    "title": "结城美柑 · 校园泳池边死库水热身拉伸",
+    "title": "结城美柑 · 校园泳池边热身拉伸",
     "description": "初夏明媚的体育课泳池畔，美柑身着彩南中学深蓝连体死库水泳衣。她双手向上伸展交叠做着入水前的侧腰拉伸，白皙匀称的少女身姿在阳光下展露无遗，胸前胸牌随动作微晃，转头冲你露出阳光灿烂的活力笑容。",
     "category": "相伴日常",
-    "location": "彩南中学户外标准游泳池畔",
-    "action": "双手举过头顶做热身拉伸，侧头阳光微笑",
+    "location": "彩南中学户外标准游泳池畔浅蓝瓷砖地",
+    "action": "屈膝坐在户外泳池畔铺着浅蓝防滑砖的池边，双手高高举起交握伸展做热身拉伸，侧过头迎着晨光露齿灿烂微笑",
     "mood": "青春元气",
     "lighting": "清澈泳池波光粼粼的明媚日光反射",
     "timeOfDay": "上午",
-    "camera": "cowboy shot, eye level",
+    "camera": "fresh bright morning poolside framing along sparkling lane ropes and sunlit water",
     "outfitId": "school_swimsuit_sukumizu",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "school_pool",
       "school_swimsuit",
@@ -31,25 +31,74 @@
       "sparkling_water"
     ],
     "promptTokens": [
-      "poolside",
-      "school swimsuit sukumizu",
-      "navy one-piece swimsuit",
-      "white name tag",
-      "arms raised overhead",
-      "stretching pose",
-      "arching waist",
-      "brown hair pony tail",
-      "energetic smile",
-      "slender athletic figure",
-      "cowboy shot",
-      "sparkling pool water",
-      "bright morning sunlight"
+      "outdoor school pool",
+      "tiled pool coping",
+      "seated by pool",
+      "overhead arm stretch",
+      "morning sunlight",
+      "turquoise pool water",
+      "floating lane ropes",
+      "white starting blocks",
+      "radiant wholesome smile",
+      "sideways gaze",
+      "chain-link fence",
+      "campus green treetops",
+      "bright azure sky",
+      "thin white clouds",
+      "sparkling ripples",
+      "concrete deck tiles",
+      "refreshing summer air",
+      "carefree vitality",
+      "clean bright palette",
+      "sunlight caustics",
+      "empty morning grounds",
+      "natural highlights",
+      "crisp architectural lines",
+      "youthful warmth",
+      "soft sky reflections",
+      "wide poolside framing",
+      "photo background"
     ],
-    "promptProse": "Stretching her arms high above her head beside the school pool, her navy one-piece swimsuit shows a lean, athletic frame. Rippling turquoise water reflects morning light across her bright, confident smile.",
-    "animaCaption": "She stretches her arms overhead beside the school pool, smiling brightly in the morning sun.",
+    "promptProse": "She sits cheerfully on the cool tiled coping along an outdoor school swimming pool glittering crisply under clean morning sunlight. Both arms reach high overhead with fingers interlaced in an effortless warm-up stretch, lengthening gracefully beneath bright pale azure sky and drifting thin white clouds. Her head tilts softly sideways with a radiant wholesome smile directed brightly across glittering lane ropes and rhythmic sunlit turquoise ripples. White painted steel starting blocks, tall chain-link safety fencing, and lush green hillside foliage frame the peaceful empty athletic grounds before morning practice. Refreshing daylight highlights crisp pool reflections, bright tile textures, and energetic carefree youth.",
+    "animaCaption": "During crisp morning sunshine at an outdoor school swimming pool, she sits happily along smooth pale coping tiles beside shimmering turquoise water. Extending both arms high upward with clasped hands in a refreshing stretch, she smiles warmly sideways toward bright shimmering lane lines. Crisp sunlight dances across gentle surface ripples, concrete deck tiles, and clean white starting blocks lining the far end. Chain-link fence panels and lush green campus treetops glow softly beneath airy blue morning skies. Bright horizontal framing captures healthy vitality, sparkling clarity, and gentle summer calm.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.31,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "shimmering turquoise school pool with floating lane ropes",
+        "bbox": [
+          0.46,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "white painted starting blocks along far poolside deck",
+        "bbox": [
+          0.34,
+          0.68,
+          0.56,
+          0.93
+        ]
+      },
+      {
+        "caption": "tall chain-link safety fence and lush green treetops",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.96
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_program_notes",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2982,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "fiammetta_arknights_program_notes",
     "characterId": "fiammetta_arknights",
@@ -12,11 +12,11 @@
     "title": "菲亚梅塔 · 节目单背面",
     "category": "泰拉日常",
     "description": "节目单背面被熟人画了个小人。菲亚梅塔盯着它看了一会儿，把纸折好放进包里。",
-    "location": "剧场门厅",
-    "action": "查看手里的节目单",
+    "location": "晚间剧场门厅长椅",
+    "action": "坐在剧场门厅皮质长椅上低头翻看手里印满剧照的节目单背面，目光专注而神色松弛",
     "timeOfDay": "夜晚",
     "lighting": "门厅暖光",
-    "camera": "中景，节目单与台阶同框",
+    "camera": "refined three-quarter framing beside the velvet-curtained theater column, warm chandelier glow reflecting off polished marble",
     "mood": "轻松",
     "sceneTags": [
       "standing",
@@ -25,26 +25,79 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Standing in the ornate, high-ceilinged foyer of a historic theater, Fiammetta holds a folded program in both hands, glancing down at it as she takes a quiet moment before the show. Soft, elegant ambient lighting reflects off the polished marble floors, gilded ceiling moldings, and large art deco posters on the walls, creating a refined, serene atmosphere.",
-    "animaCaption": "Standing beneath the high gilded ceiling of a theater foyer, she holds a folded program in both hands and glances down at the back cover. Soft warm hall light reflects off the polished marble floor around her.",
+    "promptProse": "Warm brass chandeliers illuminate a grand stone-columned theater foyer humming softly before the evening curtain rises. Seated comfortably on a tufted leather bench tucked beside a carved marble pillar, she holds an open glossy program booklet flat across both hands, flipping cleanly toward the detailed performer notes printed on the back cover. Her attentive gaze remains lowered quietly across the neatly set typography, softened by relaxed, unhurried poise. Velvet barrier ropes, framed brass poster cases, and warm amber reflections shimmer evenly along the veined marble floor. Tall arched foyer doors reveal soft cobalt dusk outside, separating quiet expectation inside from the brisk evening street.",
+    "animaCaption": "She sits neatly on a cushioned leather foyer bench beside a tall carved marble column before an evening performance. Holding a sleek printed program booklet steadily between both hands, she reads quietly through the notes on the reverse page. Her composed eyes stay focused downward on the crisp text with relaxed, subtle interest. Warm golden chandelier light glints smoothly off brass railings, framed playbills, and glossy checkerboard marble tiles nearby. Soft dusk light glimmers through arched glass entrance doors behind her, framing quiet theatrical anticipation.",
     "promptTokens": [
       "theater foyer",
-      "holding program",
-      "high ceiling",
+      "evening performance",
+      "marble pillar",
+      "tufted leather bench",
+      "seated comfortably",
+      "printed program booklet",
+      "reading back cover",
+      "downward gaze",
+      "composed relaxed expression",
+      "brass chandeliers",
+      "warm golden glow",
+      "velvet barrier rope",
+      "framed poster cases",
       "polished marble floor",
-      "gilded ceiling moldings",
-      "art deco posters",
-      "soft elegant ambient light",
-      "serene quiet moment",
-      "medium shot"
+      "arched entrance doors",
+      "cobalt dusk outside",
+      "three-quarter framing",
+      "classical interior",
+      "shallow depth of field",
+      "tactile paper",
+      "quiet anticipation",
+      "refined atmosphere",
+      "fantasy city theater",
+      "anime illustration",
+      "crisp linework",
+      "rich warm palette",
+      "elegant mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "program booklet",
+        "bbox": [
+          0.48,
+          0.4,
+          0.66,
+          0.62
+        ]
+      },
+      {
+        "caption": "tufted leather bench",
+        "bbox": [
+          0.58,
+          0.12,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "framed poster case",
+        "bbox": [
+          0.14,
+          0.72,
+          0.58,
+          0.92
+        ]
+      }
+    ]
   }
 }

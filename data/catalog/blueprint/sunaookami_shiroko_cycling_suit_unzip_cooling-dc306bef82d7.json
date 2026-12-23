@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_cycling_suit_unzip_cooling",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2676,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sunaookami_shiroko_cycling_suit_unzip_cooling",
     "characterId": "sunaookami_shiroko",
@@ -12,32 +12,44 @@
     "title": "砂狼白子 · 沿海公路的长途骑行微汗",
     "category": "运动高光",
     "description": "长途公路骑行结束后的海滨防波堤上，海浪拍打着礁石。白子单腿跨在公路自行车大梁上，拉开紧身骑行服的前胸拉链，露出吸汗背心与微热起伏的锁骨。汗水顺着脸颊滑落到修长颈项，狼耳随海风轻微颤动。她拿起水壶喝了一大口清水，转过头来擦了擦嘴角，向你递出明澈坚定的信任目光。",
-    "action": "她拿起水壶喝了一大口清水，转过头来擦了擦嘴角，向你递出明澈坚定的信任目光",
-    "recommendedSize": "832x1216",
-    "location": "concrete coastal seawall overlooking azure ocean under sunny sky",
+    "action": "斜坐在矮水泥护栏上握着运动水壶轻抿清水，拭去嘴角水珠后偏望海平线，眼神明澈沉静",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒满的蔚蓝海滨混凝土防波堤旁",
     "timeOfDay": "afternoon",
     "lighting": "crisp bright coastal sunlight glinting off ocean waves and bicycle frame",
-    "camera": "slightly low three-quarter side angle beside seawall road bike, sparkling sea wind behind, cowboy shot",
+    "camera": "Wide low-angle coastal composition placing her on the seawall in the left third with the sunlit ocean stretching right.",
     "mood": "清爽活力",
-    "promptProse": "Photographed from a crisp, slightly low three-quarter side angle beside her road bicycle along the sunlit coastal seawall, Shiroko lowers her jersey zipper to cool down after a long ride, sweat gleaming at her collarbones as sea wind sweeps past.",
+    "promptProse": "She perches casually atop a weathered concrete seawall along a quiet coastal road, leaning slightly forward as she lowers a frosted sports water bottle from her lips. With her free hand she brushes a stray drop of water from the corner of her mouth while gazing calmly across the sparkling azure horizon. Bright afternoon sunlight illuminates the sea breeze through her hair and glints off the fine mist hanging above the breaking waves. A parked road bicycle rests diagonally against the seawall beside her, its frame catching crisp metallic highlights. White cumulus clouds drift high above the endless blue water, filling the frame with airy athletic clarity.",
     "promptTokens": [
       "1girl",
       "solo",
-      "cycling jersey unzipped",
-      "bare collarbones",
-      "light perspiration",
-      "resting by road bicycle",
-      "coastal seawall",
-      "ocean wind",
-      "bright sunlight",
-      "confident refreshing gaze",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "perched",
+      "concrete seawall",
+      "holding water bottle",
+      "drinking break",
+      "looking at ocean",
+      "side gaze",
+      "coastal road",
+      "azure sea",
+      "sparkling waves",
+      "road bicycle",
+      "afternoon sunlight",
+      "sea breeze",
+      "blue sky",
+      "cumulus clouds",
+      "guardrail",
+      "asphalt",
+      "sweat sheen",
+      "outdoor",
+      "bright lighting",
+      "wide framing",
+      "crisp shadows",
+      "refreshing mood",
+      "horizon",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Photographed from a crisp slightly low three-quarter side angle beside her road bike on the seawall, Shiroko unzips her cycling jersey with glistening sweat in the ocean wind.",
+    "animaCaption": "On a sunny afternoon along a concrete coastal seawall, she sits relaxed on the low barrier holding a clear sports bottle after a long ride. She gently wipes her mouth with one wrist while keeping her serene gaze fixed out over the shimmering ocean waves. Crisp sea light sparkles across her skin and hair, highlighting a faint sheen of athletic warmth. Her slender road bicycle leans against the seawall beside a guardrail casting clean diagonal shadows on asphalt. Vast azure sea, drifting white clouds, refreshing coastal breeze, clean natural lighting, expansive horizon composition.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -54,6 +66,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender road bicycle leaning against the concrete seawall",
+        "bbox": [
+          0.46,
+          0.52,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "weathered concrete seawall barrier stretching along the road",
+        "bbox": [
+          0.62,
+          0.02,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "clear sports water bottle held in her hand",
+        "bbox": [
+          0.36,
+          0.34,
+          0.52,
+          0.44
+        ]
+      }
     ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_ikaros_slip_morning_pillow_wake",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19038,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_ikaros_slip_morning_pillow_wake",
     "characterId": "ikaros",
     "outfitId": "silver_lace_lingerie",
     "title": "伊卡洛斯 · 晨窗柔光里的羽翼轻靠",
     "description": "柔和的朝霞刚刚爬上榻榻米被褥，伊卡洛斯屈膝侧坐在柔软的棉被间，怀里抱住一只圆润的素白枕头。轻纱抹胸裙在晨光下如云絮般柔软，双翼乖巧地半拢在身后，她微微歪头，用轻柔低缓的声音道出一句早安。",
-    "location": "朝霞微暖的和式卧房棉被间",
-    "action": "屈膝坐在棉被间轻抱白枕，歪头柔声道早安",
+    "location": "朝霞微暖、铺设棉被的和式卧房窗边",
+    "action": "屈膝坐在松软棉被间轻抱白色软枕，羽翼自然舒展在身后，偏头望向晨光轻声浅笑",
     "timeOfDay": "初晴清晨",
     "lighting": "淡金朝霞穿过白帘洒满棉被与羽梢",
-    "camera": "soft slightly high three-quarter futon close-up through gentle foreground blur capturing sunrise glow and head tilt",
+    "camera": "Soft low-angle morning framing across the sunlit futon, pale peach dawn spilling diagonally over woven tatami.",
     "mood": "纯真、温柔、毫无保留的信赖",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "futon",
       "hugging_pillow",
@@ -38,24 +38,35 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "japanese bedroom",
-      "soft futon",
-      "sitting with knees tucked",
-      "hugging white pillow",
-      "head tilt",
-      "soft gentle smile",
-      "golden morning light",
-      "feathered wings",
-      "medium close-up",
-      "indoors",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "blurred foreground",
-      "depth of field"
+      "1girl",
+      "solo",
+      "seated",
+      "futon",
+      "hugging pillow",
+      "white pillow",
+      "translucent wings",
+      "gentle smile",
+      "looking at window",
+      "tatami bedroom",
+      "shoji window",
+      "morning sunrise",
+      "peach light",
+      "lattice shadows",
+      "wooden pillar",
+      "ceramic cup",
+      "bedside tray",
+      "indoor",
+      "dawn",
+      "serene atmosphere",
+      "warm cream palette",
+      "soft focus",
+      "peaceful mood",
+      "quiet morning",
+      "airy lighting",
+      "gentle shadows"
     ],
-    "promptProse": "Seen from a warm slightly high three-quarter close-up framed through soft morning-lit foreground blur on the tatami futon, Ikaros sits with knees tucked hugging a white pillow against her strapless silk dress and tilting her head with a gentle good-morning smile.",
-    "animaCaption": "Seen from a warm slightly high three-quarter close-up through soft foreground blur over the sunlit futon, she hugs a white pillow lightly against her strapless white silk bodice tilting her head in a quiet morning smile.",
+    "promptProse": "She sits comfortably with knees tucked beside her on a plump futon inside a serene Japanese bedroom awash in early sunrise. Wrapping both arms softly around a fluffy white cotton pillow, she tilts her head sideways toward the glowing paper window with a quiet, tender morning smile. Pale peach dawn beams filter through the wooden shoji lattice, gently illuminating her translucent wings resting loosely against the floor mat. A low bedside tray with a small ceramic water cup sits quietly near the timber pillar. Crisp morning air and tender golden shadows fill the peaceful room with unhurried awakening warmth.",
+    "animaCaption": "In a tranquil tatami bedroom lit by delicate sunrise, she kneels relaxed amid soft rumpled quilts while hugging a plump white pillow close. Her translucent wings settle gracefully behind her as she turns her face gently toward warm morning light spilling through sliding shoji panes. Soft peach and cream rays paint crisp lattice patterns across the straw floor and pale plaster wall. A small wooden tray holding a ceramic cup rests peacefully beside the shadowed corner pillar. Gentle dawn tranquility, tender warm palette, serene awakening atmosphere, airy soft-focus depth.",
     "negativeTokens": [],
     "nsfwTokens": [
       "strapless nightdress",
@@ -65,6 +76,41 @@
     "nsfwProse": "The sheer white silk georgette bodice fits closely over her chest while the pillow presses gently against the soft fabric.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "fluffy white cotton pillow hugged softly in both arms",
+        "bbox": [
+          0.42,
+          0.36,
+          0.68,
+          0.6
+        ]
+      },
+      {
+        "caption": "shoji sliding window streaming warm peach morning light",
+        "bbox": [
+          0.04,
+          0.66,
+          0.6,
+          0.96
+        ]
+      },
+      {
+        "caption": "soft quilted futon resting on woven tatami mats",
+        "bbox": [
+          0.62,
+          0.06,
+          0.98,
+          0.9
+        ]
+      }
     ]
   }
 }

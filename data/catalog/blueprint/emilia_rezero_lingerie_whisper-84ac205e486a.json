@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3223,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "emilia_rezero_lingerie_whisper",
     "characterId": "emilia_rezero",
-    "title": "爱蜜莉雅 · 帕克耳语后的温存晚安",
+    "title": "爱蜜莉雅 · 睡前的温存晚安",
     "category": "私密内衣",
-    "action": "坐在罗兹瓦尔邸天鹅绒床沿，双手抱在胸前，银发披垂在紫罗兰眼眸旁，带着纯真而羞涩的微笑向斯巴鲁道晚安",
-    "location": "罗兹瓦尔宅邸爱蜜莉雅豪华客房天鹅绒大床前",
+    "action": "坐在天鹅绒床沿，双手温柔交叠于胸前，带着纯真而羞涩的微笑望向窗外静谧月色",
+    "location": "罗兹瓦尔宅邸豪华客房天鹅绒大床前",
     "timeOfDay": "睡前",
     "lighting": "客房壁灯暖黄的柔和光圈，洒在银发与雪白薄纱睡裙上，烘托出纯白无瑕的梦幻氛围",
-    "camera": "tender slightly high three-quarter bedside angle in warm wall-sconce glow capturing angelic lilac chiffon nightgown and innocent smile, medium close-up",
+    "camera": "wide serene royal bedroom framing the canopy bed, soft glowing fireplace hearth, and moonlit arched garden windows",
     "mood": "纯洁无瑕、温柔治愈、宛如天使般的纯真爱意",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "罗兹瓦尔宅邸祥和的夜晚。半精灵少女爱蜜莉雅换上一袭雪白与紫丁香双色薄纱双层睡裙，大精灵帕克刚刚化作光芒归于魔晶石中。她坐在铺着丝绒垫的大床边，双手轻轻交叠护在胸口，长长的银色发丝搭在白皙的锁骨上。看见走廊外站着的斯巴鲁，她眼眸亮起，带着一丝初次留宿异性的腼腆微笑——「斯巴鲁，今天一天也辛苦你了。帕克刚才说，好孩子到了时间就要乖乖睡觉……那，晚安哦，明天早上也要一起加油呢！」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,25 +41,75 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "elf ears",
-      "white and lilac chiffon nightgown",
-      "violet eyes",
-      "sitting on bed",
-      "angelic smile",
-      "warm room",
-      "wall lamp",
-      "warm lighting",
-      "soft lighting",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "medium close-up",
-      "depth of field"
+      "1girl",
+      "solo",
+      "mansion bedroom",
+      "velvet canopy bed",
+      "seated on edge",
+      "hands over chest",
+      "shy gentle smile",
+      "looking sideways",
+      "arched windows",
+      "silver moonlight",
+      "bedside table",
+      "beeswax candles",
+      "crystal carafe",
+      "white wildflowers",
+      "lavender drapes",
+      "misty garden",
+      "fairytale luxury",
+      "warm candle glow",
+      "cool moonlight",
+      "wide shot",
+      "bedtime serenity",
+      "tender innocence",
+      "fantasy manor",
+      "soft shadows",
+      "poetic night",
+      "ornate wood",
+      "intimate warmth",
+      "clean depth",
+      "gentle atmosphere"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from a tender slightly elevated three-quarter perspective beside her velvet canopy bed inside Roswaal Manor, Emilia sits demurely in a double-layered white and lilac chiffon nightgown with pointed elf ears peeking through silver tresses as warm wall-sconce glow catches her gentle goodnight smile.",
-    "animaCaption": "Framed from a tender slightly elevated three-quarter bedside angle inside Roswaal Manor, Emilia sits on the velvet bed in her double-layered white and lilac chiffon nightgown wishing goodnight with innocent violet eyes. Warm wall-sconce amber light catches crystalline silver highlights along her flowing hair and elf ears.",
+    "promptProse": "She sits gracefully along the plush edge of a grand velvet canopy bed inside a tranquil mansion guest chamber late before sleep. Both hands fold tenderly near her heart, shoulders relaxed into quiet evening comfort while her head tilts slightly with gentle warmth. An innocent soft smile brightens her delicate profile as her gaze drifts calmly toward tall arched windows glowing with silver moonlight. Nearby, a carved bedside table holds a brass candlestick, a crystal water carafe, and fresh white wildflowers catching delicate golden reflections. The expansive wide framing marries fairytale manor elegance with cozy candlelight serenity and tender bedtime stillness.",
+    "animaCaption": "She perches softly on the edge of a lush lavender velvet bed beneath flowing canopy drapes inside a serene fantasy mansion suite. Clasping both hands delicately near her chest, she offers a shy heartfelt smile while gazing sideways toward pale silver moonlight outside. Warm flickering beeswax candles on the carved nightstand highlight a porcelain teacup and a small vase of white garden blossoms. Tall gothic arched windows reveal misty midnight lawns twinkling softly beyond pale fluttering drapes. Framed widely in gentle side light, the poetic bedtime scene breathes tender innocence, fairytale luxury, and hushed nocturnal peace.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "plush lavender velvet canopy bed draped softly inside the royal suite",
+        "bbox": [
+          0.36,
+          0.04,
+          0.96,
+          0.72
+        ]
+      },
+      {
+        "caption": "carved bedside table holding glowing beeswax candle and white blossoms",
+        "bbox": [
+          0.44,
+          0.72,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "tall gothic arched bedroom window bathed in pale silver moonlight",
+        "bbox": [
+          0.02,
+          0.58,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

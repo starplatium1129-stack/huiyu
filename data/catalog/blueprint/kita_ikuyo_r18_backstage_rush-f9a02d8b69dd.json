@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_r18_backstage_rush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1837,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kita_ikuyo_r18_backstage_rush",
     "characterId": "kita_ikuyo",
-    "title": "喜多郁代 · 演出后台器材室的禁断心跳",
+    "title": "喜多郁代 · 演出后台器材室的余韵心跳",
     "category": "私密情欲",
     "outfitId": "shuka_sailor_uniform",
     "adult": true,
@@ -16,32 +16,42 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "散场后昏暗安静的后台乐器室，背靠着巨大黑色音箱的喜多水手服短裙被掀至腰际，纯白胖次褪下一侧挂在纤细腿弯。双手捂住剧烈喘息的小嘴，满面潮红、泛着泪光的琥珀金瞳看着靠近的你——「等、等等……隔壁还在收拾乐器……要是发出声音会被听到的……唔……！」",
-    "action": "背靠音箱站立，水手裙掀起，双手捂嘴忍住娇喘，眼神羞怯迷离",
-    "location": "Livehouse 昏暗密闭后台器材室",
+    "action": "倚坐在巨大的黑色音箱箱体上，双手轻捂微热脸颊，眼眸闪烁羞怯喜悦望向门缝微光",
+    "location": "Livehouse 昏暗安静的后台器材室",
     "timeOfDay": "夜晚",
     "mood": "紧张娇羞",
     "lighting": "器材室门缝透入的狭长冷光与昏暗顶灯",
-    "camera": "intimate slightly high three-quarter storage-room angle looking down as she backs against stage amp covering flushed lips, cowboy shot",
+    "camera": "wide backstage equipment-room shot showing coiled audio cables, guitar cases, stacked amplifiers, and narrow doorway light",
     "promptTokens": [
-      "adult",
-      "school uniform",
-      "sailor uniform",
-      "skirt lift",
-      "panties aside",
-      "covering mouth",
-      "heavy blush",
-      "teary eyes",
-      "standing against amplifier",
-      "dim storage room",
-      "skirt hold",
-      "overhead ceiling light",
-      "soft dim lighting",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "looking up",
-      "cowboy shot",
-      "depth of field"
+      "1girl",
+      "solo",
+      "backstage room",
+      "stage amplifier",
+      "perched",
+      "hands on cheeks",
+      "flushed face",
+      "shy delight",
+      "looking sideways",
+      "guitar cases",
+      "coiled cables",
+      "metal door crack",
+      "warm rim light",
+      "red indicator leds",
+      "equipment rack",
+      "concrete floor",
+      "music stand",
+      "amber light beam",
+      "dark shadows",
+      "livehouse clutter",
+      "wide shot",
+      "post-concert glow",
+      "dramatic contrast",
+      "youthful energy",
+      "candid mood",
+      "shallow depth",
+      "rich texture",
+      "night interior",
+      "photo background"
     ],
     "sceneTags": [
       "backstage",
@@ -60,12 +70,47 @@
       "looking_up",
       "depth_of_field"
     ],
-    "promptProse": "Seen from an intimate slightly high three-quarter perspective in the dim backstage equipment room, adult Kita presses against a black stage amplifier lifting her pleated sailor skirt with one trembling hand and muffling her blushing lips with the other through glistening teary eyes.",
+    "promptProse": "She sits perched on top of a tall black stage amplifier inside a cramped, dim-lit livehouse equipment room right after an exhilarating set. Both palms lift gently to cool her flushed glowing cheeks as she catches her breath, heart racing with lingering stage adrenaline and shy delight. Her sparkling eyes turn sideways toward a sliver of warm corridor light leaking past the slightly ajar metal doorway. Around her rest hard-shell guitar cases, coiled XLR cables, a metal music stand, and glowing crimson power switches dotting the shadowed rack. The tight wide framing blends rugged backstage clutter with warm ambient contrast and youthful emotional exhilaration.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Seen from an intimate slightly high three-quarter angle in the dim backstage storage room, adult Kita backs against a black stage amplifier lifting her pleated skirt with panties pulled aside while covering her flushed lips through teary eyes."
+    "animaCaption": "She sits perched atop a heavy black stage amp inside a hushed livehouse backstage storage room glowing softly with equipment lights. Pressing both hands gently against her flushed cheeks, she exhales happily while glancing sideways toward the bright crack of the exit door. Tiny red indicator LEDs glimmer across stacked racks beside hard-shell instrument cases and neatly coiled audio cables on scuffed concrete. A distant warm hallway strip slices sharply across the dark wall, gilding her lively silhouette in dramatic amber rim light. Framed widely among real gear textures, the candid backstage moment hums with warm post-concert adrenaline and shy joy.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall matte-black stage amplifier cabinet with small glowing power LEDs",
+        "bbox": [
+          0.54,
+          0.24,
+          0.94,
+          0.7
+        ]
+      },
+      {
+        "caption": "hard-shell guitar cases leaning near coiled cables on scuffed concrete",
+        "bbox": [
+          0.5,
+          0.68,
+          0.92,
+          0.96
+        ]
+      },
+      {
+        "caption": "slightly ajar backstage metal door letting warm hallway light slice inside",
+        "bbox": [
+          0.06,
+          0.04,
+          0.64,
+          0.26
+        ]
+      }
+    ]
   }
 }

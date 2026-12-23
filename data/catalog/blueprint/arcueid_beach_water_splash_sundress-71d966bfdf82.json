@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "arcueid_beach_water_splash_sundress",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1323,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "一手提起裙摆避开海水，另一手向岸边的镜头招手，赤足踏浪回眸大笑",
-    "camera": "full-body shot, eye level",
+    "action": "屈膝蹲坐在清澈浅浪边缘，双手轻掬起跃动水花，迎着海风侧首灿烂大笑",
+    "camera": "wide low seaside framing capturing turquoise surf and sunlit white sand",
     "category": "海滨漫步",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
@@ -22,20 +22,37 @@
     "mood": "开朗元气",
     "negativeTokens": [],
     "outfitId": "casual_summer_sundress",
-    "promptProse": "With one hand gathering the hem clear of the water, she turns back laughing and beckons the viewer on shore with the other. A small wave reaches her bare ankles as sunlight flashes through the spray.",
+    "promptProse": "Bright midday sunlight pours across a dazzling white sand beach where crystalline turquoise waves roll smoothly onto the shore. She crouches playfully near the foaming edge of the shallow surf, dipping one hand into the cool tide to toss a sparkling arc of water droplets into the air. Her head turns slightly sideways toward the sunlit bay, laughing brightly as sea breeze lifts scattered sprays around her. Distant green headlands and drifting cumulus clouds stretch along the vivid azure horizon behind the glistening water. Crisp caustics dance over submerged pale sand, saturating the entire scene with carefree summer brilliance.",
     "promptTokens": [
-      "beach",
-      "splashing",
-      "laughing",
-      "looking back",
-      "full body",
-      "skirt lift",
-      "beckoning",
-      "barefoot",
-      "waves",
-      "sunlight"
+      "white sand beach",
+      "turquoise waves",
+      "midday sunlight",
+      "shallow surf",
+      "crouching pose",
+      "splashing water",
+      "water droplets",
+      "bright laugh",
+      "off-camera gaze",
+      "summer breeze",
+      "clear azure sky",
+      "cumulus clouds",
+      "distant headland",
+      "water caustics",
+      "sparkling foam",
+      "low wide angle",
+      "vibrant colors",
+      "radiant lighting",
+      "coastal horizon",
+      "carefree mood",
+      "sunlit ripples",
+      "open shoreline",
+      "clean detail",
+      "high-key lighting",
+      "crisp reflections",
+      "shallow depth of field",
+      "dynamic splash"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "ocean",
@@ -49,7 +66,42 @@
       "windy"
     ],
     "timeOfDay": "正午晴日",
-    "title": "爱尔奎特 · 碧海清波的赤足踏浪",
-    "animaCaption": "One hand gathers the hem; the other beckons the viewer on shore."
+    "title": "爱尔奎特 · 碧海清波的晴日踏浪",
+    "animaCaption": "Sun-drenched turquoise waves wash cleanly across a bright white sand shoreline at noon. She crouches low in the shallow foaming surf, scooping sparkling water upward into a glittering arc with a joyful laugh. Her gaze turns diagonally out across the sunlit sea as crisp ocean breeze moves across the bay. Fluffy summer clouds drift above distant green coastal cliffs along the vivid blue horizon. Bright sunlight, clear water caustics, and flying sea droplets create an energetic radiant beach atmosphere.",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "sparkling arc of splashed turquoise seawater droplets",
+        "bbox": [
+          0.2,
+          0.14,
+          0.64,
+          0.44
+        ]
+      },
+      {
+        "caption": "foaming turquoise wave washing across white sand",
+        "bbox": [
+          0.64,
+          0,
+          0.98,
+          1
+        ]
+      },
+      {
+        "caption": "distant green headland beneath puffy summer clouds",
+        "bbox": [
+          0.1,
+          0.56,
+          0.38,
+          0.98
+        ]
+      }
+    ]
   }
 }

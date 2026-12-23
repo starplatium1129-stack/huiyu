@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_r18_bodysuit_unzipped",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 770,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "administrator_arknights_r18_bodysuit_unzipped",
     "characterId": "administrator_arknights",
-    "title": "管理员 · 战巡整备拉链轻解",
+    "title": "管理员 · 整修舱隔离室的静默休整",
     "description": "背靠更衣舱金属壁，黑色紧身衣前胸拉链下拉至小腹，饱满双峰与纤细腰线毕现，大汗淋漓中双眼锋芒化作情欲。",
     "category": "成人",
-    "location": "战备整修舱隔离室",
-    "action": "背靠更衣舱金属壁，黑色紧身衣前胸拉链下拉至小腹，饱满双峰与纤细腰线毕现",
+    "location": "冷白金属灯带环绕的战备整修舱隔离室",
+    "action": "背靠微凉金属舱壁缓缓滑坐于金属检修凳上，微仰起头轻舒一口气，目光望向舱顶柔和的指示灯带",
     "mood": "野性凌厉",
     "lighting": "整备舱黄色作业警示灯与聚光灯",
     "timeOfDay": "白天",
-    "camera": "slightly low dutch angle, three-quarter view along airlock bulkhead, cowboy shot",
+    "camera": "wide crisp sci-fi framing down the metallic bulkhead chamber and frosted console panels",
     "outfitId": "tactical_bodysuit",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "airlock",
       "bodysuit",
@@ -32,23 +32,35 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "black bodysuit",
-      "charcoal panels",
-      "gold piping",
-      "unzipped",
-      "topless",
-      "sweat",
+      "maintenance bay",
+      "brushed steel bulkhead",
+      "telemetry displays",
+      "utility stool",
       "leaning back",
-      "metal wall",
-      "cowboy shot",
-      "spotlight",
-      "yellow lighting",
-      "dutch angle",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "seated pose",
+      "upward gaze",
+      "relieved expression",
+      "linear ceiling lights",
+      "airlock door",
+      "floor conduits",
+      "amber indicator",
+      "cyan reflections",
+      "matte titanium",
+      "geometric corridor",
+      "wide sci-fi framing",
+      "diffused daylight",
+      "clean industrial",
+      "soft shadows",
+      "shallow depth of field",
+      "quiet sanctuary",
+      "detailed metalwork",
+      "sharp linework",
+      "futuristic interior",
+      "cool color palette",
+      "calm stillness",
+      "subtle rim light"
     ],
-    "promptProse": "Shot from a slightly low, gently tilted three-quarter angle along the changing airlock bulkhead, she leans back against the metal wall lowering her black-and-gold bodysuit zipper to her navel under yellow warning lamps and a service spotlight.",
+    "promptProse": "Inside a pristine orbital maintenance bay bathed in crisp daytime status illumination, brushed steel bulkheads meet clean translucent telemetry displays. She rests leaning back against the cool ribbed metal wall on a low bolted utility stool, letting one hand drop casually beside her hip as she exhales softly. Her gaze tilts upward toward the softly humming linear ceiling strips, momentarily released from urgent tactical duty. Heavy sealed airlock valves, coiled floor conduits, and glowing amber indicator panels line the geometric corridor behind her. Cool cyan reflections play smoothly over matte titanium plating, defining a sharp, quiet sci-fi sanctuary.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -58,6 +70,41 @@
     "adultArtistHint": "@yoneyama_mai",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Shot from a slightly low tilted three-quarter angle along the airlock wall, she leans back against the metal bulkhead lowering her bodysuit front zipper to her navel."
+    "animaCaption": "Clean metallic bulkheads and subtle status displays define a quiet sci-fi maintenance bay in bright diffused light. She sits on a low steel stool leaning back calmly against the ribbed wall panels in brief solitude. Tilting her face gently upward toward the glowing overhead strips, she wears a quiet relieved expression. Heavy airlock seals, braided floor cables, and faint amber indicator lights add authentic industrial depth behind her. Cool cyan highlights and brushed titanium textures anchor the crisp futuristic resting scene.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ribbed brushed steel bulkhead wall with status strip",
+        "bbox": [
+          0.02,
+          0.04,
+          0.72,
+          0.38
+        ]
+      },
+      {
+        "caption": "translucent glowing telemetry console panel on right",
+        "bbox": [
+          0.18,
+          0.66,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "heavy sealed airlock hatch and coiled floor cables",
+        "bbox": [
+          0.54,
+          0.06,
+          0.96,
+          0.42
+        ]
+      }
+    ]
   }
 }

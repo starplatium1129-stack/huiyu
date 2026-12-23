@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_sfw_b7_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1613,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kasugano_sora_sfw_b7_01",
-    "title": "春日野穹 · 夏日乡道的白裙",
+    "title": "春日野穹 · 夏日乡道的晴空微风",
     "category": "日常生活",
     "characterId": "kasugano_sora",
     "outfitId": "sfw_summer",
-    "description": "奥木染町的乡间道路，她穿着白色连衣裙走在蝉鸣里，双手背在身后抱着兔子布偶；远处是稻田与积雨云，她微微眯眼躲避阳光，像一幅会呼吸的油画。",
-    "location": "夏日乡间稻田小路",
-    "action": "奥木染町的乡间道路，她穿着白色连衣裙走在蝉鸣里，双手背在身后抱着兔子布偶",
+    "description": "日间的奥木染町乡间蝉鸣阵阵，她坐在稻田旁的石桥矮栏上轻抱兔子布偶，安静望向远处被夏风吹动摇曳的稻浪。",
+    "location": "夏日乡间稻田小路石桥旁",
+    "action": "坐在乡间石桥矮栏上，双臂轻抱毛绒兔子布偶，偏头望向阳光下起伏的翠绿稻田。",
     "timeOfDay": "日间",
-    "lighting": "sunlight",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "清朗的盛夏午后阳光照亮青翠稻叶与积雨云，桥下投出清爽荫凉",
+    "camera": "微低斜侧构图，沿着乡间土路与电线杆透视伸向远山",
+    "mood": "盛夏清朗、纯净寂静、怀旧童心",
     "sceneTags": [
       "country_road",
       "rice_field",
@@ -30,21 +30,38 @@
       "sunlight",
       "medium_shot"
     ],
-    "promptProse": "Sora walks along the country road with her rabbit plush held behind her back, squinting slightly in the summer sun. Rice fields stretch toward tall clouds on the distant horizon.",
+    "promptProse": "She perches quietly atop the low concrete parapet of a rural stream bridge, cradling a well-loved plush bunny against her lap while her serene gaze wanders out toward bright green rice paddies rippling softly under summer breeze. A small woven picnic basket rests beside her next to a slightly tilted plastic water bottle catching bright sky glare. Dry pale gravel gathers in bridge expansion joints, slender wildflowers poke beside a rusty guardrail bolt, and a tiny cicada shell clings quietly to a wooden utility pole nearby. Endless terraced emerald paddies sweep toward the left edge, while the right background reveals a narrow country lane winding past red-tiled farmhouses toward towering white cumulus clouds above blue distant ridges. Crisp bright sunlight balances soft bridge shadows as grass tips bend in unison, captured from a candid low oblique angle.",
     "promptTokens": [
-      "rabbit plush",
-      "hands behind back",
-      "road",
-      "rice field",
-      "summer",
-      "medium shot",
-      "walking",
-      "squinting",
-      "sunlight",
-      "clouds"
+      "perching on bridge parapet",
+      "off-camera gaze",
+      "looking at rice paddies",
+      "holding plush bunny",
+      "woven picnic basket",
+      "plastic water bottle",
+      "low concrete bridge",
+      "rusted guardrail bolt",
+      "wildflowers by road",
+      "wooden utility pole",
+      "cicada shell detail",
+      "emerald rice fields",
+      "winding country lane",
+      "red-tiled farmhouses",
+      "distant blue mountains",
+      "towering cumulus clouds",
+      "bright summer sunlight",
+      "soft cool shade",
+      "wind-rippled rice grass",
+      "nostalgic summer mood",
+      "pure peaceful silence",
+      "low oblique angle",
+      "leading rural road",
+      "candid side framing",
+      "shallow depth of field",
+      "photo background",
+      "airy sky clarity"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +70,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Her rabbit plush stays behind her back on the country road."
+    "animaCaption": "She perches calmly on a low rural bridge parapet, hugging a plush bunny while watching green rice paddies wave in wind. A woven basket and a tilted water bottle sit closely beside her along the warm concrete ledge. Pale gravel fills cracks, small wildflowers sprout by rusted bolts, and a cicada shell rests on a wooden pole. Emerald rice fields fill the left while a winding country lane and cumulus clouds stretch across the right. Bright summer sun contrasts cleanly with soft bridge shade as grass sways together, framed from a candid low angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "small woven picnic basket resting on the warm concrete bridge ledge",
+        "bbox": [
+          0.6,
+          0.6,
+          0.86,
+          0.82
+        ]
+      },
+      {
+        "caption": "wooden utility pole with a tiny cicada shell beside wild grass",
+        "bbox": [
+          0.06,
+          0.04,
+          0.88,
+          0.2
+        ]
+      },
+      {
+        "caption": "towering bright white cumulus clouds above distant blue mountain ridges",
+        "bbox": [
+          0.04,
+          0.56,
+          0.36,
+          0.96
+        ]
+      }
+    ]
   }
 }

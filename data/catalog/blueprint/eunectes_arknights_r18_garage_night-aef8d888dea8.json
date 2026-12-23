@@ -1,47 +1,58 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_r18_garage_night",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 592,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐在机甲旁，工装半解",
+    "action": "安静坐在重型工具木箱边沿，一手轻撑膝面，另一手把玩金属扳手，低眼审视散落在地的结构草图。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "斜侧低角度仰拍，前景扳手与油渍图纸虚化，钢铁桁架与灯光向后延伸。",
     "category": "成人",
     "characterId": "eunectes_arknights",
-    "description": "深夜无人的机库死角里，坐在机甲底座旁的森蚺将身上的黑色工作衬衣前襟拉开大半，露出被汗水浸润、饱满紧致的健美胸膛与腹肌。她粗壮的蛇尾悄悄缠上你的小腿——「今晚机甲已经改装完了……博士，现在能帮我检查一下身体内部的‘零件’了吗？」",
+    "description": "深夜机械工坊灯火通明却安静空旷，工作台上整齐陈列着扳手、图纸与金属构件。",
     "id": "eunectes_arknights_r18_garage_night",
     "kreaStyleHint": "",
-    "lighting": "dim work lamp",
-    "location": "罗德岛机工坊",
-    "mood": "热汗未歇",
+    "lighting": "顶部工业暖白吊灯聚焦工作区，后景巨大机械骨架隐入冷蓝金属阴影。",
+    "location": "深夜寂静的大型机械维修工坊。",
+    "mood": "专注、粗犷、沉静",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "forgemaster",
-    "promptProse": "She sits beside the mecha base with her shirt loosened and coveralls rolled to the waist. Her tail curls around the viewer's lower leg at the frame edge. A low work lamp lights the fittings and casts a long shadow from the base.",
+    "promptProse": "She sits steadily on the edge of a sturdy steel-bound crate inside a quiet late-night workshop, resting one hand on her knee while holding a heavy wrench and looking off-camera down at spread blueprints. A rolling red tool chest, an adjustable clamp lamp, and coiled copper wire clutter the nearby workbench. Scattered hex nuts, oil-smudged rag scraps, and empty metal cans lend authentic garage texture. Towering mechanical frames and hung chains recede into shadow on the left, while steel shutters and blinking diagnostic lights glow dimly along the right wall behind her. Warm tungsten overhead lamps clash sharply with cool industrial cyan shadows as faint steam vents quietly high above, shot from a candid low angled camera.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "black work shirt",
-      "olive coveralls",
-      "clothes around waist",
-      "open clothes",
-      "topless",
-      "sitting",
-      "mecha",
-      "garage",
-      "night",
-      "blush",
-      "tail around leg",
-      "work lamp",
-      "long shadow"
+      "sitting on crate",
+      "holding steel wrench",
+      "off-camera gaze",
+      "studying blueprints",
+      "industrial workshop",
+      "late night garage",
+      "steel-bound crate",
+      "rolling tool chest",
+      "clamp lamp",
+      "coiled copper wire",
+      "hex nuts",
+      "oil-stained blueprints",
+      "metal cans",
+      "mechanical frame",
+      "hanging chains",
+      "steel shutters",
+      "indicator lights",
+      "tungsten overhead lamp",
+      "cyan metal shadows",
+      "high contrast",
+      "focused mood",
+      "rugged atmosphere",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "workshop",
@@ -51,7 +62,42 @@
       "sitting"
     ],
     "timeOfDay": "深夜",
-    "title": "森蚺 · 工坊夜话",
-    "animaCaption": "Her tail curls around the viewer's lower leg at the frame edge."
+    "title": "森蚺 · 深夜机工坊小憩",
+    "animaCaption": "She sits solidly on a heavy wooden crate in a night workshop, gripping a steel wrench while studying open blueprints off-camera. A rolling red toolbox, a clamp lamp, and coiled cables crowd the workbench. Loose bolts, smeared paper, and spare metal tins create gritty workshop clutter. Massive mechanical ribs fill the dark left bay, while closed steel shutters and tiny indicator lights glow faintly on the right. Warm overhead lamp glare clashes sharply with cool steel-blue shadows as thin steam drifts upward, framed from a candid low angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "rolling red tool chest beside coiled copper wire",
+        "bbox": [
+          0.54,
+          0.04,
+          0.9,
+          0.3
+        ]
+      },
+      {
+        "caption": "open oil-smudged blueprints spread near steel crate",
+        "bbox": [
+          0.68,
+          0.42,
+          0.94,
+          0.74
+        ]
+      },
+      {
+        "caption": "massive dark mechanical frame rising beneath workshop lights",
+        "bbox": [
+          0.06,
+          0.68,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

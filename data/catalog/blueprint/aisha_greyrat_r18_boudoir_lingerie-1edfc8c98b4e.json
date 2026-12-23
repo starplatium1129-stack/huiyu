@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_r18_boudoir_lingerie",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 491,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "aisha_greyrat_r18_boudoir_lingerie",
-    "title": "爱夏·闺房酒红薄绡",
+    "title": "爱夏 · 闺房贵妃榻的酒红夜光",
     "outfitId": "adult_loungewear",
-    "action": "侧卧在深色丝绒榻上，将酒红薄绡居家丝袍褪至腰际，指尖轻勾底裤边缘拉向一侧展露私密部位，微侧俏颜含羞凝视",
-    "location": "宅邸私人卧室贵妃榻",
+    "action": "安静地侧卧倚靠在深色软垫贵妃榻上，一手轻托颊边、一手轻触榻边温润的木质扶手，神情恬静地望向床边暖黄烛光。",
+    "location": "宅邸私人卧室的深色贵妃榻角落",
     "timeOfDay": "夜晚",
-    "lighting": "床头多头银烛台散发的微醺暖光与丝绒漫反射",
-    "mood": "沉醉迷离与极度诱惑",
-    "camera": "medium shot, eye level, from the side",
+    "lighting": "床头暖金烛火与高窗透入的微凉月光交织，木雕纹理层次深邃。",
+    "mood": "柔美、静谧、充满古典宅邸夜深时的松弛氛围。",
+    "camera": "略低斜侧的电影感构图，突出暗红与深木色调的温暖质感。",
     "category": "成人",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "adult_only",
       "boudoir",
@@ -28,22 +28,38 @@
       "night",
       "candlelight"
     ],
-    "description": "归入私密卧房后，爱夏斜卧在宽大的深红丝绒贵妃榻上。轻薄如烟的酒红缎面丝袍滑落垂在腰际，胸前半透的绯红蕾丝薄衣彻底敞落，圆润饱满的双峰在跳跃的烛光下泛着诱人的温润光泽与粉嫩乳头。修长的右腿微微蜷曲，修长纤细的右手指尖勾住蕾丝小裤的侧带缓缓拉偏，无遮掩地露出光洁晶莹的隐秘私处与润泽水迹，面带绯红，绿眸微阖脉脉含情。",
-    "promptProse": "Reclining on her side with her right knee bent, she draws her panties aside with her right hand, her robe lowered to her waist. A silver bedside candelabrum lights the velvet cushions.",
+    "description": "夜间静谧的宅邸卧房贵妃榻上，她舒展身姿侧倚在深色软垫间，微侧脸庞望向摇曳的床头烛影与雕花木窗。",
+    "promptProse": "She reclines gracefully on her side across a carved dark-timber chaise lounge inside a quiet manor bedroom at night, resting one hand lightly along the padded armrest while turning her serene gaze off-camera toward flickering candlelight. On the small round side table beside her rest a brass candlestick, a porcelain teacup saucer, and a slender leather-bound journal. Authentic domestic details soften the chamber, including warm wax drips near the holder base, a few dried rose petals on the wood, slightly rumpled cushions, and a faint breeze stirring the heavy drape corner. Along the left leaded windowpanes frame deep indigo moonlight, on the right dark paneled cabinetry holds ceramic vases, and in the background a woven tapestry retreats into velvet shadow. Warm golden candlelight contrasts richly with cool midnight blue edges as thin smoke curls upward, framed from a candid angled side perspective.",
     "promptTokens": [
-      "bedroom",
-      "crimson velvet couch",
-      "reclining",
-      "burgundy satin robe",
-      "ivory piping",
-      "open clothes",
-      "topless",
-      "panties aside",
-      "candlelight",
-      "open crimson lace top",
-      "lying on side",
-      "bent knee",
-      "candelabra"
+      "manor bedroom",
+      "night",
+      "chaise lounge",
+      "side-lying pose",
+      "off-camera gaze",
+      "looking at candle",
+      "carved wood",
+      "dark cushions",
+      "brass candlestick",
+      "flickering candlelight",
+      "porcelain saucer",
+      "leather journal",
+      "dried rose petals",
+      "wax drips",
+      "leaded window",
+      "indigo moonlight",
+      "paneled cabinetry",
+      "ceramic vase",
+      "woven tapestry",
+      "heavy drapes",
+      "warm amber light",
+      "cool midnight shadows",
+      "gentle smoke",
+      "serene expression",
+      "candid angled framing",
+      "low angle view",
+      "classic luxury",
+      "quiet solitude",
+      "soft textures"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
@@ -56,6 +72,41 @@
     "coverageTags": [
       "intimate"
     ],
-    "animaCaption": "Her right hand draws the fabric aside; the robe stays at her waist."
+    "animaCaption": "She reclines gracefully on a carved chaise lounge in a quiet manor bedroom at night, resting one hand on the armrest while gazing off-camera toward flickering candlelight. A brass candlestick, porcelain saucer, and leather journal sit on the side table. Wax drips, dried rose petals, and soft cushion creases add realistic warmth. Leaded windows glow indigo on the left, paneled cabinetry sits on the right, and a tapestry fades into shadow behind her. Golden candlelight meets midnight blue shadows in a candid angled frame.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "flickering brass candlestick and journal on round side table",
+        "bbox": [
+          0.46,
+          0.72,
+          0.78,
+          0.92
+        ]
+      },
+      {
+        "caption": "leaded windowpanes filtering cool indigo moonlight",
+        "bbox": [
+          0.09,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "ceramic vase resting on dark paneled wood cabinetry",
+        "bbox": [
+          0.14,
+          0.74,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_casual_black_cafe_patisserie",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19067,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_sorasaki_hina_casual_black_cafe_patisserie",
     "characterId": "sorasaki_hina",
@@ -12,16 +12,16 @@
     "title": "空崎日奈 · 休日洋果子店的窗边红茶",
     "description": "难得没有紧急风纪报告的周末午后，日奈换上墨黑方领复古短礼裙坐在街角洋果子店的临窗位。她用银勺轻轻搅动温热的红茶，面前摆着一小块覆盆子慕斯，窗外斜照的暖阳拂过银白长发，让她疲惫的眉眼彻底松弛下来。",
     "location": "午后阳光洒入的安静街角洋果子店临窗卡座",
-    "action": "坐于窗边餐桌轻搅红茶，神色安然地望向对面",
+    "action": "坐于窗边木桌轻搅温热红茶，神色安然地望向窗外安静街景",
     "timeOfDay": "周末午后",
     "lighting": "临街木格窗斜射的暖金午后光线与柔暖店内吊灯",
-    "camera": "high tabletop angle, from above, looking up across tea cup and berry cake, blurred foreground, medium shot",
+    "camera": "peaceful wide cafe window framing across the neat marble bistro table, golden afternoon reflections dancing across dainty glass pastries behind",
     "mood": "难得的安宁、温柔松弛、小巧优雅",
     "category": "休日日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cafe",
       "window_seat",
@@ -38,28 +38,79 @@
       "blurred_foreground"
     ],
     "promptTokens": [
-      "quiet patisserie cafe",
-      "window table",
-      "sitting",
-      "stirring teacup with spoon",
-      "berry mousse cake on plate",
-      "soft relaxed smile",
-      "warm afternoon window light",
-      "medium shot",
-      "indoors",
-      "from above",
-      "high angle",
-      "looking up",
+      "corner patisserie",
+      "weekend afternoon",
+      "seated in booth",
+      "cafe window",
+      "marble bistro table",
+      "porcelain teacup",
+      "silver spoon",
+      "stirring tea",
+      "berry tartlet",
+      "glass bud vase",
+      "amber black tea",
+      "paned glass",
+      "cobblestone street",
+      "pastry display case",
+      "wood wainscoting",
+      "golden afternoon",
+      "dappled sunlight",
+      "serene relief",
+      "off-camera gaze",
+      "calm expression",
+      "wide shot",
+      "soft reflections",
+      "cozy cafe",
+      "restorative pause",
+      "warm palette",
       "depth of field",
-      "blurred foreground"
+      "natural daylight",
+      "quiet holiday",
+      "photo background",
+      "anime illustration"
     ],
-    "promptProse": "Captured from a cozy high-angle tabletop perspective looking down across a sunlit corner patisserie window seat, Hina gently stirs her black tea beside a berry mousse cake and looks up with peaceful ease as afternoon sunlight catches the white lace trim and crimson velvet ribbon of her gothic dress.",
-    "animaCaption": "Captured from a cozy high tabletop angle above her sunlit patisserie window seat, she gently stirs her black tea beside berry mousse cake and looks up with an unhurried smile.",
+    "promptProse": "Inside a quiet corner patisserie warmed by soft weekend afternoon sunshine, she settles peacefully into a cushioned booth beside the tall paned cafe window. Her slender fingers gently stir a small silver spoon inside a porcelain teacup filled with clear amber black tea. With rare, serene relief softening her features, her quiet gaze drifts calmly outside toward dappled sunlight dancing across the sleepy cobblestone lane. A dainty porcelain plate holding a fresh berry tartlet and a tiny glass bud vase decorate the round white marble table before her. Rich warm cafe wood, soft glass display reflections, and slow afternoon quiet turn the visit into a deeply restorative pause.",
+    "animaCaption": "Seated comfortably in a sunlit window booth of a quiet neighborhood patisserie, she gently stirs her porcelain teacup with a tiny silver spoon. A delicate, peaceful smile lingers faintly on her face as she watches the quiet sunlit street outside through the tall glass panes. A small berry tart rests beside her saucer on the round marble table next to a slender vase holding fresh cream blossoms. Warm wood wainscoting and softly blurred glass pastry cases fill the cozy afternoon cafe interior behind her. The unhurried holiday moment feels calm, comforting, and softly glowing.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "porcelain teacup",
+        "bbox": [
+          0.5,
+          0.44,
+          0.64,
+          0.58
+        ]
+      },
+      {
+        "caption": "berry tartlet plate",
+        "bbox": [
+          0.58,
+          0.62,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "tall cafe window",
+        "bbox": [
+          0.04,
+          0.56,
+          0.6,
+          0.98
+        ]
+      }
     ]
   }
 }

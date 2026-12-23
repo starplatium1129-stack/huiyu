@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_dusk_arknights_railway_ink_sketch",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3915,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_dusk_arknights_railway_ink_sketch",
     "characterId": "dusk_arknights",
@@ -12,26 +12,42 @@
     "title": "夕 · 末班车窗上的山影",
     "category": "泰拉日常",
     "description": "空车厢里只有夕占了靠窗的位置。她把素描本抵在膝头，等下一盏路灯照过来时再补一道山脊线。青色反光边和墨溅工装裤跟着车窗上的光一明一暗。",
-    "location": "城郊夜班列车车厢",
-    "action": "把素描本斜抵膝上，用铅笔描下车窗反光里的山脊。",
+    "location": "夜间行驶、窗外掠过群山剪影的城郊夜班列车车厢",
+    "action": "安静坐在靠窗长椅上，把素描本斜抵膝上，指尖握着铅笔轻轻勾勒车窗反光里的远山轮廓",
     "timeOfDay": "夜间",
     "lighting": "cool fluorescent lighting",
-    "camera": "cowboy shot, from side",
+    "camera": "quiet side-profile composition framing the dark reflective train window, glowing overhead tube light, and open sketchbook",
     "mood": "沉静",
     "promptTokens": [
-      "train interior",
-      "window",
-      "sitting",
-      "sketchbook",
-      "pencil",
-      "drawing \\(action\\)",
-      "night",
-      "reflection",
-      "cowboy shot",
-      "from side"
+      "suburban night train",
+      "empty train carriage",
+      "seated by window",
+      "open sketchbook on lap",
+      "slender wooden pencil",
+      "graphite mountain sketch",
+      "reflective dark window",
+      "distant hill silhouettes",
+      "engrossed off-camera gaze",
+      "calm solitary mood",
+      "dim carriage lighting",
+      "overhead tube light",
+      "passing town light streaks",
+      "deep indigo night sky",
+      "metal grab handrails",
+      "worn upholstered seat",
+      "side-profile perspective",
+      "cool amber contrast",
+      "quiet midnight journey",
+      "paper texture detail",
+      "poised drawing hand",
+      "rhythmic motion blur",
+      "tranquil artistic craft",
+      "window glass sheen",
+      "soft shadow depth",
+      "serene nocturnal travel"
     ],
-    "promptProse": "Alone by the train window she props a sketchbook on her knee and draws the ridgeline glimpsed between passing lamps. The rail joints break up the strips of cool light flickering across the paper.",
-    "animaCaption": "She waits for the next passing lamp before adding another line to the sketch.",
+    "promptProse": "She sits peacefully on a worn upholstered bench seat aboard a nearly empty suburban night train gliding softly through darkened foothills. Resting a thick open sketchbook at a gentle angle across her lap, she draws delicate graphite strokes with poised fingertips, capturing the layered silhouettes of distant mountains mirrored in the glass. Her focused gaze shifts quietly between the dark window reflection and the pale paper off-camera, calm and absorbed in solitary craft. Warm muted fluorescent light inside the carriage contrasts gently against deep indigo nocturnal skies outside the frame. Passing blurred station lamps streak faintly across the wet pane, weaving rhythmic stillness through the journey.",
+    "animaCaption": "Seated near the glass aboard a quiet suburban night train, she leans subtly forward over an open sketchbook resting diagonally across her lap. Holding a slender wooden pencil delicately, she traces fine ink-like mountain outlines inspired by the darkened hills rushing past outside. Her calm, engrossed gaze stays turned toward the window reflection and sketchbook page rather than toward the foreground. Empty carriage handrails, dim overhead lights, and deep midnight shadows frame the serene solitary compartment. Soft amber streaks of distant passing town lights flicker faintly against the cool indigo pane.",
     "sceneTags": [
       "train_interior",
       "window",
@@ -51,6 +67,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open thick sketchbook resting diagonally with mountain line sketch",
+        "bbox": [
+          0.54,
+          0.36,
+          0.8,
+          0.64
+        ]
+      },
+      {
+        "caption": "dark reflective train window framing faint passing mountain silhouettes",
+        "bbox": [
+          0.06,
+          0.04,
+          0.66,
+          0.42
+        ]
+      },
+      {
+        "caption": "overhead metal grab handrail along the dim empty carriage",
+        "bbox": [
+          0.02,
+          0.48,
+          0.28,
+          0.94
+        ]
+      }
+    ]
   }
 }

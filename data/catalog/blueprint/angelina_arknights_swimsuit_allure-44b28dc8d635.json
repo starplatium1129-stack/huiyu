@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3161,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "angelina_arknights_swimsuit_allure",
     "characterId": "angelina_arknights",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "zephyr_chiffon_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -30,11 +30,11 @@
     ],
     "nsfwProse": "She wears a vibrant coral-orange and apricot bikini with criss-cross waist ties and detached semi-sheer chiffon sun sleeves.",
     "title": "安洁莉娜 · 浮空戏水圈上的盛夏平衡术",
-    "action": "整个人趴在明黄色的充气泳圈上，双足在清澈水面上轻轻扑腾，手掌微抬操控微弱反重力让水珠悬浮起舞",
-    "location": "度假酒店露天水上乐园与棕榈环绕的浅水泳池",
+    "action": "悠闲趴卧在明黄色充气泳圈上漂浮水面，微抬手掌逗弄在阳光下悬浮起舞的晶莹水珠",
+    "location": "盛夏正午棕榈环绕的度假露天浅水泳池",
     "timeOfDay": "盛夏正午",
     "lighting": "热烈强烈的盛夏正午日光，水下泛起晃动的焦散亮纹，半空悬浮水珠折射出七彩虹光",
-    "camera": "high angle, medium shot",
+    "camera": "wide bright summer poolside angle low across sparkling turquoise ripples, palm shadows, and levitating droplets",
     "mood": "活泼灵动、青春俏皮与神奇微光",
     "description": "午后阳光把泳池水烤得温热，棕榈树影在水面上晃晃悠悠。安洁莉娜整个人趴在充气泳圈上，蓬松的狐尾在身后翘起，指尖轻点水面，几颗水珠在反重力微光中悬浮成了晶莹的小串珠。她冲你狡黠地眨眨眼——「博士快看！只要稍微控制一下浮力，水珠就能变成项链哦！要不要试着接住它？接空了可要被泼一身水啦！」",
     "sceneTags": [
@@ -49,21 +49,72 @@
       "bright_summer"
     ],
     "promptTokens": [
-      "lying",
-      "on stomach",
-      "pool float",
-      "swimming pool",
-      "floating water",
-      "water drop",
-      "wink",
-      "playful",
-      "palm tree",
-      "sunlight",
+      "1girl",
+      "floating",
+      "lying on pool ring",
+      "yellow inflatable ring",
+      "levitating water droplets",
+      "raised hand",
+      "happy expression",
+      "looking at droplets",
+      "turquoise pool",
+      "water ripples",
+      "mosaic tiles",
       "water caustics",
-      "high angle",
-      "medium shot"
+      "palm fronds",
+      "white cabanas",
+      "resort deck",
+      "azure sky",
+      "midsummer sun",
+      "bright daylight",
+      "rainbow glint",
+      "wide angle",
+      "low water angle",
+      "depth of field",
+      "high detail",
+      "carefree mood",
+      "tropical palette",
+      "sparkling surface",
+      "vibrant lighting",
+      "refreshing scene",
+      "clear atmosphere"
     ],
-    "promptProse": "Angelina lies playfully on her stomach across a yellow inflatable float in a palm-ringed resort pool, wearing her coral-orange strappy bikini and sheer detached chiffon sleeves. Lifting one hand over the water, she levitates a bead-like string of clear droplets with anti-gravity Arts and winks upward as bright noon sun ripples across the turquoise surface.",
-    "animaCaption": "Stretched on her stomach across a bright yellow pool float in a coral bikini and sheer detached sleeves, she lifts one hand to levitate glistening water droplets while winking up at the camera. Harsh midday sunlight paints bright caustics across the turquoise pool."
+    "promptProse": "Across the glittering turquoise shallows of an open-air resort pool at high noon, she lounges playfully draped over a buoyant bright-yellow inflatable pool ring. Her cheerful palm lifts subtly above the surface, guiding a lively arc of shimmering suspended water droplets that catch crisp rainbow glints in the blazing summer sun. Her joyful, radiant gaze tracks the dancing orbs while crystalline ripples radiate smoothly outward across sunlit underwater mosaic tiles. Lush arching palm fronds, whitewashed cabanas, and bright striped loungers line the warm stone deck receding into crisp azure sky. Dazzling water caustics and buoyant tropical colors shape an exhilarating, carefree midsummer afternoon.",
+    "animaCaption": "Floating playfully on a vibrant yellow inflatable ring across a sunlit turquoise pool, she lifts one hand gently above the shimmering ripples. Sparkling droplets hover magically in mid-air above her palm, catching bright midsummer sunbeams with tiny glistening highlights. Her delighted gaze watches the suspended beads drift lightly across the sparkling pool surface. Tall arching palms, tiled pool edges, and white resort cabanas frame the crisp summer backdrop beneath clear blue skies. Bright aquatic colors and dazzling water caustics deliver a lively, refreshing vacation mood.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "yellow pool ring",
+        "bbox": [
+          0.48,
+          0.2,
+          0.86,
+          0.72
+        ]
+      },
+      {
+        "caption": "water droplets",
+        "bbox": [
+          0.18,
+          0.56,
+          0.42,
+          0.76
+        ]
+      },
+      {
+        "caption": "palm tree",
+        "bbox": [
+          0.04,
+          0.04,
+          0.48,
+          0.26
+        ]
+      }
+    ]
   }
 }

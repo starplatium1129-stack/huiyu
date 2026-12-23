@@ -1,41 +1,57 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_bookshop_break",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2437,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mitsukasa_ayase_bookshop_break",
     "characterId": "mitsukasa_ayase",
     "outfitId": "blue_jacket",
     "title": "三司绫濑 · 书店里的安静角落",
     "category": "独处时间",
-    "description": "书店里没有人认出她。绫濑在书架旁翻开一本书，看到有趣的地方，忍不住多站了一会儿。",
-    "location": "bookshop aisle",
-    "action": "绫濑在书架旁翻开一本书，看到有趣的地方，忍不住多站了一会儿",
+    "description": "午后书香弥漫的独立书店走廊里，她轻倚在原木书架旁捧着一本摊开的口袋书，读到有趣处眼角弯出浅笑。",
+    "location": "阳光斜照的独立书店原木书架过道",
+    "action": "安静地轻靠在原木高书架侧面，低头双手捧着翻开的小说口袋书，眼神专注在纸页上忍不住轻勾嘴角。",
     "timeOfDay": "afternoon",
-    "lighting": "soft shop light",
-    "camera": "candid three-quarter side aisle angle past blurred foreground bookshelf spines, medium shot, depth of field",
-    "mood": "放松",
-    "promptProse": "Caught from a quiet three-quarter side angle peeking past blurred foreground book spines along a tall wooden aisle, Ayase stands peacefully engrossed in an open book under soft diffused shop lamps.",
+    "lighting": "高窗洒入柔和暖光，木质书架深处泛出沉静温润的阴影。",
+    "camera": "沿过道斜向纵深构图，前景书脊虚化营造沉浸式阅读氛围。",
+    "mood": "松弛、知性、带着午后悄悄沉浸在故事里的小确幸。",
+    "promptProse": "She leans against the wooden end-panel of a tall bookshop aisle in the afternoon, holding an open paperback book in both hands while looking down at the page with a amused smile. Tucked along the adjacent ledge rest a stacked duo of hardcover essays, a thin paper bookmark strip, and a wooden step stool tucked beneath the lower shelf. bookshop details enrich the lane, including handwritten recommendation cards clipped to wood, suneven book spines, sunlight dust drifting overhead, and a canvas shopping bag hanging near her hip. Left, dense rows of colorful novels fade down the corridor, right, a high frosted window glows with pale golden light, and behind, a distant wooden checkout desk softens into shadow. Warm wood tones contrast with cool corridor shade as paper leaves catch highlights, in a candid angled aisle perspective.",
     "promptTokens": [
-      "quiet bookshop aisle",
-      "towering wooden bookshelves",
-      "holding open book in both hands",
-      "engrossed reading",
-      "diffused warm shop lamps",
-      "glossy book cover sheen",
-      "peaceful scholarly atmosphere",
+      "bookshop aisle",
       "afternoon",
-      "from side",
-      "three-quarter view",
-      "blurred foreground",
-      "medium shot",
-      "depth of field"
+      "photo background",
+      "wooden bookshelves",
+      "leaning pose",
+      "off-camera gaze",
+      "reading paperback",
+      "open book",
+      "faint smile",
+      "paper bookmark",
+      "step stool",
+      "hardcover stack",
+      "recommendation cards",
+      "canvas bag",
+      "dust motes",
+      "frosted high window",
+      "uneven spines",
+      "warm wood tones",
+      "cool aisle shade",
+      "soft golden light",
+      "candid angled framing",
+      "corridor depth",
+      "quiet afternoon",
+      "cozy atmosphere",
+      "shallow depth of field",
+      "natural clutter",
+      "literary mood",
+      "relaxed posture",
+      "foreground blur"
     ],
-    "animaCaption": "Caught from a quiet three-quarter side angle past foreground shelf spines, she lingers in the bookshop aisle holding an open volume in both hands, absorbed in reading.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She leans against a tall wooden bookshop shelf in the afternoon, holding an open paperback while gazing down at the page with a gentle smile. Hardcover essays, a paper bookmark, and a low wooden step stool sit nearby. Handwritten recommendation cards, uneven book spines, and floating dust add cozy charm. Dense bookshelves recede on the left, a bright frosted window glows on the right, and a distant wooden desk softens in the background. Warm daylight meets cool aisle shade in a candid angled shot.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -52,6 +68,41 @@
       "three_quarter_view",
       "blurred_foreground",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "small wooden step stool tucked beside lower bookshelves",
+        "bbox": [
+          0.72,
+          0.68,
+          0.94,
+          0.9
+        ]
+      },
+      {
+        "caption": "stacked hardcover essays and handwritten shelf card",
+        "bbox": [
+          0.34,
+          0.06,
+          0.62,
+          0.25
+        ]
+      },
+      {
+        "caption": "frosted high window casting pale golden afternoon light",
+        "bbox": [
+          0.09,
+          0.72,
+          0.38,
+          0.95
+        ]
+      }
     ]
   }
 }

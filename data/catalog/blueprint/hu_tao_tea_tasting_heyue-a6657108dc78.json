@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_tea_tasting_heyue",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 26,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "hu_tao_tea_tasting_heyue",
-    "title": "胡桃 · 和裕茶馆跨界听书",
+    "title": "胡桃 · 和裕茶馆的午后品茗",
     "category": "古风闲雅",
     "characterId": "hu_tao",
-    "description": "临窗雅座里，胡桃一手托腮，另一手端起青瓷茶盅轻吹热气，饶有兴致地听台上讲《三国演义》。红木桌上留着盖碗托碟与精致茶点；这次把现实小说搬进璃月茶楼的演出，让她也想试着给故事续一首打油诗。",
-    "location": "和裕茶馆靠窗雅座",
-    "action": "跨界听书时一手托腮，另一手举青瓷茶盅轻吹热气，托碟与茶点留在桌上",
+    "description": "午后古色古香的茶馆靠窗雅座，雕花木格滤进温暖斜阳，她单手托腮坐在圆凳上，另一手举起青瓷茶盅轻轻吹拂浮起的茶叶热气。",
+    "location": "古风雅致的和裕茶馆靠窗雅座",
+    "action": "侧坐在雕花窗畔的红木圆凳上，一手轻托腮帮，另一手端起温润的青瓷茶盅缓缓吹气，视线俏皮地望向窗外繁华街景与茶汤水纹。",
     "timeOfDay": "午后",
-    "lighting": "茶楼雕花木窗滤过的柔和暖木色光影",
-    "camera": "slightly high three-quarter side view along lattice window table, medium shot",
-    "mood": "悠闲古雅",
+    "lighting": "午后暖金阳光穿透雕花木格窗，在暗红茶桌与青瓷茶具上洒下细密光影",
+    "camera": "斜侧近景抓拍，以木格窗框与冒烟青瓷壶作前后呼应",
+    "mood": "闲雅俏皮、古韵盎然、茶香四溢的午后惬意",
     "sceneTags": [
       "chinese_teahouse",
       "lattice_window",
@@ -35,33 +35,79 @@
       "slightly_high_angle",
       "depth_of_field"
     ],
-    "promptProse": "Viewed from a slightly elevated three-quarter angle beside the lattice window, she listens toward the storyteller off-frame while supporting her cheek with one hand and raising the steaming celadon bowl with the other above the redwood table and pastries.",
+    "promptProse": "She sits sideways on a carved timber stool beside an ornate lattice teahouse window, resting her chin lightly on one palm while lifting a pale celadon teacup to blow gently across the rising steam. Nearby rest a matching glazed teapot perched on a bamboo tray, a small dark dish holding delicate sesame pastries, and a folded painted silk fan laid beside her wrist. Small details include a fallen blossom petal near the lacquer coaster, a pinch of spilled tea leaves on the wood grain, and a brass incense holder trailing thin silver smoke. To the left, open lattice shutters overlook tiled rooftops bathed in warm haze; to the right, warm paper lanterns and timber pillars fade into the bustling teahouse background. Golden afternoon sunbeams carve bright patterns across cool interior shadows as steam and incense drift upward, in a candid angled side shot.",
     "promptTokens": [
-      "cheek rest",
-      "tea bowl",
-      "steam",
-      "pastries",
-      "teahouse",
-      "window",
-      "afternoon",
-      "medium shot",
-      "holding cup",
-      "blowing on tea",
-      "listening",
-      "window light",
-      "from side",
-      "three-quarter view",
-      "slightly high angle",
-      "depth of field"
+      "sitting on carved stool",
+      "chin resting on palm",
+      "lifting celadon teacup",
+      "blowing tea steam",
+      "off-camera gaze",
+      "traditional teahouse",
+      "ornate lattice window",
+      "celadon teapot",
+      "bamboo tea tray",
+      "sesame pastries",
+      "folded painted fan",
+      "fallen blossom petal",
+      "lacquer coaster",
+      "brass incense holder",
+      "silver incense smoke",
+      "tiled rooftops outside",
+      "paper lanterns",
+      "timber pillars",
+      "golden afternoon sunbeams",
+      "patterned lattice shadows",
+      "cool interior shade",
+      "warm amber mood",
+      "candid angled shot",
+      "three-quarter side view",
+      "shallow depth of field",
+      "playful classical vibe",
+      "peaceful atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual_liyue_street",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from an angled window-side tabletop perspective, one hand supports her cheek while the other lifts the celadon tea bowl toward her lips."
+    "animaCaption": "She sits sideways on a carved stool beside a lattice teahouse window, resting her chin on one palm while lifting a celadon teacup to blow away faint steam. A matching teapot on a bamboo tray, a dish of sesame pastries, and a folded painted fan sit on the table. A fallen petal, stray tea leaves, and a smoking brass incense holder scatter nearby. Lattice shutters overlook hazy rooftops on the left, while paper lanterns and timber pillars fade rightward. Golden afternoon light meets deep indoor shadows in a candid angled side view.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "celadon teapot and bamboo tray beside sesame pastries",
+        "bbox": [
+          0.56,
+          0.56,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "ornate carved wooden lattice window overlooking rooftops",
+        "bbox": [
+          0.08,
+          0.03,
+          0.68,
+          0.27
+        ]
+      },
+      {
+        "caption": "brass incense holder trailing thin smoke near the table corner",
+        "bbox": [
+          0.36,
+          0.72,
+          0.56,
+          0.86
+        ]
+      }
+    ]
   }
 }

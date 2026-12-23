@@ -1,40 +1,57 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_academy",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 453,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "在书架间查找魔法典籍",
-    "camera": "medium shot",
+    "action": "稳坐在魔法学院图书馆木梯台阶上，双臂托住打开的古老魔导书，垂眸细读页间符文。",
+    "camera": "略低仰拍斜侧视角，凸显高耸书架与挑高建筑的纵向气势",
     "category": "奇幻",
     "characterId": "roxy_migurdia",
     "coverageTags": [
       "iconic"
     ],
-    "description": "拉诺亚魔法大学高耸的穹顶图书馆内，洛琪希踩在木梯上专注地抽出一本厚重的王级水魔术典籍。虽然身材娇小常被误认为少女，但她转过头时的眼神却充满了身为导师的威严与睿智——「水魔术的精髓在于魔力的压缩与形态变化。上课的时候要是敢走神，我可是要罚你抄写咏唱词的。」",
+    "description": "白天的魔法学院图书馆安静宏大，她坐在木质滚动梯中段平台翻查厚重典籍，目光认真落在绘满符文的泛黄书页。",
     "id": "roxy_migurdia_academy",
-    "lighting": "窗边暖光",
-    "location": "魔法学院",
-    "mood": "认真专注",
+    "lighting": "高处彩绘拱窗洒下柔和光柱，在浮尘与厚重皮面书脊间镀上暖金光晕",
+    "location": "挑高穹顶的魔法学院古老图书馆书架间",
+    "mood": "求知沉静、奇幻古雅、庄严温暖",
     "negativeTokens": [
       "long ears"
     ],
     "outfitId": "witch_outfit",
-    "promptProse": "Roxy braces on the ladder with one hand, drawing a water-magic book with the other; her staff rests below. Window light catches its cover as she turns toward the viewer.",
+    "promptProse": "She sits balanced across a wooden step halfway up a brass-railed rolling library ladder, holding a heavy leather-bound grimoire open across her knees while her absorbed gaze traces hand-drawn arcane diagrams across yellowed vellum pages. A wooden caddy clipped to the ladder rail holds a brass magnifier and a stubby wax candle resting beside a ribboned scroll case. Fine golden dust motes dance thickly across sunlit air, dried lavender sprigs press flat inside an adjacent volume, and chalk ticks mark shelf indices along the oak beams. Towering tiered bookshelves packed with ancient folios climb vertically up both the shadowed left alcove and rear arches, while stained-glass lancet windows high on the right pour shafts of amber daylight across the lofty vaulted hall. Rich honeyed light cuts steeply against indigo gallery shadows as floating dust swirls lazily, captured from a candid angled upward view.",
     "promptTokens": [
-      "ladder",
-      "library",
-      "reaching",
-      "medium shot",
-      "hand on ladder",
-      "holding book",
-      "looking back",
-      "staff set aside",
-      "window light"
+      "sitting on library ladder",
+      "off-camera gaze",
+      "looking at arcane grimoire",
+      "brass-railed rolling ladder",
+      "heavy leather grimoire",
+      "hand-drawn magic diagrams",
+      "yellowed vellum pages",
+      "brass magnifying glass",
+      "ribboned scroll case",
+      "tall oak bookshelves",
+      "towering gothic library",
+      "vaulted stone ceiling",
+      "stained-glass lancet window",
+      "floating golden dust",
+      "chalk shelf markings",
+      "warm amber sunbeams",
+      "cool indigo shadows",
+      "scholarly quiet mood",
+      "ancient fantasy wonder",
+      "vertical architectural scale",
+      "low upward oblique angle",
+      "candid diagonal framing",
+      "shallow depth of field",
+      "cinematic light shafts",
+      "rich timber patina",
+      "sacred knowledge atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "library",
       "academy",
@@ -46,6 +63,41 @@
     ],
     "timeOfDay": "白天",
     "title": "洛琪希 · 魔法学院图书馆",
-    "animaCaption": "One hand braces on the ladder while the other draws out the water-magic book above her resting staff."
+    "animaCaption": "She sits securely on a wide wooden rolling ladder step, gazing down intently at arcane diagrams inside a heavy leather grimoire. A brass magnifier, stubby candle, and ribboned scroll case rest snugly inside a wooden ladder caddy beside her. Golden dust floats richly through sunlight, dried lavender presses inside a nearby folio, and chalk marks dark oak beams. Towering bookshelves soar upward along the left and rear arches while high stained-glass windows blaze amber on the right. Warm diagonal sunbeams pierce cool indigo shadows inside the lofty hall, framed from a candid low upward angle.",
+    "mossCharacterBox": [
+      0.34,
+      0.28,
+      0.78,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering tiered oak bookshelves overflowing with ancient leather folios",
+        "bbox": [
+          0.06,
+          0.02,
+          0.94,
+          0.26
+        ]
+      },
+      {
+        "caption": "tall high stained-glass lancet window pouring amber daylight rays",
+        "bbox": [
+          0.04,
+          0.68,
+          0.44,
+          0.96
+        ]
+      },
+      {
+        "caption": "brass-railed rolling library ladder descending toward shadowed floorboards",
+        "bbox": [
+          0.58,
+          0.6,
+          0.96,
+          0.86
+        ]
+      }
+    ]
   }
 }

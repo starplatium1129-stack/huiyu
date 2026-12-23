@@ -1,44 +1,54 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_skyline_roof",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 628,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "单膝蹲在天台边缘，手搭凉棚远眺龙门都市",
-    "camera": "sweeping slightly high over-the-shoulder rooftop wide angle overlooking sunset city traffic below her guardrail perch",
+    "action": "单膝蹲在天台边缘矮墙上，一手轻搭额前作凉棚远眺，另一手扶住天台栏杆，迎着暮风露出爽朗自信的笑容",
+    "camera": "dynamic low rooftop angle looking past angled satellite dishes toward towering neon-lit urban skyscrapers at dusk",
     "category": "泰拉都市",
     "characterId": "exusiai_arknights",
     "description": "狂风呼啸的龙门摩天大楼天台边缘，能天使单膝蹲在护栏顶端，单手搭成凉棚极目远眺下方穿梭如织的车流，身后的八支高阶铳械与金色光翼在夕阳下熠熠生辉——「目标坐标已锁定！准备好来一场突破重力极限的屋顶空中大漂移了吗？抓紧我的腰，我们出发！」",
     "id": "exusiai_arknights_skyline_roof",
     "lighting": "orange city dusk",
-    "location": "龙门天台",
+    "location": "霓虹初亮的龙门高层建筑天台水泥边缘",
     "mood": "自由洒脱",
     "negativeTokens": [],
     "outfitId": "city_rider",
-    "promptProse": "Captured in a sweeping slightly elevated over-the-shoulder wide perspective above the sunset skyline, Exusiai perches on one knee atop the rooftop guardrail shading her eyes to scan traffic below as orange dusk catches her eight guns and golden light wings.",
+    "promptProse": "She crouches agilely on one knee atop the concrete parapet of a tall city rooftop overlooking dense urban skyscrapers at dusk. One hand lifts to shade her eyes casually beneath her brow while her opposite hand grips the edge of a painted guardrail for relaxed balance. Turning her head outward toward the sprawling twilight skyline, she flashes a bright, fearless grin as evening wind ruffles her short hair. Slanted ventilation ducts, rooftop antenna masts, tangled cables, and glowing distant billboards populate the elevated city scene. Deep violet dusk meets fiery orange sunset clouds, igniting early neon accents across the stacked skyscrapers far below.",
     "promptTokens": [
       "1girl",
       "solo",
-      "guns",
-      "one knee",
-      "hand above eyes",
-      "railing",
-      "rooftop",
-      "cityscape",
+      "crouching",
+      "one knee up",
+      "hand shading eyes",
+      "hand on railing",
+      "wind-blown hair",
+      "confident grin",
+      "looking at skyline",
+      "dusk",
       "sunset",
+      "city rooftop",
+      "concrete parapet",
+      "towering skyscrapers",
+      "neon signs",
+      "antenna masts",
+      "ventilation ducts",
+      "rooftop cables",
+      "violet twilight",
+      "orange clouds",
+      "rim light",
+      "urban panorama",
+      "dynamic pose",
+      "low angle",
       "wide shot",
-      "looking down",
-      "glowing wings",
-      "orange lighting",
-      "from above",
-      "slightly high angle",
-      "over-the-shoulder",
-      "three-quarter view",
-      "depth of field"
+      "energetic mood",
+      "high altitude",
+      "dramatic sky"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "cityscape",
@@ -52,7 +62,42 @@
       "looking_down"
     ],
     "timeOfDay": "黄昏",
-    "title": "能天使 · 天台速递",
-    "animaCaption": "Captured in a sweeping slightly elevated over-the-shoulder wide shot across the sunset rooftop, she balances on one knee atop the guardrail shading her eyes toward the city traffic below while her eight guns and golden wings gleam behind."
+    "title": "能天使 · 龙门天台边缘的黄昏远眺",
+    "animaCaption": "At dusk on a high city rooftop, she crouches briskly on one knee along the concrete edge with one hand shielding her eyes to scan the skyline. Her free hand balances lightly on the nearby railing as warm evening wind blows through her short hair. She gazes far out across the towering neon-lit buildings with an energetic, confident smile. Ventilation vents, angled radio antennas, and industrial roof piping frame the dramatic height. Fiery amber sunset light fades into cool violet twilight sparkling with city lights below.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "concrete rooftop parapet and metal guardrail",
+        "bbox": [
+          0.64,
+          0.02,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "rooftop antenna mast and ventilation duct",
+        "bbox": [
+          0.06,
+          0.7,
+          0.72,
+          0.94
+        ]
+      },
+      {
+        "caption": "neon-lit skyscraper skyline at dusk",
+        "bbox": [
+          0.1,
+          0,
+          0.6,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,43 +1,95 @@
 {
   "kind": "blueprint",
   "id": "kurisu_lab_desk_late_night_coffee",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2322,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kurisu_lab_desk_late_night_coffee",
     "characterId": "makise_kurisu",
     "outfitId": "lab_coat_classic",
-    "title": "牧濑红莉栖 · 深夜实验室的咖啡温度",
+    "title": "牧濑红莉栖 · 深夜实验室的温热咖啡",
     "category": "日常陪伴",
-    "description": "未来道具研究所的白炽灯嗡嗡作响，显示器上还跳动着复杂的脉冲代码。红莉栖将刚冲泡好的热咖啡推到桌角，别过脸轻哼一声，手指却无意识地卷弄着胸前的红色领带。",
-    "recommendedSize": "832x1216",
-    "location": "dimly lit cluttered Akihabara lab with vintage CRT monitors and cables",
-    "action": "红莉栖将刚冲泡好的热咖啡推到桌角，别过脸轻哼一声，手指却无意识地卷弄着胸前的红色领带",
+    "description": "堆满旧式显像管显示器与线路的秋叶原实验室内，她斜倚在办公椅上推过一杯热咖啡，偏过脸望向荧光屏。",
+    "recommendedSize": "1536x960",
+    "location": "昏暗杂乱的秋叶原实验室工作桌旁",
+    "action": "斜坐在转椅里轻推桌面角落的马克杯，另一手搭在扶手上，眼神别向闪烁数据的旧显示器",
     "timeOfDay": "night",
-    "lighting": "cool bluish screen glow contrasting with warm incandescent desk lamp light",
-    "camera": "medium_shot",
-    "mood": "傲娇与温存",
-    "promptProse": "Sitting at the lab desk in late night, red-haired Kurisu slides a hot coffee mug across the table, looking aside with a subtle fond blush under monitor light.",
+    "lighting": "CRT屏幕青绿色微光与头顶昏黄台灯交叠，照亮桌面咖啡热气与凌乱电线",
+    "camera": "越过显示器边缘的斜角构图，营造偷窥般的生活实感",
+    "mood": "微甜克制、深夜烟火气",
+    "promptProse": "She leans back sideways in a worn swivel chair beside a crowded lab desk, pushing a steaming ceramic mug toward the corner edge while turning her gaze off-camera toward a glowing monitor. Two vintage CRT screens, a clattering mechanical keyboard, and a coiled soldering iron stand fill the foreground. Everyday clutter includes crumpled memo slips, tangled ethernet cables, an empty soda can, and a half-filled notepad of scribbled equations. To the left towers a metal shelving rack packed with circuit boards, to the right stretches a window showing blurred neon signs outside, and behind her sits a cluttered sofa heaped with binders. Cool cyan phosphor light mixes with a warm yellowing desk lamp as wisps of coffee steam rise, framed from a candid angled over-the-monitor perspective.",
     "promptTokens": [
-      "lab",
-      "desk",
-      "computer monitor",
-      "coffee mug",
-      "sitting",
-      "looking away",
-      "slight blush",
-      "steam",
-      "night",
-      "ambient lighting",
-      "medium shot"
+      "leaning in swivel chair",
+      "pushing coffee mug",
+      "off-camera gaze",
+      "looking at monitor",
+      "cluttered laboratory",
+      "akihabara apartment",
+      "vintage crt monitors",
+      "mechanical keyboard",
+      "steaming ceramic mug",
+      "soldering iron",
+      "tangled cables",
+      "crumpled memos",
+      "scribbled equations",
+      "metal shelving rack",
+      "circuit boards",
+      "neon window glow",
+      "cyan and amber contrast",
+      "rising coffee steam",
+      "late night",
+      "dim interior",
+      "candid angle",
+      "over-the-object framing",
+      "depth of field",
+      "cozy clutter",
+      "quiet companionship",
+      "realistic lighting",
+      "worn desk surface",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kurisu Makise sharing late night coffee at her lab desk with a shy blush.",
+    "animaCaption": "She leans sideways in a worn swivel chair at a crowded lab desk, sliding a steaming mug toward the corner while glancing off-camera at a monitor. Vintage CRT screens, a mechanical keyboard, and a soldering iron stand anchor the foreground. Crumpled memos, tangled cables, a soda can, and scribbled equations clutter the desk. Metal circuit racks rise left, a neon-lit window sits right, and a binder-covered sofa blurs behind. Cyan screen glow clashes with warm desk light as steam curls upward, shot from a candid angled view.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage CRT monitors with glowing text",
+        "bbox": [
+          0.22,
+          0.03,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "steaming ceramic coffee mug on desk corner",
+        "bbox": [
+          0.64,
+          0.66,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "metal shelving rack packed with circuit boards",
+        "bbox": [
+          0.06,
+          0.72,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

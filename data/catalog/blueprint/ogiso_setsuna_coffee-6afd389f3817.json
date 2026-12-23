@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_coffee",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2374,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ogiso_setsuna_coffee",
     "characterId": "ogiso_setsuna",
@@ -12,31 +12,85 @@
     "title": "小木曾雪菜 · 咖啡店的歌单",
     "category": "休息",
     "description": "咖啡还热着，雪菜在纸上列下想唱的几首歌，停笔想了想，又补上一首旧曲。",
-    "location": "cafe table",
-    "action": "咖啡还热着，雪菜在纸上列下想唱的几首歌，停笔想了想，又补上一首旧曲",
+    "location": "靠窗复古咖啡馆木桌",
+    "action": "坐在木桌前轻握钢笔在便签纸上写下歌单，停笔微思后轻添一行",
     "timeOfDay": "afternoon",
     "lighting": "warm window light",
-    "camera": "medium shot",
+    "camera": "soft diagonal cafe angle framing steaming cup, window light, and notebook",
     "mood": "轻松",
-    "promptProse": "Seated at a small round table in a sun-drenched second-floor cafe overlooking a bustling city intersection, Setsuna neatly pens a list of favorite pop ballads onto the back of a paper napkin. A warm ceramic mug of caramel latte with latte art sits beside a silver pen and her phone, while bright morning daylight bathes her radiant, cheerful smile.",
+    "promptProse": "Inside a serene neighborhood café during warm afternoon hours, she sits angled gently at a round wooden table beside a wide street-facing glass window. Pausing with a slim fountain pen poised between her fingertips, she gazes thoughtfully down over a handwritten cream paper setlist tucked beside her forearm. A freshly poured ceramic coffee cup releases delicate wisps of steam next to a small chrome spoon, folded napkin, and saucer ringed with soft window reflections. Warm timber shelving, hanging Edison bulbs, and soft blurred plants fill the quiet interior behind her chair. Crisp slanted daylight catches golden dust motes above the tabletop, giving the reflective songwriting pause calm nostalgic grace.",
     "promptTokens": [
-      "sitting",
-      "second-floor cafe table",
-      "writing on napkin",
-      "caramel latte with art",
-      "silver pen and phone",
-      "busy street intersection below",
-      "bright morning daylight",
-      "radiant cheerful smile",
-      "long glossy dark hair",
-      "medium shot"
+      "retro neighborhood cafe",
+      "warm afternoon sun",
+      "round wooden table",
+      "seated leaning forward",
+      "slim fountain pen",
+      "handwritten song list",
+      "cream paper sheet",
+      "pausing thoughtfully",
+      "off-camera downward gaze",
+      "steaming porcelain coffee",
+      "ceramic saucer",
+      "small chrome spoon",
+      "folded paper napkin",
+      "street-facing glass window",
+      "hanging edison bulbs",
+      "timber cafe shelving",
+      "potted indoor greenery",
+      "soft diagonal angle",
+      "reflective nostalgic mood",
+      "crisp slanted daylight",
+      "golden dust motes",
+      "cozy quiet interior",
+      "shallow background blur",
+      "warm amber bounce",
+      "tactile wood grain",
+      "delicate steam wisps",
+      "unhurried cafe pause",
+      "solo composition",
+      "photo background"
     ],
-    "animaCaption": "Seated at a sunny second-floor cafe table above the busy street, she writes song titles on a napkin beside her caramel latte and phone. Bright morning window light illuminates her cheerful smile and the silver pen in her hand.",
+    "animaCaption": "At a quiet wooden café table in bright afternoon sun, she leans softly over a small cream sheet of paper listing favorite songs with a slim pen. Her pen pauses gently above the page as her thoughtful eyes linger downward considering one more classic tune. A steaming porcelain coffee cup and saucer rest beside the handwritten list, glowing under warm window light. Blurred wooden café shelves and glowing pendant bulbs frame the tranquil interior background. Crisp golden highlights and gentle quiet create a heartfelt, cozy afternoon pause.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming coffee cup",
+        "bbox": [
+          0.58,
+          0.56,
+          0.76,
+          0.72
+        ]
+      },
+      {
+        "caption": "handwritten song list",
+        "bbox": [
+          0.62,
+          0.34,
+          0.82,
+          0.54
+        ]
+      },
+      {
+        "caption": "sunlit cafe window",
+        "bbox": [
+          0.08,
+          0.68,
+          0.6,
+          0.96
+        ]
+      }
+    ]
   }
 }

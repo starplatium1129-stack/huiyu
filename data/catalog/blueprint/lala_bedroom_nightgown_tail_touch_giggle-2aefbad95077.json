@@ -1,45 +1,61 @@
 {
   "kind": "blueprint",
   "id": "lala_bedroom_nightgown_tail_touch_giggle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1238,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "侧卧床上被触碰尾巴尖端，满面通红蜷缩娇笑，薄纱睡裙半透雪肌，身姿曼妙",
-    "camera": "medium shot, bedside intimate framing, sensitive blush focus",
+    "action": "侧卧在柔软白色床褥间，轻抱圆润抱枕偏头低笑，尾巴尖端轻卷在被褥边缘",
+    "camera": "略低平斜侧角构图，前景柔软被褶形成自然框景",
     "category": "日常挑逗",
     "characterId": "lala_satalin_deviluke",
     "coverageTags": [
       "bedroom"
     ],
-    "description": "月光如水洒入的少女卧房大床上，菈菈侧卧在柔软蓬松的羽绒被中。她身穿半透明的薄透粉色丝绸睡裙，心形领口大敞露出深邃事业线。梨斗不小心碰到了她尾巴末端的黑色爱心尖端，菈菈整个人猛地缩起双肩，满面通红地弓起腰肢，嘴里发出断续娇羞的轻笑喘息——「呀啊……！梨斗，尾巴……尾巴不行啦！碰那里的话……身体会变得麻酥酥的没有力气哦……！」",
+    "description": "柔和星灯点缀的温馨卧房内，她侧卧于松软白色枕堆之间，轻抱抱枕把脸埋低轻笑，床头暖黄夜灯洒下温润微光。",
     "id": "lala_bedroom_nightgown_tail_touch_giggle",
-    "lighting": "窗外皎洁月华与床头暖色小夜灯交融的浪漫柔光",
-    "location": "女生卧房纯白大床被褥中央",
-    "mood": "娇羞敏感",
+    "lighting": "床头暖黄小夜灯柔和照亮枕面，窗外深蓝月色透入轻纱",
+    "location": "铺有纯白床褥与温暖星灯的深夜女生卧房",
+    "mood": "甜美俏皮、安心慵懒",
     "negativeTokens": [
       "nude"
     ],
     "outfitId": "pajamas_negligee",
-    "promptProse": "Lala curls on the sheets with a startled laugh as her off-frame companion accidentally brushes her tail beside the bed. Cool moonlight and the small bedside lamp meet across the folds of the bedding.",
+    "promptProse": "Reclining on her side across the plush white bedding, she tucks one cheek toward a round cushion and glances down smiling faintly as her slender tail curls playfully beside the pillow edge. A glowing globe lamp on the white nightstand casts soft honey highlights across a half-empty mug of warm milk and a neat stack of picture books. Nearby clutter includes a pastel notebook, a pair of colorful hair clips, and a small glass jar of star-shaped candies. To the left, sheer window curtains billow gently against the deep midnight sky, while a wooden shelf lined with potted succulents stretches quietly along the right background. Warm bedside amber balances cool moonlight blue as soft dust motes drift slowly in a candid angled frame.",
     "promptTokens": [
-      "lying on side",
-      "curled up",
-      "bed",
-      "duvet",
-      "bedroom",
-      "demon tail",
-      "heart-shaped tail",
-      "heavy blush",
-      "giggling",
-      "startled",
-      "moonlight",
-      "warm lighting",
-      "night",
-      "medium shot"
+      "cozy modern bedroom",
+      "photo background",
+      "reclining on side",
+      "off-camera gaze",
+      "smiling downward",
+      "plush white bedding",
+      "round throw cushion",
+      "curling playful tail",
+      "glowing globe night lamp",
+      "white nightstand",
+      "mug of warm milk",
+      "stacked picture books",
+      "pastel notebook",
+      "star candy jar",
+      "small hair clips",
+      "sheer window curtains",
+      "deep midnight sky",
+      "wooden wall shelf",
+      "potted succulents",
+      "warm amber lamplight",
+      "cool blue moonlight",
+      "soft dreamy shadows",
+      "gentle breeze",
+      "candid angled framing",
+      "low bedside perspective",
+      "shallow depth of field",
+      "sweet playful mood",
+      "relaxed cozy atmosphere",
+      "soft pillow texture",
+      "night"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -52,9 +68,44 @@
       "cleavage"
     ],
     "timeOfDay": "深夜",
-    "title": "菈菈 · 闺房薄纱睡裙的尾巴敏感小调",
+    "title": "菈菈 · 深夜床畔的星灯轻笑",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Curled on her side amid the white duvet in a sheer pink silk negligee, Lala hunches her shoulders and bursts into a flustered giggle as an off-frame hand brushes her sensitive tail tip. Cool moonlight meets the warm bedside lamp across the sheets."
+    "animaCaption": "She reclines on her side in soft white bedding, hugging a round cushion and smiling downward while her tail curls playfully near the pillow edge. A small glowing globe lamp lights a ceramic mug of warm milk and stacked books on the nightstand. A pastel notebook, small hair clips, and a jar of star candies add cozy everyday clutter. Sheer curtains sway beside midnight windows on the left while a wooden shelf with potted succulents runs across the right background. Warm amber lamplight meets cool blue moonlight as faint air movement stirs the curtains in a candid angled shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.2,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing globe night lamp and ceramic mug of warm milk on white nightstand",
+        "bbox": [
+          0.34,
+          0.72,
+          0.68,
+          0.94
+        ]
+      },
+      {
+        "caption": "wooden shelf holding small potted succulents and pastel notebooks",
+        "bbox": [
+          0.06,
+          0.62,
+          0.34,
+          0.94
+        ]
+      },
+      {
+        "caption": "sheer billowing curtains framing the dark midnight bedroom window",
+        "bbox": [
+          0.06,
+          0.03,
+          0.68,
+          0.24
+        ]
+      }
+    ]
   }
 }

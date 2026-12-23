@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "akeno_lightning_miko_thunderbolt",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1285,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "akeno_lightning_miko_thunderbolt",
-    "title": "姬岛朱乃 · 降魔雷光神圣制裁",
+    "title": "姬岛朱乃 · 雷光神社的苍穹降临",
     "category": "身份高光",
     "characterId": "akeno_himejima",
     "description": "幽暗雷云密布的神社上空，朱乃展开一对由堕天使羽翼与雷电符文交织的黑色神圣羽翼。她身着纯白绯袴巫女服，单手虚引苍蓝色的狂暴神圣雷光，黑色高马尾在雷霆风暴中高高扬起，嘴角勾起一抹令人战栗的从容微笑——「啊啦啊啦……竟敢在神社里撒野，准备好接受雷光的净化了吗？」",
-    "location": "电闪雷鸣的神社鸟居上方高空",
-    "action": "展开堕天使黑翼悬停半空，单手引落万丈雷光，眼神从容中透着致命威严",
+    "location": "电闪雷鸣、乌云翻滚的古老神社鸟居高空",
+    "action": "展开漆黑羽翼轻盈跪倚于鸟居横梁之上，单手高举引落璀璨雷光，眼神从容俯瞰远方暴风雨夜空",
     "timeOfDay": "暴风雨夜",
     "lighting": "撕裂夜空的苍蓝万丈雷电强光与清冷残月",
-    "camera": "dramatic low-angle three-quarter storm perspective looking up past spread black fallen-angel wings and blue lightning bolts above distant shrine torii, cowboy shot",
+    "camera": "dramatic vertical low-angle shot framing the towering vermilion torii gate, sweeping black wings, and branching storm lightning",
     "mood": "神圣威严",
     "sceneTags": [
       "storm",
@@ -33,34 +33,77 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Captured from a dramatic low-angle, dynamically tilted storm perspective looking up from beneath the shrine roof, Akeno floats in her miko robes with black fallen-angel wings unfurled guiding crackling blue lightning against billowing storm clouds.",
+    "promptProse": "She perches poised atop the rain-slicked upper crossbeam of a colossal vermilion shrine gate rising above stormy mountaintop treetops. Wide dark feathered wings unfurl behind her shoulders, silhouetted fiercely against rolling indigo thunderclouds split by blazing arcs of electric gold. Raising one graceful hand effortlessly skyward, she calls down a crackling bolt of celestial lightning while her calm, commanding gaze stays fixed off-camera across the tempestuous valley. Wind-whipped rain streaks diagonally across carved wooden eaves and fluttering white sacred paper charms. Dazzling white-gold arcs wash dramatic rimlight over wet lacquerwork and turbulent swirling storm mist.",
     "promptTokens": [
-      "miko outfit",
-      "black wings",
-      "spread wings",
-      "floating in air",
-      "thunderstorm",
-      "massive lightning strike",
-      "blue lightning",
-      "bright electrical glow",
-      "storm clouds",
-      "rim light",
-      "volumetric lighting",
-      "distant torii below",
-      "from below",
-      "low angle",
-      "dutch angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "vermilion torii gate",
+      "stormy mountain night",
+      "perched on crossbeam",
+      "dark feathered wings",
+      "branching lightning bolt",
+      "golden electric arcs",
+      "raised commanding hand",
+      "off-camera distant gaze",
+      "serene formidable smile",
+      "rolling thunderclouds",
+      "wind-whipped rain streaks",
+      "wet lacquered timber",
+      "sacred paper charms",
+      "vertical low angle",
+      "blinding rim lighting",
+      "deep indigo tempest",
+      "swirling storm mist",
+      "dark forest canopy",
+      "supernatural majesty",
+      "dramatic high contrast",
+      "crisp rain highlights",
+      "dynamic winged silhouette",
+      "electric storm atmosphere",
+      "monumental gate scale",
+      "night sky illumination",
+      "turbulent atmospheric depth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "outfitId": "official_miko_robe",
     "coverageTags": [
       "iconic",
       "combat"
     ],
-    "animaCaption": "Captured from a dramatic low-angle tilted storm perspective above the distant shrine torii, Akeno hovers with black fallen-angel wings spread wide guiding blinding blue lightning down from dark thunderclouds."
+    "animaCaption": "High above a storm-lashed mountain shrine, she kneels gracefully along the topmost beam of a monumental vermilion torii gate. Sweeping dark feathered wings spread wide into the churning midnight sky as brilliant golden-white lightning branches fiercely behind her. One lifted hand directs the roaring discharge downward while her serene, formidable gaze sweeps off-frame over the darkened forest canopy. Driven sheets of rain catch blinding electric flashes across damp timber rafters and swaying hillside pines. Dramatic storm clouds and intense vertical scale evoke majestic supernatural command.",
+    "mossCharacterBox": [
+      0.28,
+      0.24,
+      0.72,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering rain-slicked vermilion shrine torii gate crossbeam",
+        "bbox": [
+          0.64,
+          0.02,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "caption": "blazing branching lightning arcs tearing through indigo thunderclouds",
+        "bbox": [
+          0.02,
+          0.14,
+          0.42,
+          0.88
+        ]
+      },
+      {
+        "caption": "sweeping dark feathered wings spreading against stormy flashes",
+        "bbox": [
+          0.16,
+          0.04,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

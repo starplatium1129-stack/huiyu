@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_sfw_b6_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1586,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "tatsumaki_sfw_b6_04",
-    "title": "战栗的龙卷 · 浮空花廊的傲娇花嫁",
+    "title": "战栗的龙卷 · 浮空花廊的黄昏微赧",
     "category": "圣洁花嫁",
     "characterId": "tatsumaki",
     "outfitId": "sfw_bridal",
     "description": "龙卷用念动力托住裙摆，穿着黑绿相间的婚纱悬浮在玫瑰花廊中央；她一手抱花、一手叉腰，先嫌弃头纱太长，听见钟声后却把脸别开，耳尖泛起不肯承认的红。",
-    "location": "high-rise rose promenade above City A",
-    "action": "玫瑰花廊上用念动力托起头纱悬浮，听见钟声后别脸耳尖发红",
+    "location": "高空玫瑰花廊观景露台",
+    "action": "轻盈浮坐于雕花石栏边缘，指尖微扬让玫瑰花瓣悬于空中，听见远处钟声后微微别脸耳尖泛红",
     "timeOfDay": "黄昏",
     "lighting": "sunset rim light with emerald telekinetic fill",
-    "camera": "medium full shot, vertical framing",
+    "camera": "elevated three-quarter wide view framing the high-rise rose archway and distant skyline",
     "mood": "最强超能力者不肯承认的柔软",
     "sceneTags": [
       "wedding_dress",
@@ -31,20 +31,40 @@
       "sunset",
       "rose_bouquet"
     ],
-    "promptProse": "Tatsumaki holds the bouquet in one arm, other hand on her hip, turning her blushing face aside; telekinesis lifts the veil and hem clear of the floor, golden-hour light rimming the veil against emerald light.",
+    "promptProse": "High above a sprawling dusk skyline, a stone promenade winds beneath arched trellises heavy with blooming crimson and ivory roses. She perches lightly along the carved marble balustrade, knees drawn close while one hand lifts effortlessly to suspend a drifting swirl of rose petals in midair. As distant tower chimes echo across the clouds, she turns her head sharply toward the glowing horizon with faint warmth coloring her cheeks. Wrought-iron lanterns flicker awake along the curving walkway, illuminating falling blossoms and shimmering green motes of floating energy. Layers of violet twilight clouds and glittering city lights sink far below the dramatic open terrace.",
     "promptTokens": [
-      "bouquet",
-      "floating",
-      "flower arch",
-      "dusk",
-      "cowboy shot",
-      "hand on hip",
-      "blushing ears",
-      "looking aside",
-      "rim light"
+      "high-rise promenade",
+      "rose trellis archway",
+      "sunset skyline",
+      "marble balustrade",
+      "perched pose",
+      "levitating petals",
+      "emerald energy motes",
+      "crimson roses",
+      "ivory roses",
+      "wrought-iron lantern",
+      "turned head",
+      "flushed cheeks",
+      "off-camera gaze",
+      "twilight clouds",
+      "distant city lights",
+      "evening breeze",
+      "stone walkway",
+      "elevated perspective",
+      "wide framing",
+      "violet sky",
+      "golden horizon",
+      "warm lantern glow",
+      "magical atmosphere",
+      "falling blossoms",
+      "depth of field",
+      "dramatic scale",
+      "clean linework",
+      "rich lighting",
+      "fantasy terrace"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +74,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "One arm holds the bouquet while telekinesis lifts the veil and hem clear of the floor."
+    "animaCaption": "A grand high-rise rose promenade stretches above a glowing city at sunset. She sits perched on the carved stone balustrade with a raised hand levitating a gentle stream of crimson rose petals in the air. Her head turns away toward the twilight skyline, wearing a shy flushed expression as evening breezes sweep across the terrace. Ornate floral arches, warm iron lanterns, and distant cloud banks frame the elevated balcony with rich depth. Translucent emerald sparkles drift beside the floating petals against a violet and gold sky.",
+    "mossCharacterBox": [
+      0.24,
+      0.36,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "arched rose trellis blooming with crimson and ivory flowers",
+        "bbox": [
+          0.02,
+          0.04,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "ornate carved marble balustrade along the terrace edge",
+        "bbox": [
+          0.58,
+          0,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "glowing wrought-iron lantern beside the stone pillar",
+        "bbox": [
+          0.18,
+          0.74,
+          0.52,
+          0.9
+        ]
+      }
+    ]
   }
 }

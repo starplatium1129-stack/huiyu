@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_intimate_kitchen_flour_hug",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2010,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "characterId": "sumizome_nozomi",
     "outfitId": "stella_yellow",
@@ -12,37 +12,94 @@
     "title": "墨染希 · 咖啡馆打烊后的面粉私语",
     "category": "私密温存",
     "description": "打烊后的星光咖啡馆后厨里，只留有一盏操作台上的暖光吊灯。系着奶黄围裙的希在料理台前揉着松软的面团。因专注而微微喘息，她停下动作，有些害羞地抬起手背轻拂微热的面颊，鼻尖与腮边沾着一小抹白面粉，眼眸湿润明亮，流露出甜美动人的诱人神情。",
-    "recommendedSize": "832x1216",
-    "location": "closed cafe kitchen counter",
-    "action": "因专注而微微喘息，她停下动作，有些害羞地抬起手背轻拂微热的面颊，鼻尖与腮边沾着一小抹白面粉",
+    "recommendedSize": "1536x960",
+    "location": "打烊后暖灯微亮的咖啡馆木质料理台",
+    "action": "倚在洒满白面粉的料理台旁，略带害羞抬起手背轻拂微热面颊，鼻尖沾着一小抹白面粉",
     "timeOfDay": "night",
     "lighting": "warm hanging pendant lamp over stainless counter",
-    "camera": "cowboy_shot",
+    "camera": "Warm after-hours cafe counter angle framed by dusting flour and soft light",
     "mood": "温存与柔媚",
-    "promptProse": "In the quiet back kitchen of the closed cafe at night, Sumizome Nozomi pauses while kneading dough in her striped yellow apron. She shyly brushes her flour-dusted cheek with the back of her hand, blushing with an alluring sweet expression under the warm pendant light.",
+    "promptProse": "Inside a quiet cafe kitchen after closing time at night, she leans softly beside a wide wooden pastry counter dusted generously with fine white flour. Catching her breath gently with a shy, affectionate smile, she raises the back of her hand to brush her warm cheek while a tiny smudge of flour lingers lightly across her nose. A heavy wooden rolling pin, stacked ceramic mixing bowls, and neatly spaced dough rounds rest calmly beneath the low amber glare of pendant lamps. Suspended brass whisks and dark chalkboard menus recede softly into muted shadows along the quiet brick wall behind her. Fine flour dust hangs faintly through warm golden beams, filling the peaceful room with honest warmth and tender late-night charm.",
     "promptTokens": [
       "1girl",
       "solo",
-      "brown hair",
-      "apron",
-      "yellow apron",
-      "baking",
-      "dough",
-      "kitchen",
-      "counter",
-      "blushing",
-      "flour on face",
-      "hand to face",
-      "sweet smile",
-      "alluring",
-      "warm lighting",
-      "cowboy shot"
+      "leaning",
+      "hand on cheek",
+      "shy smile",
+      "looking aside",
+      "off-camera gaze",
+      "flour smudge",
+      "lightly flushed",
+      "cafe kitchen",
+      "wooden counter",
+      "dusted flour",
+      "rolling pin",
+      "ceramic bowl",
+      "pastry dough",
+      "hanging utensils",
+      "brick wall",
+      "chalkboard menu",
+      "pendant lamp",
+      "warm amber light",
+      "night",
+      "airborne dust",
+      "cozy atmosphere",
+      "horizontal framing",
+      "shallow depth of field",
+      "photo background",
+      "intimate warmth",
+      "after hours",
+      "soft shadows"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sumizome Nozomi alone in the cafe kitchen, blushing sweetly with flour on her cheek while baking.",
+    "animaCaption": "She leans gently against a flour-dusted wooden counter inside a closed cafe kitchen late at night. Smiling shyly with a soft smudge of white flour across her nose, she lifts the back of one hand thoughtfully toward her warm flushed cheek. A wooden rolling pin, pale ceramic mixing bowl, and resting pastry dough spread cleanly across the warm illuminated tabletop. Hanging copper utensils and dim chalkboard menus dissolve softly into dark cozy shadows along the brick wall behind her. Golden pendant light catches faint airborne flour motes, crafting an endearing, intimate after-hours moment.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "flour-dusted wooden pastry counter in foreground",
+        "bbox": [
+          0.6,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "wooden rolling pin beside ceramic mixing bowl",
+        "bbox": [
+          0.62,
+          0.6,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "hanging copper utensils against dark brick wall",
+        "bbox": [
+          0.08,
+          0.06,
+          0.44,
+          0.34
+        ]
+      },
+      {
+        "caption": "warm glowing pendant lamp overhead",
+        "bbox": [
+          0.02,
+          0.38,
+          0.24,
+          0.62
+        ]
+      }
+    ]
   }
 }

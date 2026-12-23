@@ -1,44 +1,50 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_shopping_date_armpull",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1858,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_nino_shopping_date_armpull",
     "characterId": "nakano_nino",
-    "title": "中野二乃 · 时尚街头的强气挽手",
+    "title": "中野二乃 · 繁华街头的自信午后",
     "category": "现代日常",
     "outfitId": "stylish_purple_camisole",
     "description": "周末阳光璀璨的商业街精品店门口，身穿紫黑吊带与牛仔短裤的二乃毫不客气地一把挽住你的臂弯，将半个身子的温软紧紧贴在你身侧。少女微扬下巴，眼神神采飞扬——「发什么呆呢？今天的行程全由我定，下一家店陪我去试香水，不准拒绝！」",
-    "action": "紧紧挽住对方手臂，身姿修长挺拔，自信娇蛮地抬头指路",
-    "location": "繁华都会时尚商业街",
+    "action": "坐在时尚街边露天高脚椅上微倾身指尖指向远处橱窗，偏头笑意自信骄傲",
+    "location": "繁华都会时尚商业街露天咖啡座",
     "timeOfDay": "午后",
     "mood": "亲昵霸道",
     "lighting": "繁华商业街晴朗正午的阳光漫射",
-    "camera": "lively first-person slightly high tilted boulevard angle looking down as she clings to your arm grinning boldly upward, cowboy shot",
+    "camera": "eye-level urban wide framing, crisp afternoon boulevard light",
     "promptTokens": [
-      "city street",
-      "shopping",
-      "holding arm",
-      "arm in arm",
-      "clinging to arm",
-      "camisole",
-      "denim shorts",
-      "confident",
-      "smile",
-      "sunny day",
-      "cowboy shot",
-      "leaning",
-      "looking up",
-      "sunlight",
-      "pov",
-      "from above",
-      "slightly high angle",
-      "dutch angle",
-      "three-quarter view",
-      "depth of field"
+      "photo background",
+      "urban shopping boulevard",
+      "sidewalk cafe stool",
+      "marble bistro table",
+      "perched pose",
+      "pointing hand",
+      "confident smile",
+      "sideways gaze",
+      "iced coffee glass",
+      "paper shopping bags",
+      "striped canvas awning",
+      "glass storefronts",
+      "boutique displays",
+      "boulevard trees",
+      "afternoon sunlight",
+      "street bokeh",
+      "city rhythm",
+      "warm highlights",
+      "crisp shadows",
+      "vibrant urban mood",
+      "eye level framing",
+      "wide street view",
+      "polished aesthetic",
+      "sunny charm",
+      "shallow depth",
+      "breezy city air"
     ],
     "sceneTags": [
       "city",
@@ -56,12 +62,47 @@
       "dutch_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Shot from a lively first-person slightly high, gently tilted perspective walking down the bright shopping street, Nino clings possessively to the viewer’s arm leaning close and gazing upward with a daring radiant smile.",
+    "promptProse": "Perched comfortably on a sleek curved stool at a sunny sidewalk cafe along a bustling metropolitan fashion boulevard, she leans forward briskly over a small marble bistro table. One hand points confidently sideways toward gleaming boutique displays down the tree-lined street, while her other hand rests beside an iced latte glass and stacked shopping bags on the chair beside her. Turning her chin proudly toward the sunlit streetscape, she wears an animated, self-assured smile full of lively charm. Warm afternoon sunlight glints across glass storefronts, striped awnings, swaying ginkgo leaves, and cheerful pedestrian bokeh beyond the curb. The crisp urban framing radiates bright city rhythm and confident afternoon energy.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Shot from a lively first-person slightly high tilted angle along the sunny shopping boulevard, Nino hugs your arm possessively in her purple camisole and denim shorts beaming boldly up at you."
+    "animaCaption": "She perches briskly on a curved cafe stool beside a marble bistro table along a bright urban shopping boulevard. Pointing confidently sideways toward gleaming boutique windows, she smiles warmly with spirited self-assurance. An iced coffee glass and neat paper shopping bags sit beside her beneath striped canvas awnings and golden afternoon glare. Glass storefronts, street lamps, and swaying green boulevard trees dissolve smoothly into vibrant background bokeh. The eye-level urban framing feels lively, polished, and full of sunlit charm.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "small marble bistro table holding iced coffee glass",
+        "bbox": [
+          0.54,
+          0.52,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "neat paper shopping bags beside cafe stool",
+        "bbox": [
+          0.64,
+          0.14,
+          0.96,
+          0.36
+        ]
+      },
+      {
+        "caption": "sunlit boutique glass storefronts along boulevard",
+        "bbox": [
+          0.06,
+          0.42,
+          0.52,
+          1
+        ]
+      }
+    ]
   }
 }

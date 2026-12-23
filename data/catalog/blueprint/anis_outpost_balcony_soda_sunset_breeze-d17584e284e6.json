@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "anis_outpost_balcony_soda_sunset_breeze",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1819,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "anis_outpost_balcony_soda_sunset_breeze",
-    "title": "阿尼斯 · 前哨基地露台的傍晚汽水与微风",
+    "title": "阿尼斯 · 前哨基地露台的傍晚汽水",
     "category": "羁绊日常",
     "characterId": "anis_nikke",
     "outfitId": "off_duty_soda_break",
     "adult": false,
     "description": "暮色渐浓的前哨基地指挥中心露台上，温柔的晚风吹拂着金属护栏。阿尼斯穿着宽大的暖黄色连帽卫衣与休闲卷边短裤，慵懒地倚靠在栏杆边。她一手握着刚拉开拉环的冰镇汽水铝罐，罐身凝结着晶莹的水珠，顺势贴在被晚风吹红的脸颊上降温。她侧头注视着身旁的指挥官，清澈的蓝眼睛弯成柔和的月牙，调侃着今天的日常吐槽，金发在晚霞中镀上一层温暖的蜜色光晕。",
-    "location": "前哨基地高层金属露台，背景是暮光中的基地建筑群",
-    "action": "侧身手倚露台护栏，另一手拿汽水罐贴在脸颊，温和浅笑交谈",
+    "location": "暮光中的高层金属露台护栏旁",
+    "action": "侧身轻倚金属露台护栏，一手将冰凉汽水罐贴近微热脸颊，含笑望向晚霞浸染的基地建筑群",
     "timeOfDay": "黄昏",
     "lighting": "柔和的金橙色夕阳余晖与基地暖色夜景地灯交织",
-    "camera": "three-quarter side angle, medium close-up",
+    "camera": "Expansive sunset balcony perspective overlooking glowing skyline towers",
     "mood": "惬意温情",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "slice_of_life",
       "character_featured"
@@ -38,25 +38,73 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "outpost balcony",
-      "sunset sky",
-      "holding soda can",
-      "can against cheek",
       "leaning on railing",
-      "oversized yellow hoodie",
-      "shorts",
-      "bare legs",
+      "holding soda can",
+      "against cheek",
       "gentle smile",
+      "looking aside",
+      "off-camera gaze",
+      "metal balcony",
+      "steel railing",
+      "outpost skyline",
+      "futuristic towers",
+      "sunset",
       "golden hour",
-      "wind",
-      "warm lighting",
-      "three-quarter side view",
-      "medium close-up"
+      "crimson clouds",
+      "twilight violet",
+      "riveted deck",
+      "blinking beacons",
+      "evening breeze",
+      "warm rim light",
+      "atmospheric haze",
+      "scifi cityscape",
+      "expansive view",
+      "horizontal framing",
+      "shallow depth of field",
+      "restorative mood",
+      "peaceful pause",
+      "vibrant sky",
+      "candid charm"
     ],
-    "promptProse": "Framed from a relaxed three-quarter side medium close-up beside the outpost balcony railing at golden hour, Anis leans comfortably on her elbow pressing a condensation-beaded soda can to her cheek. Warm sunset light catches her honey-blonde hair and bright blue eyes in an easygoing off-duty smile.",
+    "promptProse": "High above the sprawling outpost towers during golden dusk, she leans sideways against the cool brushed steel railing of an open observation balcony. Pressing a frosted soda can playfully against her warm cheek with one hand, she turns a relaxed, gentle smile out toward amber clouds drifting over the metallic horizon. Long crimson rays slice warmly across wind-swept railing cables, riveted deck plates, and distant lit walkways threading between towering steel structures. Tiny aviation beacons blink faintly across the deepening purple sky while cool evening breezes ruffle stray hair strands softly across her shoulder. Expansive dusk light and unhurried camaraderie shape the lofty overlook into a serene, restorative pause at day's end.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a candid three-quarter side medium close-up along the sunset outpost balcony railing, Anis presses a chilled soda can against her smiling cheek as golden breeze ripples her oversized honey-yellow hoodie."
+    "animaCaption": "She leans comfortably sideways against a steel railing on an elevated metal balcony overlooking a sprawling outpost skyline at sunset. With one chilled aluminum soda can held playfully against her cheek, she gazes softly across glowing orange clouds spreading over distant futuristic towers. Warm amber light washes cleanly over riveted floor grates, cable rails, and scattered blinking beacon lights fading into twilight violet. Gentle evening breeze carries subtle atmospheric haze between the far layered buildings below. Balanced golden rim light and calm blue shadows capture an easy, refreshing moment of dusk tranquility.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "brushed steel balcony railing across foreground",
+        "bbox": [
+          0.6,
+          0.04,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "chilled aluminum soda can held near cheek",
+        "bbox": [
+          0.34,
+          0.44,
+          0.48,
+          0.54
+        ]
+      },
+      {
+        "caption": "sprawling futuristic outpost skyline under sunset",
+        "bbox": [
+          0.06,
+          0.02,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

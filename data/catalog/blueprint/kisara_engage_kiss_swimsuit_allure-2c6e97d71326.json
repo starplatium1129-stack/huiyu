@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kisara_engage_kiss_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3226,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "kisara_engage_kiss_swimsuit_allure",
     "characterId": "kisara_engage_kiss",
-    "title": "木更 · 沙滩遮阳伞下的病娇甜蜜投喂",
+    "title": "木更 · 沙滩遮阳伞下的冰镇葡萄时光",
     "category": "夏日海滩",
-    "action": "半跪在沙滩垫边缘，单手捏着一颗饱满多汁的冰镇去皮巨峰葡萄递到你的唇边，粉色眼眸闪烁着溺爱的甜腻微光",
-    "location": "悬崖高档度假区私人沙滩遮阳伞下的豪华充气软垫",
+    "action": "半跪在宽大的沙滩软垫边缘，单手捏起一颗晶莹剔透的冰镇巨峰葡萄轻举在光影中，粉色眼眸闪烁甜美笑意。",
+    "location": "悬崖高档度假区私人沙滩遮阳伞下的柔软气垫",
     "timeOfDay": "盛夏午后",
     "lighting": "遮阳伞过滤后的粉紫漫射光线，照亮微卷粉色长发与湿润多汁的葡萄，带来浓稠甘美的恋爱窒息感",
-    "camera": "close-up portrait, shallow depth of field, intense first-person POV, sweet possessive gaze",
+    "camera": "Low sunlit close three-quarter framing beneath a breezy tropical umbrella, glittering ocean bay and pale cliffside curving softly in background bokeh.",
     "mood": "极度深情、独占欲满载与甜腻到发晕的病娇恋爱感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海浪在伞外发出慵懒的声响。木更半跪在软垫上，修长的双腿紧紧挨着你，粉色的长发垂落在你的臂弯里。她两手捧着洗净的冰镇巨峰葡萄，将最甜的一颗轻轻抵在你的唇瓣上，粉色双眸深处泛着近乎沉醉的爱意微光——「修～张开嘴，啊——！冰镇葡萄剥好了哦。今天修的视线只能停留在木更身上，就算是沙滩上路过的漂亮女孩子也不准看一眼！如果不听话的话……木更可是会把修的嘴唇直接当成葡萄吃掉的哦♪」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,23 +37,74 @@
       "sweet_yandere"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long pink hair",
-      "pink eyes",
-      "black and violet bikini",
-      "kneeling on beach cushion",
-      "feeding grape to viewer POV",
-      "intense sweet possessive smile",
-      "beach umbrella shade",
-      "gorgeous sultry gaze",
-      "depth of field",
-      "cinematic lighting"
+      "private resort beach",
+      "midsummer afternoon",
+      "linen parasol",
+      "cushioned lounger",
+      "kneeling pose",
+      "leaning forward",
+      "holding purple grape",
+      "translucent fruit",
+      "pink hair",
+      "backlit hair",
+      "playful smile",
+      "focused gaze",
+      "off-camera gaze",
+      "bamboo tray",
+      "crystal ice bowl",
+      "hibiscus blossoms",
+      "golden sunlight",
+      "azure bay",
+      "sea breeze",
+      "glittering water",
+      "cliffside background",
+      "low three-quarter",
+      "soft bokeh",
+      "warm coastal palette",
+      "sunny retreat",
+      "crisp highlights",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "promptProse": "Kisara kneels closely upon a shaded beach lounger in her black-and-violet strappy bikini, feeding a glistening iced grape directly to the viewer with an intensely sweet, possessive gaze.",
-    "animaCaption": "Cool shade beneath the beach umbrella deepens the sweetness of her devoted, inescapable seaside gaze.",
+    "promptProse": "Kneeling comfortably upright along the cushioned rim of a luxury beach lounger beneath a broad linen parasol, she leans gracefully forward over a low chilled bamboo tray. Holding a single glossy peeled purple grape delicately between her fingertips, she lifts it gently into a narrow shaft of golden afternoon sun filtering through the canopy. Her soft pink hair catches radiant backlit halos along its silken edges while her warm bright gaze rests playfully on the gleaming fruit. A crystal bowl piled with crushed ice and glistening fruit clusters sits nearby beside colorful tropical hibiscus blooms. Sparkling azure waters lap lazily below the warm private resort shoreline.",
+    "animaCaption": "Kneeling gracefully along the edge of a cushioned beach lounger under a linen parasol, she leans forward beside a low bamboo serving tray. Lifting a single glistening peeled purple grape between her fingertips, she lets golden afternoon sunlight catch its translucent shimmer. Soft backlit pink hair sweeps lightly across her cheek as her bright playful gaze focuses warmly on the chilled fruit. A crystal bowl of crushed ice and hibiscus blossoms completes the breezy seaside scene. Low three-quarter framing blurs sparkling azure bay waters into soft sunlit bokeh.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal ice bowl",
+        "bbox": [
+          0.62,
+          0.12,
+          0.88,
+          0.36
+        ]
+      },
+      {
+        "caption": "bamboo tray",
+        "bbox": [
+          0.72,
+          0.08,
+          0.94,
+          0.44
+        ]
+      },
+      {
+        "caption": "linen parasol",
+        "bbox": [
+          0.04,
+          0.04,
+          0.28,
+          0.96
+        ]
+      }
+    ]
   }
 }

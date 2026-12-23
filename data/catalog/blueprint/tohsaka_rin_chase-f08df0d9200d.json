@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_chase",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 149,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "tohsaka_rin_chase",
     "title": "远坂凛 · 都市追逐",
     "category": "现代魔术",
     "characterId": "tohsaka_rin",
     "description": "深夜被阴影笼罩的冬木市街道上，凛在屋顶与巷弄间轻盈跃动，指尖已然夹紧了三枚蓄满魔力的纯净红宝石。她眼眸凌厉地紧盯着前方的暗影——「敢在我的领地里随意伤害无辜之人……看来有必要让你见识一下远坂家正统魔术的威力了！」",
-    "location": "冬木市街巷",
-    "action": "跃过冬木屋顶间隙，一手夹紧三枚红宝石，另一手展开保持平衡，准备追击",
+    "location": "深夜霓虹与路灯交错的冬木市街巷屋顶",
+    "action": "在狭长屋顶间隙间轻盈腾跃前冲，一手稳稳夹紧三枚发光红宝石，一手自然展开保持平衡准备追击。",
     "timeOfDay": "深夜",
     "lighting": "deep night shadows and cold moonlight",
-    "camera": "full-body action shot, horizontal framing, three gems and landing ledge visible",
+    "camera": "Dynamic tilted low-angle wide action shot surging alongside her mid-stride leap over glistening tiled roofs and sleeping alley lights.",
     "mood": "凌厉果断",
     "sceneTags": [
       "fuyuki_rooftops",
@@ -29,24 +29,77 @@
       "moonlight",
       "full_body"
     ],
-    "promptProse": "Rin jumps the rooftop gap with three rubies between one hand’s fingers, the other arm extended for balance; cold moonlight outlines the landing ledge beneath their red gleam.",
+    "promptProse": "Captured mid-stride surging dynamically across the dark chasm between two tightly packed urban rooftops at midnight, she springs cleanly forward with intense athletic momentum. One outstretched arm sweeps backward for balance while her forward hand clamps firmly onto three radiant crimson gemstones gleaming brightly between her knuckles. Wind whips her dark twin-tails sharply across her cheeks as determined emerald eyes lock straight down the shadowy alley stretching beneath her leap. Rain-slicked clay roof tiles, steel ventilation ducts, glowing distant vending machines, and towering suspension bridge cables blur swiftly through cool sodium-vapor city haze. Dramatic magenta sparks flicker briefly off each gem against crisp midnight shadows.",
     "promptTokens": [
-      "red gems",
-      "jumping",
-      "rooftop",
-      "night",
-      "full body",
-      "glowing magic circuits",
-      "three gems",
-      "balancing arm",
-      "moonlight"
+      "urban rooftops",
+      "midnight",
+      "mid-stride leap",
+      "dynamic action",
+      "outstretched arm",
+      "glowing red gemstones",
+      "magenta sparks",
+      "dark twin-tails",
+      "windswept hair",
+      "determined gaze",
+      "off-camera gaze",
+      "rain-slicked tiles",
+      "rooftop gap",
+      "ventilation ducts",
+      "distant bridge cables",
+      "alley streetlights",
+      "sodium-vapor haze",
+      "cool midnight blue",
+      "vivid crimson glow",
+      "tilted low-angle",
+      "motion blur streaks",
+      "kinetic energy",
+      "city skyline",
+      "dramatic contrast",
+      "sharp focus",
+      "nocturnal chase",
+      "anime illustration"
     ],
     "negativeTokens": [
       "fingertip beam",
       "injured opponents"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "mage_battle",
-    "animaCaption": "Three rubies rest between one hand's fingers while her other arm extends for balance above the rooftop gap."
+    "animaCaption": "Caught mid-stride leaping powerfully across a narrow rooftop gap over sleeping city streets at midnight, she balances dynamically with one arm swept wide. Her leading hand grips three fiercely glowing crimson gemstones between her fingers, throwing faint magenta sparks into the night breeze. Wind pulls her dark twin-tails sharply behind her as focused eyes track swiftly down the shadowed alley below. Rain-slicked tiled roofs, steel vents, and distant amber streetlights streak into moody urban bokeh. Dynamic tilted wide framing pulses with nocturnal kinetic energy.",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing gemstones",
+        "bbox": [
+          0.34,
+          0.56,
+          0.52,
+          0.72
+        ]
+      },
+      {
+        "caption": "tiled rooftops",
+        "bbox": [
+          0.62,
+          0.04,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "city streetlights",
+        "bbox": [
+          0.14,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

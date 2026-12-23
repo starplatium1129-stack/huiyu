@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3138,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "rosmontis_arknights_lingerie_whisper",
     "characterId": "rosmontis_arknights",
     "title": "迷迭香 · 悬浮心扉的云絮安眠",
     "category": "私密内衣",
-    "action": "缩在毛绒大靠枕堆中，猫耳顺从地耷拉着，双手抱着博士送的记事本，清澈浅蓝的眼睛怯生生看着你，满含依恋。",
-    "location": "罗德岛个人寝室，几块沉重的歼灭战术构件在空气中平静悬浮，散发温和防卫光圈",
+    "action": "缩靠在毛绒靠枕堆里轻抱记事本，淡蓝双眸静静望向窗边微光",
+    "location": "个人寝室毛绒靠枕堆与悬浮构件间",
     "timeOfDay": "深夜就寝读日记时分",
     "lighting": "床头小蘑菇夜灯散发的温润浅粉暖光，柔化了悬浮金属战术构件的冰冷感",
-    "camera": "eye level, medium shot",
+    "camera": "gentle elevated wide view framing plush pillows and floating panels",
     "mood": "纯洁无垢的幼小依恋，被残酷实验伤害后在避风港中找到的极致安宁",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛个人寝室，几块沉重的歼灭战术构件在空气中平静悬浮，散发温和防卫光圈。缩在毛绒大靠枕堆中，猫耳顺从地耷拉着，双手抱着博士送的记事本，清澈浅蓝的眼睛怯生生看着你，满含依恋。 她微微抬眸轻语——“博士……我的终端里记录了许多事情，但我总是会忘掉……今晚，可以牵着我的手，直到我睡着吗？”",
     "outfitId": "mint_cloud_babydoll_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,24 +40,38 @@
       "eye_level"
     ],
     "promptTokens": [
-      "sitting",
-      "on floor",
-      "cushions",
-      "hugging notebook",
-      "shy",
-      "looking up",
-      "floating weapons",
-      "glowing aura",
-      "bedroom",
-      "night light",
-      "warm pink light",
-      "night",
-      "eye level",
-      "medium shot"
+      "sci-fi bedroom cabin",
+      "late night calm",
+      "plush pillow mound",
+      "nestled curled pose",
+      "small worn notebook",
+      "cradling gently",
+      "relaxed cat ears",
+      "pale blue eyes",
+      "off-camera serene gaze",
+      "floating monolith panels",
+      "faint teal halo rings",
+      "matte wall paneling",
+      "dim bedside lamp",
+      "soft woven throw",
+      "cool filtered moonlight",
+      "window blinds",
+      "elevated wide angle",
+      "gentle protective mood",
+      "ambient dust specks",
+      "cozy futuristic room",
+      "soft pillow folds",
+      "balanced teal amber glow",
+      "quiet bedtime wind-down",
+      "safe sanctuary feel",
+      "delicate shadows",
+      "subtle rim light",
+      "clean uncluttered space",
+      "solo composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Rosmontis curls barefoot amidst a pile of plush cushions on her quiet dormitory floor at night, wearing a soft pale mint-green cotton babydoll slip dress with white scalloped trim. Hugging her treasured notebook tightly to her chest as she looks up with trusting green eyes, she rests beneath gently hovering tactical shields bathed in warm bedside night-lamp glow.",
-    "animaCaption": "Tucked barefoot inside a nest of plush floor cushions in a pale mint-green cotton babydoll nightdress, she hugs her notebook tightly to her chest and gazes up with quiet trust. Soft pink glow from a bedside mushroom lamp warms the room beneath her serenely hovering tactical plates.",
+    "promptProse": "Inside a peaceful sci-fi bedroom late at night, she nestles deeply into a mound of oversized plush pillows, cradling a small well-worn notebook gently against her chest. Her soft cat ears fold slightly downward in sleepy reassurance while her clear pale blue eyes gaze serenely toward a gentle night lamp on the corner sill. Around the upper corners of the quiet room, three sleek monolithic defensive panels hover motionless in mid-air, tracing faint soothing teal light rings against matte wall panels. Soft woven throws, rounded shelving, and cool moonlight drifting past blinds soften the metallic silhouettes into comforting stillness. Subtle ambient particles twinkle near the bedside lamp, wrapping the tranquil sanctuary in safe bedtime quiet.",
+    "animaCaption": "Late at night in a quiet personal cabin, she nestles inside a soft mound of plush pillows cradling a small cherished notebook. Her relaxed cat ears droop gently as her clear pale blue eyes drift softly toward a dim bedside glow. Sleek tactical monolith panels hover quietly in the air around her, rimmed with faint soothing teal rings. Soft woven blankets and filtered cool moonlight balance the calm futuristic architecture. Tender amber lamp glow and floating light specks establish a deeply reassuring, sleepy stillness.",
     "nsfwTokens": [
       "light green babydoll",
       "mint cotton nightgown",
@@ -67,6 +81,41 @@
       "bare shoulders",
       "barefoot"
     ],
-    "nsfwProse": "She wears a soft cloud-like pale mint-green cotton babydoll slip dress with white scalloped trim and tiny embroidered paw details."
+    "nsfwProse": "She wears a soft cloud-like pale mint-green cotton babydoll slip dress with white scalloped trim and tiny embroidered paw details.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating monolith panel",
+        "bbox": [
+          0.14,
+          0.68,
+          0.54,
+          0.9
+        ]
+      },
+      {
+        "caption": "plush pillow mound",
+        "bbox": [
+          0.44,
+          0.14,
+          0.94,
+          0.78
+        ]
+      },
+      {
+        "caption": "small worn notebook",
+        "bbox": [
+          0.5,
+          0.38,
+          0.68,
+          0.54
+        ]
+      }
+    ]
   }
 }

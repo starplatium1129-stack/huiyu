@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3139,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_swimsuit_allure",
     "characterId": "wakaba_mutsumi_arknights",
     "title": "若叶睦 · 防风林外的黄瓜切片与沉默海风",
     "category": "夏日海滩",
-    "action": "安静地坐在松林荫蔽的长椅上，细瘦双腿并拢，双手捧着一只保鲜盒，小口嚼着自带的冰镇小黄瓜切片，浅绿长发随风垂落在肩头，淡金瞳孔平静地望向灰蓝海面",
-    "location": "海岸防风松林边缘的木质长椅",
+    "action": "安静端坐在松林荫蔽的长椅上，双手捧着保鲜盒小口品尝冰镇小黄瓜切片，平静望向苍茫灰蓝海面",
+    "location": "傍晚海岸防风松林边缘的木质长椅，远处海面泛着灰蓝微光",
     "timeOfDay": "傍晚",
     "lighting": "阴天傍晚清淡柔和的冷光，无多余阴影",
-    "camera": "side profile, slightly low angle, medium shot",
+    "camera": "quiet wide coastal twilight framing looking along weathered pine trunks toward the calm grey-blue sea",
     "mood": "沉默孤僻、寡言淡然、内向笨拙的真诚",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "防风松林外空旷长椅上的阴天暮色。若叶睦穿着静默吉他手灰绿素色双层分体泳衣，双手捧着装着小黄瓜片的保鲜盒小口咀嚼。长长的墨绿发丝在清冷海风中飘动，她没有多余的表情与言语，只是默默地递过一片黄瓜，在沉默中传递着笨拙而真实的善意。",
     "outfitId": "sage_layered_tankini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,25 +37,38 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "wooden bench",
-      "legs together",
+      "coastal pine windbreak",
+      "weathered wooden bench",
+      "clear food container",
+      "sliced fresh cucumber",
+      "grey blue ocean",
+      "coastal dune grass",
+      "fallen pine needles",
+      "swaying tree trunks",
+      "fading dusk sunlight",
+      "quiet overlook",
+      "seated upright neatly",
       "holding container",
-      "eating cucumber",
-      "quiet expression",
-      "wind",
-      "pine forest",
-      "ocean",
-      "overcast",
-      "twilight",
-      "soft cool light",
-      "side profile",
-      "slightly low angle",
-      "medium shot"
+      "calm blank expression",
+      "off-camera gaze",
+      "quiet understated mood",
+      "gentle evening breeze",
+      "muted cool palette",
+      "pale horizon haze",
+      "sandy soil edge",
+      "serene solitude",
+      "poetic melancholy",
+      "wide coastal framing",
+      "deep perspective",
+      "tactile wood bark",
+      "detailed scenery",
+      "natural dusk light",
+      "photo background",
+      "1girl"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured in a quiet slightly low side profile on a weathered wooden bench bordering seaside pine woods at twilight, Wakaba Mutsumi sits with knees neatly together in her sage-green and slate-grey high-neck layered tankini and boy-cut swim shorts. Holding a small box of chilled cucumber slices, she gazes calmly across the grey-blue sea as cool dusk wind drifts through her long green hair.",
-    "animaCaption": "Framed in a calm slightly low side profile on a weathered coastal bench by the pines at overcast dusk, Mutsumi sits neatly in her sage-green high-neck layered tankini and grey boyshorts, nibbling a chilled cucumber slice as sea wind stirs her green hair.",
+    "promptProse": "At the shadowed edge of a coastal pine windbreak just before dusk, tall swaying needles filter cool fading sunlight across a simple weathered wooden bench. Seated quietly upright with neat composed posture, she cradles a small clear food container resting safely across both hands. Taking a tiny quiet bite of a crisp chilled cucumber slice, she gazes out calmly toward the wide serene grey-blue ocean horizon. Gentle evening wind drifts softly through fallen pine needles, coarse sandy soil, and pale dune grasses framing the silent overlook. The understated wide composition conveys delicate solitude, quiet understated rhythm, and poetic coastal melancholy.",
+    "animaCaption": "She sits quietly alone on a weathered wooden bench beneath a coastal pine windbreak overlooking calm evening sea waves. Holding a clear container of crisp chilled cucumber slices carefully with both hands, she chews gently with a serene blank expression. Pale grey-blue ocean light stretches smoothly behind swaying pine trunks, sandy paths, and tall tufts of coastal grass. Cool dusk shadows softly veil the wooden slats while gentle breeze brushes calmly across the silent overlook. The wide understated shot captures tranquil solitude, muted natural harmony, and quiet poetic charm.",
     "nsfwTokens": [
       "sage green tankini",
       "high-neck crop top",
@@ -64,6 +77,41 @@
       "boyshorts",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears an understated sage-green and slate-grey high-neck layered crop-top tankini paired with matching boy-cut swim shorts."
+    "nsfwProse": "She wears an understated sage-green and slate-grey high-neck layered crop-top tankini paired with matching boy-cut swim shorts.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bench",
+        "bbox": [
+          0.56,
+          0.14,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "food container",
+        "bbox": [
+          0.48,
+          0.38,
+          0.62,
+          0.54
+        ]
+      },
+      {
+        "caption": "pine tree trunk",
+        "bbox": [
+          0.02,
+          0.04,
+          0.9,
+          0.24
+        ]
+      }
+    ]
   }
 }

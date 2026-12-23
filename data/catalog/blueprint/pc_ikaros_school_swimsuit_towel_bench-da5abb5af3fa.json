@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_ikaros_school_swimsuit_towel_bench",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19036,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "pc_ikaros_school_swimsuit_towel_bench",
     "characterId": "ikaros",
     "outfitId": "school_swimsuit",
-    "title": "伊卡洛斯 · 池畔长椅的晒翼小憩",
+    "title": "伊卡洛斯 · 池畔木长椅的晒翼小憩",
     "description": "游完几圈后的午后，泳池边的木长椅被太阳晒得微暖。伊卡洛斯把白毛巾工工整整叠在膝头，赤脚并拢端坐在树荫边缘，微微张开带着水珠的双翼让暖风吹干，怀边还乖巧地放着一瓶冰凉的麦茶。",
-    "location": "树影婆娑的校园泳池边木长椅",
-    "action": "端坐木长椅膝放白毛巾，轻展微湿双翼吹风休息",
+    "location": "树影婆娑、阳光明媚的校园泳池边木质长椅",
+    "action": "安静端坐在池畔树荫下的木长椅上，双手轻放膝侧，微湿的羽翼在温暖阳光与清风中缓缓舒展晾晒，神色宁静柔和",
     "timeOfDay": "晴朗午后",
     "lighting": "树叶间筛落的斑驳晴光与池水柔和反光",
-    "camera": "relaxed slightly low three-quarter full-body poolside bench angle framing drying wings, chilled tea, and shimmering pool",
+    "camera": "serene wide poolside shade composition framed by dappled overhanging branches and shimmering turquoise lane water，宽画幅",
     "mood": "宁静、乖巧、夏日微风的安适",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "poolside",
       "wooden_bench",
@@ -36,28 +36,77 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "poolside wooden bench",
-      "sitting neatly",
-      "folded white towel",
-      "barefoot",
-      "chilled tea bottle",
-      "spreading damp wings",
-      "dappled tree shade",
-      "summer afternoon",
-      "gentle calm expression",
-      "full body",
-      "outdoors",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "1girl",
+      "solo",
+      "seated on bench",
+      "feathered wings",
+      "wings spread",
+      "calm expression",
+      "gentle smile",
+      "looking at pool",
+      "side view",
+      "afternoon",
+      "sunny day",
+      "school pool",
+      "wooden bench",
+      "shade trees",
+      "dappled sunlight",
+      "turquoise water",
+      "lane markers",
+      "concrete coping",
+      "lush greenery",
+      "breezy atmosphere",
+      "luminous rim light",
+      "soft shadows",
+      "quiet solitude",
+      "serene mood",
+      "wide shot",
+      "balanced composition",
+      "airy palette",
+      "photo background"
     ],
-    "promptProse": "Framed from a relaxed slightly low three-quarter full-body angle along the leafy shaded poolside bench, Ikaros sits neatly barefoot with a folded white towel on her lap beside chilled barley tea, spreading her damp wings slightly in dappled afternoon sunlight.",
-    "animaCaption": "Framed from a relaxed slightly low three-quarter full-body angle along the shaded poolside bench, she sits barefoot with a folded white towel on her lap airing her damp wings in the afternoon breeze.",
+    "promptProse": "She sits calmly with gentle posture on a long slatted wooden bench resting beneath leafy shade trees beside a sunlit school swimming pool. Her hands rest quietly along the warm timber seat beside her while her pale feathered wings fan softly outward to catch the dry afternoon breeze. With placid eyes and a serene, subtle smile, she gazes peacefully across the glittering turquoise ripples rather than forward. Bright white lane markers, concrete pool coping, swaying green branches overhead, and faint steam evaporating from wet wood compose the restful scene. Warm dappled sunlight filters through the leaves, highlighting delicate feather edges and sparkling off the tranquil blue water.",
+    "animaCaption": "Beneath leafy shade trees beside a sunlit swimming pool, she sits serenely on a slatted wooden bench resting quietly in the afternoon breeze. Her hands rest softly along the bench edge as her broad feathered wings stretch gently outward to dry in the warm air. With tranquil eyes and calm composure, she watches bright ripples dance softly across the blue pool lanes. Concrete coping, white lane lines, and overhanging summer foliage surround the quiet resting spot. Dappled golden sunlight filters through the canopy, edging her feathers with soft luminous glow.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "slatted wooden poolside bench",
+        "bbox": [
+          0.58,
+          0.08,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "shimmering turquoise pool lanes in background",
+        "bbox": [
+          0.28,
+          0,
+          0.6,
+          0.98
+        ]
+      },
+      {
+        "caption": "dappled green shade tree branches overhead",
+        "bbox": [
+          0,
+          0,
+          0.3,
+          0.96
+        ]
+      }
     ]
   }
 }

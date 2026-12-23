@@ -1,42 +1,61 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_sfw_b5_02",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1406,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "对着手镜补好唇色，练习从职业表情切换成亲切笑容。",
+    "action": "安静地坐在放学后空教室的木质课桌前，单手举起精致的小手镜仔细打量并轻补唇色，另一手搭在桌沿露出灵动浅笑。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "沿课桌通道微斜构图，前景桌角与黑板槽粉笔增添真实校园质感。",
     "category": "日常生活",
     "characterId": "hayasaka_ai",
     "coverageTags": [
       "daily"
     ],
-    "description": "学校空教室，她对着小镜子把制服领口松开、涂上唇膏，对着镜子练习夸张的笑容；镜里镜外两个表情，构图核心是「上戏前的一秒」。",
+    "description": "放学后的空教室斜阳温暖，她坐在课桌旁轻托小手镜调整神态，微扬的嘴角带着几分调皮与放松。",
     "id": "hayasaka_ai_sfw_b5_02",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "warm_light",
-    "location": "放学后的空教室",
-    "mood": "自然日常、细腻表情",
+    "lighting": "金色晚霞穿过整齐排开的窗玻璃，在木课桌间拉出明快温暖的几何光带。",
+    "location": "斜阳洒满的放学后空教室",
+    "mood": "轻松、俏皮、充满卸下伪装后的青春活力。",
     "negativeTokens": [],
     "outfitId": "sfw_school",
-    "promptProse": "With her uniform collar loosened, she holds the small mirror in one hand and pauses with the lipstick in the other, practicing an exaggerated smile at her reflection in the empty classroom.",
+    "promptProse": "She sits on a wooden chair beside a window desk in an empty after-school classroom, holding a small round hand mirror up at an angle while practicing a bright relaxed smile off-camera toward the reflection. Resting on the sunlit tabletop are a slim compact case, a tiny pastel lip balm tube, and a folded sheet of crisp memo notes. school clutter fills the peaceful room, including chalk dust along the green board ledge, a dangling window curtain cord, a saskew chair across the aisle, and warm golden dust floating in sunbeams. Left, tall glass panes open onto distant athletic trees, right, rows of vacant desks align in neat diagonal shadow, and behind, a broad chalkboard carries faint erased geometry sketches. Radiant amber sunset rays contrast nicely with cool slate classroom shade, in a candid angled perspective.",
     "promptTokens": [
-      "side ponytail",
+      "empty classroom",
+      "after school",
+      "sunset",
+      "photo background",
+      "window desk",
+      "seated pose",
+      "off-camera gaze",
       "hand mirror",
-      "lipstick",
-      "smile",
-      "classroom",
-      "medium shot",
-      "loosened collar",
-      "mirror reflection",
-      "sunlight",
-      "warm lighting"
+      "relaxed smile",
+      "compact case",
+      "lip balm tube",
+      "folded memo",
+      "chalkboard",
+      "chalk dust",
+      "vacant desks",
+      "curtain cord",
+      "tall windows",
+      "distant trees",
+      "amber sunbeams",
+      "cool classroom shade",
+      "dust motes",
+      "diagonal shadows",
+      "playful calm",
+      "after-school quiet",
+      "candid angled framing",
+      "desk perspective",
+      "natural clutter",
+      "golden hour",
+      "youthful mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "classroom",
@@ -51,10 +70,45 @@
       "medium_shot"
     ],
     "timeOfDay": "日间",
-    "title": "早坂爱 · 放学后的辣妹切换",
+    "title": "早坂爱 · 放学后的空教室练习",
     "nsfwTokens": [],
     "nsfwProse": "",
     "allowRepeatedSubject": true,
-    "animaCaption": "One hand holds the mirror as the other pauses with the lipstick."
+    "animaCaption": "She sits at a window desk in an empty after-school classroom, holding a small hand mirror while practicing a relaxed smile off-camera. A compact case, pastel lip balm, and folded memo rest on the wood. Chalk dust, a curtain cord, an askew chair, and floating dust motes enrich the room. Tall windows open to trees on the left, vacant desks march down the right, and faint chalkboard sketches sit behind her. Amber sunset rays meet cool classroom shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "small round hand mirror held beside sunlit desk edge",
+        "bbox": [
+          0.36,
+          0.56,
+          0.54,
+          0.7
+        ]
+      },
+      {
+        "caption": "slim compact case and pastel lip balm on wood desk",
+        "bbox": [
+          0.64,
+          0.68,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "green chalkboard with faint erased sketches in warm light",
+        "bbox": [
+          0.1,
+          0.04,
+          0.48,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "asuna_subway_platform_waiting_smile",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 939,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "双手背在身后微微倾身回眸甜笑，列车驶过的风吹动发丝与毛衣领口",
-    "camera": "medium shot, eye-level, clear station portrait",
+    "action": "轻坐在现代地铁站台的候车长椅上，双手优雅交叠于膝侧，偏头望向远处闪烁着微光的列车轨道。",
+    "camera": "沿站台安全黄线透视方向斜侧抓拍，带出深邃轨道与现代建筑线条。",
     "category": "城市街头",
     "characterId": "ichinose_asuna",
     "coverageTags": [
       "street"
     ],
-    "description": "夜晚明亮的基沃托斯现代化地下铁站台，列车刚刚呼啸而过带起微风。明日奈站在安全黄线内，双手背在身后微微倾身。宽松毛衣下滑露出雪白香肩，金色长发如波浪般翻涌。她看着刚刚赶来汇合的老师，眼睛弯成了月牙，露出毫不设防的治愈甜笑——「老师！太好啦，还以为今天见不到你了呢~」",
+    "description": "夜晚明亮整洁的地铁站台上，她安静坐在金属候车长椅边缘，微风吹动发梢，目光望向进站轨道的方向。",
     "id": "asuna_subway_platform_waiting_smile",
-    "lighting": "站台冷白色高照度灯光与指示牌亮白灯箱",
-    "location": "现代化地下铁整洁明亮站台",
-    "mood": "甜美心动",
+    "lighting": "顶部洁白灯带照亮光滑瓷砖地面，远方进站光带与暖黄安全线构成俐落的都会几何层次。",
+    "location": "夜晚现代都会整洁明亮的地下铁站台",
+    "mood": "明快、灵动、安心、夜归都会",
     "negativeTokens": [],
     "outfitId": "casual_sweater",
-    "promptProse": "With both hands behind her back, she leans into a welcoming smile toward the teacher arriving outside the frame. She stays behind the platform safety line as the passing train lifts her hair beneath cool station lights.",
+    "promptProse": "She sits lightly on the edge of a sleek stainless platform bench inside a spotless modern subway station, hands folded comfortably at her side while looking sideways down the gleaming tracks for an approaching train. A neat yellow tactile warning strip, a glass transit map kiosk, and a small paper takeaway bag rest nearby in the foreground. Urban station details include faint reflections on scuffed granite tiles, small glowing directional floor arrows, and a fluttering paper poster inside a lit wall frame. To the left glass platform safety doors mirror overhead light strips, to the right polished concrete columns march into tunnel darkness, and luminous overhead signage stretches deep into the background. Cool fluorescent platform glow blends with warm amber approach lights as gentle tunnel breeze sweeps loose dust along the floor, captured from a candid angled perspective.",
     "promptTokens": [
-      "subway station",
-      "platform",
-      "hands behind back",
-      "smile",
-      "night",
-      "medium shot",
-      "leaning forward",
-      "safety line",
-      "passing train",
-      "windblown hair",
-      "cool lighting"
+      "sitting on platform bench",
+      "off-camera gaze",
+      "looking down tracks",
+      "modern subway station",
+      "stainless bench",
+      "yellow tactile strip",
+      "glass map kiosk",
+      "paper takeaway bag",
+      "granite station tiles",
+      "floor directional arrows",
+      "lit wall posters",
+      "glass safety doors",
+      "concrete columns",
+      "deep subway tunnel",
+      "overhead light strips",
+      "luminous station signs",
+      "warm approach light",
+      "cool fluorescent glow",
+      "tunnel breeze",
+      "sleek reflections",
+      "calm urban night",
+      "candid angled framing",
+      "strong leading lines",
+      "shallow depth of field",
+      "clean modern city",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "subway",
       "train_station",
@@ -49,7 +64,42 @@
       "night_lighting"
     ],
     "timeOfDay": "夜晚",
-    "title": "一之濑明日奈 · 都会站台的甜美回眸",
-    "animaCaption": "She smiles toward the arriving offscreen viewer while staying behind the platform safety line."
+    "title": "一之濑明日奈 · 都会站台的晚风微候",
+    "animaCaption": "She sits on a sleek stainless bench in a clean modern subway station, looking sideways down the tracks for an approaching train. A yellow tactile strip, map kiosk, and paper takeaway bag sit nearby. Tile reflections, glowing floor arrows, and wall posters add urban authenticity. Glass safety doors line the left, concrete columns run right, and lit signage recedes down the tunnel. Cool platform lights meet warm amber tunnel glow in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass platform safety doors reflecting white overhead light strips",
+        "bbox": [
+          0.1,
+          0.03,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "stainless waiting bench and paper takeaway bag in foreground",
+        "bbox": [
+          0.6,
+          0.36,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "illuminated transit map kiosk beside concrete column on right",
+        "bbox": [
+          0.16,
+          0.72,
+          0.74,
+          0.95
+        ]
+      }
+    ]
   }
 }

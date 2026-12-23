@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3495,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_lingerie_whisper",
     "characterId": "bazett_fraga_mcremitz",
-    "title": "巴泽特 · 地板俯卧撑后的毛巾擦汗",
+    "title": "巴泽特 · 晨间训练后的静息片刻",
     "category": "私密内衣",
-    "action": "刚完成晨间徒手体能训练，单膝跪在地板瑜伽垫上，脖子上搭着一条灰色毛巾擦拭颈间汗水，短发微湿，肌肉线条干练英武",
-    "location": "卫宫邸偏房客房木地板",
+    "action": "单膝跪坐在瑜伽垫上调整呼吸，单手轻擦额前微汗，目光沉静望向清晨透光的纸窗",
+    "location": "清晨阳光铺满的客房木地板与瑜伽垫上",
     "timeOfDay": "清晨",
     "lighting": "和式庭院晨光从纸拉门穿透而入，打在汗水微光的古铜白皙皮肤上，线条充满张力与力量感",
-    "camera": "side view, medium shot",
+    "camera": "crisp low floor-level framing capturing sunlit wood grain, exercise mat, and serene morning dust motes",
     "mood": "干练利落、严于律己、武者英武下的天然迟钝",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "卫宫邸宁静的清晨五点。魔术协会封印指定执行官巴泽特已经完成了五百次单手俯卧撑与深蹲。她穿着一套炭黑工装系带运动打底背心与拳击短裤，单膝跪在木地板的练习垫上。灰色的运动毛巾挂在颈后，她单手拉着毛巾擦拭从下巴滴落的汗珠，微湿的棕紫短发下是坚毅清爽的面容。看见起早准备早餐的你，她端正地点头致意——「早安。肌肉在清晨激活能最大程度维持对逆光剑斩击的反应神经……嗯？我这身打扮很失礼吗？抱歉，习惯了执行官基地的训练规程，我马上去换正装。」",
     "outfitId": "charcoal_boxing_cami_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,23 +40,36 @@
       "side_view"
     ],
     "promptTokens": [
-      "sitting",
-      "training mat",
-      "unwrapping bandages",
-      "hand wraps",
-      "sweat",
-      "focused gaze",
-      "punching bag",
-      "runes on wall",
-      "wooden floor",
-      "gym",
-      "overhead lamp",
-      "side view",
-      "medium shot"
+      "photo background",
+      "sunlit wooden guest room",
+      "kneeling on exercise mat",
+      "morning workout pause",
+      "steady calm breathing",
+      "polished timber floorboards",
+      "brushed metal water bottle",
+      "early golden sunbeams",
+      "floating morning dust motes",
+      "pale paper window screen",
+      "sideways tranquil gaze",
+      "strong relaxed shoulders",
+      "minimal quiet interior",
+      "shallow depth of field",
+      "realistic home room",
+      "warm amber wood tones",
+      "crisp diagonal light",
+      "disciplined serene mood",
+      "low floor-level framing",
+      "gentle natural sweat sheen",
+      "clean airy morning",
+      "dark matte exercise mat",
+      "soft morning shadows",
+      "calm athletic composure",
+      "peaceful dawn solitude",
+      "fresh crisp daylight"
     ],
     "negativeTokens": [],
-    "promptProse": "Catching her breath on a floor training mat inside a rune-inscribed workshop, Bazett wears a ribbed charcoal-grey athletic camisole and black drawstring boxing sleep shorts. Slowly unspooling hand wraps from her knuckles beside a hanging punching bag, she displays cool martial composure under crisp overhead lamp light.",
-    "animaCaption": "Resting on a floor training mat beside a hanging punching bag in a ribbed charcoal athletic camisole and black boxing shorts, she unspools sweat-dampened wraps from her knuckles with steady focus. Cool overhead lamp light catches the sheen of sweat along her toned shoulders.",
+    "promptProse": "Fresh morning sunbeams slant warmly across the polished wooden floorboards of a sparse quiet guest room. Having just completed her dawn conditioning routine, she rests neatly on one knee atop a dark rolled-edge exercise mat, catching her breath with relaxed strong shoulders. One hand rests lightly near her collarbone as she pauses quietly, tilting her head sideways toward pale glowing paper windows streaked with early gold. A simple metal water bottle sits within easy reach beside the mat, anchoring the disciplined, serene stillness of early morning. Crisp dawn air and golden floor grain accentuate quiet athletic discipline in the tranquil room.",
+    "animaCaption": "She rests on one knee atop a dark exercise mat stretched across sunlit wooden floorboards in a quiet morning room. Relaxing her shoulders after training, she pauses to steady her breathing with one hand lifted softly toward her brow. Diagonal rays of early sunlight illuminate floating dust motes and warm polished timber grain around her. A brushed metal water bottle rests neatly beside the mat edge. Calm disciplined focus and crisp dawn brightness fill the minimal space.",
     "nsfwTokens": [
       "dark grey tank top",
       "ribbed athletic camisole",
@@ -67,6 +80,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a ribbed charcoal-grey tactical athletic camisole and black drawstring boxing sleep shorts fitted cleanly over her toned martial frame.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark exercise mat",
+        "bbox": [
+          0.66,
+          0.1,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "metal water bottle",
+        "bbox": [
+          0.52,
+          0.72,
+          0.8,
+          0.86
+        ]
+      },
+      {
+        "caption": "sunlit window screen",
+        "bbox": [
+          0.06,
+          0.62,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,41 +1,58 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_village_inn",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 478,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "桌前用餐休整",
-    "camera": "medium shot, eating roasted meat at tavern table",
+    "action": "稳稳坐在旅店厚实木凳上，微倾身子双手扶着陶碗与木勺，目光兴致勃勃地落在冒着热气的晚餐盘上。",
+    "camera": "微斜侧角餐桌构图，前景陶壶与酒桶线条带出浓郁的冒险烟火气。",
     "category": "冒险",
     "characterId": "eris_greyrat",
     "coverageTags": [
       "daily"
     ],
-    "description": "边境小镇的旅店里，艾莉丝把剑靠在桌边，大口啃着热腾腾的烤肉，冒险者外套搭在椅背上，红发随意披散——「旅店的饭就该这样实在，比府邸的礼仪餐强多了。」",
+    "description": "木梁粗犷的边境村落旅店里，她坐在厚重木桌前专注地享用热腾腾的炖肉与烤面包，壁炉火光映红了窗边。",
     "id": "eris_greyrat_village_inn",
-    "lighting": "油灯暖光",
-    "location": "边境旅店",
-    "mood": "放松惬意",
+    "lighting": "油灯与远方壁炉跃动着浓烈的橘红火光，将木纹照得温暖醇厚。",
+    "location": "夜间热闹而温暖的边境木造旅店",
+    "mood": "朴实、温暖、充满旅途休整时的惬意与踏实感。",
     "negativeTokens": [],
     "outfitId": "inn_rest_shirt",
-    "promptProse": "She laughs between bites of roast meat with her jacket draped over the chair and her sheathed sword resting against the table. Warm oil-lamp light reaches the meal and her loosened hair.",
+    "promptProse": "She sits on a sturdy oak bench at a rough-hewn table inside a cozy frontier village inn at night, leaning sforward with one hand resting beside a thick earthenware bowl of hearty stew while gazing eagerly down at the steaming meal. Nearby on the scarred timber sit a rustic loaf of crusty bread on a wooden board, a hammered pewter tankard, and a flickering brass oil lamp. tavern clutter adds lived-in charm, including some scattered bread crumbs, a folded parchment route map tucked to one side, wax drippings along the lamp saucer, and subtle ring stains from past travelers. Left, stone hearth embers crackle behind iron grates, right, dark wood barrels stack beneath hanging dried herbs, and behind, sturdy timber rafters disappear into cozy haze. amber firelight contrasts with drafty shadows near the shuttered window, in a candid angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "eating",
-      "meat",
-      "laughing",
-      "table",
-      "inn",
-      "lamplight",
-      "medium shot",
-      "sheathed sword",
-      "jacket on chair",
-      "warm lighting"
+      "frontier inn",
+      "night",
+      "oak bench",
+      "rough wooden table",
+      "seated pose",
+      "off-camera gaze",
+      "looking at meal",
+      "earthenware stew bowl",
+      "crusty bread",
+      "pewter tankard",
+      "oil lamp",
+      "steam rising",
+      "folded route map",
+      "stone hearth",
+      "crackling embers",
+      "wood barrels",
+      "dried herbs",
+      "timber rafters",
+      "wax drippings",
+      "rustic tavern",
+      "amber firelight",
+      "cool window shadows",
+      "cozy haze",
+      "adventure rest",
+      "candid angled framing",
+      "foreground depth",
+      "warm atmosphere",
+      "natural clutter",
+      "hearty mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "inn",
       "dinner",
@@ -46,7 +63,42 @@
       "meat"
     ],
     "timeOfDay": "夜晚",
-    "title": "艾莉丝 · 边境旅店",
-    "animaCaption": "Her jacket hangs on the chair and the sheathed sword rests against the table."
+    "title": "艾莉丝 · 边境旅店的温暖晚餐",
+    "animaCaption": "She sits on a sturdy oak bench inside a frontier village inn at night, leaning forward beside a bowl of hearty stew while gazing eagerly at the steaming meal. Crusty bread, a pewter tankard, and a flickering oil lamp rest on the table. Crumbs, a folded route map, and wax drippings add rustic charm. A crackling stone hearth warms the left, wood barrels and dried herbs line the right, and timber rafters fade behind her. Rich firelight meets cool shutter shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming earthenware bowl of stew and rustic bread board",
+        "bbox": [
+          0.6,
+          0.44,
+          0.84,
+          0.72
+        ]
+      },
+      {
+        "caption": "flickering brass oil lamp beside hammered pewter tankard",
+        "bbox": [
+          0.46,
+          0.72,
+          0.78,
+          0.92
+        ]
+      },
+      {
+        "caption": "warm stone hearth glowing behind dark iron grates",
+        "bbox": [
+          0.18,
+          0.04,
+          0.68,
+          0.26
+        ]
+      }
+    ]
   }
 }

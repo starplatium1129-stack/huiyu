@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_requiem_black_uniform_memorial",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1352,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "单膝跪在纪念墙前，白花已放在墙脚，双手合拢垂首默祷",
+    "action": "庄重地单膝跪在黑色石砖前，一束素洁白花已整齐置放在墙脚，双手合拢垂首默祷静听晚风",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "cowboy shot, solemn low angle, warm rim light, memorial atmosphere",
+    "camera": "solemn low wide perspective framing the towering engraved granite memorial wall, resting white bouquet, and dusk amber horizon",
     "category": "军旅叙事",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -21,24 +21,40 @@
     "id": "lena_requiem_black_uniform_memorial",
     "kreaStyleHint": "anime_slice_of_life",
     "lighting": "低角度橙金夕照为黑色军装镶上暖边，白花高光纯净",
-    "location": "基地纪念广场刻名墙前",
+    "location": "黄昏余晖低垂、庄严宁静的基地纪念广场刻名石墙前",
     "mood": "肃穆哀恸、坚毅不屈",
     "negativeTokens": [],
     "outfitId": "bloody_reina_black_uniform",
-    "promptProse": "Lena kneels on one knee before the memorial wall with her hands joined and head bowed; the white bouquet rests at its base. Low sunset light rims her black uniform and single red hair streak.",
+    "promptProse": "She kneels solemnly on one knee across smooth dark granite flagstones directly before a monumental engraved memorial wall at golden dusk. A fresh bouquet of pure white lilies lies neatly arranged at the quiet stone base beside faint fading petals touched by evening wind. With both hands clasped reverently together and head bowed gently downward off-camera, she holds a moment of silent remembrance full of quiet dignity. Deep amber sunset rays rake horizontally across thousands of finely carved names, casting crisp poetic shadows along the expansive stone surface. Tall hushed cypress silhouettes and pale twilight clouds frame the solemn open-air plaza with timeless reverence.",
     "promptTokens": [
-      "red hair streak",
-      "white flowers",
-      "kneeling",
-      "memorial",
-      "hands together",
-      "head bowed",
-      "sunset",
-      "rim light",
-      "cowboy shot",
-      "low angle"
+      "granite memorial wall",
+      "golden dusk plaza",
+      "kneeling on one knee",
+      "dark stone flagstones",
+      "white lily bouquet",
+      "hands clasped prayer",
+      "bowed head silence",
+      "off-camera downward gaze",
+      "engraved stone names",
+      "raking amber sunset",
+      "cool slate shadows",
+      "solemn quiet dignity",
+      "distant cypress trees",
+      "pale twilight clouds",
+      "low wide perspective",
+      "poetic memorial mood",
+      "drifting evening wind",
+      "bronze sunlit highlights",
+      "expansive plaza scale",
+      "reverent peaceful stillness",
+      "crisp stone texture",
+      "faint scattered petals",
+      "timeless remembrance scene",
+      "soft dusk horizon",
+      "muted restrained palette",
+      "balanced solemn composition"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "memorial",
@@ -51,7 +67,42 @@
       "solemn"
     ],
     "timeOfDay": "黄昏",
-    "title": "芙拉蒂蕾娜 · 黑色军装的追悼白花",
-    "animaCaption": "The white bouquet rests at the memorial wall's base below her joined hands."
+    "title": "芙拉蒂蕾娜 · 刻名纪念墙前的追悼白花",
+    "animaCaption": "Before a towering engraved granite memorial wall bathed in quiet sunset light, she kneels gracefully on one knee atop polished dark stone paving. A simple bundle of fresh white flowers rests respectfully along the wall ledge just ahead of her clasped hands. Her head bows gently off-frame with closed eyes in solemn peaceful remembrance while late golden breezes drift across the courtyard. Long low amber rays rake across crisp carved stone lettering, dividing the vast monument into glowing bronze and cool slate shadows. Silent dusk skies and distant wind-swayed trees honor quiet grief and enduring dignity.",
+    "mossCharacterBox": [
+      0.28,
+      0.24,
+      0.9,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering dark granite memorial wall etched with carved names",
+        "bbox": [
+          0.02,
+          0.04,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "fresh bouquet of pure white lilies resting at the wall base",
+        "bbox": [
+          0.64,
+          0.56,
+          0.88,
+          0.8
+        ]
+      },
+      {
+        "caption": "smooth dark granite plaza flagstones catching low sunset glow",
+        "bbox": [
+          0.74,
+          0.02,
+          0.99,
+          0.98
+        ]
+      }
+    ]
   }
 }

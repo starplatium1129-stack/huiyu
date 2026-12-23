@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sorakado_ao_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3483,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "sorakado_ao_lingerie_whisper",
     "characterId": "sorakado_ao",
     "title": "空门苍 · 藏书古阁的眠猫蜷卧",
     "category": "私密内衣",
-    "action": "蜷缩在旧神社藏书库的木地板毛毯上，双手搂着厚厚的鸟白岛民间传说古籍，淡紫双马尾散开，在月光下睡眼惺忪地揉着眼睛向你打哈欠。",
-    "location": "鸟白岛古老神社后山藏书阁，木质地板上整齐叠放着岛民历史卷宗与狐狸面具",
+    "action": "蜷缩在藏书阁的木地板毛毯上，双臂搂着厚厚的古籍，淡紫双马尾散开，睡眼惺忪地揉着眼睛望向月光洒入的窗格。",
+    "location": "古老神社后山藏书阁，木地板上整齐叠放着古籍卷宗与白瓷狐面",
     "timeOfDay": "夏日午夜读灵异故事的贪睡时刻",
     "lighting": "透过纸拉门的皎洁银月光直直照在地板上，与旧油灯的暖微红光形成梦幻映照",
-    "camera": "high angle, medium shot",
+    "camera": "cozy low horizontal framing across stacked parchment scrolls and warm dust-lit floorboards under moonlight",
     "mood": "随性慵懒的岛屿少女日常，带着灵异传说的神秘与邻家女孩的亲昵",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "鸟白岛古老神社后山藏书阁，木质地板上整齐叠放着岛民历史卷宗与狐狸面具。蜷缩在旧神社藏书库的木地板毛毯上，双手搂着厚厚的鸟白岛民间传说古籍，淡紫双马尾散开，在月光下睡眼惺忪地揉着眼睛向你打哈欠。 她微微抬眸轻语——“呼啊……羽未的故事还没看完呢……鹰原，你来啦……好困，过来给苍当枕头嘛……”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,25 +42,36 @@
       "high_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "hugging knees",
-      "wooden floor",
-      "sleepy",
-      "yawning",
-      "books",
-      "scroll",
-      "fox mask",
-      "shrine",
-      "paper lantern",
-      "indoors",
-      "moonlight",
-      "night",
-      "high angle",
-      "medium shot"
+      "ancient shrine archive room",
+      "summer midnight moonlight",
+      "curled on floor blanket",
+      "hugging antique book",
+      "rubbing sleepy eye",
+      "pale lavender twintails",
+      "drowsy relaxed expression",
+      "off-camera gaze",
+      "gazing at moonlit window",
+      "folded wool blanket",
+      "polished cedar floorboards",
+      "stacked parchment scrolls",
+      "tall wooden bookshelves",
+      "ceramic fox sculpture",
+      "wooden lattice window",
+      "cool silver moonbeams",
+      "drifting paper dust",
+      "deep nostalgic shadows",
+      "dreamy quiet stillness",
+      "cozy sleepy mood",
+      "low horizontal framing",
+      "shallow depth of field",
+      "aged wood texture",
+      "antique paper tones",
+      "peaceful nocturnal hush",
+      "delicate lunar lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Curled atop a folded blanket on the polished wooden floor of Torishirojima's hillside shrine archive at midnight, Ao wears a breathable pale-lavender polka-dot cotton camisole and soft gathered tap shorts. Hugging her knees beside stacked island folklore scrolls and a hanging fox mask, she blinks drowsily through a sleepy yawn toward the viewer. Silvery moonlight through the sliding paper doors blends with the warm red-amber flicker of an old oil lantern.",
-    "animaCaption": "Curled barefoot on the wooden shrine archive floor in her lavender polka-dot cotton camisole and tap shorts, Ao hugs her knees beside stacked folklore scrolls and yawns sleepily. Silver moonlight and warm lantern glow meet across the quiet room.",
+    "promptProse": "She curls sleepily atop a folded wool blanket spread across the polished timber floorboards of an old hillside shrine archive at midnight. One arm hugs a thick cloth-bound folklore book snugly against herself while her other hand lifts softly to rub her drowsy eye. Her pale lavender twintails fan loosely over the dark wood grain as she blinks off-camera toward cool silver moonlight pouring through the lattice window. Neat towers of aged paper scrolls, dark cedar bookshelves, and a smooth ceramic fox prop rest quietly along the dim archive walls. Hushed lunar beams trace delicate shadows across floating paper dust, creating a dreamy, nostalgic summer-night lull.",
+    "animaCaption": "She curls lazily onto a soft wool blanket on the smooth wooden floor of a quiet shrine archive at night. Hugging a heavy antique folklore volume close, she rubs one sleepy eye delicately with relaxed fingers. Her loose pale-lavender twintails spread gently across the boards as her drowsy eyes drift toward moonlit lattice slats. Stacked parchment scrolls, wooden shelves, and a pale ceramic fox sculpture sit neatly nearby in deep shadow. Soft silver moonlight floods across the dusty antique room, wrapping the tranquil midnight pause in sleepy enchantment.",
     "nsfwTokens": [
       "lavender camisole",
       "polka dot",
@@ -72,6 +83,32 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a pale lavender white-polka-dot cotton camisole paired with soft gathered bubble tap shorts, barefoot on the wooden floor.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.28,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "stacked folklore scrolls",
+        "bbox": [
+          0.44,
+          0.04,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "moonlit wooden lattice window",
+        "bbox": [
+          0.06,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "texas_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3523,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "texas_arknights_lingerie_whisper",
     "characterId": "texas_arknights",
     "title": "德克萨斯 · 巧克力香气里的荒野旧梦",
     "category": "私密内衣",
-    "action": "坐在皮箱上，嘴里咬着半根细长巧克力棒，狼耳微动，单手插在睡袍口袋里，黑发垂肩，琥珀色眼眸带着叙拉古旧日风尘的沉静与对你的无声依赖。",
-    "location": "叙拉古郊外安全屋汽车旅馆，推拉窗外是荒芜公路与远山连绵的夜色",
+    "action": "曲膝坐在陈旧的皮质行李箱上，侧耳微倾听着窗外夜风，唇间轻衔半根巧克力棒，琥珀色眼眸望向远山夜色。",
+    "location": "荒芜公路旁的叙拉古郊外安全屋汽车旅馆窗边",
     "timeOfDay": "长途押运中途的子夜短歇",
     "lighting": "车旅店壁灯把旧地图和炭灰真丝染暖，午夜蓝光从推拉窗落在皮箱边缘",
-    "camera": "three quarter view, medium shot",
+    "camera": "Over-the-shoulder three-quarter framing from inside the dim motel room, balancing her seated profile against the sliding glass window and distant twilight highway.",
     "mood": "冷酷干练的信使私下流露的松弛与默契，烟火气与杀手气质的奇妙融合",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "叙拉古郊外安全屋汽车旅馆，推拉窗外是荒芜公路与远山连绵的夜色。坐在皮箱上，嘴里咬着半根细长巧克力棒，狼耳微动，单手插在睡袍口袋里，黑发垂肩，琥珀色眼眸带着叙拉古旧日风尘的沉静与对你的无声依赖。 她微微抬眸轻语——“……罗德岛的生活很平静，这样就好。博士……要分你半根巧克力吗？”",
     "outfitId": "charcoal_minimal_silk_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,35 +36,83 @@
       "night"
     ],
     "promptTokens": [
-      "sitting",
-      "suitcase",
-      "pocky in mouth",
-      "hand in pocket",
-      "hotel room",
-      "window",
-      "curtains",
-      "wall lamp",
-      "map",
-      "key",
-      "highway",
-      "mountain",
-      "night",
-      "three quarter view",
-      "medium shot"
+      "safehouse motel room",
+      "midnight",
+      "perched on suitcase",
+      "leather luggage",
+      "sliding glass window",
+      "wolf ears",
+      "dark hair",
+      "amber eyes",
+      "chocolate biscuit stick",
+      "off-camera gaze",
+      "profile view",
+      "desert highway",
+      "distant mountains",
+      "bedside lamp",
+      "warm amber light",
+      "cool moonlight",
+      "faded wallpaper",
+      "wooden nightstand",
+      "folded maps",
+      "dim interior",
+      "quiet respite",
+      "neon glow outside",
+      "window condensation",
+      "over-the-shoulder framing",
+      "shallow depth of field",
+      "shadowed corners",
+      "moody atmosphere",
+      "anime illustration"
     ],
     "negativeTokens": [
       "nude",
       "topless",
       "cityscape"
     ],
-    "promptProse": "Texas sits on the scuffed leather courier case at the foot of a low bed in a Siracusan roadside motel. One hand stays in her robe pocket, and a thin chocolate biscuit stick angles from her lips as her dark wolf tail settles beside the latch. An old wall lamp casts amber light over the matte charcoal silk, a brass room key and a folded road map on the nightstand. Cold blue light slips between the plain curtains. Through the low sliding window, a pale highway winds past dry hills under the midnight sky.",
-    "animaCaption": "With one hand in her robe pocket, she sits on the closed leather courier case with a slim biscuit stick at the corner of her mouth. Beyond the low motel window, a lonely highway bends beneath the dark hills.",
+    "promptProse": "Perched atop a scuffed vintage leather suitcase beside a half-open sliding glass window, she rests one elbow thoughtfully on her knee while dark hair tumbles loosely over her shoulder. A slender chocolate biscuit stick rests lightly between her lips as her pointed wolf ears twitch subtly at the sound of wind sweeping across the empty highway outside. Her calm amber gaze drifts past the rain-speckled window frame toward distant mountain ridges silhouetted beneath a pale midnight sky. Inside the dim safehouse room, a warm bedside lamp casts soft amber highlights across faded wallpaper, a scratched wooden nightstand, and stacked travel maps. The quiet contrast between neon road-sign glow and dim interior stillness evokes a fleeting respite on a long journey.",
+    "animaCaption": "Perched on a scuffed leather suitcase near a sliding motel window at midnight, she rests her elbow on her knee with dark hair falling over her shoulder. Holding a thin chocolate stick between her lips, her wolf ears tilt slightly toward the quiet wind outside. Her amber eyes gaze away across the empty desert highway and shadowed mountain ridges under a pale night sky. Inside the dim room, a warm bedside lamp highlights faded wallpaper, a nightstand, and folded maps. Over-the-shoulder three-quarter framing balances intimate quiet with vast nocturnal distance.",
     "nsfwTokens": [
       "black camisole",
       "black shorts",
       "silk",
       "robe"
     ],
-    "nsfwProse": "She wears charcoal silk sleepwear with a narrow-strapped camisole, straight-cut tap shorts and a soft robe with pockets."
+    "nsfwProse": "She wears charcoal silk sleepwear with a narrow-strapped camisole, straight-cut tap shorts and a soft robe with pockets.",
+    "mossCharacterBox": [
+      0.14,
+      0.32,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "leather suitcase",
+        "bbox": [
+          0.62,
+          0.34,
+          0.92,
+          0.66
+        ]
+      },
+      {
+        "caption": "sliding window",
+        "bbox": [
+          0.08,
+          0.04,
+          0.72,
+          0.42
+        ]
+      },
+      {
+        "caption": "bedside lamp",
+        "bbox": [
+          0.34,
+          0.74,
+          0.68,
+          0.92
+        ]
+      }
+    ]
   }
 }

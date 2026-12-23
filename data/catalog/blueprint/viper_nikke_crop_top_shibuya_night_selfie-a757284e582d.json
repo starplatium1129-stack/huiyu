@@ -1,49 +1,56 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_crop_top_shibuya_night_selfie",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2724,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "viper_nikke_crop_top_shibuya_night_selfie",
     "characterId": "viper_nikke",
     "outfitId": "exotic_neon_denim_street",
-    "title": "毒蛇 · 都会霓虹街头的露脐自拍",
+    "title": "毒蛇 · 霓虹十字路口的栏杆小憩",
     "category": "街头日常",
-    "description": "繁华方舟商业街霓虹闪烁的十字路口，人潮退去的深夜。毒蛇身着贴身的粉色超短露脐上衣与超短热裤，纤细柔韧的腰肢与肚脐在霓虹光影中分外惹眼。她单手举着智能手机向前俯身自拍，波浪卷发滑落在胸口，另一只手在脸侧比出可爱的猫爪手势，嘴角挂着只向你绽放的甜蜜微笑。",
-    "action": "身着贴身的粉色超短露脐上衣与超短热裤",
-    "recommendedSize": "832x1216",
-    "location": "bustling cyberpunk shopping street intersection with glowing holographic displays",
+    "description": "繁华璀璨的夜间都市十字路口边，她慵懒倚靠在人行天桥护栏上，低头刷着发光的手机屏幕露出玩味浅笑。",
+    "action": "斜倚在金属天桥栏杆上，一手轻托发光手机，另一手搭在栏杆边缘，微微垂首看着屏幕浅笑。",
+    "recommendedSize": "1536x960",
+    "location": "全息招牌闪烁的繁华赛博都市夜间路口",
     "timeOfDay": "night",
-    "lighting": "vibrant magenta and cyan holographic billboard reflections",
-    "camera": "high angle, wide-angle selfie pov, medium shot",
-    "mood": "浪漫温存",
-    "promptProse": "Framed from an energetic high-angle wide-angle selfie perspective amid vibrant neon signs at night, Viper leans in close wearing her cropped pink top and denim shorts. Lifting one hand in a cheeky cat-paw pose, she beams upward with sweet, dangerous devotion.",
+    "lighting": "洋红与青蓝霓虹灯牌交替照亮栏杆与潮湿地面，远方车流拉出绚丽光轨",
+    "camera": "略低斜侧近景，借大光圈虚化漫天霓虹与拥挤人潮",
+    "mood": "迷离、俏皮、不夜城喧嚣角落里的游刃有余",
+    "promptProse": "She leans lazily sideways against a sleek brushed-steel pedestrian railing above a bustling night intersection, resting one hand along the cool bar while tilting her amused gaze down toward a glowing smartphone screen held lightly off-camera. A small metallic vending box affixed nearby, glowing holographic directional arrows, and rain-speckled glass balustrade panels frame the elevated corner. Fine raindrop beads along the handrail, subtle neon reflections across damp concrete, discarded ticket stubs tucked near the post base, and faint scratches add urban grit. On the left towering digital billboards flood narrow alleyways in electric magenta, on the right streams of glowing traffic headlights curve cleanly past wet crosswalks, and in the background colossal skyscraper silhouettes vanish beneath luminous misty night clouds. Saturated pink-and-cyan neon contrasts sharply with deep midnight asphalt as distant traffic drifts smoothly into sparkling bokeh, shot from a candid angled viewpoint.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "wavy pink hair",
-      "crop top",
-      "denim shorts",
-      "midriff",
-      "navel",
-      "bare shoulders",
-      "collarbone",
-      "posing",
-      "cat pose",
-      "city lights",
-      "neon lights",
-      "night",
-      "playful smile",
-      "high angle",
-      "wide-angle",
-      "selfie pov",
-      "medium shot"
+      "leaning on railing",
+      "holding smartphone",
+      "looking down at phone",
+      "playful amused smile",
+      "off-camera gaze",
+      "cyberpunk night city",
+      "brushed-steel railing",
+      "pedestrian overpass",
+      "glowing smartphone screen",
+      "holographic signs",
+      "rain-speckled glass",
+      "raindrop beads",
+      "damp concrete reflections",
+      "digital billboards",
+      "electric magenta glow",
+      "cyan neon light",
+      "traffic headlight trails",
+      "wet crosswalk below",
+      "misty skyscrapers",
+      "bustling intersection",
+      "midnight asphalt",
+      "vivid neon contrast",
+      "sparkling street bokeh",
+      "stylish urban mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic sci-fi night"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a lively high-angle wide-angle selfie POV in a glowing neon city square at night, Viper leans close in her pink crop top and denim shorts, posing with a playful cat-paw hand gesture and sparkling emerald eyes.",
+    "animaCaption": "She leans lazily along a brushed-steel overpass railing above a busy night intersection, gazing playfully down at a glowing smartphone screen. A metallic box, glowing holographic arrows, and rain-speckled glass panels frame the corner. Raindrop beads, damp neon reflections, and tiny scuffs add crisp urban grit. Magenta billboards tower on the left, traffic headlights stream right, and misty skyscrapers rise behind. Pink-and-cyan neon contrasts vividly with midnight asphalt and sparkling bokeh from a candid angle.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -59,6 +66,41 @@
       "wide_angle",
       "pov",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing holographic directional arrows and magenta billboards rising on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "wet crosswalk illuminated by streaming car headlight trails in the lower right",
+        "bbox": [
+          0.56,
+          0.66,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "misty skyscraper silhouettes glowing against luminous night clouds in the background",
+        "bbox": [
+          0.04,
+          0.54,
+          0.36,
+          0.96
+        ]
+      }
     ]
   }
 }

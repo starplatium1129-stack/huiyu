@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_r18_toes",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 504,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐在粉白柔软床垫上，双膝自然弯曲，手中拿着指甲油刷，晶莹粉嫩的十趾整齐舒展，微笑着向你展示",
+    "action": "屈膝坐在柔软床垫边缘低头涂抹指甲油，神情专注又带笑意，目光停在手中纤细画刷上",
     "adult": true,
     "adultArtistHint": "@atdan",
     "animaStyleHint": "sitting_on_bed, bent_knees, barefoot, 5_toes, detailed_toes, painted_toes, soft lighting",
-    "camera": "low angle foot focus, shallow depth of field, sharp detail on toes",
+    "camera": "Soft diagonal bedroom composition angled down toward bedside surface",
     "category": "成人",
     "characterId": "kitagawa_marin",
     "coverageTags": [
@@ -20,31 +20,45 @@
     "id": "kitagawa_marin_r18_toes",
     "kreaStyleHint": "",
     "lighting": "床头暖光台灯与霓虹小夜灯柔光，脚趾指甲油反射诱人水润光泽",
-    "location": "酒店卧室的柔软大床",
+    "location": "柔光洒落的酒店卧室床榻",
     "mood": "私密撩人",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_nude",
-    "promptProse": "Marin steadies her raised foot with one hand and paints her toenails pink with the other on the hotel bed. Her toes remain sharply focused against the softened bedding; warm bedside light and the small neon nightlight catch the glitter in the pink polish.",
+    "promptProse": "In a warmly lit hotel bedroom at night, she sits perched gracefully on the plush white mattress with both knees gently bent and tucked comfortably beneath her posture. Leaning forward with a bright, unhurried smile, she holds a tiny glass polish brush steady and keeps her gaze fixed intently on the delicate pink stroke. Small lacquer bottles, neatly folded cotton pads, and a pale ceramic dish sit arranged across the rumpled linen beside her elbow. Soft peach light from a frosted bedside lamp blends with the dim twilight outside the sheer window curtains behind the headboard. Quiet shadows pool gently in the soft folds of the duvet, lending the ordinary evening ritual an airy, unhurried sense of warmth.",
     "promptTokens": [
       "1girl",
       "solo",
-      "nude",
-      "anklet",
-      "toe separators",
-      "nail polish",
-      "painting toenails",
-      "sitting",
-      "bed",
-      "holding foot",
-      "bent knees",
-      "pink nail polish",
+      "seated",
+      "knees bent",
+      "leaning forward",
+      "looking down",
+      "bright smile",
+      "focused",
+      "holding brush",
+      "nail polish bottle",
+      "hotel bedroom",
+      "white mattress",
+      "rumpled duvet",
+      "cotton pads",
+      "ceramic dish",
       "bedside lamp",
-      "foot focus",
-      "from below"
+      "sheer curtains",
+      "warm peach light",
+      "soft shadows",
+      "night",
+      "cozy atmosphere",
+      "intimate lighting",
+      "wooden headboard",
+      "shallow depth of field",
+      "diagonal framing",
+      "natural skin glow",
+      "photo background",
+      "calm mood",
+      "relaxed pose"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -58,7 +72,51 @@
       "nail_polish"
     ],
     "timeOfDay": "夜晚",
-    "title": "喜多川海梦 · 趾尖的粉色·床榻美甲涂抹",
-    "animaCaption": "One hand steadies her raised foot while the other paints its toenails pink."
+    "title": "喜多川海梦 · 床榻灯影下的指尖彩绘",
+    "animaCaption": "She sits comfortably on a plush white hotel bed at night with her knees folded gently beneath her. Holding a slender nail polish brush with calm focus, she smiles softly downward at the tiny glass bottle balanced beside her hand. Scattered cotton pads, pale lacquer bottles, and a small ceramic tray rest neatly across the creased cotton duvet. A frosted bedside lamp radiates warm peach light against the padded headboard and drawn sheer curtains behind her. Soft evening shadows settle across the quiet bedroom, capturing a relaxed and lighthearted nighttime pause.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "frosted bedside table lamp glowing warmly",
+        "bbox": [
+          0.14,
+          0.72,
+          0.56,
+          0.94
+        ]
+      },
+      {
+        "caption": "small lacquer bottles and ceramic dish on bed",
+        "bbox": [
+          0.64,
+          0.58,
+          0.86,
+          0.84
+        ]
+      },
+      {
+        "caption": "rumpled white cotton duvet and pillows",
+        "bbox": [
+          0.46,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "sheer window curtains along back wall",
+        "bbox": [
+          0.02,
+          0.04,
+          0.48,
+          0.3
+        ]
+      }
+    ]
   }
 }

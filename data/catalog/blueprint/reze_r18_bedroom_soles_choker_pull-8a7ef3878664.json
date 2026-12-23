@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "reze_r18_bedroom_soles_choker_pull",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 426,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "reze_r18_bedroom_soles_choker_pull",
     "characterId": "reze_chainsaw",
-    "title": "蕾塞 · 破旧公寓的月光陷阱",
-    "description": "破旧公寓的深夜，蕾塞赤脚坐在窗台上，月光把她的影子拉得很长。她颈间的 pin choker 在月光下泛着冷光，绿瞳里盛着危险又甜蜜的笑意。她像布置陷阱一样，慢悠悠地朝你勾了勾手指——「……过来呀。炸弹的引信，可已经点着了哦。」",
+    "title": "蕾塞 · 破旧公寓的月光窗台",
+    "description": "深夜的破旧公寓静谧幽微，她坐在微凉的木质窗台上轻撑窗框，微偏头望向窗外夜雨后泛光的街道与冷月。",
     "outfitId": "nsfw_nude",
     "sceneTags": [
       "window",
@@ -20,21 +20,35 @@
       "barefoot",
       "dramatic_shadows"
     ],
-    "promptProse": "Adult Reze sits barefoot on the sill, one hand braced beside her, the other beckoning. Moonlight glints on her choker pin and casts a long shadow, faintly filled by streetlight.",
+    "promptProse": "She perches sideways atop the chipped wooden sill of a apartment window, resting one elbow casually against the peeling painted frame while her enigmatic tilted gaze drifts outward toward distant streetlights glowing through night haze. A narrow iron bedstead rests close beneath the sill beside a glass tumbler holding half-melted ice and a crumpled paperback mystery novel. Flaking plaster softens the lower baseboard, tiny moth wings cling silently near a cracked windowpane corner, and a coiled desk fan cord drops lazily toward worn linoleum. Damp dark wallpaper and a switched-off floor lamp occupy the left room recess in deep slate shadow, while the tall glass sash on the right frames moody indigo rooftops glistening beneath a pale crescent moon. Cool silver moonlight cuts starkly across faint amber neon bounce from below as curtains stir subtly, framed from a candid low oblique angle.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "choker",
-      "sitting",
-      "barefoot",
-      "beckoning",
-      "window sill",
-      "apartment",
-      "moonlight",
-      "hand on sill",
-      "streetlight",
-      "long shadow",
-      "medium shot"
+      "perching on windowsill",
+      "off-camera gaze",
+      "looking out night window",
+      "chipped wooden sill",
+      "peeling window frame",
+      "narrow iron bedstead",
+      "glass tumbler ice",
+      "creased paperback novel",
+      "flaking wall plaster",
+      "cracked glass corner",
+      "worn linoleum floor",
+      "dark floor lamp",
+      "faded apartment wallpaper",
+      "indigo night rooftops",
+      "pale crescent moon",
+      "distant amber neon",
+      "cool silver moonlight",
+      "deep slate shadows",
+      "subtle curtain motion",
+      "enigmatic lonely mood",
+      "cinematic noir vibe",
+      "low oblique angle",
+      "candid bedroom framing",
+      "shallow depth of field",
+      "photo background",
+      "moody nocturnal glow",
+      "gritty lived-in details"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -46,19 +60,54 @@
     ],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "破旧公寓窗台床铺",
-    "action": "赤脚坐在窗台上，危险地笑着勾手指",
+    "location": "深夜老旧公寓斑驳木窗台旁",
+    "action": "屈膝坐在老旧公寓木质窗台上，一手轻搭剥落漆面的窗框，侧眸安静望向窗外清冷月色与城市微光。",
     "timeOfDay": "深夜",
-    "lighting": "cold blue moonlight, faint street lamp glow, long dramatic shadows",
-    "camera": "medium shot, slightly low angle",
-    "mood": "危险甜美",
-    "recommendedSize": "1536x1152",
+    "lighting": "银白冷月与远处霓虹微光穿透玻璃窗，在室内墙面与旧地板上投下清冷斜影",
+    "camera": "略低斜侧构图，借前景旧铁床架边缘自然取景",
+    "mood": "神秘危险、寂寥清冷、电影夜色",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "One hand braces beside her on the sill while the other beckons toward the viewer."
+    "animaCaption": "She perches lightly on a chipped wooden apartment windowsill, leaning against peeling paint while gazing outward at hazy night lights. A narrow iron bedstead, a glass tumbler, and a creased paperback novel rest closely beneath the sill edge. Flaking plaster edges the baseboard, faint cracks mark one glass corner, and a coiled fan cord drops across worn flooring. Shadowed wallpaper and a dark floor lamp fill the left while indigo rooftops gleam under a crescent moon on the right. Silver moonlight meets subtle distant neon glow as sheer curtains tremble softly, captured from a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "narrow iron bedstead with a creased paperback novel near the sill",
+        "bbox": [
+          0.6,
+          0.06,
+          0.94,
+          0.36
+        ]
+      },
+      {
+        "caption": "switched-off floor lamp leaning against dark shadowed wallpaper left",
+        "bbox": [
+          0.18,
+          0.04,
+          0.72,
+          0.22
+        ]
+      },
+      {
+        "caption": "tall glass window framing moody indigo rooftops and a crescent moon",
+        "bbox": [
+          0.06,
+          0.62,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

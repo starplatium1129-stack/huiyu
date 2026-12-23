@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3437,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "kurodate_haruna_swimsuit_allure",
     "characterId": "kurodate_haruna",
-    "title": "黑馆晴奈 · 私人海景餐厅前的顶级海鲜鉴赏",
+    "title": "黑馆晴奈 · 悬崖海景餐厅的夕阳鉴赏",
     "category": "夏日海滩",
-    "action": "端坐在悬崖海景高级餐厅的白色餐椅上，优雅地用银叉挑起一块淋满柠檬海盐的深海扇贝，眼神陶醉迷离",
-    "location": "俯瞰深蓝海湾的露天悬崖星级海鲜餐厅观景露台",
+    "action": "端坐在悬崖露台的白色餐椅上，优雅用银叉轻挑一块淋满柠檬海盐的深海扇贝，眼神沉醉望向落日海面。",
+    "location": "俯瞰深蓝海湾的露天悬崖星级海鲜餐厅露台",
     "timeOfDay": "黄昏",
     "lighting": "熔金落日余晖洒在银白长发与黑色丝绒泳装上，高脚杯与纯银餐具折射出极具贵族质感的耀眼金辉",
-    "camera": "medium close-up, eye level, lavish gourmet elegance, aristocratic allure",
+    "camera": "Refined three-quarter framing across a crisp linen terrace table, golden dusk sky and shimmering ocean cove framing her poised profile.",
     "mood": "狂热的美食追求、高贵典雅与令人脊背发凉的挑剔审判",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "悬崖餐厅下浪花拍岸，餐盘里的深海扇贝散发着清新的海洋香气。晴奈一身丝绒黑泳装尽显名媛风范，优雅地用银叉切下最鲜嫩的贝肉送入口中，长长的银发在暮风中微卷，暗红眼眸因味蕾的愉悦而微微迷离。她用餐巾轻沾唇角，侧过脸看向身旁的老师，语气充满优雅与危险——「火候掌握在两分三十秒，海盐的咸度恰好激发了贝肉深沉的甘甜……合格的美味。但是，如果后厨下一道主菜敢有半点敷衍……我不介意用C4炸药替他们重新清理厨房哦，老师♪」",
     "outfitId": "obsidian_velvet_plunge_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -38,23 +38,74 @@
       "sunset_vista"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long silver hair",
-      "halo",
-      "black velvet monokini",
-      "tasting gourmet seafood with silver fork",
-      "luxury cliffside restaurant",
-      "crimson sunset ocean",
-      "aristocratic refined smile",
-      "demon wings",
-      "depth of field",
-      "cinematic lighting"
+      "cliffside restaurant",
+      "sunset dusk",
+      "seated pose",
+      "white terrace chair",
+      "silver fork",
+      "seared scallop",
+      "lemon wedge",
+      "hurricane candle",
+      "linen tablecloth",
+      "off-camera gaze",
+      "rapt expression",
+      "elegant posture",
+      "stem glass",
+      "white floral centerpiece",
+      "stone balustrade",
+      "deep indigo bay",
+      "amber sunset sky",
+      "twilight glow",
+      "evening clouds",
+      "candlelight highlights",
+      "three-quarter framing",
+      "fine dining mood",
+      "shallow depth of field",
+      "warm cool contrast",
+      "serene horizon",
+      "ocean breeze",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "promptProse": "Kurodate Haruna savors a gourmet seafood delicacy with a silver fork on a clifftop terrace at sunset, dressed in her luxurious black velvet monokini with elegant, dangerous poise.",
-    "animaCaption": "Crimson dusk reflects across fine silverware and black velvet as the culinary connoisseur judges the seaside banquet.",
+    "promptProse": "Seated with effortless composure in a white wrought-iron terrace chair overlooking a breathtaking cliffside ocean cove at dusk, she rests one wrist lightly beside a sparkling stem glass. With practiced culinary delicacy, her fingers lift a slender silver fork holding a seared sea scallop glistening with pale lemon oil and sea-salt crystals. Her serene dark eyes gaze dreamily sideways across the tranquil horizon where molten amber sunset dissolves into deep indigo bay waves. Delicate white tablecloth folds, sliced golden lemons, flickering glass hurricane candles, and tiny white floral centerpieces glow warmly along the cliffside rail. Sea breeze ripples soft twilight shadows across the elevated fine-dining sanctuary.",
+    "animaCaption": "Seated with calm poise in a white terrace chair overlooking a sweeping ocean bay at dusk, she holds a silver fork delicately over a plated sea scallop. Glossy droplets of lemon oil and crisp sea salt sparkle under warm candlelight as her rapt gaze drifts across the amber sunset horizon. A tall glass, fresh lemon wedges, white floral centerpiece, and flickering hurricane candles line the crisp linen table. Far below the stone balustrade, deep indigo waves shimmer beneath glowing evening clouds. Refined three-quarter framing celebrates unhurried gourmet elegance.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "seafood plate",
+        "bbox": [
+          0.62,
+          0.34,
+          0.86,
+          0.64
+        ]
+      },
+      {
+        "caption": "hurricane candle",
+        "bbox": [
+          0.44,
+          0.12,
+          0.76,
+          0.28
+        ]
+      },
+      {
+        "caption": "ocean sunset bay",
+        "bbox": [
+          0.14,
+          0.66,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

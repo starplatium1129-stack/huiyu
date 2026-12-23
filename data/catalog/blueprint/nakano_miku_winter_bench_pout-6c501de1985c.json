@@ -1,40 +1,52 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_winter_bench_pout",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1848,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_miku_winter_bench_pout",
     "characterId": "nakano_miku",
-    "title": "中野三玖 · 飘雪冬日的可爱鼓腮",
+    "title": "中野三玖 · 初雪长椅的热茶微愠",
     "category": "校园日常",
     "outfitId": "cozy_winter_turtleneck",
     "description": "飘着初雪的街心公园木长椅上，三玖将冻得发红的双手缩在宽松的高领毛衣长袖里，捧着一罐热乎乎的罐装绿茶。听到你半开玩笑的调侃后，少女双颊微微鼓起标志性的可爱「包子脸」，侧过脸去假装生气——「……才没有那回事呢。别小看我啊。」",
-    "action": "坐在公园长椅上捧着热茶罐，鼓起可爱的包子脸侧头假装生气",
-    "location": "初雪纷飞的街心公园木椅",
+    "action": "坐在落雪的公园木椅上双手捧着冒白气的热茶罐，轻轻鼓起脸颊侧头望向飘落的雪花",
+    "location": "初雪纷飞的街心公园木质长椅",
     "timeOfDay": "傍晚",
     "mood": "娇憨可爱",
     "lighting": "初雪暮色中街灯泛起的温暖橙黄光晕",
-    "camera": "cozy slightly high three-quarter bench-side angle under glowing winter streetlamp capturing falling snow and puffed cheeks, cowboy shot",
+    "camera": "wide winter park perspective framing the snow-dusted bench and leafless avenue",
     "promptTokens": [
-      "sitting on bench",
-      "park",
-      "snowing",
-      "snowflakes",
-      "holding can",
-      "pout",
+      "winter park",
+      "first snowfall",
+      "wooden bench",
+      "seated pose",
+      "hot tea can",
+      "rising steam",
       "puffed cheeks",
-      "blush",
-      "winter clothes",
-      "street lamp",
-      "cowboy shot",
-      "warm lighting",
-      "from side",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "gentle pout",
+      "off-camera gaze",
+      "bare tree branches",
+      "snow-dusted ground",
+      "glowing streetlamp",
+      "dusk twilight",
+      "distant vending machine",
+      "fallen leaves",
+      "wide angle",
+      "slate blue tones",
+      "amber lamp pool",
+      "soft bokeh snow",
+      "crisp winter air",
+      "cozy contrast",
+      "shallow depth of field",
+      "peaceful evening",
+      "photo background",
+      "natural lighting",
+      "detailed wood",
+      "seasonal mood",
+      "playful expression"
     ],
     "sceneTags": [
       "park",
@@ -51,12 +63,47 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Seen from a cozy slightly high three-quarter perspective beside the snow-dusted park bench, Miku clutches a hot canned drink inside her oversized sweater sleeves and puffs her cheeks into a charming pout under warm streetlamp light.",
+    "promptProse": "Inside a quiet neighborhood park during the season's first snowfall, delicate white flakes drift gently past dark bare branches and glowing dusk streetlamps. She sits nestled on a cold wooden park bench lightly dusted with snow, cradling a warm metal tea can tightly in both hands as thin wisps of steam curl upward. With puffed cheeks and a shy sideways glance toward the snowy pathway, her playful pout softens the crisp winter chill. A distant vending machine hums with warm light beyond scattered fallen leaves pinned beneath fresh powder. Muted slate-blue twilight contrasts cleanly with soft amber lamp pools around the peaceful bench.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seen from a cozy slightly high three-quarter bench angle beneath falling snowflakes and warm streetlamp glow, she hugs a warm canned drink in oversized sweater sleeves with adorably puffed pouting cheeks."
+    "animaCaption": "Soft first snow drifts down around a quiet park bench at winter dusk. She sits cradling a steaming hot tea can between both hands, her cheeks slightly puffed in an adorable sideways pout. Looking gently away toward the snow-dusted path, her eyes reflect the soft yellow glow of nearby streetlamps. Bare winter trees, light blankets of fresh snow, and a distant warm vending machine fill the park backdrop. Crisp cold blue twilight paired with cozy golden lamp accents builds a sweet seasonal mood.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "snow-dusted wooden park bench under dusk lamp",
+        "bbox": [
+          0.56,
+          0.08,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "glowing streetlamp illuminating drifting winter snowflakes",
+        "bbox": [
+          0.04,
+          0.68,
+          0.48,
+          0.9
+        ]
+      },
+      {
+        "caption": "warm steaming metal tea can held closely",
+        "bbox": [
+          0.44,
+          0.42,
+          0.56,
+          0.54
+        ]
+      }
+    ]
   }
 }

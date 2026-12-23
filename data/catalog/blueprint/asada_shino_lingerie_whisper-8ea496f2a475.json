@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3337,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "asada_shino_lingerie_whisper",
     "characterId": "asada_shino",
     "title": "朝田诗乃 · 窗台擦拭目镜的夜色沉思",
     "category": "私密内衣",
-    "action": "侧坐在公寓飘窗上，单腿曲起，手里拿着微纤维布仔细擦拭着黑卡蒂狙击枪的瞄准镜配件，青色短发被夜风吹动，眼神沉着冷静",
-    "location": "东京都内诗乃单身公寓临街飘窗",
+    "action": "侧坐在公寓飘窗台上，单腿屈起，手持微纤维布专注擦拭精密光学目镜配件，青色短发被夜风轻吹，眼神沉着冷静。",
+    "location": "单身公寓临街飘窗台",
     "timeOfDay": "午夜",
     "lighting": "窗外路灯昏黄的暖光与室内幽冷月色交错，在狙击镜镜片上反射出一抹神秘的幽蓝镀膜光泽",
-    "camera": "电影感冷峻中景，将狙击手专业利落的特质与私室独处时的单薄身形融为一体",
+    "camera": "sleek horizontal framing along the cool blue bay window sill overlooking softly blurred city traffic lights",
     "mood": "冷峻深邃、独立坚韧、孤独狙击手的内心宁静",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "东京凌晨喧嚣褪去的旧公寓。诗乃换上一件薄荷绿罗纹工字吊带背心与运动短裤，独自侧坐在飘窗边缘。修长结实的小腿曲起，双手专注地用软布擦拭着高倍率狙击目镜。夜风吹乱了青色发丝，察觉到身后的动静，她头也不回地将瞄准镜对准窗外夜景，淡淡开口——「枪械的保养马虎不得……不过，你这么晚不睡，是做噩梦了，还是纯粹想找我练练枪法？」",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,30 +37,66 @@
       "stoic_sniper"
     ],
     "promptTokens": [
-      "sitting",
-      "bay window",
-      "knee up",
-      "mint green camisole",
-      "sleep shorts",
-      "bare legs",
-      "holding sniper scope",
-      "cleaning cloth",
-      "wind",
-      "cool gaze",
-      "midnight",
-      "street light",
-      "moonlight",
-      "window light",
-      "medium shot",
-      "three-quarter view"
+      "modern urban apartment",
+      "photo background",
+      "midnight bay window",
+      "seated sideways on sill",
+      "one knee drawn up",
+      "polishing optical scope lens",
+      "soft microfiber cleaning cloth",
+      "cyan short hair",
+      "calm focused gaze",
+      "off-camera gaze",
+      "inspecting coated glass",
+      "dark metallic scope housing",
+      "protective lens caps",
+      "open padded gear case",
+      "sheer window blinds",
+      "blurred midnight city lights",
+      "amber crimson traffic bokeh",
+      "cool sapphire glass reflections",
+      "quiet nocturnal breeze",
+      "composed solitary precision",
+      "horizontal window framing",
+      "shallow depth of field",
+      "tactile brushed metal",
+      "crisp cool blue palette",
+      "calm attentive stillness",
+      "subtle neon reflections"
     ],
     "negativeTokens": [],
-    "promptProse": "Shino Asada passing the quiet hours of midnight seated on the ledge of her apartment bay window. Dressed in a mint-green ribbed athletic camisole and grey sleep shorts, she sits with one knee drawn up while meticulously cleaning a high-magnification sniper scope with a soft cloth. Her cool cyan gaze turns toward the doorway with calculating, quiet camaraderie. Amber street light from the avenue mingles with pale window moonlight, casting a sharp blue specular highlight across the metallic sniper scope.",
-    "animaCaption": "Sideways on the apartment bay window with one knee drawn up in a mint ribbed camisole and sleep shorts, she polishes a sniper scope with a cloth. Streetlight and midnight moonlight glint off the lens.",
+    "promptProse": "She sits sideways upon a smooth padded bay window ledge inside a neat urban apartment high above quiet midnight streets. One knee draws comfortably upward while both hands work steadily with a soft microfiber cloth to polish a dark precision optical scope. Cool breeze lifts strands of her cyan short hair as her sharp composed gaze remains focused off-camera on the gleaming coated lens. Small calibration caps, a sleek storage case, and softly fluttering sheer blinds line the shadowed edge of the window seat. Distant bokeh ribbons of amber and crimson streetlights wash cool sapphire glass panes, echoing calm solitary precision after dark.",
+    "animaCaption": "She rests seated sideways on a sleek bay window ledge overlooking blurred neon city lights late at night. With one knee tucked up calmly, she carefully polishes a dark metallic optical scope lens using a soft cleaning cloth. Her short cyan hair sways slightly in cool window air while her steady eyes examine the pristine glass reflection. Protective lens caps, an open padded case, and slim window blinds arrange neatly beside her across the sill. Cool indigo moonlight meets distant warm city bokeh, framing crisp quiet focus and midnight poise.",
     "nsfwTokens": [
       "bare shoulders",
       "bare thighs"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.32,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "precision optical scope",
+        "bbox": [
+          0.46,
+          0.44,
+          0.68,
+          0.64
+        ]
+      },
+      {
+        "caption": "midnight city bokeh window",
+        "bbox": [
+          0.04,
+          0.04,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

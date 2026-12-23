@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cc_cathedral_straitjacket_bridal_vow",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1313,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "拘束带散开如婚纱，头戴洁白头纱，伸手伸向视角，眼眶含泪带着释然微笑",
-    "camera": "transcendent slightly low three-quarter aisle angle backlit by dawn stained glass with unbuckled straps trailing behind her outstretched hand, cowboy shot",
+    "action": "静坐于沐浴破晓金光的残破石阶上，一手轻触身旁飘落的白花花瓣，眼眶微润地望向天窗晨光",
+    "camera": "tall vertical wide composition emphasizing the soaring ruined cathedral arches and light shafts",
     "category": "纯白誓约",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -24,25 +24,37 @@
       "wedding gown"
     ],
     "outfitId": "official_straitjacket",
-    "promptProse": "Shot from a transcendent slightly low three-quarter perspective along the ruined cathedral aisle at dawn, C.C. reaches one hand toward the viewer beneath a sheer white bridal veil with unbuckled straps trailing in golden stained-glass light.",
+    "promptProse": "Inside a towering ruined cathedral at daybreak, brilliant shafts of pale gold pour diagonally through jagged openings in the vaulted stone ceiling. She rests seated on the sunlit marble steps before a weathered altar, leaning gently on one palm while her other hand gathers drifting white flower petals beside her. Her face lifts toward the radiant upper archways, wearing a quiet relieved smile as misty light catches the edges of her hair. Ivy coils around fallen fluted pillars and shattered rose-window tracery across the expansive stone nave. Floating dust motes and soft morning haze infuse the sacred ruin with solemn, transcendent calm.",
     "promptTokens": [
-      "cathedral aisle",
-      "unbuckled straitjacket straps",
-      "sheer bridal veil",
-      "reaching hand toward viewer",
-      "happy tears",
-      "serene smile",
-      "broken stained glass",
-      "dawn morning sunlight",
-      "soft overcast mist",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "foreshortening",
-      "cowboy shot",
-      "depth of field"
+      "ruined cathedral",
+      "dawn sunbeams",
+      "gothic arches",
+      "marble steps",
+      "weathered altar",
+      "seated pose",
+      "white flower petals",
+      "upward gaze",
+      "relieved smile",
+      "floating dust motes",
+      "creeping ivy",
+      "fallen stone pillars",
+      "rose window tracery",
+      "morning haze",
+      "vertical composition",
+      "tall architecture",
+      "dramatic god rays",
+      "pale gold light",
+      "soft cool shadows",
+      "solemn mood",
+      "detailed masonry",
+      "sacred ruin",
+      "vast interior",
+      "cinematic depth",
+      "atmospheric perspective",
+      "serene silence",
+      "backlit glow"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "cathedral",
       "altar",
@@ -61,7 +73,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "清晨破晓",
-    "title": "C.C. · 破晓圣堂的誓约解脱",
-    "animaCaption": "Shot from a transcendent slightly low three-quarter angle down the dawn-lit cathedral aisle, loose straitjacket straps trail behind her foreshortened outstretched hand as stained-glass light catches her sheer bridal veil and tearful smile."
+    "title": "C.C. · 破晓圣堂的晨光誓约",
+    "animaCaption": "Tall ruined cathedral walls frame sweeping beams of dawn sunlight pouring onto weathered altar steps. She sits peacefully along the pale stone staircase, resting one hand on the step while brushing stray white petals with the other. Looking upward toward the luminous ceiling opening, she holds a soft, relieved smile glowing softly with mist. Creeping ivy, cracked stone columns, and high Gothic arches rise majestically into the golden morning haze. Vertical architectural framing and floating dust motes emphasize the hushed, sacred atmosphere.",
+    "mossCharacterBox": [
+      0.46,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "soaring broken gothic stone archway backlit by dawn",
+        "bbox": [
+          0.02,
+          0.1,
+          0.44,
+          0.9
+        ]
+      },
+      {
+        "caption": "weathered marble altar and cracked stone steps",
+        "bbox": [
+          0.58,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "ivy-draped fallen column beside scattered petals",
+        "bbox": [
+          0.46,
+          0.02,
+          0.82,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_classroom_sunset",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1011,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "侧坐在课桌旁单手托腮，凝视窗外夕阳",
-    "camera": "quiet three-quarter side profile classroom angle along glowing sunset desks and billowing white curtains, cowboy shot",
+    "action": "侧坐在靠窗的木质课桌旁，单手轻轻托着脸颊，另一手平静搭在桌沿上，出神地凝视窗外被夕阳染红的云层与电线",
+    "camera": "quiet horizontal side-profile framing silhouetted gently against blazing amber windows",
     "category": "校园日常",
     "characterId": "ayanami_rei",
     "coverageTags": [
@@ -16,28 +16,43 @@
     "description": "放学后空荡荡的教室里，金色如熔金般的晚霞洒满木质课桌。绫波丽穿着水手服安静地坐在靠窗的座位上，单手托着腮凝视着窗外层层叠叠的城市防御装甲板，微风拂起她额前轻柔的碎发——「第3新东京市的黄昏……总是这么安静。人类为何要在彼此的距离中感到恐惧呢？」",
     "id": "ayanami_rei_classroom_sunset",
     "lighting": "金色夕阳穿透落地玻璃窗的温暖漫射光",
-    "location": "第3新东京市立中学教室窗边",
+    "location": "黄昏橙光漫入的安静中学教室窗边课桌",
     "mood": "宁静深邃",
     "negativeTokens": [],
     "outfitId": "tokyo3_school_uniform",
-    "promptProse": "Framed from a quiet three-quarter side profile along the sunlit classroom desks, Rei sits by the window resting her cheek in one hand gazing out at Tokyo-3’s defense plates as long golden sunset shadows stretch across the room.",
+    "promptProse": "Sitting quietly sideways beside an empty wooden desk next to tall classroom windows, she rests her left elbow cleanly on the desk surface and leans her cheek softly against her palm. Her right hand lies completely still across the sunlit wood grain, fingers relaxed beside a closed plain notebook catching warm amber reflections. Her serene, unreadable gaze drifts steadily out through the open window toward glowing crimson clouds sliced neatly by silhouette utility poles and power lines. Long parallel shadows of desk legs stretch across the silent classroom floorboards while fine golden dust motes hang almost motionless in the warm air. Rich vermilion sunset light balances deep indigo shadows inside the room, evoking quiet melancholic stillness.",
     "promptTokens": [
+      "solo",
+      "1girl",
+      "seated",
+      "sideways",
+      "chin rest",
+      "elbow on desk",
+      "looking out window",
+      "profile",
+      "calm expression",
+      "melancholic",
       "classroom",
-      "cheek in hand",
-      "sitting",
-      "window",
+      "wooden desk",
+      "school chair",
+      "closed notebook",
+      "tall windows",
+      "power lines",
+      "crimson clouds",
       "sunset",
-      "cowboy shot",
-      "sitting at desk",
-      "looking away",
+      "golden hour",
+      "dust motes",
       "long shadows",
-      "empty classroom",
-      "from side",
-      "side profile",
-      "three-quarter view",
-      "depth of field"
+      "vermilion light",
+      "indigo shadows",
+      "backlighting",
+      "quiet atmosphere",
+      "empty room",
+      "nostalgic mood",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "classroom",
       "window",
@@ -55,6 +70,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "绫波丽 · 黄昏窗边的沉思",
-    "animaCaption": "Framed from a quiet three-quarter side profile across the empty amber classroom, Rei rests her cheek in one hand gazing past fluttering curtains toward Tokyo-3’s distant defense plates."
+    "animaCaption": "She sits quietly beside a wooden desk next to tall school windows glowing richly with sunset light. Leaning one elbow softly on the sunlit wood, she props her cheek lightly in her palm in deep unhurried thought. Her calm gaze drifts peacefully outward across vermilion clouds and dark silhouette power lines. Long diagonal shadows stretch across empty chairs, polished floorboards, and a closed notebook on the desktop. Floating dust motes shimmer softly in amber rays against deep cool interior shadows.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall classroom windows glowing fiercely with crimson sunset clouds and power lines",
+        "bbox": [
+          0.04,
+          0.56,
+          0.68,
+          0.98
+        ]
+      },
+      {
+        "caption": "a wooden student desk holding a closed plain notebook in warm amber light",
+        "bbox": [
+          0.56,
+          0.14,
+          0.94,
+          0.64
+        ]
+      },
+      {
+        "caption": "rows of empty wooden chairs casting long parallel sunset shadows",
+        "bbox": [
+          0.46,
+          0.02,
+          0.92,
+          0.28
+        ]
+      }
+    ]
   }
 }

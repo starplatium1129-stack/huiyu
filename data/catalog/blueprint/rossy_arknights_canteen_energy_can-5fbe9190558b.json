@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_canteen_energy_can",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 759,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "rossy_arknights_canteen_energy_can",
     "characterId": "rossy_arknights",
-    "title": "洛茜 · 第一批饼干要你来评分",
-    "description": "家中烤箱旁，洛茜穿米白泡泡袖棉衫与红格围裙，拿着装有饼干的小碟递给你。她眉眼亮亮地等你评分，另一只手扶着烤箱手套；冷却架上的饼干有些形状不太整齐，更像一起过日子。",
+    "title": "洛茜 · 厨房烤箱旁的第一批饼干",
+    "description": "下午阳光明亮的居家厨房烤箱旁，她轻靠木质餐台微笑低头捧着刚烤好的曲奇小碟，空气中仿佛飘散着温暖黄油甜香。",
     "category": "相伴日常",
-    "location": "家中厨房烤箱旁",
-    "action": "把饼干小碟递向镜头，期待地等待评价",
-    "mood": "雀跃又有点紧张的期待",
-    "lighting": "厨房温暖顶灯",
+    "location": "摆有烘焙烤箱与木质餐台的明亮下午居家厨房",
+    "action": "轻靠在厨房木质操作台旁，双手稳捧铺着油纸的饼干小碟并满含期待地低头端详成品",
+    "mood": "明朗欢喜、温暖成就",
+    "lighting": "暖金下午阳光从窗台斜照进来，映亮金黄饼干边缘与金属烤盘",
     "timeOfDay": "下午",
-    "camera": "warm first-person slightly low three-quarter kitchen angle with plate of freshly baked cookies held eagerly forward, medium shot",
+    "camera": "斜侧角近景抓拍，前景面粉罐与打蛋器形成温馨层次",
     "outfitId": "red_gingham_apron",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kitchen",
       "oven",
@@ -37,25 +37,77 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "cookies",
-      "plate",
-      "oven mitt",
-      "kitchen",
-      "medium shot",
-      "offering cookies",
-      "expectant",
-      "kitchen light",
-      "pov",
-      "slightly low angle",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "sunny home kitchen",
+      "photo background",
+      "leaning by oven counter",
+      "off-camera gaze",
+      "looking down at cookies",
+      "ceramic saucer",
+      "golden baked cookies",
+      "parchment baking paper",
+      "metal cooling tray",
+      "wire spatula",
+      "chocolate cookie crumbs",
+      "glass flour jar",
+      "yellow measuring cup",
+      "recipe card",
+      "built-in timber cabinets",
+      "glowing oven glass door",
+      "white ceramic sink tiles",
+      "warm afternoon sunlight",
+      "soft oven glow",
+      "faint rising steam",
+      "cheerful proud mood",
+      "cozy baking atmosphere",
+      "candid angled framing",
+      "shallow depth of field",
+      "authentic kitchen clutter",
+      "golden appetizing tones",
+      "crisp natural daylight",
+      "homely warmth",
+      "indoors",
+      "afternoon"
     ],
-    "promptProse": "Viewed from a warm first-person slightly low three-quarter perspective inside the sunlit kitchen, Rossi extends a plate of freshly baked cookies toward the viewer while still gripping her oven mitt, watching eagerly for a verdict.",
+    "promptProse": "Leaning happily beside the warm kitchen oven counter, she holds a small ceramic saucer lined with parchment paper between both palms and gazes down proudly at her first batch of golden baked cookies. The cooling metal tray beside her still carries scattered chocolate-chip crumbs, a tiny wire spatula, and a crumpled baking sheet edge. Everyday kitchen clutter includes a dusted glass jar of flour, a bright yellow ceramic measuring cup, and a folded recipe card flecked with cocoa powder. To the left, bright afternoon sun pours smoothly across clean ceramic sink tiles, while built-in timber cabinets and the glowing glass oven door anchor the warm right background. Golden daylight meets soft oven-orange warmth as faint steam rises cleanly in a candid angled shot.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Viewed from a warm first-person slightly low three-quarter kitchen angle, Rossi wears an oven mitt on one hand while extending a plate of uneven golden freshly baked cookies forward with expectant excitement."
+    "animaCaption": "She leans happily beside the warm kitchen oven, cradling a ceramic saucer of freshly baked golden cookies while looking down with quiet pride. A metal cooling rack holds crumbs, a small wire spatula, and crinkled parchment paper nearby. A flour jar, yellow measuring cup, and cocoa-dusted recipe card add cheerful baking clutter. Afternoon sunlight sweeps cleanly across white sink tiles on the left while timber cabinets and the warm oven door anchor the right background. Crisp daylight mixes softly with cozy baking warmth as faint steam lifts upward in a candid angled frame.",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic saucer holding freshly baked golden cookies on parchment paper",
+        "bbox": [
+          0.46,
+          0.44,
+          0.72,
+          0.72
+        ]
+      },
+      {
+        "caption": "glass flour jar, yellow measuring cup, and cocoa-dusted recipe card on counter",
+        "bbox": [
+          0.58,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "glowing glass door of kitchen oven reflecting warm afternoon light",
+        "bbox": [
+          0.36,
+          0.04,
+          0.86,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "fern_forest_staff_casting",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 117,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "fern_forest_staff_casting",
     "characterId": "fern_frieren",
-    "title": "菲伦 · 晨雾森林·法杖凝聚与极速魔法",
+    "title": "菲伦 · 晨雾森林中的法杖微光",
     "description": "晨雾弥漫的古老森林深处，菲伦神情沉稳冷静地举起木质法杖，杖尖瞬间凝聚起耀眼而高密度的纯白魔法光弹。她眼神凌厉如刀，衣袍在魔力气流中翻滚——「芙莉莲大人教导过，普通攻击魔法只要速度足够快，就能击溃一切对手。请退后，猎物交给我来处理。」",
     "outfitId": "journey_robe",
     "sceneTags": [
@@ -24,18 +24,34 @@
       "morning_light",
       "full_body"
     ],
-    "promptProse": "With her boots planted on the forest path, she holds the staff in both hands as a compact white sphere forms at its tip; its light reaches her focused face through the morning mist.",
+    "promptProse": "She kneels steadily beside a moss-covered boulder inside a quiet ancient forest blanketed by cool drifting morning fog. With both hands gripping a slender carved wooden staff angled slightly forward, she channels a crisp glowing sphere of pale azure mana above its tip. Her focused eyes follow the levitating orb off-camera, calm and composed as tiny crystalline sparks spiral softly outward into the damp air. Towering gnarled tree trunks rise through layers of translucent mist, catching diffused shafts of pale golden dawn light. Lush fern fronds and dewy woodland grasses frame the serene clearing with natural depth and hushed stillness.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "holding staff",
-      "magic",
-      "forest path",
-      "morning mist",
-      "full body",
-      "both hands",
-      "focused",
-      "glowing sphere"
+      "misty ancient forest",
+      "morning fog layers",
+      "kneeling on moss",
+      "moss-covered boulder",
+      "carved wooden staff",
+      "floating magic orb",
+      "pale azure mana",
+      "crystalline sparks",
+      "focused off-camera gaze",
+      "calm composed expression",
+      "towering tree trunks",
+      "lush fern fronds",
+      "dewy woodland grass",
+      "diffused dawn rays",
+      "cool emerald shadows",
+      "soft backlight glow",
+      "low side perspective",
+      "serene fantasy mood",
+      "drifting vapor haze",
+      "detailed bark texture",
+      "levitating light sphere",
+      "quiet forest clearing",
+      "luminous rim lighting",
+      "natural canopy depth",
+      "tranquil magic scene",
+      "crisp specular sparks"
     ],
     "negativeTokens": [
       "cropped staff"
@@ -43,17 +59,52 @@
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "晨雾森林",
-    "action": "法杖凝聚魔法光球",
+    "location": "晨雾缭绕、苔藓覆石的静谧古树森林空地",
+    "action": "稳稳跪坐于覆满青苔的林间岩石旁，双手握持修长木质法杖前指，凝聚起一枚柔和明亮的悬浮魔法光球",
     "timeOfDay": "morning",
     "lighting": "misty_light",
-    "camera": "full-body shot, staff tip and both hands visible",
+    "camera": "low balanced side perspective looking through fern fronds toward the glowing orb and misty ancient trunks",
     "mood": "专注坚毅",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "A compact white sphere forms at the staff tip above her planted boots."
+    "animaCaption": "Deep inside a misty morning woodland clearing, she kneels calmly on mossy earth beside weathered forest stones. Both hands hold a slender carved wooden staff directed forward, conjuring a brilliant floating sphere of pale blue light at the tip. Her quiet, concentrated gaze stays fixed on the glowing orb slightly off-center rather than toward the foreground. Tiny drifting mana sparks illuminate nearby fern leaves and damp emerald moss beneath towering shadowed tree trunks. Soft morning mist and diffused golden rays filter through the dense canopy, balancing cool fantasy magic with peaceful stillness.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.9,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender carved wooden staff projecting a glowing azure mana orb",
+        "bbox": [
+          0.18,
+          0.44,
+          0.62,
+          0.84
+        ]
+      },
+      {
+        "caption": "moss-covered weathered forest boulder on damp woodland ground",
+        "bbox": [
+          0.6,
+          0.04,
+          0.98,
+          0.5
+        ]
+      },
+      {
+        "caption": "towering ancient tree trunks veiled in cool morning mist",
+        "bbox": [
+          0.02,
+          0.56,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

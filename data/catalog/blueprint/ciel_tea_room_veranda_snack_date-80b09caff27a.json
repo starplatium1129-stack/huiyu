@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ciel_tea_room_veranda_snack_date",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1331,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "跪坐在走廊上双手奉上热茶与和果子，隔着眼镜看向视角，神态温婉可靠",
-    "camera": "cowboy shot, slightly high-angle diagonal three-quarter view along the wooden veranda",
+    "action": "跪坐在温暖夕照下的木质长廊上，双手端着温热茶具与和果子盘，浅笑望向庭院红叶",
+    "camera": "wide serene veranda composition along polished dark timber floorboards looking outward toward sunlit autumn garden foliage",
     "category": "校园日常",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -22,26 +22,39 @@
     "mood": "温婉知性",
     "negativeTokens": [],
     "outfitId": "misaki_school_uniform",
-    "promptProse": "Captured from a slightly high diagonal three-quarter angle looking along the quiet wooden veranda, Ciel kneels gracefully in her school uniform and slides a tray of matcha tea and sweets forward with both hands, offering a gentle smile amidst bamboo-filtered dappled leaf shadows.",
+    "promptProse": "She kneels neatly in formal posture along the sunlit wooden veranda of a secluded school tea room during quiet late afternoon. Both hands lift a dark lacquered serving tray carrying two steaming ceramic teacups and delicate seasonal wagashi resting on folded white paper. Turning slightly toward the bright garden edge, she wears a warm reliable smile while gazing serenely toward amber maple leaves swaying beyond the eaves. Low golden sunset light streams horizontally across the glossy wood grain, elongating gentle shadows toward paper sliding screens behind her. The expansive wide framing captures quiet cultural harmony, delicate steam wisps, and calm campus solitude untouched by hurry.",
     "promptTokens": [
-      "veranda",
-      "glasses",
+      "1girl",
+      "solo",
+      "tea room veranda",
+      "engawa corridor",
       "kneeling",
-      "tea tray",
-      "matcha",
-      "wagashi",
-      "afternoon",
-      "cowboy shot",
-      "holding tray",
-      "both hands",
-      "gentle smile",
-      "dappled sunlight",
-      "leaf shadows",
-      "slightly high angle",
-      "three-quarter view",
-      "diagonal composition"
+      "holding tea tray",
+      "lacquered tray",
+      "steaming teacups",
+      "wagashi sweets",
+      "warm smile",
+      "looking sideways",
+      "autumn garden",
+      "maple leaves",
+      "golden dusk light",
+      "polished wood floor",
+      "shoji screens",
+      "wooden eaves",
+      "long shadows",
+      "steam wisps",
+      "calm campus",
+      "wide shot",
+      "japanese architecture",
+      "serene hospitality",
+      "soft contrast",
+      "warm tones",
+      "afternoon stillness",
+      "gentle breeze",
+      "depth perspective",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "japanese_room",
       "veranda",
@@ -59,6 +72,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "希耶尔 · 茶道室长廊的静谧茶点",
-    "animaCaption": "Viewed from a slightly high diagonal three-quarter angle along the sunlit wooden veranda, Ciel kneels in her school blazer sliding a tray of matcha and wagashi toward the viewer with both hands. Bamboo-filtered afternoon light scatters crisp leaf shadows across the floorboards."
+    "animaCaption": "She kneels gracefully atop the polished wooden engawa of a quiet Japanese school tea room bathed in warm dusk light. Steady hands hold a dark lacquered tray presenting steaming matcha bowls and delicate pastel sweets resting on folded paper napkins. Her reassuring smile turns softly sideways toward autumn courtyard maples rippling outside beneath low wooden eaves. Rich honey sunlight glints along dark floorboards and warm paper shoji screens stretching neatly into the background. Framed widely along the corridor, the peaceful campus scene weaves golden afternoon stillness with gentle hospitality.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark lacquered tray holding steaming ceramic teacups and pastel wagashi",
+        "bbox": [
+          0.46,
+          0.44,
+          0.64,
+          0.68
+        ]
+      },
+      {
+        "caption": "polished wooden engawa floorboards reflecting low golden dusk rays",
+        "bbox": [
+          0.64,
+          0.02,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "caption": "sunlit courtyard maple branches glowing beyond the traditional eaves",
+        "bbox": [
+          0.06,
+          0.66,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

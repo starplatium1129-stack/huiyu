@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1665,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_02",
     "title": "八奈见杏菜 · 野餐盒里的最后一口",
@@ -12,11 +12,11 @@
     "characterId": "yanami_anna",
     "outfitId": "sfw_refined_daily",
     "description": "周末河堤野餐，杏菜穿蓝白棒球外套和牛仔裤坐在野餐垫上，认真把最后一块炸鸡拨到饭团旁。她合掌停了一秒，抬头望见风吹过草地，失落的嘴角慢慢扬起来。",
-    "location": "河堤草地",
-    "action": "摆好便当最后一口，合掌后抬头看向草地。",
+    "location": "河堤草地野餐垫上",
+    "action": "坐在野餐垫上收好便当盒，双手合十后抬头望向开阔草地",
     "timeOfDay": "noon",
     "lighting": "gentle midday daylight",
-    "camera": "medium shot, environmental portrait",
+    "camera": "slightly low wide outdoor angle across riverbank lawn，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "picnic",
@@ -30,28 +30,41 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Framed in a gentle three-quarter medium shot on a sunny weekend riverbank picnic mat at noon, Anna sits before her open bento box with the last piece of fried chicken tucked beside a rice ball, pressing her hands together briefly before looking up into the breezy sunlit grass as her faint disappointment softens into a light smile.",
+    "promptProse": "Under bright noon sunlight on a grassy riverbank, she sits cross-legged atop a woven picnic mat beside an open wooden bento box down to its final bite. She brings her palms together calmly in a thankful gesture, her eyes lifting toward the wide green slope and drifting cumulus clouds. A small thermos cup, wooden chopsticks resting on a ceramic holder, and folded paper napkin sit neatly aligned on the textured cloth. Gentle wind ripples through tall clover blades and distant riverside reeds while the far concrete levee sparkles across pale blue water. Crisp overhead shadows anchor every corner of the mat, bathing the midday snack break in breezy summer clarity.",
     "promptTokens": [
       "grassy riverbank",
-      "picnic mat",
-      "open bento box",
-      "fried chicken and rice ball",
-      "sitting on mat",
-      "hands pressed together",
-      "looking up",
-      "soft wistful smile",
-      "river breeze",
-      "windblown hair",
-      "swaying grass",
-      "noon",
-      "gentle midday sunlight",
-      "warm outdoor daylight",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "woven picnic mat",
+      "seated cross-legged",
+      "palms together",
+      "off-camera gaze",
+      "looking toward sky",
+      "wooden bento box",
+      "wooden chopsticks",
+      "ceramic holder",
+      "small thermos",
+      "folded napkin",
+      "bright noon sun",
+      "cumulus clouds",
+      "blue sky",
+      "tall green grass",
+      "clover field",
+      "riverside reeds",
+      "distant levee",
+      "sparkling river",
+      "gentle breeze",
+      "crisp daylight shadows",
+      "slightly low angle",
+      "wide outdoor view",
+      "cheerful picnic",
+      "airy composition",
+      "natural foliage texture",
+      "summer clarity",
+      "warm sunlit grass",
+      "solo outdoor scene",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a gentle three-quarter medium shot on a sunlit riverbank picnic mat, she sits with hands pressed together before her bento box looking up into the breezy grass with a softening smile in midday daylight."
+    "animaCaption": "In bright noon sun on a grassy riverbank, she sits comfortably on a woven picnic mat beside an almost empty wooden bento box. Her hands meet politely as she tilts her face toward the open green slope and passing white clouds. A small thermos cup and resting wooden chopsticks sit neatly beside the open container on the mat. Tall grass blades and riverside reeds sway softly against distant sparkling water. Clear midday shadows and vibrant foliage give the scene an airy, cheerful picnic mood.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.85,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bento box",
+        "bbox": [
+          0.68,
+          0.42,
+          0.86,
+          0.64
+        ]
+      },
+      {
+        "caption": "woven picnic mat",
+        "bbox": [
+          0.64,
+          0.14,
+          0.96,
+          0.86
+        ]
+      },
+      {
+        "caption": "small thermos cup",
+        "bbox": [
+          0.66,
+          0.66,
+          0.82,
+          0.76
+        ]
+      }
+    ]
   }
 }

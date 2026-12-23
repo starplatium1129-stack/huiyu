@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_snow_tracks",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2852,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pramanix_arknights_snow_tracks",
     "characterId": "pramanix_arknights",
     "outfitId": "frostpath_parka",
-    "title": "初雪 · 新雪上的脚印",
+    "title": "初雪 · 山镇小径的新雪足印",
     "category": "泰拉日常",
     "description": "小径上先有一串小小的脚印，随后才是她的。初雪低头辨认了片刻，绕开它们继续走，免得把痕迹踩乱。",
-    "location": "山镇小径",
-    "action": "停下观察新雪上的脚印",
+    "location": "银装素裹的静谧山镇石板小径",
+    "action": "屈膝蹲坐于积雪矮石阶旁，低眸专注端详松软新雪上清晰的细小足印",
     "timeOfDay": "午后",
     "lighting": "雪后透亮天光",
-    "camera": "全身，蜿蜒脚印延伸至远处",
+    "camera": "serene low-angle three-quarter shot skimming across untouched sparkling mountain snow",
     "mood": "好奇",
     "sceneTags": [
       "standing",
@@ -26,26 +26,81 @@
       "winter daylight",
       "full body"
     ],
-    "promptProse": "Pausing along a pristine snowy forest trail lined with frost-coated silver birch trees, Pramanix crouches gracefully to inspect small animal tracks pressed into the fresh powder. Crisp winter morning sunlight sparkles across the snowfield like scattered diamonds, with her long leopard tail sweeping softly over the untouched snow.",
-    "animaCaption": "Crouched gracefully along a fresh snowy birch trail, she leans close to inspect tiny animal footprints pressed into the untouched powder as her fluffy tail sweeps the snow. Crisp winter sunlight sparkles across frosted trees and drifts.",
+    "promptProse": "Crouching quietly beside a low timber fence bordering a snow-blanketed mountain village path, she leans slightly forward with both hands tucked close to her knees. Her serene, attentive eyes gaze straight downward at a neat trail of delicate animal tracks pressed crisply into untouched white powder. Soft afternoon sunlight filters gently through pale winter haze, tinting shadowed footprints in delicate glacial blue across the gleaming lane. Heavy pine branches bow softly beneath thick cushions of fresh snow while slate village roofs fade peacefully behind drifting mist. Hushed high-altitude stillness wraps the crisp winter scene in quiet reverence and purity.",
+    "animaCaption": "She crouches quietly beside a weathered wooden fence along a serene mountain town path carpeted in fresh sparkling snow. Her calm gaze traces a delicate line of small tracks imprinted cleanly into soft white powder stretching before her knees. Pale winter sunlight washes across bowed pine boughs, turning subtle footprint hollows a crisp shade of glacial blue. Snow-laden slate rooftops emerge softly through faint mountain mist climbing gently up the valley slope. A serene low-angle three-quarter framing expresses hushed purity and quiet winter wonder.",
     "promptTokens": [
-      "snowy birch forest path",
-      "crouching by animal tracks",
-      "fresh powdery snow",
-      "sparkling winter morning sun",
-      "frost-coated silver birch",
-      "fluffy tail brushing snow",
-      "peaceful wilderness exploration",
-      "soft daylight",
-      "full body"
+      "1girl",
+      "solo",
+      "crouching",
+      "observing snow",
+      "snow tracks",
+      "off-camera gaze",
+      "downcast eyes",
+      "calm curiosity",
+      "mountain village",
+      "fresh snow",
+      "powder drift",
+      "glacial blue shadows",
+      "wooden fence",
+      "pine boughs",
+      "slate roofs",
+      "winter mist",
+      "pale sunlight",
+      "hushed stillness",
+      "crisp cold air",
+      "white palette",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "peaceful atmosphere",
+      "high-altitude calm",
+      "sparkling snow",
+      "delicate footprints",
+      "quiet winter",
+      "balanced depth",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "crisp line of small tracks pressed into fresh white snow",
+        "bbox": [
+          0.66,
+          0.04,
+          0.99,
+          0.92
+        ]
+      },
+      {
+        "caption": "snow-capped weathered wooden village path fence",
+        "bbox": [
+          0.24,
+          0.02,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "heavily snow-laden pine boughs above misty rooftops",
+        "bbox": [
+          0.02,
+          0.66,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,39 +1,57 @@
 {
   "kind": "blueprint",
   "id": "ellen_school_train_station_sunset_wait",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1058,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "单肩背包靠在栏杆边听歌，列车进站风卷起发丝与百褶裙，尾尖微摆",
-    "camera": "medium shot, from the side",
+    "action": "斜倚在高架站台微温的银灰金属护栏上，一手插在身侧，另一手轻拨着手机屏幕切歌，侧头望向轨道尽头逐渐亮起的车头暖灯。",
+    "camera": "略低斜侧纵深构图，沿着黄线与钢轨拉出城市暮色透视。",
     "category": "校园黄昏",
     "characterId": "ellen_joe",
     "coverageTags": [
       "moody"
     ],
-    "description": "高架空铁站台上，晚霞把铁轨染成浓郁的金红。艾莲倚靠在安全防护栏旁，耳机线顺着脖颈垂落，书包随手搭在肩头。列车进站的狂风掀起她的水手服裙摆与短发，巨大的鲨鱼尾巴在背后沉稳保持平衡，勾勒出都市女高放学后最真实的静谧剪影。",
+    "description": "落日熔金的高架露天站台上，她斜靠着金属护栏低头听歌，远处进站电车的气流缓缓吹动发梢与站台提示牌。",
     "id": "ellen_school_train_station_sunset_wait",
-    "lighting": "浓郁金红晚霞与站台荧光灯交融的丁达尔光",
-    "location": "新艾利都高架空铁露天站台",
-    "mood": "落日怀旧",
+    "lighting": "浓烈橘红夕阳从高楼缝隙斜贯站台，与站台顶棚下的青灰阴影构成强烈冷暖对比。",
+    "location": "高架空铁露天站台·日落",
+    "mood": "黄昏慵懒、微风拂面、都市放学、电影感余晖",
     "negativeTokens": [],
     "outfitId": "school_uniform",
-    "promptProse": "She rests at the platform railing listening through her earphones, bag slung over one shoulder. Wind from the arriving train lifts her hair and skirt while gold-red sunset meets the cool station lamps.",
+    "promptProse": "She leans against the steel guardrail of an elevated commuter train platform at sunset, tapping a glowing smartphone screen while gazing down curving tracks toward an approaching headlamp. Near her rest a canvas bag clipped with an enamel charm, a peach soda can, and a transit pass case on a scuffed bench. Clutter lines the floor, including painted yellow tactile tiles, a route map cabinet, and windblown receipts caught beside the post. Glowing arrival signboards hang on the left, steel catenary wires cross fiery clouds on the right, and metropolitan towers fade into purple haze behind her. Amber sunset rays ignite flying hair strands against cool canopy shadows as train wind sweeps the platform, from a candid low angle.",
     "promptTokens": [
-      "headphones",
-      "shoulder bag",
-      "railing",
-      "train station",
-      "sunset",
-      "profile",
-      "medium shot",
-      "leaning on railing",
-      "wind",
-      "cool lighting"
+      "elevated train platform",
+      "leaning on steel guardrail",
+      "off-camera gaze",
+      "looking down tracks",
+      "tapping smartphone screen",
+      "canvas bag with charm",
+      "scuffed station bench",
+      "peach soda can",
+      "transit pass case",
+      "yellow tactile paving",
+      "route map cabinet",
+      "windblown paper receipts",
+      "glowing arrival signboards",
+      "corrugated canopy roof",
+      "overhead catenary wires",
+      "fiery sunset clouds",
+      "metropolitan skyline haze",
+      "approaching train headlamp",
+      "blazing amber sunlight",
+      "cool slate shadows",
+      "warm cool contrast",
+      "train wind motion",
+      "blowing hair strands",
+      "golden hour atmosphere",
+      "candid low angle",
+      "deep track perspective",
+      "photo background",
+      "cinematic sunset lighting"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "train_station",
       "platform",
@@ -45,6 +63,41 @@
     ],
     "timeOfDay": "日落",
     "title": "艾莲·乔 · 暮色站台的黄昏候车",
-    "animaCaption": "The arriving train lifts her hair and skirt beside the platform railing."
+    "animaCaption": "She leans against the steel guardrail of an elevated open-air train platform at sunset, tapping a smartphone screen while gazing down the curving tracks toward an approaching train light. Beside her rest a heavy canvas bag with an enamel charm, a peach soda can, and a transit pass case. Clutter includes yellow tactile paving, a route map cabinet, and windblown receipts. Arrival signboards hang left, steel wires cross fiery clouds right, and city towers fade into purple haze behind her. Amber sunset light contrasts cool canopy shadows as wind sweeps the platform in a candid low angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "steel guardrail along yellow tactile paving",
+        "bbox": [
+          0.54,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "glowing arrival signboard under canopy",
+        "bbox": [
+          0.06,
+          0.04,
+          0.34,
+          0.36
+        ]
+      },
+      {
+        "caption": "fiery sunset clouds and city towers",
+        "bbox": [
+          0.08,
+          0.62,
+          0.56,
+          0.97
+        ]
+      }
+    ]
   }
 }

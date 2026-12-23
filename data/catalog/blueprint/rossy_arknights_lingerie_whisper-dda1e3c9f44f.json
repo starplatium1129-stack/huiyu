@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3368,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "rossy_arknights_lingerie_whisper",
     "characterId": "rossy_arknights",
     "title": "洛茜 · 观测台侧的电磁微光",
     "category": "私密内衣",
-    "action": "坐在高脚仪器箱上，一手摆弄着战术探测仪天线，一手轻按在膝间睡裙边缘，金铜色发丝微卷，抬眼迎向管理员，神情从容带着一丝探究。",
-    "location": "终末地技术探索部前哨站，观测窗口外是塔卫二苍凉的荧光矿脉",
+    "action": "坐在高脚仪器箱上，一手轻调探测仪天线，一手撑在箱沿，目光掠向窗外闪烁的矿脉",
+    "location": "终末地前哨站观测窗口侧，窗外是苍凉的荧光矿脉",
     "timeOfDay": "深夜雷达休眠周期",
     "lighting": "仪表盘泛出的淡琥珀暖光与窗外矿脉的幽蓝冷光交相辉映",
-    "camera": "atmospheric slightly low three-quarter outpost-crate angle blending warm cabin console light with alien cyan mineral glow outside, medium shot",
+    "camera": "low-angle wide-to-side environmental composition framing the tall observation viewport and metal equipment crate",
     "mood": "科技前哨站的硬朗冰冷与研究员少女的知性温存碰撞",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "终末地技术探索部前哨站，观测窗口外是塔卫二苍凉的荧光矿脉。坐在高脚仪器箱上，一手摆弄着战术探测仪天线，一手轻按在膝间睡裙边缘，金铜色发丝微卷，抬眼迎向管理员，神情从容带着一丝探究。 她微微抬眸轻语——“电磁信号侦测完毕，目前读数一切平稳。管理员……今晚就留在观测台，别回去了。”",
     "outfitId": "bronze_mesh_bralette",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,26 +39,39 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "sitting on equipment crate",
-      "holding portable scanner",
-      "adjusting antenna",
-      "calm curious gaze",
-      "frontier observation room",
-      "panoramic window",
-      "sci-fi interior",
-      "glowing cyan minerals outside",
-      "night",
-      "warm amber console lighting",
-      "cool cyan rim light",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "1girl",
+      "perched",
+      "seated on crate",
+      "side profile",
+      "looking away",
+      "calm expression",
+      "hand on antenna",
+      "field detector",
+      "equipment crate",
+      "observation window",
+      "glowing mineral veins",
+      "cyan glow",
+      "outpost interior",
+      "metal racks",
+      "coiled cables",
+      "indicator lights",
+      "amber leds",
+      "midnight",
+      "cool rim light",
+      "glass reflections",
+      "condensation",
+      "low angle",
+      "wide framing",
+      "depth of field",
+      "sci-fi architecture",
+      "riveted steel",
+      "high detail",
+      "quiet atmosphere",
+      "muted palette"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from an atmospheric slightly low three-quarter perspective inside an Endfield frontier observation outpost at night, Rossi perches atop an equipment crate in her bronze-gold silk strappy bralette with sheer black mesh panels and boyleg briefs, adjusting a scanner antenna as warm console light meets cyan alien glow beyond the panoramic window.",
-    "animaCaption": "Framed from an atmospheric slightly low three-quarter angle beside the frontier outpost crate, Rossi sits calmly in her bronze-gold silk strappy bralette and sheer black mesh low-rise boyleg briefs adjusting a portable scanner antenna between warm amber console glow and alien cyan mineral light.",
+    "promptProse": "Inside a dimly lit frontier outpost observatory during a quiet midnight cycle, she perches on a rugged steel equipment crate beside a tall reinforced viewport. One hand carefully adjusts the slender brass antenna of a portable detector unit, while her other palm steadies her balance against the riveted corner of the crate. Her calm, inquisitive gaze drifts outward toward pale cyan mineral veins glowing across the desolate canyon ridge beyond the thick glass. Console status LEDs, coiled telemetry cables, and brushed aluminum instrument racks cast faint amber and cool blue reflections across her profile. Deep steel shadows and luminous glass condensation build a hushed, atmospheric sci-fi mood rich with tactile metal grain.",
+    "animaCaption": "She perches atop a riveted steel equipment crate beside a wide observation window inside a quiet midnight outpost station. Her fingers delicately tune the thin antenna of a field detector while her opposite hand rests firmly along the cold crate edge. Turning slightly sideways, she directs a thoughtful gaze outside toward pale cyan mineral veins shimmering across the barren valley. Amber indicator lights, coiled cables, and brushed metal racks softly reflect along the reinforced glass and concrete floor. Cool exterior glow contrasts with warm console light to create a serene, mysterious late-night mood.",
     "nsfwTokens": [
       "lingerie",
       "bralette",
@@ -70,6 +83,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a bronze-gold silk strappy bralette with sheer black mesh side panels, miniature tactical buckles, and matching low-rise boyleg briefs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "equipment crate",
+        "bbox": [
+          0.54,
+          0.22,
+          0.94,
+          0.66
+        ]
+      },
+      {
+        "caption": "field detector",
+        "bbox": [
+          0.34,
+          0.48,
+          0.56,
+          0.68
+        ]
+      },
+      {
+        "caption": "observation window",
+        "bbox": [
+          0.08,
+          0.04,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

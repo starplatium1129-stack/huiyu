@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_r18_cabin_quiet",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 582,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐在生活舱木椅前，双手端着温茶，银发与黑角在灯下生辉，面带羞怯浅笑直视观众",
+    "action": "安静坐在生活舱的木椅上，双手捧着冒起微热白汽的陶杯，微垂眉眼望向杯中茶汤，神态舒缓温和",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, medium close-up, eye level",
+    "camera": "cozy three-quarter interior framing beside the warm bedside lamp and curved bulkhead wall of the quiet cabin",
     "category": "成人",
     "characterId": "mudrock_arknights",
     "description": "罗德岛舰船个人生活舱内，厚重的防护防化服整齐立在角落。脱下沉重铠甲的泥岩只穿着一件质朴舒适的灰色工装衬衫，衣袖挽到肘部，露出白皙如凝脂的纤细手腕。银白色的长发柔顺垂在身侧，头顶那对漆黑温润的萨卡兹巨角在暖黄台灯下反射着柔和的光泽。她双手捧着一杯刚泡好的清茶，白瓷般的脸颊泛着淡淡红晕，平静温和的红眸专注地望着坐在对面的你。",
     "id": "mudrock_arknights_r18_cabin_quiet",
     "kreaStyleHint": "",
     "lighting": "书桌暖黄台灯的温馨侧光",
-    "location": "罗德岛·泥岩私人舱室",
+    "location": "私人生活舱温暖柔和的台灯与木质桌椅旁",
     "mood": "脱下铠甲后的柔弱纯美与静谧安心",
     "negativeTokens": [
       "from behind",
@@ -27,34 +27,37 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "grey_work_shirt_pants",
-    "promptProse": "Mudrock rests on the workshop bench facing the viewer, her unbuttoned work shirt slipping off one shoulder to reveal her sports bra, delicate collarbone, cleavage, and navel; warm cabin light highlights her smooth obsidian horns and gentle, peaceful gaze.",
+    "promptProse": "She sits peacefully on a smooth wooden chair inside her compact private cabin during a quiet evening. Both hands cup a warm ceramic mug gently near her chest as delicate wisps of steam rise slowly into the amber lamplight. With relaxed shoulders and a tender, shy half-smile, she tilts her head slightly downward to watch the rippling warmth inside the cup. A small desk with neatly placed tools, a potted succulent, curved reinforced wall panels, and a soft woven throw create an intimate sanctuary feel. Warm tungsten glow from the bedside lamp bathes her silver hair and dark horns, leaving the metal bulkhead edges wrapped in deep, restful shadow.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "Mudrock Arknights",
-      "white hair",
-      "obsidian horns",
-      "grey work shirt",
-      "unbuttoned shirt",
-      "off-shoulder",
-      "bare shoulder",
-      "delicate collarbone",
-      "cleavage",
-      "black sports bra underneath",
-      "bare midriff",
-      "navel",
-      "bare legs",
-      "sitting on metal bench",
-      "holding towel",
-      "calm gentle expression",
-      "soft blush",
-      "cabin room",
-      "warm industrial lamp",
-      "cowboy shot"
+      "1girl",
+      "solo",
+      "silver hair",
+      "dark horns",
+      "seated on chair",
+      "holding ceramic mug",
+      "warm tea",
+      "rising steam",
+      "shy smile",
+      "looking down",
+      "relaxed posture",
+      "private cabin",
+      "night",
+      "wooden chair",
+      "compact desk",
+      "metal bulkhead",
+      "bedside lamp",
+      "potted succulent",
+      "woven blanket",
+      "warm tungsten light",
+      "amber glow",
+      "soft shadows",
+      "cozy sanctuary",
+      "intimate mood",
+      "quiet solitude",
+      "three-quarter view",
+      "shallow depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "cabin",
@@ -67,10 +70,45 @@
       "eye_contact"
     ],
     "timeOfDay": "夜晚",
-    "title": "泥岩 · 舱室灯下的安宁时刻",
-    "animaCaption": "Sitting on the cabin bench facing the viewer, her unbuttoned work shirt highlights her delicate collarbone, cleavage, and bare midriff under the lamp.",
+    "title": "泥岩 · 舱室暖灯下的静夜热茶",
+    "animaCaption": "In a quiet private cabin at night, she sits gently on a wooden chair cradling a steaming ceramic mug in both hands. Warm lamplight illuminates faint curls of rising steam and reflects softly along her silver hair and dark horns. Her gaze lowers peacefully toward the warm tea with a quiet, shyly content smile. Compact metal bulkhead walls, a wooden desk, and a small potted succulent create a calm, sheltered nook. Golden interior glow contrasts richly against the soft, darkened corners of the room.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming ceramic tea mug",
+        "bbox": [
+          0.48,
+          0.44,
+          0.62,
+          0.56
+        ]
+      },
+      {
+        "caption": "compact desk with warm bedside lamp",
+        "bbox": [
+          0.34,
+          0.7,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "curved metal cabin bulkhead wall",
+        "bbox": [
+          0.02,
+          0.02,
+          0.74,
+          0.34
+        ]
+      }
     ]
   }
 }

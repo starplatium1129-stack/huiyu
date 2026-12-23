@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_sfw_b5_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1553,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "hori_kyouko_sfw_b5_01",
-    "title": "堀京子 · 放学到主妇的十分钟切换",
+    "title": "堀京子 · 放学归家的玄关瞬间",
     "category": "日常生活",
     "characterId": "hori_kyouko",
     "outfitId": "sfw_school",
-    "description": "京子刚回家，长发已随手扎起，身上仍是整齐的校服。她一手拎着书包，另一手从墙上挂钩取下折叠的蓝色围裙，转头确认走廊里的动静。画面只呈现她本人，以木质鞋柜和挂钩交代玄关。",
-    "location": "家中玄关鞋柜旁",
-    "action": "一手拎书包，一手取下折叠围裙，束起长发后看向走廊。",
+    "description": "午后温暖的阳光洒进家中玄关，她坐在木质台阶上将随身书包放在身旁，抬眼望向通往客厅的明亮走廊。",
+    "location": "现代日式住宅玄关与鞋柜旁",
+    "action": "坐在玄关木质台阶边沿，一手轻扶身旁敞开的帆布书包，另一手理顺发丝，目光望向温暖的室内走廊。",
     "timeOfDay": "午后",
-    "lighting": "soft daylight",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常、细腻表情",
+    "lighting": "午后斜阳穿过门口磨砂玻璃与客厅长窗，在木地板上拉出温柔的长影。",
+    "camera": "斜侧低位抓拍，顺着走廊纵深展现温暖真实的居家日常。",
+    "mood": "干练、温馨、松弛、归家午后",
     "sceneTags": [
       "hori_kyouko",
       "entrance_hall",
@@ -34,23 +34,39 @@
       "waist_up",
       "single_subject"
     ],
-    "promptProse": "With her hair tied back, she lifts the folded blue apron from its wall hook in one hand while keeping the schoolbag in the other, glancing down the hall; daylight falls across the wooden shoe cabinet.",
+    "promptProse": "She sits comfortably on the raised wooden step of a sunlit home entryway, resting one hand beside her canvas school bag while lifting the other to tuck back loose strands and glancing down the warm hallway. A wooden storage cabinet, a woven key tray, and a neatly folded cream linen cloth occupy the foreground entry ledge. Lived-in clutter includes a pair of unread mail envelopes, a potted ceramic succulent, and a tiny wooden calendar block. To the left frosted entry glass diffuses bright daylight, to the right slatted wooden wall hooks hold a canvas tote, and the cozy living room doorway brightens the background. Golden afternoon rays wash smoothly across the polished floorboards as dust swirls lightly in the air, captured from a candid low side angle.",
     "promptTokens": [
-      "ponytail",
-      "school bag",
-      "holding folded apron",
-      "reaching",
-      "entrance",
-      "medium shot",
-      "holding bag",
-      "looking to side",
-      "shoe cabinet",
-      "daylight"
+      "sitting on wooden step",
+      "tucking hair back",
+      "off-camera gaze",
+      "looking down hallway",
+      "japanese home entryway",
+      "wooden storage cabinet",
+      "canvas school bag",
+      "woven key tray",
+      "folded linen cloth",
+      "mail envelopes",
+      "ceramic succulent",
+      "wooden calendar block",
+      "frosted entry glass",
+      "canvas tote on hook",
+      "polished wood floor",
+      "afternoon sunlight",
+      "long soft shadows",
+      "floating dust motes",
+      "cozy doorway glow",
+      "warm home atmosphere",
+      "candid low angle",
+      "diagonal corridor depth",
+      "natural daylight",
+      "relaxed mood",
+      "authentic domestic scene",
+      "photo background"
     ],
     "negativeTokens": [
       "other people"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +77,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand lifts the folded apron from its hook; the other holds her schoolbag."
+    "animaCaption": "She sits on the wooden step of a sunlit entryway, hand resting near her canvas bag as she glances down the warm hallway. A storage cabinet, key tray, and folded cream cloth sit on the foreground ledge. Mail envelopes, a small succulent, and a wooden calendar block add everyday detail. Frosted entry glass glows on the left, wooden wall hooks stand on the right, and a bright doorway opens behind. Golden afternoon light sweeps across polished wood in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden entryway cabinet holding a key tray and succulent",
+        "bbox": [
+          0.22,
+          0.04,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "canvas school bag resting on the wooden step beside her",
+        "bbox": [
+          0.6,
+          0.16,
+          0.9,
+          0.42
+        ]
+      },
+      {
+        "caption": "bright sunlit hallway leading toward the living room on the right",
+        "bbox": [
+          0.12,
+          0.68,
+          0.86,
+          0.96
+        ]
+      }
+    ]
   }
 }

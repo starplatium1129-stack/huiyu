@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_r18_b7_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1164,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "双手撑住长椅、身体前倾回眸，衣服系带缠在羽翼上，女仆装勒肉溢乳，黑丝吊带紧绷羞恼跺脚",
+    "action": "双手轻撑在木质休息长椅边缘放松肩膀，微垂视线望向矮桌上的温热杯盏与手写排班本。",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "medium shot",
+    "camera": "略低斜侧构图，借前景圆凳与挂墙黑板菜单营造幕后温馨感",
     "category": "更衣事故",
     "characterId": "akizuki_kanna",
     "coverageTags": [
@@ -17,34 +17,47 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "description": "准备换回便服时，女仆装后背的蕾丝系带意外死死缠绕在黑色羽翼的骨节上。栞那双手反剪按在更衣柜长椅上，身体前倾塌腰，过紧的胸衣把软肉挤成深邃的乳沟，女仆百褶裙高高掀起露出一览无遗的黑丝吊带与雪白翘臀。她回头羞怒交加地跺脚——「快点拿剪刀来啦！要是弄疼了我的翅膀……我绝对扣你这个月工资！」",
+    "description": "打烊后的咖啡馆员工休息室安静温馨，她双手轻撑在长椅边缘略显倦意地低头，目光柔和望着桌上残留的咖啡香气与笔记。",
     "id": "akizuki_kanna_r18_b7_03",
     "kreaStyleHint": "",
-    "lighting": "warm_cinematic_lighting",
-    "location": "咖啡馆员工休息室·打烊后",
-    "mood": "意外失控与羞赧",
+    "lighting": "头顶低瓦数吊灯倾泻柔和暖黄光圈，在深色木纹与玻璃门框间晕开安静氛围",
+    "location": "打烊后深夜的咖啡馆员工休息室",
+    "mood": "收工疲惫、安静柔和、深夜治愈",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_maid_uniform",
-    "promptProse": "Leaning forward, she braces both hands on the bench and looks back. The uniform ties are caught around her wings, leaving the bodice open and skirt raised under warm locker-room light.",
+    "promptProse": "She leans forward resting both hands along a cushioned wooden breakroom bench after closing, tilting her head sideways as her quiet tired gaze rests upon a ceramic mug of herbal tea sitting on a side table. A spiral-bound cafe shift ledger lies flat beside a stainless steel milk pitcher and a glass bowl containing two wrapped butter cookies. Faint coffee-ring stains mark the wiped tabletop, a folded chalkboard menu card leans against the wall molding, and a capped ballpoint pen rests diagonally across scribbled closing notes. Small wooden employee cubbies and a hanging brass bell span the left wall in mocha shadow, while a frosted half-glass service door on the right glows with dim lighting from the empty cafe beyond. Intimate amber pendant glow melts smoothly into quiet dark shadows as tea steam dissolves slowly, captured from a candid low oblique angle.",
     "promptTokens": [
-      "dressing room",
-      "bench",
-      "black maid dress",
-      "white apron",
-      "open clothes",
-      "topless",
-      "black wings",
-      "skirt lift",
-      "black thighhighs",
-      "garter straps",
-      "looking back",
-      "leaning forward",
-      "hands on bench",
-      "warm lighting"
+      "leaning on wooden bench",
+      "off-camera gaze",
+      "looking at tea mug",
+      "cushioned breakroom bench",
+      "low wooden side table",
+      "ceramic herbal tea mug",
+      "spiral shift ledger",
+      "steel milk pitcher",
+      "glass cookie bowl",
+      "faint coffee-ring stain",
+      "chalkboard menu card",
+      "ballpoint pen notes",
+      "wooden employee cubbies",
+      "hanging brass bell",
+      "frosted service door",
+      "dim empty cafe glow",
+      "warm amber pendant light",
+      "deep mocha shadows",
+      "subtle rising steam",
+      "quiet after-hours mood",
+      "gentle tired relief",
+      "low oblique angle",
+      "candid interior framing",
+      "shallow depth of field",
+      "photo background",
+      "cozy backstage atmosphere",
+      "rich timber patina"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",
@@ -60,7 +73,42 @@
       "clothes_pull"
     ],
     "timeOfDay": "night",
-    "title": "明月栞那 · 咖啡馆休息室女仆紧身胸衣卡壳事故",
-    "animaCaption": "Her uniform ties are caught around the wings behind her."
+    "title": "明月栞那 · 咖啡馆打烊后的休息室小憩",
+    "animaCaption": "She leans quietly on both hands along a cushioned cafe breakroom bench, gazing down softly at herbal tea on a side table. A spiral shift ledger, steel milk pitcher, and glass bowl of wrapped butter cookies rest across the compact surface. Faint coffee rings mark old wood, a chalkboard card leans against trim, and a pen crosses handwritten closing notes. Wooden employee cubbies anchor left shadow while a frosted service door glows dimly with empty cafe light right. Soft amber pendant light blends calmly into deep mocha shadows as subtle steam rises, shot from a candid low angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden employee cubbies and brass bell lining the left cafe wall",
+        "bbox": [
+          0.08,
+          0.02,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "low wooden side table holding tea mug, ledger, and milk pitcher",
+        "bbox": [
+          0.58,
+          0.56,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "frosted half-glass service door glowing dimly toward the empty cafe",
+        "bbox": [
+          0.1,
+          0.7,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

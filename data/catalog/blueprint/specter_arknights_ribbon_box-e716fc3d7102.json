@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_ribbon_box",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3031,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "specter_arknights_ribbon_box",
     "characterId": "specter_arknights",
     "outfitId": "ribbon_pearls",
-    "title": "幽灵鲨 · 旧丝带",
+    "title": "幽灵鲨 · 旧收藏盒",
     "category": "泰拉日常",
     "description": "她从盒子里找出一条旧丝带，理平褶皱后又卷了回去，动作比说话时慢得多。",
-    "location": "书桌",
-    "action": "把丝带卷回盒中",
+    "location": "木质书桌前",
+    "action": "坐在书桌前双手轻柔整理旧织带并收入木质收藏盒中，目光安静垂落于桌面物件",
     "timeOfDay": "傍晚",
     "lighting": "台灯暖光",
-    "camera": "中景，小盒与丝带同框",
+    "camera": "intimate side-three-quarter framing beside the wooden desk, warm sunset glow pooling across antique keepsake grain",
     "mood": "怀念",
     "sceneTags": [
       "sitting",
@@ -26,28 +26,79 @@
       "warm lamplight",
       "medium shot"
     ],
-    "promptProse": "Seated at an antique rosewood vanity in her dimly lit quarters, Specter smooths out a length of vintage deep-crimson velvet ribbon between her pale fingers before winding it slowly into an inlaid mother-of-pearl trinket box. Soft amber candlelight flickers across antique hand mirrors, dried sea ferns, and the enigmatic, private half-smile playing on her lips.",
-    "animaCaption": "Seated at an antique rosewood vanity, she smooths a crimson velvet ribbon between pale fingers before winding it into a mother-of-pearl trinket box. Flickering candlelight warms her private half-smile and antique mirrors.",
+    "promptProse": "Amber evening sunlight slips sideways through narrow wooden shutters into a hushed stone-walled quarters room. Seated upright on a cushioned timber chair, she leans slightly over a well-worn oak desk, her fingertips carefully coiling a faded satin strip into a small hinged walnut keepsake box. Her gaze rests gently on the folded lining inside the box, her expression calm and faintly nostalgic. A pewter candlestick, a dried sea-lavender sprig, and a neatly closed ledger sit pushed aside along the sunlit edge of the wood. Soft dust motes hang motionless in the warm bronze shaft of light contrasting against deep slate shadows behind her.",
+    "animaCaption": "She sits quietly before an oak writing desk as low sunset rays filter through slatted wooden shutters. With delicate unhurried motions, her fingers coil a worn pale strip into an open hinged wooden keepsake box. Her eyes remain lowered toward the interior lining, softened by a calm, reflective expression. An antique brass key, a dried botanical sprig, and a closed leather journal rest cleanly along the textured wood surface. Warm golden light grazes her hands and cheekbones while deep evening shadows soften the quiet stone wall beyond.",
     "promptTokens": [
-      "sitting",
-      "antique rosewood vanity",
-      "winding crimson velvet ribbon",
-      "mother-of-pearl trinket box",
-      "flickering candlelight",
-      "hand mirrors",
-      "dried sea ferns",
-      "pale slender fingers",
-      "enigmatic private smile",
-      "gothic elegance",
-      "medium shot"
+      "oak writing desk",
+      "seated at desk",
+      "wooden keepsake box",
+      "hinged lid",
+      "folded satin strip",
+      "sunset light",
+      "slatted shutters",
+      "stone wall interior",
+      "downward gaze",
+      "calm expression",
+      "dried botanical sprig",
+      "antique brass key",
+      "leather journal",
+      "pewter candlestick",
+      "warm bronze glow",
+      "dust motes",
+      "slate shadows",
+      "side three-quarter angle",
+      "tactile wood grain",
+      "nostalgic mood",
+      "quiet room",
+      "soft depth of field",
+      "fantasy living quarters",
+      "refined anime",
+      "painterly shading",
+      "intimate framing",
+      "muted palette"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden keepsake box",
+        "bbox": [
+          0.56,
+          0.44,
+          0.76,
+          0.66
+        ]
+      },
+      {
+        "caption": "oak writing desk",
+        "bbox": [
+          0.52,
+          0.18,
+          0.94,
+          0.9
+        ]
+      },
+      {
+        "caption": "slatted shutters",
+        "bbox": [
+          0.06,
+          0.04,
+          0.64,
+          0.24
+        ]
+      }
+    ]
   }
 }

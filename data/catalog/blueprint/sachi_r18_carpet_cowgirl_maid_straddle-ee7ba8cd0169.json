@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "sachi_r18_carpet_cowgirl_maid_straddle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1199,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "sachi_r18_carpet_cowgirl_maid_straddle",
-    "title": "小岭幸 · 地毯跨坐女仆装主动轻柔起伏",
+    "title": "小岭幸 · 地毯长靠垫上的深夜静坐",
     "category": "深层欢愉",
     "characterId": "komine_sachi",
     "outfitId": "maid_uniform",
@@ -15,11 +15,11 @@
       "cowgirl"
     ],
     "description": "深夜房间的地毯上，幸穿着整理到腰侧的女仆装，独自跨坐在长靠垫上。一只戴手套的手撑着膝盖，清洁工具整齐放在身后，落地灯照亮围裙边缘。",
-    "location": "室内地毯中央骑乘姿态",
-    "action": "独自跨坐长靠垫，戴手套的手撑膝，另一手留在身前。",
+    "location": "铺着厚实绒毯的静谧起居室内",
+    "action": "独自跪坐在厚实的地毯长靠垫上，双手轻撑身前软垫，姿态端正安静，柔和眼眸望向落地灯投射的暖黄光影。",
     "timeOfDay": "深夜",
     "lighting": "室内暗调落地灯照亮起伏的雪肤与黑色女仆裙",
-    "camera": "low angle, medium shot",
+    "camera": "soft low horizontal framing across plush woven carpet toward a tall glowing linen floor lamp",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -29,24 +29,37 @@
       "large_breasts",
       "heavy_blush"
     ],
-    "promptProse": "Sitting astride a long cushion bolster on the bedroom carpet late at night, Sachi keeps her lace maid headdress and garter-held white thighhighs on while her black maid bodice is opened down below her bare breasts. She braces one gloved hand firmly on her knee while her bare other hand reaches between her parted legs to touch herself, neatly stacked cleaning tools standing quietly behind her. A dim floor lamp casts warm low light across the white apron edge and her flushed skin.",
+    "promptProse": "She kneels neatly poised atop a wide cushioned floor bolster centered upon a thick woven living room carpet deep at night. One hand braces calmly against the firm textured cushion while her other rests delicately close ahead in tidy quiet symmetry. Her composed gentle gaze drifts softly off-camera toward warm concentric shadows cast by a tall linen floor lamp nearby. Low wooden bookshelves, drawn heavy curtains, and a neat porcelain teacup on a coaster anchor the peaceful domestic sanctuary. Honeyed tungsten lamp radiance softens every woven carpet fiber, creating an unhurried, deeply comforting nocturnal stillness.",
     "promptTokens": [
-      "straddling",
-      "bolster",
-      "hand on own knee",
-      "heavy blush",
-      "parted lips",
-      "carpet",
-      "broom",
-      "bucket",
-      "floor lamp",
-      "warm lighting",
-      "indoors",
-      "from below",
-      "medium shot"
+      "quiet carpeted living room",
+      "photo background",
+      "late night warm lamplight",
+      "kneeling on long floor cushion",
+      "hand resting on bolster",
+      "neat poised posture",
+      "composed gentle gaze",
+      "off-camera gaze",
+      "gazing at floor lamp",
+      "thick woven area carpet",
+      "tall linen floor lamp",
+      "low wooden bookshelves",
+      "heavy drawn curtains",
+      "porcelain teacup on coaster",
+      "warm amber radiance",
+      "soft concentric shadows",
+      "deep comforting stillness",
+      "unhurried domestic sanctuary",
+      "low horizontal framing",
+      "shallow depth of field",
+      "tactile woven rug fibers",
+      "calm cozy atmosphere",
+      "golden evening palette",
+      "tidy balanced symmetry",
+      "peaceful nocturnal hush",
+      "gentle ambient glow"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_sensual_cg",
@@ -63,7 +76,33 @@
       "masturbation"
     ],
     "nsfwProse": "Her black maid bodice is pulled open below her bare breasts while her white frilled apron, headdress, white thighhighs, and garter straps remain in place as she masturbates astride the bolster.",
-    "animaCaption": "Straddling the carpet bolster with her maid bodice pulled down below her bare breasts and her white thighhighs still fastened, Sachi braces one gloved hand on her knee while masturbating with her bare hand. Warm floor-lamp light catches her frilled apron and tidy cleaning tools behind her.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits kneeling gracefully upon a long plush floor cushion placed on a soft woven carpet late at night. Keeping her posture neat and balanced, one hand rests steadily on the bolster while the other pauses softly in front. Her gentle serene eyes wander off-camera toward warm golden light radiating softly from a nearby linen floor lamp. Dark curtains, low timber shelving, and a calm side coaster rest peacefully around the quiet room center. Warm muted amber illumination pools generously across thick carpet textures, wrapping the solitary pause in cozy hush.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "long cushioned floor bolster",
+        "bbox": [
+          0.6,
+          0.14,
+          0.94,
+          0.86
+        ]
+      },
+      {
+        "caption": "tall glowing linen floor lamp",
+        "bbox": [
+          0.08,
+          0.72,
+          0.78,
+          0.94
+        ]
+      }
+    ]
   }
 }

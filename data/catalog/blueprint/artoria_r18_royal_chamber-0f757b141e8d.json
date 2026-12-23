@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "artoria_r18_royal_chamber",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 140,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "artoria_r18_royal_chamber",
-    "title": "阿尔托莉雅 · 卡美洛沙龙·贵妃榻与誓约蓝宝石",
+    "title": "阿尔托莉雅 · 壁炉旁的古典沙龙",
     "category": "成人",
     "characterId": "artoria_pendragon",
-    "description": "卡美洛王城私密沙龙内，石砌壁炉跳跃着温暖的木炭明火。褪下了繁复沉重的纯白誓约礼裙与头纱，长剑 Excalibur 连同阿瓦隆黄金剑鞘静静倚放在一旁的雕花胡桃木几上。骑士王完全放松地侧卧斜倚在维多利亚墨绿色天鹅绒贵妃榻上，单手优雅地支着下颌。她身上毫无衣物遮蔽，唯有颈间佩戴着象征王室与唯一信赖的深蓝宝石水滴项链，垂落在雪白起伏的胸前。壁炉的暖橙色火光在她的金发、紧致背脊与柔韧腰臀曲线上镀上一层温润的明暗交界。她碧绿的眼眸平静、从容且深情地注视着你，带着卸下千钧重担后的释然与独属于你的信赖。",
-    "location": "卡美洛王城私密沙龙，燃烧的石砌壁炉旁",
-    "action": "斜倚在墨绿色天鹅绒贵妃榻上，单手支头从容注视，身躯赤裸唯戴深蓝宝石水滴项链，壁炉火光勾勒身体起伏",
+    "description": "夜晚古老城堡私密沙龙里炉火噼啪作响，她从容斜倚在深绿天鹅绒贵妃榻上，安静注视着壁炉中跃动的暖橙火焰。",
+    "location": "卡美洛王城夜色中燃烧着壁炉的古典沙龙",
+    "action": "优雅斜倚在墨绿色天鹅绒贵妃榻上，单手轻支侧颊，目光沉静悠远地停留在跳动的石砌壁炉火光中。",
     "timeOfDay": "夜晚",
-    "lighting": "warm flickering fireplace glow, rich chiaroscuro, soft golden rim lighting",
-    "camera": "medium shot, from the side",
-    "mood": "古典圣洁、从容信赖、卸下重担的释然与深情",
-    "recommendedSize": "1536x1152",
+    "lighting": "噼啪燃烧的石砌壁炉洒下浓烈琥珀火光，与窗外清冷幽蓝夜色形成极富油画感的明暗对比。",
+    "camera": "斜侧低位古典电影感构图，借由前景烛台与雕花扶手展现庄重静谧氛围。",
+    "mood": "从容、庄严、温暖、夜色沙龙",
+    "recommendedSize": "1536x960",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -40,25 +40,34 @@
       "oil_painting_aesthetic",
       "intimate"
     ],
-    "promptProse": "She rests her chin on one hand on the emerald chaise. Warm orange firelight edges her silhouette while the far side remains in shadow; beside her, the table holds Excalibur, the golden Avalon scabbard and discarded lace.",
+    "promptProse": "She reclines gracefully along a deep emerald velvet chaise lounge beside a roaring stone fireplace, propping her temple lightly on one hand while gazing pensively toward the dancing amber flames. A carved mahogany side table, a crystal goblet of dark wine, and a multi-branched brass candelabrum stand near the foreground rug. Rich chamber details include crackling oak logs glowing with white ash, tiny floating hearth embers, and woven tapestry threads catching flickering gold highlights. To the left the grand stone hearth radiates fierce warmth, to the right tall gothic lancet windows show cold indigo night sky, and shadowed vaulted columns retreat quietly into the background. Vibrant firelight oranges battle icy lunar blues across polished stone floors as embers swirl gently upward, framed from a candid low side angle.",
     "promptTokens": [
-      "castle",
-      "velvet chaise longue",
-      "nude",
-      "sapphire necklace",
-      "reclining",
-      "on side",
-      "smile",
-      "fireplace",
-      "chin rest",
-      "table",
-      "sword",
-      "scabbard",
-      "night",
-      "firelight",
-      "rim light",
-      "medium shot",
-      "side view"
+      "reclining on chaise",
+      "resting head on hand",
+      "off-camera gaze",
+      "watching fireplace flames",
+      "royal stone chamber",
+      "emerald velvet chaise",
+      "roaring stone fireplace",
+      "crackling oak logs",
+      "floating embers",
+      "mahogany side table",
+      "crystal wine goblet",
+      "brass candelabrum",
+      "woven wall tapestry",
+      "gothic lancet windows",
+      "vaulted stone columns",
+      "polished stone floor",
+      "rich amber firelight",
+      "cold indigo moonlight",
+      "dramatic chiaroscuro",
+      "regal serene poise",
+      "painterly royal atmosphere",
+      "candid low angle",
+      "warm hearth glow",
+      "shallow depth of field",
+      "fantasy castle interior",
+      "timeless stillness"
     ],
     "negativeTokens": [],
     "nsfwTokens": [
@@ -67,6 +76,41 @@
     ],
     "nsfwProse": "",
     "outfitId": "unclothed",
-    "animaCaption": "The table beside the chaise holds Excalibur and Avalon's golden scabbard."
+    "animaCaption": "She reclines on an emerald velvet chaise by a roaring stone fireplace, resting her temple on one hand while watching flickering flames. A mahogany side table, crystal wine goblet, and brass candelabrum stand in the foreground. Glowing oak logs, tiny hearth embers, and woven tapestry shimmer richly. The grand hearth warms the left, gothic windows show night sky right, and vaulted columns recede behind. Amber firelight contrasts sharply with indigo night in a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "roaring stone fireplace glowing with oak logs and embers on left",
+        "bbox": [
+          0.14,
+          0.04,
+          0.84,
+          0.32
+        ]
+      },
+      {
+        "caption": "mahogany side table with crystal goblet and brass candelabrum",
+        "bbox": [
+          0.56,
+          0.68,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall gothic lancet window revealing cold indigo night sky on right",
+        "bbox": [
+          0.06,
+          0.72,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

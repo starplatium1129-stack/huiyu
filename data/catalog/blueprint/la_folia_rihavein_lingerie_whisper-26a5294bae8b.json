@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3457,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "la_folia_rihavein_lingerie_whisper",
     "characterId": "la_folia_rihavein",
     "title": "拉·芙利亚·利哈瓦因 · 王女寝舱的星辉邀约",
     "category": "私密内衣",
-    "action": "侧躺在铺着银狐毛皮的长榻上，银长发散落如月光瀑布，修长指尖轻挑起薄纱肩带，碧蓝眼眸含着揶揄笑意，优雅自若地向你倾身。",
+    "action": "侧倚于铺着银毛毯的长榻上，单手托腮，优雅轻笑望向穹顶外流动的璀璨银河",
     "location": "皇家飞空艇豪华主卧舱，全景穹顶外繁星璀璨银河倒悬",
     "timeOfDay": "深夜巡航万里星空",
     "lighting": "穹顶落下的璀璨冷色星辉与舱内壁炉散发的金色暖光交相辉映",
-    "camera": "close-up, 侧卧特写中景，星空穹顶与银狐毛皮衬托出尊贵身姿与毫无防备的亲近",
+    "camera": "expansive royal airship cabin shot framing the curved plush lounge sofa beneath a monumental star-filled skylight dome",
     "mood": "高贵王女从容不迫的挑逗与尊崇魅力，奢华而如梦如幻",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "皇家飞空艇豪华主卧舱，全景穹顶外繁星璀璨银河倒悬。侧躺在铺着银狐毛皮的长榻上，银长发散落如月光瀑布，修长指尖轻挑起薄纱肩带，碧蓝眼眸含着揶揄笑意，优雅自若地向你倾身。 她微微抬眸轻语——“阿尔迪基亚的王女正毫无防备地躺在你的面前呢，古城……还不打算做出点骑士该有的反应吗？”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,24 +36,39 @@
       "close_up"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "royal airship",
+      "luxury cabin",
+      "curved chaise",
       "reclining",
-      "fur",
-      "chaise lounge",
-      "bedroom",
-      "glass dome",
-      "starry sky",
-      "fireplace",
-      "pulling strap",
-      "teasing smile",
-      "night",
-      "starlight",
-      "firelight",
-      "portrait",
-      "three-quarter view"
+      "chin on hand",
+      "regal smile",
+      "looking up",
+      "panoramic skylight",
+      "milky way",
+      "starfield dome",
+      "brass mullions",
+      "silver fur throw",
+      "velvet pillows",
+      "crystal decanter",
+      "star chart",
+      "gilded side table",
+      "mahogany floor",
+      "cool starlight",
+      "warm lamp glow",
+      "wide shot",
+      "celestial grandeur",
+      "aristocratic poise",
+      "fantasy luxury",
+      "dramatic depth",
+      "cosmic wonder",
+      "midnight calm",
+      "rich reflections"
     ],
     "negativeTokens": [],
-    "promptProse": "La Folia Rihavein lounges gracefully on silver fur settee, wearing a silver sheer chiffon bandeau bra. Long pure silver hair cascading like waterfall, piercing azure eyes, mischievous royal smile amidst pulling thin sheer strap slightly, starlight streaming from panoramic glass dome ceiling above.",
-    "animaCaption": "Reclining on silver furs beneath the airship's starry glass dome, La Folia wears a sheer silver bandeau bra and parted peignoir, hooking a thin strap with one finger as she leans forward with a teasing smile. Cold starlight and warm hearth firelight mingle across her bare shoulders.",
+    "promptProse": "She reclines gracefully along a curved royal chaise draped in soft silver faux-fur throws beneath an enormous glass skylight inside a high-altitude airship suite. Supporting her chin effortlessly upon one slender palm, she gazes upward with an amused regal smile toward ribbons of glowing milky stars turning outside. Cool starlight silvers the sculpted brass mullions overhead, spilling pale blue luminescence across polished mahogany decking and velvet pillows. On a gilded low side table rest an ornate crystal decanter, two slender flutes, and an open leather-bound star chart reflecting warm candle tones. The expansive horizontal composition fuses majestic cosmic wonder with aristocratic poise and quiet midnight luxury.",
+    "animaCaption": "She lounges elegantly on a plush curved chaise lined with silky pale fur inside a soaring royal airship stateroom at night. One hand lightly cushions her cheek while a poised teasing smile curves her lips as she gazes up into the brilliant star-strewn dome. Monumental brass-ribbed skylights reveal the sweeping glowing Milky Way suspended over tranquil nocturnal cloud decks far below. A small gilded table holds crystal stemware and rolled celestial maps warmed gently by soft recessed cabin lamps. Framed widely beneath the panoramic arch, the scene blends serene celestial grandeur with effortless aristocratic elegance.",
     "nsfwTokens": [
       "sheer lingerie",
       "bandeau bra",
@@ -61,6 +76,41 @@
       "bare shoulders",
       "see-through"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.3,
+      0.22,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "monumental brass-ribbed skylight dome revealing bright swirling Milky Way stars",
+        "bbox": [
+          0.02,
+          0.04,
+          0.44,
+          0.96
+        ]
+      },
+      {
+        "caption": "curved plush chaise draped in soft silver fur throws and velvet cushions",
+        "bbox": [
+          0.54,
+          0.08,
+          0.94,
+          0.78
+        ]
+      },
+      {
+        "caption": "small gilded side table holding crystal decanter and rolled star charts",
+        "bbox": [
+          0.52,
+          0.74,
+          0.88,
+          0.96
+        ]
+      }
+    ]
   }
 }

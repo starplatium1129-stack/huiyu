@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3236,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "kaltsit_arknights_swimsuit_allure",
     "characterId": "kaltsit_arknights",
-    "title": "凯尔希 · 潮汐沉积岩崖壁前的生理生化采样",
+    "title": "凯尔希 · 潮汐沉积岩崖壁前的生化采样",
     "category": "夏日海滩",
-    "action": "戴着轻薄防水乳胶手套，半蹲在潮汐带露出的古老沉积岩层旁，用不锈钢镊子小心取样藻类标本，神情肃穆冷静",
+    "action": "半蹲在退潮露出的古老沉积岩层旁，双手稳稳持着不锈钢镊子小心取样藻类标本，神情肃穆冷静地审视潮池样本。",
     "location": "人迹罕至的地质断层海蚀断崖与潮下带浅坑",
     "timeOfDay": "清晨拂晓",
     "lighting": "清晨冷光扫过叠层岩面，潮沟的反光沿白亚麻下摆抬亮前景",
-    "camera": "three quarter view, medium shot",
+    "camera": "broad horizontal framing low beside glistening tidal pools and layered coastal strata under crisp dawn sky",
     "mood": "绝对理性、超凡脱俗与历经千百年岁月的医者沉思",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "破晓的海雾还未散去，海水在古老的页岩层下低沉咆哮。凯尔希将及踝的白麻长袍收拢在膝边，冷静地将带有荧光的深海苔藓封入真空采样管。她没有抬头，仅凭足音便准确判定了来者的方位，声音平稳如钟摆——「这处潮间带的沉积物记录了泰拉三次重大的气候骤变。海水的盐度与矿物浓度正在上升，属于地质学上的必然规律。……既然醒得这么早，就拿着冷光灯过来，替我照亮岩缝第三层的生物采样点。」",
     "outfitId": "clinical_slate_racing_swimsuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -38,27 +38,39 @@
       "analytical"
     ],
     "promptTokens": [
-      "squatting",
-      "looking down",
-      "black gloves",
-      "tweezers",
-      "holding test tube",
-      "algae",
-      "shallow water",
-      "rock",
-      "cliff",
-      "ocean",
-      "sunrise",
-      "fog",
-      "three quarter view",
-      "medium shot"
+      "rugged coastal sedimentary cliff",
+      "crisp misty dawn",
+      "shallow clear tide pool",
+      "crouching on one knee",
+      "using stainless forceps",
+      "sampling wet algae specimen",
+      "stern analytical gaze",
+      "off-camera gaze",
+      "inspecting sample vial",
+      "portable glass vial rack",
+      "layered ancient rock strata",
+      "slick wet tide pebbles",
+      "pale ocean sea foam",
+      "misty distant horizon",
+      "cool silver-pink sky",
+      "raw coastal shoreline",
+      "austere scientific focus",
+      "uninhabited elemental beauty",
+      "broad horizontal framing",
+      "low rock-level angle",
+      "shallow depth of field",
+      "tactile wet stone",
+      "crisp reflective water",
+      "muted coastal palette",
+      "quiet solitary fieldwork",
+      "serene dawn clarity"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "At dawn, Kal'tsit squats on a flat shelf beside a tidal pool, her charcoal-gray racing swimsuit zipped high under an open white linen duster. With one gloved hand she steadies a clear sample tube upright. The other raises a thin strand of algae over the tube with stainless tweezers. Frame the two tools and the exposed bands of sediment on the wave-cut cliff together. The coat hem catches reflected light from the shallows, while morning fog gathers where the strata meet the ocean.",
-    "animaCaption": "Squatting beside the rocky tide pool in her fitted gray competition swimsuit and open white linen duster, Kal'tsit uses steel tweezers to lower a dark strand of algae into a clear sample tube. Low dawn mist clings to the layered sea cliff behind her.",
+    "promptProse": "She crouches carefully on one knee beside a glistening tide pool nestled along stratified coastal sedimentary cliffs at crisp early dawn. Holding slender stainless-steel forceps with steady surgical precision, she lifts a delicate wet algae specimen from the shallow mineral water. Her stern analytical gaze remains locked intently off-camera on the labeled glass vial waiting upright in her portable field rack. Striped ancient rock ledges, scattered wet barnacles, and pale foaming ocean swells sweep across the rugged uninhabited shoreline. Cool silver-pink morning rays break softly over misty horizon cliffs, honoring austere scientific discipline amidst raw elemental beauty.",
+    "animaCaption": "She crouches steadily beside a shallow clear tide pool ringed by ancient layered cliff rocks during cool misty dawn. Using fine steel forceps carefully, she extracts a tiny green marine sample from glistening wet stone crevices. Her calm serious eyes focus intensely downward off-camera on a neat portable rack holding clear glass sample vials. Striated sedimentary walls, slick dark pebbles, and gentle sea foam surround her rugged coastal workspace. Pale pink-silver morning light slices cleanly through ocean haze, elevating quiet solitary fieldwork into serene majesty.",
     "nsfwTokens": [
       "one-piece swimsuit",
       "competition swimsuit",
@@ -70,6 +82,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a sleek charcoal-gray high-collar zipped competition one-piece swimsuit beneath an open white linen duster gathered near her knees, leaving her slender thighs bare.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear tidal pool with algae",
+        "bbox": [
+          0.62,
+          0.04,
+          0.96,
+          0.64
+        ]
+      },
+      {
+        "caption": "portable sample vial rack",
+        "bbox": [
+          0.56,
+          0.68,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "layered sedimentary cliff wall",
+        "bbox": [
+          0.04,
+          0.04,
+          0.38,
+          0.96
+        ]
+      }
+    ]
   }
 }

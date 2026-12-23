@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "platinum_night_market_snack",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3105,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "platinum_night_market_snack",
     "characterId": "platinum_arknights",
@@ -12,11 +12,11 @@
     "title": "白金 · 霓虹夜市的晚风散策",
     "category": "街头漫步",
     "description": "【大骑士领下城区夜市·夜晚】五彩斑斓的霓虹灯牌与热闹的小吃摊烟火缭绕，白金手里举着晶莹剔透的糖苹果，在人群喧嚣中转头看向落后半步的博士：“走快点啦，前面那家手工章鱼烧排队很长哦。”",
-    "location": "下城区霓虹夜市街",
-    "action": "举糖苹果回首唤同伴前行",
+    "location": "华灯初上的下城区霓虹夜市街角",
+    "action": "轻盈坐在夜市街边矮木凳上，单手举起亮晶晶的糖苹果，侧首望向远方霓虹招牌微勾唇角",
     "timeOfDay": "华灯初上之夜",
     "lighting": "霓虹灯管的粉紫与浅蓝环境光斑",
-    "camera": "动态跟随微仰中景，突出街景烟火与人物灵动",
+    "camera": "vivid cinematic night-street framing blending cyan and magenta neon reflections against bustling market stalls",
     "mood": "欢快鲜活",
     "sceneTags": [
       "walking",
@@ -26,29 +26,78 @@
       "neon lights",
       "bokeh"
     ],
-    "promptProse": "Strolling through a bustling neon-lit night market lined with lively street food stalls and hanging lanterns, Platinum holds up a shiny candy apple, glancing back over her shoulder with an amused, playful expression. Neon pink and cyan city lights reflect on her hair and casual street attire.",
-    "animaCaption": "Strolling through a lively neon-lit night market, she holds up a glossy candy apple and glances back over her shoulder with a playful smile. Pink and cyan neon signs mingle with glowing street lanterns in the bokeh behind her.",
+    "promptProse": "Vibrant electric neon signs in cyan and warm magenta shimmer along wet paving stones inside a bustling lower-district night market. Perched casually on a weathered low wooden stool near a glowing corner snack booth, she lifts a glistening crimson candied apple gracefully beside her cheek as warm stall steam curls upward behind her. Her cool delicate profile turns gracefully sideways toward distant lantern-lit crowd trails, keeping her gaze completely off-camera with a faint knowing smile. Layered hanging cables, glowing paper awnings, and deep indigo sky give the urban evening effortless style. Crisp neon sheen and drifting steam elevate the lively night alley into effortless urban calm.",
+    "animaCaption": "She sits casually on a low wooden stall stool along a lively neon-lit night market street. Holding a glossy candied apple gracefully upward, she pauses with her sleek profile turned sideways toward glowing alley signs. Neon magenta and cool cyan light reflect sharply across damp pavement stones and drifting steam from nearby food carts. Hanging overhead signage and blurred evening crowds weave vivid urban depth behind her. Crisp contrast between bright market neon and calm evening poise shapes a striking city moment.",
     "promptTokens": [
-      "solo",
-      "walking",
-      "looking back",
-      "holding candy apple",
-      "night market",
-      "neon lights",
-      "street lanterns",
-      "bokeh",
-      "night city",
-      "playful smile",
-      "dynamic lighting",
-      "medium shot"
+      "bustling neon night market",
+      "perched on low wooden stool",
+      "holding glossy candied apple",
+      "cyan and magenta neon",
+      "damp reflective pavement",
+      "glowing corner food booth",
+      "drifting warm cart steam",
+      "hanging glowing signage",
+      "faint knowing side smile",
+      "off-camera sleek profile",
+      "deep indigo night sky",
+      "blurred evening crowd",
+      "vivid urban lighting",
+      "shallow depth of field",
+      "cinematic night street",
+      "crimson sugar glaze",
+      "cool electric rim light",
+      "relaxed perched posture",
+      "layered overhead cables",
+      "street-level wide framing",
+      "lively metropolitan mood",
+      "rich neon bokeh",
+      "crisp wet stone sheen",
+      "late evening breeze",
+      "stylish nocturnal calm",
+      "vivid color contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glossy candied apple",
+        "bbox": [
+          0.28,
+          0.34,
+          0.46,
+          0.48
+        ]
+      },
+      {
+        "caption": "neon market signs",
+        "bbox": [
+          0.04,
+          0.08,
+          0.32,
+          0.92
+        ]
+      },
+      {
+        "caption": "low wooden stool",
+        "bbox": [
+          0.66,
+          0.26,
+          0.94,
+          0.58
+        ]
+      }
+    ]
   }
 }

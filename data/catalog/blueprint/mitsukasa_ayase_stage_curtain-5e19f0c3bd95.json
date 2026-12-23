@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_stage_curtain",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2434,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mitsukasa_ayase_stage_curtain",
     "characterId": "mitsukasa_ayase",
@@ -12,31 +12,46 @@
     "title": "三司绫濑 · 幕布后的一分钟",
     "category": "舞台准备",
     "description": "演出即将开始，绫濑站在幕布后检查外套的领口。听到音乐响起，她抬起头，准备走向台前。",
-    "location": "backstage curtain",
-    "action": "听到音乐响起，她抬起头，准备走向台前",
+    "location": "剧院后台厚重丝绒幕布侧",
+    "action": "微倚在木质舞台侧架旁轻仰起头，指尖轻触幕布边缘，目光穿过光缝望向亮起的台前",
     "timeOfDay": "evening",
     "lighting": "stage light",
-    "camera": "dramatic three-quarter side angle tucked behind heavy velvet stage curtain with sharp backlight rim, cowboy shot",
+    "camera": "Low side-wing perspective looking past heavy velvet curtain toward stage",
     "mood": "专注",
-    "promptProse": "Framed from a crisp slightly low three-quarter side angle in the shadowed wing behind the heavy velvet stage curtain, Ayase adjusts the high collar of her performance coat as high-contrast white stage beams spill past the fabric edge, illuminating dancing dust and backstage rigging.",
+    "promptProse": "Seconds before stepping into the evening performance, she leans lightly against a timber backstage truss beside the heavy pleated velvet curtain. Her fingertips graze the dark fabric fold as she lifts her chin, directing a calm, expectant gaze through the bright amber slit opening onto the stage. Warm tungsten beams spill diagonally through floating chalk dust, illuminating coils of black audio cable and taped cue marks along the dark floor. Rigging ropes, faded production checklists, and distant lighting scaffolds recede softly into the hushed shadowy wings behind her. The quiet anticipation between darkness and spotlight holds steady for one breathless heartbeat before the opening chord swells.",
     "promptTokens": [
-      "dim backstage wing",
-      "heavy velvet stage curtain",
-      "adjusting high coat collar",
-      "spilling white stage beam",
-      "dancing dust particles",
-      "sharp high-contrast shadows",
-      "backstage rigging and cables",
-      "poised professional focus",
+      "1girl",
+      "solo",
+      "leaning",
+      "looking up",
+      "looking aside",
+      "off-camera gaze",
+      "expectant expression",
+      "touching curtain",
+      "velvet curtain",
+      "theater backstage",
+      "stage wings",
+      "timber truss",
+      "golden light beam",
+      "tungsten glow",
+      "rim lighting",
+      "chalk dust",
+      "coiled cables",
+      "floor tape",
+      "rigging ropes",
       "evening",
-      "from side",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "dramatic shadows",
+      "anticipatory mood",
+      "shallow depth of field",
+      "cinematic contrast",
+      "side profile",
+      "warm highlights",
+      "dark background",
+      "photo background",
+      "quiet tension"
     ],
-    "animaCaption": "Framed from a crisp slightly low three-quarter side angle behind the heavy velvet curtain, she adjusts her coat collar with sharp stage beams cutting past the fabric edge.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She leans softly beside heavy dark velvet curtains in the shadowed wings of a theater during the evening. One hand rests delicately along the folded curtain edge as she lifts her head toward the narrow beam of golden stage light ahead. Coiled black cables, chalk dust, and colored floor tape run along the scuffed wooden wing beside her. Steel rigging scaffolds and muted wall switches fade quietly into the dim backstage shadows behind her profile. Strong rim light traces her poised expression, capturing the hushed minute of focus before entering the glowing hall.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -53,6 +68,41 @@
       "from_side",
       "three_quarter_view",
       "slightly_low_angle"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy dark velvet stage curtain fold",
+        "bbox": [
+          0.02,
+          0.6,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "timber backstage truss and rigging ropes",
+        "bbox": [
+          0.02,
+          0.04,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "coiled black audio cables on wooden floor",
+        "bbox": [
+          0.76,
+          0.14,
+          0.96,
+          0.56
+        ]
+      }
     ]
   }
 }

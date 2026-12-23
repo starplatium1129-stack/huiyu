@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_r18_office_shadow_favor",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2838,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "gamma_shadow_r18_office_shadow_favor",
     "characterId": "gamma_shadow",
     "outfitId": "luna_president_dress",
-    "title": "伽玛 · 办公室里的余韵",
+    "title": "伽玛 · 商会办公室的深夜余韵",
     "category": "主君侍奉",
     "description": "深夜的会长办公室里只剩伽玛一人。她伏在账本边，礼服滑到腰间；想起暗影大人先前的赞许，她红着脸停下笔，让指尖沿着腿间缓缓移动。散开的账页上，数字也跟着乱了顺序。",
-    "recommendedSize": "1152x1536",
-    "location": "四越商会会长办公室·深夜",
-    "action": "独自伏在办公桌沿，礼服褪至腰间，一手扶着账本，一手探向腿间",
+    "recommendedSize": "1536x960",
+    "location": "深夜烛光摇曳、堆满账册与金秤的宏伟商会会长办公室",
+    "action": "安静伏靠在宽大雕花红木办公桌边，一手轻按摊开的皮革账本，微仰脸庞闭目舒缓夜班后的疲惫",
     "timeOfDay": "深夜",
     "lighting": "single desk lamp in the dark office, gold coins glinting",
-    "camera": "cowboy shot, rear three-quarter view",
+    "camera": "rich moody side angle across the gilded mahogany desk, brass banker lamp, and tall shadowed library shelves",
     "mood": "侍奉沉沦",
     "sceneTags": [
       "office",
@@ -26,17 +26,34 @@
       "evening_gown",
       "solo"
     ],
-    "promptProse": "Alone in her office at night, adult Gamma bends over the desk with her gown pooled at her waist, one hand on the open ledger and the other between her thighs, blushing in the lamplight.",
+    "promptProse": "She rests gently leaning across the smooth edge of an ornate mahogany executive desk inside a quiet merchant guild office late at night. One palm presses softly flat over an open leather-bound ledger covered in neat inked figures, while her other hand settles gracefully near her cheek. With eyes half-closed in lingering relief after a demanding evening, she turns her serene, softly flushed profile off-camera toward the warm green-shaded desk lamp. Gleaming brass weighing scales, wax-sealed scrolls, and tall shadowed bookcases enclose the opulent study. Rich amber candlelight pools smoothly over dark polished wood grain and deep emerald velvet shadows.",
     "promptTokens": [
-      "office",
-      "desk",
-      "night",
-      "evening gown",
-      "dress around waist",
-      "bent over",
-      "open book",
-      "blush",
-      "lamplight"
+      "opulent guild office",
+      "carved mahogany desk",
+      "leaning forward on desk",
+      "open leather ledger",
+      "hand resting on book",
+      "eyes half-closed",
+      "serene tired relief",
+      "off-camera side profile",
+      "green-shaded desk lamp",
+      "brass weighing scales",
+      "wax-sealed parchment rolls",
+      "tall shadowed bookcases",
+      "rich amber lamplight",
+      "deep emerald shadows",
+      "moody side angle",
+      "polished wood reflections",
+      "refined late-night mood",
+      "quiet executive study",
+      "soft chiaroscuro glow",
+      "detailed desk clutter",
+      "shallow depth of field",
+      "warm golden highlights",
+      "intimate solitary pause",
+      "classic fantasy interior",
+      "calm breathing stillness",
+      "subtle ink quill detail"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -50,7 +67,42 @@
       "hand between legs"
     ],
     "nsfwProse": "",
-    "animaCaption": "Gamma grips the open ledger as warm lamplight falls across the desk.",
-    "compositionIntent": "single"
+    "animaCaption": "Late at night in a quiet luxury guild office, she leans forward comfortably against the wide edge of a carved mahogany desk. One hand rests softly atop an open leather accounting ledger while her opposite forearm supports her relaxed posture against the warm timber surface. Her head tilts softly sideways with closed eyes and a quiet, languid sigh of relief turned away from the foreground. A glowing brass desk lamp, wax-sealed parchment rolls, and floor-to-ceiling bookshelves define the richly shadowed room. Warm amber lamplight balances cool velvet darkness for a refined, hushed evening atmosphere.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open leather-bound accounting ledger under glowing desk lamp",
+        "bbox": [
+          0.56,
+          0.36,
+          0.88,
+          0.78
+        ]
+      },
+      {
+        "caption": "vintage brass desk lamp with glowing green glass shade",
+        "bbox": [
+          0.18,
+          0.7,
+          0.56,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall shadowed wooden bookcases packed with leather volumes",
+        "bbox": [
+          0.02,
+          0.04,
+          0.74,
+          0.34
+        ]
+      }
+    ]
   }
 }

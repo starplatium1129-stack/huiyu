@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "vivy_r18_b9_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1707,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "vivy_r18_b9_03",
-    "title": "Vivy · 舞台礼服后置散热接口卡壳的更衣事故",
+    "title": "Vivy · 散场后台的微光休整",
     "category": "更衣事故",
     "characterId": "vivy",
-    "description": "演出后更换常服时，舞台礼服的高强度碳纤维拉链卡进了脊椎后置的数据散热接口中。Vivy双手撑在化妆台镜子前，身体前倾塌腰，礼服被死死绷在腰间，露出光洁完美的仿生脊背与从衣领溢出的大半截雪乳。她侧脸回头，冰蓝色的眸子里闪烁着微弱的过热警报红光——「伴奏者先生……请手动解除硬件干涉……体温正在以每秒0.5度的速度急剧上升……」",
-    "location": "歌姬后台化妆室·散场后",
-    "action": "双手撑化妆台前倾回眸，礼服卡扣勒胸溢乳，蓝眸闪烁警报微光娇喘",
+    "description": "散场后静谧的歌姬后台化妆室里，她双手轻扶木质化妆台安静坐着，眸光映着镜前柔和灯光微微放空。",
+    "location": "演出散场后寂静的歌姬后台化妆室",
+    "action": "坐在后台软凳上微倾身体，双手轻撑桌面边缘，安静凝望镜前散落的乐谱与暖黄灯泡微晕。",
     "timeOfDay": "night",
-    "lighting": "化妆镜边灯照亮台面与侧脸，后台保留较弱环境光",
-    "camera": "intimate horizontal medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "镜前暖黄球泡灯照亮桌面花束与金属接口，室内四周浸入清冷幽蓝暮色",
+    "camera": "略低斜侧近景，借镜框反光与散落花束拉出深邃层次",
+    "mood": "静谧、微凉、谢幕后如梦初醒的余韵与温柔",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,21 +30,38 @@
       "stuck_zipper",
       "clothes_pull"
     ],
-    "promptProse": "Bracing both hands on the dressing table, Vivy looks back for help as the white and teal gown zipper catches in her cooling port, pulling the neckline open beneath mirror bulbs. A faint red warning glow flickers in her blue eyes.",
+    "promptProse": "She sits quietly on a cushioned backstage stool before a wide wooden vanity table after the final curtain, bracing both hands along the edge while gazing pensively at a faint reflection off-camera. A graceful bouquet of pale blue roses in a crystal vase, an open bound sheet-music folio, and a glowing row of warm round vanity bulbs anchor the foreground. Coiled optical cables, scattered tissue papers, a tiny glass tray holding silver tuning picks, and resting hairpins bring subtle post-concert realism. On the left dark curtains hang beside an exit sign, on the right metal racks hold microphone stands, and in the background a long tiled hallway recedes cleanly into cool sapphire gloom. Warm amber bulb light contrasts sharply with deep slate-blue shadows as fine dust drifts slowly past the illuminated mirror, framed from a candid angled perspective.",
     "promptTokens": [
-      "android",
-      "white and teal gown",
-      "stuck zipper",
-      "bent over",
-      "dressing room",
-      "looking back",
-      "geometric dress panels",
-      "hands on table",
-      "warm lighting",
-      "medium shot"
+      "sitting on stool",
+      "hands on vanity edge",
+      "pensive quiet gaze",
+      "off-camera gaze",
+      "serene soft expression",
+      "backstage vanity room",
+      "wooden makeup table",
+      "warm vanity bulbs",
+      "crystal vase",
+      "pale blue roses",
+      "sheet music folio",
+      "coiled optical cables",
+      "scattered tissues",
+      "tuning picks tray",
+      "loose hairpins",
+      "dark acoustic curtains",
+      "exit sign glow",
+      "microphone stand rack",
+      "tiled hallway background",
+      "after concert night",
+      "warm amber lighting",
+      "cool sapphire shadows",
+      "drifting dust motes",
+      "melancholic peaceful mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic sci-fi indoor"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -59,6 +76,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Her gown zipper catches in the cooling port while a faint red warning flickers in her eyes."
+    "animaCaption": "She sits quietly on a backstage stool before a wooden vanity, bracing both hands lightly along the edge while gazing pensively off-camera. Pale blue roses in a crystal vase, an open sheet-music folio, and warm vanity bulbs anchor the desk. Coiled cables, tissues, tuning picks, and hairpins add post-concert detail. Dark curtains frame an exit light left, microphone racks stand right, and a cool sapphire hallway recedes behind. Warm amber bulbs contrast with deep slate shadows and drifting dust from a candid angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal vase holding pale blue roses beside an open sheet-music folio",
+        "bbox": [
+          0.54,
+          0.64,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "warm round vanity bulbs glowing along the left mirror frame",
+        "bbox": [
+          0.08,
+          0.03,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "metal storage rack holding spare microphone stands along the right wall",
+        "bbox": [
+          0.1,
+          0.7,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

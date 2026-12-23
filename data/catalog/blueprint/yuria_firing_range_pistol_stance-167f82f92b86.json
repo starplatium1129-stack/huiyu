@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "yuria_firing_range_pistol_stance",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1203,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yuria_firing_range_pistol_stance",
-    "title": "春寺由梨亚 · 初冬街角的红羊毛围巾与热可可分享",
+    "title": "春寺由梨亚 · 初冬街角热可可",
     "category": "暖冬日常",
     "characterId": "harudera_yuria",
     "outfitId": "sfw_winter_coat_red_scarf",
     "coverageTags": [
       "daily"
     ],
-    "description": "初冬金黄落叶飘零的繁华商业街头，橱窗亮起点点温暖的节日彩灯。难得脱离工作的由梨亚像普通热恋女友般享受着约会漫步，摘下眼镜的她戴着一条鲜艳柔软的红羊毛围巾，身穿剪裁修长优雅的米色双排扣羊绒大衣与高跟皮靴。蜂蜜金色的长卷发在微寒空气中柔顺披散，她双手握着刚买来的热可可纸杯递向恋人，嘴唇呵出一团淡淡的白雾，眼角泪痣微弯，眼神满含成熟女友的宠溺与深情——「手很冷吧？先喝一口暖暖身子……等下想去哪里逛，我都陪你。」",
-    "location": "繁华都市落叶缤纷的步行街橱窗长椅旁",
-    "action": "摘掉眼镜穿米色大衣与红围巾，双手递出热可可纸杯呵出白气，温柔宠溺注视",
+    "description": "初冬午后的步行街落叶纷飞，明亮橱窗前摆放着干净的木质长椅，暖色灯影映着微凉空气。",
+    "location": "初冬都市落叶缤纷的步行街橱窗长椅旁。",
+    "action": "安静坐在橱窗外的木长椅上，双手捧着冒出白气的热可可纸杯，侧眼轻看升腾的暖雾与飘过眼前的枯叶。",
     "timeOfDay": "下午",
-    "lighting": "初冬午后金黄暖阳与橱窗暖色装饰彩灯交织的节日浪漫氛围",
-    "camera": "medium shot, slightly low-angle three-quarter winter-street view at golden afternoon",
-    "mood": "温暖浪漫",
+    "lighting": "暖金色橱窗射灯洒落木椅，与初冬傍晚略显清冽的天青日光交织。",
+    "camera": "斜侧微低抓拍，前景纸杯与白汽清晰细腻，街灯与橱窗在景深后方自然柔焦。",
+    "mood": "温暖、柔和、治愈",
     "sceneTags": [
       "city_street",
       "autumn_leaves",
@@ -37,31 +37,79 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "Viewed from an affectionate slightly low three-quarter perspective along an early-winter street, Yuria offers a steaming cup of hot chocolate in both hands without her glasses, a tiny breath cloud drifting above her red scarf under warm afternoon sun and shopfront glow.",
+    "promptProse": "She sits comfortably along a wooden street bench outside a softly lit bakery storefront, cradling a steaming paper cup of hot cocoa with both hands while gazing off-camera at curling pale vapor. A small brown kraft bag, a folded paper napkin, and a pair of resting wire-rimmed glasses rest neatly beside her. Scattered crisp dry leaves, tiny pebble dust, and warm window reflections cover the cold stone sidewalk. Glowing glass display windows filled with warm bread racks anchor the left edge, while bare autumn street trees and distant soft lamps recede down the right avenue. Golden storefront warmth clashes crisply against cool early-winter dusk air as delicate steam drifts swiftly upward, captured from a candid side angle.",
     "promptTokens": [
-      "hot chocolate",
-      "paper cup",
-      "offering",
-      "winter street",
-      "afternoon",
-      "medium shot",
-      "holding cup",
-      "both hands",
-      "visible breath",
-      "gentle smile",
-      "sunlight",
-      "shop light",
-      "three-quarter view",
-      "slightly low angle"
+      "sitting on street bench",
+      "holding paper cup",
+      "off-camera gaze",
+      "looking at steam",
+      "early winter street",
+      "afternoon twilight",
+      "bakery storefront",
+      "hot cocoa cup",
+      "brown kraft bag",
+      "paper napkin",
+      "wire-rimmed glasses",
+      "fallen dry leaves",
+      "stone sidewalk",
+      "lit display window",
+      "bare street trees",
+      "distant streetlamps",
+      "rising steam",
+      "golden window glow",
+      "cool winter air",
+      "warm and cool contrast",
+      "cozy atmosphere",
+      "gentle mood",
+      "side angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
     "negativeTokens": [
       "glasses worn",
       "firearm"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a warm slightly low three-quarter angle on a crisp early-winter street corner, Yuria stands bare-faced without glasses in a beige wool coat and red scarf offering a steaming paper cup of hot cocoa with both hands. A faint puff of white breath curls above her scarf where afternoon sunlight meets warm shop windows."
+    "animaCaption": "She sits neatly on a wooden bench outside a warm bakery window, holding a steaming cocoa cup while watching vapor rise off-camera. A brown paper bag, a napkin, and resting wire glasses sit beside her. Dry street leaves and subtle window glare scatter across the paving stones. Lit bakery windows glow brightly along the left wall, while crisp autumn trees and city lamps line the right avenue. Warm amber display light contrasts cleanly with cool winter twilight as breath and steam drift upward, shot from a candid angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing glass bakery storefront window lit with warm light",
+        "bbox": [
+          0.08,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "brown kraft bag and resting wire glasses on bench",
+        "bbox": [
+          0.6,
+          0.68,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "dry autumn leaves scattered across cold stone sidewalk",
+        "bbox": [
+          0.76,
+          0.14,
+          0.96,
+          0.66
+        ]
+      }
+    ]
   }
 }

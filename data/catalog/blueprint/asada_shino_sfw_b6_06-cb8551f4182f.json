@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1378,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:30:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "asada_shino_sfw_b6_06",
     "title": "朝田诗乃 · 深夜下线之后",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_home",
     "description": "深夜房间，她摘下 AmuSphere 头显，蓝光的余韵还留在视网膜上；望向书桌上现实的眼镜，两个自己和平共处的瞬间——她已经不再害怕了。",
     "location": "深夜卧室书桌旁",
-    "action": "深夜房间，她摘下 AmuSphere 头显，蓝光的余韵还留在视网膜上",
+    "action": "坐在旋转椅上双手轻轻摘下放置在桌边的沉浸头显，微眯双眸适应显示器散发的柔弱蓝光",
     "timeOfDay": "傍晚或夜间",
     "lighting": "monitor_light",
-    "camera": "intimate three-quarter medium shot beside dimly lit bedroom desk at night",
+    "camera": "intimate side-three-quarter framing beside the glowing desk edge, cool monitor luminescence painting quiet bedroom shadows，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "headset",
@@ -32,30 +32,41 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Captured in a quiet three-quarter medium shot beside her bedroom desk late at night, Shino sits lifting the AmuSphere headset off her head while gazing peacefully down at her everyday glasses resting on the desk. Cool blue light from the computer monitor softly illuminates the headset, desk surface, and her nearer cheek against the shadowed room.",
+    "promptProse": "Cool midnight blue fills a compact modern bedroom illuminated primarily by dual idle monitors humming softly along the far wall. Seated back slightly in a mesh desk chair, she lowers a sleek curved VR headset carefully onto the matte wooden desktop with both hands. Her gaze drifts tiredly downward toward the soft blinking standby indicator, letting her eyes adjust after long hours submerged in virtual light. A ceramic coaster, a half-empty water bottle, and neatly stacked paperbacks catch crisp cyan rim reflections beside the silent keyboard. Beyond her shoulder, drawn blackout blinds keep the city night muted while tiny LED dots twinkle gently across the dark desk corner.",
     "promptTokens": [
-      "bedroom",
-      "night",
-      "sitting",
-      "desk",
-      "removing headset",
-      "AmuSphere",
-      "glasses on desk",
-      "looking down",
-      "calm peaceful expression",
-      "computer monitor",
-      "blue monitor light",
-      "dim room",
-      "soft rim light",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "modern bedroom",
+      "midnight desk",
+      "swivel desk chair",
+      "seated relaxed",
+      "vr headset on desk",
+      "dual monitors",
+      "cool blue glow",
+      "blinking standby led",
+      "illuminated keyboard",
+      "water glass",
+      "stacked paperbacks",
+      "charging cables",
+      "blackout blinds",
+      "tired calm expression",
+      "downward gaze",
+      "cyan rim light",
+      "navy shadows",
+      "quiet solitude",
+      "after gaming mood",
+      "side three-quarter angle",
+      "shallow depth of field",
+      "lived-in desk",
+      "crisp reflections",
+      "anime illustration",
+      "fine linework",
+      "atmospheric lighting",
+      "photo background"
     ],
     "negativeTokens": [
       "cyan hair",
       "animal ears"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -63,6 +74,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a quiet three-quarter medium shot at her night desk, she sits lifting off the AmuSphere headset and looking peacefully down at her glasses as cool blue monitor light illuminates her nearer cheek."
+    "animaCaption": "She sits relaxed in a swivel desk chair inside a dim modern bedroom long after midnight. Both hands settle a sleek white-and-blue headset carefully down beside an illuminated keyboard. She looks softly downward with slightly tired, thoughtful eyes as cool monitor glow gently lights her cheeks and fingertips. A half-empty glass of water, stacked novels, and coiled charging cables rest quietly along the pale wood desk. Deep navy shadows soften the curtained bedroom behind her, capturing the hushed stillness right after logging out.",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "vr headset",
+        "bbox": [
+          0.56,
+          0.48,
+          0.76,
+          0.68
+        ]
+      },
+      {
+        "caption": "glowing monitor",
+        "bbox": [
+          0.16,
+          0.68,
+          0.58,
+          0.96
+        ]
+      },
+      {
+        "caption": "water glass",
+        "bbox": [
+          0.52,
+          0.16,
+          0.68,
+          0.26
+        ]
+      }
+    ]
   }
 }

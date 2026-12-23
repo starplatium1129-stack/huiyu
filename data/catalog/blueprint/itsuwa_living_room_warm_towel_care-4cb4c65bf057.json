@@ -1,44 +1,55 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_living_room_warm_towel_care",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2292,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "itsuwa_living_room_warm_towel_care",
     "characterId": "itsuwa",
     "outfitId": "devoted_towel_maid_apron",
-    "title": "五和 · 客厅榻榻米上的热毛巾悉心照料",
+    "title": "五和 · 榻榻米客厅的温热照料",
     "category": "现代日常",
     "description": "温馨的单身公寓榻榻米上，围着围裙的五和跪坐在你身前，双手捧着冒着白气的热毛巾，温柔地为你擦拭脸颊与双手。少女眼波如水，满面通红却透着令人心融的极度贤惠。",
-    "recommendedSize": "832x1216",
-    "location": "warm domestic tatami living room with steaming kettle",
-    "action": "跪坐在你身前，双手捧着冒着白气的热毛巾，温柔地为你擦拭脸颊与双手，眼波如水",
+    "recommendedSize": "1536x960",
+    "location": "摆放茶壶的温暖日式榻榻米客厅",
+    "action": "端正跪坐在暖黄灯光下的榻榻米上，双手轻捧温热陶瓷茶杯微微前倾，神情温婉关怀",
     "timeOfDay": "night",
     "lighting": "warm amber indoor lantern light casting tender glows on flushed cheeks",
-    "camera": "first-person slightly low close-up from seated partner view as steaming towel approaches, depth of field",
+    "camera": "eye-level side three-quarter framing, warm domestic tungsten light",
     "mood": "温存与神圣",
-    "promptProse": "Viewed from a gentle first-person slightly low close-up on the sunlit tatami floor, Itsuwa kneels close in her apron raising a steaming warm towel toward the viewer’s face, blushing earnestly with tender devotion.",
+    "promptProse": "Kneeling gracefully with poised posture across woven green tatami mats in a cozy domestic living room, she leans forward gently toward a low lacquered table. Both hands cradle a warm handmade ceramic teacup rising with faint delicate curls of white steam. Her softened gaze directs sideways toward the empty floor cushion opposite her, filled with sincere warmth and unhurried gentleness. Amber light from a paper pendant lamp washes evenly over sliding shoji doors, a whistling cast-iron kettle on a trivet, and neat woven coasters. Soft domestic shadows gather quietly behind low bookshelves, framing an intimate sanctuary of evening care.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "photo background",
       "tatami living room",
-      "kneeling",
-      "green apron",
-      "steaming warm towel",
-      "gently wiping toward viewer",
-      "heavy blush",
-      "sweet devoted smile",
-      "warm indoor lighting",
-      "pov",
-      "slightly low angle",
-      "three-quarter view",
-      "close-up",
-      "depth of field"
+      "woven tatami mats",
+      "kneeling pose",
+      "leaning forward",
+      "ceramic teacup",
+      "rising white steam",
+      "cradling hands",
+      "caring smile",
+      "sideways gaze",
+      "low lacquered table",
+      "cast iron kettle",
+      "shoji sliding doors",
+      "paper pendant lamp",
+      "warm tungsten light",
+      "empty floor cushion",
+      "wooden serving tray",
+      "cozy domestic mood",
+      "gentle shadows",
+      "amber palette",
+      "eye level framing",
+      "three quarter composition",
+      "serene hospitality",
+      "soft steam wisps",
+      "tactile wood",
+      "quiet evening"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a gentle first-person slightly low close-up on the tatami mat, Itsuwa leans in holding a steaming warm towel with a deeply blushing, devoted smile.",
+    "animaCaption": "She kneels warmly on woven tatami mats inside a traditional living room lit by a soft paper pendant lamp. Leaning slightly forward, she cradles a steaming ceramic teacup carefully in both hands beside a low lacquered table. Looking gently sideways toward an empty cushion across the table, she offers a calm, caring smile. A cast-iron kettle, wooden tray, and glowing shoji screen panels fill the intimate room with gentle amber warmth. The side three-quarter framing highlights quiet hospitality and authentic household textures.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -54,6 +65,41 @@
       "pov",
       "slightly_low_angle",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "low lacquered wooden table holding cast-iron kettle",
+        "bbox": [
+          0.54,
+          0.36,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "steaming handmade ceramic teacup cupped in hands",
+        "bbox": [
+          0.42,
+          0.44,
+          0.6,
+          0.58
+        ]
+      },
+      {
+        "caption": "warm glowing shoji paper sliding screens behind table",
+        "bbox": [
+          0.02,
+          0.04,
+          0.62,
+          0.94
+        ]
+      }
     ]
   }
 }

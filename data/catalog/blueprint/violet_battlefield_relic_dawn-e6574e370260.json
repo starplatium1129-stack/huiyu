@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "violet_battlefield_relic_dawn",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1383,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "在晨曦微光中单膝微屈，银色机械手指轻托祖母绿胸针贴在胸前，金发在风中飞扬，湛蓝眼眸清澈凝视",
+    "action": "在晨曦微光中轻柔单膝跪在古旧石阶旁，双手稳稳合拢轻捧一枚刻花祖母绿吊坠贴在掌心，清澈目光安静凝视宝石里折射出的第一缕破晓微光。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, cinematic low angle, dawn mist atmosphere, emotional reflection",
+    "camera": "略低广角斜侧视角，突出辽阔破晓山谷、飘散微风与她克制深情的神态。",
     "category": "战争叙事",
     "characterId": "violet_evergarden",
     "coverageTags": [
@@ -17,27 +17,46 @@
       "iconic",
       "signature"
     ],
-    "description": "冷冽的晨风拂过残破古老的大理石废墟，晨曦的微光割裂天际。身着普鲁士蓝军装礼服的薇尔莉特单膝微屈，银白机械义手轻捧着那枚象征着誓言的祖母绿胸针。晨风吹拂起她金色的秀发与红色发带，她那双宝石般清透的湛蓝双眸中，第一次流淌出对生与爱的深切追寻。",
+    "description": "硝烟散尽的清晨山岗上，她单膝跪在沾着晨露的石砖废墟旁，小心捧起那枚温润闪亮的祖母绿宝石，微风拂动金发迎向第一缕晨光。",
     "id": "violet_battlefield_relic_dawn",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "破晓初升的清冷淡金曙光穿透薄雾，映亮机械指节与翡翠晶体",
-    "location": "战火停歇的古遗迹山岗顶端",
-    "mood": "庄严肃穆、圣洁空灵",
+    "lighting": "黎明初升的苍金阳光穿透薄雾洒在石砖与草尖，与废墟背阴面的冷蓝晨影形成诗意史诗反差。",
+    "location": "战火停歇的破晓古遗迹山岗",
+    "mood": "劫后新生、克制深情、破晓史诗、清澈宁静",
     "negativeTokens": [],
     "outfitId": "official_auto_memories_doll_attire",
-    "promptProse": "Violet kneels among the broken marble columns, her silver fingers cupped beneath the emerald brooch at her collar. Pale dawn passes through the mist and catches the green facets as she looks up.",
+    "promptProse": "She kneels on one knee atop dew-dampened flagstones of an ancient ruined hilltop at dawn, cradling a radiant faceted emerald relic in both silvered mechanical palms while her clear quiet gaze studies the sunrise refracting deep inside the green stone. Resting on a moss-covered broken plinth beside her lie a leather letter satchel, a tied bundle of wax-sealed envelopes, and a wildflower sprouting from a crack. Details scatter across the grass, including loose drifting dandelion seeds, fallen stone chips, and shalrain puddles mirroring pale pink morning clouds. On the left crumbling arched stone pillars silhouette against thin golden valley mist, while on the right windswept hillside meadows slope downward toward a river, and blue mountain peaks gunder the brightening horizon. Warm apricot dawn beams cut across cool slate-blue shadows as gentle morning wind lifts loose grass blades, from a candid angle.",
     "promptTokens": [
-      "kneeling",
-      "ruins",
-      "dawn",
-      "medium shot",
-      "low angle",
-      "holding brooch",
-      "looking up",
-      "mist",
-      "dawn light"
+      "ancient hilltop ruins",
+      "kneeling on damp stone",
+      "off-camera gaze",
+      "looking at emerald relic",
+      "faceted emerald stone",
+      "cradling in both palms",
+      "silvered mechanical hands",
+      "mossy broken plinth",
+      "leather letter satchel",
+      "wax-sealed envelopes",
+      "sprouting pale wildflower",
+      "dandelion seeds drifting",
+      "fallen stone chips",
+      "rain puddles reflection",
+      "crumbling arched pillars",
+      "golden valley mist",
+      "windswept hillside meadow",
+      "distant blue mountains",
+      "brightening dawn horizon",
+      "apricot sunrise beams",
+      "cool slate-blue shadows",
+      "warm cool contrast",
+      "morning breeze motion",
+      "poetic serene mood",
+      "candid low angle",
+      "wide angled perspective",
+      "shallow depth of field",
+      "cinematic epic lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "ruins",
@@ -50,7 +69,42 @@
       "emotional"
     ],
     "timeOfDay": "黎明破晓",
-    "title": "薇尔莉特 · 破晓废墟的祖母绿胸针",
-    "animaCaption": "Her silver fingers cup beneath the brooch at her collar as she looks upward among the broken columns."
+    "title": "薇尔莉特 · 破晓遗迹的祖母绿微光",
+    "animaCaption": "She kneels gently on damp flagstones of an ancient hilltop ruin at dawn, cradling a faceted emerald relic in both careful palms while watching sunrise refract inside the stone. Beside her on broken stone sit a leather letter satchel, wax-sealed envelopes, and a wildflower. Details include drifting dandelion seeds, stone chips, and sky-reflecting puddles. Crumbling pillars stand left, windswept meadows slope right, and distant mountain peaks glow along the horizon. Warm dawn rays contrast cool slate shadows with blowing grass in a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "broken plinth with leather satchel and sealed letters",
+        "bbox": [
+          0.54,
+          0.6,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "crumbling arched stone pillars in valley mist",
+        "bbox": [
+          0.06,
+          0.02,
+          0.66,
+          0.3
+        ]
+      },
+      {
+        "caption": "glowing dawn horizon over distant mountains",
+        "bbox": [
+          0.06,
+          0.34,
+          0.38,
+          0.96
+        ]
+      }
+    ]
   }
 }

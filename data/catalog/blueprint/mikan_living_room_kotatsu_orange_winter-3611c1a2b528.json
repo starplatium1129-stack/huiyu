@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mikan_living_room_kotatsu_orange_winter",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1926,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mikan_living_room_kotatsu_orange_winter",
     "characterId": "yuuki_mikan",
-    "title": "结城美柑 · 冬日暖桌剥橘子与温柔陪伴",
+    "title": "结城美柑 · 冬日暖桌剥橘子",
     "description": "冬日落雪的结城家客厅，温暖的被炉散发着融融暖意。美柑穿着柔软的粉白棉质睡衣把腿蜷在被炉里，双手正细致地剥开一颗新鲜蜜柑，将一瓣果肉递到你嘴边，歪着头眼神温柔俏皮，充满了平凡家庭最治愈的幸福烟火气。",
     "category": "相伴日常",
-    "location": "结城家冬日温馨客厅被炉旁",
-    "action": "盘坐暖桌剥橘子，递出果肉歪头体贴微笑",
+    "location": "傍晚暖光弥漫、窗外飘雪的温馨客厅日式被炉旁",
+    "action": "安静盘坐在温暖柔软的被炉旁，双手灵巧剥开一颗金黄蜜橘，歪头温柔浅笑将剥好的橘瓣递向身侧空处",
     "mood": "温暖治愈",
     "lighting": "客厅暖黄色吸顶灯与窗外静谧雪景相映",
     "timeOfDay": "傍晚",
-    "camera": "cowboy shot, eye level",
+    "camera": "cozy intimate three-quarter floor-level view showcasing the glowing kotatsu table, citrus bowl, and frosted evening window",
     "outfitId": "tender_pajamas",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "living_room",
       "kotatsu",
@@ -32,25 +32,74 @@
       "snow_window"
     ],
     "promptTokens": [
-      "living room",
-      "kotatsu table",
-      "tender pajamas",
-      "pink striped pajamas",
-      "sitting under kotatsu blanket",
-      "peeling mandarin orange",
-      "holding orange slice to viewer",
-      "tilted head",
-      "affectionate smile",
-      "brown hair shoulder length",
-      "cowboy shot",
-      "warm yellow room lamp",
-      "snow falling outside window"
+      "photo background",
+      "cozy japanese living room",
+      "winter kotatsu table",
+      "seated on floor cushion",
+      "peeling bright tangerine",
+      "offering orange wedge",
+      "tilted head smile",
+      "off-camera warm gaze",
+      "woven bamboo fruit basket",
+      "fresh golden oranges",
+      "steaming ceramic teacups",
+      "quilted fleece cover",
+      "glossy wooden tabletop",
+      "frosted patio window",
+      "cool blue evening dusk",
+      "warm amber ceiling lamp",
+      "three-quarter floor angle",
+      "shallow depth of field",
+      "domestic winter warmth",
+      "inviting home comfort",
+      "soft cozy shadows",
+      "gentle caring expression",
+      "crisp citrus color",
+      "tidy wooden interior",
+      "peaceful family atmosphere",
+      "subtle twilight contrast",
+      "quiet relaxed pause"
     ],
-    "promptProse": "Tucked comfortably beneath the heavy kotatsu blanket in the living room, she carefully peels a sweet mandarin orange. Extending a juicy slice toward the viewer with a tilted head, her gentle smile radiates homestyle warmth.",
-    "animaCaption": "She sits under the warm kotatsu offering a peeled orange slice with a sweet smile.",
+    "promptProse": "She sits warmly tucked sideways beside a low wooden kotatsu table draped in thick quilted fleece inside a cozy Japanese living room at winter dusk. Peeling a bright tangerine cleanly between her gentle fingertips, she tilts her head softly and offers a sweet separated citrus segment toward the empty cushion across the table. Her affectionate, caring smile turns warmly off-camera in quiet domestic comfort, bathed in soft amber ceiling light. A woven bamboo basket brimming with fresh oranges and two steaming ceramic teacups rest neatly on the glossy square tabletop. Cool blue twilight frost softens the sliding garden window behind her, emphasizing the inviting warmth inside.",
+    "animaCaption": "Seated comfortably along a plush winter kotatsu in a cozy sunlit living room at dusk, she leans lightly forward over the glossy wooden tabletop. Both hands carefully peel a bright orange tangerine, holding out a neat golden wedge gently off-frame with a caring smile. Her warm attentive gaze directs comfortably toward the empty spot beside the bamboo fruit basket. Two steaming porcelain mugs, neatly folded coasters, and thick quilted table covers anchor the inviting winter home. Soft amber room lamps balance faint cool blue evening glow through frosted glass patio doors behind her.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven bamboo basket brimming with bright fresh winter oranges",
+        "bbox": [
+          0.54,
+          0.54,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "low wooden kotatsu table draped in thick quilted winter fleece",
+        "bbox": [
+          0.58,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "steaming porcelain teacup resting on a small wooden coaster",
+        "bbox": [
+          0.56,
+          0.14,
+          0.72,
+          0.28
+        ]
+      }
     ]
   }
 }

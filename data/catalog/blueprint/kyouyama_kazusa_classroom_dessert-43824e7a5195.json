@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_classroom_dessert",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 869,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "坐课桌半褪成年礼服沾奶油",
+    "action": "优雅坐在木桌边缘轻舀小盘里的奶油蛋糕，微红着脸把目光轻柔移向洒满晚霞的窗外",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly high three-quarter angle across studio worktable, foreground cake plate blurred, medium shot",
+    "camera": "intimate afternoon side framing across the desk showing the strawberry cream dessert, warm sunset rays, and quiet room",
     "category": "成人私密",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -20,38 +20,42 @@
     "id": "kyouyama_kazusa_classroom_dessert",
     "kreaStyleHint": "",
     "lighting": "窗外暮色与室内灯",
-    "location": "放学后空私人工作室",
+    "location": "放学后夕阳斜照的安静私人工作室",
     "mood": "甜腻挑逗",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "trinity_uniform",
-    "promptProse": "Viewed from a slightly elevated three-quarter angle across the private studio worktable with the half-eaten cake plate softly blurred in the foreground, adult Kazusa sits with knees together and one blouse shoulder slipped, raising her cream-marked fingertip toward the viewer in mixed dusk and warm room light.",
+    "promptProse": "Warm late-afternoon sunlight floods through tall windows into a hushed private studio long after the bustle fades. Perched comfortably along the polished corner of a sturdy wooden desk, she holds a small porcelain dessert saucer containing a delicate slice of cream cake topped with bright berries. Lifting a silver fork playfully toward her lips, she turns her slightly bashful profile sideways toward golden clouds glowing beyond the glass, keeping her eyes completely off-camera. Stacks of quiet sketchbooks, a clear iced tea glass, and long amber shadows anchor the cozy secret treat. Soft sunset warmth and sweet porcelain detail lend cozy playful charm to the hushed private studio.",
     "promptTokens": [
-      "grey plaid skirt",
-      "1girl",
-      "solo",
-      "adult Kazusa",
-      "white blouse",
-      "off shoulder",
-      "sitting",
-      "cream on fingers",
-      "cake",
-      "worktable",
-      "private studio",
-      "sunset",
-      "knees together",
-      "finger raised",
-      "dusk",
-      "room light",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "blurred foreground",
-      "depth of field"
+      "sunlit private studio",
+      "perched on wooden desk",
+      "holding cream cake plate",
+      "small silver dessert fork",
+      "bright red berries cake",
+      "clear iced tea glass",
+      "tall afternoon windows",
+      "long golden sunset shadows",
+      "slightly bashful profile",
+      "off-camera sideways gaze",
+      "stacked studio notebooks",
+      "warm honey sunlight",
+      "quiet after-school calm",
+      "shallow depth of field",
+      "cozy intimate break",
+      "polished wood desk edge",
+      "relaxed poised posture",
+      "soft glowing window light",
+      "amber and cream palette",
+      "side studio framing",
+      "delicate porcelain saucer",
+      "peaceful secret treat",
+      "warm dusty sunbeams",
+      "subtle shadow gradients",
+      "charming quiet solitude",
+      "sweet afternoon stillness"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "private_studio",
@@ -66,7 +70,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "放学后",
-    "title": "杏山和纱 · 空私人工作室的私密甜点品尝",
-    "animaCaption": "Viewed from a slightly elevated three-quarter angle across the private studio desk, she sits with one white-blouse shoulder slipped and offers a cream-marked fingertip beside the cake."
+    "title": "杏山和纱 · 放学后的私密甜点时光",
+    "animaCaption": "She sits casually on the edge of a sturdy wooden desk inside a quiet sunlit studio after school hours. Cradling a small porcelain plate holding a delicate cream cake slice, she pauses with a tiny silver fork poised near her lips. Long golden sunset beams pour across the floor and tidy studio shelves while her shy gaze wanders toward the bright window. A chilled glass of amber tea rests nearby among stacked notebooks. Warm dusky honey light gives the private dessert break sweet intimate charm.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream cake saucer",
+        "bbox": [
+          0.44,
+          0.34,
+          0.62,
+          0.54
+        ]
+      },
+      {
+        "caption": "iced tea glass",
+        "bbox": [
+          0.52,
+          0.68,
+          0.76,
+          0.8
+        ]
+      },
+      {
+        "caption": "wooden studio desk",
+        "bbox": [
+          0.56,
+          0.1,
+          0.94,
+          0.9
+        ]
+      }
+    ]
   }
 }

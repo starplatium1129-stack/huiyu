@@ -1,37 +1,50 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_tea_strainer",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2000,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "chen_qianyu_daily_tea_strainer",
     "title": "陈千语 · 茶叶沉下去的时候",
     "description": "茶台边，千语一手扶住壶盖，一手缓缓倾斜茶壶。热茶穿过小滤网落进杯子，她这次特意放慢了动作。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "sitting",
-      "tea table",
-      "teapot",
+      "tea room",
+      "wooden stool",
+      "seated pose",
+      "clay teapot",
       "pouring tea",
+      "amber tea stream",
       "tea strainer",
-      "teacup",
-      "focused",
-      "wooden interior",
-      "window light"
+      "porcelain cup",
+      "rising steam",
+      "lowered gaze",
+      "steady hands",
+      "walnut tray",
+      "bamboo tongs",
+      "paper screens",
+      "afternoon sunlight",
+      "calm focus",
+      "meditative mood",
+      "side view",
+      "shallow depth",
+      "warm amber",
+      "hushed shadows",
+      "traditional calm",
+      "clean wood grain",
+      "quiet ritual",
+      "fantasy lounge"
     ],
-    "promptProse": "In a quiet wooden tea room, Chen Qianyu wears a forest-green linen blouse and cream trousers. She pours tea through a small strainer into a cup, steadying the teapot lid with her other hand. Window light falls across the tea table and her dark hair.",
-    "animaCaption": "One hand holds the teapot handle and the other keeps its lid in place above the strainer.",
-    "camera": "medium shot",
-    "recommendedSize": "1216x832",
+    "promptProse": "She sits composed on a low cedar stool inside a quiet timber tea corner, torso leaning thoughtfully over a smooth dark walnut tray. One hand steadies the clay teapot lid with careful poise while her other pours a delicate arc of luminous amber tea through a fine mesh strainer into a porcelain cup. Her serene gaze remains glued steadily to the rising wisps of fragrant steam and settling leaves. Filtered late-afternoon sunlight pours through pale sliding paper screens behind her, highlighting delicate ceramic glaze, bamboo tea tongs, and a faint curling shadow along the wooden wall. Warm amber tea tones and hushed neutral shadows evoke meditative precision.",
+    "animaCaption": "She sits calmly at a low wooden tea tray, steadying a clay teapot lid while pouring amber tea smoothly through a small strainer. Gentle wisps of steam curl upward into bright porcelain cups as her eyes watch the falling stream attentively. Warm afternoon sunlight glows softly through translucent sliding paper screens behind her. Bamboo utensils and folded cloth napkins rest neatly along the dark walnut tray edge. Rich amber liquid and hushed wood tones inspire serene afternoon focus.",
+    "camera": "calm tabletop side view centered on the amber tea stream, ceramic strainer, and steam",
+    "recommendedSize": "1536x960",
     "lighting": "gentle window light",
-    "location": "基地休息区的小茶室",
+    "location": "基地休息区阳光安静的小茶室",
     "characterId": "chen_qianyu",
     "outfitId": "tea_linen",
-    "action": "扶稳壶盖，把茶缓缓倒过小滤网",
+    "action": "端坐在原木矮凳上微倾身体，一手稳稳扶住紫砂壶盖，另一手握壶柄将琥珀茶汤缓缓倾入小滤网与茶杯。",
     "timeOfDay": "下午",
     "mood": "刻意放慢的专注",
     "category": "日常相处",
@@ -52,6 +65,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "clay teapot",
+        "bbox": [
+          0.46,
+          0.42,
+          0.68,
+          0.6
+        ]
+      },
+      {
+        "caption": "porcelain cup",
+        "bbox": [
+          0.62,
+          0.54,
+          0.78,
+          0.68
+        ]
+      },
+      {
+        "caption": "paper screens",
+        "bbox": [
+          0.1,
+          0.06,
+          0.64,
+          0.36
+        ]
+      }
     ]
   }
 }

@@ -1,46 +1,59 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_parcel",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2419,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "shiiba_tsumugi_parcel",
     "characterId": "shiiba_tsumugi",
     "outfitId": "plaid_casual",
-    "title": "椎叶紬 · 拆开的小包裹",
+    "title": "椎叶紬 · 午后木桌旁拆开的小包裹",
     "category": "居家日常",
     "description": "包裹里是一枚小小的星形饰品。紬将它从纸盒中取出，转到光线下看清边缘的纹路。",
-    "location": "room table",
-    "action": "紬将它从纸盒中取出，转到光线下看清边缘的纹路",
+    "location": "阳光柔和的室内木质餐桌边",
+    "action": "安坐木桌旁双手托起刚取出的小物件，迎着窗光仔细端详边缘纹路",
     "timeOfDay": "afternoon",
     "lighting": "window light",
-    "camera": "bright slightly high three-quarter tabletop close-up angling star charm into afternoon window light",
+    "camera": "gentle eye-level three-quarter shot across the sunlit wooden tabletop，宽画幅",
     "mood": "好奇",
-    "promptProse": "Captured from a bright slightly high three-quarter close-up above a freshly opened cardboard parcel and crinkled packing paper on a wooden table, Tsumugi sits lifting a small engraved metallic star charm between her fingertips, angling it into the afternoon window light with a curious, gentle smile.",
+    "promptProse": "Seated comfortably at a warm oak table during a calm afternoon, she cradles a small handmade trinket lifted from an open cardboard parcel. Both hands angle the delicate object up toward the crisp rectangle of window daylight so she can trace the subtle pattern along its rim. Folded kraft flaps, stray twine, and wisps of tissue packing paper spread casually across the pale wood grain in front of her. Her calm, curious gaze stays fixed intently on the craft piece while soft diffused light warms her cheek and the plastered room wall behind her. The quiet domestic scene radiates patience, gentle focus, and tactile everyday warmth.",
     "promptTokens": [
-      "sunlit wooden table",
-      "open cardboard parcel",
-      "packing paper",
-      "sitting",
-      "holding metallic star charm",
-      "fingers holding ornament",
-      "tilting charm into light",
-      "looking at ornament",
-      "curious gentle smile",
-      "glinting metal highlights",
-      "afternoon",
-      "bright afternoon window light",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "close-up",
-      "depth of field"
+      "1girl",
+      "solo",
+      "seated at table",
+      "holding small object",
+      "inspecting parcel",
+      "off-camera gaze",
+      "focused expression",
+      "gentle curiosity",
+      "afternoon light",
+      "oak table",
+      "cardboard box",
+      "tissue paper",
+      "brown twine",
+      "window daylight",
+      "plaster wall",
+      "soft shadows",
+      "warm wood grain",
+      "domestic interior",
+      "quiet mood",
+      "calm atmosphere",
+      "three-quarter shot",
+      "shallow depth of field",
+      "tactile details",
+      "natural lighting",
+      "muted warm tones",
+      "unhurried moment",
+      "everyday life",
+      "crisp foreground",
+      "clean composition",
+      "photo background"
     ],
-    "animaCaption": "From a slightly high three-quarter close-up above an open cardboard parcel on a sunlit table, she lifts a metallic star charm between her fingers tilting it into afternoon window light with a curious smile.",
+    "animaCaption": "She sits at a bright oak table in the quiet afternoon, holding a small newly unpacked object up toward the window light. Focused and curious, she studies the fine texture along its edge while an open cardboard box rests beside her elbows. Crumpled tissue paper and coiled brown twine lie scattered naturally across the sunlit tabletop surface. Soft diffused daylight enters from the side, outlining her hands and casting gentle shadows across the clean plaster wall. A calm three-quarter framing brings tactile warmth to an unhurried indoor discovery.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -57,6 +70,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open cardboard parcel box with crumpled tissue paper",
+        "bbox": [
+          0.6,
+          0.54,
+          0.92,
+          0.9
+        ]
+      },
+      {
+        "caption": "coiled brown packing twine on sunlit oak table",
+        "bbox": [
+          0.72,
+          0.14,
+          0.9,
+          0.36
+        ]
+      },
+      {
+        "caption": "sunlit indoor oak tabletop with window glow",
+        "bbox": [
+          0.58,
+          0.02,
+          0.99,
+          0.98
+        ]
+      }
     ]
   }
 }

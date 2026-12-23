@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_sfw_b7_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1627,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kuonji_alice_sfw_b7_05",
     "title": "久远寺有珠 · 潮池里的玻璃魔法",
     "category": "海滨度假",
     "characterId": "kuonji_alice",
     "outfitId": "sfw_beach",
-    "description": "有珠穿着深蓝色泳装与长罩衫，坐在潮池边用玻璃瓶收集发光海藻；她把瓶子举向阳光，海水在黑发旁闪烁，嘴角出现几乎看不见的满意弧度。",
-    "location": "quiet rocky tide pool",
-    "action": "岩池边举起发光海藻玻璃瓶观察，嘴角浮起几乎看不见的满意",
+    "description": "安静幽深的礁石潮池边，她蹲坐着高举一只闪烁微光海藻的玻璃小瓶端详，嘴角浮现几乎察觉不到的满意。",
+    "location": "幽静偏僻的阴凉礁石潮池",
+    "action": "安静地蹲坐在微凉潮湿的礁石边缘，单手轻轻举起装着发光海藻的玻璃小瓶迎向天光，视线专注穿透碧绿微光。",
     "timeOfDay": "日间",
-    "lighting": "clear afternoon beam on blue water",
-    "camera": "medium shot, horizontal framing",
-    "mood": "把海边也变成安静的魔术工房",
+    "lighting": "清冷海天漫射光映亮湿润玄武岩，瓶中海藻散发出梦幻青碧微光。",
+    "camera": "略低斜侧取景，清晰突出发光玻璃瓶与周围暗礁的神秘层次。",
+    "mood": "冷清、奇幻、宛如悄悄藏在海岸尽头的一页童话秘籍。",
     "sceneTags": [
       "swimsuit",
       "deep_blue_swimsuit",
@@ -29,21 +29,40 @@
       "small_smile",
       "afternoon_light"
     ],
-    "promptProse": "Alice raises the seaweed jar toward the afternoon sun beside the tide pool, studying it with a barely visible smile. Light through the blue water and glass flickers beside her dark hair.",
+    "promptProse": "She crouches beside a secluded dark rocky tide pool during a quiet overcast day, lifting a small corked glass vial filled with glowing algae toward the pale sky while examining its shimmering green-blue core with a barely perceptible satisfied smile. Resting beside her on a flat mossy ledge are a dark brass magnifying loupe, a weathered leather notebook, and two damp sea pebbles. coastal clutter enriches the crevice, including glassy ribbons of wet kelp, pale barnacle clusters along basalt cracks, tiny clear ripples radiating inside the basin, and faint sea mist softening the stones. Left, jagged dark cliffs swallow soft shadow, right, calm silver-blue swells brush against wet boulders, and behind, hazy fog blurs the far horizon. Cool diffused coastal light contrasts delicately with the luminous teal vial glow, in a candid low angled perspective.",
     "promptTokens": [
-      "glowing seaweed",
-      "tide pool",
-      "afternoon",
-      "glass jar",
-      "sitting",
-      "holding jar",
-      "smile",
-      "sunlight",
-      "water reflection",
-      "medium shot"
+      "rocky tide pool",
+      "overcast day",
+      "crouching pose",
+      "off-camera gaze",
+      "examining vial",
+      "glowing algae",
+      "glass vial",
+      "cork stopper",
+      "faint smile",
+      "brass loupe",
+      "leather notebook",
+      "wet kelp",
+      "barnacle clusters",
+      "basalt rocks",
+      "basin ripples",
+      "sea mist",
+      "dark cliffs",
+      "silver-blue swells",
+      "foggy horizon",
+      "teal bioluminescence",
+      "cool diffused light",
+      "mystical calm",
+      "quiet fairytale",
+      "candid low angle",
+      "angled framing",
+      "natural clutter",
+      "atmospheric fog",
+      "crisp reflections",
+      "serene solitude"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +72,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "She raises the seaweed jar toward the afternoon sun and studies it beside the tide pool."
+    "animaCaption": "She crouches beside a secluded rocky tide pool on an overcast day, holding up a small glass vial of glowing algae while examining it with a faint satisfied smile. A brass magnifying loupe, leather notebook, and damp pebbles rest nearby. Wet kelp, barnacle clusters, and basin ripples texture the rocks. Dark cliffs frame the left, silver-blue swells lap on the right, and coastal fog blurs the horizon behind her. Cool diffused light meets the glowing teal vial in a candid angled shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "small corked glass vial glowing softly with teal algae",
+        "bbox": [
+          0.34,
+          0.44,
+          0.52,
+          0.56
+        ]
+      },
+      {
+        "caption": "brass magnifying loupe and damp leather notebook on ledge",
+        "bbox": [
+          0.64,
+          0.66,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "jagged dark basalt cliffside softened by drifting sea mist",
+        "bbox": [
+          0.09,
+          0.04,
+          0.6,
+          0.26
+        ]
+      }
+    ]
   }
 }

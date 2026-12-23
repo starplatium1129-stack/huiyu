@@ -1,37 +1,53 @@
 {
   "kind": "blueprint",
   "id": "pc_laevatain_arknights_freezer_final_scoop",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3926,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_laevatain_arknights_freezer_final_scoop",
     "characterId": "laevatain_arknights",
     "outfitId": "cozy_dorm_loungewear",
-    "title": "莱万汀 · 熄灯以后还有冰淇淋",
+    "title": "莱万汀 · 熄灯以后的冰淇淋时光",
     "category": "泰拉日常",
     "description": "休息区灯已经熄了一排，莱万汀坐在冰柜旁，把最后一盒冰淇淋搁在腿上。她用匙尖不紧不慢地刮过纸盒内壁，炭灰连帽衫的宽袖遮住一点指节。没穿鞋，只穿着那双过膝棉袜，鞋架正好空出一个位置。",
     "location": "生活舱的公共休息区",
-    "action": "把冰淇淋盒放在膝上，用匙尖沿盒壁刮下一小块。",
+    "action": "蜷坐在微暗休息区座椅上把纸盒冰淇淋放在膝上，用银色匙尖沿盒壁轻轻刮下最后小块",
     "timeOfDay": "夜间",
     "lighting": "cool spill light from freezer",
-    "camera": "cowboy shot",
+    "camera": "intimate low-angle framing, soft blue freezer glow and night shadows",
     "mood": "闲适",
     "promptTokens": [
-      "sitting",
-      "spoon",
-      "ice cream",
-      "holding spoon",
-      "hoodie",
-      "refrigerator",
-      "indoors",
-      "night",
-      "looking down",
-      "cowboy shot"
+      "communal cabin lounge",
+      "cushioned lounge chair",
+      "curled seated pose",
+      "frosty ice cream pint",
+      "silver spoon",
+      "scooping motion",
+      "downward gaze",
+      "satisfied little smile",
+      "open refrigerator glow",
+      "cyan rim light",
+      "metallic countertop",
+      "water tumbler",
+      "tiled cabin floor",
+      "lights out stillness",
+      "indigo night shadows",
+      "midnight snack",
+      "cozy quiet mood",
+      "cool blue palette",
+      "low angle framing",
+      "intimate space",
+      "soft interior light",
+      "sleek sci fi cabin",
+      "peaceful silence",
+      "frosty texture",
+      "shallow depth",
+      "restful night"
     ],
-    "promptProse": "By the rec-room freezer, she rests a carton of ice cream on her knee and scrapes one more spoonful from the side. Cold light from the open freezer reaches the seat beside her.",
-    "animaCaption": "She tilts the carton toward the freezer light to find the last scoop.",
+    "promptProse": "Curled softly inside a cushioned lounge chair in a quiet communal cabin after lights-out, she rests a frosty paper pint of vanilla ice cream snugly against her knees. One steady hand steadies the rim while her other fingertips guide a slim silver spoon smoothly along the icy carton wall to capture the last delicate scoop. Lowering her eyes calmly toward the chilled treat, she wears a quiet, satisfied little smile in the dark stillness. Soft cyan light spilling from a slightly ajar refrigerator behind her rims sleek metallic countertops, water tumblers, and pale floor tiles. Deep indigo night shadows wrap the tranquil room in serene midnight comfort.",
+    "animaCaption": "She curls softly inside a lounge chair in a dark communal cabin late at night, resting a frosty ice cream pint across her knees. Guiding a slender silver spoon carefully along the inner carton wall, she watches the last small scoop with a quiet, satisfied smile. Faint cool light glowing from an open galley refrigerator behind her highlights clean brushed-metal cabinets and tiled flooring. Dark curved cabin walls and unlit corridor lamps settle peacefully into deep midnight shadows. The low intimate framing feels cozy, calm, and quietly indulgent.",
     "sceneTags": [
       "sitting",
       "spoon",
@@ -51,6 +67,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "frosty paper ice cream pint held with silver spoon",
+        "bbox": [
+          0.48,
+          0.42,
+          0.68,
+          0.58
+        ]
+      },
+      {
+        "caption": "ajar galley refrigerator casting cool cyan light",
+        "bbox": [
+          0.06,
+          0.66,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "cushioned lounge chair inside dim communal cabin",
+        "bbox": [
+          0.36,
+          0.08,
+          0.96,
+          0.64
+        ]
+      }
+    ]
   }
 }

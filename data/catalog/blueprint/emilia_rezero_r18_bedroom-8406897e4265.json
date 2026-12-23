@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_bedroom",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 445,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "emilia_rezero_r18_bedroom",
-    "title": "爱蜜莉雅 · 银发精灵的寝宫",
+    "title": "爱蜜莉雅 · 银夜寝宫的安静守候",
     "category": "成人",
     "characterId": "emilia_rezero",
     "description": "成年爱蜜莉雅坐在帷幔床边，白紫礼裙松开，一手扶住衣襟，另一手轻触腿侧；指边聚起细小冰光，水晶灯与月光照着床帘。",
-    "location": "王城寝宫",
-    "action": "坐在床边，一手扶松开的衣襟，另一手留在腿侧。",
+    "location": "烛火柔亮的王城寝宫床畔",
+    "action": "安静坐在雕花大床边沿，双手交叠轻轻搭在身侧柔软锦被上，目光柔和微垂望向地毯上跳动的暖色烛影。",
     "timeOfDay": "夜晚",
     "lighting": "soft magical crystal lantern and pale moonlight",
-    "camera": "intimate slightly high three-quarter canopy-bed angle looking down through crystal lantern glow and floating ice motes, medium shot",
+    "camera": "serene royal bedroom framing viewed beside the gilded candelabra and pale canopy drapes",
     "mood": "圣洁无瑕与纯真羞赧",
     "sceneTags": [
       "royal_bedroom",
@@ -30,34 +30,36 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Captured from an intimate slightly high three-quarter perspective beside the royal canopy bed at night, adult Emilia sits with her white-and-purple bodice loosened open topless, steadying the fabric with one hand while tracing her inner thigh as luminous ice motes swirl in crystal lantern glow.",
+    "promptProse": "She sits gently along the edge of an ornate carved canopy bed inside a hushed royal castle bedchamber after nightfall. One hand rests softly against the smooth silver-embroidered quilt beside her while the other settles calmly near her hip. Her tender eyes tilt softly downward off-camera toward warm flickering candle shadows dancing over woven pale rugs. Tall frosted lancet windows frame cool amethyst moonlight behind cascading canopy drapery, blending warmly with golden light from a gilded bedside candelabra. Soft lavender twilight, warm beeswax amber, and delicate lace shadows foster peaceful, intimate royal elegance.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "white dress",
-      "purple trim",
-      "open clothes",
-      "topless",
-      "sitting",
-      "on bed",
-      "knee up",
-      "blush",
-      "ice magic",
+      "royal bedchamber",
       "canopy bed",
-      "moonlight",
-      "hand on bodice",
-      "hand on thigh",
-      "ice motes",
-      "crystal lantern",
-      "from above",
-      "slightly high angle",
+      "bed edge",
+      "seated pose",
+      "gentle hands",
+      "quilt texture",
+      "lowered gaze",
+      "calm expression",
+      "candelabra",
+      "amber candlelight",
+      "lancet window",
+      "amethyst moonlight",
+      "woven rug",
+      "crystal vase",
+      "ornate moldings",
+      "lavender twilight",
+      "intimate elegance",
+      "soft shadows",
+      "quiet night",
+      "warm highlights",
+      "serene mood",
       "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "shallow depth",
+      "regal sanctuary",
+      "fantasy castle"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -66,6 +68,41 @@
     "adultArtistHint": "@anmi",
     "outfitId": "white_dress",
     "sampleRating": "R15",
-    "animaCaption": "Captured from an intimate slightly high three-quarter angle inside the moonlit canopy bed, topless adult Emilia sits with one knee drawn up holding her loosened purple-trimmed white bodice in one hand while tracing her inner thigh amidst shimmering ice motes and crystal lantern light."
+    "animaCaption": "She sits serenely along the edge of a carved royal bed framed by soft pale canopy drapes. Both hands rest gently on the smooth quilt beside her as her calm gaze lowers peacefully toward the rug. Flickering amber glow from a tall bedside candelabra balances cool amethyst moonlight spilling through tall castle windows. Ornate moldings, crystal vases, and pale velvet seating soften gently into the quiet nocturnal background. Gentle lavender blues and warm candlelight shape intimate regal calm.",
+    "mossCharacterBox": [
+      0.22,
+      0.32,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "candelabra",
+        "bbox": [
+          0.22,
+          0.12,
+          0.6,
+          0.26
+        ]
+      },
+      {
+        "caption": "canopy drapes",
+        "bbox": [
+          0.08,
+          0.04,
+          0.86,
+          0.24
+        ]
+      },
+      {
+        "caption": "lancet window",
+        "bbox": [
+          0.1,
+          0.7,
+          0.58,
+          0.94
+        ]
+      }
+    ]
   }
 }

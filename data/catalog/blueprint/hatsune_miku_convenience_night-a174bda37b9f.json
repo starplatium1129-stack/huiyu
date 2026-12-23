@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_convenience_night",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 323,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "hatsune_miku_convenience_night",
-    "title": "初音未来 · 深夜便利店",
+    "title": "初音未来 · 深夜便利店的冰柜前",
     "category": "现代日常",
     "characterId": "hatsune_miku",
-    "description": "深夜空旷的街角便利店冰柜前，初音未来正咬着手指纠结地挑选着薄荷巧克力冰淇淋还是哈密瓜冰棒。她转过身眨巴着大眼睛可怜巴巴地看着你——「Master，真的不能两盒一起买吗？熬夜调音需要补充大量的糖分嘛，拜托拜托！」",
-    "location": "深夜便利店内冰柜前",
-    "action": "在冰柜前看薄荷巧克力冰淇淋与哈密瓜冰棒，一手指在下唇旁思考，回头求建议",
+    "description": "深夜微凉的便利店内，她轻轻蹲在明亮的卧式冰柜旁，一手托着下巴仔细挑选薄荷味与哈密瓜味冰品。",
+    "location": "深夜明亮整洁的街角便利店冷柜区",
+    "action": "屈膝蹲在发光的冰柜玻璃门前，一手指尖轻抵唇边露出思索神情，目光专注地比较冰柜里的冷饮包装。",
     "timeOfDay": "深夜",
-    "lighting": "冷白灯光",
-    "camera": "medium shot",
-    "mood": "元气俏皮",
+    "lighting": "冰柜内部冷白灯管照亮她的侧脸与地面，与店内略暖的荧光顶灯形成清爽的冷暖对比。",
+    "camera": "斜侧微低机位抓拍，透过玻璃反光与货架通道带出深夜街角的宁静感。",
+    "mood": "轻松、可爱、犹豫、深夜治愈",
     "sceneTags": [
       "convenience_store_interior",
       "freezer",
@@ -30,29 +30,80 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Holding the freezer handle in one hand and resting a finger of the other near her lower lip, Miku looks back toward the viewer for advice; cold white shop light shines across the two ice-cream choices.",
+    "promptProse": "She crouches beside a glowing horizontal freezer chest inside a quiet late-night convenience store, resting one fingertip thoughtfully near her chin while examining the frosted rows of chilled treats below. Translucent ice cream tubs, mint and melon popsicle wrappers, and a small plastic shopping basket sit in the foreground. Everyday store clutter includes bright promotional stickers, a frost-fogged glass edge, and a stray price label peeking from the metal rail. To the left neatly stocked snack shelves march down the aisle, to the right tall glass storefronts reveal dark empty streets, and the checkout counter glows softly in the background. Cool white freezer illumination meets warm overhead fluorescent light as faint vapor drifts when the lid eases open, shot from a candid angled crouch.",
     "promptTokens": [
-      "finger to mouth",
-      "freezer",
-      "ice cream",
-      "convenience store",
-      "night",
-      "medium shot",
-      "hand on freezer handle",
-      "looking back",
-      "thinking",
-      "cool lighting"
+      "crouching by freezer",
+      "finger near chin",
+      "off-camera gaze",
+      "looking at ice cream",
+      "late-night convenience store",
+      "glowing freezer chest",
+      "frosted glass door",
+      "ice cream tubs",
+      "mint popsicle",
+      "melon popsicle",
+      "plastic shopping basket",
+      "promotional stickers",
+      "price labels",
+      "snack shelves",
+      "store aisle",
+      "tall glass storefront",
+      "dark night street",
+      "checkout counter",
+      "cool white freezer glow",
+      "warm fluorescent lights",
+      "faint cold vapor",
+      "playful hesitation",
+      "candid low angle",
+      "natural framing",
+      "cozy night errand",
+      "photo background"
     ],
     "negativeTokens": [
       "brand name"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_street_hoodie",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand holds the freezer handle; the other finger rests near her lower lip."
+    "animaCaption": "She crouches by a glowing freezer chest in a late-night convenience store, fingertip resting near her chin as she inspects chilled treats. Ice cream tubs, melon popsicles, and a plastic basket fill the foreground. Promo stickers, frosted glass, and a crooked price label add real detail. Snack shelves line the left aisle, dark streets show through right glass walls, and the counter glows behind. Cool freezer light clashes with warm ceiling lamps in a candid angled view.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing horizontal freezer chest filled with popsicles and ice cream",
+        "bbox": [
+          0.48,
+          0.08,
+          0.94,
+          0.56
+        ]
+      },
+      {
+        "caption": "tall glass storefront showing dark street outside on the right",
+        "bbox": [
+          0.08,
+          0.72,
+          0.66,
+          0.96
+        ]
+      },
+      {
+        "caption": "stocked snack shelves receding along the left aisle",
+        "bbox": [
+          0.1,
+          0.04,
+          0.52,
+          0.3
+        ]
+      }
+    ]
   }
 }

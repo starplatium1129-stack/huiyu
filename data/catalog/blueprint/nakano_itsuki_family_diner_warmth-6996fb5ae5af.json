@@ -1,43 +1,94 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_family_diner_warmth",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1974,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "nakano_itsuki_family_diner_warmth",
-    "title": "中野五月 · 上杉家餐桌的温馨晚餐",
+    "title": "中野五月 · 黄昏餐桌的温馨家常晚餐",
     "outfitId": "asahi_high_school_uniform",
     "category": "核心剧情",
-    "description": "温馨平实的日式矮桌旁，五月端着满满一碗冒着热气的白米饭，手握竹筷满足地夹起刚出锅的家常菜，融入家庭般的融洽笑意温暖动人。",
-    "recommendedSize": "832x1216",
-    "location": "homely cozy kitchen table",
-    "action": "温馨平实的日式矮桌旁，五月端着满满一碗冒着热气的白米饭，手握竹筷满足地夹起刚出锅的家常菜",
+    "description": "黄昏暖灯亮起的温馨小餐桌旁，她安稳跪坐在矮桌垫上，双手捧着冒热气的白米饭碗，目光欢喜地落在桌中央的家常菜上。",
+    "recommendedSize": "1536x960",
+    "location": "充满烟火气与暖黄灯光的温馨家庭矮桌",
+    "action": "安稳跪坐在矮桌软垫旁，一手托稳温热米饭碗，一手握着竹筷夹向刚出锅的配菜。",
     "timeOfDay": "dusk",
-    "lighting": "warm amber household pendant light",
-    "camera": "medium_shot",
-    "mood": "温馨感动",
-    "promptProse": "Sitting at a cozy, humble home dining table, Nakano Itsuki holds a ceramic rice bowl and chopsticks with a heartwarmingly content smile. The warm amber pendant light reflects off her star hairpins as steam rises from home-cooked dishes.",
+    "lighting": "餐桌正上方暖白吊灯照亮热气腾腾的饭菜与碗筷，四周墙角沉在柔和暮色中",
+    "camera": "餐桌斜前方低机位取景，把冒热气的砂锅与小碟放在前景焦点，营造家的温度",
+    "mood": "温暖、踏实、充满烟火气的幸福晚餐",
+    "promptProse": "Seated snugly along a low cushioned wooden dining table during dusk, she directs her joyful off-camera gaze downward toward steaming home-cooked dishes while cradling a ceramic bowl filled with fluffy white rice and lifting bamboo chopsticks thoughtfully toward a shared plate. Arranged neatly across the worn tabletop sit a simmering clay stew pot, three small porcelain side dishes, and a pair of glass barley tea tumblers. Folded paper napkins, a stray soy sauce bottle cap, and tiny wisps of rising steam add hearty family realism. Warm paneled sliding doors mark the left wall, a neat kitchen counter glowing softly appears on the right, and a cozy hanging lamp casts golden circles across the quiet background. Bright dining lamp warmth balances cool dusk shadows peeking through a high window as steam curls gently upward in a low diagonal candid shot.",
     "promptTokens": [
-      "dining room",
-      "dining table",
-      "bowl of rice",
-      "chopsticks",
-      "steaming food",
-      "eating",
-      "sweet smile",
-      "blush",
-      "puffy cheeks",
-      "ceiling light",
-      "warm lighting",
-      "medium shot"
+      "seated",
+      "low dining table",
+      "home kitchen",
+      "photo background",
+      "looking down",
+      "off-camera gaze",
+      "rice bowl",
+      "bamboo chopsticks",
+      "clay stew pot",
+      "side dishes",
+      "tea tumblers",
+      "paper napkins",
+      "soy sauce bottle",
+      "rising steam",
+      "sliding doors",
+      "kitchen counter",
+      "hanging lamp",
+      "warm golden light",
+      "dusk shadows",
+      "cozy atmosphere",
+      "happy mood",
+      "comfort food",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic warmth",
+      "homely"
     ],
     "negativeTokens": [],
-    "animaCaption": "Holding a warm bowl of rice at the dinner table, she smiles fondly in the homey lamplight.",
+    "animaCaption": "Seated snugly beside a low cozy dining table at dusk, she looks happily down toward steaming home-cooked dishes while cradling a rice bowl and holding bamboo chopsticks. A clay stew pot, small porcelain side plates, and glass tea tumblers crowd the warm surface. Paper napkins, a sauce bottle, and rising steam add lived-in family charm. Sliding doors line the left, a glowing kitchen counter stands right, and a warm hanging lamp glows behind. Golden dining light meets cool dusk shadows as steam drifts in a low diagonal candid frame.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_itsuki"
+    "characterId": "nakano_itsuki",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a steaming clay stew pot and porcelain side dishes",
+        "bbox": [
+          0.58,
+          0.14,
+          0.9,
+          0.56
+        ]
+      },
+      {
+        "caption": "a glowing kitchen counter lined with jars and utensils",
+        "bbox": [
+          0.16,
+          0.68,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "a warm low-hanging dining pendant lamp overhead",
+        "bbox": [
+          0.02,
+          0.34,
+          0.24,
+          0.66
+        ]
+      }
+    ]
   }
 }

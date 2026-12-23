@@ -1,48 +1,96 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_intimate_bed_sensual_embrace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2117,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "sunohara_shun_intimate_bed_sensual_embrace",
     "characterId": "sunohara_shun",
     "outfitId": "silk_lingerie_nightdress",
-    "title": "春原瞬 · 床榻温存的极致欢愉依赖",
+    "title": "春原瞬 · 暖灯主卧软榻上的安然小憩",
     "category": "深层欢愉",
-    "description": "华丽雅致的深绯色丝绸大床上，暖玉般的床头灯洒下催情光晕。瞬身着半透的深绯真丝蕾丝吊带睡裙，如瀑黑发凌乱铺散在枕上。她侧卧依偎在老师怀抱中，丰满迷人的成熟玉体曲线毕露，绿色眼眸满溢着甘愿交托一生的极致柔顺与娇羞情潮。",
-    "recommendedSize": "832x1216",
-    "location": "luxury silk bed master bedroom",
-    "action": "她侧卧依偎在老师怀抱中，丰满迷人的成熟玉体曲线毕露",
+    "description": "静谧奢华的主卧夜晚，她侧倚在蓬松羽绒靠枕之间，目光温柔垂落于被暖灯映亮的窗台白玫瑰。",
+    "recommendedSize": "1536x960",
+    "location": "暖灯笼罩的静谧奢华主卧软榻",
+    "action": "安静地侧倚在宽大软榻的蓬松靠枕上，手指轻搭床边折痕，视线悠然望向窗台玻璃瓶里的白花",
     "timeOfDay": "night",
-    "lighting": "deep romantic golden bedside lamp casting seductive amber glow",
-    "camera": "medium_shot",
-    "mood": "柔媚与神圣",
-    "promptProse": "Reclining on a lavish silk bed in sheer burgundy lace lingerie, Sunohara Shun hugs close with melting green eyes, her voluptuous silhouette bathed in warm romantic amber light.",
+    "lighting": "床头柔和琥珀壁灯漫洒在浅色丝缎寝具上，远窗透入沉静深蓝夜色",
+    "camera": "斜侧低视角广角构图，突出典雅安详的呼吸感",
+    "mood": "温柔依恋、宁静华美",
+    "promptProse": "She reclines serenely on her side against plush ivory pillows across a spacious canopy bed, resting one hand gently over the smooth sheet while gazing off-camera toward a vase of white roses on the window ledge. A tufted cream headboard, a fluted glass carafe beside a water tumbler, and a soft woven throw define the foreground. Subtle everyday details include a closed book marked with a tassel, a brass alarm clock ticking softly, and a faint ring left by a teacup on the marble nightstand. To the left hang heavy floor-to-ceiling sheer drapes catching city bokeh, to the right stands a dark walnut armoire, and behind her fades the shadowed vaulted ceiling. Warm golden wall sconces clash softly with deep midnight blue glass outside as sheer curtain edges sway lightly, framed from a candid low wide side angle.",
     "promptTokens": [
-      "nightgown",
-      "silk nightgown",
-      "bare shoulders",
-      "collarbone",
-      "on bed",
-      "lying on bed",
-      "blush",
-      "heavy blush",
-      "sensual",
-      "night",
-      "medium shot",
-      "bedside lamp",
-      "warm lighting",
-      "glowing",
-      "soft lighting"
+      "reclining on bed",
+      "resting against pillows",
+      "off-camera gaze",
+      "looking at roses",
+      "luxury master bedroom",
+      "canopy bed",
+      "tufted headboard",
+      "white roses vase",
+      "fluted glass carafe",
+      "marble nightstand",
+      "brass alarm clock",
+      "tassel bookmark",
+      "woven throw",
+      "sheer floor drapes",
+      "city bokeh lights",
+      "walnut armoire",
+      "vaulted ceiling",
+      "golden wall sconces",
+      "midnight blue contrast",
+      "gentle curtain motion",
+      "serene atmosphere",
+      "tender mood",
+      "elegant interior",
+      "low side angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shun reclining on a silk bed in sheer burgundy lingerie with devoted affection.",
+    "animaCaption": "She reclines on her side against plush ivory pillows on a wide canopy bed, gazing off-camera toward white roses on the window ledge. A tufted headboard, fluted glass carafe, and woven throw anchor the foreground. A closed book with a tassel, brass alarm clock, and faint cup ring dot the marble nightstand. Sheer drapes with city bokeh hang left, a walnut armoire stands right, and a vaulted ceiling fades behind. Warm golden sconces contrast with midnight blue outside as drapes sway, shot from a low wide angle.",
     "isNsfw": false,
     "rating": "R15",
     "sampleRating": "R15",
     "mature": false,
-    "adult": true
+    "adult": true,
+    "mossCharacterBox": [
+      0.22,
+      0.26,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "white roses in vase by sheer drapes",
+        "bbox": [
+          0.16,
+          0.03,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "marble nightstand with glass carafe and clock",
+        "bbox": [
+          0.58,
+          0.68,
+          0.9,
+          0.95
+        ]
+      },
+      {
+        "caption": "tufted cream bed headboard",
+        "bbox": [
+          0.12,
+          0.42,
+          0.46,
+          0.9
+        ]
+      }
+    ]
   }
 }

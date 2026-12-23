@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "taihou_sakura_flame_kimono_devotion",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1075,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "taihou_sakura_flame_kimono_devotion",
-    "title": "大凤 · 重樱绯焰华服的深情相迎",
+    "title": "大凤 · 重樱朱红回廊的折扇浅笑",
     "category": "重樱盛景",
     "characterId": "taihou_azur",
     "outfitId": "sakura_kimono",
@@ -15,11 +15,11 @@
       "iconic"
     ],
     "description": "古雅奢华的重樱朱雀神殿廊下，漫天绯红落樱如雨纷飞。大凤身披重樱红黑刺金的大振袖金鱼华服，深V领口毫无保留地露出白皙硕大、呼之欲出的宏伟胸脯。她拖着长达数米的漆黑双马尾，手执赤金折扇掩口轻笑，炽热如火的赤红美眸满溢着令人窒息的深沉独占欲——「指挥官大人……无论您去往何方，大凤都会如影随形……永远、永远地注视着您哦。」",
-    "location": "重樱朱红回廊与繁盛樱花庭院",
-    "action": "折扇掩唇侧身浅笑，宽大金鱼大袖随风舞动，深邃双眸满是痴情与占有欲",
+    "location": "朱红木质回廊与盛开樱花交织的古典庭院边缘",
+    "action": "优雅斜坐在朱红回廊的木质廊沿，手中轻摇半开的纸质折扇掩住唇畔浅笑，眼波流转望向庭院中纷飞的樱花花瓣",
     "timeOfDay": "午后",
     "lighting": "朱红回廊与穿透粉白樱花冠层的浓艳夕阳光斑",
-    "camera": "full body, dynamic 3/4 perspective, flowing sleeves",
+    "camera": "layered architectural framing down the vermilion timber veranda through drifting sakura blossoms into the sunlit courtyard",
     "mood": "美艳深情",
     "sceneTags": [
       "shrine",
@@ -31,23 +31,74 @@
       "cherry_blossoms",
       "obsessive_smile"
     ],
-    "promptProse": "Stepping forward along an imperial vermilion temple veranda showered in cherry blossom petals, Taihou greets her commander in an opulent flowing red and obsidian kimono dress. Sunlight illuminates her magnificent cleavage, floor-sweeping dark twintails, and burning devoted amber-red eyes.",
+    "promptProse": "She sits poised along the polished timber ledge of a vermilion wooden veranda overlooking a blooming cherry blossom courtyard in the afternoon. One hand raises a painted folding fan lightly near her lower face, hiding half of her warm, devoted smile while her opposite hand rests on the lacquered floor. Her deep gaze follows pale pink petals swirling gently across the sunlit stone garden rather than turning forward. Bold vermilion columns, dark curved roof eaves, hanging bronze lanterns, and lush sakura branches frame the classical sanctuary with rich depth. Golden afternoon sunlight filters through heavy canopies of petals, casting warm dappled patterns across the glossy wood.",
     "promptTokens": [
-      "shinto temple",
-      "vermilion veranda",
+      "1girl",
+      "solo",
+      "seated on veranda",
+      "holding folding fan",
+      "fan over mouth",
+      "gentle smile",
+      "looking away",
+      "side view",
+      "afternoon",
+      "vermilion corridor",
+      "traditional courtyard",
+      "polished wood floor",
       "cherry blossoms",
-      "kimono",
-      "cleavage",
-      "deep cleavage",
-      "twintails",
-      "folding fan",
-      "detailed background",
-      "cinematic lighting",
-      "volumetric lighting",
-      "depth of field"
+      "falling petals",
+      "sakura branches",
+      "crimson pillars",
+      "curved roof eaves",
+      "bronze lantern",
+      "stone garden",
+      "dappled sunlight",
+      "golden afternoon",
+      "warm shadows",
+      "rich crimson palette",
+      "pink petals",
+      "layered composition",
+      "depth of field",
+      "serene mood",
+      "elegant atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "Stepping forward along an imperial vermilion temple veranda showered in cherry blossom petals, Taihou greets her commander in an opulent flowing red and obsidian kimono dress. Sunlight illuminates her magnificent cleavage, floor-sweeping dark twintails, and burning devoted amber-red eyes."
+    "recommendedSize": "1536x960",
+    "animaCaption": "Seated gracefully on a vermilion timber veranda during a sunny afternoon, she lifts a painted folding fan delicately near her smiling lips. Her other hand steadies lightly on the polished floor planks as she gazes sideways at drifting cherry blossoms in the courtyard. Rich crimson pillars, curved wooden eaves, and overhanging sakura boughs layer depth down the traditional corridor. Warm golden sunlight filters through the pink canopy, scattering soft floral shadows across the lacquered walkway. Floating petals brighten the still afternoon air and frame her poised, serene silhouette.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "painted folding fan held near lips",
+        "bbox": [
+          0.34,
+          0.38,
+          0.48,
+          0.56
+        ]
+      },
+      {
+        "caption": "vermilion wooden veranda edge and pillars",
+        "bbox": [
+          0.02,
+          0.04,
+          0.96,
+          0.36
+        ]
+      },
+      {
+        "caption": "blooming sakura branches and courtyard stones",
+        "bbox": [
+          0.04,
+          0.64,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

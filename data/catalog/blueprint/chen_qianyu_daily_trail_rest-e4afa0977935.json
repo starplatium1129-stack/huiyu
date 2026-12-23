@@ -1,37 +1,55 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_trail_rest",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2002,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "chen_qianyu_daily_trail_rest",
-    "title": "陈千语 · 路标旁歇一小会儿",
+    "title": "陈千语 · 山道石墙旁的歇脚时刻",
     "description": "休息日的山路没有任务。千语坐在低矮石墙上系紧鞋带，背包靠在一边，尾巴自然垂在不挡路的位置。",
     "promptTokens": [
-      "safe",
       "1girl",
       "solo",
-      "sitting",
+      "seated on wall",
+      "resting outdoors",
+      "adjusting pack",
+      "metal canteen",
+      "off-camera gaze",
+      "calm expression",
+      "morning hike",
+      "mountain trail",
       "stone wall",
-      "tying shoelaces",
-      "hiking",
-      "backpack",
-      "mountain path",
-      "dragon tail",
+      "wooden signpost",
+      "cedar branches",
       "dappled sunlight",
-      "relaxed"
+      "pine needles",
+      "gravel path",
+      "lush foliage",
+      "fresh air",
+      "natural contrast",
+      "daypack",
+      "three-quarter shot",
+      "shallow depth of field",
+      "outdoor scene",
+      "crisp daylight",
+      "earthy palette",
+      "peaceful pause",
+      "trail textures",
+      "clear sky glimpse",
+      "balanced framing",
+      "photo background"
     ],
-    "promptProse": "On a rest-day hike, Chen Qianyu wears a slate windbreaker and charcoal hiking trousers. She sits on a low stone wall to tighten a boot lace, her backpack beside her and her dragon tail resting clear of the path. Patches of morning sunlight fall through the trees.",
-    "animaCaption": "Both hands work on the lace of one boot; her other boot remains on the ground.",
-    "camera": "cowboy shot",
-    "recommendedSize": "832x1216",
+    "promptProse": "Taking a quick morning breather along a mountain trail near the hillside outpost, she sits comfortably perched on a low weathered stone retaining wall. Both hands rest near a metal canteen and canvas daypack set beside her, adjusting the strap latch with easy practicality. Her chin lifts toward a painted wooden trail signpost rising beneath overhanging cedar branches farther up the sunlit path. Dappled forest sunlight flickers cleanly across scattered pine needles, dry gravel steps, and bright green hillside foliage. Fresh crisp air and balanced natural contrast evoke an unhurried pause mid-hike.",
+    "animaCaption": "She sits on a low weathered stone wall lining a quiet mountain hiking trail on a bright morning. Beside her rest a dented metal canteen and compact trail pack as she adjusts the fastener comfortably between pauses. Looking off-camera up the shaded path, her gaze follows a weathered wooden trail signpost framed by lush pine branches. Dappled sunlight dances across loose gravel steps, forest moss, and crisp morning leaves. A grounded three-quarter composition highlights outdoor clarity and relaxed momentum.",
+    "camera": "crisp eye-level three-quarter shot along the sunlit mountain trail wall",
+    "recommendedSize": "1536x960",
     "lighting": "dappled morning sunlight",
-    "location": "基地近郊的山间步道",
+    "location": "基地近郊阳光通透的山间石阶步道",
     "characterId": "chen_qianyu",
     "outfitId": "trail_windbreaker",
-    "action": "坐在石墙上系紧登山鞋带",
+    "action": "坐在矮石墙边微微前倾整理随身水壶与小包，抬头望向林荫尽头的路标",
     "timeOfDay": "上午",
     "mood": "没有任务的轻松",
     "category": "日常相处",
@@ -52,6 +70,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "low weathered stone retaining wall along mountain trail",
+        "bbox": [
+          0.58,
+          0.02,
+          0.99,
+          0.96
+        ]
+      },
+      {
+        "caption": "metal canteen and compact canvas daypack",
+        "bbox": [
+          0.54,
+          0.62,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "wooden trail signpost framed by sunlit cedar branches",
+        "bbox": [
+          0.06,
+          0.7,
+          0.56,
+          0.96
+        ]
+      }
     ]
   }
 }

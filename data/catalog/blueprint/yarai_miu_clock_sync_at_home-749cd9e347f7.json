@@ -1,40 +1,57 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_clock_sync_at_home",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3938,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
   "data": {
     "id": "yarai_miu_clock_sync_at_home",
     "characterId": "yarai_miu",
     "outfitId": "green_loungewear",
-    "title": "矢来美羽 · 停在七点十二分的钟",
+    "title": "矢来美羽 · 停在七点十二分的木摆钟",
     "category": "居家日常",
-    "description": "昨晚停电，客厅的摆钟还停在七点十二分。美羽回家换上浅绿色居家服，在靠窗的桌边坐下。她一手托着钟底，一手转动调时柄，看分针赶上窗外的暮色。",
-    "location": "家中客厅窗边",
-    "action": "托住摆钟，转动钟背的调时柄",
+    "description": "傍晚暖阳余晖弥漫的客厅窗边，她静坐木凳托住沉甸甸的复古木壳摆钟，细心转动钟背的黄铜调时柄校准指针。",
+    "location": "傍晚落日余晖洒满窗棂的温馨居家客厅",
+    "action": "坐于客厅窗边木凳上微俯身托住复古木摆钟，一手稳扶钟壳一手转动钟背黄铜调时柄",
     "timeOfDay": "傍晚",
-    "lighting": "窗边斜照",
-    "camera": "calm slightly high three-quarter living-room table angle keeping wooden clock dial and turning fingers prominent, medium shot",
-    "mood": "专注",
+    "lighting": "低垂夕阳金橙色光束穿透玻璃窗，映亮黄铜齿轮与老旧木纹",
+    "camera": "斜侧角近景抓拍，前景玻璃花瓶与折扇边缘柔化虚化，宽画幅",
+    "mood": "怀旧细腻、静谧专注",
     "promptTokens": [
-      "solo",
-      "living room table",
-      "sitting",
-      "holding wooden clock",
-      "turning back knob",
-      "looking down",
-      "focused calm expression",
-      "evening window light",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "cozy evening living room",
+      "photo background",
+      "sitting on wooden stool",
+      "off-camera gaze",
+      "winding vintage clock",
+      "walnut pendulum clock",
+      "brass winding key",
+      "lubricating oil tin",
+      "small screwdriver set",
+      "porcelain tray brass screws",
+      "cooled teacup",
+      "pocket notebook",
+      "dusty folded rag",
+      "sheer sunlit curtains",
+      "woven floor matting",
+      "framed wall photographs",
+      "shadowed wooden bookshelf",
+      "amber sunset beams",
+      "lengthening violet shadows",
+      "floating dust motes",
+      "nostalgic careful mood",
+      "quiet evening sanctuary",
+      "candid angled framing",
+      "shallow depth of field",
+      "rich vintage wood texture",
+      "tactile brass sheen",
+      "warm home atmosphere",
+      "cinematic evening light",
+      "indoors",
+      "evening"
     ],
-    "promptProse": "Seen from a calm slightly elevated three-quarter perspective over her living-room table in late window light, Miu rests a wooden clock on one palm while carefully turning its rear setting knob with her other hand.",
-    "animaCaption": "Seen from a calm slightly elevated three-quarter angle over the living-room table, she cradles the wooden clock in one palm while turning the back setting knob in late window light.",
+    "promptProse": "Sitting attentively on a sturdy wooden stool beside the sunlit living room window, she cradles a heavy vintage pendulum clock against her knees and turns its brass rear winding key calmly with focused eyes. The polished walnut clock face rests tilted toward the warm glow while a small tin of lubricating oil and a neat screwdriver set lie ready on the low side table. Nearby evening clutter includes a tiny porcelain tray of stray brass screws, a folded dusty rag, and a cooled teacup beside a small notebook. To the left, amber sunset streams smoothly across sheer pale curtains onto woven floor matting, while cozy framed photographs and quiet bookshelves fade into warm shade on the right background. Rich golden sunset contrasts deeply with lengthening violet shadows in a candid angled shot.",
+    "animaCaption": "She sits steadily on a wooden stool beside the evening window, cradling a vintage walnut pendulum clock while carefully turning the brass key behind its case. A small oil tin and neat screwdriver set rest beside a porcelain tray of screws on the nearby side table. A dusty rag, cooled teacup, and pocket notebook add quiet lived-in detail. Amber sunset streams across sheer curtains on the left while framed photographs and bookshelves darken gently along the right wall. Warm evening sunlight contrasts smoothly with deep indoor shadows in a candid angled frame.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -45,7 +62,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "living_room",
       "wooden_clock",
@@ -57,6 +74,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "looking_down"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage walnut pendulum clock held tilted with gleaming brass details",
+        "bbox": [
+          0.46,
+          0.42,
+          0.78,
+          0.68
+        ]
+      },
+      {
+        "caption": "low side table holding small oil tin, screwdriver set, and teacup",
+        "bbox": [
+          0.58,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "sheer curtains glowing bright amber from low evening sunset rays",
+        "bbox": [
+          0.06,
+          0.03,
+          0.68,
+          0.26
+        ]
+      }
     ]
   }
 }

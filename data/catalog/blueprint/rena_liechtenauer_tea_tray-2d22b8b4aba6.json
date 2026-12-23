@@ -1,42 +1,96 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_tea_tray",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2424,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rena_liechtenauer_tea_tray",
     "characterId": "rena_liechtenauer",
     "outfitId": "inn_apron",
-    "title": "蕾娜·莉希特娜瓦 · 送茶去客房",
+    "title": "蕾娜·莉希特娜瓦 · 走廊长椅的稳妥茶盘",
     "category": "旅馆工作",
     "description": "蕾娜端着茶盘走到客房门前，先稳住轻轻晃动的茶杯。等托盘平了，她才抬手准备敲门。",
-    "location": "inn hallway",
-    "action": "端着茶盘走到客房门前，先稳住轻轻晃动的茶杯，等托盘平了，她才抬手准备敲门",
+    "location": "午后安静整洁的旅馆木质走廊",
+    "action": "安静跪坐在走廊门旁的矮木凳上，双手细心地稳住盛放茶壶与瓷杯的木托盘，目光专注确认茶杯不再晃动，准备起身轻敲房门",
     "timeOfDay": "afternoon",
     "lighting": "soft indoor light",
-    "camera": "cowboy shot",
+    "camera": "warm horizontal corridor framing softened by crisp afternoon transom light",
     "mood": "认真",
-    "promptProse": "Walking along a quiet, tatami-lined inn corridor illuminated by paper shoji lanterns, Lena balances a polished wooden tray holding a steaming porcelain teapot and two delicate cups before a guest room sliding door, her expression attentive and composed.",
+    "promptProse": "Pausing briefly on a low polished wooden stool outside a numbered inn guestroom, she cradles a smooth rectangular serving tray steadily with both hands to calm a slight tremor. Her focused gaze lowers gently onto the delicate porcelain teacup settling smoothly on its saucer as thin wisps of steam curl peacefully upward from the spout of the ceramic teapot. Warm mid-afternoon sunlight slants cleanly through high corridor transom windows, laying crisp rectangular patches across wainscoted timber walls and woven runner carpet. A brass room placard, small framed botanical print, and quiet closed oak doorway frame the impeccably tidy hallway. Measured domestic warmth and quiet attentiveness lend the gentle afternoon errand an understated, comforting grace.",
     "promptTokens": [
-      "walking",
-      "traditional inn hallway",
-      "holding wooden tea tray",
-      "steaming porcelain teapot",
-      "delicate ceramic cups",
-      "sliding shoji door",
-      "tatami and cedar floor",
-      "paper lantern lighting",
-      "attentive expression",
-      "cowboy shot"
+      "solo",
+      "1girl",
+      "seated",
+      "low stool",
+      "holding tray",
+      "wooden tray",
+      "looking down",
+      "focused",
+      "gentle poise",
+      "careful",
+      "inn hallway",
+      "wooden corridor",
+      "oak door",
+      "brass plaque",
+      "runner carpet",
+      "porcelain teacup",
+      "teapot",
+      "saucer",
+      "rising steam",
+      "framed print",
+      "afternoon light",
+      "transom window",
+      "warm wood",
+      "crisp shadows",
+      "tidy interior",
+      "quiet mood",
+      "hospitable vibe",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Pausing before a guest room sliding door along the tatami inn corridor, she steadies a polished wooden tray carrying a steaming teapot and two porcelain cups. Soft shoji lantern light warms her attentive, poised expression.",
+    "animaCaption": "She pauses calmly on a low wooden stool along a tidy sunlit inn corridor, balancing a wooden tea tray carefully in both hands. Her attentive eyes remain softly fixed on a steaming porcelain teacup until the delicate liquid settles completely flat. Warm afternoon rays slice neatly through high transom glass onto patterned runner carpeting and clean oak paneling. A numbered brass door plaque and small framed botanical sketch decorate the peaceful traditional hallway. Gentle golden highlights create a quiet, reassuring sense of hospitable everyday care.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a rectangular wooden serving tray holding a teapot and steaming porcelain cup",
+        "bbox": [
+          0.46,
+          0.34,
+          0.72,
+          0.64
+        ]
+      },
+      {
+        "caption": "a tidy closed oak guestroom door marked by a small brass placard",
+        "bbox": [
+          0.06,
+          0.64,
+          0.84,
+          0.98
+        ]
+      },
+      {
+        "caption": "sunlit wainscoted timber walls stretching down the woven corridor runner",
+        "bbox": [
+          0.08,
+          0.04,
+          0.78,
+          0.32
+        ]
+      }
+    ]
   }
 }

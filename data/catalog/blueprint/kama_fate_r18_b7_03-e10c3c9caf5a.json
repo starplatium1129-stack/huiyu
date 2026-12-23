@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_r18_b7_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 315,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kama_fate_r18_b7_03",
-    "title": "迦摩 · 大奥金饰薄纱缠绕腰肢的受力事故",
+    "title": "迦摩 · 大奥金屏风畔的幽烛",
     "category": "更衣事故",
     "characterId": "kama_fate",
-    "description": "换装日常私密神装时，繁复的金链和薄纱缠死在纤细腰肢与颈饰腰带上。迦摩双手撑在金漆屏风前，身体前倾塌腰，过细的金链把纤腰勒出道道红痕，胸前薄纱滑脱露出一对白嫩可人的乳房。她咬着下唇回头羞怒交加——「笨蛋Master！再不帮我弄开……我真的要用三昧真火把你烧成灰了哦！」",
-    "location": "大奥回廊内室·更衣时",
-    "action": "撑屏风塌腰回眸金链缠腰勒肉溢乳，薄纱滑脱露胸，红眸羞急咬唇娇嗔",
+    "description": "华丽古雅的大奥内室里，她斜倚彩绘金屏风边缘，侧首望向庭院廊外的夜色与纸灯笼暖光，气息微敛。",
+    "location": "铺设榻榻米与彩绘金屏风的和式内室回廊",
+    "action": "单手轻撑彩绘金屏风边框，微俯身子斜眸望向回廊外的纸灯笼与夜樱微影",
     "timeOfDay": "night",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "three-quarter view, medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "室内纸行灯散发的柔金光辉与回廊外冷清月色交错",
+    "camera": "斜侧角构图，透过微启的障子门框形成层次景深",
+    "mood": "华丽幽微、缱绻含蓄",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -29,22 +29,38 @@
       "chain",
       "entangled"
     ],
-    "promptProse": "Bracing both hands against the gilded screen, she twists to look back toward the viewer as the tangled waist chain draws her veil aside; warm light catches the snagged jewelry and her flushed face.",
+    "promptProse": "Leaning gracefully with one palm pressed against the lacquered rim of a gilded folding screen, she glances sideways past the panel toward the softly glowing corridor outside. A low carved tray on the tatami mat holds a tall paper lantern, a tiny ceramic incense burner, and a lacquered bowl catching warm gold glints. Scattered petals, a brass snuff tool, and a folded paper fan rest neatly beside the painted screen base. To the left, shimmering gold-leaf panels depict twisting pine boughs in deep shadow, while the right opens through sliding paper doors to cool moonlit veranda planks. Amber lantern glow meets pale silver moonlight as a thin ribbon of incense curls upward in a candid angled shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "black sheer veil",
-      "gold jewelry",
-      "bare breasts",
-      "leaning forward",
-      "looking over shoulder",
-      "three-quarter view",
-      "folding screen",
-      "palace",
-      "hands on screen",
-      "blush",
-      "warm lighting",
-      "medium shot"
+      "traditional ornate interior",
+      "leaning against folding screen",
+      "off-camera gaze",
+      "glancing toward corridor",
+      "gilded folding screen",
+      "gold-leaf pine painting",
+      "tatami flooring",
+      "tall paper lantern",
+      "ceramic incense burner",
+      "rising incense smoke",
+      "lacquered wooden tray",
+      "lacquered bowl",
+      "folded paper fan",
+      "fallen blossoms",
+      "brass snuff tool",
+      "sliding paper doors",
+      "wooden veranda",
+      "cool silver moonlight",
+      "warm amber lantern glow",
+      "chiaroscuro shadows",
+      "deep atmospheric depth",
+      "candid angled framing",
+      "shallow depth of field",
+      "elegant classical mood",
+      "tranquil night scene",
+      "subtle motion",
+      "refined composition",
+      "warm-cool contrast",
+      "intricate wood trim",
+      "ancient palace chamber"
     ],
     "negativeTokens": [
       "horns",
@@ -52,7 +68,7 @@
       "extra hands",
       "disconnected arm"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -65,7 +81,42 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Standing alone beside the gilded palace screen, Kama places both palms squarely on the wooden screen and looks back over her shoulder with flushed cheeks under warm lantern light.",
-    "compositionIntent": "single"
+    "animaCaption": "She leans one palm lightly against the lacquered frame of a gilded folding screen, gazing sideways toward the dimly lit veranda corridor. On the tatami floor sit a tall paper lantern, a ceramic incense burner, and a small lacquered bowl. Fallen blossoms, a brass snuff tool, and a folded paper fan rest along the painted screen edge. Gold-leaf pine panels fill the left side while sliding paper doors reveal pale moonlit timber on the right background. Warm lantern light contrasts with cool moonlight as slender incense smoke drifts upward in a candid angled composition.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.9,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "gilded folding screen painted with pine boughs on dark lacquered frame",
+        "bbox": [
+          0.06,
+          0.04,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "tall glowing paper lantern and ceramic incense burner on a low tray",
+        "bbox": [
+          0.5,
+          0.68,
+          0.86,
+          0.89
+        ]
+      },
+      {
+        "caption": "folded paper fan and scattered blossoms resting on woven tatami edge",
+        "bbox": [
+          0.76,
+          0.34,
+          0.92,
+          0.6
+        ]
+      }
+    ]
   }
 }

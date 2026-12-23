@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_sfw_b6_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1585,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "tatsumaki_sfw_b6_03",
-    "title": "战栗的龙卷 · 门口藏不住的礼物",
+    "title": "战栗的龙卷 · 傍晚门口藏起的礼袋",
     "category": "日常生活",
     "characterId": "tatsumaki",
     "outfitId": "sfw_refined_daily",
-    "description": "妹妹家门口，龙卷穿薄荷色夹克和藏蓝长裤，脚尖略离地面，把礼物纸袋藏在身后。袋角露出来后，她不耐烦地挪了挪手，另一只手已经抬起准备敲门；绿卷发下的表情强硬得有点刻意。",
-    "location": "公寓门前",
-    "action": "挪手藏好礼物袋，抬起另一只手准备敲门。",
+    "description": "傍晚暖灯初亮的公寓门廊前，她斜倚着门框低矮石沿把精致小礼袋藏在身侧，抬起另一手犹疑地准备轻敲木门。",
+    "location": "傍晚暖灯亮起的安静公寓门廊前",
+    "action": "微侧身倚靠公寓门口浅色砖墙，一手将绑着缎带的小纸袋悄悄挪到身后藏好，另一手抬向门板犹豫轻叩",
     "timeOfDay": "evening",
-    "lighting": "warm hallway light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "走廊壁灯暖黄光晕与门外逐渐沉暗的靛蓝黄昏形成柔和反差",
+    "camera": "越过门廊绿植边缘的斜角构图，烘托含蓄可爱的生活戏感",
+    "mood": "傲娇别扭、温暖期待",
     "sceneTags": [
       "apartment_door",
       "hovering",
@@ -29,19 +29,39 @@
       "warm_light",
       "medium_shot"
     ],
-    "promptProse": "Tatsumaki hovers above the hallway floor, gift bag hidden behind her in one hand, the other raised to knock at her sister’s door; warm light reveals the bag’s corner.",
+    "promptProse": "She leans hesitantly against a tiled wall beside a quiet apartment door at dusk, tucking a paper gift bag behind a potted fern while raising her other hand near the oak panel, her gaze angled off-camera down the corridor. The paneled door, a brass mail slot, and a small welcome mat anchor the foreground. Entryway details include a ceramic umbrella holder, a faint leaflet protruding from the flap, and warm dust dancing beneath the porch light. To the left stands a steel railing overlooking twilight streets, to the right stretches cream masonry, and behind her recede glowing exit signs down the hallway. Warm amber sconce light meets deep indigo evening shadows as a draft nudges the paper bag handle, framed from a candid three-quarter angle.",
     "promptTokens": [
-      "gift bag",
-      "hovering",
-      "hallway",
-      "medium shot",
-      "hand behind back",
-      "knocking",
-      "stern",
-      "warm lighting"
+      "leaning against wall",
+      "hiding gift bag",
+      "raising hand to knock",
+      "off-camera gaze",
+      "looking down hallway",
+      "apartment doorway",
+      "evening corridor",
+      "paneled oak door",
+      "brass mail slot",
+      "welcome mat",
+      "paper gift bag",
+      "potted corridor fern",
+      "umbrella holder",
+      "protruding mail leaflet",
+      "steel railing",
+      "cream masonry wall",
+      "indigo twilight",
+      "warm amber sconce",
+      "soft indoor shadows",
+      "gentle hallway draft",
+      "hesitant charming mood",
+      "warm evening anticipation",
+      "three-quarter angle",
+      "candid framing",
+      "depth of field",
+      "natural tones",
+      "cozy urban life",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -49,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand hides the gift bag behind her; the other rises toward her sister's door."
+    "animaCaption": "She leans against a tiled wall beside an apartment front door at dusk, tucking a paper gift bag behind a potted fern while raising her other hand near the wood, looking off-camera. The oak door, brass mail slot, and welcome mat anchor the foreground. An umbrella holder, protruding leaflet, and warm dust add detail. A steel railing faces twilight left, cream masonry runs right, and hallway lights glow behind. Amber sconce light meets indigo shadows as draft nudges the bag, shot from a three-quarter angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "paneled oak apartment door with brass mail slot",
+        "bbox": [
+          0.08,
+          0.64,
+          0.88,
+          0.95
+        ]
+      },
+      {
+        "caption": "potted fern hiding crisp paper gift bag",
+        "bbox": [
+          0.56,
+          0.04,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "indigo twilight street seen past steel railing",
+        "bbox": [
+          0.1,
+          0.03,
+          0.54,
+          0.26
+        ]
+      }
+    ]
   }
 }

@@ -1,42 +1,52 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_library_headphone_share",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1850,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "nakano_miku_library_headphone_share",
     "characterId": "nakano_miku",
-    "title": "中野三玖 · 图书馆的书香耳机私语",
+    "title": "中野三玖 · 图书馆的午后音乐私语",
     "category": "校园日常",
     "outfitId": "asahi_high_school_uniform",
-    "description": "午后图书馆的靠窗长桌旁，历史书合放在桌面。三玖拿着摘下的蓝黑色耳机，将一个耳罩朝你递来，微侧的脸上泛起羞涩红晕——「要听听看吗？我最近一直在听的这首民谣……」",
-    "action": "坐在图书馆木桌前，拿着离开脖颈的蓝黑耳机，将一个耳罩递向镜头，神态温柔微红",
-    "location": "旭高校静谧图书馆靠窗座",
+    "description": "安静高挑的学校图书馆靠窗木桌前，她低头整理着手中的蓝黑耳罩耳机与历史笔记，窗外树影在书页上轻轻摇晃。",
+    "action": "坐在图书馆温润的长木桌前微微侧身，一手轻扶摊开的战国历史参考书，另一手轻轻将一只蓝黑头戴耳机平放在笔记本旁，神情温柔微红地望着跳动的播放界面。",
+    "location": "静谧图书馆靠窗木桌座",
     "timeOfDay": "午后",
-    "mood": "安谧亲近",
-    "lighting": "窗外树荫过滤后的明净柔和白昼光",
-    "camera": "intimate first-person slightly high three-quarter library-table angle with offered headphone earcup foreshortened forward, medium shot",
+    "mood": "静谧书香、含蓄温柔、校园午后、心动细节",
+    "lighting": "午后斜阳穿过高大的格栅木窗在厚重书页与桌面形成柔和明亮的光带，深处书架隐于安静暖暗之中。",
+    "camera": "微斜侧平视角度，透过前景堆叠书脊形成安静私密的阅读角构图。",
     "promptTokens": [
-      "library",
-      "bookshelf",
-      "wooden table",
-      "sharing headphones",
-      "holding headphone",
-      "leaning close",
-      "gentle smile",
-      "blush",
-      "afternoon light",
-      "medium shot",
-      "sitting",
-      "closed history book",
-      "dappled sunlight",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "quiet school library",
+      "sitting at oak table",
+      "leaning near open book",
+      "off-camera gaze",
+      "blushing downward look",
+      "over-ear headphones",
+      "portable music player",
+      "coiled audio cable",
+      "open history volume",
+      "handwritten notebook",
+      "index tabs",
+      "unzipped pencil pouch",
+      "capped highlighter",
+      "wooden ruler",
+      "sticky notes",
+      "glass water bottle",
+      "mullioned tall windows",
+      "green tree canopy",
+      "towering wooden bookshelves",
+      "ceiling pendant lamps",
+      "slanted afternoon light",
+      "cool bookshelf shadows",
+      "warm cool contrast",
+      "floating dust motes",
+      "gentle scholarly mood",
+      "candid angled framing",
+      "bookstack foreground",
+      "photo background"
     ],
     "sceneTags": [
       "library",
@@ -54,9 +64,9 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "Viewed from an intimate first-person slightly elevated three-quarter perspective across the dappled wooden library table, Miku slips her signature blue headphones forward offering one earcup toward the viewer with a shy inviting blush.",
+    "promptProse": "She sits at a scarred oak reading table beside library windows, one elbow near an open hardcover history volume the other placing a pair of blue-black over-ear headphones notebook, her soft blushing gaze focused down on the handwritten page. The table holds a portable music player with coiled wire, a pencil pouch unzipped slightly, and two colorful index tabs clipped to open chapters. Clutter spreads nearby, including a capped highlighter rolling near a ruler, a crumpled sticky note with dates, and a cork coaster holding a water bottle. On the left sunlit mullioned windows reveal swaying green tree canopies outside, while on the right towering wooden bookshelves filled with encyclopedias stretch into quiet aisles, and ceiling pendant lamps gin the background. Slanted afternoon daylight ignites drifting paper dust against cool bookshelf shadows as pages flutter in the vent draft, from a candid angled view.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -72,6 +82,41 @@
       "5-toubun_no_hanayome"
     ],
     "identityProseOverride": "Adult Nakano Miku from The Quintessential Quintuplets, a quiet woman with medium chestnut-brown hair falling over one eye, deep-blue eyes, and a shy expression.",
-    "animaCaption": "Viewed from an intimate first-person slightly elevated angle across the sunlit library table, she leans in beside her history book extending one headphone earcup forward with a soft blushing smile."
+    "animaCaption": "She sits at an oak library table beside tall windows, resting one elbow by an open history book while placing dark blue-black over-ear headphones beside her notebook with a soft blushing downward gaze. Nearby sit a portable music player, a pencil pouch, and clipped index tabs. Clutter includes a highlighter, a ruler, sticky notes, and a water bottle on cork. Sunlit mullioned windows stand left, tall wooden bookshelves stretch right, and pendant lamps glow in the background. Slanted daylight contrasts cool bookshelf shadows with floating dust in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open history book and blue headphones on table",
+        "bbox": [
+          0.56,
+          0.22,
+          0.92,
+          0.72
+        ]
+      },
+      {
+        "caption": "tall sunlit mullioned library windows",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "towering wooden bookshelves in receding aisle",
+        "bbox": [
+          0.08,
+          0.7,
+          0.76,
+          0.97
+        ]
+      }
+    ]
   }
 }

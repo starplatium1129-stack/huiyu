@@ -1,51 +1,60 @@
 {
   "kind": "blueprint",
   "id": "ellen_r18_classroom_desk_fingering_masturbation",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1067,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐在私人实验室讲台边，一手扶稳烧杯架，另一手留在撩起的裙摆下，尾巴蜷在座位旁",
+    "action": "坐在私人实验室的讲台边缘，一手轻扶金属烧杯架，目光安静落在泛着夕照光晕的玻璃器皿上。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, seated intimacy, focus on flushed sleepy face, red eyes, and lifted skirt",
+    "camera": "斜侧低位抓拍，透过玻璃仪器虚影展现桌面层次与窗外晚霞。",
     "category": "私密探索",
     "characterId": "ellen_joe",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "毕业后的艾莲独自在私人实验室中，坐在讲台边，一手扶稳烧杯架，另一手留在撩起的裙摆下。鲨鱼尾巴蜷在座位旁，金红夕光斜穿窗框，照着泛红的脸颊。",
+    "description": "日落余晖染红私人实验室的长窗，她安静坐在实验台边沿，一手轻扶玻璃烧杯架，垂眼望向桌上橙红光影。",
     "id": "ellen_r18_classroom_desk_fingering_masturbation",
     "kreaStyleHint": "",
-    "lighting": "浓稠金红夕阳斜射穿透窗框，打在泛红脸颊与雪白肌肤上的暖光",
-    "location": "毕业后私人实验室的讲台",
-    "mood": "极乐沉沦",
+    "lighting": "低沉的日落橙红光线穿过高窗斜照桌面，玻璃烧杯与金属支架反射出暖色微光，室内角落渐入靛蓝阴影。",
+    "location": "暮色中的私人实验室讲台旁",
+    "mood": "慵懒、静谧、私密、暮色余晖",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "school_uniform",
-    "promptProse": "Seated on the private post-graduation laboratory podium, Ellen steadies a beaker rack with one hand while touching herself with the other, her tail curled beside the seat. Low gold-red sunlight enters diagonally through the window frames.",
+    "promptProse": "She sits loosely along the polished edge of a dark lab desk, resting one hand lightly beside a steel beaker stand while gazing off-camera toward the amber sunset reflections on the glass. Clear graduated cylinders, a corked reagent bottle, and a stacked spiral notebook occupy the foreground desk surface. Small everyday details include a uncapped gel pen, a sticky note tucked under a glass saucer, and faint chalk smudges near the desk corner. To the left rise tall casement windows glowing with deep orange twilight, to the right stands a dark shelving unit packed with glass jars, and a slate chalkboard stretches across the background. Fiery dusk light cuts sharply across cool blue shadows as dust floats gently above the bench, framed from a candid low side angle.",
     "promptTokens": [
-      "adult",
-      "navy sailor collar",
-      "white shirt",
-      "red neckerchief",
-      "navy pleated skirt",
-      "open shirt",
-      "topless",
-      "skirt lift",
-      "sitting",
-      "desk",
-      "masturbation",
-      "blush",
-      "laboratory",
-      "sunset",
-      "beaker rack",
-      "teary eyes",
-      "medium shot"
+      "sitting on desk edge",
+      "off-camera gaze",
+      "looking at glassware",
+      "private laboratory",
+      "sunset lighting",
+      "amber twilight",
+      "cool blue shadows",
+      "graduated cylinders",
+      "glass beakers",
+      "steel beaker stand",
+      "reagent bottle",
+      "spiral notebook",
+      "gel pen",
+      "sticky note",
+      "chalkboard",
+      "tall casement windows",
+      "storage shelves",
+      "glass jars",
+      "chalk dust",
+      "floating particles",
+      "lazy evening mood",
+      "quiet solitude",
+      "candid low angle",
+      "side framing",
+      "foreground glassware bokeh",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -56,7 +65,42 @@
       "teary_eyes"
     ],
     "timeOfDay": "日落",
-    "title": "艾莲·乔 · 私人实验室的暮色独处",
-    "animaCaption": "One hand steadies the beaker rack; her tail curls beside the podium seat."
+    "title": "艾莲 · 私人实验室的暮色独处",
+    "animaCaption": "She sits along the edge of a dark lab desk, one hand resting by a steel beaker stand as she watches amber sunset reflections. Graduated cylinders, a reagent bottle, and a spiral notebook sit on the foreground bench. A gel pen, a sticky note, and chalk smudges add lived-in detail. Glowing dusk windows line the left, jar-filled shelves stand on the right, and a chalkboard spans the rear. Warm sunset clashes with blue shadows in a candid low side angle.",
+    "mossCharacterBox": [
+      0.17,
+      0.34,
+      0.9,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "steel beaker stand and glass cylinders on the dark lab bench",
+        "bbox": [
+          0.46,
+          0.14,
+          0.84,
+          0.48
+        ]
+      },
+      {
+        "caption": "tall casement windows glowing with orange sunset on the left",
+        "bbox": [
+          0.08,
+          0.03,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "slate chalkboard and dark shelving with glass jars on the right",
+        "bbox": [
+          0.16,
+          0.7,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

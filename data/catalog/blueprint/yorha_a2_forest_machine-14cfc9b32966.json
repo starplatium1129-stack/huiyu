@@ -1,48 +1,85 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_forest_machine",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2079,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "yorha_a2_forest_machine",
     "title": "A2 · 林间的旧机器",
     "category": "废土行旅",
     "outfitId": "wasteland_cloak",
     "description": "生锈的机械残骸半埋在森林里。A2 蹲下观察它的外壳，手指停在裂开的接缝旁。",
-    "location": "森林机械残骸旁",
-    "action": "蹲下查看外壳接缝",
+    "location": "苔藓蔓生的荒废森林机械残骸旁",
+    "action": "单膝蹲伏在锈迹斑斑的圆形机械残骸旁，一手轻触斑驳外壳接缝，银白长发垂落，神情冷静地审视金属纹理。",
     "timeOfDay": "午后",
     "lighting": "树冠间的碎光",
-    "camera": "three quarter view, medium shot",
+    "camera": "wide horizontal framing through bracken fronds toward the mossy forest clearing and sun-shafted canopy",
     "mood": "谨慎",
-    "promptProse": "Deep within an overgrown woodland clearing in her weathered grey hooded cloak and dark trousers, A2 crouches beside the moss-covered, rusted shell of a half-buried machine lifeform. Leaning in cautiously with narrowed focus, she hovers her fingers just beside a split metal seam in the decaying chassis without letting her guard drop. Dappled afternoon sunlight filters through the dense forest canopy, speckling her grey cloak and the rusted iron plates.",
+    "promptProse": "She crouches low on one knee beside a massive moss-covered ruined machine resting silently inside an overgrown woodland clearing. One hand reaches carefully forward to trace the rusted metal seam along the curved weathered chassis while her silver-white hair drifts gently in the breeze. Her sharp focused gaze remains fixed downward off-camera on the exposed mechanical grooves and creeping vine roots. Thick emerald brackens, damp bark trunks, and scattered autumn leaves cushion the earthen floor surrounding the forgotten relic. Tall shafts of cool afternoon sunlight pierce the dense forest canopy, casting quiet silver-green splendor across steel and moss alike.",
     "promptTokens": [
-      "crouching",
-      "reaching",
-      "looking down",
-      "serious",
-      "robot",
-      "ruins",
-      "moss",
-      "forest",
-      "trees",
-      "leaves",
-      "outdoors",
-      "afternoon",
-      "dappled sunlight",
-      "three quarter view",
-      "medium shot"
+      "overgrown woodland clearing",
+      "moss-covered machine relic",
+      "afternoon forest sunbeams",
+      "crouching on one knee",
+      "touching rusted metal seam",
+      "long silver-white hair",
+      "focused calm gaze",
+      "off-camera gaze",
+      "inspecting weathered chassis",
+      "rusted iron plating",
+      "creeping green ivy",
+      "dense emerald brackens",
+      "damp forest floor",
+      "ancient mossy tree trunks",
+      "scattered fallen leaves",
+      "diagonal light shafts",
+      "drifting forest pollen",
+      "cool green-gold palette",
+      "quiet post-apocalyptic calm",
+      "serene solitary mood",
+      "wide horizontal framing",
+      "shallow foreground brackens",
+      "tactile rust and moss",
+      "layered woodland depth",
+      "soft canopy bokeh",
+      "natural atmospheric light"
     ],
-    "animaCaption": "Crouched beside a moss-covered, rusted machine wreck in her grey hooded cloak, A2 studies its split metal seam with one hand poised cautiously nearby. Dappled afternoon sunlight filters through the forest canopy onto the weathered shell.",
+    "animaCaption": "She kneels low beside a towering rusted machine hulk swallowed by wild moss inside a peaceful forest clearing. Extending one hand, she studies the weathered seam of the ancient metal shell with calm silent concentration. Her long silver-white hair spills loosely around her shoulders while her focused eyes inspect the rusted plate joints. Lush wild brackens, damp tree roots, and trailing ivy weave naturally over the derelict machinery. Diagonal beams of cool sunlight drop from high forest branches, brightening drifting pollen and dewy green foliage.",
     "characterId": "yorha_a2",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "moss-covered machine wreck",
+        "bbox": [
+          0.14,
+          0.46,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "dense woodland bracken bed",
+        "bbox": [
+          0.62,
+          0.04,
+          0.96,
+          0.44
+        ]
+      }
+    ]
   }
 }

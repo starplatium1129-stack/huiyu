@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_r18_rooftop_sunset",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 155,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "tohsaka_rin_r18_rooftop_sunset",
     "title": "远坂凛 · 天台夕照",
     "category": "成人",
     "characterId": "tohsaka_rin",
     "description": "二十岁以上成年后的凛独自在魔术研究院屋顶露台检查结界。宝石扣修身红衬衫被安全铁网勾住并从胸前扯开，她一手抓住网格保持平衡，一手反剪到腰后试图解开线头；一膝踩上设备箱让成熟身体折入中近景。落日点燃双马尾和宝石耳坠，她蓝眸含泪地咬唇——「只是结界事故……在我自己解开之前，不许笑。」",
-    "location": "学校天台",
-    "action": "成年魔术师独自倚靠研究院天台铁网，一膝踩设备箱，一手抓网一手解开勾住衬衫的线头",
+    "location": "晚霞漫天、铁丝网拉出长影的高处研究院天台",
+    "action": "侧倚在被夕阳染暖的天台铁丝网旁，单膝轻搭金属设备箱，一手轻扶网格，侧脸微偏迎着渐暗的晚风。",
     "timeOfDay": "黄昏",
     "lighting": "warm golden sunset, backlit",
-    "camera": "cowboy shot, knee and service box visible",
+    "camera": "Side-angle three-quarter framing through diamond-shaped fence mesh glow, burning tangerine clouds sweeping widely across the twilight skyline.",
     "mood": "落日心跳",
     "sceneTags": [
       "rooftop",
@@ -25,23 +25,38 @@
       "evening",
       "intimate"
     ],
-    "promptProse": "Rin holds the wire mesh with one hand and reaches behind with the other to free her blouse, one breast exposed and a knee on the service box.",
+    "promptProse": "Leaning effortlessly back against the warm sunlit mesh of a chain-link fence high atop an urban rooftop observatory at sunset, she props one bent knee neatly atop a weathered steel utility box. One palm curls securely around the bright diamond wire while her free fingers brush smoothly past a fluttering dark silken hair strand blown across her cheek. Blazing tangerine and violet dusk clouds swirl expansively beyond the quiet skyline, casting bold crisscrossing fence shadows across concrete slabs. Her calm resolute gaze drifts sideways across tiny emerging city lights sparkling through misty evening haze. Warm amber rim light sculpts crisp contours along her profile, bridging quiet solitude with approaching twilight.",
     "promptTokens": [
-      "red fitted blouse",
-      "knee up",
-      "fence",
-      "rooftop",
+      "urban rooftop",
       "sunset",
-      "cowboy shot",
-      "faceted buttons",
-      "black cuff edging",
-      "hand on fence",
-      "reaching behind",
-      "one breast exposed",
-      "backlighting"
+      "chain-link fence",
+      "leaning pose",
+      "knee on utility box",
+      "hand on wire mesh",
+      "dark hair",
+      "windswept strands",
+      "side gaze",
+      "off-camera gaze",
+      "calm expression",
+      "tangerine sky",
+      "violet dusk clouds",
+      "city skyline",
+      "emerging streetlights",
+      "diamond shadows",
+      "concrete rooftop",
+      "steel utility box",
+      "evening haze",
+      "amber rim light",
+      "side-angle three-quarter",
+      "nostalgic dusk",
+      "shallow depth of field",
+      "warm cool transition",
+      "quiet solitude",
+      "crisp fence texture",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -52,6 +67,41 @@
     "adultArtistHint": "@atdan",
     "outfitId": "red_blouse",
     "sampleRating": "R15",
-    "animaCaption": "One hand holds the wire mesh while the other reaches behind to free the caught blouse above her raised knee."
+    "animaCaption": "Leaning casually against a sunlit chain-link fence high on a quiet rooftop at sunset, she props one knee onto a weathered steel utility box. One hand steadies calmly against the wire mesh while warm evening wind sweeps loose dark hair across her cheek. Towering tangerine and violet clouds flare brightly behind the distant city skyline, throwing crisp diamond shadows over concrete underfoot. Her calm gaze turns sideways toward tiny emerging streetlights sparkling through twilight haze. Side-angle three-quarter framing glows with rich golden solitude.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "chain-link fence",
+        "bbox": [
+          0.04,
+          0.04,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "steel utility box",
+        "bbox": [
+          0.62,
+          0.18,
+          0.92,
+          0.44
+        ]
+      },
+      {
+        "caption": "sunset skyline",
+        "bbox": [
+          0.08,
+          0.06,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

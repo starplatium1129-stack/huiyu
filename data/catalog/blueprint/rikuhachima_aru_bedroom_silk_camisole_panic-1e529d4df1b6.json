@@ -1,48 +1,59 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_bedroom_silk_camisole_panic",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2663,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "rikuhachima_aru_bedroom_silk_camisole_panic",
     "characterId": "rikuhachima_aru",
     "outfitId": "silk_camisole_nightwear",
-    "title": "陆八魔阿露 · 卧室床榻的真丝吊带慌乱",
+    "title": "陆八魔阿露 · 温暖灯影下的办公室卧室慌乱",
     "category": "私密温存",
-    "description": "便利屋专属事务所后方的单人休息室内，阿露身穿一件精心挑选的黑色蕾丝真丝吊带睡裙坐在床边。酒红色的波浪卷发搭在白皙圆润的香肩两侧，羊角发饰微微轻颤。本来打算摆出成热硬派恶党女老大的从容姿态，但一看到推门进来的老师，阿露整张俏脸瞬间红透，手足无措地抓起抱枕遮在胸前，颜艺慌乱中透出极致的可爱。",
-    "action": "本来打算摆出成热硬派恶党女老大的从容姿态，但一看到推门进来的老师，阿露整张俏脸瞬间红透",
-    "recommendedSize": "832x1216",
-    "location": "cozy backroom office bedroom with warm night lamp",
+    "description": "点着温暖夜灯的办公室后间卧室里，她略显慌张地坐在床边靠垫旁整理散落桌面的文件与台灯，颊边微红却强装镇定。",
+    "action": "略显慌乱地坐在床铺边缘一手扶住靠垫一手轻推滑落的纸质文件夹，眼神闪烁望向暖黄台灯",
+    "recommendedSize": "1536x960",
+    "location": "点着温暖夜灯的舒适办公室后间休息卧室",
     "timeOfDay": "night",
-    "lighting": "warm soft amber lamplight illuminating pale skin and red hair",
-    "camera": "slightly high three-quarter bedroom angle, clutching pillow in crimson panic, looking up, medium shot",
-    "mood": "动情与反差",
-    "promptProse": "Caught from a slightly elevated three-quarter bedside angle under warm bedroom lamplight, Rikuhachima Aru sits clutching a pillow tightly over her black lace silk camisole, looking up with shaking horns and a bright crimson blush.",
+    "lighting": "暖橙复古台灯在桌面与床单洒下温馨光晕，墙角陷入柔和棕暗",
+    "camera": "斜侧角低景深抓拍，前景堆叠公文夹与马克杯虚化",
+    "mood": "手忙脚乱、反差可爱",
+    "promptProse": "Sitting stiffly on the edge of the cozy backroom bed, she presses one hand awkwardly against a stack of slipping folders while glancing sideways toward the glowing brass desk lamp with a flustered expression. A small cluttered side table holds a steaming mug of instant cocoa, a cheap alarm clock, and an open spiral planner scrawled with bold red ink. Nearby details include stray paperclips scattered beside a ruler, a crumpled sticky note, and a small framed motivational sign leaning crookedly against the wall. To the left, warm amber lamplight pools over neatly pinned corkboard reminders, while shadowed office shelving and a closed wooden door frame the quiet right background. Cozy orange interior light clashes gently with cool indigo night outside in a candid angled shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "camisole",
-      "lace trim",
-      "bare shoulders",
-      "collarbone",
-      "sitting on bed",
-      "clutching pillow",
-      "bedroom",
-      "warm lamp",
-      "heavy blush",
-      "flustered panic",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "looking up",
-      "medium shot",
-      "depth of field"
+      "cozy backroom office bedroom",
+      "photo background",
+      "sitting stiffly on bed",
+      "off-camera gaze",
+      "flustered sideways glance",
+      "slipping paper folders",
+      "warm brass desk lamp",
+      "steaming cocoa mug",
+      "small alarm clock",
+      "open spiral planner",
+      "stray paperclips",
+      "wooden ruler",
+      "crumpled sticky note",
+      "crooked framed sign",
+      "pinned corkboard wall",
+      "shadowed office shelves",
+      "closed wooden door",
+      "warm amber lamplight",
+      "cool indigo night shadow",
+      "cozy night contrast",
+      "flustered comedic mood",
+      "charming clumsy energy",
+      "candid angled framing",
+      "shallow depth of field",
+      "authentic office clutter",
+      "soft warm highlights",
+      "intimate cramped space",
+      "relatable character vibe",
+      "indoors",
+      "night"
     ],
     "negativeTokens": [],
-    "animaCaption": "Caught from a slightly elevated three-quarter bedroom angle, Aru clutches a cushion against her black lace camisole and looks up in crimson flustered panic.",
+    "animaCaption": "She sits stiffly on the bed edge in the cozy backroom office, awkwardly catching a stack of slipping folders while looking sideways toward the warm brass lamp. A cluttered side table holds a steaming mug of cocoa, small alarm clock, and open spiral planner. Stray paperclips, a ruler, sticky note, and slightly crooked framed sign add comedic character. Warm amber light brightens a pinned corkboard on the left while dark shelves and a closed door line the right background. Cozy golden glow contrasts with faint cool night shadows in a candid angled frame.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -59,6 +70,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "side table with brass lamp, steaming cocoa mug, alarm clock, and planner",
+        "bbox": [
+          0.46,
+          0.66,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "corkboard covered with pinned paper reminders lit by warm amber lamp",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "slipping stack of paper folders resting beside a ruler on the bed edge",
+        "bbox": [
+          0.64,
+          0.22,
+          0.9,
+          0.52
+        ]
+      }
     ]
   }
 }

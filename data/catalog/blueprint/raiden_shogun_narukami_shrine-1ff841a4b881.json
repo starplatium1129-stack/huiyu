@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_narukami_shrine",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "raiden_shogun_narukami_shrine",
-    "title": "雷电将军 · 鸣神神社的落樱",
+    "title": "雷电将军 · 鸣神神社的落樱暮色",
     "category": "和风奇幻",
     "characterId": "raiden_shogun",
-    "description": "鸣神神社的石阶上铺着绯樱花瓣，红白鸟居在黄昏里透出温暖的颜色。雷电影身着紫色将军袍，站在神樱树下，伸出一只手接住刚落下的花瓣，另一手自然垂在腰侧。她先看了片刻掌心，再转向身旁的你，长辫轻轻拂过衣袖，目光里带着安静的追忆。",
-    "location": "鸣神神社神樱与鸟居之间",
-    "action": "站在神樱树下伸掌接住一片落樱，再回头看向视角，另一手自然放在腰侧。",
+    "description": "日落余晖染红山巅神社，她安静坐在朱红鸟居旁的石阶高处，伸出掌心接住随风飘落的淡粉樱花瓣。",
+    "location": "鸣神神社神樱巨树与朱红鸟居间的石阶",
+    "action": "侧坐在鸣神神社神樱树下的石阶沿边，一只手轻摊在膝上方承接落樱，目光沉静地望向纷飞花瓣与暮色云海。",
     "timeOfDay": "sunset",
-    "lighting": "soft sunset light",
-    "camera": "poetic slightly low three-quarter shrine-step angle through foreground falling sakura petals as she turns back with open palm, medium shot",
-    "mood": "静谧追忆",
+    "lighting": "夕阳紫金霞光倾泻而下，穿透漫天落樱，在古老石阶与朱红木柱上晕开华美柔和的暮色层次。",
+    "camera": "低机位斜侧仰拍，借用朱红鸟居立柱与神樱花枝构建宏大而静谧的构图。",
+    "mood": "庄严、宁静、悠远、落樱黄昏",
     "sceneTags": [
       "grand_narukami_shrine",
       "sacred_sakura",
@@ -36,26 +36,37 @@
       "blurred_foreground",
       "depth_of_field"
     ],
-    "promptProse": "Framed from a poetic slightly low three-quarter perspective through foreground drifting cherry petals along the sunset shrine steps, Ei turns back with one petal poised on her open palm while golden light warms the torii beyond.",
+    "promptProse": "She sits poised along the upper edge of weathered stone steps beneath a towering sacred cherry tree, extending one open palm softly upward to catch a falling blossom while gazing off toward the drifting petals and glowing clouds. Moss-rimmed stepping stones, a flickering stone shrine lantern, and thick drifts of pale pink petals layer the foreground. Atmospheric shrine details include weathered wood offering plaques, tiny braided rope tassels swaying gently, and shallow rainwater glistening inside a stone basin. To the left massive vermilion torii pillars frame the mountainside path, to the right ancient gnarled cherry branches cascade across the sky, and violet sunset ridges vanish into hazy mist in the background. Warm rose-gold dusk clashes softly with deep violet shadows as countless petals swirl through the breeze, captured from a candid low side angle.",
     "promptTokens": [
-      "open palm",
-      "cherry blossom petals",
-      "looking back",
-      "torii",
-      "stairs",
-      "shrine",
-      "sunset",
-      "petal on palm",
-      "hand on waist",
-      "quiet expression",
-      "medium shot",
-      "slightly low angle",
-      "three-quarter view",
-      "blurred foreground",
-      "depth of field"
+      "sitting on stone steps",
+      "catching falling petal",
+      "off-camera gaze",
+      "watching drifting petals",
+      "sacred cherry tree",
+      "vermilion torii gate",
+      "mountain shrine",
+      "weathered stone stairs",
+      "stone shrine lantern",
+      "pink cherry blossoms",
+      "wooden offering plaques",
+      "braided rope tassels",
+      "stone water basin",
+      "mossy rocks",
+      "gnarled cherry branches",
+      "violet sunset sky",
+      "rose-gold dusk light",
+      "deep purple shadows",
+      "swirling petals",
+      "mountain mist",
+      "majestic serene mood",
+      "contemplative poise",
+      "candid low angle",
+      "diagonal framing",
+      "cinematic fantasy atmosphere",
+      "ethereal wind motion"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "shogun_robes",
     "adult": false,
     "sampleRating": "SFW",
@@ -64,6 +75,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a poetic slightly low three-quarter angle past blurred falling cherry petals on the sunset shrine steps, she turns back quietly with a single petal resting on her open palm."
+    "animaCaption": "She sits poised on weathered stone steps under a sacred cherry tree, palm open to catch a falling blossom while watching drifting petals. Mossy steps, a stone lantern, and thick pink petals frame the foreground. Wooden plaques, braided rope tassels, and a stone water basin add shrine detail. Vermilion torii pillars rise on the left, cherry branches sweep from the right, and violet sunset hills fade behind. Rose-gold dusk meets violet shadows amid swirling petals in a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.36,
+      0.88,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive vermilion torii pillar rising along the left stone path",
+        "bbox": [
+          0.06,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "glowing stone shrine lantern surrounded by fallen pink petals",
+        "bbox": [
+          0.54,
+          0.16,
+          0.9,
+          0.38
+        ]
+      },
+      {
+        "caption": "cascading sacred cherry blossom branches across the upper right sky",
+        "bbox": [
+          0.04,
+          0.64,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "momo_alien_greenhouse_plant_summon",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1243,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "单手抬起操控发光外星藤蔓环绕身姿，王女礼服勾勒曲线，爱心尾巴自如摇摆，神态优雅神秘",
-    "camera": "cowboy shot",
+    "action": "优雅栖坐于温室中央圆形石质花台边，单手轻抬指尖引导发光翠绿与粉紫异星藤蔓盘旋身周，神态神秘而优雅",
+    "camera": "enchanted wide botanical interior shot surrounded by bioluminescent alien flora",
     "category": "奇幻操偶",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
@@ -16,23 +16,41 @@
     "description": "结城家后院高科技异星植物温室内，无数闪烁着荧光蓝与深紫色的奇异外星藤蔓与巨型花苞在身边环绕。梦梦身穿戴比路克王女短礼裙，手持掌上微型 D-Dial 召唤器。她优雅地抬起一只戴着白手套的玉手，数根散发着甜腻香气的外星藤蔓如温顺的宠物般缠绕在她纤细的手腕与腰间，紫瞳流露出掌握自然的神秘从容。",
     "id": "momo_alien_greenhouse_plant_summon",
     "lighting": "温室玻璃穹顶洒下的温润绿意日光与外星植物自带的幽紫荧光",
-    "location": "后院发光外星异草植物温室大棚内",
+    "location": "后院发光外星异草茂盛的玻璃植物温室",
     "mood": "神秘优雅",
     "negativeTokens": [],
     "outfitId": "deviluke_dress",
-    "promptProse": "She holds the D-Dial in one hand, guiding blue-purple vines around her wrist and waist with the other gloved hand. Leaf-filtered daylight through the greenhouse dome meets the vines’ violet glow.",
+    "promptProse": "She sits gracefully perched on the curved stone rim of a central circular planter inside a lush glass greenhouse brimming with radiant alien flora during late afternoon. Raising one delicate hand calmly beside her shoulder, she guides glowing bioluminescent emerald and lavender vines spiraling smoothly through humid mist-filled air. Her heart-tipped tail curls elegantly along damp moss behind her as a serene enigmatic smile turns softly toward a blooming translucent blossom unfurling gently nearby. Arched iron greenhouse glazing glows faintly cyan and amber outside, contrasting dazzling alien botanical colors against classic misty glass panes. Layered hanging tendrils and drifting luminous pollen specks create captivating wondrous fantasy depth.",
     "promptTokens": [
-      "white gloves",
-      "D-Dial",
-      "raised hand",
-      "glowing vines",
-      "greenhouse",
-      "glowing flowers",
-      "daylight",
-      "violet glow",
-      "cowboy shot"
+      "alien botanical greenhouse",
+      "circular stone planter",
+      "perched gracefully",
+      "bioluminescent vines",
+      "glowing emerald tendrils",
+      "soft lavender blooms",
+      "raised guiding hand",
+      "heart-tipped tail",
+      "serene enigmatic smile",
+      "translucent flower",
+      "humid mist air",
+      "arched glass glazing",
+      "damp moss rim",
+      "luminous pollen motes",
+      "exotic alien foliage",
+      "warm dusk skylight",
+      "cyan ambient glow",
+      "fantasy botany",
+      "magical wonder",
+      "layered hanging vines",
+      "rich deep shadows",
+      "botanical mystery",
+      "condensation fog",
+      "wide interior framing",
+      "vibrant glow contrast",
+      "graceful poise",
+      "enchanted atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "greenhouse",
       "alien_plants",
@@ -45,6 +63,41 @@
     ],
     "timeOfDay": "下午",
     "title": "梦梦 · 植物温室的幻彩异星藤蔓",
-    "animaCaption": "One hand holds the D-Dial while the other guides vines around her wrist and waist."
+    "animaCaption": "Inside a mystical humid glass greenhouse overflowing with alien botanicals, she perches gracefully along a moss-rimmed circular stone planter. Lifting one slender hand smoothly into mid-air, she summons curving emerald and soft violet bioluminescent vines coiling harmoniously around her. Her composed eyes admire a glowing translucent flower petal opening gently beside her curled heart-tipped tail. Arched steel roof panes fogged softly by condensation reveal warm dusk tones glowing behind dense exotic foliage. Enchanted horizontal framing immerses luminous spore motes and rich botanical shadows in magical wonder.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing bioluminescent emerald and violet alien vines",
+        "bbox": [
+          0.18,
+          0.14,
+          0.68,
+          0.84
+        ]
+      },
+      {
+        "caption": "curved moss-rimmed circular stone planter base",
+        "bbox": [
+          0.64,
+          0.08,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "fogged arched steel greenhouse glass ceiling",
+        "bbox": [
+          0.02,
+          0.04,
+          0.38,
+          0.96
+        ]
+      }
+    ]
   }
 }

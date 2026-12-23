@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3385,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "nakano_nino_swimsuit_allure",
     "characterId": "nakano_nino",
-    "title": "中野二乃 · 太阳椅上递出防晒乳液的傲娇指令",
+    "title": "中野二乃 · 海景阳台的烈日躺椅",
     "category": "夏日海滩",
-    "action": "侧卧在豪华条纹防晒躺椅上，一手摘下黑色大框墨镜挂在领口，另一手捏着一瓶高级防晒乳递向前方，挑眉直视",
-    "location": "奢华海滨度假酒店临海VIP私人日光浴阳台",
+    "action": "侧卧于豪华条纹日光浴躺椅上，单手轻托头侧一手拿着防晒霜瓶望向栏杆外湛蓝海面",
+    "location": "视野开阔、摆设躺椅的奢华海滨度假酒店私人阳台",
     "timeOfDay": "晴朗上午",
-    "lighting": "晴空万里的明澈海风日照，在紫色系带与平坦小腹上投下鲜明的阳光高光与躺椅条纹阴影",
-    "camera": "chic slightly high three-quarter fashion-editorial angle over striped resort lounger with foreshortened sunscreen bottle, medium shot",
-    "mood": "自信强势、直率任性与全心全意的直球爱意",
+    "lighting": "明艳晴朗的上午海滨阳光洒在躺椅与玻璃护栏上，折射通透海天蓝光",
+    "camera": "斜侧角低机位户外抓拍，前景玻璃冷饮杯与热带盆栽虚化",
+    "mood": "自信张扬、盛夏惬意",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海风拂动着条纹遮阳伞的荷叶边。二乃斜倚在软垫躺椅上，修长双腿交叠，交叉绑带的比基尼将优越的身材曲线毫无保留地展现出来。她随手把墨镜卡在比基尼系带间，将防晒乳精准地抛进你手里，扬起精致的下巴发号施令——「发什么呆呢！后背我自己可够不着，赶紧帮我涂均匀。听好了，要是一块地方没涂好害我晒伤，接下来的所有旅行行程你都别想好过！」",
+    "description": "晴朗上午的海滨酒店私人阳台上，她惬意地侧卧在宽大条纹日光浴躺椅上，手里轻晃防晒霜瓶，目光挑眉望向波光粼粼的蔚蓝海面。",
     "outfitId": "berry_crosswrap_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -44,31 +44,76 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twin tails",
-      "black butterfly ribbons",
-      "berry purple cross bikini",
-      "lying on beach lounger",
-      "holding sunscreen bottle",
-      "sunglasses on neckline",
-      "confident smirk",
-      "blush",
-      "resort terrace",
-      "bright sea breeze",
-      "depth of field",
-      "sunlight",
-      "shadow",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "foreshortening",
-      "medium shot"
+      "luxury oceanfront balcony",
+      "photo background",
+      "reclining on sun lounger",
+      "off-camera gaze",
+      "looking toward ocean horizon",
+      "striped cushioned lounger",
+      "white sunscreen bottle",
+      "glass patio table",
+      "frosted tropical drinks",
+      "paper drink umbrellas",
+      "ceramic fruit dish",
+      "folded glossy magazine",
+      "woven straw coaster",
+      "potted palm fronds",
+      "glass balcony balustrade",
+      "turquoise ocean horizon",
+      "distant white sailboats",
+      "sunlit terrace doors",
+      "bright morning sunlight",
+      "cool canopy shade",
+      "confident summery mood",
+      "breezy resort atmosphere",
+      "candid angled framing",
+      "shallow depth of field",
+      "vivid coastal blues",
+      "crisp daylight glare",
+      "subtle breeze motion",
+      "clean luxury aesthetic",
+      "outdoors",
+      "morning"
     ],
     "negativeTokens": [],
-    "promptProse": "Photographed from a chic slightly high three-quarter editorial perspective beside a striped pool lounger, Nakano Nino reclines in her berry-purple cross-wrap bikini holding out a sunscreen bottle with subtle foreshortening and a confident teasing smirk.",
-    "animaCaption": "Photographed from a chic slightly high three-quarter angle over the striped resort lounger, Nino reclines in her berry-purple cross-wrap bikini holding out a sunscreen bottle with sunglasses tucked at her neckline and an assertive smirk.",
+    "promptProse": "Reclining comfortably on her side across a cushioned striped sun lounger on the private balcony, she props her head lightly on one elbow while holding a sleek white bottle of sunscreen and glancing sideways out over the glittering ocean. A low glass-topped patio table holds two frosted tropical drinks with tiny paper umbrellas, a small ceramic fruit dish, and a folded glossy magazine. Everyday resort clutter includes a woven straw coaster, a discarded plastic cap, and potted palm fronds shivering lightly beside the glass balustrade. To the left, expansive turquoise sea meets crisp pale sky above distant white sailboats, while sliding sunlit terrace doors and bright stucco walls anchor the right background. Brilliant morning sunshine contrasts sharply with deep patio canopy shade in a candid angled shot.",
+    "animaCaption": "She reclines gracefully on a cushioned striped sun lounger, propping her head on one hand while holding a white sunscreen bottle and looking toward the bright ocean. A glass patio table holds two frosted tropical drinks, a small fruit dish, and a glossy magazine. A woven coaster, loose bottle cap, and fluttering palm fronds add effortless resort detail. Turquoise water and tiny distant sailboats fill the left horizon while sunlit terrace doors and stucco walls anchor the right background. Bright coastal sunlight meets cool canopy shadows as sea breeze stirs the leaves in a candid angled frame.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.22,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass patio table with frosted tropical drinks, fruit dish, and magazine",
+        "bbox": [
+          0.56,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "turquoise ocean horizon and distant white sailboats past glass balustrade",
+        "bbox": [
+          0.06,
+          0.03,
+          0.56,
+          0.34
+        ]
+      },
+      {
+        "caption": "potted palm fronds swaying gently beside bright sunlit terrace doorway",
+        "bbox": [
+          0.08,
+          0.7,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

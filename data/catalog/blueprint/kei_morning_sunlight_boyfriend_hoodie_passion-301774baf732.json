@@ -1,50 +1,58 @@
 {
   "kind": "blueprint",
   "id": "kei_morning_sunlight_boyfriend_hoodie_passion",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2243,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kei_morning_sunlight_boyfriend_hoodie_passion",
     "characterId": "karuizawa_kei",
     "outfitId": "oversized_boyfriend_hoodie_night",
-    "title": "轻井泽惠 · 晨光卫衣下的慵懒甜笑",
+    "title": "轻井泽惠 · 晨光白被间的慵懒浅笑",
     "category": "私密温存",
-    "description": "假日清晨明亮的阳光漫过床头柜，惠只穿着一件宽大松垮的深色连帽卫衣，衣领歪斜滑落，露出大片白皙细腻的香肩与精致锁骨。亚麻色长发蓬松散乱，她慵懒地盘腿坐在纯白床铺上，双手拉着过长的袖口捂在嘴边偷笑，双眼弯成了月牙，洋溢着被全然宠溺包裹的无尽幸福。",
-    "recommendedSize": "832x1216",
-    "location": "warm morning bedroom with rumpled white duvet",
-    "action": "亚麻色长发蓬松散乱，她慵懒地盘腿坐在纯白床铺上，双手拉着过长的袖口捂在嘴边偷笑",
+    "description": "明媚清晨阳光洒满微乱的白色床铺，她慵懒地盘腿坐在蓬松棉被间，一手轻掩嘴角含笑望向窗边摇动的微光。",
+    "recommendedSize": "1536x960",
+    "location": "晨光澄澈、微风拂帘的温馨卧室",
+    "action": "懒洋洋地盘腿坐在柔软白被中央，微微偏首望向明亮晨窗，嘴角漾起轻松甜笑。",
     "timeOfDay": "morning",
-    "lighting": "bright morning sunbeams filling the entire bedroom with cheerful warmth",
-    "camera": "warm high-angle three-quarter bedside view across sunlit sheets, looking up behind long hoodie sleeves, medium shot",
-    "mood": "温存与治愈",
-    "promptProse": "Captured from a warm high-angle three-quarter perspective across the sunlit morning bed, Kei sits cross-legged in an oversized boyfriend hoodie slipping off one bare shoulder, giggling upward behind extra-long sleeves with tousled blonde hair glowing in the sun.",
+    "lighting": "明亮温暖的早晨阳光铺满白色床单，与床头木墙温和的暗部形成柔和层次",
+    "camera": "床侧略高斜拍，前景虚化蓬松枕角与薄纱帘，捕捉毫无防备的清晨笑容",
+    "mood": "明朗、松弛、充满晨间甜意与安心感",
+    "promptProse": "Seated lazily cross-legged amidst mounds of rumpled pale bedding, she turns her smiling gaze off-camera toward sunlit curtains fluttering gently beside the window while lifting one hand shyly near her cheek. Resting beside her along the wooden headboard ledge sit a ceramic coffee mug, a small table clock angled slightly inward, and a small glass vase holding two pale morning blooms. A tangled charging cord, a lip balm tube, and folded sticky paper notes scatter casually across the bedside surface. Billowing translucent white curtains frame the left window, framed wooden prints line the right wall, and a bright bedroom doorway opens softly into the background. Crisp golden morning rays wash smoothly across cool linen shadows as tiny dust particles sparkle inside a slightly elevated diagonal candid frame.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "oversized boyfriend hoodie",
-      "off-shoulder",
-      "bare shoulders",
-      "collarbone",
-      "bare legs",
-      "extra-long sleeves",
-      "sitting cross-legged on bed",
-      "tousled blonde hair",
-      "morning sunlight",
-      "sunbeam",
-      "blush",
-      "giggling playful smile",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "looking up",
-      "medium shot",
-      "depth of field"
+      "seated",
+      "cross-legged",
+      "rumpled bedding",
+      "bedroom morning",
+      "photo background",
+      "looking away",
+      "off-camera gaze",
+      "gentle smile",
+      "billowing curtains",
+      "ceramic mug",
+      "table clock",
+      "glass vase",
+      "morning blooms",
+      "charging cord",
+      "folded notes",
+      "wooden prints",
+      "open doorway",
+      "golden morning light",
+      "cool linen shadows",
+      "floating dust",
+      "cozy bedroom",
+      "relaxed mood",
+      "cheerful warmth",
+      "slightly elevated angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic brightness",
+      "sweet morning"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a warm high-angle three-quarter bedside view in bright morning sunbeams, Kei sits cross-legged in an oversized off-shoulder hoodie giggling up behind extra-long sleeves.",
+    "animaCaption": "Seated cross-legged among soft rumpled bedding, she turns her cheerful gaze off-camera toward glowing sunlit curtains with one hand resting lightly near her cheek. A ceramic mug, tilted clock, and tiny glass vase with two blooms sit on the headboard ledge. A loose cord, small tube, and folded notes add authentic morning clutter. Bright white curtains billow left, wooden prints hang right, and an open doorway fades behind. Warm golden rays illuminate pale linen shadows as dust sparkles in a slightly elevated diagonal candid shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -62,6 +70,41 @@
       "high_angle",
       "looking_up",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "billowing sunlit sheer white window curtains",
+        "bbox": [
+          0.02,
+          0.02,
+          0.86,
+          0.24
+        ]
+      },
+      {
+        "caption": "a wooden headboard ledge with a glass vase and clock",
+        "bbox": [
+          0.46,
+          0.68,
+          0.8,
+          0.96
+        ]
+      },
+      {
+        "caption": "framed minimalist wooden wall prints",
+        "bbox": [
+          0.08,
+          0.68,
+          0.42,
+          0.92
+        ]
+      }
     ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_momo_velia_deviluke_boyfriend_shirt_kitchen_coffee",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19055,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_momo_velia_deviluke_boyfriend_shirt_kitchen_coffee",
     "characterId": "momo_velia_deviluke",
     "outfitId": "boyfriend_shirt_lingerie",
-    "title": "梦梦 · 晨曦吧台的滑肩早安咖啡",
+    "title": "梦梦 · 晨曦吧台的早安咖啡",
     "description": "清晨的开放式厨房流淌着现磨咖啡香气，梦梦赤足倚在吧台边，宽大的白衬衫衣领自然滑落双肩，露出精致的浅粉蕾丝胸衣与黑丝长腿。她手捧刚冲好的热咖啡轻抿一口，顺势把杯沿递到你唇边，笑容温柔得让人毫无防备。",
     "location": "晨光微亮的居家开放式厨房吧台旁",
-    "action": "倚靠厨房吧台手持热咖啡杯，含笑轻倾递向镜头",
+    "action": "坐于厨房吧台高凳上轻捧温热咖啡杯，含笑将视线转向窗外晨光",
     "timeOfDay": "清晨",
     "lighting": "窗外柔和朝霞与吧台暖光映亮白衬衫质感",
-    "camera": "平视中景，展现慵懒滑肩线条与晨间甜度",
+    "camera": "warm wide counter-height shot looking smoothly along the bright stone breakfast bar, golden morning sun filtering softly through leafy window herbs",
     "mood": "宠溺、狡黠、甜蜜亲昵",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kitchen_counter",
       "holding_coffee_mug",
@@ -33,18 +33,39 @@
       "intimate"
     ],
     "promptTokens": [
-      "sunlit kitchen counter",
-      "leaning against counter",
-      "holding coffee mug",
-      "steam",
-      "barefoot",
-      "sweet teasing smile",
-      "morning sunlight",
-      "medium shot",
-      "indoors"
+      "open-plan kitchen",
+      "early morning",
+      "perched on stool",
+      "marble counter",
+      "ceramic coffee mug",
+      "rising steam",
+      "coffee carafe",
+      "glass milk pitcher",
+      "potted herbs",
+      "breakfast window",
+      "pale wood cabinets",
+      "apricot sunlight",
+      "golden reflections",
+      "playful smile",
+      "off-camera gaze",
+      "leaning gently",
+      "airy morning",
+      "counter-height",
+      "wide shot",
+      "soft shadows",
+      "warm palette",
+      "clean modern kitchen",
+      "tender intimacy",
+      "morning routine",
+      "depth of field",
+      "natural light",
+      "cheerful calm",
+      "coffee steam",
+      "photo background",
+      "anime illustration"
     ],
-    "promptProse": "Leaning barefoot against the sunlit kitchen island while fresh coffee steams in her ceramic mug, Momo lets her oversized unbuttoned white shirt slip effortlessly off both shoulders. Morning light catches the pale-pink lace bra and sheer black pantyhose beneath as she offers the cup with an affectionate, mischievous smile.",
-    "animaCaption": "Leaning barefoot by the sunlit kitchen counter, she offers a steaming coffee mug while her oversized shirt slips off both shoulders.",
+    "promptProse": "Inside a sunlit open-plan modern kitchen during quiet early morning, she perches gracefully on a cushioned high stool at the marble breakfast counter. Both hands cradle a warm ceramic mug of freshly brewed coffee, lifting subtle curling wisps of fragrant steam toward her chin. With a gentle, playful morning smile, she turns her gaze serenely outward toward soft dawn rays illuminating potted herbs on the windowsill. A sleek drip coffee maker, a small glass milk pitcher, and neatly stacked plates rest cleanly along the bright stone counter surface. Warm apricot morning light pours across pale wooden cabinets, filling the airy kitchen with tender intimacy and cheerful calm.",
+    "animaCaption": "Perched comfortably on a high stool behind a sleek stone kitchen counter at dawn, she leans slightly forward cradling a steaming ceramic coffee mug. A soft knowing smile plays gently across her lips as she gazes warmly toward the bright morning garden window off-camera. Fresh golden sunlight reflects off the coffee carafe, stainless kettle, and tiny potted basil leaves lining the bright sill. Pale wood cabinetry and soft morning shadows complete the inviting, airy breakfast space behind her shoulder. The tranquil dawn moment feels warm, charming, and effortlessly affectionate.",
     "negativeTokens": [],
     "nsfwTokens": [
       "off shoulder white shirt",
@@ -55,6 +76,41 @@
     "nsfwProse": "The loose white shirt hangs open over her pale-pink lace lingerie and glossy sheer black pantyhose in the morning glow.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.26,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic coffee mug",
+        "bbox": [
+          0.44,
+          0.44,
+          0.58,
+          0.56
+        ]
+      },
+      {
+        "caption": "marble breakfast counter",
+        "bbox": [
+          0.6,
+          0.04,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "coffee carafe",
+        "bbox": [
+          0.36,
+          0.72,
+          0.64,
+          0.9
+        ]
+      }
     ]
   }
 }

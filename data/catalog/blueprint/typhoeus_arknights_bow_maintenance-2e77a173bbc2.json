@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_bow_maintenance",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19086,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "typhoeus_arknights_bow_maintenance",
     "characterId": "typhoeus_arknights",
-    "title": "提弗洛斯 · 工坊长桌擦拭保养弓弦",
+    "title": "提弗洛斯 · 工坊长桌的弓弦保养",
     "category": "相伴日常",
-    "action": "俯身在工坊工作台前给弓弦上蜡检查羽箭",
-    "location": "基地装备保养工坊",
+    "action": "坐于工坊长桌前微微俯身，指尖顺着弓弦均匀擦拭保养蜡，眼神专注检查羽箭尾端",
+    "location": "傍晚灯光温暖、陈列工匠工具的基地装备保养工坊",
     "timeOfDay": "傍晚",
-    "lighting": "工坊悬吊暖白台灯聚焦照射木桌",
-    "camera": "medium shot",
-    "mood": "专注沉静",
-    "description": "工坊里弥漫着松脂蜡与金属保养油的淡香。系着橄榄绿帆布围裙的提弗洛斯把袖口卷到小臂，低头仔细检查箭羽的平衡度，察觉你走进来才抬头笑了一声，扬手示意你递过桌角的校准尺。",
+    "lighting": "工作台低垂暖黄吊灯洒下集中光圈，与窗外深蓝傍晚天色形成对比",
+    "camera": "斜侧角近景抓拍，前景箭头配件盘与木屑微微虚化",
+    "mood": "沉稳精细、静谧专注",
+    "description": "傍晚安静的装备保养工坊内，她俯身坐在宽大橡木工作台前，细心地给复合弓弓弦上蜡并检查羽箭笔直度，灯光柔和温暖。",
     "outfitId": "workshop_canvas_apron",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -31,21 +31,76 @@
       "focused"
     ],
     "promptTokens": [
-      "medium shot",
-      "sitting at workbench",
-      "inspecting arrow",
-      "wooden workbench",
-      "archery tools",
-      "bow resting on table",
-      "warm hanging lamp",
-      "looking up at viewer",
-      "focused gentle smile",
-      "cozy workshop interior"
+      "equipment maintenance workshop",
+      "leaning over workbench",
+      "off-camera gaze",
+      "waxing taut bowstring",
+      "curved recurve bow",
+      "beeswax block",
+      "open wax tin",
+      "feathered wooden arrows",
+      "grooved brass arrow rack",
+      "spare steel arrowheads",
+      "curled wood shavings",
+      "sharpening file",
+      "folded linen rag",
+      "pinned blueprint sketches",
+      "low-hanging warm lamp",
+      "frosted dusk windows",
+      "deep evening twilight blue",
+      "warm tungsten light pool",
+      "cool background shadows",
+      "focused calm mood",
+      "quiet craftsman dedication",
+      "candid angled framing",
+      "shallow depth of field",
+      "rich wood and metal",
+      "authentic workshop clutter",
+      "tactile gear detail",
+      "tranquil evening sanctuary",
+      "high contrast pool light",
+      "indoors",
+      "evening"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated at a cluttered wooden workbench under a warm hanging lamp, Typhoeus inspects the fletching of an arrow while her bow and maintenance tools rest nearby, glancing up at the viewer with a quiet smile.",
-    "animaCaption": "She sits at the warmly lit wooden workbench holding an arrow for inspection, looking up at the viewer with an easy focused smile.",
+    "promptProse": "Sitting leaned forward on a tall workshop stool before the scarred oak maintenance bench, she steadies the curved limb of a recurve bow across the wood while calmly rubbing a small block of beeswax along the taut bowstring. Three wooden arrow shafts lined with neat fletching feathers rest cleanly in a grooved brass rack beside an open tin of bow wax. Tactile workshop clutter includes curled wood shavings, tiny spare arrowheads in a steel dish, and a folded linen rag resting next to a sharpening file. To the left, a glowing low-hanging workshop lamp casts warm golden pools across pinned blueprints, while tall frosted windows reveal deep dusk blue outside along the right background. Warm localized tungsten clashes cleanly with cool evening twilight in a candid angled shot.",
+    "animaCaption": "She sits leaned forward at the oak maintenance bench, steadying a curved bow limb while rubbing beeswax smoothly along the taut string. Three feathered wooden arrows sit neatly in a brass rack beside an open wax tin. Wood shavings, spare steel arrowheads, a folded rag, and a sharpening file clutter the active workspace. A low hanging lamp casts golden light over pinned blueprints on the left while frosted windows show deep twilight blue on the right. Warm tungsten light balances cool dusk shadows clearly in a candid angled frame.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved recurve bow resting along oak bench beside open beeswax tin",
+        "bbox": [
+          0.5,
+          0.44,
+          0.8,
+          0.78
+        ]
+      },
+      {
+        "caption": "three feathered wooden arrows aligned neatly in a grooved brass rack",
+        "bbox": [
+          0.58,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "frosted workshop window showing deep evening twilight blue sky outside",
+        "bbox": [
+          0.06,
+          0.66,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

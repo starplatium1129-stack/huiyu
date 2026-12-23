@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yumiko_library_afternoon_yakisoba_pan_blush",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1783,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yumiko_library_afternoon_yakisoba_pan_blush",
     "title": "榊由美子 · 图书室午后的炒面面包秘密",
@@ -14,12 +14,12 @@
     "category": "日常反差",
     "description": "午后静谧的学园图书馆隐蔽书架角落，阳光透过雕花窗棂在红木长桌上洒下斑驳光斑。桌上整齐堆叠着厚重的大部头文学名著与哲学典籍，平日冷若冰霜的大小姐正双手捧着咬开一个小口的炒面面包，两颊微鼓像仓鼠一样悄悄咀嚼。听见脚步声抬头的瞬间，由美子整张白皙小脸骤然泛起通红的羞恼红晕，紫眸羞怒交加地瞪过来，慌乱地把剩下的面包往背后藏匿。",
     "location": "堆满厚重典籍的阳光图书馆书架深处角落",
-    "action": "坐在红木书桌前双手捧着咬了一口的炒面面包，两颊微鼓，被撞破后满脸通红慌忙藏面包",
+    "action": "坐在红木书桌前双手捧着咬过一口的炒面面包，两颊微鼓惊慌偏头躲避目光",
     "timeOfDay": "下午",
     "lighting": "雕花窗户洒入的斑驳金色阳光漫射与书卷柔和阴影",
-    "camera": "eye-level medium close-up, shallow depth of field, warm bookshelf background",
+    "camera": "cozy candid three-quarter shot framed between towering mahogany library stacks",
     "mood": "羞赧反差",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily",
       "character_featured"
@@ -41,34 +41,76 @@
       "afternoon_sun"
     ],
     "promptTokens": [
-      "library",
-      "bookshelf",
-      "wooden desk",
-      "stack of books",
-      "sitting",
-      "holding food",
-      "eating",
-      "bread",
-      "blush",
-      "heavy blush",
-      "flustered",
+      "1girl",
+      "solo",
+      "seated at desk",
+      "holding bread",
+      "yakisoba pan",
       "puffed cheeks",
-      "very long hair",
-      "hime cut",
-      "blunt bangs",
-      "sidelocks",
-      "embarrassed",
-      "sunlight through window",
-      "detailed background",
-      "both hands",
-      "wide eyes",
-      "medium close up",
-      "depth of field"
+      "blushing",
+      "off-camera gaze",
+      "startled look",
+      "library corner",
+      "mahogany bookshelves",
+      "hardcover books",
+      "reading table",
+      "afternoon sunlight",
+      "dust motes",
+      "leaded window",
+      "warm shafts of light",
+      "deep shadows",
+      "leather spines",
+      "quiet room",
+      "candid moment",
+      "three-quarter shot",
+      "shallow depth of field",
+      "charming expression",
+      "warm palette",
+      "indoor scene",
+      "peaceful nook",
+      "crisp wood grain",
+      "narrative detail",
+      "photo background"
     ],
-    "promptProse": "Sitting behind a tall stack of hardcover books in the secluded sun-dappled corner of the academy library, Yumiko is caught red-handed nibbling on her favorite yakisoba bread with puffed cheeks. An intense flustered blush floods her porcelain cheeks as her wide purple eyes register frantic embarrassment.",
+    "promptProse": "Tucked deep inside a sunlit corner between towering mahogany bookshelves, she sits hunched playfully at a quiet library reading table. Both hands cradle a half-eaten yakisoba bread bun close to her chin, her cheeks faintly puffed as crimson surprise flushes her face. She whips her gaze sideways and off-camera down the narrow aisle, caught completely off guard mid-bite beside a neat stack of hardcover volumes. Warm afternoon sunlight slants between golden dust motes and tall leaded windows, dappling the worn tabletop and leather spines. The playful contrast between stately library silence and a sneaky afternoon snack brings bright charm to the scene.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She hides behind the tall book stack with a bitten yakisoba bread held in both hands."
+    "animaCaption": "She sits tucked at a secluded mahogany reading table deep between towering library shelves in warm afternoon light. Holding a bitten yakisoba bread roll carefully with both hands, her cheeks puff slightly as she turns off-camera in flustered blush. Heavy hardcover books and an open bookmark sit neatly pushed to one corner of the sunlit wooden table. Diagonal shafts of golden daylight illuminate floating dust and rows of colorful leather-bound spines behind her. A candid three-quarter framing catches the endearing contrast between solemn academia and a hidden snack.",
+    "mossCharacterBox": [
+      0.18,
+      0.26,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "half-eaten yakisoba bread bun held in both hands",
+        "bbox": [
+          0.44,
+          0.38,
+          0.6,
+          0.56
+        ]
+      },
+      {
+        "caption": "neat stack of heavy hardcover books on mahogany table",
+        "bbox": [
+          0.58,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "towering mahogany bookshelves filled with leather spines",
+        "bbox": [
+          0.02,
+          0,
+          0.82,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3186,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "ling_arknights_swimsuit_allure",
     "characterId": "ling_arknights",
     "title": "令 · 碧潭青嶂间的浮槎微醺听涛",
     "category": "夏日海滩",
-    "action": "横卧在泊于山涧碧水边的乌篷竹排上，单肘支颐，指尖轻转青瓷酒盏，笑眼朦胧地看着水面倒映的夏木葱茏",
+    "action": "横卧在泊于山涧碧水边的乌篷竹排上，单肘支颐，指尖轻转青瓷酒盏，笑眼朦胧望向水面倒映的夏木",
     "location": "远离尘嚣的青岩峡谷幽潭与飞瀑清泉下",
     "timeOfDay": "初夏正午",
     "lighting": "炽烈日光被两岸苍翠山竹层层滤过，化作点点翡翠光斑在墨绿水潭上浮动，泛起粼粼水汽",
-    "camera": "cowboy shot, high angle looking down at bamboo raft, rich vibrant natural greenery, cinematic atmosphere",
+    "camera": "serene wide river-level angle capturing the drifting bamboo raft, emerald canyon pool, and cascading white waterfall",
     "mood": "豪迈不羁、飘逸旷达与浮生半日闲的惬意",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "飞瀑落入深潭碎作玉屑，竹排在碧波间随涟漪轻晃。令单肘支在竹席软垫上，任由青玉般的泳衣被水花溅湿，手中酒盏泛着浅浅琥珀光泽。她侧过脸挑眉而笑，龙角在林荫光斑中泛起温润微光——「好一处避暑清凉地。浮生如寄，流水无常，独坐何如对酌？来，且尽此杯，听听这山谷间的风声。」",
     "outfitId": "celadon_inkwash_swimsuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -40,27 +40,72 @@
       "relaxed"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dragon horns",
-      "dragon tail",
-      "long blue hair",
-      "pointed ears",
-      "celadon swimsuit",
-      "asymmetrical one-shoulder",
-      "lying on bamboo raft",
-      "holding cup",
-      "mountain pool",
-      "waterfall background",
-      "dappled sunlight",
-      "gentle smirk",
-      "depth of field",
-      "cinematic lighting"
+      "emerald canyon pool",
+      "bamboo raft deck",
+      "reclining on elbow",
+      "celadon wine cup",
+      "fingers rotating cup",
+      "dreamy half-lidded gaze",
+      "languid amused smile",
+      "jade water reflections",
+      "slender white waterfall",
+      "mossy limestone cliffs",
+      "misty gorge backdrop",
+      "overhanging bamboo leaves",
+      "dappled summer sunlight",
+      "golden water sparkles",
+      "serene mountain stream",
+      "wide river-level view",
+      "translucent waterfall foam",
+      "weathered bamboo poles",
+      "poetic leisurely mood",
+      "cool jade palette",
+      "tranquil natural oasis",
+      "midday bright light",
+      "soft mist haze",
+      "gentle summer breeze",
+      "eastern landscape aesthetic",
+      "rippling surface caustic"
     ],
     "negativeTokens": [],
-    "promptProse": "Ling from Arknights reclines leisurely on a bamboo raft drifting across a deep mountain lagoon in her celadon asymmetrical swimsuit, twirling a porcelain cup in hand with a knowing smirk under dappled summer sunlight.",
-    "animaCaption": "Emerald canopy reflections ripple around her raft as she savors chilled wine beside the roaring falls.",
+    "promptProse": "She reclines lazily across a weathered bamboo raft moored softly along the edge of an emerald mountain canyon pool. Propping her cheek comfortably on one bent elbow, she twirls a small celadon wine cup delicately between her fingers while resting the other arm across the curved deck rails. Her dreamy half-lidded gaze drifts off-camera toward rippling summer canopy reflections across the jade water, warmed by a languid amused smile. In the misty gorge behind her, a slender white waterfall tumbles over mossy limestone cliffs into swirling translucent foam. Bright midday sunlight filters through overhanging bamboo leaves, dappling the raft planks with flickering golden sparkles.",
+    "animaCaption": "Aboard a rustic covered bamboo raft drifting near a rocky mountain pool, she lounges comfortably on her side with one elbow propped beneath her cheek. Delicate fingertips slowly rotate a tiny celadon porcelain wine cup above the sun-warmed bamboo poles. Her relaxed, slightly hazy smile directs softly toward lush tree reflections shimmering on the jade water off-frame. Behind the calm cove, pale canyon waterfalls spill over dark mossy cliffs shrouded in light summer mist. Dappled sunlight through overhanging bamboo casts sparkling emerald and gold patterns across the serene alpine waterscape.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.34,
+      0.24,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered bamboo raft moored beside sparkling emerald pool water",
+        "bbox": [
+          0.58,
+          0.04,
+          0.98,
+          0.94
+        ]
+      },
+      {
+        "caption": "small celadon porcelain wine cup balanced between delicate fingers",
+        "bbox": [
+          0.42,
+          0.56,
+          0.56,
+          0.68
+        ]
+      },
+      {
+        "caption": "tall white waterfall cascading down mossy canyon limestone cliffs",
+        "bbox": [
+          0.02,
+          0.54,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

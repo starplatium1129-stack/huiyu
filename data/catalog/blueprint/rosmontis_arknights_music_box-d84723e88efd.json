@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_music_box",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2965,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "rosmontis_arknights_music_box",
     "characterId": "rosmontis_arknights",
@@ -12,11 +12,11 @@
     "title": "迷迭香 · 短短的旋律",
     "category": "泰拉日常",
     "description": "音乐盒只会重复一小段旋律。她跟着哼了两遍，等曲子停下，才把盖子轻轻合上。",
-    "location": "起居室",
-    "action": "听打开的音乐盒",
+    "location": "静谧灯光映照的夜晚起居室",
+    "action": "坐靠在柔软沙发边缘抱着靠枕，微侧脸颊安静聆听茶几上敞开的小音乐盒传出的轻柔旋律",
     "timeOfDay": "夜晚",
     "lighting": "台灯暖光",
-    "camera": "中景，音乐盒放在桌面",
+    "camera": "wide cozy night living room shot framing the low coffee table, glowing lamp, and quiet sofa",
     "mood": "安静",
     "sceneTags": [
       "sitting",
@@ -26,27 +26,80 @@
       "evening",
       "medium shot"
     ],
-    "promptProse": "Resting her chin on her hands at an antique mahogany living room table, Rosmontis watches the tiny rotating ballerina inside a vintage brass wind-up music box. Warm evening lamplight casts golden reflections across the varnished wood and lace doilies, with the cozy, quiet living room interior enveloping her in nostalgic wonder.",
-    "animaCaption": "Resting her chin on both hands at the antique mahogany table, she watches the tiny spinning ballerina inside a brass music box with quiet wonder. Warm evening lamplight gleams across the varnished wood and lace doily.",
+    "promptProse": "She curls gently onto the cushioned corner of a plush sofa inside a quiet living room illuminated by warm midnight lamplight. Hugging a soft woven pillow lightly near her arms, she leans forward just enough to watch a tiny opened music box shimmering on the low wooden coffee table. Gentle pools of amber glow from a fabric floor lamp soften deep indigo night reflections resting across drawn curtains. Her head tilts softly sideways with quiet, wistful serenity as delicate notes drift across the peaceful timber room. The hushed evening framing balances warm cozy shelter, gentle stillness, and fragile nostalgic melody.",
+    "animaCaption": "Curled softly onto a comfortable sofa inside a quiet living room at night, she leans lightly toward a low wooden coffee table. A small open music box rests inside a pool of warm lamplight, gleaming quietly with tiny delicate brass teeth. Hugging a soft throw pillow loosely, she tilts her head peacefully sideways to catch the gentle melody. Drawn curtains and cool evening shadows soften the cozy room behind her calm posture. The wide atmospheric shot captures tender quietude, warm amber light, and soothing nighttime calm.",
     "promptTokens": [
-      "sitting",
-      "antique mahogany table",
-      "chin on hands",
-      "vintage brass music box",
-      "rotating ballerina figurine",
-      "warm evening lamplight",
-      "varnished wood reflections",
-      "lace doilies",
-      "nostalgic innocent wonder",
-      "medium shot"
+      "quiet living room",
+      "night interior",
+      "plush sofa",
+      "curled seated pose",
+      "hugging pillow",
+      "wooden coffee table",
+      "open music box",
+      "brass mechanism",
+      "warm fabric lamp",
+      "amber lighting",
+      "drawn curtains",
+      "indigo night shadows",
+      "tilted listening head",
+      "sideways downward gaze",
+      "wistful serenity",
+      "cozy shelter",
+      "soft throw blanket",
+      "wide moody framing",
+      "shallow depth of field",
+      "peaceful stillness",
+      "nostalgic melody",
+      "gentle rim light",
+      "warm cool contrast",
+      "tactile fabrics",
+      "dim ambient glow",
+      "soothing mood",
+      "delicate atmosphere",
+      "calm solitude"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open music box",
+        "bbox": [
+          0.64,
+          0.54,
+          0.84,
+          0.74
+        ]
+      },
+      {
+        "caption": "warm floor lamp",
+        "bbox": [
+          0.12,
+          0.76,
+          0.64,
+          0.94
+        ]
+      },
+      {
+        "caption": "sofa pillow",
+        "bbox": [
+          0.44,
+          0.2,
+          0.76,
+          0.44
+        ]
+      }
+    ]
   }
 }

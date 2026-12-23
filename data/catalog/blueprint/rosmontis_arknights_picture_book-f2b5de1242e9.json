@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_picture_book",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2960,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "rosmontis_arknights_picture_book",
     "characterId": "rosmontis_arknights",
@@ -12,11 +12,11 @@
     "title": "迷迭香 · 借来的图画书",
     "category": "泰拉日常",
     "description": "她翻到画着小动物的一页，停下来仔细看。书里没有写名字，她便试着自己辨认。",
-    "location": "图书馆",
-    "action": "翻看一本图画书",
+    "location": "上午微光透入的安静图书馆阅览角",
+    "action": "盘腿坐在宽大阅读椅上，膝上摊开彩绘厚页图画书专注翻阅",
     "timeOfDay": "上午",
     "lighting": "书架旁柔光",
-    "camera": "中景，翻开的图画书可见",
+    "camera": "slightly high-angle diagonal framing capturing the reading armchair, open picture book, and towering sunlit bookshelves",
     "mood": "好奇",
     "sceneTags": [
       "sitting",
@@ -26,27 +26,78 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "Tucked inside an upholstered library reading nook with plush pillows, Rosmontis turns the pages of an oversized picture book depicting woodland animals. Soft reading lamp illumination washes over colorful watercolor illustrations, while towering bookshelves and arched doorways create a cozy, safe haven of quiet learning.",
-    "animaCaption": "Curled among plush pillows in the library reading nook, she rests an oversized animal picture book on her lap and turns a watercolor page with gentle curiosity. Soft reading lamp light warms the illustrations and tall shelves.",
+    "promptProse": "Morning light streams diagonally through tall arched windows into a quiet library alcove where she curls up comfortably inside a deep upholstered armchair. An oversized illustrated picture book lies open across her lap as one hand gently turns a heavy matte page toward the next spread. Her expression softens with absorbed curiosity, eyes tracing the painted spreads completely off-camera and away from the viewer side. Tall mahogany bookshelves filled with muted leather spines rise behind her, punctuated by a brass reading lamp and a small wooden side stool. Calm dust motes hover in the pale golden shafts.",
+    "animaCaption": "She sits curled inside a plush armchair in a quiet morning library, resting an open illustrated picture book across her lap. Her hand lifts a thick page edge while her gaze stays absorbed in the colorful spreads below. Tall arched windows spill diagonal sunlight across the carpet, glowing faintly on dust motes and rows of shelved volumes. A dark wood side stool and brass floor lamp complete the peaceful reading nook. Gentle tones and crisp paper textures anchor the tranquil scene.",
     "promptTokens": [
-      "sitting",
-      "library reading nook",
-      "plush upholstered pillows",
-      "oversized animal picture book",
-      "watercolor illustrations",
-      "soft reading lamp glow",
-      "towering bookshelves",
-      "gentle inquisitive expression",
-      "cozy quiet haven",
-      "medium shot"
+      "quiet morning library",
+      "curled in plush armchair",
+      "open picture book",
+      "turning thick page",
+      "tall arched windows",
+      "diagonal sunbeams",
+      "mahogany bookshelves",
+      "brass reading lamp",
+      "absorbed downward gaze",
+      "leather bound spines",
+      "floating dust motes",
+      "woven floor rug",
+      "wooden side stool",
+      "warm morning light",
+      "soft shadow gradients",
+      "cozy reading alcove",
+      "shallow depth of field",
+      "peaceful scholarly mood",
+      "muted cream and brown",
+      "rich paper texture",
+      "gentle curved posture",
+      "classic timber paneling",
+      "calm contemplative stillness",
+      "high diagonal framing",
+      "soft diffused daylight",
+      "quiet indoor sanctuary"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.91,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "open picture book",
+        "bbox": [
+          0.56,
+          0.32,
+          0.78,
+          0.62
+        ]
+      },
+      {
+        "caption": "plush armchair",
+        "bbox": [
+          0.24,
+          0.14,
+          0.94,
+          0.78
+        ]
+      },
+      {
+        "caption": "tall bookshelf",
+        "bbox": [
+          0.08,
+          0.7,
+          0.88,
+          0.96
+        ]
+      }
+    ]
   }
 }

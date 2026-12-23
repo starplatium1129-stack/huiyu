@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_nsfw_bed_supine_devotion",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1363,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
-    "action": "身着开档蕾丝睡袍柔情仰卧，双腿大开展示私密花瓣，双手抚胸轻揉乳晕，银眸迷离泛水光",
+    "action": "安静仰卧在微皱的浅色枕席间，双手轻轻叠放胸前心口，银眸微润含着静谧而温柔的浅笑望向窗外月色",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "full body, from above",
+    "camera": "soft high diagonal composition emphasizing crisp moonlight slats, quiet linen bedding, and serene tender expression，宽画幅",
     "category": "成人私密",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -20,29 +20,41 @@
     "id": "lena_nsfw_bed_supine_devotion",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "床头暖黄小灯勾出香汗与潮红的湿润高光",
-    "location": "军官寝室军毯床褥",
+    "location": "深夜拉帘、静谧月光洒落军官寝室的整洁床榻",
     "mood": "深情奉献、失神沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "white_lace_babydoll",
-    "promptProse": "Adult Lena reclines on the dark military blanket in her sheer babydoll and crotchless underwear, cupping one breast where the lace bodice has been pushed aside. A small warm-yellow bedside lamp lights the dark blanket.",
+    "promptProse": "She rests gently reclined across crisp folded ivory pillows and neat dark wool blankets inside a hushed officer quarters bedchamber at midnight. Folding both slender hands tenderly over the center of her heart, she relaxes deeply into the soft mattress after hours of quiet duty. Her glistening silver gaze drifts serenely off-camera toward tall shuttered windows where cool pale moonbeams slip silently inward. A small shaded brass lamp casts gentle amber warmth across a polished side desk lined with tidy correspondence and folded papers. Pale lunar slats carve delicate contrast across the quiet bedding, honoring tender solitude and understated poise.",
     "promptTokens": [
-      "white babydoll",
-      "see-through",
-      "breast slip",
-      "crotchless panties",
-      "on back",
-      "spread legs",
-      "hand on breast",
-      "military blanket",
-      "bedroom",
-      "bed",
-      "lamplight",
-      "warm lighting",
-      "full body",
-      "from above"
+      "quiet officer quarters",
+      "midnight serene bedroom",
+      "reclining on pillows",
+      "crisp ivory bedding",
+      "dark wool blanket",
+      "hands folded over heart",
+      "glistening silver gaze",
+      "off-camera window look",
+      "tender quiet smile",
+      "shuttered window slats",
+      "cool pale moonbeams",
+      "small brass desk lamp",
+      "warm amber corner glow",
+      "tidy wooden side desk",
+      "high diagonal angle",
+      "dignified tender mood",
+      "deep indigo shadows",
+      "clean plaster walls",
+      "delicate linen creases",
+      "lunar contrast bands",
+      "peaceful night rest",
+      "subtle eye sparkle",
+      "refined understated poise",
+      "shallow depth of field",
+      "hushed solemn silence",
+      "soft nocturnal sheen"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nsfw",
@@ -57,8 +69,43 @@
       "hand_on_breast"
     ],
     "timeOfDay": "深夜",
-    "title": "芙拉蒂蕾娜 · 纯白蕾丝开档战袍与床褥柔情仰卧",
+    "title": "芙拉蒂蕾娜 · 深夜寝室的柔光静卧",
     "nsfwTokens": [],
-    "animaCaption": "She lies on her back with her legs parted, the dark military blanket beneath her beside the small bedside lamp."
+    "animaCaption": "Inside a quiet minimalist military quarters bedroom at night, she reclines serenely atop crisp pale pillows and neatly draped wool bedding. Both hands rest peacefully over her heart as her shoulders soften gently into quiet nocturnal stillness. Looking softly away toward faint moonlit window slats off-frame, she wears a delicate, deeply moved smile with glistening eyes. Warm amber glow from a small brass bedside lamp balances cool indigo shadows across clean plaster walls and tidy desk corners. Graceful moonlight bands highlight gentle linen creases in a tender, dignified night portrait.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "small brass bedside lamp emitting soft warm amber glow",
+        "bbox": [
+          0.12,
+          0.72,
+          0.48,
+          0.94
+        ]
+      },
+      {
+        "caption": "shuttered bedroom window casting pale cool moonlight slats",
+        "bbox": [
+          0.02,
+          0.02,
+          0.46,
+          0.3
+        ]
+      },
+      {
+        "caption": "crisp pale pillows and neatly folded dark wool bed blanket",
+        "bbox": [
+          0.36,
+          0.04,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

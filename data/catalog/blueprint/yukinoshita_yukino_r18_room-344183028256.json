@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_r18_room",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 341,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yukinoshita_yukino_r18_room",
-    "title": "雪之下雪乃 · 冰山融化的和室",
+    "title": "雪之下雪乃 · 和室深夜的茶香清冷",
     "category": "成人",
     "characterId": "yukinoshita_yukino",
-    "description": "古朴清雅的日式和室里散发着蔺草的清香，微松的和服浴衣顺着雪乃圆润的香肩滑落。平日冷静理智的部长大人此刻双膝微屈，紧紧攥着衣襟，耳垂红得像要滴血——「……别一直看着我。哪怕是我，在面对这种事情的时候……也是会不知所措的。」",
-    "location": "和式卧室",
-    "action": "浴衣半褪侧坐榻榻米",
+    "description": "深夜幽静的传统和室榻榻米上，她端雅侧坐在软垫边，微低眸凝望矮几上泛着冷清月光的白瓷茶盏与袅袅茶烟。",
+    "location": "障子门透出清冷月色的深夜传统和室卧室",
+    "action": "侧坐于铺设榻榻米的低矮和桌旁，指尖轻搭白瓷茶杯边缘，偏头凝望庭院夜竹与微月",
     "timeOfDay": "深夜",
-    "lighting": "warm andon lantern glow on tatami",
-    "camera": "intimate medium shot, side view",
-    "mood": "冰山融化的极致羞涩与柔情",
+    "lighting": "室内矮几纸灯散发幽微暖金光晕，与窗外青白月色形成冷雅对比",
+    "camera": "斜侧角平视抓拍，前景木质茶盘与茶筅轮廓微微虚化",
+    "mood": "清冷雅致、静水流深",
     "sceneTags": [
       "tatami",
       "japanese_bedroom",
@@ -26,28 +26,43 @@
       "night",
       "discarded_yukata"
     ],
-    "promptProse": "Adult Yukino sits sideways on the tatami with her knees bent, both hands gathering the loosened yukata lapels as she looks shyly toward the viewer. The andon lamp warms the indigo folds and straw mat.",
+    "promptProse": "Sitting poised sideways atop a thick dark floor cushion across the woven tatami mat, she rests one fingertip lightly along the rim of a pale porcelain teacup and gazes quietly toward the moonlit paper screen. The low dark-lacquered table holds a compact glowing paper lamp, a small ceramic teapot, and a tiny saucer containing one delicate seasonal sweet. Subtle traditional clutter includes a folded paper book marker, a dark wooden fan resting closed, and a faint shadow of bamboo leaves swaying outside the sliding glass. To the left, pale silver moonlight illuminates the crisp translucent lattice of the shoji panels, while recessed wall alcoves and a hanging scroll recede gently into rich cedar shadows on the right background. Cool nocturnal blue meets subtle golden lamp warmth as delicate steam rises cleanly in a candid angled shot.",
     "promptTokens": [
-      "adult",
-      "open indigo yukata",
-      "topless",
-      "knee up",
-      "sitting",
-      "futon",
-      "tatami",
-      "paper lantern",
-      "holding clothes",
-      "sitting sideways",
-      "bent knees",
-      "holding lapels",
-      "both hands",
-      "shy",
-      "andon lamp"
+      "quiet traditional tatami room",
+      "sitting sideways on cushion",
+      "off-camera gaze",
+      "looking at moonlit screen",
+      "dark floor cushion",
+      "woven tatami flooring",
+      "low dark-lacquered table",
+      "pale porcelain teacup",
+      "glowing paper floor lamp",
+      "small ceramic teapot",
+      "delicate seasonal sweet",
+      "closed wooden fan",
+      "folded paper bookmark",
+      "translucent shoji panels",
+      "swaying bamboo shadows",
+      "recessed wall alcove",
+      "hanging ink scroll",
+      "pale silver moonlight",
+      "subtle golden lamp warmth",
+      "rising delicate steam",
+      "cool refined mood",
+      "serene classical elegance",
+      "candid angled framing",
+      "shallow depth of field",
+      "crisp geometric lattice",
+      "rich cedar shadows",
+      "peaceful night stillness",
+      "minimalist poetic beauty",
+      "indoors",
+      "night"
     ],
     "negativeTokens": [
       "school uniform"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -56,6 +71,41 @@
     "adultArtistHint": "@tiv",
     "outfitId": "relax_yukata",
     "sampleRating": "R15",
-    "animaCaption": "Both hands gather the loosened lapels above the tatami."
+    "animaCaption": "She sits poised sideways on a dark floor cushion over woven tatami, touching the rim of a pale porcelain cup while gazing quietly at the moonlit paper screen. A low lacquered table supports a small glowing paper lamp, ceramic teapot, and single seasonal sweet. A folded paper bookmark and closed dark wooden fan rest calmly along the tabletop edge. Pale moonlight brightens the translucent shoji lattice on the left while a shadowed alcove and hanging scroll line the right background. Cool blue moonlight balances soft golden lamp glow as tea steam lifts gently in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "low dark-lacquered table with paper lamp, ceramic teapot, and porcelain teacup",
+        "bbox": [
+          0.54,
+          0.44,
+          0.86,
+          0.8
+        ]
+      },
+      {
+        "caption": "translucent shoji paper screen etched with swaying moonlit bamboo shadows",
+        "bbox": [
+          0.06,
+          0.03,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "hanging ink scroll resting inside shadowed recessed wooden wall alcove",
+        "bbox": [
+          0.08,
+          0.7,
+          0.56,
+          0.95
+        ]
+      }
+    ]
   }
 }

@@ -1,59 +1,97 @@
 {
   "kind": "blueprint",
   "id": "izumi_studio_desk_kneeling_headpat",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2310,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "izumi_studio_desk_kneeling_headpat",
     "characterId": "hashima_izumi",
     "outfitId": "izumi_atelier_hoodie_shorts",
-    "title": "波岛出海 · 工作室书桌旁的趴膝摸头撒娇",
+    "title": "波岛出海 · 工作室书桌旁的惬意小憩",
     "category": "现代日常",
     "description": "同人社团工作室明亮的书桌旁，画完稿件的出海整个人趴在你的膝盖上。被你伸手抚摸茶色双马尾时，少女舒服得眯起圆圆的双眼，像只小猫咪一样蹭着你的大腿。",
-    "recommendedSize": "832x1216",
-    "location": "creative messy anime studio desk filled with drawing tablets and sketchbooks",
-    "action": "被你伸手抚摸茶色双马尾时，少女舒服得眯起圆圆的双眼，像只小猫咪一样蹭着你的大腿",
+    "recommendedSize": "1536x960",
+    "location": "摆满数位板与草稿本的创意动画工作室",
+    "action": "跪坐在画桌旁的软垫上微仰起脸，眯起双眼像小猫一样惬意放松",
     "timeOfDay": "afternoon",
     "lighting": "warm cheerful studio room lighting mixed with afternoon sunbeams",
-    "camera": "warm slightly high POV medium shot beside sunlit studio drawing desk",
+    "camera": "warm wide angle across the cluttered creative studio floor, dual bright monitor glow reflecting softly beside stacked sketchbooks，宽画幅",
     "mood": "温存与神圣",
-    "promptProse": "Captured from a cozy slightly high POV medium angle beside a cluttered manga studio desk filled with sketchbooks and a drawing tablet, Izumi sits on the floor leaning happily forward with eyes blissfully squinted shut and a soft catlike blush as warm afternoon sunbeams spill across the studio floor.",
+    "promptProse": "Beside a lively cluttered anime studio desk piled high with drawing tablets and open sketchbooks, she kneels happily on a padded floor cushion. Eyes squeezed shut in pure delight, she tilts her smiling cheek gently upward toward a soft comforting touch reaching softly from just beyond the desk corner. Relaxed hands rest calmly against the rounded wooden edge of the rolling chair beside scattered stylus pens and ink erasers. Warm late-afternoon sunlight blends with the soft pastel glow of dual creative monitors illuminating reference boards pinned overhead. The cozy creative workspace radiates youthful warmth, tired satisfaction, and sweet everyday affection.",
     "promptTokens": [
       "creative studio",
-      "cluttered drawing desk",
-      "drawing tablet",
-      "sketchbooks",
-      "sitting on floor",
-      "leaning forward",
-      "resting chin on hands",
-      "closed eyes",
-      "blissful catlike smile",
-      "soft blush",
       "afternoon",
-      "warm sunbeams",
-      "cozy studio lighting",
-      "slightly high angle",
-      "medium shot",
-      "depth of field"
+      "kneeling on cushion",
+      "artist desk",
+      "drawing tablet",
+      "open sketchbooks",
+      "dual monitors",
+      "colored markers",
+      "stylus pens",
+      "pinboard sketches",
+      "rolling chair",
+      "barley tea mug",
+      "sunlit window",
+      "squinting smile",
+      "happy expression",
+      "closed eyes",
+      "catlike comfort",
+      "tilted head",
+      "warm daylight",
+      "screen glow",
+      "wide shot",
+      "cozy clutter",
+      "depth of field",
+      "youthful warmth",
+      "home studio",
+      "wooden floor",
+      "pastel highlights",
+      "cheerful mood",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "animaCaption": "From a warm slightly high POV medium angle beside a sunlit manga studio desk, she sits on the floor leaning happily forward with eyes blissfully closed and a soft blush in afternoon sunbeams.",
+    "animaCaption": "She kneels comfortably on a soft cushion right beside a busy artist desk filled with sketchbooks, colored markers, and a glowing drawing tablet. Squinting happily with a beaming smile, she leans her head sideways like a contented cat enjoying a gentle moment of praise. Stacks of storyboards, a mug of cold barley tea, and tangled stylus cords crowd the warm sunlit wooden desk above her. Rich afternoon rays stream across the bright studio floor, softening the cluttered shelves behind her. The cheerful workspace feels authentic, cozy, and full of creative joy.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "art_studio",
-      "drawing_desk",
-      "sketchbooks",
-      "sitting_on_floor",
-      "closed_eyes",
-      "happy_smile",
-      "soft_blush",
-      "afternoon_sunbeams",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "drawing tablet desk",
+        "bbox": [
+          0.24,
+          0.52,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "sketchbook stack",
+        "bbox": [
+          0.58,
+          0.04,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "glowing monitors",
+        "bbox": [
+          0.06,
+          0.58,
+          0.42,
+          0.94
+        ]
+      }
     ]
   }
 }

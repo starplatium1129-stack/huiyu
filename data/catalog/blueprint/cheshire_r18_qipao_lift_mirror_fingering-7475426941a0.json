@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cheshire_r18_qipao_lift_mirror_fingering",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1100,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "cheshire_r18_qipao_lift_mirror_fingering",
-    "title": "柴郡 · 落地镜前旗袍高撩私密自抚",
+    "title": "柴郡 · 雕花落地镜前的夜色柔光",
     "category": "私密探索",
     "characterId": "cheshire_azur",
     "outfitId": "cheongsam_spring",
@@ -15,11 +15,11 @@
       "solo_nsfw"
     ],
     "description": "东煌客房落地穿衣大镜前，柴郡将冰蓝丝绸旗袍撩高到腰际。她单腿轻轻踩在软凳上，一只手抓住撩起的旗袍下摆，另一只纤细的手指轻巧地在敏感花径间缓缓抚弄。看着镜中自己春意盎然的娇羞模样，她害羞地低下头，猫耳发箍随之倾斜，脸颊泛起红晕——「呜……柴郡明明只是等亲爱的等得太寂寞了……怎么会变得这么热呀……」",
-    "location": "客房古典雕花落地大穿衣镜前",
-    "action": "单腿踩凳撩起旗袍，对着镜子手指轻柔自抚私处，抓住衣摆娇喘，低头使猫耳发箍随之倾斜",
+    "location": "古典雕花落地大穿衣镜前与软凳旁",
+    "action": "单膝轻倚雕花软凳微仰头望向古铜落地镜，指尖轻抚镜框雕花，唇角扬起灵动娇俏浅笑",
     "timeOfDay": "夜间",
     "lighting": "镜前两侧复古壁灯映射的柔和香槟金色光晕",
-    "camera": "mirror reflection, full body, voyeuristic intimate view, focus on blushing face and lifted qipao",
+    "camera": "Refined vertical-framed parlor corner anchored by antique carved mirror",
     "mood": "极乐沉沦",
     "sceneTags": [
       "masturbation",
@@ -31,31 +31,81 @@
       "fake_hair_ornament",
       "heavy_blush"
     ],
-    "promptProse": "She rests one foot on a stool, holding her qipao hem at her waist with one hand while the other rests between her thighs. She lowers her head toward her reflection, tilting the cat-ear headband with it. Warm wall lamps on both sides illuminate the mirror.",
+    "promptProse": "Inside an opulent vintage parlor bedroom at night, she perches playfully on a tufted velvet footstool positioned before a towering gilded floor mirror. With one fingertip tracing delicately along the ornate floral carving of the brass frame, she gazes sideways into the warm shadowed reflection with a bright, mischievous smile. Flickering taper candles perched on nearby marble mantels scatter glistening champagne sparks across deep mahogany paneling and dark patterned rugs. Heavy silk wall drapes frame faint blue moonlight filtering softly from a recessed bay window across the quiet suite. Layered reflections and hushed golden warmth blend effortless whimsy with an intimate, storied parlor elegance.",
     "promptTokens": [
-      "dressing room",
-      "mirror",
-      "light blue china dress",
-      "silk",
-      "gold embroidery",
-      "dress lift",
-      "raised leg",
-      "masturbation",
-      "foot on stool",
-      "holding skirt",
-      "looking down",
-      "heavy blush",
-      "wall lamp",
-      "full body"
+      "1girl",
+      "solo",
+      "perched",
+      "velvet footstool",
+      "touching frame",
+      "playful smile",
+      "mischievous expression",
+      "looking aside",
+      "off-camera gaze",
+      "gilded floor mirror",
+      "carved brass frame",
+      "vintage parlor",
+      "candlelight",
+      "taper candles",
+      "mahogany paneling",
+      "patterned rug",
+      "silk drapes",
+      "bay window",
+      "moonlight",
+      "night",
+      "champagne glow",
+      "warm reflections",
+      "intimate mood",
+      "horizontal framing",
+      "shallow depth of field",
+      "fantasy interior",
+      "ornate textures",
+      "deep shadows",
+      "charming elegance"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand holds the qipao hem while she lowers her face toward her mirror reflection."
+    "animaCaption": "She perches playfully along a plush velvet footstool beside a tall ornate gilded floor mirror inside a quiet vintage bedroom at night. Resting one delicate fingertip against the carved brass mirror frame, she glances sideways into the dusky glass with an affectionate, mischievous grin. Warm candlelight from nearby marble sconces shimmers over dark walnut wall paneling, velvet drapes, and patterned woven carpets. Pale blue moonlight touches the far window edge softly, anchoring the intimate gold reflections in rich evening contrast. Ornate textures and cozy candlelit haze lend the chamber a charming, atmospheric theatrical grace.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall gilded carved floor mirror reflecting candlelight",
+        "bbox": [
+          0.02,
+          0.62,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "tufted velvet footstool beside patterned rug",
+        "bbox": [
+          0.64,
+          0.22,
+          0.96,
+          0.62
+        ]
+      },
+      {
+        "caption": "candlelit marble sconce on dark walnut wall",
+        "bbox": [
+          0.1,
+          0.08,
+          0.46,
+          0.28
+        ]
+      }
+    ]
   }
 }

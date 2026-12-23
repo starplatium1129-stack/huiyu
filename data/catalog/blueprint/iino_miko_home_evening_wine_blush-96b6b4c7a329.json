@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_home_evening_wine_blush",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2008,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "iino_miko_home_evening_wine_blush",
     "characterId": "iino_miko",
@@ -12,33 +12,46 @@
     "outfitId": "evening_plum_blouse",
     "category": "私密温存",
     "description": "居酒屋暖帘半掩的包厢内，弥子解开西服领口的纽扣，几杯清酒下肚后脸颊绯红滚烫，双手托腮，平日严肃的眼神化为迷离动人的依赖。",
-    "recommendedSize": "832x1216",
-    "location": "intimate private izakaya booth",
-    "action": "居酒屋暖帘半掩的包厢内，弥子解开西服领口的纽扣，几杯清酒下肚后脸颊绯红滚烫，双手托腮",
+    "recommendedSize": "1536x960",
+    "location": "私密暖帘半掩的居酒屋包厢内",
+    "action": "坐在居酒屋矮桌旁，双肘支桌轻捧绯红双颊，眼神微醺柔和地望向桌面温热酒壶",
     "timeOfDay": "night",
     "lighting": "cozy warm lantern amber glow casting soft romantic shadows",
-    "camera": "slightly high angle, intimate close-up",
+    "camera": "cozy wide booth framing across the low cedar izakaya table glowing under paper lanterns and noren curtains",
     "mood": "浪漫温存",
-    "promptProse": "Captured from a close slightly high three-quarter angle across a cozy traditional tavern booth, Iino Miko rests her chin on both palms in her plum evening blouse beneath warm paper-lantern light. Flushed deeply from sake, she peers upward with unguarded, sweet tipsy sincerity.",
+    "promptProse": "She rests both elbows upon a low weathered cedar table inside an intimate private izakaya booth shielded by half-drawn linen noren curtains. Cupping her warmly flushed cheeks gently in both palms, she lets out a quiet candid sigh while her tipsy gaze lingers on a small ceramic sake carafe. Beside the flask sit two petite porcelain cups, a small slate dish of grilled skewers, and a folded paper coaster absorbing soft amber reflections. Overhead, a glowing washi paper lantern bathes dark timber wall paneling and neatly stacked ceramic bottles in warm golden intimacy. The snug wide angle pairs authentic evening tavern texture with endearing warmth and hushed late-night confession energy.",
     "promptTokens": [
       "1girl",
       "solo",
-      "short hair",
-      "low twintails",
-      "plum blouse",
-      "open collar",
-      "chin on hands",
-      "blush",
-      "heavy blush",
-      "drunk",
-      "table",
-      "lantern",
-      "night",
-      "slightly high angle",
-      "three-quarter view",
-      "close-up"
+      "izakaya booth",
+      "low cedar table",
+      "elbows on table",
+      "cupping cheeks",
+      "flushed cheeks",
+      "tipsy smile",
+      "looking at flask",
+      "ceramic carafe",
+      "sake cups",
+      "yakitori plate",
+      "wooden chopsticks",
+      "noren curtains",
+      "washi lantern",
+      "amber glow",
+      "dark wood paneling",
+      "stacked bottles",
+      "intimate booth",
+      "cozy tavern",
+      "wide shot",
+      "booth level",
+      "warm evening",
+      "soft shadows",
+      "candid honesty",
+      "shallow depth",
+      "rich texture",
+      "night atmosphere",
+      "photo background"
     ],
-    "animaCaption": "Seen from an intimate slightly high three-quarter close-up across a lantern-lit tavern booth, Miko props her chin in both hands with deeply flushed cheeks and gazes up with sweet, tipsy candor.",
+    "animaCaption": "She leans forward onto a warm wooden izakaya table inside a quiet curtained booth, cradling both flushed cheeks delicately in her palms. Her cheeks glow warmly as slightly drowsy, earnest eyes drift softly toward a ceramic sake flask resting on the table center. Petite porcelain cups, a dark ceramic dish of yakitori skewers, and warm wooden chopsticks scatter naturally across the dark tabletop. Warm amber light from a hanging washi lantern highlights textured plaster walls and half-parted indigo noren curtains behind her. Captured widely at booth height, the candid night scene blends cozy Japanese tavern ambiance with gentle emotional honesty.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -53,6 +66,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "close_up"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic sake carafe and petite cups resting on the weathered cedar table",
+        "bbox": [
+          0.58,
+          0.34,
+          0.86,
+          0.68
+        ]
+      },
+      {
+        "caption": "hanging glowing washi paper lantern casting amber light overhead",
+        "bbox": [
+          0.02,
+          0.56,
+          0.28,
+          0.82
+        ]
+      },
+      {
+        "caption": "half-parted dark indigo linen noren curtains framing the private booth",
+        "bbox": [
+          0.08,
+          0.02,
+          0.68,
+          0.28
+        ]
+      }
     ]
   }
 }

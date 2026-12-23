@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "zero_two_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3336,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "zero_two_lingerie_whisper",
     "characterId": "zero_two",
-    "title": "02 · 绯红小角的蜜糖烙印",
+    "title": "02 · 涂鸦单间的绯红糖果",
     "category": "私密内衣",
-    "action": "跨坐在床头栏杆上，手里捏着一根吃了一半的棒棒糖，头顶一对晶莹的暗红小鬼角在粉发间微颤，碧绿眼影勾勒的青绿双瞳含着戏谑与狂野，俯视着她的达令。",
-    "location": "第13都市种植园宿舍单间，墙壁上绘满了色彩斑斓的绘本涂鸦",
+    "action": "屈腿坐在床头金属横杆上，指尖捏着半根彩色棒棒糖微微晃动，侧头静望墙面绘本涂鸦",
+    "location": "墙壁绘满鲜艳绘本涂鸦的夜间宿舍单间",
     "timeOfDay": "战后夜晚的私密游玩时刻",
-    "lighting": "房间内柔和的未来派暖光从脚底向上漫射，照亮暗红小角与粉色长发的通透质感",
-    "camera": "from below, medium shot",
-    "mood": "叫龙公主的野性不羁与对Darling至死不渝的炽烈占有欲，火辣、狂放而充满野性魅力",
+    "lighting": "床头暖粉霓虹小灯与窗外冷青夜色交织，映亮涂鸦墙面",
+    "camera": "微低斜侧角抓拍，前景床栏与糖果包装纸虚化",
+    "mood": "顽皮不羁、绚烂孤高",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "第13都市种植园宿舍单间，墙壁上绘满了色彩斑斓的绘本涂鸦。跨坐在床头栏杆上，手里捏着一根吃了一半的棒棒糖，头顶一对晶莹的暗红小鬼角在粉发间微颤，碧绿眼影勾勒的青绿双瞳含着戏谑与狂野，俯视着她的达令。 她微微抬眸轻语——“达令~！今天的战斗很拼命嘛！看~这颗棒棒糖沾上了蜂蜜的味道哦……要从我的嘴唇上直接咬过去吗？”",
+    "description": "绘满鲜艳绘本涂鸦的夜间宿舍单间里，她随意坐在床头栏杆横木上，指尖轻转吃到一半的棒棒糖，偏头凝望满墙缤纷涂鸦。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,22 +41,40 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "cross-legged",
-      "on bed",
-      "holding lollipop",
-      "lollipop",
-      "smirk",
-      "looking down",
-      "doodles on wall",
-      "dorm room",
-      "warm lighting",
-      "from below",
-      "medium shot"
+      "colorful dormitory room",
+      "perching on headboard rail",
+      "off-camera gaze",
+      "looking at wall murals",
+      "half-finished lollipop",
+      "painted storybook murals",
+      "candy tin",
+      "open sketchbook",
+      "bright crayons",
+      "crinkled candy wrappers",
+      "pastel markers",
+      "rumpled duvet",
+      "narrow bunk bed",
+      "metal headboard rail",
+      "glowing glass tumbler",
+      "shuttered night window",
+      "warm rose accent light",
+      "cool cyan night glow",
+      "playful rebellious mood",
+      "vibrant eccentric atmosphere",
+      "candid angled framing",
+      "low bedside camera",
+      "shallow depth of field",
+      "rich painted textures",
+      "subtle dust motes",
+      "cozy lived-in clutter",
+      "dramatic color contrast",
+      "quiet night solitude",
+      "soft rim highlights",
+      "night"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from a slightly low angle inside her colorful dormitory room covered in hand-drawn storybook doodles, Zero Two sits comfortably on the bed twirling a sweet lollipop and looking down with bold, teasing affection.",
-    "animaCaption": "Sitting cross-legged on her dorm cot surrounded by colorful wall picture-book doodles, she holds a half-eaten lollipop and gazes down with a wild playful smirk wearing a crimson-and-black patent-leather strappy bralette set with white piping and high-cut hip harness cords.",
+    "promptProse": "Perching casually atop the sturdy metal headboard rail of the narrow bunk bed, she lets one knee bend upward while twirling a half-finished lollipop and gazing sideways toward the colorful wall murals. A small dented bedside shelf holds a tin of fruit hard candies, an open sketchbook bristling with bright crayons, and a glass tumbler catching pink glow. Crinkled candy wrappers, loose pastel markers, and a bent paper bookmark scatter across the rumpled duvet below. To the left, vivid painted picture-book creatures dance across the plaster wall under warm accent light, while a dark shuttered window admits faint cyan night sky on the right background. Warm rose lamp glow collides with cool midnight cyan as curtains stir faintly in a candid angled frame.",
+    "animaCaption": "She perches casually on the sturdy bed headboard rail, twirling a half-eaten lollipop while glancing sideways at the bright hand-painted wall murals. A narrow bedside shelf holds a candy tin, an open sketchbook scattered with crayons, and a glowing glass tumbler. Crinkled candy wrappers and stray pastel markers litter the rumpled mattress corner below. Vivid painted storybook art spreads across the left wall while a shuttered window frames cool night sky on the right background. Warm pinkish lamp glow clashes with cyan night tones in a candid angled low frame.",
     "nsfwTokens": [
       "red lingerie",
       "black leather",
@@ -67,6 +85,41 @@
       "midriff"
     ],
     "nsfwProse": "She wears a striking crimson-red and black patent-leather strappy bralette with crisp white piping, paired with matching briefs and high-cut black hip harness cords across her waist and thighs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "open sketchbook surrounded by bright crayons and fruit candy tin on shelf",
+        "bbox": [
+          0.54,
+          0.68,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "vivid hand-painted storybook mural artwork covering the plaster wall",
+        "bbox": [
+          0.06,
+          0.04,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "rumpled bedding scattered with crinkled candy wrappers and loose markers",
+        "bbox": [
+          0.74,
+          0.24,
+          0.94,
+          0.62
+        ]
+      }
+    ]
   }
 }

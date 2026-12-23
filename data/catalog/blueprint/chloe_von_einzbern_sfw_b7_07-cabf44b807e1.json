@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_07",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 317,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_07",
-    "title": "克洛伊 · 夏日祭的草莓面具",
+    "title": "克洛伊 · 夏日祭的草莓糖",
     "category": "节日约会",
     "characterId": "chloe_von_einzbern",
     "outfitId": "sfw_festival",
-    "description": "克洛伊穿着草莓粉浴衣站在面具摊前，先把一枚狐狸面具扣到自己脸上，又从摊主手里抢到最后一枚草莓糖；她掀开面具对镜头得意眨眼。",
-    "location": "Fuyuki summer festival mask stall",
-    "action": "祭典面具摊戴狐狸面具抢到最后一枚草莓糖，掀面具朝镜头得意眨眼",
+    "description": "黄昏的冬木夏日祭人声渐起，她倚在面具摊木台前举起抢到的最后一枚草莓糖，侧眸端详着晶莹的糖衣与彩绘灯笼。",
+    "location": "冬木夏日祭典面具摊旁",
+    "action": "倚靠在祭典面具摊木台边缘，一手捏着竹签草莓糖举至灯下端详，神情俏皮得意。",
     "timeOfDay": "黄昏",
-    "lighting": "lantern glow at blue evening",
-    "camera": "medium shot, horizontal framing",
-    "mood": "把胜负心变成节日可爱战利品",
+    "lighting": "摊位悬垂的纸灯笼透出暖橙光芒，与黄昏深蓝天幕形成鲜明冷暖层次",
+    "camera": "微低斜侧构图，借前景彩绘木牌与灯笼虚化突出氛围",
+    "mood": "热闹灵动、节日欢欣、狡黠雀跃",
     "sceneTags": [
       "summer_festival",
       "pink_yukata",
@@ -29,21 +29,38 @@
       "wink",
       "evening"
     ],
-    "promptProse": "Holding the strawberry candy in one hand, she lifts the fox mask with the other and winks at the viewer. Lantern glow reaches her face beside the stall's hanging masks.",
+    "promptProse": "She leans playfully against the timber counter of a summer festival stall, tipping her head aside as her gaze sparkles toward a glistening red candied strawberry skewered on a thin bamboo stick. A painted white fox decoration rests beside stacks of wooden prize tokens and a small ceramic saucer filled with loose coin change. Crinkled wax paper wraps the bamboo stick base, a crumpled festival map peeks from the counter edge, and a faint smudge of red sugar glaze marks the counter corner. Rows of colorful paper lanterns and carved wooden display racks rise along the left stall wall, while the right background reveals a stone shrine stairway dissolving into warm twilight crowds and dark pine trees. Glowing orange lantern light contrasts brightly against deep indigo dusk skies as paper tassels sway gently, framed from a candid low oblique angle.",
     "promptTokens": [
-      "festival",
-      "fox mask",
-      "candy",
-      "wink",
-      "evening",
-      "holding candy",
-      "mask lift",
-      "lantern light",
-      "summer festival",
-      "medium shot"
+      "leaning against wooden counter",
+      "off-camera gaze",
+      "looking at candied strawberry",
+      "bamboo skewer candy",
+      "summer festival stall",
+      "painted fox ornament",
+      "wooden prize tokens",
+      "ceramic coin saucer",
+      "crinkled wax paper",
+      "folded festival map",
+      "glowing paper lanterns",
+      "swaying paper tassels",
+      "stone shrine stairway",
+      "dark pine silhouettes",
+      "distant festival crowd",
+      "orange lantern lighting",
+      "deep indigo dusk",
+      "warm twilight contrast",
+      "glossy sugar highlights",
+      "playful festive mood",
+      "nostalgic summer night",
+      "low oblique angle",
+      "candid festival framing",
+      "shallow depth of field",
+      "cinematic bokeh lights",
+      "rich night atmosphere",
+      "textured timber counter"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand lifts the fox mask while the other holds the strawberry candy beside the stall."
+    "animaCaption": "She leans against the wooden counter of a festival stall, gazing cheerfully at a glistening candied strawberry on a bamboo stick. A painted white fox ornament sits beside wooden prize tokens and a saucer holding loose coins. Wax paper wraps the stick base, a folded festival map curls nearby, and faint sugar glaze catches the light. Paper lanterns and wooden racks fill the left wall while a twilight shrine stairway and distant pines fade to the right. Warm orange lantern glow meets deep indigo dusk as tassels sway in breeze, shot from a candid low side angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing string of orange and cream festival paper lanterns",
+        "bbox": [
+          0.04,
+          0.04,
+          0.34,
+          0.42
+        ]
+      },
+      {
+        "caption": "painted wooden stall counter with loose coins and prize tokens",
+        "bbox": [
+          0.64,
+          0.24,
+          0.94,
+          0.72
+        ]
+      },
+      {
+        "caption": "stone shrine stairway receding into warm dusk crowds on the right",
+        "bbox": [
+          0.22,
+          0.72,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

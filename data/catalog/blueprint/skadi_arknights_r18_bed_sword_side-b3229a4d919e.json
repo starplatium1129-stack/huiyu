@@ -1,43 +1,63 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_r18_bed_sword_side",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 614,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "侧卧在大床上，手垂向床边的巨剑剑柄",
+    "action": "静静侧卧在微皱的深色床榻上，指尖自然垂落搭在床边巨剑冰冷的剑柄上，目光透过舱室窄窗望向深邃夜空。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot, side view, reclining figure and hand on the nearby sword visible",
+    "camera": "低角度斜侧构图，借由巨剑的冷冽金属线条突出空间寂静。",
     "category": "成人",
     "characterId": "skadi_arknights",
-    "description": "私密卧房中，斯卡蒂侧卧在床单间，黑色连衣裙在腰际松拢，暗红领缘映着月光。她的一只手垂向床边入鞘巨剑的剑柄，神情安静而依恋。",
+    "description": "深夜幽暗的舰船舱室内，她安静地侧卧在厚实床榻边缘，一手轻垂向靠在床边的沉重巨剑剑柄，凝望窗外微光。",
     "id": "skadi_arknights_r18_bed_sword_side",
     "kreaStyleHint": "",
-    "lighting": "thin moonlight",
-    "location": "罗德岛舱室",
-    "mood": "警惕下的柔软",
+    "lighting": "舷窗透入清冷蓝白光晕，与床头极暗的琥珀阅读灯形成深海般层次。",
+    "location": "深夜微光的舰船舱室与床边巨剑角落",
+    "mood": "孤寂、沉稳、宛如深海潮汐退去后的悠长夜晚。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
     ],
     "outfitId": "black_rest_dress",
-    "promptProse": "Skadi lies on her side with the black dress gathered at her waist, one hand reaching toward the sheathed greatsword beside the bed; moonlight traces the red neckline and her profile.",
+    "promptProse": "She lies on her side across a rumpled bed inside a dim steel ship cabin late at night, letting one hand dangle over the edge to rest against the cold wrapped hilt of a massive broadsword leaning while gazing off-camera toward the porthole. Along the low bedside table rest a heavy ceramic mug, a metal pocket watch, and a folded dark sea chart cornered by a pebble. cabin clutter gives quiet weight, including water beads along the bolted glass, scuffed floor plating beside the blade tip, minor creases across the pillowcase, and a dormant coiled cable. Left, moonlight filters through the thick recessed window, right, riveted bulkheads absorb dim shadow, and behind, a steel rack holds travel cases in silence. Pale icy blue highlights meet sparse amber desk light across matte surfaces, in a candid low angled perspective.",
     "promptTokens": [
-      "black dress",
-      "on side",
-      "bed",
-      "sheathed sword",
-      "moonlight",
-      "medium shot",
-      "red trim",
-      "lying on side",
-      "reaching"
+      "ship cabin",
+      "night",
+      "greatsword leaning",
+      "side-lying pose",
+      "off-camera gaze",
+      "looking at porthole",
+      "hand on hilt",
+      "rumpled bed",
+      "bedside table",
+      "ceramic mug",
+      "pocket watch",
+      "sea chart",
+      "riveted bulkhead",
+      "steel plating",
+      "narrow porthole",
+      "icy moonlight",
+      "faint amber lamp",
+      "deep sea shadows",
+      "condensation droplets",
+      "cold metal texture",
+      "quiet solitude",
+      "serene night",
+      "scifi interior",
+      "candid low angle",
+      "angled framing",
+      "minimal clutter",
+      "heavy atmosphere",
+      "soft depth of field",
+      "melancholic calm"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "cabin",
@@ -47,7 +67,42 @@
       "moonlight"
     ],
     "timeOfDay": "深夜",
-    "title": "斯卡蒂 · 剑侧长夜",
-    "animaCaption": "She reaches toward the sheathed greatsword beside the bed."
+    "title": "斯卡蒂 · 剑侧长夜的静谧呼吸",
+    "animaCaption": "She lies on her side on a dim ship cabin bed at night, one hand resting loosely on the wrapped hilt of a leaning greatsword while gazing off-camera toward a narrow porthole. A ceramic mug, pocket watch, and folded sea chart sit on the bedside table. Bolted glass condensation, scuffed steel flooring, and creased pillows add quiet realism. Cold moonlight enters on the left, riveted walls darken the right, and silent racks recede behind her. Icy blue light meets faint amber glow in a candid angled frame.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive dark greatsword leaning beside rumpled bed edge",
+        "bbox": [
+          0.14,
+          0.7,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "heavy ceramic mug and metal pocket watch on bedside table",
+        "bbox": [
+          0.54,
+          0.06,
+          0.76,
+          0.24
+        ]
+      },
+      {
+        "caption": "thick bolted cabin porthole glowing with icy moonlight",
+        "bbox": [
+          0.1,
+          0.06,
+          0.38,
+          0.24
+        ]
+      }
+    ]
   }
 }

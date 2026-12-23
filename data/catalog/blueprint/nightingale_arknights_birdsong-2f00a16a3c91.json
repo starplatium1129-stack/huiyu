@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_birdsong",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3036,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nightingale_arknights_birdsong",
     "characterId": "nightingale_arknights",
     "outfitId": "standard",
-    "title": "夜莺 · 窗外的鸟鸣",
+    "title": "夜莺 · 清晨休息室窗外的鸟鸣",
     "category": "泰拉日常",
     "description": "窗外传来两声鸟鸣。她停下手里的书，侧耳听了一会儿，指给你看停在枝头的小鸟。",
-    "location": "休息室窗边",
-    "action": "聆听窗外鸟鸣",
+    "location": "晨风轻拂的宁静休息室木格窗边",
+    "action": "安静坐于窗边软垫藤椅上双手轻交，微微偏首聆听窗外枝头清脆的鸟鸣",
     "timeOfDay": "清晨",
     "lighting": "柔和晨光",
-    "camera": "中景，窗框与树枝同框",
+    "camera": "serene eye-level three-quarter shot framed beside the sunlit wooden casement",
     "mood": "宁静",
     "sceneTags": [
       "sitting",
@@ -26,25 +26,81 @@
       "morning light",
       "medium shot"
     ],
-    "promptProse": "Sitting serenely on a cushioned window seat in a quiet rehabilitation lounge, Nightingale tilts her head gently toward a small songbird perched outside on a blossoming plum branch. Translucent lace curtains filter soft morning sunlight, casting gentle light over her white dress, blonde hair, and Sarkaz horns.",
-    "animaCaption": "Seated serenely on a cushioned window seat behind translucent lace curtains, she tilts her head gently to listen to a songbird perched outside on a blossoming branch. Soft morning sunlight washes quietly across the lounge.",
+    "promptProse": "Seated calmly in a cushioned wicker chair next to an open wooden casement window, she rests both hands peacefully together along her lap. Her head tilts softly sideways toward the fluttering sheer curtain as she listens intently to faint birdsong echoing from leafy branches just outside. Crisp dawn light pours gently over the painted sill, warming delicate white blossoms perched inside a slender ceramic bud vase. Muted sage plaster walls and pale linen textures absorb the cool morning glow without harsh glare. The hushed composition exudes deep healing calm, delicate breath, and quiet renewal.",
+    "animaCaption": "She sits peacefully inside a cushioned wicker chair beside an open wooden window on a calm, bright morning. Tilting her head gently off-camera toward the green branches outdoors, she listens quietly to morning birdsong carried by the breeze. Sheer white curtains billow softly beside a slender ceramic vase holding delicate pale blossoms along the painted sill. Gentle dawn light softens sage plaster walls and calm shadowed corners inside the restful room. A serene three-quarter framing expresses stillness, healing comfort, and quiet awareness.",
     "promptTokens": [
-      "sitting",
-      "cushioned window seat",
-      "head tilted",
-      "songbird on branch",
-      "translucent lace curtains",
-      "soft morning sunlight",
-      "window light",
-      "medium close-up"
+      "1girl",
+      "solo",
+      "seated in chair",
+      "wicker chair",
+      "listening quietly",
+      "off-camera gaze",
+      "gentle expression",
+      "open window",
+      "morning breeze",
+      "sheer curtain",
+      "leafy branches",
+      "ceramic bud vase",
+      "white blossoms",
+      "painted sill",
+      "sage wall",
+      "dawn light",
+      "soft shadows",
+      "muted palette",
+      "healing calm",
+      "quiet room",
+      "eye-level three-quarter shot",
+      "shallow depth of field",
+      "peaceful atmosphere",
+      "delicate light",
+      "restorative mood",
+      "natural air",
+      "gentle curves",
+      "minimalist charm",
+      "serene morning"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "cushioned wicker lounge chair bathed in soft dawn light",
+        "bbox": [
+          0.22,
+          0.14,
+          0.94,
+          0.68
+        ]
+      },
+      {
+        "caption": "billowing sheer white curtain beside open wooden window",
+        "bbox": [
+          0.02,
+          0.62,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "ceramic bud vase with pale blossoms on window sill",
+        "bbox": [
+          0.46,
+          0.72,
+          0.7,
+          0.88
+        ]
+      }
+    ]
   }
 }

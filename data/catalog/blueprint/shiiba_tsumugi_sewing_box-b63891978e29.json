@@ -1,44 +1,57 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_sewing_box",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2417,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
   "data": {
     "id": "shiiba_tsumugi_sewing_box",
     "characterId": "shiiba_tsumugi",
     "outfitId": "plaid_casual",
-    "title": "椎叶紬 · 缎带盒里的线头",
+    "title": "椎叶紬 · 清晨客厅的针线盒手作",
     "category": "居家手作",
-    "description": "紬从收纳盒里挑出一段缎带，拆开打结的线头。颜色已经选好了，只差把它整理平整。",
-    "location": "living room",
-    "action": "颜色已经选好了，只差把它整理平整",
+    "description": "清晨阳光柔和的客厅地毯上，她盘腿坐在敞开的木质针线盒前，低头认真地把彩色线团整理平整，神态安静专注。",
+    "location": "晨光温和、布满家居暖意的客厅角落",
+    "action": "安稳盘腿坐在矮桌旁软垫上，双手轻扶彩色线团两端细细理顺，垂眼专注手作。",
     "timeOfDay": "morning",
-    "lighting": "soft daylight",
-    "camera": "gentle slightly high three-quarter angle across low living-room table, wooden sewing box, and morning light, medium shot",
-    "mood": "耐心",
-    "promptProse": "Framed from a gentle slightly high three-quarter perspective across the low living-room table in morning sunlight, Tsumugi sits beside an open wooden sewing box and carefully works a stubborn knot loose from a smooth ribbon between both hands.",
+    "lighting": "清晨窗光柔和铺洒在木质针线盒与彩色线轴上，阴影细腻而干净",
+    "camera": "斜上方微俯视角，突出针线盒、剪刀与五彩线轴的细腻材质层次，宽画幅",
+    "mood": "宁静、细致、带着手作温度的清晨时光",
+    "promptProse": "Seated cross-legged on a woven floor cushion beside a low living room table, she lowers her calm off-camera gaze straight onto neatly sorted wooden spools while smoothing the frayed ends of brightly tinted thread carefully between her fingers. Directly ahead sits a vintage hinged wooden craft box opened wide, flanked by a pair of compact brass shears and a tiny ceramic pin dish. Stray thread snippets, folded fabric swatches, and a soft cloth tape measure add honest handmade clutter across the table corner. Potted leafy houseplants glow softly along the left window ledge, pale paneled cabinetry anchors the right wall, and a warm armchair fades gently into the sunlit background. Clear morning sunbeams balance gentle domestic shadows as faint dust motes float inside a slightly elevated diagonal candid frame.",
     "promptTokens": [
-      "bright morning living room",
-      "low wooden table",
-      "sitting",
-      "open sewing box",
-      "thread spools",
-      "untying ribbon knot",
+      "seated",
+      "cross-legged",
+      "living room",
+      "photo background",
       "looking down",
-      "focused gentle expression",
-      "morning window daylight",
-      "calm home interior",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "off-camera gaze",
+      "wooden craft box",
+      "thread spools",
+      "brass shears",
+      "pin dish",
+      "thread snippets",
+      "tape measure",
+      "fabric swatches",
+      "floor cushion",
+      "houseplants",
+      "pale cabinetry",
+      "armchair",
+      "morning sunlight",
+      "soft shadows",
+      "floating dust",
+      "handmade calm",
+      "focused mood",
+      "slightly elevated angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic warmth",
+      "cozy"
     ],
-    "animaCaption": "Framed from a gentle slightly high three-quarter angle over the sunlit low table, Tsumugi looks down patiently untying a ribbon knot beside her open wooden sewing box.",
+    "animaCaption": "Seated cross-legged beside a low living room table, she gazes down attentively at wooden spools while smoothing colorful thread ends between her hands. An open hinged craft box, compact brass shears, and a ceramic pin dish occupy the tabletop. Stray snipped threads, small swatch scraps, and a tape measure lend authentic handmade detail. Sunlit houseplants line the left ledge, pale cabinets stand right, and a cozy armchair blurs behind. Crisp morning rays illuminate soft wood shadows in a slightly elevated diagonal candid shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -56,6 +69,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "looking_down"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "an open hinged wooden craft box filled with spools",
+        "bbox": [
+          0.56,
+          0.16,
+          0.9,
+          0.56
+        ]
+      },
+      {
+        "caption": "potted houseplants glowing along a bright window ledge",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "pale paneled cabinetry along the quiet living room wall",
+        "bbox": [
+          0.08,
+          0.72,
+          0.72,
+          0.98
+        ]
+      }
     ]
   }
 }

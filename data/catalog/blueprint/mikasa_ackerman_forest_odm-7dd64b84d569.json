@@ -1,41 +1,53 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_forest_odm",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 979,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "立体机动装置疾驰",
-    "camera": "cowboy shot, high-speed ODM flight between giant trees with dual blades drawn",
+    "action": "屈膝半蹲蓄势于粗壮枝干上方，双手紧扣钢缆握把，侧首凝视林海深处的锚点准备疾驰",
+    "camera": "dynamic diagonal wide framing, looking up through canopy",
     "category": "战斗前线",
     "characterId": "mikasa_ackerman",
     "coverageTags": [],
     "description": "树海之间，三笠借着立体机动装置从巨树之间疾掠而过，双刀出鞘带起两道寒芒，红围巾在高速中被拉成一条笔直的线——「障碍越多，我只会更快。」",
     "id": "mikasa_ackerman_forest_odm",
     "lighting": "林隙光束",
-    "location": "树海",
+    "location": "高耸巨树林海",
     "mood": "凌厉迅捷",
     "negativeTokens": [],
     "outfitId": "survey_corps_uniform",
-    "promptProse": "Mikasa flies between giant trees with a blade in each hand and taut maneuver lines. Her red scarf trails behind; shafts of daylight break between the trunks and flash on both blades.",
+    "promptProse": "Perched in a low, coiled crouch atop a moss-covered branch high inside an ancient forest of towering trees, she balances effortlessly against the swaying canopy. Her hands grip twin mechanical anchor triggers as taut steel cables stretch diagonally toward massive bark trunks ahead. With her gaze locked sideways onto the shaded gap between distant trunks, her expression remains calm, sharp, and deeply focused. Shafts of bright daylight slice through dense emerald foliage, illuminating swirling mist, drifting leaves, and textured bark ridges far below. The dizzying vertical depth between sunlit treetops and shadowed forest floor emphasizes height and kinetic tension.",
     "promptTokens": [
-      "flying",
-      "mid-air",
-      "dual wielding",
-      "dual blades",
-      "taut cables",
-      "trailing scarf",
-      "giant trees",
-      "forest",
-      "focused",
-      "serious",
-      "sunlight",
-      "sunbeam",
-      "cowboy shot",
-      "dynamic pose"
+      "giant tree forest",
+      "ancient canopy",
+      "mossy tree branch",
+      "crouching pose",
+      "mechanical anchor handles",
+      "taut steel cables",
+      "sideways gaze",
+      "focused expression",
+      "sunbeams through leaves",
+      "emerald foliage",
+      "forest mist",
+      "drifting leaves",
+      "textured bark",
+      "vertiginous height",
+      "diagonal composition",
+      "dynamic framing",
+      "dappled sunlight",
+      "deep forest shadows",
+      "aerial vantage",
+      "kinetic tension",
+      "high altitude",
+      "wooden boughs",
+      "daylight rays",
+      "wilderness atmosphere",
+      "wide environmental view",
+      "layered depth"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "forest",
       "odm_gear",
@@ -46,7 +58,42 @@
       "sunbeams"
     ],
     "timeOfDay": "白天",
-    "title": "三笠 · 森林立体机动",
-    "animaCaption": "Surging between colossal forest trunks on taut ODM cables, Mikasa levels both steel blades forward while her red scarf streams straight behind her. Sharp shafts of daylight cut through the canopy and glint along her drawn steel."
+    "title": "三笠 · 巨木林海间的疾驰跃迁",
+    "animaCaption": "She perches in a coiled crouch on a mossy high branch inside a dense forest of towering ancient trees. Gripping twin mechanical cable handles, she looks sideways toward a distant gap in the timber where taut steel wires anchor into bark. Bright midday sunbeams pierce the layered emerald canopy, illuminating floating mist and drifting leaves across the forest chasm. Rough tree bark, curling fern moss, and deep shadowed foliage recede dramatically toward the distant forest floor. The diagonal wide framing captures sweeping height and taut momentum across the scene.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.8,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive mossy tree branch supporting her perch",
+        "bbox": [
+          0.64,
+          0.08,
+          0.98,
+          0.78
+        ]
+      },
+      {
+        "caption": "taut steel anchor cables stretching diagonally through air",
+        "bbox": [
+          0.06,
+          0.56,
+          0.44,
+          0.98
+        ]
+      },
+      {
+        "caption": "towering textured tree trunk receding into mist",
+        "bbox": [
+          0,
+          0.02,
+          0.96,
+          0.28
+        ]
+      }
+    ]
   }
 }

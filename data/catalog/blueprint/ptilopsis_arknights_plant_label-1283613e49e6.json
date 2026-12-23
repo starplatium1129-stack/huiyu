@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_plant_label",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3049,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-06T14:56:43.097Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "ptilopsis_arknights_plant_label",
     "characterId": "ptilopsis_arknights",
     "outfitId": "sage_lab",
-    "title": "白面鸮 · 植物标签",
+    "title": "白面鸮 · 上午温室花盆前的植物标签",
     "category": "泰拉日常",
-    "description": "旧标签被水浸得模糊。她写好新的名称和日期，插回原来的花盆。",
-    "location": "温室",
-    "action": "给花盆更换标签",
+    "description": "上午通透的玻璃温室里，她半蹲在木质育苗台前，垂眼认真地把新的木制标签插进微湿的陶土花盆中。",
+    "location": "水汽轻柔、绿植繁茂的植物温室",
+    "action": "屈膝半蹲在矮凳旁，一手轻扶陶盆边缘，一手将写好字样的植物标签稳稳插入土中。",
     "timeOfDay": "上午",
-    "lighting": "温室日光",
-    "camera": "中景，花盆与标签同框",
-    "mood": "认真",
+    "lighting": "高透玻璃顶棚撒下均匀清冽的晨间天光，叶脉呈现通透翠绿，阴影干净柔润",
+    "camera": "侧面平视略俯拍，突出陶盆、水壶与叶片层次，避免正面直拍",
+    "mood": "宁静、细致、井井有条的自然气息",
     "sceneTags": [
       "standing",
       "plant label",
@@ -26,27 +26,80 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "In a climate-controlled greenhouse, Ptilopsis carefully inserts an inscribed acrylic plant marker into a hydroponic seedling tray. Digital calipers, an electronic data slate, and neatly routed irrigation tubes surround the thriving botanical specimens under clean natural daylight.",
-    "animaCaption": "She aligns the white plant label to exact vertical orientation, noting the seedling's growth parameters on her digital clipboard.",
+    "promptProse": "Crouching carefully beside a low wooden potting bench inside the greenhouse, she tilts her head down toward her hands as she presses a fresh wooden marker tag into damp potting soil. Resting immediately in front of her are three terracotta pots brimming with ferns, a tin watering can with a long spout, and a small cardboard box filled with blank labels. Scattered soil granules, a clipped twine roll, and a damp cotton rag clutter the weathered wood planks beside a brass mister. Dense hanging vines drape across the left glass wall, tiered metal trays of seedlings line the right side, and misty condensation softens the arched greenhouse panes in the background. Clear morning zenith light filters through translucent leaves against cool earthy shadows as delicate mist hangs in the air during a slightly high side-profile candid shot.",
+    "animaCaption": "Crouching beside a low potting bench in a bright greenhouse, she looks down at her hands while inserting a fresh wooden label into a terracotta pot. Nearby rest fern pots, a tin watering can, and a box of blank marker tags. Loose soil grains, garden twine, and a damp rag scatter across the plank surface. Hanging vines frame the left glass wall, seedling trays occupy the right, and fogged roof panes fade behind. Crisp morning daylight illuminates glowing foliage and drifting mist in a slightly high side-profile candid frame.",
     "promptTokens": [
-      "standing in greenhouse",
-      "inserting plant marker",
-      "seedling tray",
-      "botanical label",
-      "digital caliper",
-      "clipboard",
-      "hydroponics setup",
-      "glass greenhouse roof",
-      "bright natural light",
-      "medium shot"
+      "crouching",
+      "greenhouse",
+      "potting bench",
+      "looking down",
+      "off-camera gaze",
+      "terracotta pots",
+      "plant label",
+      "wooden marker",
+      "watering can",
+      "brass mister",
+      "garden twine",
+      "damp soil",
+      "hanging vines",
+      "seedling trays",
+      "glass panels",
+      "condensation mist",
+      "morning zenith light",
+      "translucent leaves",
+      "cool shadows",
+      "botanical atmosphere",
+      "calm mood",
+      "slightly elevated angle",
+      "side profile",
+      "candid framing",
+      "shallow depth of field",
+      "naturalistic detail",
+      "serene",
+      "clean composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.92,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "terracotta flower pots filled with ferns and damp soil",
+        "bbox": [
+          0.56,
+          0.04,
+          0.9,
+          0.34
+        ]
+      },
+      {
+        "caption": "a tin watering can with a long curved spout",
+        "bbox": [
+          0.48,
+          0.68,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "hanging green vines draping along the glass wall",
+        "bbox": [
+          0.04,
+          0.02,
+          0.48,
+          0.26
+        ]
+      }
+    ]
   }
 }

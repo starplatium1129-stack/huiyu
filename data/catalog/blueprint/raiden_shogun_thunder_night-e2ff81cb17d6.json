@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_thunder_night",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "raiden_shogun_thunder_night",
     "title": "雷电将军 · 离岛海滨的清凉微风",
     "category": "夏日度假",
     "characterId": "raiden_shogun",
     "description": "离岛的午后海风掠过白沙，雷电影穿着深紫色泳装站在浅浅的浪线旁。她双手扶着遮阳伞柄，回过头确认你是否跟上，长长的紫色发辫被风带向一侧。伞影刚好遮住她的脸，露出带着一点拘谨的浅笑，身后的蓝海与云层在日光里显得格外明亮。",
-    "location": "离岛蔚蓝海岸的白沙滩",
-    "action": "赤足站在白沙浅浪旁，双手扶遮阳伞柄，回眸露出拘谨的浅笑。",
+    "location": "午后晴朗的离岛蔚蓝海岸白沙滩",
+    "action": "静坐在白沙边的矮木躺椅上，双手轻扶着斜插在沙中的遮阳伞木柄，微侧脸颊露出含蓄而宁静的浅笑，远眺海天交界处",
     "timeOfDay": "afternoon",
     "lighting": "clear seaside afternoon light",
-    "camera": "breezy slightly low three-quarter full-body shoreline angle capturing parasol shade, foam-edged sand, and glancing turn",
+    "camera": "wide serene coastal framing beneath the dappled shadow of a beach parasol",
     "mood": "清凉放松、稍显拘谨",
     "sceneTags": [
       "ritou",
@@ -37,34 +37,82 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Captured from a breezy slightly low three-quarter full-body perspective along the foam-edged beach, Ei stands barefoot holding her parasol with both hands and looks back over her shoulder with a soft hesitant smile beneath clear blue skies.",
+    "promptProse": "Along a serene white sand shoreline of an outlying island, she sits gracefully on a low woven wooden beach lounger beneath the cool scalloped shade of a wide cream parasol. Both hands rest lightly around the smooth timber shaft of the umbrella tilted against the afternoon ocean breeze, her posture composed and poised even at leisure. She turns her face slightly toward the rolling turquoise surf, a reserved, delicate smile softening her serene expression as she watches distant sails drift past rocky islets. Sun-bleached pebbles, drifting foam, and slender blades of coastal grass edge the powdery sand beside a small ceramic teacup on a folding stool. Bright azure daylight sparkles across layered waves under wispy summer clouds, balancing noble stillness with refreshing island warmth.",
     "promptTokens": [
-      "parasol",
-      "looking back",
-      "shy smile",
-      "shallow water",
+      "solo",
+      "1girl",
+      "seated",
+      "beach lounger",
+      "composed pose",
+      "hands on parasol",
+      "looking away",
+      "reserved smile",
+      "serene expression",
+      "side profile",
       "white sand beach",
-      "afternoon",
-      "holding parasol with both hands",
-      "barefoot",
-      "parasol shade",
-      "windblown braid",
-      "bright sunlight",
-      "soft lighting",
-      "slightly low angle",
-      "three-quarter view",
-      "full body",
+      "beach parasol",
+      "wooden shaft",
+      "folding stool",
+      "porcelain teacup",
+      "turquoise ocean",
+      "gentle waves",
+      "sea foam",
+      "coastal rocks",
+      "distant islets",
+      "afternoon sunlight",
+      "dappled shade",
+      "azure sky",
+      "summer clouds",
+      "ocean breeze",
+      "crisp daylight",
+      "tranquil mood",
+      "fantasy island",
       "depth of field"
     ],
     "negativeTokens": [
       "cropped feet"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "inazuma_bikini",
     "adult": false,
     "sampleRating": "SFW",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a breezy slightly low three-quarter full-body shoreline angle, Ei stands barefoot on foam-edged sand holding her parasol in both hands as she looks back with a shy smile."
+    "animaCaption": "She sits poised on a low wooden lounger along a white island beach shaded by a wide canvas parasol. Her hands rest lightly against the wooden umbrella shaft planted firmly into the powdery sunlit sand. She gazes softly out toward the turquoise surf and distant rocky islets, a quiet reserved smile gracing her lips. White foam curls over smooth pebbles beside a small folding stool holding a delicate porcelain teacup. Crisp afternoon sunlight dances over the bright azure sea and drifting summer clouds.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wide cream canvas parasol planted diagonally into the white sand",
+        "bbox": [
+          0.02,
+          0.14,
+          0.82,
+          0.72
+        ]
+      },
+      {
+        "caption": "a small wooden folding stool holding a porcelain teacup",
+        "bbox": [
+          0.64,
+          0.64,
+          0.9,
+          0.84
+        ]
+      },
+      {
+        "caption": "turquoise island surf curling onto pale sand near distant rocky islets",
+        "bbox": [
+          0.2,
+          0.6,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

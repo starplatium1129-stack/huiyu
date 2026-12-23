@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_sfw_b9_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1648,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "cartethyia_sfw_b9_04",
-    "title": "卡提希娅 · 埃格拉归途的蓝色花嫁",
+    "title": "卡提希娅 · 埃格拉归途的晨光礼拜堂",
     "category": "圣洁花嫁",
     "characterId": "cartethyia",
     "outfitId": "sfw_bridal",
     "description": "卡提希娅穿着蓝白长裙婚纱站在石板路尽头，金色长辫落在披肩上，头顶光环在彩窗光里微亮；她握住花冠，近乡情怯的神情终于在看见镜头时变成回家的笑。",
-    "location": "old chapel at the entrance to Egra",
-    "action": "礼拜堂门口握花冠深呼吸，近乡情怯转成终于回家的笑",
+    "location": "埃格拉入口的古老礼拜堂门前",
+    "action": "坐在古老石阶门廊旁双手捧着蓝色花环轻轻深呼吸，望向晨光洒满的石路露出终于归家的温柔笑意",
     "timeOfDay": "清晨",
     "lighting": "clear morning light through stained glass",
-    "camera": "full-body shot",
+    "camera": "elevated wide archway framing, golden dawn sunlight",
     "mood": "归乡骑士的花嫁誓约",
     "sceneTags": [
       "wedding_dress",
@@ -29,20 +29,37 @@
       "relieved_smile",
       "morning_light"
     ],
-    "promptProse": "At the old chapel entrance she holds the flower crown in both hands, her hesitant expression easing into a smile toward the viewer. Morning light through the stained glass falls across the gown.",
+    "promptProse": "Seated softly on the worn limestone threshold step of a weathered hillside chapel, she cradles a freshly woven wreath of delicate blue wildflowers in both hands. Closing her eyes briefly with a faint smile, she tilts her face toward crisp dawn sunlight streaming across the stone archway. Golden morning mist curls lightly over mossy cobblestone paths, climbing ivy vines, and iron lantern brackets mounted beside heavy oak doors. Beyond the open threshold, rolling green hills and distant terracotta roofs glow softly beneath a pale sunlit sky. The serene framing wraps her homecoming pause in sacred quiet and gentle warmth.",
     "promptTokens": [
-      "chapel",
-      "flower crown",
-      "morning",
-      "full body",
-      "holding flower crown",
-      "both hands",
-      "smile",
-      "stained glass",
-      "morning light"
+      "old stone chapel",
+      "limestone threshold step",
+      "stone archway",
+      "blue wildflower wreath",
+      "seated pose",
+      "cradling hands",
+      "peaceful smile",
+      "dawn sunlight",
+      "golden morning mist",
+      "mossy cobblestones",
+      "climbing ivy vines",
+      "heavy oak doors",
+      "wrought iron lantern",
+      "rolling green hills",
+      "terracotta roofs",
+      "pale morning sky",
+      "rustic masonry",
+      "homecoming mood",
+      "serene quiet",
+      "wide archway framing",
+      "warm highlights",
+      "cool stone shadows",
+      "sacred atmosphere",
+      "soft breeze",
+      "elevated angle",
+      "shallow depth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +69,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Her hesitant expression eases as she faces the viewer at the chapel entrance."
+    "animaCaption": "She sits gently on the sunlit stone step before an old weathered chapel archway at dawn. Cradling a woven wreath of pale blue wildflowers with both hands, she tilts her face sideways toward warm morning sunlight with a relieved, homecoming smile. Ivy tendrils climb ancient limestone walls beside heavy oak doors and an aged wrought-iron lantern. Soft morning mist drifts over mossy cobblestones leading away toward rolling green hills in the distance. The wide archway framing highlights crisp golden light, rustic masonry, and peaceful relief.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven wreath of delicate blue wildflowers",
+        "bbox": [
+          0.46,
+          0.36,
+          0.62,
+          0.54
+        ]
+      },
+      {
+        "caption": "weathered stone chapel archway and heavy oak doors",
+        "bbox": [
+          0.02,
+          0.06,
+          0.78,
+          0.94
+        ]
+      },
+      {
+        "caption": "worn limestone threshold steps dotted with moss",
+        "bbox": [
+          0.7,
+          0.04,
+          1,
+          0.96
+        ]
+      }
+    ]
   }
 }

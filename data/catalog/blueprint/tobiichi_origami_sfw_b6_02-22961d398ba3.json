@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 91,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "tobiichi_origami_sfw_b6_02",
     "title": "鸢一折纸 · 整备台上的检查记录",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_ast",
     "description": "折纸穿闭合的灰色技术夹克，戴工作手套坐在明亮整备台前。她把停机检测仪平放在防滑垫上，一手按住外壳，另一手检查连接线插口；白发、蓝眼和所有工具都处在均匀灯光下，墙面工具架延伸到画幅边缘。",
     "location": "明亮整备室工作台",
-    "action": "按稳检测仪外壳，检查连接线插口。",
+    "action": "坐在高脚凳上单手按稳检测仪外壳，另一手检查排线插口并仔细核对数据读数",
     "timeOfDay": "day",
     "lighting": "broad even overhead work lights",
-    "camera": "clean three-quarter medium shot across evenly lit technical maintenance workbench",
+    "camera": "balanced three-quarter framing across the brushed-steel workbench, clinical overhead light panels reflecting cleanly off glass gauges，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "maintenance_room",
@@ -30,30 +30,40 @@
       "bright_overhead_lighting",
       "medium_shot"
     ],
-    "promptProse": "Framed in a clean three-quarter medium shot at a bright maintenance workbench lined with wall tool racks, Origami sits wearing work gloves with one hand steadying an inactive diagnostic unit on a rubber mat while her other hand inspects a cable connector with calm, methodical focus. Broad even overhead work lights illuminate every tool clearly.",
+    "promptProse": "Clean overhead LED strips wash a spotless technical maintenance bay in cool, even daylight illumination. Seated steadily on a swivel work stool before a brushed stainless-steel bench, she braces a compact diagnostic casing with her left palm while her right fingertips test the seating of a braided connector plug. Her focused gaze studies the amber status readout and tiny alignment ticks printed beside the recessed socket. Neatly coiled test leads, a digital caliper, and a clipboard checklist sit aligned in crisp parallel rows along the anti-static mat. Soft reflections from recessed wall lockers and frosted glass partitions give the background a disciplined, high-precision calm.",
     "promptTokens": [
-      "bright maintenance room",
-      "workbench",
-      "rubber mat",
-      "wall tool rack background",
-      "sitting",
-      "work gloves",
+      "maintenance workshop",
+      "brushed steel workbench",
+      "seated on stool",
       "diagnostic unit",
-      "one hand steadying device",
-      "inspecting cable connector",
-      "looking down",
-      "calm focused expression",
-      "daytime",
-      "broad even overhead work lights",
-      "clean technical shadows",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "braided cable connector",
+      "anti-static mat",
+      "digital caliper",
+      "inspection clipboard",
+      "amber status screen",
+      "overhead led light",
+      "frosted glass partition",
+      "wall lockers",
+      "focused gaze",
+      "composed expression",
+      "precise posture",
+      "clean reflections",
+      "cool neutral palette",
+      "high precision tools",
+      "three-quarter framing",
+      "orderly layout",
+      "subtle depth of field",
+      "modern sci-fi bay",
+      "anime illustration",
+      "sharp linework",
+      "soft bounce light",
+      "minimalist interior",
+      "technical mood"
     ],
     "negativeTokens": [
       "split panels"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a clean three-quarter medium shot at a bright maintenance workbench, she sits in work gloves steadying a diagnostic unit with one hand and inspecting its cable connector with calm focus under even work lights."
+    "animaCaption": "She sits neatly on a lab stool at a wide brushed-steel workbench inside a brightly lit maintenance room. One hand steadies the matte housing of a portable diagnostic unit while her other fingertips press a braided cable connector firmly into place. Her eyes stay locked on the small amber waveform screen and neatly stamped port labels. Calibrated tools, a digital caliper, and a clipped inspection sheet lie in orderly alignment across the slate anti-static mat. Even cool fluorescent light creates razor-clean highlights across metal edges and glass partitions behind her.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "diagnostic unit",
+        "bbox": [
+          0.44,
+          0.44,
+          0.72,
+          0.72
+        ]
+      },
+      {
+        "caption": "inspection clipboard",
+        "bbox": [
+          0.56,
+          0.74,
+          0.78,
+          0.92
+        ]
+      },
+      {
+        "caption": "brushed steel workbench",
+        "bbox": [
+          0.62,
+          0.14,
+          0.95,
+          0.96
+        ]
+      }
+    ]
   }
 }

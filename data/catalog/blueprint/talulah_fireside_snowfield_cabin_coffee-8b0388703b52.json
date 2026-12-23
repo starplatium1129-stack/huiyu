@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "talulah_fireside_snowfield_cabin_coffee",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1932,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "talulah_fireside_snowfield_cabin_coffee",
     "characterId": "talulah_arknights",
     "title": "塔露拉 · 暴风雪小木屋壁炉旁的温热咖啡",
     "description": "深山暴风雪中隐蔽的原木小屋里，壁炉内松木噼啪燃烧。塔露拉换上一袭柔软的米白色高领毛衣，双手捧着冒出热气的粗陶咖啡杯坐在地毯上取暖。火光映照着她难得松弛下来的柔和神情，眼神中闪烁着难能可贵的安宁。",
     "category": "相伴日常",
-    "location": "极北雪原避难所原木小屋壁炉前",
-    "action": "双手捧咖啡杯坐在炉边地毯，微抿热饮露出浅笑",
+    "location": "极北雪原避难所原木小屋石砌壁炉前",
+    "action": "曲膝坐在炉边厚织地毯上，双手捧起冒热气的陶土咖啡杯，侧颜微暖露出浅淡笑意",
     "mood": "温馨安谧",
     "lighting": "壁炉内橙红木柴火光的温暖照耀",
     "timeOfDay": "夜晚",
-    "camera": "cozy slightly low three-quarter hearthside angle across wool rug catching warm orange firelight on mug and curled tail, cowboy shot",
+    "camera": "Cozy fireside eye-level framing from across the hearth rug, balancing crackling flames left with her silhouette right.",
     "outfitId": "casual_warm_sweater",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cabin",
       "fireplace",
@@ -36,31 +36,73 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "log cabin interior",
-      "roaring fireplace",
-      "casual warm sweater",
-      "cream turtleneck sweater",
-      "sitting on rug",
-      "cupping ceramic coffee mug",
-      "steam rising from mug",
-      "dragon horns",
-      "dragon tail curled beside her",
-      "silver hair draped down",
-      "golden eyes soft",
-      "rare gentle smile",
-      "cowboy shot",
-      "warm orange hearthfire light",
-      "dark wooden logs",
-      "from side",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "1girl",
+      "solo",
+      "seated",
+      "hearth rug",
+      "holding coffee mug",
+      "steaming mug",
+      "gentle smile",
+      "looking at fire",
+      "stone fireplace",
+      "crackling flames",
+      "log cabin",
+      "timber wall",
+      "frosted window",
+      "snowstorm outside",
+      "firewood stack",
+      "warm firelight",
+      "blue moonlight",
+      "color contrast",
+      "winter night",
+      "indoor",
+      "cozy atmosphere",
+      "soft shadows",
+      "rising steam",
+      "textured rug",
+      "intimate warmth",
+      "calm mood"
     ],
-    "promptProse": "Framed from a cozy slightly low three-quarter perspective beside the roaring stone cabin hearth, Talulah sits curled on a wool rug cupping a steaming ceramic mug in both hands as rich orange firelight warms her cream turtleneck and draconic horns.",
-    "animaCaption": "Framed from a cozy slightly low three-quarter hearthside angle across the wool cabin rug, Talulah curls beside the roaring stone fireplace cradling a steaming coffee mug with a rare soft smile.",
+    "promptProse": "She sits comfortably on a thick woven hearth rug beside a crackling stone fireplace inside a remote timber cabin during a northern snowstorm. Cradling a stoneware mug of steaming coffee between both hands, she brings it close to her chin and smiles faintly as she gazes into the dancing embers. Rich orange firelight paints warm highlights across her cheek and catches delicate wisps of rising steam against the dark log walls. Beyond a frosted pane window, pale blue moonlight reflects off windblown snowdrifts piling silently against the timber sill. Stacked firewood and a folded wool throw lie near the hearth ledge, completing the sheltered winter sanctuary.",
+    "animaCaption": "Inside a secluded wooden cabin during a swirling blizzard, she sits relaxed on a thick hearth rug close to a roaring stone fireplace. Both hands wrap warmly around a steaming ceramic coffee mug as she gazes softly toward the glowing embers with a gentle smile. Flickering amber firelight illuminates her profile and curls of vapor drifting upward against rough timber beams. Frost lines the small window behind her, revealing deep indigo snowbanks outside the shelter. Stacked split logs, woven rug textures, peaceful winter warmth, contrasting firelight and cold twilight, cozy narrative mood.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.44,
+      0.88,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "stone fireplace glowing with crackling orange logs",
+        "bbox": [
+          0.18,
+          0.04,
+          0.82,
+          0.36
+        ]
+      },
+      {
+        "caption": "frost-rimmed cabin window showing snowy night outside",
+        "bbox": [
+          0.08,
+          0.66,
+          0.44,
+          0.92
+        ]
+      },
+      {
+        "caption": "steaming stoneware coffee mug cradled in both hands",
+        "bbox": [
+          0.46,
+          0.5,
+          0.6,
+          0.6
+        ]
+      }
     ]
   }
 }

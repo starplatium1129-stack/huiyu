@@ -1,43 +1,55 @@
 {
   "kind": "blueprint",
   "id": "miyabi_shrine_veranda_tea_break",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1065,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "端庄跪坐在缘侧捧茶碗啜饮，微风吹拂巫女大袖与狐耳，眼神沉静平和",
-    "camera": "medium shot, slightly high-angle diagonal three-quarter view along the red shrine veranda",
+    "action": "端正跪坐在神社木质回廊边缘，双手稳稳托住青釉茶碗靠近唇边，目光安静望向铺满青苔与落叶的枯山水庭院。",
+    "camera": "沿木质缘侧纵深方向的斜侧低机位抓拍，前景带出木柱与石灯笼。",
     "category": "日常雅韵",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
       "daily"
     ],
-    "description": "古老重樱神社的朱红木质缘侧上，初秋微风吹落数片金黄银杏。雅身穿宽袍大袖的传统雪白红裙巫女服，端庄地并拢双膝跪坐。她双手捧着细腻碧绿的茶碗细细啜饮，头顶的毛茸茸深色狐耳偶尔轻轻抖动捕捉风声，在喧嚣的都会生活之外觅得一方极致宁静的心境。",
+    "description": "上午清朗的阳光照进古老神社庭院，她端正跪坐在木质缘侧边沿，双手轻捧粗陶茶碗品饮抹茶，神情沉静平和。",
     "id": "miyabi_shrine_veranda_tea_break",
-    "lighting": "庭院枫树间漏下的斑驳明澈晨光与朱红回廊反光",
-    "location": "古老神社木质回廊庭院边",
-    "mood": "静谧清幽",
+    "lighting": "上午澄澈日光透过庭院古枫树叶洒在温润木廊上，形成通透而富有禅意的斑驳光影。",
+    "location": "古老神社的木质回廊缘侧与庭院边",
+    "mood": "沉静、雅致、克制、古寺晨光",
     "negativeTokens": [],
     "outfitId": "traditional_miko",
-    "promptProse": "Framed from a quiet slightly high diagonal three-quarter perspective along the crimson wooden shrine engawa, Miyabi kneels in composed stillness lifting a matcha bowl with both hands as morning tree-filtered light touches drifting autumn ginkgo leaves.",
+    "promptProse": "She kneels gracefully on the sunlit edge of a weathered wooden shrine veranda, cradling a textured ceramic tea bowl with both hands while gazing serenely out across the quiet moss garden. A dark lacquered tea tray, a bamboo whisk resting beside a small canister, and a folded white paper sweet wrap sit near her knees in the foreground. Quiet courtyard details include stray crimson maple leaves resting on the cedar boards, faint woodgrain knots, and morning dew sparkling on smooth stepping stones. To the left thick timber pillars support deep overhanging eaves, to the right a moss-covered stone lantern anchors the tranquil garden, and misty pine hills rise gently in the background. Clean morning sunlight filters softly through swaying leaves as delicate steam drifts from the matcha, framed from a candid low veranda angle.",
     "promptTokens": [
-      "kneeling",
-      "matcha",
-      "bowl",
-      "veranda",
-      "autumn",
+      "kneeling on veranda",
       "holding tea bowl",
-      "both hands",
-      "drinking",
-      "dappled sunlight",
-      "ginkgo leaves",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view",
-      "diagonal composition"
+      "off-camera gaze",
+      "looking at garden",
+      "ancient shrine veranda",
+      "wooden engawa",
+      "ceramic matcha bowl",
+      "lacquered tea tray",
+      "bamboo tea whisk",
+      "tea canister",
+      "stray maple leaves",
+      "moss garden",
+      "stone lantern",
+      "stepping stones",
+      "timber pillars",
+      "overhanging eaves",
+      "misty pine hills",
+      "morning sunlight",
+      "dappled leaf shadows",
+      "rising steam",
+      "morning dew",
+      "serene zen mood",
+      "refined stillness",
+      "candid low angle",
+      "traditional japanese architecture",
+      "rich wood texture"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "shrine",
       "veranda",
@@ -53,6 +65,41 @@
     ],
     "timeOfDay": "上午",
     "title": "星见雅 · 神社回廊的静心抹茶",
-    "animaCaption": "Viewed from a serene slightly high diagonal three-quarter angle along the red wooden shrine veranda, Miyabi kneels calmly raising a matcha bowl to her lips with both hands. Morning light filtered through autumn foliage scatters golden ginkgo leaves and dappled shadows across the timber."
+    "animaCaption": "She kneels gracefully on a weathered wooden shrine veranda, cradling a ceramic tea bowl while gazing out across a moss garden. A lacquered tray, bamboo whisk, and paper sweet wrap sit beside her knees. Stray maple leaves, smooth woodgrain, and dewy stepping stones dot the scene. Timber pillars line the left eaves, a stone lantern sits on the right, and misty pine hills rise behind. Morning light filters through leaves above rising tea steam in a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "lacquered tea tray with bamboo whisk and canister on cedar boards",
+        "bbox": [
+          0.64,
+          0.18,
+          0.92,
+          0.48
+        ]
+      },
+      {
+        "caption": "thick weathered timber pillar and overhanging eaves on the left",
+        "bbox": [
+          0.06,
+          0.04,
+          0.82,
+          0.26
+        ]
+      },
+      {
+        "caption": "moss-covered stone lantern in the sunlit courtyard on the right",
+        "bbox": [
+          0.34,
+          0.72,
+          0.82,
+          0.95
+        ]
+      }
+    ]
   }
 }

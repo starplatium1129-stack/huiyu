@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "sakura_r18_tatami_kneeling_spread",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 178,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sakura_r18_tatami_kneeling_spread",
     "characterId": "matou_sakura",
-    "title": "间桐樱 · 和室床榻·真空围裙与丰满私密",
+    "title": "间桐樱 · 和室榻榻米的静谧暮光",
     "description": "昏暗的和室内榻榻米散发着蔺草香，只系着一条单薄白围裙的樱端庄地跪坐在被褥上。雪白饱满的胸部与丰腴柔美的腰臀曲线在布料边缘若隐若现，她仰起满含泪光的双眸——「只要是学长希望的模样……哪怕是再羞耻的事情，樱都愿意为学长做。」",
     "outfitId": "white_apron_only",
     "sceneTags": [
@@ -21,18 +21,35 @@
       "teary_eyes",
       "paper_lantern"
     ],
-    "promptProse": "Adult Sakura sits on her heels wearing only the white apron, looking tearfully toward the off-frame viewer. Lantern light reaches her face and the near tatami; the room recedes into shadow.",
+    "promptProse": "She kneels neatly with quiet gentle poise directly upon woven pale-green tatami mats inside a hushed traditional Japanese room as golden twilight settles softly outdoors. Both hands rest calmly folded together across her lap, radiating serene stillness and tender quiet composure within the uncluttered wooden interior. Turning her soft delicate face gently upward toward warm amber rays filtering smoothly through translucent paper shoji doors, she offers a faint wistful smile full of calm affection. A low dark cedar tea table, ceramic teapot, and delicate scroll hanging inside an alcove anchor clean geometric tranquility around deep evening shadow bands. Generous serene negative space allows crisp architectural shadow lines and mellow sunset glow to carry subtle intimate warmth.",
     "promptTokens": [
-      "white apron",
-      "kneeling",
-      "sitting on heels",
-      "tatami",
-      "futon",
-      "lantern",
-      "frills",
-      "tearful eyes",
-      "looking up",
-      "lantern light"
+      "traditional tatami room",
+      "woven pale-green mats",
+      "kneeling neatly",
+      "folded hands on lap",
+      "paper shoji screens",
+      "warm evening glow",
+      "low cedar tea table",
+      "ceramic teapot",
+      "hanging wall scroll",
+      "plaster alcove wall",
+      "calm wistful smile",
+      "upward side gaze",
+      "soft amber diffusion",
+      "clean geometric shadows",
+      "uncluttered minimalism",
+      "dark wooden trim",
+      "quiet intimate warmth",
+      "serene stillness",
+      "twilight atmosphere",
+      "low room angle",
+      "delicate rim light",
+      "gentle dust haze",
+      "peaceful interior",
+      "natural reed texture",
+      "graceful composure",
+      "muted warm palette",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -43,16 +60,51 @@
     ],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "和室榻榻米",
-    "action": "只系白色围裙跪坐，仰头泪目",
+    "location": "铺着清新草席榻榻米的静谧传统和室",
+    "action": "安静跪坐在微凉细腻的淡绿榻榻米草席上，双手交叠轻放膝前，微仰面容迎着透过障子纸窗洒入的柔和晚霞浅笑",
     "timeOfDay": "night",
     "lighting": "paper_lantern_light",
-    "camera": "medium_shot",
+    "camera": "serene minimalist low tatami room shot framed by glowing paper shoji doors",
     "mood": "柔媚诱人",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
-    "animaCaption": "She sits on her heels and looks tearfully toward the offscreen viewer beneath the paper lantern."
+    "animaCaption": "In a quiet traditional room bathed in gentle evening glow, she kneels serenely on smooth woven tatami mats framed by soft geometric shadow lines. Her hands rest neatly clasped across her lap as she tilts her face slightly upward toward warm light diffused through pale paper shoji panels. Soft glistening eyes hold quiet gentle warmth and serene vulnerability within the spotless peaceful space. A low wooden tea table with ceramic cups sits softly off-center beside warm plaster walls and dark cedar trim. Minimalist low framing captures understated grace, calm atmospheric hush, and delicate twilight harmony.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent paper shoji sliding screens glowing in twilight",
+        "bbox": [
+          0.05,
+          0.04,
+          0.68,
+          0.36
+        ]
+      },
+      {
+        "caption": "low dark cedar tea table with small ceramic teapot",
+        "bbox": [
+          0.58,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "woven pale-green tatami mats across quiet room floor",
+        "bbox": [
+          0.68,
+          0.04,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

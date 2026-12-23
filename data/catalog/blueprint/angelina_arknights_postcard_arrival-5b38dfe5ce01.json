@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_postcard_arrival",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3079,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-06T14:56:43.026Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "angelina_arknights_postcard_arrival",
     "characterId": "angelina_arknights",
     "outfitId": "mellow_wish",
-    "title": "安洁莉娜 · 旅途明信片",
+    "title": "安洁莉娜 · 文具店的旅途明信片",
     "category": "泰拉日常",
-    "description": "她选出一张画着街景的明信片，准备写给老朋友，告诉对方自己最近过得很好。",
-    "location": "文具店",
-    "action": "挑选城市明信片",
+    "description": "午后阳光透亮的街角文具店内，她轻靠木质旋转明信片架，低头欣喜地翻选绘有城市风景的明信片，木柜散发淡淡纸香。",
+    "location": "木质货架林立、充满纸墨香气的明亮街角文具店",
+    "action": "单肘轻倚木质展示架旁，指尖翻阅彩色城市风景明信片并仔细欣赏背面邮戳图案",
     "timeOfDay": "白日",
-    "lighting": "店内柔光",
-    "camera": "中景，明信片架同框",
-    "mood": "愉快",
+    "lighting": "临街橱窗倾泻进温暖明媚的午后自然阳光",
+    "camera": "斜侧角平视抓拍，前景彩色纸架与印章托盘形成层次",
+    "mood": "轻快憧憬、旅途雀跃",
     "sceneTags": [
       "standing",
       "holding postcard",
@@ -26,25 +26,82 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "Inside a charming stationery boutique, Angelina inspects a scenic watercolor postcard selected from a rotating wire rack. Shelves of colored inks, wax seals, and textured letter paper line the background beneath cozy incandescent ceiling lamps.",
-    "animaCaption": "Spinning the wire postcard carousel with a light flick of her fingers, she selects a vibrant city view to send to her friends.",
+    "promptProse": "Leaning one forearm lightly against the narrow oak counter beside a spinning postcard rack, she flips gently through illustrated city cards with a bright off-camera gaze focused on the painted ink details. A small wooden tray next to her holds a brass wax seal stamp, two fine fountain pens, and a neat bundle of kraft envelopes tied with twine. Stacks of patterned notebooks, tiny ceramic inkwells, and rolls of pastel paper tape clutter the cozy shop shelf behind her elbow. To the left, wide storefront windows open onto bright leafy pavement bathed in daylight, while towering stationery shelves climb quietly into warm shade across the right background. Clear afternoon sunlight balances gentle oak-brown shadows as dust motes glitter softly in a candid angled shot.",
+    "animaCaption": "She leans against a wooden counter beside a spinning postcard rack, browsing illustrated city cards while gazing happily down at the ink details. A wooden tray beside her holds a brass seal stamp, fountain pens, and twine-tied kraft envelopes. Patterned notebooks, tiny inkwells, and rolls of decorative paper tape fill the nearby shelf clutter. Bright storefront windows show leafy sunlit streets on the left while tall stationery racks recede softly along the right background. Warm daylight mixes cleanly with mellow shop shadows as dust floats quietly in a candid angled frame.",
     "promptTokens": [
-      "standing in stationery shop",
+      "bright corner stationery shop",
+      "photo background",
+      "leaning on oak counter",
+      "off-camera gaze",
+      "browsing postcards",
       "spinning postcard rack",
-      "holding scenic postcard",
-      "postcard display",
-      "stationery shelves",
-      "vintage ink bottles",
-      "warm indoor lighting",
-      "medium shot"
+      "illustrated city cards",
+      "wooden pen tray",
+      "brass wax seal stamp",
+      "fountain pens",
+      "kraft envelopes with twine",
+      "patterned notebooks",
+      "ceramic inkwells",
+      "pastel paper tape rolls",
+      "tall wooden shelves",
+      "wide storefront window",
+      "sunlit leafy street",
+      "warm afternoon sunlight",
+      "mellow shop shadows",
+      "floating dust motes",
+      "cheerful wanderlust mood",
+      "cozy nostalgic atmosphere",
+      "candid angled framing",
+      "shallow depth of field",
+      "paper and wood textures",
+      "clean natural lighting",
+      "authentic shop clutter",
+      "soft warm highlights",
+      "travel preparation",
+      "daytime"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "spinning wooden postcard rack packed with colorful illustrated city cards",
+        "bbox": [
+          0.14,
+          0.04,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden tray with brass seal stamp, fountain pens, and twine-tied envelopes",
+        "bbox": [
+          0.56,
+          0.6,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "stationery shelves lined with notebooks, ceramic inkwells, and paper tape rolls",
+        "bbox": [
+          0.08,
+          0.66,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

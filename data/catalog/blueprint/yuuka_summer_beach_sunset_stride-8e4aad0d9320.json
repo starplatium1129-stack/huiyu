@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuuka_summer_beach_sunset_stride",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 917,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐在白色海滩折叠椅上，单手扶着太阳伞遮阳帽，脸颊泛红娇羞侧望",
-    "camera": "slightly low three-quarter side angle beneath beach parasol, warm sunset rim light on ocean, cowboy shot",
+    "action": "坐在白色沙滩折叠椅上双手轻抚膝侧，微微泛红着脸颊侧望落日余晖下的金色海浪",
+    "camera": "Romantic sunset beach shot contrasting glowing golden ocean waves against soft lavender dusk clouds.",
     "category": "海滨度假",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -16,26 +16,40 @@
     "description": "夏日落日熔金的度假海滩边，晚霞将海浪染成了一片温暖的橘粉色。优香坐在遮阳伞下的白色沙滩椅上，深蓝色比基尼勾勒出青春饱满的身段与标志性的丰腴大腿，微风拂动她的发梢与防晒纱巾——「老师……不要总是盯着我的大腿看啦！就算是夏天……也该先涂好防晒油才对吧……！」",
     "id": "yuuka_summer_beach_sunset_stride",
     "lighting": "夕阳金红落日逆光与海面波光粼粼",
-    "location": "基沃托斯海滨度假沙滩",
+    "location": "晚霞染红天际的基沃托斯海滨度假沙滩",
     "mood": "浪漫心动",
     "negativeTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "Captured from a warm, slightly low three-quarter side angle beneath the shaded beach parasol, Yuuka steadies her visor with one hand against the ocean breeze and glances shyly toward the viewer as orange-pink sunset light rims her hair and white wrap.",
+    "promptProse": "She sits relaxed on a crisp white folding canvas beach chair planted gently in warm powdery sand as vivid sunset transforms the shoreline into liquid gold. With her hands resting neatly along the curved wooden armrests and faint shy color warming her cheeks, she turns her serene gaze sideways toward the melting amber sun. Gentle evening waves lap softly along the smooth wet shore, mirroring rose and violet streaks stretching brightly across the vast twilight sky. A wide slatted beach umbrella casts soft elongated dusk shadows diagonally across scattered seashells and gentle footprints. Quiet seaside romance and shimmering golden tranquility glow across the whole horizon.",
     "promptTokens": [
-      "sitting",
-      "beach chair",
-      "parasol",
-      "wind",
-      "sunset",
-      "hand on visor",
-      "blush",
-      "cowboy shot",
-      "from side",
-      "three-quarter view",
-      "slightly low angle",
-      "depth of field"
+      "1girl",
+      "solo",
+      "seated",
+      "folding chair",
+      "beach sand",
+      "soft blush",
+      "shy smile",
+      "looking at sunset",
+      "beach umbrella",
+      "golden waves",
+      "wet shoreline",
+      "seashells",
+      "sunset horizon",
+      "lavender clouds",
+      "rose sky",
+      "coastal breeze",
+      "evening",
+      "outdoor",
+      "romantic mood",
+      "warm rim light",
+      "gold violet palette",
+      "elongated shadows",
+      "peaceful twilight",
+      "wide framing",
+      "shimmering sea",
+      "expansive sky"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "ocean",
@@ -57,6 +71,41 @@
     "title": "早濑优香 · 碧海落日下的海风微抚",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a warm slightly low three-quarter side angle beneath the beach parasol, one hand steadies her visor against the sunset breeze as she looks shyly toward you."
+    "animaCaption": "Seated comfortably in a white canvas folding chair atop soft beach sand at sunset, she gazes shyly sideways toward the glowing horizon dipping into rippling amber surf. Faint rosy color warms her cheeks as gentle coastal breezes stir soft strands of hair beneath the angled shadow of a striped beach umbrella. Glittering gold and rose reflections stretch peacefully across damp wet sand dotted with tiny scattered shells. Expansive lavender clouds crown the tranquil twilight sky with vivid coastal serenity. Tender romantic sunset mood, rich golden and violet palette, airy horizon depth, warm rim light.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "white canvas folding beach chair resting on warm sand",
+        "bbox": [
+          0.54,
+          0.14,
+          0.94,
+          0.72
+        ]
+      },
+      {
+        "caption": "wide beach umbrella casting elongated dusk shadows",
+        "bbox": [
+          0.02,
+          0.02,
+          0.36,
+          0.5
+        ]
+      },
+      {
+        "caption": "golden sunset sun reflecting across gentle lapping waves",
+        "bbox": [
+          0.28,
+          0.62,
+          0.66,
+          0.98
+        ]
+      }
+    ]
   }
 }

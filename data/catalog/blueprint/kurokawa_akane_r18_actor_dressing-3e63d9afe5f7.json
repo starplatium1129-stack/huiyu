@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_r18_actor_dressing",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 968,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "跪坐烤箱旁，一手持勺，一手擦去腿上的面粉",
+    "action": "跪坐在整洁明亮的烤箱前木质地垫上，一手轻握木勺一手轻拭膝边微白面粉，望向炉窗微笑",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "cowboy shot, eye-level with the kneeling subject",
+    "camera": "warm low three-quarter framing, crisp golden morning light",
     "category": "成人",
     "characterId": "kurokawa_akane",
     "coverageTags": [
@@ -20,28 +20,42 @@
     "id": "kurokawa_akane_r18_actor_dressing",
     "kreaStyleHint": "",
     "lighting": "厨房窗户透入的清亮晨光",
-    "location": "晨光厨房烤箱旁",
+    "location": "晨光洒落的温馨厨房烤箱旁",
     "mood": "日常私密温情",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "kitchen_apron_only",
-    "promptProse": "Adult Akane kneels beside the oven with her apron slipped below her chest, holding a spoon and wiping flour from her inner thigh. Clear morning window light reaches the oven and her hands.",
+    "promptProse": "Kneeling comfortably on a woven mat before a stainless wall oven in a sunlit home kitchen, she leans lightly toward the glowing glass door. One hand holds a clean wooden mixing spoon while her other fingertips softly brush a faint dusting of white flour from the floor beside a ceramic mixing bowl. Looking sideways toward the golden tray of baking pastry visible behind the warm oven pane, she smiles warmly with quiet domestic joy. Crisp morning sunlight streams obliquely over pale countertop marble, copper measuring cups, and a small potted herb resting on the windowsill. Soft airborne flour motes shimmer delicately across the warm airy room.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "naked apron",
-      "bare breasts",
-      "kneeling",
-      "spoon",
-      "flour",
-      "oven",
-      "kitchen",
-      "morning light",
-      "cowboy shot"
+      "photo background",
+      "sunlit home kitchen",
+      "stainless wall oven",
+      "woven floor mat",
+      "kneeling pose",
+      "wooden mixing spoon",
+      "dusted white flour",
+      "ceramic mixing bowl",
+      "gentle smile",
+      "sideways gaze",
+      "baking tray glow",
+      "pale marble counter",
+      "copper measuring cups",
+      "potted basil windowsill",
+      "morning sunlight",
+      "golden backlight",
+      "floating flour motes",
+      "clean wood floor",
+      "warm domestic mood",
+      "wholesome atmosphere",
+      "low angle framing",
+      "three quarter composition",
+      "tactile textures",
+      "airy shadows",
+      "culinary detail",
+      "shallow depth"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "kitchen",
@@ -56,7 +70,42 @@
       "daylight"
     ],
     "timeOfDay": "清晨",
-    "title": "黑川茜 · 晨光厨房单薄围裙",
-    "animaCaption": "One hand holds the spoon while the other wipes flour from her inner thigh."
+    "title": "黑川茜 · 晨光厨房的面粉与笑意",
+    "animaCaption": "She kneels on a woven mat beside an open sunlit kitchen oven glowing softly with morning warmth. Holding a wooden mixing spoon in one hand, she brushes a trace of flour beside a speckled ceramic mixing bowl while watching the baking tray with a gentle smile. Clear morning rays graze pale marble counters, copper measuring cups, and a fresh potted basil plant by the window. Tiny floating flecks of flour glint softly in the golden backlight above the clean wood floor. The low three-quarter framing captures wholesome morning warmth and tactile culinary detail.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "stainless kitchen oven with glowing warm glass door",
+        "bbox": [
+          0.24,
+          0.02,
+          0.88,
+          0.42
+        ]
+      },
+      {
+        "caption": "speckled ceramic mixing bowl and dusted flour on floor",
+        "bbox": [
+          0.64,
+          0.44,
+          0.92,
+          0.72
+        ]
+      },
+      {
+        "caption": "sunlit kitchen counter with copper cups and potted herb",
+        "bbox": [
+          0.06,
+          0.56,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

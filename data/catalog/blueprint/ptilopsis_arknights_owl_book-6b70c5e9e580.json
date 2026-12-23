@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_owl_book",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3048,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "ptilopsis_arknights_owl_book",
     "characterId": "ptilopsis_arknights",
     "outfitId": "cloud_caress",
-    "title": "白面鸮 · 鸮类图鉴",
+    "title": "白面鸮 · 机柜旁的鸮类生态图鉴",
     "category": "泰拉日常",
     "description": "图鉴里的一只鸮正望向镜头。她停在这一页，认真比较图注里的两种叫声。",
-    "location": "图书馆",
-    "action": "在数据机柜旁一丝不苟地翻看记载猛禽生态习性的鸟类图鉴",
+    "location": "摆放数据机柜与高大书架的安静研究图书馆角落",
+    "action": "端坐在数据机柜旁的金属折叠椅上，双手一丝不苟地捧着厚重鸟类生态图鉴，低头仔细检索书页上的猛禽资料",
     "timeOfDay": "下午",
     "lighting": "书架柔光",
-    "camera": "中近景，鸟类图鉴清晰",
+    "camera": "structured three-quarter interior framing balancing glowing server racks on one side with neat library shelves in depth",
     "mood": "好奇",
     "sceneTags": [
       "sitting",
@@ -26,31 +26,79 @@
       "soft light",
       "medium close-up"
     ],
-    "promptProse": "Ptilopsis sits at a polished oak library desk, analytically comparing feather distribution diagrams in an open hardcover ornithology volume. A green banker's lamp casts focused light across her grid-lined notebook, mechanical pencil, and the quiet rows of book stacks.",
-    "animaCaption": "Tracing an owl illustration in an open field guide at the oak library table, she quietly cross-references call notes in her open journal. Soft light from a green banker's lamp illuminates the spread pages.",
+    "promptProse": "She sits upright with composed posture on a sleek stool beside a humming server cabinet inside a quiet technical archive library. Both hands hold a thick hardcover ornithology atlas neatly open in front of her, her fingers resting precisely along the page corner. Her gaze stays directed downward across monochrome diagrams of owls and annotated ecological charts with calm, analytical focus. Rows of blinking blue status indicators on the dark server rack contrast against warm oak bookshelves and neatly indexed binders behind her. Cool afternoon daylight from a high skylight mingles evenly with crisp screen glow, giving the room a clean, quiet precision.",
+    "animaCaption": "In a quiet archive library during the afternoon, she sits neatly beside a dark server rack holding an open owl encyclopedia in both hands. She looks downward at the printed diagrams and ecological notes with calm, methodical focus. Soft blue indicator lights glow gently along the technical cabinet beside her shoulder. Neat wooden bookshelves, labeled binders, and a slim metal cart line the peaceful background corridor. Balanced overhead skylight illuminates the open pages and casts crisp subtle shadows across the tiled floor.",
     "promptTokens": [
-      "sitting",
-      "library",
-      "bookshelves",
-      "open book",
-      "bird illustration",
-      "notebook",
-      "pen",
-      "banker lamp",
+      "1girl",
+      "solo",
+      "seated on stool",
+      "holding open book",
+      "focused expression",
       "looking down",
-      "indoors",
+      "analytical mood",
+      "hardcover atlas",
+      "owl illustrations",
+      "archive library",
+      "server rack",
+      "blinking status lights",
+      "wooden bookshelves",
+      "labeled binders",
+      "metal cart",
+      "tiled floor",
       "afternoon",
-      "lamplight",
-      "upper body",
-      "from above"
+      "overhead skylight",
+      "cool blue glow",
+      "balanced lighting",
+      "clean aesthetic",
+      "structured composition",
+      "three-quarter view",
+      "depth of field",
+      "quiet interior",
+      "crisp detail",
+      "calm atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open hardcover owl encyclopedia",
+        "bbox": [
+          0.44,
+          0.38,
+          0.62,
+          0.6
+        ]
+      },
+      {
+        "caption": "dark server rack with blue status lights",
+        "bbox": [
+          0.08,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden bookshelves and binders in background",
+        "bbox": [
+          0.06,
+          0.68,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

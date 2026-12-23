@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_sfw_b5_08",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1557,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "hori_kyouko_sfw_b5_08",
     "title": "堀京子 · 冬夜被炉里的橘子",
@@ -12,11 +12,11 @@
     "characterId": "hori_kyouko",
     "outfitId": "sfw_winter",
     "description": "客厅被炉，她半个身子缩在被炉里剥橘子，头发放下来散在肩上；电视的光映在她脸上，是忙碌一天后难得的懒散时刻。",
-    "location": "冬夜家中被炉",
-    "action": "披散头发缩进被炉，悠闲剥开一只橘子。",
+    "location": "冬夜温馨明亮的居家被炉客厅",
+    "action": "长发微散地蜷坐进温暖被炉，低头双手悠闲剥开一颗新鲜橘子，眉眼放松地欣赏桌上暖色灯影。",
     "timeOfDay": "夜晚",
     "lighting": "television_light",
-    "camera": "three quarter view, medium shot",
+    "camera": "cozy eye-level horizontal framing over the edge of the heated low table, showing warm evening living room depth",
     "mood": "自然日常、细腻表情",
     "sceneTags": [
       "hori_kyouko",
@@ -36,25 +36,37 @@
       "close_view",
       "horizontal_composition"
     ],
-    "promptProse": "Tucked halfway under the thick quilt of the living-room kotatsu on a quiet winter night, Hori wears her chunky oatmeal cable-knit sweater with her chestnut hair falling loose around her shoulders. Leaning comfortably against the low table beside a small dish of winter citrus, she peels a bright mandarin orange with unhurried ease while soft light from an off-frame television flickers gently across her relaxed face and warm living room.",
+    "promptProse": "She tucks herself comfortably beneath the thick quilted cover of a low heated wooden table inside a cozy living room on a winter night. With long hair falling loosely over her shoulders, both hands carefully peel back the bright rind of a fresh mandarin orange. Her relaxed downward gaze stays focused intently off-camera on the citrus segments and the small woven basket nearby. Two steaming ceramic teacups, curled orange peels, and a neat pile of mandarin fruits rest on the dark wooden tabletop. Warm amber overhead light wraps the snug household interior in comforting golden calm, contrasting gently against frosted dark windowpanes beyond.",
     "promptTokens": [
-      "sitting",
-      "kotatsu",
-      "peeling fruit",
-      "orange",
-      "plate",
-      "relaxed",
-      "slight smile",
-      "living room",
-      "television",
-      "warm lighting",
-      "night",
-      "winter",
-      "three quarter view",
-      "medium shot"
+      "cozy winter living room",
+      "photo background",
+      "heated low wooden table",
+      "snuggled under thick quilt",
+      "peeling mandarin orange",
+      "long loose hair",
+      "relaxed downward gaze",
+      "off-camera gaze",
+      "fresh citrus segments",
+      "curled orange peels",
+      "woven bamboo fruit basket",
+      "steaming ceramic teacup",
+      "dark wooden tabletop",
+      "soft quilted table drape",
+      "warm amber ceiling light",
+      "frosted night window",
+      "curtained window background",
+      "snug household warmth",
+      "casual winter evening",
+      "horizontal table framing",
+      "shallow depth of field",
+      "tactile knit and fabric",
+      "comforting golden palette",
+      "peaceful everyday slice",
+      "gentle indoor shadows",
+      "unhurried quiet mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -64,7 +76,33 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Tucked warmly under the winter kotatsu blanket in her oatmeal cable-knit sweater, Hori unhurriedly peels a mandarin orange beside a small plate. Soft television light and warm room shadows soften her relaxed evening expression.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits snuggled comfortably under a thick quilted heated table inside a warm family living room at winter night. Her loose hair drapes forward as both hands leisurely peel a bright orange mandarin resting over the tabletop. She looks softly downward at her hands with a content, unhurried smile reflecting the cozy evening mood. A small bamboo basket heaped with mandarins and a warm stoneware teacup sit beside scattered orange peels. Golden household lighting fills the room while deep winter darkness rests quietly beyond the curtained window.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.8,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "heated quilted low table",
+        "bbox": [
+          0.56,
+          0.08,
+          0.98,
+          0.92
+        ]
+      },
+      {
+        "caption": "mandarin basket and teacup",
+        "bbox": [
+          0.5,
+          0.64,
+          0.74,
+          0.9
+        ]
+      }
+    ]
   }
 }

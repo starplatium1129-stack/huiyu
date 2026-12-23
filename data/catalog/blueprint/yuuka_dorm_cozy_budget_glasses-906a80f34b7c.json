@@ -1,40 +1,58 @@
 {
   "kind": "blueprint",
   "id": "yuuka_dorm_cozy_budget_glasses",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 916,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "戴着红框眼镜蜷坐在布艺沙发上，抱着抱枕与手账本，神情放松慵懒",
-    "camera": "medium shot, slightly low angle",
+    "action": "蜷坐在布艺沙发柔软角落里怀抱绒面抱枕，微微偏头望向暖橘落地灯散开的柔光，一脸放松惬意。",
+    "camera": "微低斜侧近景，借前方矮茶几与手账本营造温暖包裹感",
     "category": "居家生活",
     "characterId": "hayase_yuuka",
     "coverageTags": [
       "daily"
     ],
-    "description": "温馨静谧的学生宿舍内，暖黄色的床头灯将房间照得一片柔和。优香戴着一副秀气的红色细框眼镜，穿着宽松的淡蓝色毛衣蜷坐在柔软的沙发软垫上，膝上摊着手账本，身边搁着一杯冒着香气的热可可——「呼……终于把下季度的预算做完了。偶尔像这样戴着眼镜偷个懒，可千万不能让研讨会其他人看到哦……」",
+    "description": "夜晚温暖宁静的宿舍房间里，她抱着软绵抱枕蜷坐在布艺沙发上，身旁放着合上的手账本与温热可可杯，神情放松慵懒。",
     "id": "yuuka_dorm_cozy_budget_glasses",
-    "lighting": "温馨暖黄床头台灯与壁炉微光",
-    "location": "千年学生宿舍私人房间",
-    "mood": "温馨治愈",
+    "lighting": "暖色落地灯将沙发与靠垫染成融融橘金，窗外深蓝夜色映出柔和对比",
+    "location": "铺着软毯、夜灯温馨的学生宿舍客厅角落",
+    "mood": "慵懒、安心、结束忙碌日程后的彻底放松",
     "negativeTokens": [],
     "outfitId": "budget_cozy_no_mug",
-    "promptProse": "Yuuka curls into the sofa with a pillow against her chest and the finished budget ledger on her knees, her cocoa on the side table. Warm yellow bedside lamplight and a faint fireplace glow warm the red frames of her glasses.",
+    "promptProse": "She curls comfortably into the plush corner of an upholstered dormitory sofa, hugging a soft throw pillow loosely while turning her relaxed drowsy gaze toward the warm floor lamp glowing gently off-camera. A low wooden side table beside her holds a steaming ceramic mug of hot cocoa, a closed leather-bound budget planner, and a compact desk calculator. A tiny knitted coaster, stray clipped receipt slips, a capped ballpoint pen, and an extra folded blanket corner add cozy lived-in warmth. On the left sheer dark curtains frame faint blue distant city lights, on the right simple floating shelves display neat binders and tiny plants, and in the background a softly lit bedroom corner rests calmly in shadow. Warm amber lamplight contrasts gently with cool midnight window blue as faint cocoa steam drifts lazily upward, captured from a candid angled view.",
     "promptTokens": [
-      "ledger",
-      "pillow",
-      "curled up",
-      "sofa",
-      "cocoa",
-      "lamplight",
-      "low twintails",
-      "red-framed glasses",
-      "warm lighting",
-      "medium shot",
-      "low angle"
+      "curled up on sofa",
+      "hugging throw pillow",
+      "relaxed drowsy smile",
+      "looking sideways",
+      "off-camera gaze",
+      "cozy student dorm",
+      "plush upholstered sofa",
+      "wooden side table",
+      "steaming cocoa mug",
+      "closed budget planner",
+      "desk calculator",
+      "knitted coaster",
+      "clipped receipt slips",
+      "ballpoint pen",
+      "folded blanket",
+      "sheer window curtains",
+      "distant city lights",
+      "floating wall shelves",
+      "neat binders",
+      "warm floor lamp",
+      "late night break",
+      "warm amber lighting",
+      "cool midnight blue",
+      "rising steam wisps",
+      "comforting restful mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dormitory",
       "bedroom",
@@ -48,9 +66,44 @@
       "mug_on_side_table"
     ],
     "timeOfDay": "夜晚",
-    "title": "早濑优香 · 宿舍夜灯下的账簿与可可",
+    "title": "早濑优香 · 沙发夜灯下的账簿与可可",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The finished ledger rests on her knees and cocoa on the side table beside the sofa."
+    "animaCaption": "She curls into a plush upholstered dorm sofa hugging a throw pillow, gazing sleepily toward the glowing floor lamp. A wooden side table holds a steaming cocoa mug, closed budget planner, and desk calculator. A knitted coaster, clipped receipts, pen, and folded blanket corner add cozy realism. Sheer curtains reveal distant city lights left, tidy shelves hold binders right, and a dim corner recedes behind. Warm amber light meets cool midnight window blue and rising steam from a candid angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden side table holding a steaming cocoa mug, closed planner, and calculator",
+        "bbox": [
+          0.56,
+          0.62,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "glowing warm floor lamp beside sheer curtains showing city lights on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "floating wall shelves holding tidy binders and small potted plants on the right",
+        "bbox": [
+          0.1,
+          0.7,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "cc_nsfw_steaming_bathtub_translucent_solo",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1321,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "斜靠在浴缸边缘，湿透白吊带贴肤透肉，单手在水下自抚，微仰头闭目娇喘",
+    "action": "慵懒斜靠在温热浴缸边缘，单手轻轻撩拨水面涟漪，微仰头闭目感受袅袅水汽与柔和灯光",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, medium angle, intimate bath view",
+    "camera": "intimate slightly elevated side angle across the rippling water surface and softly glowing candlelit tiles",
     "category": "水光私语",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -22,26 +22,41 @@
     "id": "cc_nsfw_steaming_bathtub_translucent_solo",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "水面反射出的柔和烛光与水汽光雾",
-    "location": "弥漫温暖水汽的欧式复古大理石浴室",
+    "location": "深夜弥漫温暖水汽与烛光的复古欧式大理石浴室",
     "mood": "唯美水光",
     "negativeTokens": [],
     "outfitId": "white_bath_camisole",
-    "promptProse": "She reclines in the tub with green hair floating on the water and one hand beneath the water between her thighs, her head tilted back. Candlelight glimmers across the water beneath the rising steam.",
+    "promptProse": "She reclines languidly along the sculpted rim of a deep vintage marble bathtub nestled inside a dimly lit European bathhouse. Warm curling steam rises lazily across the still emerald-tinted water, softening the ornate brass faucets and pale veined stone tiles behind her. Resting her head gently back against the curved basin edge, she closes her eyes in quiet contentment while one hand trails lightly across the glistening water surface to stir delicate concentric ripples. Clustered beeswax candles flicker along the tiled ledge, casting amber pools across the humid air. Golden reflections shimmer against frosted arched glass panes as midnight shadows settle peacefully around the room.",
     "promptTokens": [
-      "bathroom",
-      "marble bathtub",
-      "white camisole",
-      "wet clothes",
-      "see-through",
-      "floating hair",
-      "masturbation",
-      "steam",
-      "closed eyes",
-      "reclining",
-      "head tilted back",
-      "candlelight"
+      "photo background",
+      "vintage marble bathroom",
+      "deep soaking tub",
+      "reclining on tub rim",
+      "curling warm steam",
+      "rippling bath water",
+      "eyes gently closed",
+      "tilted head back",
+      "fingertips tracing water",
+      "beeswax candles",
+      "flickering amber light",
+      "ornate brass faucet",
+      "veined stone tiles",
+      "frosted arched window",
+      "humid midnight air",
+      "golden water reflections",
+      "intimate tranquil mood",
+      "soft mist haze",
+      "elevated side angle",
+      "shallow depth of field",
+      "european classic interior",
+      "warm shadows contrast",
+      "peaceful relaxation",
+      "candlelit ledge",
+      "rippled specular gleam",
+      "quiet night sanctuary",
+      "ceramic floor tiles"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -57,7 +72,42 @@
       "sensual_solo"
     ],
     "timeOfDay": "深夜沐浴",
-    "title": "C.C. · 氤氲浴缸的水波自抚低吟",
-    "animaCaption": "One hand stays beneath the bathwater as her hair floats on the surface."
+    "title": "C.C. · 氤氲大理石浴缸的深夜静憩",
+    "animaCaption": "Inside a candlelit vintage marble bathroom at night, she reclines softly against the curved rim of a deep soaking tub filled with steaming water. With eyes gently closed and chin lifted slightly toward the rising mist, she rests peacefully off-axis from the viewer. One hand dips gracefully into the warm surface, creating faint circular ripples illuminated by nearby flickering flames. Polished brass swan-neck faucets, veined stone walls, and tall frosted arched windows emerge faintly through curling vapor. Warm amber candlelight balances cool shadowed tilework for an intimate, tranquil midnight mood.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep vintage marble bathtub filled with steaming rippling water",
+        "bbox": [
+          0.42,
+          0.05,
+          0.98,
+          0.94
+        ]
+      },
+      {
+        "caption": "polished ornate brass swan-neck faucet against veined stone",
+        "bbox": [
+          0.26,
+          0.72,
+          0.56,
+          0.92
+        ]
+      },
+      {
+        "caption": "cluster of flickering beeswax candles on the tiled ledge",
+        "bbox": [
+          0.16,
+          0.06,
+          0.42,
+          0.28
+        ]
+      }
+    ]
   }
 }

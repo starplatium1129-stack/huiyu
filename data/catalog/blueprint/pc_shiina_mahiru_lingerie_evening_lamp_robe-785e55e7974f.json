@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_shiina_mahiru_lingerie_evening_lamp_robe",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19057,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_shiina_mahiru_lingerie_evening_lamp_robe",
     "characterId": "shiina_mahiru",
     "outfitId": "sensual_lace_lingerie",
-    "title": "椎名真昼 · 暖灯卧房的香槟蕾丝告白",
+    "title": "椎名真昼 · 暖灯卧房的静谧夜话",
     "description": "雨声渐歇的安静夜晚，房间里只亮着一盏柔和的米白床头灯。真昼披着象牙白真丝晨袍坐在床沿，袍襟轻敞，香槟金边纯白睫毛蕾丝内衣与白色过膝丝袜在暖光下显得格外圣洁又动人。她双颊泛着清浅绯红，指尖轻攥晨袍衣带，鼓起勇气直视着你的眼睛。",
     "location": "点着柔和米白床头灯的整洁温馨卧室",
-    "action": "坐于床沿指尖轻捻象牙白晨袍系带，双颊微红温柔直视",
+    "action": "安静坐在柔软床沿微侧着身子，指尖轻搭在松软棉枕边缘，双颊微红目光柔和望向暖黄灯罩",
     "timeOfDay": "静谧深夜",
     "lighting": "床头灯柔暖鹅黄光晕，细腻呈现睫毛蕾丝与真丝光泽",
-    "camera": "平视中景，前景留出柔和空间感凸显诚挚与羞怯",
+    "camera": "wide warm-toned bedroom composition angling across the cream bedside lamp, crisp bedsheets, and soft curtained window",
     "mood": "纯洁、羞涩、鼓足勇气的深情交付",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "sitting_on_bed",
@@ -33,19 +33,38 @@
       "intimate"
     ],
     "promptTokens": [
-      "tidy warm bedroom",
-      "sitting on bed edge",
-      "holding robe sash",
-      "blushing",
-      "sincere tender gaze",
-      "warm bedside lamp",
-      "night",
-      "soft shadows",
-      "medium shot",
-      "indoors"
+      "1girl",
+      "seated on bed",
+      "leaning slightly",
+      "hand on pillow",
+      "soft blush",
+      "gentle expression",
+      "looking away",
+      "ivory bedding",
+      "linen pillow",
+      "bedside lamp",
+      "cream lampshade",
+      "honey amber glow",
+      "nightstand",
+      "ceramic vase",
+      "sheer curtains",
+      "indigo night",
+      "botanical prints",
+      "wooden desk",
+      "tidy bedroom",
+      "warm shadows",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "intimate mood",
+      "soft textures",
+      "photo background",
+      "cozy evening",
+      "warm palette",
+      "peaceful atmosphere"
     ],
-    "promptProse": "Sitting gracefully on the edge of the bed in the soft glow of a cream bedside lamp, Mahiru Shiina lightly fingers the sash of her open ivory silk robe. Her champagne-trimmed white scalloped lace lingerie and white thigh-high stockings look delicate and pure as she meets the viewer's gaze with a heartfelt blush.",
-    "animaCaption": "Seated on the lamplit bed, she lightly holds the sash of her open ivory robe while meeting the viewer's eyes with a shy blush.",
+    "promptProse": "Inside an immaculate, cozy bedroom softened by late-evening lamplight, she sits poised along the edge of a neatly made bed draped in warm ivory sheets. One slender hand rests softly against the plump corner of a linen cushion while a delicate blush warms her cheeks and her gentle gaze drifts toward the glowing fabric lampshade beside her. Honeyed amber light radiates across fine woven textiles, framed botanical prints, and a tidy timber desk lined with neat paperbacks. Beyond sheer pleated curtains, faint indigo dusk hushes the quiet residential street outside. Luminous warm shadows and effortless domestic harmony wrap the tranquil evening moment in understated intimacy.",
+    "animaCaption": "Seated gracefully on the side of a soft bed in a tidy evening bedroom, she leans subtly toward the comforting glow of a cream fabric bedside lamp. Her fingers rest gently along the corner of a plump pillow, cheeks touched with soft warmth as her tender gaze lingers near the golden light. Ivory cotton bedding folds smoothly across the mattress beside a neat timber nightstand holding a small ceramic vase. Sheer pale curtains soften the deep indigo night sky fading quietly outside the window. Warm ambient illumination and gentle textures create a serene, heartfelt intimate atmosphere.",
     "negativeTokens": [],
     "nsfwTokens": [
       "white lace lingerie",
@@ -56,6 +75,41 @@
     "nsfwProse": "The parted ivory silk robe reveals white eyelash lace trimmed in champagne gold alongside a matching garter belt and white thigh-high stockings.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "bedside lamp",
+        "bbox": [
+          0.18,
+          0.68,
+          0.56,
+          0.88
+        ]
+      },
+      {
+        "caption": "ivory bed",
+        "bbox": [
+          0.48,
+          0.08,
+          0.96,
+          0.86
+        ]
+      },
+      {
+        "caption": "ceramic vase",
+        "bbox": [
+          0.42,
+          0.78,
+          0.6,
+          0.9
+        ]
+      }
     ]
   }
 }

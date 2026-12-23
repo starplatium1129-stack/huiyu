@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1605,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_03",
     "title": "毛利兰 · 年末抽奖的意外惊喜",
@@ -12,11 +12,11 @@
     "characterId": "mouri_ran",
     "outfitId": "sfw_refined_daily",
     "description": "年末商店街抽奖摊前，小兰穿砖红牛角扣大衣，手还停在转轮把手旁，金色小球已经滚入托盘。她先惊讶地睁大眼，再不好意思地举起另一只手笑起来，围巾和灯串映出暖暖的节日气氛。",
-    "location": "年末商店街抽奖摊",
-    "action": "停住抽奖转轮，看见金球后惊讶又不好意思地笑。",
+    "location": "年末灯火暖黄的商店街抽奖摊",
+    "action": "坐于抽奖桌前停住木质转轮，看见滚落的金球后惊讶又欣喜地抿嘴轻笑",
     "timeOfDay": "evening",
     "lighting": "warm festive stall bulbs",
-    "camera": "slightly low angle, three-quarter view, medium shot",
+    "camera": "warm wide street-corner view past the spinning wooden lottery wheel, glowing golden bell and winter paper garlands framing the lively booth",
     "mood": "自然日常",
     "sceneTags": [
       "raffle_drum",
@@ -29,23 +29,41 @@
       "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Framed from a lively slightly low three-quarter angle beside a warmly lit year-end shopping-street raffle stall, Ran keeps one hand by the wooden lottery crank while raising the other in delighted surprise at the golden ball in the tray, warm lights catching her embarrassed smile above her winter scarf.",
+    "promptProse": "Seated on a simple folding stool at a bustling year-end shopping street lottery booth, she pauses her hand gently atop the wooden octagonal spinning drum. Her wide eyes widen with startled delight as a gleaming metallic golden ball rolls neatly down the wooden chute into the ceramic prize tray. A bashful, radiant smile blossoms across her flushed cheeks as she gazes happily down at the glittering grand prize token. Strings of festive paper banners, stacked prize boxes, and glowing warm halogen bulbs brighten the timber stall against the crisp twilight blue street. The joyful December evening buzzes with cozy neighborhood cheer and unexpected good fortune.",
     "promptTokens": [
-      "lottery wheel",
-      "gold ball",
-      "surprised",
       "shopping street",
-      "winter scarf",
-      "hand on crank",
-      "raised hand",
-      "embarrassed smile",
-      "warm lighting",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot"
+      "evening",
+      "winter lottery booth",
+      "seated on stool",
+      "wooden lottery wheel",
+      "golden prize ball",
+      "wooden chute",
+      "prize tray",
+      "stacked gift boxes",
+      "paper banners",
+      "warm string lights",
+      "twilight blue sky",
+      "storefront glow",
+      "surprised smile",
+      "bashful delight",
+      "downward gaze",
+      "flushed cheeks",
+      "resting hand",
+      "wide shot",
+      "street-corner angle",
+      "festive mood",
+      "cozy neighborhood",
+      "golden glow",
+      "soft bokeh",
+      "seasonal cheer",
+      "wood grain",
+      "warm contrast",
+      "natural depth",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from a festive slightly low three-quarter angle at a winter shopping-street raffle booth, Ran pauses with one hand near the lottery drum crank and raises the other in surprised delight over a gleaming golden prize ball."
+    "animaCaption": "She rests seated before a rustic wooden lottery wheel at a glowing winter shopping street booth just as dusk settles in. Surprised and smiling shyly with bright delighted eyes, she watches a shiny gold wooden ball settle into the shallow prize tray right beside her hand. Festive stacked gift boxes, paper bunting, and warm overhead string lights illuminate the cheerful neighborhood stall. Softly blurred evening shoppers and glowing storefront signs line the crisp blue street behind her. The heartwarming seasonal moment feels lively, charming, and wonderfully lucky.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden lottery wheel",
+        "bbox": [
+          0.34,
+          0.44,
+          0.8,
+          0.78
+        ]
+      },
+      {
+        "caption": "golden prize ball",
+        "bbox": [
+          0.72,
+          0.46,
+          0.82,
+          0.56
+        ]
+      },
+      {
+        "caption": "stacked gift boxes",
+        "bbox": [
+          0.2,
+          0.74,
+          0.74,
+          0.96
+        ]
+      }
+    ]
   }
 }

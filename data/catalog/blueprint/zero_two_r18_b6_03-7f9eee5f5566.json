@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "zero_two_r18_b6_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1585,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "zero_two_r18_b6_03",
-    "title": "02 · 种植园军装制服后拉链卡死事故",
+    "title": "02 · 休息室铁柜前的顽皮侧眸",
     "category": "更衣事故",
     "characterId": "zero_two",
-    "description": "讨厌穿规整军官制服的02在换装时后背拉链被肩章带卡死。她双手撑在铁质更衣柜前，身体前倾塌腰，紧绷的红色军官连衣裙被勒得紧贴翘臀，胸口排扣崩开露出深不见底的乳沟与半颗雪乳。她扭头咧嘴露出小虎牙，眼里既烦躁又充满诱惑——「达令再不快点弄好……我就把你的衣服也全部撕烂哦！」",
-    "location": "13部队休息室·换装时",
-    "action": "双手撑在铁质更衣柜前，后背拉链被肩章带卡住，侧头回望等待帮助",
+    "description": "夜间静谧的基地休息室里，她轻倚着一排涂漆铁质更衣柜前微微倾身，回头望向桌角糖罐露出饶有兴致的浅笑。",
+    "location": "夜间灯光清冷的基地金属更衣休息室",
+    "action": "略微前倾地轻靠在微凉的铁质更衣柜门前，双手轻撑住柜沿与矮凳，偏头朝斜后方休息桌上的水果糖罐露出狡黠浅笑。",
     "timeOfDay": "night",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "intimate horizontal medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "顶部白色冷光灯管与斜窗洒入的晚霞余韵交织出干净锋利的明暗对比。",
+    "camera": "微斜侧后方中远斜角构图，借由一排铁柜透视线延伸空间感。",
+    "mood": "慵懒中带着几分俏皮与若隐若现的反叛感。",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,28 +30,40 @@
       "red_horns",
       "fangs"
     ],
-    "promptProse": "Zero Two braces both hands against the metal locker after the rear zipper catches in her epaulet strap. The strained front buttons have opened, and she looks back impatiently for help.",
+    "promptProse": "She leans playfully against a tall row of brushed-metal lockers inside a quiet squad lounge at night, resting both hands on the ledge edge while glancing over her shoulder off-camera toward a glass jar of bright red candies on the corner table. Beside her along the long timber bench lie a metal canteen, a folded blueprint roll, and a scratched plastic ID tag. base clutter populates the neat room, including rubber scuff marks on linoleum tiles, a wall-mounted intercom humming softly, clipped status sheets on a magnetic board, and subtle dust along the locker vents. Left, numbered steel doors recede down the corridor, right, high windows filter cobalt dusk light, and behind, a simple bench table rests beneath fluorescent strips. Cool sterile white overhead light contrasts with muted amber corridor warmth, in a candid angled perspective.",
     "promptTokens": [
-      "white collar",
-      "adult",
-      "1girl",
-      "solo",
-      "red coat dress",
-      "stuck zipper",
-      "open clothes",
-      "topless",
-      "black pantyhose",
-      "red horns",
-      "fangs",
-      "bent over",
-      "looking back",
-      "locker room",
-      "hands on locker",
-      "warm lighting",
-      "medium shot"
+      "scifi lounge",
+      "night",
+      "metal lockers",
+      "leaning pose",
+      "off-camera gaze",
+      "glancing over shoulder",
+      "playful smirk",
+      "timber bench",
+      "candy jar",
+      "metal canteen",
+      "blueprint roll",
+      "ID tag",
+      "linoleum floor",
+      "wall intercom",
+      "magnetic board",
+      "high narrow windows",
+      "cobalt dusk light",
+      "fluorescent strip",
+      "steel doors",
+      "scuff marks",
+      "cool white light",
+      "muted amber glow",
+      "corridor depth",
+      "candid angled framing",
+      "quiet base",
+      "natural clutter",
+      "slight mischief",
+      "clean contrast",
+      "industrial interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -64,6 +76,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "The rear zipper catches in her epaulet strap as both hands brace against the metal locker."
+    "animaCaption": "She leans against a row of metal lockers in a quiet lounge at night, hands resting on the ledge while glancing off-camera toward a jar of red candies on a table. A metal canteen, rolled blueprint, and scratched ID tag lie on the bench. Scuff marks, a wall intercom, and magnetic status sheets add lived-in detail. Numbered steel doors line the left, high cobalt windows glow on the right, and a bench table sits in the background. Cool overhead light meets muted warmth in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "small glass jar filled with bright red candies on corner table",
+        "bbox": [
+          0.6,
+          0.7,
+          0.8,
+          0.86
+        ]
+      },
+      {
+        "caption": "metal canteen and rolled blueprint resting on wooden bench",
+        "bbox": [
+          0.68,
+          0.08,
+          0.9,
+          0.34
+        ]
+      },
+      {
+        "caption": "numbered brushed-metal locker vents receding in perspective",
+        "bbox": [
+          0.1,
+          0.04,
+          0.58,
+          0.26
+        ]
+      }
+    ]
   }
 }

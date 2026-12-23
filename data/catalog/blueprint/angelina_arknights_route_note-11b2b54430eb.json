@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_route_note",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3077,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-06T14:56:43.030Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "angelina_arknights_route_note",
     "characterId": "angelina_arknights",
     "outfitId": "route_windbreaker",
-    "title": "安洁莉娜 · 送信路线",
+    "title": "安洁莉娜 · 晨光长椅的送信路线",
     "category": "泰拉日常",
-    "description": "今天的地址有点多，她在地图上逐个圈出来，规划出一条不用绕远路的路线。",
-    "location": "街边长椅",
-    "action": "对照地图看便签",
+    "description": "清凉明朗的清晨街边长椅上，她坐着将折起的城市地图铺在膝前，指尖对照黄色便利贴核对路线，朝气十足。",
+    "location": "树影清新的清晨街边木质长椅",
+    "action": "坐在街边木质长椅上微微低头，一手压住展开的纸质地图，另一手指尖点着便签轻声念叨。",
     "timeOfDay": "清晨",
-    "lighting": "晨间日光",
-    "camera": "中景，地图和便签同框",
-    "mood": "专注",
+    "lighting": "清透的早晨阳光穿过枝叶洒在纸页上，石砖地面泛起干净爽朗的浅冷阴影",
+    "camera": "斜侧平视微高视角，展现展开地图与街景纵深",
+    "mood": "轻快、朝气、新一天出发前的元气感",
     "sceneTags": [
       "sitting",
       "holding map",
@@ -26,26 +26,81 @@
       "morning light",
       "medium shot"
     ],
-    "promptProse": "Angelina sits on a sun-dappled park bench, studying a folding delivery route map marked with vibrant sticky note tabs. Her scuffed leather courier satchel and a stainless steel thermos flask rest beside her as crisp morning light filters through the trees.",
-    "animaCaption": "Tracing a delivery loop with her ballpoint pen on the folding map, she takes a quick sip from her thermos, energized for the morning route.",
+    "promptProse": "She sits upright on a sunlit wooden sidewalk bench, spreading a creased paper street map across her lap while tracing a yellow sticky note with her fingertip and keeping her bright gaze fixed on the route markings. A small canvas messenger satchel resting right beside her, a tied bundle of stamped envelopes, and a clipped ballpoint pen anchor the bench planks. Fallen golden leaves, a stray rubber band, a corner of a folded receipt, and crisp chalk scratches along the stone curb add charming everyday detail. On the left leafy plane trees shade a narrow cafe awning, on the right a low wrought-iron rail borders a sloping pedestrian plaza, and in the background morning sunlight glances off brick apartment balconies. Fresh golden morning rays contrast brightly with cool cyan pavement shadows as gentle breezes ruffle the map edge, framed from a candid angled perspective.",
+    "animaCaption": "She sits on a sunlit wooden street bench, smoothing an unfolded paper map while checking a yellow sticky note with a bright downward gaze. A canvas satchel, twine-tied envelopes, and clipped pen sit beside her on the slats. Fallen leaves, a stray rubber band, and curb dust lend natural morning texture. Curbside trees shade a cafe awning on the left, an iron rail runs along the right plaza, and brick balconies glint in the background. Crisp morning sun contrasts with cool shadows and rustling paper edges from a candid angle.",
     "promptTokens": [
-      "sitting on park bench",
-      "holding paper map",
-      "delivery route map",
-      "colorful sticky notes",
-      "leather messenger bag",
-      "thermos bottle",
-      "park trees",
-      "morning sunlight",
-      "medium shot"
+      "sitting on bench",
+      "reading paper map",
+      "holding sticky note",
+      "looking down",
+      "off-camera gaze",
+      "cheerful focused mood",
+      "wooden sidewalk bench",
+      "unfolded street map",
+      "yellow sticky note",
+      "canvas satchel",
+      "tied envelope bundle",
+      "ballpoint pen",
+      "fallen leaves",
+      "rubber band",
+      "stone street curb",
+      "plane trees",
+      "cafe awning",
+      "wrought-iron rail",
+      "pedestrian plaza",
+      "brick apartments",
+      "fresh morning light",
+      "cool cyan shadows",
+      "gentle breeze",
+      "rustling paper",
+      "energetic travel vibe",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "small canvas satchel and tied bundle of stamped envelopes resting on the bench",
+        "bbox": [
+          0.54,
+          0.64,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "leafy curbside plane trees shading a striped cafe awning on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "low wrought-iron railing curving beside the brick pedestrian plaza in the background",
+        "bbox": [
+          0.22,
+          0.68,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

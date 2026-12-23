@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_yarai_miu_bikini_twilight_parasol_pier",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19080,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_yarai_miu_bikini_twilight_parasol_pier",
     "characterId": "yarai_miu",
@@ -12,16 +12,16 @@
     "title": "矢来美羽 · 暮色栈道的黑纱遮阳伞",
     "description": "太阳刚沉入海平线的蓝调黄昏里，海风褪去了正午燥热，正合怕晒的吸血鬼少女出来散步。矢来美羽撑着半透黑纱蕾丝遮阳伞缓步走过海滨木栈道，酒红丝绒高叉连身泳装与复古蝙蝠翼颈链在暮色霞光下格外夺目，她偏头轻笑说现在才是最舒服的时光。",
     "location": "晚霞初褪、海风凉爽的黄昏海滨木栈道",
-    "action": "肩扛半透黑纱遮阳伞漫步木栈道，侧眸优雅轻笑",
+    "action": "倚靠在暮色木栈道栏杆旁，肩上轻搭半透黑纱伞柄，侧眸远望海面余晖淡笑",
     "timeOfDay": "蓝调黄昏",
     "lighting": "天际玫瑰紫与橘粉余晖柔和勾勒丝绒质感与海面微光",
-    "camera": "graceful slightly low three-quarter full-body pier angle emphasizing wooden perspective lines, sheer black parasol, and twilight sea",
+    "camera": "wide horizontal coastal shot along the timber boardwalk with low twilight horizon and receding lantern posts",
     "mood": "神秘、优雅、黄昏漫步的惬意浪漫",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "seaside_pier",
       "parasol",
@@ -37,20 +37,38 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "wooden seaside pier",
-      "holding sheer black parasol",
-      "walking barefoot",
-      "twilight ocean horizon",
-      "violet and rose sunset sky",
-      "graceful smile",
-      "full body",
-      "outdoors",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "1girl",
+      "solo",
+      "wooden pier",
+      "seaside boardwalk",
+      "leaning on railing",
+      "dark parasol",
+      "translucent canopy",
+      "holding umbrella handle",
+      "serene smile",
+      "sideways gaze",
+      "blue hour",
+      "twilight sky",
+      "fading coral sunset",
+      "indigo ocean",
+      "gentle ripples",
+      "amber pier lanterns",
+      "wet wood planks",
+      "distant headlands",
+      "evening stars",
+      "cool sea breeze",
+      "wide horizontal",
+      "cinematic lighting",
+      "warm cool balance",
+      "calm atmosphere",
+      "coastal depth",
+      "soft bokeh",
+      "profile silhouette",
+      "tranquil dusk",
+      "photo background"
     ],
-    "promptProse": "Shot from a graceful slightly low three-quarter full-body perspective down the wooden seaside pier at dusk, barefoot Miu rests her sheer gossamer black parasol over one shoulder against the rose-violet twilight ocean in her high-cut wine velvet monokini and antique bat-wing choker.",
-    "animaCaption": "Shot from a graceful slightly low three-quarter full-body angle along the wooden seaside pier against a rose-violet twilight horizon, she walks barefoot with a sheer black parasol over her shoulder in her high-cut blood-wine velvet monokini with crisscross side cords.",
+    "promptProse": "She leans gracefully against the weathered timber railing of a seaside boardwalk at blue hour, resting one forearm casually along the top plank. Her other hand balances the slender wooden handle of an open translucent dark parasol tilted over her shoulder against the cooling breeze. With a serene half-smile, she looks sideways across the darkening bay where fading coral twilight dissolves into indigo ripples. Warm amber post lanterns blink alive down the length of the wooden pier, casting shimmering golden streaks onto the wet planks and calm shallows below. The expansive horizontal frame places her calm profile against wide twilight sky, distant headland silhouettes, and soothing evening stillness.",
+    "animaCaption": "She leans gently against the wooden railing of a coastal pier during twilight, balancing an open translucent dark parasol across one shoulder. Her gaze drifts calmly sideways across the quiet bay, her lips curving into a poised, faint smile. The last band of muted coral fades above dark indigo water while gentle ripples catch the reflections of glowing amber pier lanterns. Salt-weathered planks lead back along the curved boardwalk toward misty distant headlands beneath early evening stars. Captured in a wide horizontal frame, the scene blends cool blue-hour air with soft lantern warmth and quiet elegance.",
     "negativeTokens": [],
     "nsfwTokens": [
       "high-leg velvet monokini",
@@ -60,6 +78,41 @@
     "nsfwProse": "High-leg cuts and crisscrossed black satin side cords define her figure cleanly in the deep wine velvet swimsuit.",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open translucent dark parasol with slender wooden handle tilted over shoulder",
+        "bbox": [
+          0.06,
+          0.2,
+          0.44,
+          0.68
+        ]
+      },
+      {
+        "caption": "weathered timber boardwalk railing stretching into twilight perspective",
+        "bbox": [
+          0.54,
+          0.02,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "warm glowing amber pier lantern post reflecting off calm twilight water",
+        "bbox": [
+          0.16,
+          0.72,
+          0.64,
+          0.86
+        ]
+      }
     ]
   }
 }

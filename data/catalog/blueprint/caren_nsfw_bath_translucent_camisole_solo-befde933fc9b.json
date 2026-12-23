@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "caren_nsfw_bath_translucent_camisole_solo",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 219,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "caren_nsfw_bath_translucent_camisole_solo",
-    "title": "卡莲 · 迷雾浴池的湿身黑丝自抚低吟",
+    "title": "卡莲 · 迷雾大理石浴池的深夜静谧",
     "category": "水光私语",
     "characterId": "caren_hortensia",
     "description": "热气缭绕的私密大理石浴缸中，温暖的清水荡漾着涟漪。卡莲身上仅穿一件极薄的黑色真丝吊带小睡裙斜靠在浴缸边缘，浸水的薄纱紧紧吸附在雪白胸脯与细腰上，粉嫩乳晕隐隐透现。银白发丝沾湿贴在白皙侧颈，她单手在温水下悄然探入双腿内侧自抚，指尖泛起圈圈微波，微昂起发烫的脸颊咬住下唇发出压抑不住的娇喘——「哈啊……水温太高了……心跳快得停不下来……」",
-    "location": "弥漫水汽白雾的欧式古朴大理石浴室",
-    "action": "斜靠在浴缸边缘，湿透黑吊带贴肤透肉，单手在水下自抚，微昂头咬唇娇喘",
+    "location": "弥漫温暖白雾与烛影的欧式古朴大理石浴室",
+    "action": "斜倚在光滑微凉的雕花浴缸边缘，单手轻抚水面泛起涟漪，微仰头轻阖双眸感受水汽静静萦绕。",
     "timeOfDay": "深夜沐浴",
     "lighting": "烛台暖光在水面反射出的粼粼金波",
-    "camera": "cowboy shot, medium angle, intimate bath view",
+    "camera": "Low horizontal side-angle three-quarter framing through soft curling vapor veils, pale veined marble and golden sconce light softening deep serene shadows.",
     "mood": "唯美水光",
     "sceneTags": [
       "bathroom",
@@ -29,25 +29,38 @@
       "hand_between_legs",
       "sensual_solo"
     ],
-    "promptProse": "She reclines against the tub rim with one hand beneath the water between her thighs and her head tilted back. Candlelight breaks into gold reflections across the steaming water.",
+    "promptProse": "Reclining serenely against the curved glossy rim of a freestanding antique marble bathtub deep inside a hushed European-style bathhouse at midnight, she lets one damp arm drape effortlessly along the cool sculpted stone ledge. Her slender fingertips stir faint circular ripples across warm opalescent water hidden beneath curling sheets of thick silver steam. Wet pale hair clings delicately along the curve of her temple and neck as she tilts her head slightly backward with eyes softly half-closed against gentle glowing warmth. Brass wall sconces flicker behind tall frosted glass windows, casting soft amber highlights across veined travertine pillars and neatly folded pale towels set far back on a wooden bench. Timeless hushed intimacy surrounds the misty sanctuary.",
     "promptTokens": [
-      "bathroom",
-      "marble bathtub",
-      "black silk nightgown",
-      "spaghetti straps",
-      "wet clothes",
-      "see-through",
-      "masturbation",
-      "steam",
-      "cowboy shot",
-      "reclining",
-      "head back",
-      "hand between legs",
-      "candlelight",
-      "water reflection"
+      "antique marble bathroom",
+      "midnight",
+      "curved bathtub rim",
+      "reclining pose",
+      "arm resting on edge",
+      "stirring water ripples",
+      "opalescent water",
+      "thick rising steam",
+      "damp pale hair",
+      "head tilted back",
+      "half-closed eyes",
+      "off-camera gaze",
+      "serene expression",
+      "brass wall sconces",
+      "amber candlelight",
+      "veined marble pillars",
+      "frosted glass window",
+      "deep quiet shadows",
+      "classical sanctuary",
+      "misty diffusion",
+      "side-angle three-quarter",
+      "shallow depth of field",
+      "warm cool balance",
+      "water reflections",
+      "intimate calm",
+      "timeless poise",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -60,6 +73,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She reclines against the tub rim with one hand submerged between her thighs."
+    "animaCaption": "Reclining calmly against the curved rim of an antique marble tub in a hushed European bathhouse at midnight, she drapes one arm softly along the smooth stone edge. Her fingertips stir subtle gleaming ripples across steaming opalescent water wrapped in rising silver vapor. Damp pale hair brushes her temple as she tilts her head back quietly with serene half-closed eyes. Warm flickering brass sconces illuminate veined travertine pillars, frosted arched glass, and deep peaceful shadows. Side-angle three-quarter framing evokes misty quietude and timeless classical poise.",
+    "mossCharacterBox": [
+      0.22,
+      0.26,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "marble bathtub rim",
+        "bbox": [
+          0.44,
+          0.06,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "brass wall sconce",
+        "bbox": [
+          0.1,
+          0.76,
+          0.36,
+          0.92
+        ]
+      },
+      {
+        "caption": "rising bath steam",
+        "bbox": [
+          0.24,
+          0.12,
+          0.68,
+          0.76
+        ]
+      }
+    ]
   }
 }

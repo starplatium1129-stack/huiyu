@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "misaki_nsfw_bath_gloves_off_solo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 411,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "斜倚于玫瑰泡沫浴缸，贝齿轻扯白蕾丝手套指尖将其蜕下，星眸含笑凝望观众",
+    "action": "斜倚于飘满玫瑰花瓣的泡沫浴缸中，单手轻托下颌，星光眸影含笑凝望浮在水面的烛火",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, close-up, eye level",
+    "camera": "wide luxurious bathhouse framing centered on the sculpted porcelain tub, drifting steam, and flickering rose-scented candles",
     "category": "单人成人",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "misaki_nsfw_bath_gloves_off_solo",
     "kreaStyleHint": "",
     "lighting": "浴室暖金壁灯与水面波光",
-    "location": "宿舍浴室浴缸",
+    "location": "宿舍典雅浴室浴缸",
     "mood": "常盘台女王的卸防诱惑与专属特权",
     "negativeTokens": [
       "from behind",
@@ -28,36 +28,39 @@
     ],
     "nsfwProse": "",
     "outfitId": "sensual_lace_lingerie",
-    "promptProse": "Misaki lounges in the opulent marble bathtub facing the viewer in wet translucent white lace lingerie that accentuates her delicate collarbone, ample cleavage, and shoulders glistening with water droplets; she points her silver remote with a confident, teasing wink amid floating rose petals.",
+    "promptProse": "She reclines luxuriously inside a deep sculpted porcelain soaking tub brimming with billowy white foam and drifting crimson rose petals. One hand rests delicately along the curved ceramic rim while her other fingertips trail slowly across fragrant floating blossoms near her chin. Her graceful teasing smile softens in the dim glow as her sparkling eyes linger upon small golden votive candles flickering along the marble ledge. Soft curls of warm fragrant steam spiral upward toward arched brass fixtures, fogged wall mirrors, and potted trailing ivy silhouetted in low nightlight. The expansive horizontal composition marries lavish floral tranquility with golden candlelight reflections and hushed midnight indulgence.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "long blonde hair",
-      "star pupils",
-      "golden eyes",
-      "white lace lingerie",
-      "wet clothes",
-      "translucent fabric",
-      "see-through",
-      "wet skin",
-      "water droplets",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
-      "reclining in marble bathtub",
-      "holding TV remote",
-      "playful wink",
-      "steam",
-      "rose petals",
+      "1girl",
+      "solo",
       "luxury bathroom",
-      "warm amber lighting",
-      "cowboy shot"
+      "porcelain bathtub",
+      "reclining",
+      "foam bubbles",
+      "rose petals",
+      "hand on tub rim",
+      "playful smile",
+      "looking at candle",
+      "votive candles",
+      "marble ledge",
+      "rising steam",
+      "brass faucet",
+      "bath salts jar",
+      "fogged mirror",
+      "trailing ivy",
+      "warm candlelight",
+      "golden reflections",
+      "velvety shadows",
+      "wide shot",
+      "tub level",
+      "opulent calm",
+      "floral bath",
+      "intimate serenity",
+      "soft bokeh",
+      "atmospheric mist",
+      "midnight luxury",
+      "rich textures"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathtub",
@@ -69,9 +72,44 @@
       "eye_contact"
     ],
     "timeOfDay": "深夜",
-    "title": "食蜂操祈 · 蜕下手套的浴缸夜",
+    "title": "食蜂操祈 · 玫瑰泡沫的浴缸夜色",
     "nsfwTokens": [],
-    "animaCaption": "Reclining in the marble tub facing the viewer, her wet translucent lace lingerie reveals her delicate collarbone, cleavage, and star-pupil eyes.",
-    "adultArtistHint": "@hiten (hitenkei)"
+    "animaCaption": "She lounges leisurely back inside an ornate clawfoot tub overflowing with fluffy bubbles and scattered deep-red rose petals. Resting one slender hand smoothly along the porcelain rim, she watches flickering golden tea candles dancing along the wet marble shelf. Her playful poised smile softens beneath delicate wisps of rising bath steam catching warm honey candlelight. Vintage brass faucets, crystal bath salts jars, and misted arched mirrors recede gently into velvety twilight shadows behind her. Framed widely at tub level, the serene evening bath radiates opulent charm, luminous water shimmer, and quiet solitude.",
+    "adultArtistHint": "@hiten (hitenkei)",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep sculpted porcelain soaking tub filled with fluffy bubbles and rose petals",
+        "bbox": [
+          0.46,
+          0.04,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "cluster of warm glowing golden votive candles along the wet marble ledge",
+        "bbox": [
+          0.36,
+          0.72,
+          0.6,
+          0.96
+        ]
+      },
+      {
+        "caption": "vintage curved brass faucet gleaming through pale curling bath steam",
+        "bbox": [
+          0.24,
+          0.08,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

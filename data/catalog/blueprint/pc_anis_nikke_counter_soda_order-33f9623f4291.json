@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_anis_nikke_counter_soda_order",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3912,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_anis_nikke_counter_soda_order",
     "characterId": "anis_nikke",
@@ -12,27 +12,45 @@
     "title": "阿尼斯 · 托盘上的第一杯汽水",
     "category": "日常生活",
     "description": "阿尼斯把今天的第一杯汽水端出了柜台。金黄胸针别在黑色女仆裙前，白荷叶围裙沾了一道斜光。她一边把吸管推正，一边低头盯着快冒出杯沿的气泡。",
-    "location": "前哨咖啡柜台",
-    "action": "左手平托一杯汽水，右手把吸管推到玻璃杯边。",
+    "location": "阳光洒入的前哨基地咖啡柜台前",
+    "action": "斜坐在高脚木质吧台凳上，左手稳稳托住冒着细泡的玻璃汽水杯，右手将吸管轻轻推至杯沿，目光专注地落在杯口气泡上",
     "timeOfDay": "日间",
     "lighting": "soft window light",
-    "camera": "cowboy shot, from side",
+    "camera": "angled close environmental framing across the bright cafe bar counter",
     "mood": "爽朗",
     "promptTokens": [
-      "cafe",
-      "counter",
-      "tray",
-      "drinking glass",
-      "drinking straw",
-      "holding tray",
+      "solo",
+      "1girl",
+      "perched",
+      "seated",
+      "bar stool",
+      "leaning forward",
+      "holding glass",
       "looking down",
-      "window",
-      "sunlight",
-      "cowboy shot",
-      "from side"
+      "gentle smile",
+      "relaxed pose",
+      "cafe counter",
+      "polished wood",
+      "serving tray",
+      "tall glass",
+      "iced soda",
+      "bubbles",
+      "ice cubes",
+      "condensation",
+      "drinking straw",
+      "ceramic mugs",
+      "espresso machine",
+      "pendant lamp",
+      "daylight",
+      "morning sun",
+      "warm highlights",
+      "sci-fi cafe",
+      "clean interior",
+      "shallow depth of field",
+      "soft bokeh"
     ],
-    "promptProse": "She balances a glass of soda on a serving tray in her left hand and nudges its straw upright with her right. Her eyes follow the bubbles rising into a collar of foam under the window light.",
-    "animaCaption": "She watches the foam reach the rim while keeping the tray level.",
+    "promptProse": "At a sunlit outpost cafe counter polished to a warm sheen, she perches comfortably on a round swivel stool, leaning one elbow lightly against the wooden countertop. Her left hand steadies a tall frosted glass brimming with sparkling amber soda and clinking ice cubes, while her right fingers carefully nudge a paper straw against the rim. A small amused smile curls her lips as she gazes attentively down at the rising fizz and condensation beads running down the glass. In the soft background, brushed steel espresso gear, neatly stacked ceramic cups, and warm pendant lamps glow beneath tall reinforced windows. Crisp morning daylight cuts across the wooden grain and metallic tray, lending the sci-fi outpost corner a cheerful, easygoing warmth.",
+    "animaCaption": "She perches on a round stool at a polished wooden outpost cafe counter, leaning slightly forward with relaxed posture. One hand cradles a tall iced soda glass shimmering with amber fizz while the other pushes a straw cleanly to the rim. Her eyes focus playfully on the rising bubbles and cool condensation droplets beading along the glass surface. Warm pendant lamps, stacked ceramic mugs, and a brushed metal serving tray fill the counter behind her. Bright morning sunlight pours through wide windows, highlighting sparkling ice cubes and soft indoor dust motes.",
     "sceneTags": [
       "cafe",
       "counter",
@@ -53,6 +71,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall frosted glass of sparkling amber soda with ice cubes and straw",
+        "bbox": [
+          0.46,
+          0.44,
+          0.76,
+          0.62
+        ]
+      },
+      {
+        "caption": "a brushed metal serving tray resting on the polished wooden cafe counter",
+        "bbox": [
+          0.64,
+          0.14,
+          0.94,
+          0.72
+        ]
+      },
+      {
+        "caption": "glowing pendant lamps and stacked mugs near a steel espresso machine",
+        "bbox": [
+          0.06,
+          0.62,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

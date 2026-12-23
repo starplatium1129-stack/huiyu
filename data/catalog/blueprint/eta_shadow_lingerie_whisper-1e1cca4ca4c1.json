@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3516,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "eta_shadow_lingerie_whisper",
     "characterId": "eta_shadow",
     "title": "埃塔 · 实验台旁的秒速昏睡",
     "category": "私密内衣",
-    "action": "抱着厚厚的设计图纸整个人栽倒在实验椅里呼呼大睡，连体睡衣大帽子半遮住眼睛，嘴里发出可爱的小呼噜",
+    "action": "抱着厚厚设计图纸蜷缩进懒人沙发里熟睡，微张嘴角靠向柔和台灯暖光",
     "location": "暗影庭园第六研究所主实验台旁的懒人沙发上",
     "timeOfDay": "午夜",
     "lighting": "荧光显微镜与多排培养皿发出的冷翠绿微光，与实验台暖白工作灯将沉睡的少女笼罩",
-    "camera": "close-up, slightly high-angle three-quarter view looking down into the beanbag chair",
+    "camera": "cozy high-angle three-quarter shot overlooking the cluttered midnight research corner",
     "mood": "深度嗜睡、天然呆萌、无防备的科研天才日常",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "暗影庭园科技研究所的深夜。被公认为组织最强智慧却也是最嗜睡的埃塔，穿着一套松垮得能把整个人装进去的猫耳摇粒绒连体睡衣。手里还死死抓着新魔导兵器的羊皮纸图纸，整个人却已经一头栽倒在特大号懒人豆袋沙发里陷入深度睡眠。猫耳大兜帽歪歪斜斜地盖住眼睛，露出一小撮紫发，嘴角隐隐挂着一丝浅浅的睡口水——「呼……呼……暗影大人的……新式充能装置……呼呼……睡十秒……就起……」",
     "outfitId": "lavender_fleece_onesie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,25 +40,39 @@
       "from_above"
     ],
     "promptTokens": [
-      "sleeping",
-      "closed eyes",
-      "drooling",
+      "1girl",
+      "solo",
+      "curled asleep",
       "beanbag chair",
-      "hugging papers",
-      "blueprints",
-      "laboratory",
-      "microscope",
-      "green lab glow",
-      "desk lamp",
-      "night",
-      "close-up",
-      "slightly high angle",
-      "three-quarter view",
-      "from above"
+      "hugging blueprints",
+      "closed eyes",
+      "sleeping peacefully",
+      "midnight lab",
+      "workbench clutter",
+      "glass flasks",
+      "brass desk lamp",
+      "amber glow",
+      "rolled schematics",
+      "stacked notebooks",
+      "indigo shadows",
+      "storage shelves",
+      "cozy nook",
+      "quiet laboratory",
+      "warm vs cool",
+      "soft folds",
+      "high-angle three-quarter shot",
+      "shallow depth of field",
+      "adorable exhaustion",
+      "moody lighting",
+      "fantasy workshop",
+      "gentle stillness",
+      "warm pools of light",
+      "deep contrast",
+      "peaceful nap"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a gentle slightly high three-quarter close-up looking down into an oversized beanbag chair in her midnight underground lab, Eta sleeps deeply swallowed inside a slouchy lavender fleece cat-ear kigurumi onesie with long drooping sleeves, clutching glowing schematics under mixed green lab light and warm desk glow.",
-    "animaCaption": "Viewed from a slightly high three-quarter close-up looking down into the beanbag chair, Eta sleeps slumped inside her baggy lavender fleece cat-ear onesie with oversized sleeves, hugging crumpled magical blueprints to her chest with a tiny sleepy drool. Cool emerald lab light blends with a warm work lamp beside her.",
+    "promptProse": "Buried deeply inside an oversized plush beanbag beside the main workbench past midnight, she curls completely sideways fast asleep with her chin tucked softly. Both arms wrap protectively around a thick rolled bundle of scribbled blueprint schematics pressing lightly against her shoulder. A dim brass task lamp casts gentle honey light over glass flasks, scattered chalk notes, and stacked leather journals crowding the dark bench nearby. Cool indigo moonlight slices faintly across towering shelf silhouettes in the quiet background. Soft sleeping stillness contrasts adorably against the chaotic genius clutter of the secluded laboratory.",
+    "animaCaption": "She curls completely asleep inside a large plush beanbag chair tucked beside a cluttered midnight laboratory workbench. Hugging a thick roll of blueprint schematics tightly in both arms, she rests peacefully with eyes gently shut and cheek pressed into cushion folds. Warm amber glow from a low brass desk lamp illuminates glass beakers, stacked notebooks, and scribbled chalk sketches nearby. Cool nocturnal shadows soften tall storage racks stretching deep across the quiet research chamber. A cozy high-angle three-quarter perspective captures adorable exhaustion amidst dreamy scientific clutter.",
     "nsfwTokens": [
       "lavender onesie",
       "fleece kigurumi",
@@ -68,6 +82,41 @@
       "hood up"
     ],
     "nsfwProse": "She wears an ultra-oversized slouchy lavender fleece kigurumi onesie with a cat-ear hood pulled loosely over her head and extra-long drooping sleeves.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "oversized plush beanbag chair cradling sleeping figure",
+        "bbox": [
+          0.34,
+          0.1,
+          0.98,
+          0.78
+        ]
+      },
+      {
+        "caption": "thick rolled blueprint schematics held securely in arms",
+        "bbox": [
+          0.42,
+          0.36,
+          0.68,
+          0.6
+        ]
+      },
+      {
+        "caption": "cluttered wooden workbench with glowing lamp and glass flasks",
+        "bbox": [
+          0.16,
+          0.68,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

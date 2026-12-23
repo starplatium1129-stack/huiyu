@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "furina_stage_musical_climax",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 14,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "furina_stage_musical_climax",
     "title": "芙宁娜 · 最终乐章舞台谢幕",
     "category": "舞台演出",
     "characterId": "furina",
     "description": "欧庇克莱大歌剧院的辉煌主舞台上，激昂的交响乐迎来终曲。芙宁娜身着流光溢彩的湛蓝层叠晚礼服，单膝微屈优雅向全场观众致意行屈膝礼，漫天金色彩带与水形泡泡在聚光灯下绚烂飘舞——「愿枫丹的每一个明天，都如这曲终幕的乐章般璀璨夺目！」",
-    "location": "枫丹歌剧院大剧场主舞台",
-    "action": "单膝微屈优雅向观众席行屈膝礼，双手轻挽湛蓝裙摆，水幕与彩带在身后升腾",
+    "location": "水幕光柱与漫天彩带升腾的枫丹歌剧院主舞台",
+    "action": "单膝微屈在聚光灯交汇的舞台中央优雅行礼，双手轻舒划出优美弧线，漫天水珠与蓝金彩带在身后飞舞。",
     "timeOfDay": "夜晚",
     "lighting": "耀眼舞台聚光灯与幽蓝水光特效",
-    "camera": "full-body shot, low angle",
+    "camera": "Grand low-angle symmetric wide shot capturing soaring stage spotlights, exploding sapphire confetti, and shimmering water curtains framing her sweeping bow.",
     "mood": "华丽璀璨",
     "sceneTags": [
       "stage",
@@ -29,26 +29,77 @@
       "opera_gloves",
       "applause"
     ],
-    "promptProse": "Holding both sides of her gown, she bends one knee in a final curtsy toward the audience beyond the frame; blue water curtains rise behind her under the spotlights.",
+    "promptProse": "Dipping gracefully into a theatrical curtsey knee-bend at the center of an opulent grand opera stage beneath soaring golden spotlights, she sweeps both poised arms outward in dramatic finale elegance. Brilliant sapphire water curtains erupt cleanly behind her along with thousands of swirling blue-and-gold confetti ribbons fluttering wildly through crisp luminous haze. Her mismatched bright eyes sparkle joyfully sideways across glittering stage footlights reflecting richly along the polished dark stage floor. Towering velvet balcony tiers recede symmetrically into radiant indigo dusk beyond gleaming crystal chandeliers overhead. Every shimmering droplet and dramatic spotlight celebrates triumphant theatrical splendor.",
     "promptTokens": [
-      "curtsy",
-      "confetti",
-      "bubbles",
-      "water magic",
-      "stage",
-      "spotlight",
-      "full body",
-      "from below",
-      "skirt hold",
-      "bent knee",
-      "blue lighting"
+      "grand opera stage",
+      "nighttime performance",
+      "theatrical curtsey",
+      "kneeling bow",
+      "graceful outstretched arms",
+      "bright joyful smile",
+      "off-camera gaze",
+      "blue-and-white hair",
+      "sapphire water curtain",
+      "falling confetti ribbons",
+      "golden spotlights",
+      "luminous stage haze",
+      "footlight reflections",
+      "polished dark stage",
+      "velvet balconies",
+      "crystal chandeliers",
+      "dramatic backlighting",
+      "symmetrical grand hall",
+      "sparkling droplets",
+      "triumphant finale",
+      "low-angle wide shot",
+      "vivid sapphire gold",
+      "dynamic energy",
+      "shallow depth of field",
+      "opulent theater",
+      "spectacular mood",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "opera_ballgown",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She holds both sides of her gown for the final curtsy toward the off-frame audience."
+    "animaCaption": "Dipping gracefully into a deep theatrical curtsey across the center of a grand opera stage, she extends both poised hands gracefully amidst erupting spotlights. Sparkling sapphire water curtains and fluttering blue-and-gold confetti ribbons burst high behind her silhouette through glowing stage mist. Her bright radiant smile turns gracefully across glowing footlights reflected cleanly down the dark polished timber stage. Towering velvet opera balconies and crystal chandeliers arch high above the luminous auditorium. Grand low-angle wide framing celebrates dazzling theatrical triumph.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.9,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "water curtain jets",
+        "bbox": [
+          0.08,
+          0.04,
+          0.58,
+          0.96
+        ]
+      },
+      {
+        "caption": "crystal chandelier",
+        "bbox": [
+          0.02,
+          0.3,
+          0.2,
+          0.7
+        ]
+      },
+      {
+        "caption": "falling confetti",
+        "bbox": [
+          0.12,
+          0.08,
+          0.86,
+          0.92
+        ]
+      }
+    ]
   }
 }

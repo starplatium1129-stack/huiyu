@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_basketball_court_towel_water",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1495,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yamada_basketball_court_towel_water",
     "title": "山田杏奈 · 篮球场边拧开的水瓶",
@@ -12,11 +12,11 @@
     "characterId": "yamada_anna",
     "outfitId": "sfw_basketball_tracksuit",
     "description": "篮球练习结束，杏奈穿蓝色运动套装坐在场边长椅上，脖子搭着白毛巾。她用双手拧开水瓶，把瓶盖握在掌心，抬眼看见篮球慢慢滚过脚边，轻轻伸鞋尖把它停住。",
-    "location": "篮球场边长椅",
-    "action": "拧开水瓶握住瓶盖，用鞋尖轻停滚来的篮球。",
+    "location": "午后阳光洒落的篮球场边木质长椅",
+    "action": "安静坐在球场边长椅上微倾身体，双手轻松拧开清凉矿泉水瓶盖，目光笑盈盈望向滚到脚边的篮球",
     "timeOfDay": "afternoon",
     "lighting": "clear afternoon open shade",
-    "camera": "full body, slightly low-angle three-quarter courtside bench view",
+    "camera": "Bright horizontal outdoor court view across sideline bench and sun haze",
     "mood": "青春荷尔蒙、阳光运动",
     "sceneTags": [
       "basketball_court",
@@ -32,24 +32,40 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "Captured from a natural slightly low three-quarter full-body perspective along the shaded basketball-court bench, Yamada holds an opened water bottle and its cap in separate hands with a white towel around her neck while pinning a rolling basketball beneath her shoe in clear afternoon shade.",
+    "promptProse": "Along a sun-drenched outdoor basketball court during a warm afternoon, she sits comfortably on the weathered slats of a sideline wooden bench beneath breezy shade trees. Twisting open the blue plastic cap of a chilled water bottle with both hands, she grins cheerfully downward toward an orange basketball resting right beside the painted white court line. Bright late-afternoon sun washes diagonally across green asphalt surfaces, chain-link fencing, and crisp geometric hoop shadows stretching far behind her. A canvas sports bag and folded white notebook sit relaxed across the far end of the bench swaying gently in soft leafy shadows. Fresh outdoor air and bright candid warmth capture an effortless, lively slice of youth after energetic play.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "seated",
+      "wooden bench",
+      "opening bottle",
       "water bottle",
+      "cheerful smile",
+      "looking down",
       "basketball",
-      "bench",
-      "white towel around neck",
-      "full body",
-      "sitting",
-      "holding bottle",
-      "holding cap",
-      "afternoon shade",
-      "sunlight",
-      "soft lighting",
-      "three-quarter view",
-      "slightly low angle"
+      "basketball court",
+      "sideline",
+      "painted court line",
+      "chain-link fence",
+      "green asphalt",
+      "afternoon sunlight",
+      "leafy shadows",
+      "canvas bag",
+      "warm glow",
+      "hoop shadow",
+      "outdoor scene",
+      "fresh air",
+      "horizontal framing",
+      "shallow depth of field",
+      "photo background",
+      "candid mood",
+      "youthful energy",
+      "crisp daylight",
+      "breezy day",
+      "relaxed pause"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +73,50 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Shot from a relaxed slightly low three-quarter full-body angle beside the shaded courtside bench, Yamada sits with a white towel looped around her neck holding an open water bottle in one hand and its cap in the other. Her sneaker stops a rolling basketball neatly on the court floor in crisp afternoon light."
+    "animaCaption": "She sits relaxed on a weathered wooden bench beside an outdoor basketball court during a bright, breezy afternoon. With both hands twisting the cap off a cool clear water bottle, she smiles happily down toward an orange basketball stopped near the painted sideline. Green court asphalt, chain-link fencing, and long diagonal hoop shadows glow crisply beneath warm golden sunlight. A soft canvas gym bag rests neatly on the slatted bench beside shifting leafy shadows from overhead trees. Candid summer light and airy depth lend the outdoor break a refreshing, cheerful energy.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered wooden sideline bench across foreground",
+        "bbox": [
+          0.6,
+          0.04,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "orange basketball stopped along white court line",
+        "bbox": [
+          0.76,
+          0.66,
+          0.96,
+          0.82
+        ]
+      },
+      {
+        "caption": "clear water bottle held in both hands",
+        "bbox": [
+          0.44,
+          0.44,
+          0.6,
+          0.56
+        ]
+      },
+      {
+        "caption": "chain-link fence and sunlit green court behind",
+        "bbox": [
+          0.06,
+          0.02,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

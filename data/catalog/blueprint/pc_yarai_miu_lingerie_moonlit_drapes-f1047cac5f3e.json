@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_yarai_miu_lingerie_moonlit_drapes",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19078,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "pc_yarai_miu_lingerie_moonlit_drapes",
     "characterId": "yarai_miu",
     "outfitId": "black_lace_lingerie",
-    "title": "矢来美羽 · 暗红帷幔间的银月诱惑",
-    "description": "深夜房间的落地长窗泄入清冷银月，矢来美羽赤足立于半掩的暗红丝绒帷幔旁，一手轻抚垂落胸前的墨黑深V蕾丝边缘，一手微微抬起将长发拨向肩后。暗红蔷薇蕾丝与腰际镂空系带在冷月下泛着神秘魅色，她唇角微勾，眼神炽热又带着一点克制的渴望。",
-    "location": "垂着暗红丝绒帷幔的月夜静谧卧室落地窗前",
-    "action": "轻倚暗红帷幔拨开颈侧长发，含笑直视吐露克制渴望",
+    "title": "矢来美羽 · 暗红帷幔间的银月夜",
+    "description": "满月深夜的卧室落地窗前暗红丝绒帷幔低垂，清澈银辉穿过窗格静静铺在木地板上。",
+    "location": "垂着暗红丝绒帷幔的月夜静谧卧室落地窗前。",
+    "action": "轻倚在厚重的暗红丝绒帷幔与窗框之间，指尖轻拨开垂落肩头的长发，侧脸望向窗外静谧明亮的满月。",
     "timeOfDay": "满月深夜",
-    "lighting": "清冷银白月光勾勒深V曲线与暗红蔷薇蕾丝微光",
-    "camera": "gothic slightly low three-quarter angle beside crimson velvet drapes emphasizing silver moonlight, throat line, and intense gaze, medium shot",
-    "mood": "魅惑、炽热、吸血鬼少女特有的危险温柔",
+    "lighting": "清冷银白月光自右侧大片洒入，与左侧深暗红绒面和微弱壁灯形成浓郁对比。",
+    "camera": "斜侧仰低抓拍，厚重绒面褶皱虚化在近处前景，夜空与枝影清晰后退。",
+    "mood": "典雅、静谧、幽美",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R18",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "velvet_curtains",
       "moonlight",
@@ -37,22 +37,35 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "dark crimson velvet curtains",
-      "moonlit bedroom window",
-      "sweeping hair back from neck",
-      "intense alluring gaze",
-      "slight blush",
-      "cool silver moonlight",
-      "night",
-      "medium shot",
-      "indoors",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "leaning on window frame",
+      "brushing hair",
+      "off-camera gaze",
+      "looking at moon",
+      "moonlit bedroom",
+      "crimson velvet drapes",
+      "tall mullioned window",
+      "antique side table",
+      "silver candlestick",
+      "open poetry book",
+      "wax drips",
+      "bookmark ribbon",
+      "burgundy folds",
+      "full moon",
+      "moonlit rooftops",
+      "garden silhouettes",
+      "silvery moonlight",
+      "warm dark shadows",
+      "rich contrast",
+      "poetic mood",
+      "nocturnal stillness",
+      "side angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
-    "promptProse": "Framed from a gothic slightly low three-quarter perspective beside heavy crimson velvet drapes bathed in silver moonlight, barefoot Miu Yarai sweeps hair back from her throat as moonbeams trace her deep-V black silk plunge bra, crimson rose lace, and crisscross waist straps.",
-    "animaCaption": "Framed from a gothic slightly low three-quarter angle beside heavy moonlit crimson velvet drapes, Miu sweeps silver hair off her throat in her deep-V black silk and rose-lace plunge bra with waist cutout straps, locking onto you with heated, restrained longing.",
+    "promptProse": "She leans calmly against a carved window casing beside heavy crimson velvet drapes, lifting one hand softly through loose hair while gazing off-camera toward the luminous full moon. A small antique wooden side table, a silver candlestick, and an open poetry volume rest nearby. Faint candle wax streaks, a fallen bookmark ribbon, and glass dust specks add subtle nocturnal clutter. Rich burgundy curtain folds sweep dramatically down the left frame, while tall mullioned panes on the right reveal moonlit rooftops and quiet garden silhouettes. Crisp silvery moonlight clashes deeply with warm burgundy shadows as night air stirs the sheer underlayer, photographed from a candid angled perspective.",
+    "animaCaption": "She rests gently beside heavy crimson velvet drapes at a tall window, brushing loose hair while looking off-camera toward the bright moon. An antique side table, a silver candlestick, and an open book sit beside her. Wax drips and a cloth bookmark add delicate nocturnal clutter. Deep burgundy curtains dominate the left side, while tall window panes on the right open onto moonlit rooftops and quiet trees. Cool silver lunar light contrasts sharply against warm velvet shadows as curtains sway lightly, framed from a candid angle.",
     "negativeTokens": [],
     "nsfwTokens": [
       "gothic black lace lingerie",
@@ -63,6 +76,41 @@
     "nsfwProse": "Deep-V black silk lingerie detailed with dark crimson rose lace and waist-wrapping cutout straps accentuates her voluptuous figure.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy crimson velvet drapes swept along window frame",
+        "bbox": [
+          0.04,
+          0.04,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "antique side table with silver candlestick and open book",
+        "bbox": [
+          0.6,
+          0.62,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall window panes overlooking moonlit rooftops and branches",
+        "bbox": [
+          0.08,
+          0.72,
+          0.68,
+          0.96
+        ]
+      }
     ]
   }
 }

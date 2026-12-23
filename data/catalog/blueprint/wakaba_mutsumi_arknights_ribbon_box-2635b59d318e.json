@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_ribbon_box",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2974,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_ribbon_box",
     "characterId": "wakaba_mutsumi_arknights",
     "outfitId": "backstage_ribbon",
-    "title": "若叶睦 · 收好的蓝丝带",
+    "title": "若叶睦 · 收纳匣前的静默片刻",
     "category": "泰拉日常",
     "description": "她把散开的蓝丝带卷好，放回小盒子。盒盖合上之前，睦确认了发夹也在里面。",
-    "location": "后台休息室",
-    "action": "把蓝色丝带放进收纳盒",
+    "location": "昏暖安静的后台休息室",
+    "action": "坐在木椅上微微俯身，双手轻捧一只素色木质收纳匣缓缓阖上匣盖，目光低垂落在木匣纹理上神情安静。",
     "timeOfDay": "傍晚",
     "lighting": "镜前暖光",
-    "camera": "over-the-shoulder angle, three-quarter view, medium shot",
+    "camera": "angled indoor side view framed across the wooden dressing table edge",
     "mood": "细心",
     "sceneTags": [
       "sitting",
@@ -28,28 +28,77 @@
       "over_the_shoulder",
       "medium_shot"
     ],
-    "promptProse": "Framed from an intimate over-the-shoulder three-quarter angle beside a backstage dressing mirror lined with glowing bulbs, Mutsumi carefully tucks a rolled deep-blue satin stage ribbon into its wooden trinket box. Warm vanity light reflects softly off jars of hairpins and her solemn expression.",
-    "animaCaption": "Seen from a soft over-the-shoulder three-quarter angle at a lit backstage vanity table, Mutsumi gently coils a deep blue satin ribbon into a dark lacquered wooden box beneath warm mirror bulbs.",
+    "promptProse": "She sits quietly on a cushioned wooden chair before a narrow backstage table, leaning slightly forward as both hands rest on an open keepsake box. Her gaze lowers steadily onto the smooth lacquered interior of the box, shoulders relaxed in a moment of hushed stillness. Late-evening amber light slips through a half-drawn window blind, striping the pale plaster wall and casting soft diagonal warmth across the tabletop. A ceramic teacup, folded sheet music, and a small potted fern sit neatly along the far edge beside a dark wall mirror. Muted twilight shadows and gentle warm highlights create a tranquil, contemplative atmosphere.",
+    "animaCaption": "She sits on a wooden chair beside a narrow backstage table, hands resting gently around an open keepsake box. Her eyes remain lowered toward the box lid in quiet concentration, framed by a calm posture. Low evening sunlight filters through horizontal blinds, laying amber stripes across the tabletop and pale plaster wall. A ceramic teacup, paper sheets, and a small potted fern occupy the surrounding clutter beside the mirror. Soft dusk shadows and muted tones evoke serene quietness.",
     "promptTokens": [
-      "sitting at vanity table",
-      "folding blue ribbon",
-      "satin ribbon",
-      "wooden jewelry box",
-      "vanity mirror with light bulbs",
-      "backstage dressing room",
-      "hairpin tray",
-      "warm vanity lighting",
-      "over-the-shoulder",
-      "three-quarter view",
-      "medium shot"
+      "backstage lounge",
+      "wooden chair",
+      "keepsake box",
+      "seated pose",
+      "leaning forward",
+      "lowered gaze",
+      "hands on box",
+      "narrow table",
+      "window blinds",
+      "amber stripes",
+      "late evening",
+      "plaster wall",
+      "ceramic teacup",
+      "sheet music",
+      "potted fern",
+      "wall mirror",
+      "soft shadows",
+      "muted tones",
+      "tranquil mood",
+      "warm light",
+      "interior depth",
+      "quiet moment",
+      "angled view",
+      "wooden grain",
+      "gentle contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "keepsake box",
+        "bbox": [
+          0.58,
+          0.44,
+          0.78,
+          0.66
+        ]
+      },
+      {
+        "caption": "window blinds",
+        "bbox": [
+          0.12,
+          0.7,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "potted fern",
+        "bbox": [
+          0.36,
+          0.08,
+          0.64,
+          0.24
+        ]
+      }
+    ]
   }
 }

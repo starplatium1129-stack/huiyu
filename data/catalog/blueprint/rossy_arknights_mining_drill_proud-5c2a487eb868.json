@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_mining_drill_proud",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 756,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rossy_arknights_mining_drill_proud",
     "characterId": "rossy_arknights",
-    "title": "洛茜 · 面包店外等你一起回家",
+    "title": "洛茜 · 午后面包店外的暖香归途",
     "description": "刚买完面包，洛茜穿原作红斗篷站在店门外，抱着暖纸袋侧身等你。她从袋口取出一只小圆面包递过来，带着略微得意的笑，像是已经替你挑好了最软的那一个。",
     "category": "相伴日常",
-    "location": "社区面包店门口",
-    "action": "抱着面包纸袋，递出一个小圆面包并回望你",
+    "location": "阳光洒满的社区手工面包店门口木阶",
+    "action": "坐在面包店门前的矮木凳上怀抱暖烘烘的牛皮纸袋，双手轻捧一只金黄小圆面包侧首微笑",
     "mood": "开心的小得意与分享",
     "lighting": "店内暖光与门口日光",
     "timeOfDay": "下午",
-    "camera": "warm slightly low three-quarter bakery-entrance angle catching her backward turn and offered golden bread loaf, cowboy shot",
+    "camera": "wide sunny street framing showing the bakery awning, display window, and stone sidewalk",
     "outfitId": "standard",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bakery",
       "paper_bag",
@@ -36,26 +36,75 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "bread",
-      "paper bag",
-      "bakery",
-      "cowboy shot",
-      "holding paper bag",
-      "offering bread",
-      "shop light",
-      "daylight",
-      "slightly low angle",
-      "looking back",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "bakery exterior",
+      "striped awning",
+      "sunny afternoon",
+      "wooden stool",
+      "seated pose",
+      "brown paper parcel",
+      "golden brioche roll",
+      "cheerful smile",
+      "off-camera gaze",
+      "arched display window",
+      "wicker bread baskets",
+      "chalkboard menu",
+      "potted herbs",
+      "cobblestone sidewalk",
+      "dappled tree shadows",
+      "warm golden light",
+      "wide street framing",
+      "cozy town corner",
+      "soft shadows",
+      "clean linework",
+      "inviting atmosphere",
+      "detailed storefront",
+      "depth of field",
+      "peaceful afternoon",
+      "warm palette",
+      "crisp daylight",
+      "charming mood"
     ],
-    "promptProse": "Shot from a warm slightly low three-quarter perspective outside the glowing bakery doorway, Rossi balances a paper bag on one arm and turns back holding out a round golden loaf where shop light meets afternoon daylight.",
+    "promptProse": "Outside a charming neighborhood bakery on a crisp sunny afternoon, warm buttery aroma seems to drift beneath a striped canvas awning. She rests seated on a small wooden sidewalk stool beside the arched storefront window, cradling a tall brown kraft paper parcel against her lap. With bright eyes glancing happily toward the sunlit cobblestone street, she holds up a golden round brioche roll with gentle warmth. Wicker bread baskets, glowing pastry racks, and chalked menu boards glow invitingly through the clean glass panes behind her. Dappled tree shadows ripple across the stone pavement, bathing the peaceful street corner in golden afternoon cheer.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "Shot from a warm slightly low three-quarter angle outside the bakery entrance, Rossi cradles a brown paper bag on one arm and turns back offering a fresh round loaf with a cheerful smile."
+    "animaCaption": "Warm afternoon sunlight brightens a quaint neighborhood bakery with striped awnings and glowing display windows. She sits cheerfully on a low wooden stool outside the entrance, cradling a full brown paper bakery parcel while offering a fresh golden bun aside. Looking gently down the sunny street, her expression beams with friendly everyday pride. Wicker trays of pastries, potted herbs, and a handwritten chalkboard menu decorate the cozy storefront behind her. Soft dappled foliage shadows and warm golden tones give the town corner inviting charm.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "brown kraft paper parcel holding fresh warm bread",
+        "bbox": [
+          0.46,
+          0.36,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "caption": "arched bakery display window lined with wicker trays",
+        "bbox": [
+          0.06,
+          0.04,
+          0.64,
+          0.54
+        ]
+      },
+      {
+        "caption": "handwritten wooden chalkboard menu beside potted herbs",
+        "bbox": [
+          0.44,
+          0.7,
+          0.88,
+          0.92
+        ]
+      }
+    ]
   }
 }

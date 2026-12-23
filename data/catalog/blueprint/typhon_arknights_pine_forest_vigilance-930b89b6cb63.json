@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_pine_forest_vigilance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 697,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "typhon_arknights_pine_forest_vigilance",
     "characterId": "typhon_arknights",
-    "title": "提丰 · 散步时把松果留给你",
+    "title": "提丰 · 散步时拾起的松果",
     "description": "公园散步途中，提丰停在松树旁，摊开手心把一枚漂亮的松果给你看。她侧身回望同行的你，长外套的灰白衣摆落在小径旁，脸上带着不太张扬的得意。",
     "category": "相伴日常",
-    "location": "城市公园松林小径",
-    "action": "摊开手心展示松果，侧身回望镜头",
+    "location": "下午光斑摇曳的安静城市公园松林小径",
+    "action": "安静蹲坐在铺满松针的林间木桩旁，摊开手心端详一枚纹路精致的干松果，微侧脸颊神情沉静柔和地望向远林光斑",
     "mood": "安静的分享欲与小小得意",
     "lighting": "树冠间斑驳的午后阳光",
     "timeOfDay": "下午",
-    "camera": "cowboy shot, slightly low-angle three-quarter forest-path view looking back under pine trees",
+    "camera": "dappled woodland horizontal framing anchored low along the pine-needle trail",
     "outfitId": "tundra_tracker_mantle",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "park",
       "pine_tree",
@@ -34,23 +34,76 @@
       "low_angle"
     ],
     "promptTokens": [
-      "pinecone",
-      "open hand",
-      "pine tree",
-      "park",
-      "cowboy shot",
-      "looking back",
-      "smile",
-      "dappled sunlight",
-      "three-quarter view",
-      "slightly low angle"
+      "solo",
+      "1girl",
+      "crouching",
+      "tree stump",
+      "open palm",
+      "holding pinecone",
+      "looking aside",
+      "calm expression",
+      "gentle poise",
+      "profile",
+      "pine forest",
+      "woodland trail",
+      "pine needles",
+      "mossy bark",
+      "tall pines",
+      "wild ferns",
+      "pollen motes",
+      "afternoon sun",
+      "dappled light",
+      "golden shafts",
+      "deep shadows",
+      "evergreen tones",
+      "warm amber",
+      "crisp nature",
+      "peaceful mood",
+      "fantasy woodland",
+      "grounded composition",
+      "depth of field"
     ],
-    "promptProse": "Viewed from a natural slightly low three-quarter perspective along a dappled pine-forest path, Typhon glances back beside a tall evergreen and opens her palm to show the viewer a pinecone she kept for them in warm afternoon sun.",
+    "promptProse": "Crouched lightly beside a mossy weathered tree stump along a fragrant pine-needle path, she anchors one palm comfortably against the rough bark ledge for balance. Her open right hand presents a neatly sculpted brown pinecone glistening softly in a warm patch of filtered afternoon sunlight. She turns her calm, softly attentive face sideways toward shifting golden leaf-shadows stretching deep between towering straight pine trunks. Delicate green ferns, drifting pollen motes, and scattered fallen cones blanket the quiet forest floor beyond the narrow beaten trail. Crisp evergreen freshness mixes smoothly with warm amber sun shafts, creating a serene, grounded woodland interlude.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "Captured from a crisp slightly low three-quarter angle along the sunlit pine trail, Typhon turns back beneath tall evergreens opening her palm to present a freshly gathered pinecone. Dappled afternoon light highlights its crisp scales and the quiet pride in her smile."
+    "animaCaption": "She crouches quietly beside a weathered tree stump along a sunlit pine forest trail in the late afternoon. Resting one hand on the mossy bark, she holds an open palm showcasing a neatly formed brown pinecone in warm sunlight. Her serene attentive gaze drifts sideways toward dappled golden light dancing between tall slender pine trunks. Delicate ferns, thick fallen pine needles, and floating dust specks cover the tranquil woodland ground. Warm amber shafts filter softly through deep evergreen canopies to shape a calm forest mood.",
+    "mossCharacterBox": [
+      0.22,
+      0.26,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a textured brown pinecone resting neatly in her sunlit open palm",
+        "bbox": [
+          0.46,
+          0.44,
+          0.6,
+          0.58
+        ]
+      },
+      {
+        "caption": "a weathered mossy tree stump framing the pine-needle forest path",
+        "bbox": [
+          0.6,
+          0.04,
+          0.96,
+          0.4
+        ]
+      },
+      {
+        "caption": "tall evergreen pine trunks glowing with diagonal golden afternoon shafts",
+        "bbox": [
+          0.04,
+          0.56,
+          0.64,
+          0.98
+        ]
+      }
+    ]
   }
 }

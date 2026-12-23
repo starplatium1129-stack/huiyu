@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "rias_nsfw_marble_bath_translucent_solo",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1288,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rias_nsfw_marble_bath_translucent_solo",
-    "title": "莉雅丝 · 玫瑰浴池的水光湿身私语",
+    "title": "莉雅丝 · 玫瑰大理石浴池的水光私语",
     "category": "水光私语",
     "characterId": "rias_gremory",
     "description": "洒满深红玫瑰花瓣的大理石温泉浴池中，温热的白雾弥漫升腾。莉雅丝仅穿着极薄的半透明深红真丝薄纱晨袍斜靠在池壁边，浸水的丝绸紧紧吸附在她饱满胸脯与大腿曲线上，透出粉嫩诱人的肌肤肉色。她眼眸含羞，单手在清澈的水波下悄然探入腿心，因羞耻与愉悦而娇喘微微——「水温刚刚好……但不知为什么，被你看着，身体反而变得更烫了呢……」",
     "location": "洒满新鲜玫瑰花瓣的奢华大理石私密浴室",
-    "action": "斜靠在浴池边缘，湿透的半透明薄纱紧贴娇躯，单手在水波下自抚，咬唇娇羞喘息",
+    "action": "优雅斜倚在浮满深红玫瑰花瓣的温热大理石浴池边缘，指尖轻拨涟漪凝望烛光微咬下唇浅笑",
     "timeOfDay": "深夜沐浴",
     "lighting": "水波荡漾的金色水下射灯与朦胧水汽",
-    "camera": "cowboy shot, side view",
+    "camera": "intimate low angled framing, warm flickering candlelight and steam",
     "mood": "唯美水光",
     "sceneTags": [
       "onsen",
@@ -30,26 +30,37 @@
       "heavy_blush",
       "sensual_solo"
     ],
-    "promptProse": "Adult Rias reclines against the marble bath ledge in her soaked robe, sliding one hand between her thighs beneath the rose-strewn water. Golden underwater spotlights shine through the rippling water and rising steam.",
+    "promptProse": "Reclining gracefully along the smooth curved rim of a grand sunken marble bath strewn generously with crimson rose petals, she rests one relaxed arm across the warm stone coping. Her other fingers drift slowly through shimmering rose-scented water, stirring gentle concentric ripples and floating velvet petals around her wrist. Turning her gaze sideways toward flickering golden pillar candles resting on carved pedestals, she wears a quiet, alluring half-smile softened by curling steam. Polished veined marble columns, brass lionhead spouts, and tall arched glass panes reflect soft amber flame across the misty chamber. Rich nocturnal luxury wraps the private bath in atmospheric, tasteful warmth.",
     "promptTokens": [
-      "red robe",
-      "wet clothes",
-      "see-through",
-      "hand between legs",
-      "bathtub",
-      "rose petals",
-      "steam",
-      "silk robe",
-      "reclining",
-      "heavy blush",
-      "biting lip",
-      "water reflection",
-      "spotlight",
-      "cowboy shot",
-      "side view"
+      "luxury marble bath",
+      "sunken stone pool",
+      "crimson rose petals",
+      "reclining edge pose",
+      "trailing fingers",
+      "rippling bath water",
+      "sideways gaze",
+      "alluring half smile",
+      "flickering pillar candles",
+      "carved candle pedestals",
+      "rising warm steam",
+      "veined marble columns",
+      "brass water spout",
+      "tall arched glass",
+      "golden amber glow",
+      "misty atmosphere",
+      "deep shadows",
+      "tactile stone",
+      "nocturnal elegance",
+      "low angled framing",
+      "intimate warmth",
+      "mirror reflections",
+      "velvet petal texture",
+      "hushed serenity",
+      "shallow depth",
+      "soft candlelight"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "crimson_silk_bath_robe",
     "coverageTags": [
       "nsfw",
@@ -63,6 +74,41 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She rests against the marble ledge above water scattered with rose petals."
+    "animaCaption": "She reclines gracefully against the smooth curved rim of a sunken marble bath floating with crimson rose petals. Trailing one hand gently across rippling water, she watches warm flickering pillar candles sideways with an alluring, hushed half-smile. Delicate curls of warm steam rise around polished veined marble columns, ornate brass spouts, and drifting deep-red petals across the mirror-like bath surface. Tall shadowed archways and soft amber candlelight deepen the hushed nocturnal atmosphere behind her. The low angled framing highlights tactile stone luxury and restrained intimate serenity.",
+    "mossCharacterBox": [
+      0.2,
+      0.22,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunken marble bath surface floating with crimson rose petals",
+        "bbox": [
+          0.46,
+          0.02,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "cluster of flickering pillar candles on marble pedestal",
+        "bbox": [
+          0.18,
+          0.68,
+          0.54,
+          0.92
+        ]
+      },
+      {
+        "caption": "polished veined marble column rising through steam",
+        "bbox": [
+          0,
+          0.04,
+          0.64,
+          0.28
+        ]
+      }
+    ]
   }
 }

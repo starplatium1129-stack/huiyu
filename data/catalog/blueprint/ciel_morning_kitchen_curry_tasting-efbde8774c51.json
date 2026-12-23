@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ciel_morning_kitchen_curry_tasting",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1330,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "把吹凉的咖喱勺递向视角，微微吐舌轻笑，眼眸满是期待",
-    "camera": "cowboy shot, slightly low-angle three-quarter view across the sunlit kitchen counter",
+    "action": "微倚灶台边双手端着微冒热气的咖喱勺轻轻吹凉，嘴角扬起俏皮浅笑望向餐桌方向",
+    "camera": "Bright lively morning kitchen framing across simmering pot and countertop",
     "category": "晨间女友",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -18,29 +18,43 @@
     "description": "晨光洒进整洁的公寓厨房，锅中冒着浓郁醇厚的咖喱香气。希耶尔系着白色蕾丝小围裙，穿着修身的知性针织毛衣，将已经吹凉的咖喱勺递向你的嘴边。刚才试味时烫到了舌尖，她俏皮地微微吐了吐粉红的舌头，眼镜后眼眸满是期待——「啊——张嘴！这次我特别加了苹果和蜂蜜，绝对是天下第一美味的咖喱，快夸夸我！」",
     "id": "ciel_morning_kitchen_curry_tasting",
     "lighting": "晨光穿过明净玻璃洒满厨房台面",
-    "location": "香气四溢、阳光明媚的公寓现代厨房灶台前",
+    "location": "阳光明媚的现代公寓厨房灶台前",
     "mood": "温馨贤惠",
     "negativeTokens": [],
     "outfitId": "sfw_curry_lace_apron",
-    "promptProse": "Seen from a slightly low three-quarter angle across the sunlit kitchen counter, Ciel leans in holding out a cooled spoonful of curry with a gentle blush and her tongue playfully peeking out. Morning sun highlights her glasses, the outstretched spoon, and the steaming pot beside her.",
+    "promptProse": "Inside a sunlit modern apartment kitchen during crisp early morning, she leans comfortably along the edge of the clean ceramic stovetop beside a steaming dark enamel pot. Lifting a full metal tasting spoon gently toward her pursed lips to blow away warm curls of fragrant vapor, she glances sideways toward the bright breakfast bar with an upbeat, playful smile. Golden sunlight floods across white tiled splashbacks, neatly chopped carrots resting on a pale wooden board, and sleek spice racks glowing crisply in morning light. Soft steam swirls brightly upward past her cheek, lending inviting warmth and lively movement to the tidy kitchen scene. Clean pastel shadows and sparkling steel surfaces capture an endearing, cozy start to an ordinary bright morning.",
     "promptTokens": [
-      "kitchen",
-      "glasses",
-      "curry",
-      "spoon",
-      "morning",
-      "cowboy shot",
+      "1girl",
+      "solo",
+      "leaning",
       "holding spoon",
-      "feeding viewer",
-      "steam",
-      "tongue out",
-      "gentle smile",
-      "blush",
-      "sunlight",
-      "three-quarter view",
-      "slightly low angle"
+      "blowing steam",
+      "playful smile",
+      "looking aside",
+      "off-camera gaze",
+      "enamel pot",
+      "rising steam",
+      "stovetop",
+      "modern kitchen",
+      "white tiles",
+      "cutting board",
+      "spice jars",
+      "metal fixtures",
+      "morning sunlight",
+      "breakfast bar",
+      "bright palette",
+      "warm steam",
+      "clean shadows",
+      "candid charm",
+      "horizontal framing",
+      "shallow depth of field",
+      "photo background",
+      "cheerful mood",
+      "domestic warmth",
+      "crisp morning",
+      "cozy interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kitchen",
       "apron",
@@ -56,7 +70,51 @@
       "low_angle"
     ],
     "timeOfDay": "清晨",
-    "title": "希耶尔 · 晨间厨房的特制咖喱试吃",
-    "animaCaption": "Framed from a slightly low three-quarter angle across the bright morning kitchen counter, Ciel leans slightly forward in her apron offering a cooled spoonful of steaming curry toward the viewer. Sunlight catches her glasses, gentle blush, and playful smile with her tongue slightly out."
+    "title": "希耶尔 · 晨间厨房的咖喱试吃",
+    "animaCaption": "She leans softly beside a clean stovetop inside a bright morning kitchen where a simmering pot releases fragrant wisps of steam. Blowing gently across a warm spoonful of rich curry held delicately in one hand, she turns a cheerful, playful smile sideways toward the sunlit dining counter. White wall tiles, wooden chopping board, ceramic spice jars, and gleaming metal fixtures catch crisp diagonal beams of early sunlight. Translucent curls of white steam drift gracefully upward into the golden morning air above the stove. Fresh inviting warmth and lively candid energy turn the simple breakfast test into a charming domestic scene.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark enamel pot simmering with rising white steam",
+        "bbox": [
+          0.6,
+          0.42,
+          0.88,
+          0.72
+        ]
+      },
+      {
+        "caption": "wooden chopping board and spice jars on counter",
+        "bbox": [
+          0.62,
+          0.7,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "white tiled kitchen splashback lit by morning sun",
+        "bbox": [
+          0.04,
+          0.04,
+          0.62,
+          0.94
+        ]
+      },
+      {
+        "caption": "metal tasting spoon lifted near smiling lips",
+        "bbox": [
+          0.38,
+          0.44,
+          0.52,
+          0.56
+        ]
+      }
+    ]
   }
 }

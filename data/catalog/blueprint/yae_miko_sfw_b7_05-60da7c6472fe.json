@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_sfw_b7_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 36,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yae_miko_sfw_b7_05",
-    "title": "八重神子 · 海滨祭典的油豆腐冰饮",
+    "title": "八重神子 · 海滨祭典高台的烟火夜风",
     "category": "海滨度假",
     "characterId": "yae_miko",
     "outfitId": "sfw_beach",
-    "description": "八重神子穿着粉白泳装外搭轻薄祭典罩衫，坐在海边高台上摇着折扇，手边放着油豆腐风味冰饮；她看着远处烟火，狐耳随海风微动，转回镜头时笑得像早已猜到所有人的心思。",
-    "location": "Inazuma coastal festival terrace",
-    "action": "海滨高台摇扇看烟火，狐耳随海风微动，回眸像早已看穿心思",
+    "description": "海滨祭典喧闹却舒朗的高台上，她慵懒倚靠在朱红木栏边，手中轻摇纸扇，目光悠然越过人群望向海面上绽开的烟火。",
+    "location": "挂满暖灯笼、远望海面烟火的滨海祭典露台",
+    "action": "斜倚在海边高台栏杆旁，一手持折扇轻摇晚风，另一手轻搭木托冰饮杯边，侧首望向远空烟花。",
     "timeOfDay": "夜晚",
-    "lighting": "festival lanterns and fireworks above the dark sea",
-    "camera": "medium shot, horizontal framing",
-    "mood": "宫司把度假也写成一场戏",
+    "lighting": "夜空烟花洒下粉金微光，与露台檐下成串红灯笼的暖光交错映照海面",
+    "camera": "露台斜侧方略低视角，前景虚化木栏与纸灯笼，拉出远海烟火与夜风的层次",
+    "mood": "惬意、聪慧、从容洞悉一切的夏夜悠闲",
     "sceneTags": [
       "swimsuit",
       "resort_swimsuit",
@@ -30,23 +30,42 @@
       "knowing_smile",
       "summer"
     ],
-    "promptProse": "Seated on the seaside platform, Yae Miko looks back toward the viewer with her folding fan open in one hand and the chilled drink resting beside her. Fireworks glimmer in the glass above the dark summer sea.",
+    "promptProse": "Leaning effortlessly against the weathered timber railing of a coastal festival terrace, she directs her amused off-camera gaze upward toward shimmering fireworks blooming over the bay while lazily waving a painted folding fan beside her shoulder. Seated on the flat balustrade ledge beside her elbow sit a frosted glass of iced tea topped with citrus, a small lacquered snack tray, and a tiny wooden cup of chilled tofu bites. Fallen paper confetti, a damp coaster ring, and a fluttering festival charm cord add candid seaside detail. A row of glowing paper lanterns sweeps along the left eaves, terraced pine branches frame the right edge, and glittering harbor reflections stretch across the distant night background. Vibrant firework bursts illuminate deep marine shadows as warm sea breeze lifts loose sparks across a low side-angled candid shot.",
     "promptTokens": [
+      "leaning against railing",
+      "coastal terrace",
+      "summer festival",
+      "looking away",
+      "off-camera gaze",
       "folding fan",
-      "drink",
       "fireworks",
-      "seaside",
-      "medium shot",
-      "sitting",
-      "looking back",
-      "open fan",
-      "glass reflection",
-      "lantern light"
+      "iced tea glass",
+      "lacquered tray",
+      "tofu bites",
+      "paper confetti",
+      "charm cord",
+      "paper lanterns",
+      "pine branches",
+      "night bay",
+      "water reflections",
+      "sea breeze",
+      "drifting sparks",
+      "golden firework glow",
+      "deep night shadows",
+      "warm lantern light",
+      "festive mood",
+      "amused expression",
+      "low angle",
+      "side framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic night",
+      "fantasy shrine vibe"
     ],
     "negativeTokens": [
       "daylight"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +75,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "The open fan rests in one hand while the chilled drink sits beside her on the seaside platform."
+    "animaCaption": "Leaning against a timber railing on a coastal festival terrace, she looks off-camera toward distant fireworks blooming over the bay while gently waving a painted folding fan. A frosted iced tea glass, small lacquered tray, and chilled snack plate sit on the flat ledge. Paper confetti, a damp ring, and a swaying charm cord add festive detail. Paper lanterns line the left eaves, dark pines frame the right, and sparkling bay water fills the background. Golden firework glows contrast dark night shadows in a low side-angled candid frame.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing festival paper lanterns strung beneath wooden eaves",
+        "bbox": [
+          0.02,
+          0.02,
+          0.42,
+          0.32
+        ]
+      },
+      {
+        "caption": "shimmering fireworks bursting over the dark harbor",
+        "bbox": [
+          0.06,
+          0.64,
+          0.46,
+          0.98
+        ]
+      },
+      {
+        "caption": "a frosted iced tea glass and snack tray on the rail",
+        "bbox": [
+          0.58,
+          0.66,
+          0.86,
+          0.92
+        ]
+      }
+    ]
   }
 }

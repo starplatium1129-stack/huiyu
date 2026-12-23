@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "rapi_surface_combat_rear_shooting_stance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1800,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "rapi_surface_combat_rear_shooting_stance",
-    "title": "拉毗 · 硝烟废墟的经典背影射击战姿",
+    "title": "拉毗 · 硝烟废墟的背影射击战姿",
     "category": "核心标志",
     "characterId": "rapi_nikke",
     "outfitId": "tactical_counters_uniform",
     "adult": false,
     "description": "地表废土被硝烟弥漫的残破城市街道上，残垣断壁在战火中燃烧。拉毗身体半蹲背对镜头，双手紧握突击步枪稳固据枪瞄准前方的莱彻机械敌群。军帽下的深棕色长发随战风扬起，制服百褶短裙与黑色长筒袜之间露出紧实丰腴的绝对领域，饱满挺翘的后臀在战术蹲姿下形成极致迷人的标志性弧度。枪口火舌狂暴喷涌，滚烫的黄铜弹壳如雨点般在身侧抛飞弹跳。",
-    "location": "地表被战火与浓烟笼罩的残破废土城市瓦砾街道",
-    "action": "背对镜头战术半蹲据枪射击，身体微侧，枪口喷射火舌，弹壳飞溅，沉着射击",
+    "location": "黄昏硝烟弥漫的残破地表废土瓦砾街道",
+    "action": "在碎裂的混凝土掩体后方战术半蹲据枪，身体微侧沉着瞄准前方废墟深处，枪口迸发炽热火舌，金属弹壳在硝烟中飞溅",
     "timeOfDay": "黄昏",
     "lighting": "硝烟弥漫的暗红暮光、枪口喷射的金红火焰与地面碎石的动态高光",
-    "camera": "iconic low-angle rear three-quarter view, focusing on her arched stance, rifle, and flying casings",
+    "camera": "low rear three-quarter dynamic combat framing anchored behind broken concrete cover，宽画幅",
     "mood": "沉着肃杀",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "action",
@@ -50,30 +50,75 @@
       "looking_back"
     ],
     "promptTokens": [
-      "1girl",
       "solo",
-      "post-apocalyptic ruins",
-      "smoking rubble",
-      "dusk firelight",
+      "1girl",
       "crouching",
-      "aiming assault rifle",
-      "shooting",
-      "bright muzzle flash",
-      "flying brass casings",
-      "looking back",
-      "intense serious gaze",
-      "dramatic twilight glow",
-      "warm orange sparks",
+      "tactical kneeling",
+      "rear view",
       "from behind",
-      "three-quarter view",
-      "low angle",
-      "from below",
-      "depth of field"
+      "holding rifle",
+      "aiming",
+      "focused",
+      "action pose",
+      "ruined city",
+      "wasteland street",
+      "concrete cover",
+      "broken rubble",
+      "twisted rebar",
+      "collapsed buildings",
+      "muzzle flash",
+      "flying shell casings",
+      "gunfire sparks",
+      "gun smoke",
+      "ash particles",
+      "flying debris",
+      "sunset",
+      "orange dusk",
+      "dramatic lighting",
+      "rim light",
+      "high contrast",
+      "sci-fi battlefield",
+      "intense atmosphere"
     ],
-    "promptProse": "Captured from an iconic low-angle rear three-quarter perspective amidst smoking ruins, Rapi crouches aiming her black-and-red assault rifle as spent brass casings cascade through the air, muzzle flash lighting her intense crimson profile and pleated officer skirt.",
+    "promptProse": "Crouched low behind a jagged slab of shattered concrete on a ruined surface street, she holds a disciplined tactical kneeling stance angled sideways away from the foreground. Her hands grip a heavy dark rifle braced steadily against her shoulder as she fires down the smoke-choked avenue, eyes locked calmly along the sightline toward unseen distant wreckage. A blinding amber muzzle flash erupts from the barrel, illuminating drifting ash particles, curling cordite vapor, and spinning brass shell casings suspended mid-flight. Crumbled asphalt, twisted rebar, and collapsed skyscraper facades frame the battle-scarred corridor under a bruised orange dusk sky. High-contrast rim lighting carves sharp edges along the concrete barrier and flying debris, emphasizing steely focus amid roaring wasteland destruction.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Shot from an iconic low rear three-quarter angle amidst smoking post-apocalyptic rubble, Rapi crouches aiming her assault rifle while looking back in intense crimson profile. Muzzle flash illuminates her lifted pleated skirt, thigh-highs, and cascading brass casings."
+    "animaCaption": "From a low rear three-quarter angle, she crouches steadily behind a broken concrete barrier along a ruined wasteland street. She braces a dark tactical rifle firmly and fires downrange toward smoke-filled collapsed towers far ahead. A bright orange muzzle flash bursts from the barrel, scattering glowing sparks and spinning brass casings through thick gray smoke. Twisted steel rebar, cracked asphalt chunks, and drifting ash blanket the shadowed rubble all around. Fiery dusk light cuts through hazy clouds to cast dramatic highlights over her determined silhouette.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a blazing amber muzzle flash erupting with sparks and brass casings",
+        "bbox": [
+          0.3,
+          0.56,
+          0.56,
+          0.88
+        ]
+      },
+      {
+        "caption": "a jagged shattered concrete barrier reinforced with bent rebar",
+        "bbox": [
+          0.54,
+          0.04,
+          0.98,
+          0.58
+        ]
+      },
+      {
+        "caption": "smoke-shrouded collapsed city ruins silhouetted against an orange sky",
+        "bbox": [
+          0.04,
+          0.52,
+          0.5,
+          0.98
+        ]
+      }
+    ]
   }
 }

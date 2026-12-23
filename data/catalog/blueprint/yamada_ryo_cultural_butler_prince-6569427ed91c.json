@@ -1,40 +1,52 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_cultural_butler_prince",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1841,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yamada_ryo_cultural_butler_prince",
     "characterId": "yamada_ryo",
-    "title": "山田凉 · 执事咖啡厅的冷峻王子",
+    "title": "山田凉 · 午后茶座的冷峻优雅",
     "category": "校园日常",
     "outfitId": "cultural_festival_butler",
-    "description": "秀华高中文化祭班级举办的执事红茶馆内，身穿修身黑白燕尾西装的凉单手端着纯白骨瓷红茶杯，单手优雅抚胸微微躬身，左眼下的泪痣在碎短发下若隐若现。冷峻而高贵的气质瞬间迷倒了整间教室的顾客——「欢迎光临，小姐。今日的精选大吉岭，合您的心意吗？」",
-    "action": "单手托红茶杯碟，一手抚胸优雅欠身递茶，神情冷淡俊美",
-    "location": "秀华高中文化祭执事咖啡厅",
+    "description": "午后斜阳洒进布置典雅的校园文化祭茶室，她倚靠在木质长桌边缘单手稳稳托起红茶杯碟，眉眼低垂透出淡漠而从容的气质。",
+    "action": "斜倚在铺着桌布的长桌边，单手托着白瓷红茶杯碟轻举于身侧，另一手轻搭桌面，视线淡然落在杯中摇曳的茶汤上。",
+    "location": "装饰典雅的高中文化祭茶室",
     "timeOfDay": "午后",
-    "mood": "帅气优雅",
-    "lighting": "复古教室暖色烛台光芒与明亮窗光",
-    "camera": "seated guest slightly low three-quarter angle, medium shot, depth of field",
+    "mood": "冷峻优雅、安静松弛、午后校园的戏剧感",
+    "lighting": "高窗透入的午后暖阳在木质桌椅与白瓷茶具间勾勒出利落的明暗边缘",
+    "camera": "斜向微仰的近距离抓拍构图，以前景花瓶与菜单牌营造空间纵深",
     "promptTokens": [
-      "tuxedo",
-      "butler",
-      "holding teacup",
-      "saucer",
-      "bowing",
-      "hand on chest",
-      "handsome",
-      "classroom",
-      "school festival",
-      "medium shot",
-      "candlelight",
-      "window light",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "leaning against wooden table",
+      "holding teacup and saucer",
+      "looking down at tea",
+      "off-camera gaze",
+      "cool composed expression",
+      "school festival cafe",
+      "tiered dessert stand",
+      "small scones",
+      "silver teapot",
+      "chalkboard menu easel",
+      "paper doilies",
+      "sugar bowl",
+      "glass flower vase",
+      "fallen petal",
+      "tall classroom windows",
+      "paper bunting",
+      "timber chairs",
+      "wooden bookshelf",
+      "warm afternoon sunbeams",
+      "crisp highlights",
+      "deep interior shadows",
+      "rising tea steam",
+      "candid angled framing",
+      "slight low angle",
+      "shallow depth of field",
+      "refined quiet mood",
+      "afternoon campus vibe",
+      "photo background"
     ],
     "sceneTags": [
       "classroom",
@@ -51,12 +63,47 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Seen from a seated guest’s slightly low three-quarter perspective, she bows in an immaculate black butler tuxedo and white bowtie with one hand across her vest while presenting a porcelain teacup on its saucer with cool aristocratic poise.",
+    "promptProse": "She leans casually against the edge of a long wooden cafe table, holding a white porcelain teacup and saucer steadily in one hand while resting her other palm on the tabletop, gazing coolly down at the rippling tea. Foreground and midground props include a tiered dessert stand bearing small scones, a polished silver teapot, and a handwritten chalkboard menu easel propped nearby. Everyday clutter appears as neatly folded paper doilies, a wooden sugar bowl with tongs, and a stray fallen petal from a small glass vase. To the left, tall classroom windows let in golden afternoon shafts across hanging paper bunting; to the right, rows of dark timber chairs wait beside a wooden bookshelf in the softly shadowed background. Crisp sunlit highlights contrast deep classroom shadows while faint tea steam curls upward in a candid angled low-tilt frame.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seen from a seated guest’s slightly low three-quarter angle, one hand rests across her butler vest while the other presents the teacup on its saucer."
+    "animaCaption": "She leans against a long wooden cafe table, balancing a white porcelain teacup and saucer in one hand while resting her other hand on the table and gazing down at the tea. Nearby sit a tiered stand of scones, a silver teapot, and a handwritten chalkboard menu easel. Paper doilies, a wooden sugar bowl, and a fallen flower petal add small lived-in details. Tall sunlit windows and paper bunting line the left, while timber chairs and a bookshelf recede toward the right background. Sharp afternoon light meets cool room shadows as steam curls up in a candid angled shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered dessert stand and silver teapot on the table",
+        "bbox": [
+          0.54,
+          0.05,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "handwritten chalkboard menu easel resting beside the table",
+        "bbox": [
+          0.24,
+          0.72,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "small glass vase with blossoms near the table corner",
+        "bbox": [
+          0.46,
+          0.25,
+          0.65,
+          0.34
+        ]
+      }
+    ]
   }
 }

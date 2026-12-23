@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_record_choice",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2978,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "fiammetta_arknights_record_choice",
     "characterId": "fiammetta_arknights",
@@ -12,11 +12,11 @@
     "title": "菲亚梅塔 · 唱片封面",
     "category": "泰拉日常",
     "description": "她本来只打算陪你进店，看到一张熟悉的唱片却停下了脚步。她把封面翻到背面，认真看起曲目。",
-    "location": "唱片店",
-    "action": "从唱片架抽出一张唱片",
+    "location": "午后唱片店木架旁",
+    "action": "坐在低矮木凳上从满架黑胶中抽出心仪唱片端详封面设计，眼底流露细腻品味与微笑",
     "timeOfDay": "下午",
     "lighting": "店内柔光",
-    "camera": "中景，唱片架入画",
+    "camera": "cozy three-quarter framing tucked along narrow walnut record bins, warm afternoon rays catching dusty floating motes",
     "mood": "好奇",
     "sceneTags": [
       "standing",
@@ -26,26 +26,79 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "While browsing through weathered wooden record bins in a cozy music shop, Fiammetta stops, her attention captured by the distinct, eye-catching cover of an old vinyl record. She turns the sleeve to examine the tracklist, with rows of stacked vinyl records, warm amber Edison bulbs, and acoustic soundproofing panels framing the scene in a tranquil, music-filled atmosphere.",
-    "animaCaption": "Pausing beside weathered wooden record bins, she pulls out an old vinyl sleeve and turns it between her hands to read the tracklist. Warm amber Edison bulbs cast a quiet glow across the stacked records and her thoughtful gaze.",
+    "promptProse": "Late-afternoon sunbeams slice gently through tall narrow windows into a warmly cluttered independent record store stacked high with wooden crates. Perched steadily on a round swivel wooden stool beside waist-high walnut shelving, she slides a square illustrated vinyl sleeve halfway out of its tidy row using both fingertips. Her attentive gaze studies the minimalist graphic typography across the glossy cardboard cover, lips softening into a pleased, understated smile. Framed album art, brass listening headphones hanging off a hook, and coiled turntable wires enrich the tactile back shelves. Muted amber reflections glide across worn floorboards, sealing the tranquil joy of browsing physical music.",
+    "animaCaption": "She sits casually on a low wooden stool beside deep walnut record bins inside a cozy sunlit vinyl shop. Using both hands carefully, she draws a colorful square record sleeve partway up from the tightly packed stack to inspect the artwork. Her eyes shine with quiet appreciation as she tilts the glossy sleeve gently toward warm afternoon window light. Hanging brass-framed headphones, vintage wooden crates, and stacked sleeve spines crowd the warm textured walls behind her. Soft floating dust motes drift across golden slant beams, capturing unhurried afternoon discovery.",
     "promptTokens": [
-      "music shop",
-      "browsing record bins",
-      "holding vinyl record sleeve",
-      "examining tracklist",
-      "warm amber Edison light",
-      "stacked vinyl records",
-      "acoustic panels",
-      "thoughtful expression",
-      "medium shot"
+      "independent record store",
+      "walnut record bins",
+      "wooden swivel stool",
+      "seated browsing",
+      "vinyl record sleeve",
+      "album cover art",
+      "downward gaze",
+      "pleased subtle smile",
+      "afternoon sunbeams",
+      "floating dust motes",
+      "framed album posters",
+      "listening headphones hook",
+      "vintage crates",
+      "worn wooden floor",
+      "warm amber shadows",
+      "cozy cluttered aisle",
+      "three-quarter framing",
+      "shallow depth of field",
+      "tactile cardboard",
+      "music appreciation",
+      "quiet discovery",
+      "nostalgic interior",
+      "refined city shop",
+      "anime illustration",
+      "crisp linework",
+      "rich earthy palette",
+      "calm mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "vinyl record sleeve",
+        "bbox": [
+          0.38,
+          0.44,
+          0.66,
+          0.66
+        ]
+      },
+      {
+        "caption": "walnut record bins",
+        "bbox": [
+          0.56,
+          0.08,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "framed posters wall",
+        "bbox": [
+          0.06,
+          0.68,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

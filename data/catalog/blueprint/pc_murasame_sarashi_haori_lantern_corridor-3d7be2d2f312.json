@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_murasame_sarashi_haori_lantern_corridor",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19033,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_murasame_sarashi_haori_lantern_corridor",
     "characterId": "murasame",
     "outfitId": "spirit_sarashi_haori",
     "title": "丛雨 · 廊下纸灯的微风小坐",
     "description": "夏夜神社长廊外萤火点点，丛雨披着绯红金纹短羽织坐在温润的木廊边，两条白皙小腿在廊檐外轻轻晃荡。她怀里抱起一盏微亮的纸提灯凑近脸颊，红穗流苏随夜风轻摆，鼓着小脸催你快坐过来一起纳凉讲故事。",
-    "location": "萤火微闪的夏夜神社木质回廊",
-    "action": "坐于木廊边缘轻晃双脚，怀抱纸灯偏头催促招手",
+    "location": "夏夜萤火微闪的神社木质回廊",
+    "action": "安静坐在木质回廊边缘轻抱发光纸灯笼，偏头望向庭院夜色中缓缓飘浮的萤火微光",
     "timeOfDay": "夏夜",
     "lighting": "手里暖橘纸提灯照亮面容与短羽织金纹，背景是幽蓝夏夜",
-    "camera": "平视中景，回廊木柱与点点萤光营造纵深",
+    "camera": "wide nocturnal veranda perspective looking down polished wooden floorboards past hanging wind chimes and glowing fireflies",
     "mood": "灵动、亲昵、微带刀灵小傲娇",
     "category": "古风夜话",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "wooden_veranda",
       "paper_lantern",
@@ -33,24 +33,78 @@
       "smile"
     ],
     "promptTokens": [
-      "shrine wooden veranda",
-      "sitting on edge",
-      "barefoot",
-      "holding glowing paper lantern",
+      "1girl",
+      "perched",
+      "seated on veranda",
+      "hugging lantern",
+      "paper lantern",
+      "gentle expression",
+      "looking sideways",
+      "wooden corridor",
+      "cedar floorboards",
+      "shrine veranda",
       "fireflies",
+      "bamboo grove",
+      "stone lantern",
+      "shoji doors",
+      "glass wind chime",
+      "amber glow",
+      "starry sky",
+      "indigo night",
       "summer night",
-      "warm lantern light",
-      "playful smile",
-      "medium shot",
-      "outdoors"
+      "balmy breeze",
+      "wide angle",
+      "perspective lines",
+      "depth of field",
+      "high detail",
+      "nostalgic mood",
+      "warm-cool contrast",
+      "poetic tranquility",
+      "traditional architecture",
+      "soft shadows"
     ],
-    "promptProse": "Sitting along the wooden veranda of the quiet shrine on a summer night, Murasame swings her bare feet over the edge while cradling a warm paper lantern near her chest. Fireflies drift through the dark garden behind her as lantern glow illuminates the gold embroidery on her crimson short haori and white sarashi wrap.",
-    "animaCaption": "Seated barefoot on the shrine veranda with fireflies behind her, she holds a glowing paper lantern and smiles playfully.",
+    "promptProse": "Perched gracefully along the smooth edge of an elevated timber shrine veranda on a warm summer night, she sits relaxed with both arms cradling a soft glowing paper lantern against her side. Her head tilts playfully sideways as her serene gaze follows delicate golden fireflies drifting gently across dark bamboo groves and mossy stone lanterns below. Warm amber radiance from the lantern spills smoothly over polished cedar floorboards, illuminating sliding shoji frames and a glass wind chime swaying in the faint breeze. Starlit indigo night hangs softly above the quiet traditional courtyard gardens stretching into cool shadows. Magical lantern-to-firefly warmth balanced against hushed midnight blues gives the summer evening a nostalgic, poetic tranquility.",
+    "animaCaption": "Sitting peacefully at the open edge of a weathered wooden shrine corridor on a balmy summer night, she hugs a softly glowing paper lantern delicately in her arms. Turning slightly sideways, her gentle, wistful gaze watches tiny luminous fireflies flicker gracefully above dark garden bushes and mossy stones. Amber lantern glow washes across smooth cedar decking, quiet shoji doors, and a suspended glass wind chime near the eaves. Deep starry indigo wraps the silent courtyard silhouettes beyond the wooden steps. Rich warm-versus-cool nocturnal harmony evokes timeless folklore charm and serene summer stillness.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "paper lantern",
+        "bbox": [
+          0.42,
+          0.42,
+          0.68,
+          0.6
+        ]
+      },
+      {
+        "caption": "wooden corridor",
+        "bbox": [
+          0.56,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "glass wind chime",
+        "bbox": [
+          0.08,
+          0.72,
+          0.28,
+          0.84
+        ]
+      }
     ]
   }
 }

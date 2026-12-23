@@ -1,47 +1,85 @@
 {
   "kind": "blueprint",
   "id": "belfast_late_tea",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2076,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "belfast_late_tea",
     "title": "贝尔法斯特 · 夜茶",
     "category": "私密时光",
     "outfitId": "silk_robe",
     "description": "夜深后，贝尔法斯特披着浅蓝居家袍在床边坐下，茶杯放在床头柜。她俯身熄灭台灯前，先望了一眼窗外的港灯。",
-    "location": "卧室床边",
-    "action": "坐在床边伸手关灯",
+    "location": "铺着柔和地毯的静谧卧室床边",
+    "action": "安静坐在床沿边，一手轻伸向床头台灯开关准备熄灯，神情温柔地望向温热的夜茶瓷杯。",
     "timeOfDay": "深夜",
     "lighting": "将熄的床头灯与窗外港灯",
-    "camera": "three quarter view, medium shot",
+    "camera": "serene horizontal framing from across the bedside table capturing the glowing porcelain teacup and warm lamp",
     "mood": "安宁",
-    "promptProse": "Late at night in her quiet quarters, Belfast sits on the edge of the bed in her pale silver-blue satin robe beside a wooden nightstand holding an empty porcelain teacup on its saucer. Reaching one hand toward the brass pull of the bedside lamp, she pauses to glance calmly through the dark window at the scattered harbor lights twinkling over the water. The dim warm glow of the lamp picks out the folds of her robe and the rim of the cup.",
+    "promptProse": "She sits gracefully upon the smooth edge of a neatly turned-down bed inside a tranquil candle-soft bedroom deep in the night. Extending one slender hand calmly toward the warm brass bedside lamp switch, she prepares to dim the room into peaceful sleep. A gentle tender softness lingers on her face as her serene gaze pauses off-camera on a delicate porcelain teacup still exhaling faint steam. A small silver tray, crisp linen pillowcases, and heavy drawn velvet curtains cushion the refined quiet evening corner. Low amber lamplight bathes the bedroom in velvety golden comfort, celebrating a graceful, unhurried closing ritual before rest.",
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "reaching",
-      "lamp",
-      "nightstand",
-      "teacup",
-      "looking away",
-      "window",
-      "harbor",
-      "city lights",
-      "bedroom",
-      "night",
-      "three quarter view",
-      "medium shot"
+      "tranquil classic bedroom",
+      "late night warm lamplight",
+      "seated on bed edge",
+      "reaching for lamp switch",
+      "poised gentle posture",
+      "serene tender expression",
+      "off-camera gaze",
+      "gazing at porcelain teacup",
+      "glowing brass bedside lamp",
+      "delicate steaming teacup",
+      "small silver tea tray",
+      "wooden bedside nightstand",
+      "crisp linen pillowcases",
+      "folded neat blanket edge",
+      "thick drawn velvet curtains",
+      "soft bedside floor rug",
+      "velvety amber illumination",
+      "deep restful shadows",
+      "graceful bedtime ritual",
+      "horizontal bedroom framing",
+      "shallow depth of field",
+      "tactile linen and porcelain",
+      "warm comforting tones",
+      "quiet elegant calm",
+      "peaceful end-of-day mood",
+      "soft golden bokeh"
     ],
-    "animaCaption": "Seated at the bed edge beside a teacup on the nightstand, Belfast reaches toward the bedside lamp switch while pausing to glance at the distant harbor lights beyond the window. Soft amber lamplight warms her satin robe against the dark room.",
+    "animaCaption": "She sits poised along the tidy edge of a comfortable bed beside a warm wooden nightstand late at night. Reaching one hand delicately toward the pull chain of a glowing bedside lamp, she softens the quiet room for sleep. Her tranquil eyes glance tenderly off-camera at a fine porcelain teacup resting cleanly on a silver saucer nearby. Fluffy pressed pillows, folded blanket corners, and thick dark window drapes create serene domestic calm. Warm honeyed lamplight pools over crisp linens and polished wood, wrapping the evening pause in timeless warmth.",
     "characterId": "belfast_azur",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing brass bedside lamp",
+        "bbox": [
+          0.2,
+          0.66,
+          0.62,
+          0.88
+        ]
+      },
+      {
+        "caption": "porcelain teacup on tray",
+        "bbox": [
+          0.62,
+          0.68,
+          0.8,
+          0.86
+        ]
+      }
+    ]
   }
 }

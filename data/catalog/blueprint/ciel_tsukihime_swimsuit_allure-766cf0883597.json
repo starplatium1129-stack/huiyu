@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ciel_tsukihime_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3307,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "ciel_tsukihime_swimsuit_allure",
     "characterId": "ciel_tsukihime",
@@ -14,21 +14,21 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "希耶尔 · 滨海冷饮摊前的超量咖喱热狗",
-    "action": "单手握着淋满特制香浓黑咖喱酱的热狗面包，推了推鼻梁上的红框眼镜，在遮阳伞下展颜浅笑",
-    "location": "临海漫步道旁的复古木质冷饮沙滩吧台",
+    "title": "希耶尔 · 滨海吧台的特制咖喱热狗",
+    "action": "坐在木质吧台高脚凳上单手托着淋满咖喱酱的纸托热狗，微微偏头望向闪闪发光的海面浅笑。",
+    "location": "临海漫步道旁的复古木质沙滩冷饮吧台",
     "timeOfDay": "正午",
-    "lighting": "浓烈的夏日顶光被红白相间的帆布遮阳棚过滤成温馨柔光，反衬出黑发与白皙颈线",
-    "camera": "medium shot, angled three-quarter beach-table view, slightly low angle",
-    "mood": "温和亲切、邻家学姐般的自若与对咖喱的执拗痴迷",
-    "description": "海滨大道的沙滩木桌前弥漫着令人食指大动的辛香料气息。希耶尔学姐轻轻推了推红框眼镜，双手捧着特大号的夏日辣味咖喱热狗，嘴角沾着一点酱汁也不以为意。她笑着把热狗往前递了递——「就算是夏天的海边，也绝不能错过热腾腾的咖喱呢。这家摊位的秘制香料加了烘烤过的海苔碎，风味非凡！来，志贵……啊不，要不要先咬一大口试试看？」",
+    "lighting": "灿烂正午阳光被条纹遮阳伞过滤成柔和暖光，吧台木纹反射着明亮海蓝天色",
+    "camera": "斜侧平视近景，借遮阳伞边角与木质吧台展现夏日海滨纵深",
+    "mood": "明快、爽朗、带着海风与食物香气的轻松午后",
+    "description": "正午阳光明媚的临海漫步道旁，她坐在复古木质冷饮摊高脚凳上，一手握着香浓咖喱热狗面包，迎着海风惬意轻笑。",
     "sceneTags": [
       "beachside_bar",
       "eating_hotdog",
@@ -42,23 +42,72 @@
       "low_angle"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "glasses",
-      "black monokini",
-      "eating hotdog",
-      "seaside snack bar",
-      "striped parasol",
-      "cheerful smile",
-      "noon light",
-      "depth of field",
-      "cinematic lighting",
-      "medium shot",
-      "three-quarter view",
-      "slightly low angle"
+      "perching on stool",
+      "holding curry hot dog",
+      "looking at coast",
+      "off-camera gaze",
+      "cheerful relaxed smile",
+      "seaside refreshment bar",
+      "wooden bar stool",
+      "retro beach stall",
+      "iced tea glass",
+      "enamel menu sign",
+      "metal napkin holder",
+      "paper food tray",
+      "shell tip jar",
+      "condensation rings",
+      "striped awning canvas",
+      "stacked citrus crates",
+      "wooden boardwalk",
+      "beach railing",
+      "turquoise ocean waves",
+      "bright summer clouds",
+      "midday sunshine",
+      "cool awning shade",
+      "fluttering bunting",
+      "sea breeze",
+      "lively summer mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
-    "promptProse": "Seen from a slightly low angled three-quarter perspective across the seaside snack bar table under a striped parasol, Ciel beams behind her glasses in a sleek black liturgical monokini, happily holding up a generous curry-sauced hotdog in crisp midday coastal light.",
-    "animaCaption": "Captured from a slightly low angled three-quarter perspective beneath a striped beach parasol, Ciel sits at the seaside snack bar in her sleek black monokini and red-rimmed glasses holding a curry-topped hotdog. Noon sea breeze and bright sunlight frame her cheerful, eager smile."
+    "promptProse": "She perches comfortably on a painted wooden bar stool at a retro seaside refreshment stall, holding a paper-wrapped hot dog topped generously with dark curry sauce while turning her cheerful gaze toward the sunlit coastline off-camera. A chipped enamel menu sign leaning against the counter, a tall frosted glass of iced tea, and a metal napkin holder sit neatly along the sun-bleached planks. Stray mustard packets, tiny crumbs on a folded paper tray, condensation rings, and a shell-decorated tip jar add charming coastal clutter. On the left striped awning canvas shades neatly stacked citrus crates, on the right a wooden boardwalk curves beside low beach railings, and in the background sparkling turquoise waves roll beneath bright summer clouds. Crisp midday sun contrasts sharply with cool awning shade as ocean breezes flutter hanging bunting overhead, captured from a candid angled view.",
+    "animaCaption": "She perches on a wooden stool at a seaside refreshment bar, holding a curry-topped hot dog while smiling happily toward the sparkling coast. An enamel menu sign, tall glass of iced tea, and metal napkin holder sit on the weathered counter. Mustard packets, tray crumbs, condensation rings, and a shell tip jar add casual detail. Citrus crates sit under a striped awning on the left, a boardwalk curves right, and turquoise waves glitter behind beneath summer clouds. Bright midday sunlight contrasts with cool shade and fluttering bunting from a candid angled viewpoint.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall frosted glass of iced tea and enamel menu sign on the wooden bar counter",
+        "bbox": [
+          0.54,
+          0.66,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "stacked wooden citrus crates resting beneath a striped awning on the left",
+        "bbox": [
+          0.34,
+          0.03,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "sparkling turquoise ocean horizon visible above the wooden boardwalk railing",
+        "bbox": [
+          0.1,
+          0.66,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

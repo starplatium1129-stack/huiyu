@@ -1,45 +1,94 @@
 {
   "kind": "blueprint",
   "id": "acheron_dawn_blanket",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2067,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "acheron_dawn_blanket",
     "title": "黄泉 · 天亮之前",
     "category": "私密时光",
     "outfitId": "soft_loungewear",
     "description": "清晨的微光透过窗帘，黄泉穿着长衫靠在床头，手边的薄毯还未收起。她安静地看着天色变亮。",
-    "location": "旅店卧室",
-    "action": "靠床头望向窗帘",
+    "location": "旅店卧室窗畔",
+    "action": "斜倚在宽大木质床头望向透进微光的窗帘缝隙，室内仍沉浸在安静的黎明薄蓝之中",
     "timeOfDay": "黎明",
     "lighting": "窗帘透入的微光",
-    "camera": "medium shot",
+    "camera": "wide quiet three-quarter framing across the rumpled bed toward the tall draped window, first silver dawn striping the wall",
     "mood": "安稳",
-    "promptProse": "Resting against an ornate wooden headboard in a quiet hotel suite before dawn, Acheron pulls a soft knit blanket across her lap as the first gentle lavender rays of sunrise filter through parted drapes. Soft morning light touches her violet hair and calm expression, with distant city lights fading into morning mist through the wide window.",
+    "promptProse": "Blue pre-dawn stillness fills a spare, quiet inn bedroom high above a sleeping town. Resting half-reclined against thick pillows propped flush against the dark walnut headboard, she keeps her shoulders angled gently toward the tall window curtains. Her gaze lingers distantly on the razor-thin sliver of pale silver daylight slipping between heavy indigo drapes. Across the smooth bedside table, an unlit brass lantern and a single glass tumbler catch delicate icy reflections before sunrise breaks. Soft cool shadows blanket the uncluttered wooden floorboards, preserving an atmospheric moment suspended cleanly between weary night and waking morning.",
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "leaning back",
-      "hotel bedroom",
-      "wooden headboard",
-      "blanket",
-      "parted curtains",
-      "window",
-      "dawn light",
-      "morning light",
-      "soft ambient lighting",
-      "medium shot",
-      "three-quarter view"
+      "inn bedroom",
+      "pre-dawn light",
+      "reclining on bed",
+      "walnut headboard",
+      "thick pillows",
+      "folded bedding",
+      "indigo window curtains",
+      "silver dawn beam",
+      "off-camera gaze",
+      "distant calm expression",
+      "bedside nightstand",
+      "glass tumbler",
+      "unlit brass lantern",
+      "cool blue shadows",
+      "wooden floorboards",
+      "minimalist room",
+      "quiet solitude",
+      "wide three-quarter angle",
+      "soft gradient light",
+      "atmospheric stillness",
+      "muted slate palette",
+      "subtle grain",
+      "sci-fi traveler inn",
+      "anime illustration",
+      "painterly shading",
+      "serene composition",
+      "delicate highlights"
     ],
-    "animaCaption": "Propped against the wooden headboard with a knit blanket draped across her lap, she watches pale lavender dawn break through parted curtains. Quiet first light touches her face and loose shirt.",
+    "animaCaption": "She reclines quietly against soft pillows propped against a dark wooden headboard before sunrise. Turning her face slightly away, she watches a narrow strip of pale dawn light slice through thick indigo window curtains. One hand rests loosely over the edge of the folded linen bedding while her expression stays calm and unreadable. A small glass tumbler and an extinguished brass lamp sit quietly on the uncluttered nightstand beside her. Cool steel-blue twilight fills the sparse bedroom, casting long gentle shadows across polished timber floors.",
     "characterId": "acheron",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "indigo window curtains",
+        "bbox": [
+          0.04,
+          0.66,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "bedside nightstand",
+        "bbox": [
+          0.5,
+          0.04,
+          0.86,
+          0.24
+        ]
+      },
+      {
+        "caption": "glass tumbler",
+        "bbox": [
+          0.42,
+          0.1,
+          0.52,
+          0.18
+        ]
+      }
+    ]
   }
 }

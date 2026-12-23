@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3350,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:57.988721700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "shirogane_kei_lingerie_whisper",
     "characterId": "shirogane_kei",
     "title": "白银圭 · 反锁房门后的傲娇余温",
     "category": "私密内衣",
-    "action": "坐在床边双臂环抱，银灰短发微晃，鼓着腮帮子偏过脸不看人，脚尖踩在白毛毯上无意识地来回蹭着，耳根通红地小声抗议。",
-    "location": "白银家老旧公寓小卧室，门口挂着“闲人免进”的可爱挂牌",
+    "action": "坐在床沿双臂环抱，银灰短发微晃，鼓起腮帮偏过脸望向窗侧，耳根微红小声嘀咕",
+    "location": "挂着闲人免进木牌的老旧公寓卧室床边",
     "timeOfDay": "晚饭后的叛逆少女时间",
     "lighting": "小书桌台灯柔和的白光打在银发与侧脸轮廓上，照亮泛红的脸颊与白皙双肩",
-    "camera": "close-up, side view, 侧视中景特写，捕捉抱胸扭头的倔强动作与脚尖小动作的灵动反差",
+    "camera": "Three-quarter candid interior frame from a low bedside angle, soft shallow depth of field isolating her profile beside the warm lamp.",
     "mood": "青春期叛逆妹妹的极致傲娇与笨拙的爱意，让人心生怜爱",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "白银家老旧公寓小卧室，门口挂着“闲人免进”的可爱挂牌。坐在床边双臂环抱，银灰短发微晃，鼓着腮帮子偏过脸不看人，脚尖踩在白毛毯上无意识地来回蹭着，耳根通红地小声抗议。 她微微抬眸轻语——“……都说了敲门要等我回答再进来啊！笨蛋老哥……还有你！到底要把人家当小孩子看到什么时候？！”",
     "outfitId": "ice_grey_ribbed_camisole",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,25 +37,72 @@
       "side_view"
     ],
     "promptTokens": [
-      "close-up",
-      "side view",
-      "apartment",
-      "bedroom",
-      "bed",
-      "night",
-      "dim lighting",
-      "sitting",
-      "blush",
-      "desk lamp",
-      "delicate spaghetti straps",
-      "gathered paperbag sleep shorts",
-      "minimalistic clean cut",
-      "indoors"
+      "1girl",
+      "solo",
+      "seated",
+      "bed edge",
+      "arms crossed",
+      "puffed cheeks",
+      "blushing ears",
+      "looking away",
+      "profile",
+      "apartment bedroom",
+      "single bed",
+      "white blanket",
+      "bedside lamp",
+      "warm amber light",
+      "wooden door",
+      "hanging plaque",
+      "study desk",
+      "notebooks",
+      "alarm clock",
+      "curtained window",
+      "evening",
+      "indoor",
+      "quiet atmosphere",
+      "shallow depth of field",
+      "warm palette",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Kei Shirogane sits on bed edge hugging arms stubbornly, wearing a ice grey ribbed cotton camisole set. Cute blue eyes looking away in a huff, bob silver-grey hair, blushing ears and cheeks amidst modest old apartment bedroom, warm desk lamp.",
-    "animaCaption": "Kei Shirogane sits on bed edge hugging arms stubbornly, wearing a ice grey ribbed cotton camisole set.",
+    "promptProse": "She sits on the edge of a tidy single bed inside a cramped, lived-in apartment bedroom, arms crossed loosely over her torso as she puffs her cheeks and turns her head sharply away toward the curtained window. Warm amber light from a small bedside lamp softens the pale plaster wall and brushes across the folded white blanket beneath her. A wooden keep-out plaque hangs softly out of focus on the closed bedroom door behind her. Her brow is slightly knitted and a faint blush lingers across her ears in the quiet evening hush. A modest study desk cluttered with notebooks and a ticking alarm clock anchors the dim background corner.",
+    "animaCaption": "Inside a cozy old apartment bedroom at night, she sits perched on the edge of a rumpled bed with arms folded loosely and cheeks puffed in shy annoyance. She turns her face away toward the pale window curtain, refusing to glance forward as a warm flush tints her ears. A small bedside lamp casts golden glow across the white woven blanket, plaster wall, and wooden door plaque hanging behind her. Stacked textbooks and a tiny desk clock sit quietly on the wooden desk in soft shadow. Intimate slice-of-life mood, muted warm palette, realistic domestic texture, shallow focus.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "small wooden bedside lamp casting warm amber glow",
+        "bbox": [
+          0.35,
+          0.08,
+          0.68,
+          0.25
+        ]
+      },
+      {
+        "caption": "closed bedroom door with a hanging wooden plaque",
+        "bbox": [
+          0.06,
+          0.72,
+          0.85,
+          0.95
+        ]
+      },
+      {
+        "caption": "folded white blanket spread across the single bed mattress",
+        "bbox": [
+          0.64,
+          0.16,
+          0.98,
+          0.82
+        ]
+      }
+    ]
   }
 }

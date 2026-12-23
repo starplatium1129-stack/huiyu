@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3124,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "nymph_arknights_swimsuit_allure",
     "characterId": "nymph_arknights",
-    "title": "妮芙 · 充气浮圈上摇晃果味棒冰的俏皮惊吓",
+    "title": "妮芙 · 充气浮圈上摇晃果味棒冰的俏皮",
     "category": "夏日海滩",
-    "action": "整个人趴在黑粉双色巨大甜甜圈浮圈上，单手托腮，另一手把咬了一半的荧光粉棒冰举在眼前晃动，露出坏笑",
-    "location": "波浪涌动的人工造浪海滨泳池深水区",
+    "action": "趴在巨大黑粉双色甜甜圈充气浮圈上单手托腮，另一手摇晃半融果味棒冰露出俏皮坏笑",
+    "location": "人工造浪海滨泳池深水区",
     "timeOfDay": "盛夏正午",
     "lighting": "顶空炽烈骄阳洒在翻腾的白色浪花上，荧光色浮圈与棒冰在强光下格外鲜亮夺目",
-    "camera": "high angle, dutch angle, medium shot",
+    "camera": "lively slightly elevated three-quarter framing across shimmering aqua ripples, bright midsummer sun sparkling off vinyl highlights",
     "mood": "古怪俏皮、恶作剧般的兴奋与令人心跳加速的活力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "人造浪花一波接着一波撞击着浮圈。妮芙伏在甜甜圈浮圈中央，小巧的萨卡兹角在黑发间显得格外灵动，咬着滴水的冰棒冲你坏笑，粉色眼眸中闪烁着恶作剧的光芒——「呜哇！刚才的大浪差点把我掀翻了呢！不过……博士心跳加速的声音，好像比海浪的声音还要吵哦？嘻嘻，是在害怕溺水，还是在看着我心跳过速呢？」",
     "outfitId": "djall_pulse_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,24 +39,37 @@
       "summer_noon"
     ],
     "promptTokens": [
-      "lying",
-      "on stomach",
-      "donut pool float",
-      "holding popsicle",
-      "smug smile",
-      "looking up",
-      "wave pool",
-      "splashing",
-      "waves",
-      "bright sunlight",
-      "noon",
-      "high angle",
-      "dutch angle",
-      "medium shot"
+      "outdoor wave pool",
+      "bright midday sun",
+      "oversized donut float",
+      "black and pink vinyl",
+      "reclining prone",
+      "chin resting in palm",
+      "pink fruit popsicle",
+      "mischievous teasing grin",
+      "off-camera gaze",
+      "sparkling turquoise waves",
+      "water caustics",
+      "specular droplets",
+      "white pool cabanas",
+      "palm frond silhouettes",
+      "shaded umbrellas",
+      "vivid blue sky",
+      "elevated three-quarter angle",
+      "carefree summer energy",
+      "crisp shadows",
+      "high saturation palette",
+      "playful mood",
+      "glossy highlights",
+      "shallow depth of field",
+      "anime illustration",
+      "crisp linework",
+      "bright daylight",
+      "vibrant composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Nymph sprawls across a pink-and-black donut float in a sunlit wave pool at noon, wearing a neon berry-pink and black asymmetrical strappy bikini with heartbeat graphics and detached sheer fingerless sun sleeves. Propping her chin on one hand while waving a dripping pink popsicle with the other, she grins up at the viewer amid bright splashing waves.",
-    "animaCaption": "Sprawled on her stomach across a pink-and-black donut float in her asymmetrical neon-pink bikini and detached sheer sun sleeves, she dangles a melting fruit popsicle and shoots a smug look upward. Bright midday sun sparkles over rolling wave-pool ripples.",
+    "promptProse": "Brilliant midday sunshine dances brightly across rolling aqua swells inside an expansive open-air wave pool framed by clean white cabanas and palm fronds. Reclining playfully prone across an oversized glossy black-and-pink donut inflatable tube drifting smoothly over crisp ripples, she props her chin cheerfully in one cupped palm while her other hand tilts a half-bitten neon-pink fruit popsicle gently sideways. Her mischievous eyes glint off toward the splashing wave edge, her lips curled into a teasing, delighted grin. Bright specular sparkles burst vividly off sunlit pool water, floating foam lines, and slick vinyl seams. Crisp blue sky stretches cleanly over distant shaded lounge umbrellas, bursting with carefree summer energy.",
+    "animaCaption": "She lounges playfully on her stomach atop a giant glossy black-and-pink donut float bobbing across sunlit turquoise waves. Cupping her cheek casually in one palm, she waves a bright half-eaten pink fruit popsicle playfully out toward the sparkling water. A cheeky, triumphant smile illuminates her expression as bright summer glare glistens off clear water droplets and shiny vinyl edges. Distant white pool cabanas, palm trees, and shaded umbrellas melt gently across the sunny turquoise horizon. Crisp high-noon caustics shimmer below the drifting tube, bursting with lively playful energy.",
     "nsfwTokens": [
       "pink and black bikini",
       "asymmetrical bikini",
@@ -66,6 +79,41 @@
       "bare shoulders",
       "bare midriff"
     ],
-    "nsfwProse": "She wears a neon berry-pink and black asymmetrical strappy bikini printed with heartbeat pulse lines and paired with detached sheer fingerless sun sleeves."
+    "nsfwProse": "She wears a neon berry-pink and black asymmetrical strappy bikini printed with heartbeat pulse lines and paired with detached sheer fingerless sun sleeves.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.8,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "donut inflatable float",
+        "bbox": [
+          0.42,
+          0.12,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "pink fruit popsicle",
+        "bbox": [
+          0.3,
+          0.6,
+          0.5,
+          0.76
+        ]
+      },
+      {
+        "caption": "poolside cabanas",
+        "bbox": [
+          0.06,
+          0.04,
+          0.28,
+          0.4
+        ]
+      }
+    ]
   }
 }

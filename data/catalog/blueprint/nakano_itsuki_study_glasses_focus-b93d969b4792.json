@@ -1,43 +1,95 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_study_glasses_focus",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1970,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "nakano_itsuki_study_glasses_focus",
-    "title": "中野五月 · 深夜书桌前的专注题海",
+    "title": "中野五月 · 深夜书桌的专注备考",
     "outfitId": "asahi_high_school_uniform",
     "category": "学业高光",
-    "description": "深夜静谧的书桌前，台灯柔和的光晕笼罩着摊开的模拟试卷。戴着黑框眼镜的五月一手按着笔记本一手转着水笔，神情坚毅认真地攻克考题。",
-    "recommendedSize": "832x1216",
-    "location": "quiet late-night study desk",
-    "action": "戴着黑框眼镜的五月一手按着笔记本一手转着水笔，神情坚毅认真地攻克考题",
+    "description": "深夜寂静的书桌前，她坐在木椅上专注低头攻克难题，一手牢牢按着写满算式的练习本，一手轻握水笔认真思索。",
+    "recommendedSize": "1536x960",
+    "location": "台灯明亮、书堆高耸的深夜静谧书桌",
+    "action": "前倾坐在书桌木椅上，一手按住摊开的笔记本，一手握笔轻点草稿纸，目光专注停留在题目上。",
     "timeOfDay": "night",
-    "lighting": "focused warm desk lamp spotlight",
-    "camera": "medium_shot",
-    "mood": "专注坚毅",
-    "promptProse": "Late at night in her bedroom, Nakano Itsuki studies earnestly at a wooden desk under a glowing desk lamp. Wearing delicate half-rim glasses, she rests a pen against her lower lip with deep concentration, textbooks stacked around her.",
+    "lighting": "暖黄护眼台灯形成清晰明亮的桌面光圈，四周墙壁沉入静谧深蓝夜色",
+    "camera": "书桌斜侧方略俯取景，突出写满笔迹的试卷与堆高的参考书，烘托努力氛围",
+    "mood": "坚毅、专注、深夜独自用功的安静力量",
+    "promptProse": "Leaning determinedly forward in her wooden study chair under the late-night desk lamp, she keeps her focused gaze fixed downward on dense equations across an open workbook while anchoring the page edge with one hand and twirling a fine gel pen thoughtfully in the other. Immediately around her rest a thick stack of highlighted reference textbooks, a clear plastic ruler, and a small glass tea mug half-empty beside a folded wire frame set down cleanly. Scattered eraser shavings, pastel index tabs, and scribbled draft scraps add unforced exam-prep clutter. High vertical bookshelves fade dimly along the left wall, dark night curtains hang silently on the right, and a quiet room doorway sits softly in the shadowed background. Crisp amber desk-lamp light clashes against cool indigo darkness as faint steam drifts from the mug inside a slightly elevated diagonal candid frame.",
     "promptTokens": [
-      "bedroom",
-      "desk",
-      "open book",
-      "notebook",
-      "pen",
-      "glasses",
-      "studying",
-      "focused expression",
-      "soft smile",
+      "seated",
+      "leaning forward",
+      "study desk",
+      "late night",
+      "photo background",
+      "looking down",
+      "off-camera gaze",
+      "open workbook",
+      "gel pen",
+      "reference textbooks",
+      "clear ruler",
+      "tea mug",
+      "eraser shavings",
+      "index tabs",
+      "draft scraps",
       "desk lamp",
-      "warm lighting",
-      "medium shot"
+      "bookshelves",
+      "dark curtains",
+      "amber light circle",
+      "deep indigo shadows",
+      "high contrast",
+      "focused determination",
+      "quiet effort",
+      "slightly elevated angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic night",
+      "diligent"
     ],
     "negativeTokens": [],
-    "animaCaption": "Focused over her study notes late at night wearing glasses, warm lamplight illuminates her determined face.",
+    "animaCaption": "Leaning forward at a late-night desk, she focuses intently downward on dense equations in an open workbook while steadying the page and holding a gel pen. Highlighted reference books, a clear ruler, and a tea mug sit beside a slim wire frame resting on the desk. Eraser shavings, index tabs, and draft scraps add authentic study clutter. Dim bookshelves rise left, dark curtains border the right, and a shadowed door sits behind. Warm lamp light cuts deep indigo night shadows in a slightly elevated diagonal candid view.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_itsuki"
+    "characterId": "nakano_itsuki",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a warm glowing desk lamp casting bright pool light",
+        "bbox": [
+          0.12,
+          0.04,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "thick stacked reference textbooks with sticky tabs",
+        "bbox": [
+          0.46,
+          0.68,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark bedroom curtains framing the silent night window",
+        "bbox": [
+          0.04,
+          0.72,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

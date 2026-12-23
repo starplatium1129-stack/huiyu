@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_r18_b8_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1675,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yanami_anna_r18_b8_02",
-    "title": "八奈见杏菜 · 澡堂冰牛奶后的水光湿身",
+    "title": "八奈见杏菜 · 怀旧钱汤黄昏的冰牛奶时刻",
     "category": "水光湿身",
     "characterId": "yanami_anna",
-    "description": "刚喝完一整瓶冰镇咖啡牛奶的杏菜泡在热水里。湿漉漉的蓝色短发打在圆润白皙的肩头，薄毛巾浸水半透搭在丰满的胸部。单手在热水中慢吞吞揉弄着自己，舒服得眯起猫一样的圆眼——「哈啊……败犬就败犬嘛……反正有温水请我吃东西、陪我泡澡……比谈恋爱划算多了……」",
-    "location": "怀旧钱汤木桶浴池·黄昏",
-    "action": "斜靠木桶浴池手探水底自抚，湿透薄毛巾贴巨乳，眯眼娇憨享受",
+    "description": "黄昏的怀旧钱汤里水汽氤氲，她斜靠在温热的木桶浴池边沿，垂眸望向手中微凉的玻璃牛奶瓶，神情慵懒惬意。",
+    "location": "怀旧钱汤木桶浴池边·黄昏",
+    "action": "斜靠在木桶浴池边沿放松肩膀，一手轻握冰镇玻璃牛奶瓶，目光望向水面与瓶身。",
     "timeOfDay": "afternoon",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "夕阳余晖穿透高处磨砂气窗，在蒸腾水雾与木质墙壁间晕开琥珀色光柱",
+    "camera": "低角度斜侧构图，借木桶弧线与飘散水雾营造私密纵深",
+    "mood": "慵懒治愈、怀旧暖意、松弛宁静",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,27 +30,38 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "Yanami lounges in the wooden tub after finishing her coffee milk, moving one hand beneath the warm water with a contented smile and a soaked towel across her chest.",
+    "promptProse": "She leans lazily against the smooth rim of a round cedar soaking tub, resting her chin near one hand while her eyes gaze softly toward a chilled glass milk bottle perched on the timber edge. Warm water ripples gently in the foreground around a floating wooden ladle and a neatly placed blue ceramic bath bucket. Fine condensation beads slide down the glass bottle beside a peeled paper bottle cap, while damp footprints darken the slatted cypress duckboard near the wall. Tiled mosaic walls and a row of brass faucets occupy the left recess, and misty high frosted windows on the right glow with amber sunset light above potted indoor ferns. Golden dusk shafts slice through drifting steam to meet cool tile shadows as ripples pulse softly, captured from a candid low diagonal angle.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "wet towel",
-      "see-through",
-      "reclining",
-      "hand between legs",
-      "smile",
-      "milk bottle",
-      "wooden bath",
-      "steam",
-      "hand underwater",
-      "contented smile",
-      "sunlight",
-      "water reflection",
-      "soft lighting"
+      "leaning against tub rim",
+      "off-camera gaze",
+      "looking at milk bottle",
+      "cedar soaking tub",
+      "retro Japanese bathhouse",
+      "chilled glass milk bottle",
+      "floating wooden ladle",
+      "ceramic bath bucket",
+      "peeled paper bottle cap",
+      "condensation droplets",
+      "cypress duckboard",
+      "mosaic tile wall",
+      "brass wall faucets",
+      "frosted high windows",
+      "rising warm steam",
+      "rippling bathwater",
+      "amber dusk sunlight",
+      "volumetric light shafts",
+      "cool tile shadows",
+      "nostalgic cozy mood",
+      "relaxed evening stillness",
+      "low diagonal angle",
+      "candid side framing",
+      "soft atmospheric depth",
+      "photo background",
+      "warm steam haze",
+      "textured damp wood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -63,6 +74,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "The soaked towel stays across her chest after the coffee milk."
+    "animaCaption": "She leans against the curved rim of a cedar soaking tub, looking softly toward a chilled glass milk bottle beside her. Warm bathwater ripples around a floating wooden ladle and a small ceramic bucket on the tiled floor. Condensation rolls down the bottle next to a peeled cap, and damp marks darken the wooden duckboard edge. Retro mosaic tiles and brass faucets fill the left while frosted high windows glow orange with dusk on the right. Warm sunset beams cut through rising steam against cool shadows as ripples shimmer, framed from a candid low oblique angle.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "chilled glass milk bottle with condensation droplets and peeled paper cap",
+        "bbox": [
+          0.44,
+          0.68,
+          0.72,
+          0.82
+        ]
+      },
+      {
+        "caption": "ceramic bath bucket resting on wet mosaic floor tiles",
+        "bbox": [
+          0.68,
+          0.08,
+          0.94,
+          0.27
+        ]
+      },
+      {
+        "caption": "frosted high wooden window glowing with amber dusk light",
+        "bbox": [
+          0.06,
+          0.64,
+          0.36,
+          0.94
+        ]
+      }
+    ]
   }
 }

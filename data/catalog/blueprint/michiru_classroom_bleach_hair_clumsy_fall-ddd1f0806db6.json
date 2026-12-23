@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "michiru_classroom_bleach_hair_clumsy_fall",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1789,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "michiru_classroom_bleach_hair_clumsy_fall",
-    "title": "松岛满 · 空教室打翻柠檬汁的手忙脚乱",
+    "title": "松岛满 · 空教室打翻柠檬汽水的手忙脚乱",
     "characterId": "matsushima_michiru",
     "outfitId": "cozy_oversized_hoodie",
     "adult": false,
     "category": "笨蛋日常",
     "description": "放学后空无一人的夕阳教室内，暖橙色的光束穿透窗户尘埃。身穿宽松柠檬印花大号卫衣的满抱着一箱冰镇柠檬汽水正想向雄二炫耀，却不小心左脚绊右脚失去平衡！身体在半空中手舞足蹈，金色双马尾慌乱乱甩，几罐汽水在空中翻飞，满两眼呈旋涡状大张着嘴惊声尖叫，整个人朝着雄二怀里狼狈栽倒，经典笨蛋喜剧效果直接拉满。",
-    "location": "放学后被斜阳照亮的安静空无一人的学校教室",
-    "action": "在课桌通道间绊倒失衡栽倒，手忙脚乱在空中乱抓，抱着的柠檬汽水罐飞起，惊慌尖叫搞笑滑倒",
+    "location": "放学后被斜阳照亮的安静学校教室",
+    "action": "在课桌通道间失去平衡半跪滑坐，双手在空中慌忙扶稳桌沿，柠檬汽水罐从指间滑落翻倒，目光惊慌地追随滚落的易拉罐",
     "timeOfDay": "黄昏",
     "lighting": "大扇教室窗户透射进来的斜阳金色光芒与飞扬尘埃丁达尔光晕",
-    "camera": "dynamic low-angle Dutch action shot from below, tumbling forward between sunlit classroom desks",
+    "camera": "slightly low wide-angle three-quarter framing across sunlit classroom desks",
     "mood": "笨蛋搞笑",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "character_featured"
     ],
@@ -45,35 +45,77 @@
       "dynamic_angle"
     ],
     "promptTokens": [
-      "school classroom",
-      "wooden desks",
-      "sunset light",
-      "window sunlight",
-      "tripping",
-      "falling forward",
-      "clumsy",
-      "flailing arms",
-      "flying cans",
-      "soda cans",
-      "open mouth",
-      "panicked expression",
-      "wide eyes",
-      "bleached hair",
-      "twintails",
-      "very long hair",
+      "solo",
+      "1girl",
+      "kneeling",
+      "slipping",
       "dynamic pose",
-      "detailed background",
-      "dramatic lighting",
-      "dust motes",
-      "low angle",
-      "from below",
-      "dutch angle",
-      "dynamic angle"
+      "reaching out",
+      "looking aside",
+      "flustered",
+      "panicked expression",
+      "open mouth",
+      "empty classroom",
+      "wooden desks",
+      "school chairs",
+      "green chalkboard",
+      "tall windows",
+      "falling soda can",
+      "lemon soda",
+      "splashing liquid",
+      "scattered paper",
+      "open notebook",
+      "wooden floor",
+      "polished floorboards",
+      "chalk dust",
+      "floating dust particles",
+      "sunset",
+      "golden hour",
+      "diagonal sunlight",
+      "long shadows",
+      "warm lighting",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Shot from a kinetic low-angle tilted perspective inside a sunset-lit classroom, Michiru tumbles clumsily forward between wooden desks with arms flailing and lemon soda cans flying everywhere, her cream hoodie shifting and long blonde twintails whipping wildly.",
+    "promptProse": "Inside an empty school classroom flooded with golden afternoon sunlight, she catches herself half-kneeling along the polished wooden aisle between rows of student desks after a clumsy stumble. Her right palm slams flat against a desk edge for balance while her left hand reaches wildly toward a tumbling lemon soda can arcing through the dusty air. Her expression twists into comical panic, cheeks flushed and brows furrowed, her eyes fixed anxiously on the falling aluminum can instead of the room ahead. Sharp diagonal sunbeams from tall classroom windows illuminate chalk dust swirling above the scuffed floorboards, overturned notebook pages, and golden splashes misting upward. Long cast shadows stretch across the green chalkboard and orderly chairs, anchoring the lively slapstick moment inside a warm, nostalgic after-school atmosphere.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a chaotic low-angle Dutch perspective from below inside an empty sunset classroom, Michiru trips headlong between wooden desks with arms flailing wide as canned lemon sodas scatter mid-air around her. Dust motes catch golden window rays across her whipping blonde twintails and panicked wide-eyed scream."
+    "animaCaption": "She drops half-kneeling in the sunlit aisle of an empty school classroom, grabbing a wooden desk edge with one hand to break a clumsy stumble. Her other hand flails midair toward a spinning lemon soda can that releases a bright mist of sparkling droplets. Her eyes lock anxiously onto the falling can, eyebrows raised in flustered comical surprise. Tall windows pour warm golden sunset beams across swirling chalk dust, loose notebook pages, and dark wooden floorboards. Long angled shadows stretch toward the green chalkboard and neatly lined chairs, capturing an energetic after-school moment.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a spinning lemon soda can spraying sparkling droplets midair",
+        "bbox": [
+          0.16,
+          0.56,
+          0.34,
+          0.72
+        ]
+      },
+      {
+        "caption": "rows of wooden classroom desks with open notebooks and scattered sheets",
+        "bbox": [
+          0.34,
+          0.04,
+          0.92,
+          0.36
+        ]
+      },
+      {
+        "caption": "tall sunlit windows casting diagonal golden beams over a chalkboard wall",
+        "bbox": [
+          0.06,
+          0.64,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

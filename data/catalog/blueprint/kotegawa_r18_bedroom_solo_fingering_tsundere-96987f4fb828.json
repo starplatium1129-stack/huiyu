@@ -1,51 +1,62 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_r18_bedroom_solo_fingering_tsundere",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1266,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "跪坐床单，一手握袖章在胸前，另一手留在裙下。",
+    "action": "安静地跪坐在床褥边缘，双手合拢轻按一本合上的笔记本，偏头望向紧闭的窗帘缝隙",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, seated intimacy, focus on blushing face and modest skirt lift",
+    "camera": "斜侧四分之三构图，突出安详内敛的室内层次",
     "category": "私密探索",
     "characterId": "kotegawa_yui",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "成年唯跪在卧室凌乱的床单上，衬衣松开、裙摆收起；一手把风纪袖章贴在胸前，另一手留在裙下，床头暖灯照着泛红的脸。",
+    "description": "深夜微暗的卧房内，她端坐在软垫床沿轻握折角笔记本，微垂视线避开亮起的台灯。",
     "id": "kotegawa_r18_bedroom_solo_fingering_tsundere",
     "kreaStyleHint": "r18_sensual_cg",
-    "lighting": "床头暖橙小夜灯照射在泛红脸颊与雪白大腿上的温馨光晕",
-    "location": "私密卧房被褥边缘坐姿",
-    "mood": "极乐沉沦",
+    "lighting": "书桌台灯投下柔和暖黄光晕，窗帘边缘漏入微弱蓝灰夜色",
+    "location": "私密卧房床褥边缘与木质书桌旁",
+    "mood": "含蓄沉静、轻微局促",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "Yui kneels on the rumpled sheets, pressing her discipline armband to her chest while fingering herself beneath her gathered skirt. The orange bedside nightlight warms her flushed face.",
+    "promptProse": "She kneels upright on the soft edge of her mattress, pressing both palms gently over a closed spiral notebook while turning her gaze off-camera toward the parted bedroom curtain. A brass desk lamp casting a warm amber pool, a wooden study chair, and a small framed clock sit clearly in the foreground and midground. Everyday clutter consists of a pink highlighter uncapped beside the desk edge, a ceramic mug holding cooled tea, and a stack of neatly clipped index cards. To the left stands the study desk stacked with textbooks, to the right rise the ruffled cream curtains, and behind her fades the dimly lit wooden bookshelf. Warm localized desk glow contrasts with cool blue night air leaking past the sill as a curtain edge sways faintly, shot from a candid three-quarter angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "open white sailor blouse",
-      "bare breasts",
-      "skirt lift",
-      "stockings",
-      "armband",
-      "kneeling",
-      "fingering",
-      "bed",
-      "teal sailor collar",
-      "teal pleated skirt",
-      "heavy blush",
-      "teary eyes",
-      "warm lighting",
-      "medium shot"
+      "kneeling on mattress",
+      "resting hands on notebook",
+      "off-camera gaze",
+      "looking away",
+      "quiet bedroom",
+      "late night study",
+      "spiral notebook",
+      "brass desk lamp",
+      "wooden study chair",
+      "framed clock",
+      "ceramic mug",
+      "index cards",
+      "highlighter pen",
+      "cream curtains",
+      "textbook stack",
+      "wooden bookshelf",
+      "warm amber light",
+      "cool blue shadows",
+      "curtain light leak",
+      "subtle motion",
+      "three-quarter angle",
+      "candid framing",
+      "depth of field",
+      "peaceful night",
+      "introspective mood",
+      "cozy interior",
+      "soft shadows",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -58,7 +69,42 @@
       "white_hairband"
     ],
     "timeOfDay": "深夜",
-    "title": "古手川唯 · 闺房暗夜的不知羞耻私密自抚",
-    "animaCaption": "One hand presses the discipline armband to her chest above the gathered skirt."
+    "title": "古手川唯 · 深夜卧房书桌旁的沉默静思",
+    "animaCaption": "She kneels upright on the mattress edge, resting both hands on a closed spiral notebook while looking off-camera toward the bedroom curtain. A brass desk lamp, wooden chair, and small framed clock ground the foreground and midground. An uncapped highlighter, ceramic tea mug, and clipped index cards add realistic clutter. A textbook-laden desk sits left, cream curtains hang right, and a dim bookshelf recedes behind. Warm lamp light meets cool night shadows as the curtain edge drifts, framed from a three-quarter candid angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass desk lamp on textbook desk",
+        "bbox": [
+          0.22,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "cream bedroom curtains with night gap",
+        "bbox": [
+          0.08,
+          0.7,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "small framed clock and mug on table",
+        "bbox": [
+          0.68,
+          0.62,
+          0.92,
+          0.86
+        ]
+      }
+    ]
   }
 }

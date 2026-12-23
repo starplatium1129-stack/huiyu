@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "astraea_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3459,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "astraea_lingerie_whisper",
     "characterId": "astraea",
     "title": "阿斯特蕾亚 · 掀开被窝找零食的慌乱现场",
     "category": "私密内衣",
-    "action": "趴在被窝里嘴里咬着半块铜锣烧，手里还藏着薯片袋，光之双翼因为慌乱微微张开抖落微光，眼角泛着泪花求你不要没收零食",
-    "location": "樱井宅起居榻榻米被窝里",
+    "action": "趴伏在柔软被褥上，嘴角沾着点心碎屑，双手藏起纸袋，发光的双翼微微张开抖落光尘，睁大眼慌乱地望向房门方向。",
+    "location": "铺着柔软榻榻米与被褥的起居卧房",
     "timeOfDay": "半夜",
     "lighting": "拉开被窝一角透入的手电筒聚光与羽翼上微弱的金光，形成滑稽可爱的明暗对比",
-    "camera": "近距离滑稽俯角抓拍，突显笨蛋人造天使的贪吃与天然呆委屈神情",
+    "camera": "playful low horizontal framing right across plush crumpled bedding inside the cozy moonlit tatami room",
     "mood": "天然呆、呆萌贪吃、让人忍俊不禁的可爱撒娇",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜半两点樱井宅的走廊。循着窸窸窣窣的包装袋响声拉开被窝，只见战斗力最强却笨蛋度顶级的近战人造天使阿斯特蕾亚正缩在棉被深处。她穿着羽毛滚边的纯白薄纱吊带睡衣，嘴里塞着半块红豆铜锣烧，怀里还死死护着薯片。被手电筒照个正着的她泪眼汪汪，金色长发凌乱，光之翼慌乱地拍打着——「呜哇啊啊！智树……不、不是的！这个点心它……它自己飞进阿斯特蕾亚嘴里的！求求你不要没收，肚子真的好饿嘛！」",
     "outfitId": "pure_white_lace_camisole",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,31 +37,65 @@
       "clumsy_angel"
     ],
     "promptTokens": [
-      "lying on stomach",
-      "under blanket",
-      "futon",
-      "white silk slip",
-      "feather trim",
-      "lingerie",
-      "bare shoulders",
-      "angel wings",
-      "eating snack",
-      "dorayaki",
-      "snack bag",
-      "teary eyes",
-      "flustered",
-      "flashlight",
-      "dim lighting",
-      "midnight",
-      "medium shot",
-      "high angle"
+      "cozy tatami bedroom",
+      "midnight snack raid",
+      "lying on stomach on futon",
+      "eating fluffy dorayaki",
+      "hiding crinkled snack bag",
+      "flustered panic expression",
+      "luminous translucent wings",
+      "scattering golden light motes",
+      "off-camera gaze",
+      "gazing toward doorway",
+      "rumpled plush quilt",
+      "woven tatami floor mats",
+      "low wooden side tray",
+      "stray warm doorway light",
+      "cool indigo room shadows",
+      "humorous adorable catch",
+      "playful domestic scene",
+      "low horizontal framing",
+      "shallow depth of field",
+      "soft bedding folds",
+      "magical sparkle dust",
+      "tactile woven straw",
+      "warm cool contrast",
+      "lively endearing mood",
+      "quiet midnight mischief",
+      "soft ambient glow"
     ],
     "negativeTokens": [],
-    "promptProse": "Astraea caught red-handed hoarding midnight snacks beneath her fluffy futon covers. Wearing a pure white sheer slip chemise accented with soft feather trim, her golden photon wings flutter frantically as she is caught with half a dorayaki in her mouth and a bag of crisps in her arms, tears of panic welling in her large golden eyes. A narrow beam of flashlight illumination from the lifted blanket corner mingles with a faint golden glow from her feathers, creating playful high-contrast shadows.",
-    "animaCaption": "Caught under the lifted futon in a sheer feather-trimmed white slip, she clutches a chip bag with half a dorayaki in her mouth as her wings flutter in panic. A narrow flashlight beam hits her teary eyes.",
+    "promptProse": "She lies sprawled guiltily on her stomach atop soft rumpled futon bedding inside a quiet tatami room in the middle of the night. Clutching a crinkled snack bag tightly behind her elbow, she nibbles the remaining half of a fluffy dorayaki pancake with startled haste. Her luminous translucent wings flare half-open in flustered surprise, shedding tiny golden motes across the crumpled quilt as she looks off-camera toward the door. A small low wooden table, folded floor cushions, and soft blue midnight shadows frame the humorous domestic catch. Faint hallway lantern light slips obliquely across the bedding folds, turning a cheeky midnight raid into an adorable glowing snapshot.",
+    "animaCaption": "She rests on her stomach tangled inside cozy futon covers on a quiet tatami floor late at night. Hiding a crinkly snack pouch near her side while holding half a sweet pancake, she freezes mid-bite in comic panic. Glowing translucent wings puff open clumsily behind her, scattering faint golden sparkles as her eyes dart off-camera. Soft crumpled quilts, a low timber side tray, and hushed midnight wall shadows complete the playful room. Warm stray light from the doorway illuminates her guilty teary expression against cool peaceful indigo darkness.",
     "nsfwTokens": [
       "cleavage"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.86,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "rumpled futon quilt",
+        "bbox": [
+          0.56,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "glowing wing light motes",
+        "bbox": [
+          0.1,
+          0.14,
+          0.44,
+          0.86
+        ]
+      }
+    ]
   }
 }

@@ -1,37 +1,56 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_school_hallway",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 959,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "抱课本走过走廊",
-    "camera": "medium shot, walking through the school hallway with textbooks",
+    "action": "轻靠在走廊采光窗台边缘，双臂抱着摊开的课本与笔记本，低头静静浏览字行",
+    "camera": "沿走廊纵深拉开的斜向远景构图，留出明亮的透视引导线",
     "category": "现代校园",
     "characterId": "kurokawa_akane",
     "coverageTags": [
       "daily"
     ],
-    "description": "阳东高中的午后走廊，黑川茜抱着课本走过光斑交错的窗边，蓝紫直发在阳光里泛着清冷的光泽，制服裙摆随着步伐轻摆——「戏外的我，也只是一个普通的高中生而已。」",
+    "description": "阳光洒满的高中教学楼走廊里，她倚靠在靠窗低矮窗台上翻看厚实笔记，侧脸迎向柔和的日光。",
     "id": "kurokawa_akane_school_hallway",
-    "lighting": "走廊窗光",
-    "location": "阳东高中走廊",
-    "mood": "清冷沉静",
+    "lighting": "午后斜阳穿过玻璃窗在木质地板拉出明亮窗格影，空气中浮动细微尘埃",
+    "location": "阳东高中二楼采光走廊窗台边",
+    "mood": "安静优雅、专注克制",
     "negativeTokens": [],
     "outfitId": "school_uniform",
-    "promptProse": "Akane carries the textbooks against her chest with both arms as she walks through the corridor. Afternoon window light lays bright bands across the floor ahead of her.",
+    "promptProse": "She leans gracefully against a sunlit wooden windowsill along a quiet school hallway, cradling an open hardcover textbook in her arms while gazing down off-camera across the handwritten pages. A sliding aluminum window frame, a row of pale ceramic potted plants, and the polished floor edge define the foreground and midground. Everyday details include a clipped plastic bookmark tab, faint chalk dust on the sill ledge, and a neatly stacked pair of spare notebooks resting beside her elbow. On the left stretch tall glass panes revealing leafy courtyard trees, on the right line closed classroom sliding doors, and behind her recedes the sunlit corridor vanishing point. Bright afternoon sunbeams cut diagonally across cool hallway shadows as faint dust motes drift in the light, framed from a candid diagonal wide angle.",
     "promptTokens": [
-      "books",
-      "walking",
-      "school hallway",
-      "window light",
-      "holding books",
-      "both arms",
-      "afternoon",
-      "medium shot"
+      "leaning against windowsill",
+      "holding open textbook",
+      "off-camera gaze",
+      "looking down at book",
+      "japanese school hallway",
+      "wooden windowsill",
+      "sliding glass windows",
+      "potted plants",
+      "classroom sliding doors",
+      "polished wood floor",
+      "spare notebooks",
+      "courtyard trees",
+      "afternoon sunlight",
+      "diagonal window shadows",
+      "dust motes",
+      "depth of field",
+      "vanishing point perspective",
+      "wide environmental framing",
+      "candid diagonal angle",
+      "bright natural light",
+      "serene atmosphere",
+      "quiet break time",
+      "focused mood",
+      "airy composition",
+      "warm highlights",
+      "cool indoor shadows",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "school",
       "hallway",
@@ -42,7 +61,42 @@
       "window"
     ],
     "timeOfDay": "白天",
-    "title": "黑川茜 · 阳东走廊",
-    "animaCaption": "Both arms hold the textbooks against her chest as she walks along the corridor."
+    "title": "黑川茜 · 阳东走廊窗边的课间静读",
+    "animaCaption": "She leans against a sunlit wooden windowsill in a quiet school hallway, holding an open textbook while looking down off-camera at its pages. Aluminum window frames, potted plants, and the polished floor anchor the foreground. A plastic bookmark, faint chalk dust, and stacked spare notebooks sit beside her elbow. Glass panes overlooking courtyard trees line the left, classroom doors line the right, and the corridor recedes behind. Diagonal sunbeams cut across cool shadows as dust motes float, framed from a candid wide angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunlit sliding glass hallway windows",
+        "bbox": [
+          0.06,
+          0.02,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "row of small potted plants on sill",
+        "bbox": [
+          0.56,
+          0.64,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "closed classroom sliding doors along corridor",
+        "bbox": [
+          0.1,
+          0.68,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

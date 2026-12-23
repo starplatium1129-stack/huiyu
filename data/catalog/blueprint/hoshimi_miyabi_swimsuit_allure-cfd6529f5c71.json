@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hoshimi_miyabi_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3193,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "hoshimi_miyabi_swimsuit_allure",
     "characterId": "hoshimi_miyabi",
-    "title": "星见雅 · 浪退静止瞬间的虚空居合收势",
+    "title": "星见雅 · 浪退静止瞬间的海滩余韵",
     "category": "夏日海滩",
-    "action": "立于被浪花洗净的平坦湿沙滩上，单手维持着挥刀后的收刀入鞘指法，浪花仿佛因刀风在身后静止凝固",
-    "location": "狂风呼啸但沙面平整如镜的空旷无际退潮海滩",
+    "action": "单膝半跪在平整湿润的退潮沙滩上，指尖虚按身侧空气保持收势姿态，目光锐利凝望海面静止的微浪",
+    "location": "风势骤歇、沙面平整如镜的退潮海滩",
     "timeOfDay": "清晨",
     "lighting": "初升冷白朝阳从海平面地平线平射而来，在倒映着天空的水面镜面上拉出极长而凌厉的幽深影子",
-    "camera": "full body, dramatic low-angle wide perspective across the mirror-like dawn shore",
+    "camera": "wide cinematic low coastal angle emphasizing the sweeping mirror-wet sand and frozen wave crest",
     "mood": "极度专注、宗师般的超脱冷冽与内敛深邃的心绪",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海浪涌上沙滩的轰鸣声在这一刹那仿佛被斩断。星见雅收刀立定，霜白色的战术泳装勾勒出如寒梅傲雪般冷定无暇的体魄，狐耳在海风中微微转动，长长的黑发随着气流平缓落下。她缓缓睁开沉静的紫瞳，看着走上沙滩的调查官，声音波澜不惊却带着一丝认可——「海浪的流动，比以骸的攻击轨迹更为自然顺畅。方才斩开水雾的一瞬，心神有所顿悟。……你来得刚好，绳匠。这片平静的海面，值得与你一同观览。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -43,30 +43,73 @@
       "full_body"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dark hair",
-      "fox ears",
-      "fox tail",
-      "purple eyes",
-      "white tactical monokini",
-      "standing on reflective wet beach",
-      "sheathing sword motion",
-      "parted waves",
-      "cold dawn sunlight",
-      "stoic focused expression",
-      "depth of field",
-      "cinematic lighting",
-      "full body",
-      "low angle",
-      "from below",
-      "wide-angle",
-      "three-quarter view"
+      "empty tidal beach",
+      "mirror-wet sand",
+      "morning light",
+      "kneeling pose",
+      "poised stance",
+      "suspended wave crest",
+      "frozen sea spray",
+      "sharp focus",
+      "off-camera gaze",
+      "calm expression",
+      "minimalist horizon",
+      "silver-cyan tones",
+      "crisp reflections",
+      "pale overcast sky",
+      "low wide framing",
+      "expansive scale",
+      "disciplined stillness",
+      "cool palette",
+      "clean composition",
+      "shallow depth of field",
+      "cinematic drama",
+      "detailed ripples",
+      "quiet power",
+      "high clarity",
+      "atmospheric mist",
+      "balanced contrast",
+      "poised serenity"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a dramatic low wide-angle full-body vantage across a mirror-like wet sand shore at dawn, Hoshimi Miyabi finishes her morning blade form in a white tactical monokini, parting ocean spray settling around her calm, razor-focused silhouette.",
-    "animaCaption": "Shot from a dramatic low wide-angle perspective skimming the reflective wet sand at cold dawn, Miyabi stands in razor-sharp stillness in her sleek white tactical monokini completing a sword-sheathing motion as parted waves settle around her. Early sunlight slices cleanly across the mirrored shore and her stoic, focused expression.",
+    "promptProse": "Along an expansive empty tidal beach at early morning, winds suddenly hush above sand flattened like polished dark glass by the receding surf. She kneels poised on one knee across the shallow reflective film, resting her fingertips cleanly near her side in the crisp final stillness of a disciplined stance. Her sharp eyes focus calmly sideways toward a translucent wave crest seemingly suspended in pale blue morning light behind her. Endless pale sky, faint sea spray beads, and razor-sharp mirror reflections dominate the vast uncluttered horizon. Cool silver-cyan tones and crisp minimalist composition evoke dramatic poised serenity.",
+    "animaCaption": "A vast empty beach gleams like dark polished glass under crisp pale morning light after a retreating tide. She kneels smoothly on one knee upon the wet mirror sand, fingers poised cleanly near her side in quiet disciplined stillness. Looking intently away across the silent shoreline, she remains sharp and composed beside suspended glistening wave spray. Minimalist horizon lines, pale silver clouds, and flawless sky reflections fill the expansive coastal backdrop. Cool cyan shadows and razor-sharp focus give the atmospheric scene striking cinematic poise.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent curling wave crest glistening in morning air",
+        "bbox": [
+          0.28,
+          0.04,
+          0.68,
+          0.44
+        ]
+      },
+      {
+        "caption": "mirror-wet dark sand reflecting pale morning sky",
+        "bbox": [
+          0.62,
+          0,
+          0.98,
+          1
+        ]
+      },
+      {
+        "caption": "suspended sparkling sea spray beads drifting sideways",
+        "bbox": [
+          0.16,
+          0.56,
+          0.48,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_yarai_miu_bikini_moonlit_pool_edge",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19081,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
   "data": {
     "id": "pc_yarai_miu_bikini_moonlit_pool_edge",
     "characterId": "yarai_miu",
     "outfitId": "black_summer_bikini",
-    "title": "矢来美羽 · 夜间泳池的绯绒波影",
-    "description": "入夜后的度假酒店露天泳池亮起幽蓝水底灯，池面荡漾着碎银般的月色。矢来美羽把遮阳伞收在池畔躺椅旁，双臂搭在清凉的石质池沿上，半身浸在微漾池水里回头望来。沾水的酒红丝绒连身泳装泛着深邃光泽，夜色让她的笑意更添几分迷人蛊惑。",
+    "title": "矢来美羽 · 月夜泳池的微澜倒影",
+    "description": "夏夜露天泳池亮着幽蓝水底灯，她双臂轻搭在凉爽的石质池沿，发梢还带着晶莹水珠，侧首望着晃动的月影浅笑。",
     "location": "亮着幽蓝水底灯的月夜露天泳池池沿",
-    "action": "半身入水双臂搭于池边石沿，沾水发丝垂肩回眸浅笑",
+    "action": "伏靠在池边石沿上双臂交叠支撑下巴，侧脸看向泛起涟漪的幽蓝水面微微笑着。",
     "timeOfDay": "夏夜",
-    "lighting": "幽蓝水底灯漫射光与月色冷辉在湿润肌肤上折射波纹",
-    "camera": "slightly high medium shot at night pool edge framing wet hair and blue underwater caustics",
-    "mood": "迷离、优雅、夜色下的亲密诱惑",
+    "lighting": "水底青蓝色灯带向上折射出粼粼波光，清冷月色勾勒出石沿与树梢轮廓",
+    "camera": "贴近水面的低角度斜侧视角，捕捉波光倒影与纵深层次，宽画幅",
+    "mood": "静谧、清凉、微醺梦幻的夏夜氛围",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "night_pool",
       "pool_edge",
@@ -33,23 +33,38 @@
       "outdoors"
     ],
     "promptTokens": [
-      "outdoor resort pool",
-      "night",
-      "blue underwater lights",
-      "arms on pool edge",
-      "half submerged",
-      "wet hair",
-      "looking back",
-      "alluring gentle smile",
-      "moonlight",
-      "water caustics",
-      "slightly high angle",
-      "medium shot",
-      "outdoors",
-      "depth of field"
+      "leaning on pool edge",
+      "folded forearms",
+      "resting chin",
+      "looking across water",
+      "off-camera gaze",
+      "gentle night smile",
+      "outdoor swimming pool",
+      "smooth stone coping",
+      "aqua underwater lights",
+      "rippling reflections",
+      "wet poolside tiles",
+      "small deck lantern",
+      "frosty soda glass",
+      "wooden deck box",
+      "floating blossoms",
+      "glistening puddles",
+      "stone pool steps",
+      "ornamental grasses",
+      "glass safety fence",
+      "silhouetted palm trees",
+      "starry indigo sky",
+      "summer night",
+      "silvery moonlight",
+      "cool blue glow",
+      "dreamy tranquil mood",
+      "water-level low angle",
+      "candid angled framing",
+      "shallow depth of field",
+      "photo background"
     ],
-    "promptProse": "Resting her forearms along the cool stone rim of an outdoor resort pool illuminated by glowing blue underwater lights, Miu looks back over her damp shoulder. Wet blood-wine velvet and black crisscross cords gleam beneath moonlight and shimmering water caustics.",
-    "animaCaption": "Resting her arms on the edge of the illuminated night pool, she looks back with wet hair and shimmering water ripples.",
+    "promptProse": "She rests her forearms folded along the smooth stone coping of an outdoor swimming pool, partly submerged in the calm water with her gaze angled softly across the glowing ripples off-camera. A small lantern sitting on the wet tiles, a frosty glass of soda, and a neatly placed wooden deck box stand along the pool border. Splashed puddles glistening around the edge, a few floating frangipani blossoms, a stray plastic comb, and damp footprints lend natural poolside detail. To the left dark stone steps descend into the lit turquoise basin, to the right clipped ornamental grasses sway beside a glass fence, and in the background silhouetted palm trees meet a starry indigo sky. Luminous aqua underwater light contrasts with cool silvery moonlight as gentle ripples distort shimmering reflections, photographed from a candid low water-level angled view.",
+    "animaCaption": "She rests folded forearms along the smooth stone edge of an outdoor pool, gazing softly across the glowing water ripples. A small deck lantern, a frosty soda glass, and a wooden storage box sit nearby on wet tiles. Glistening puddles, floating blossoms, a stray comb, and faint footprints decorate the border. Stone pool steps descend on the left, ornamental grasses sway beside a glass fence on the right, and silhouetted palms stand against a starry sky behind. Aqua underwater lighting contrasts with silvery moonlight and rippling reflections from a candid low angle.",
     "negativeTokens": [],
     "nsfwTokens": [
       "wet velvet monokini",
@@ -59,6 +74,41 @@
     "nsfwProse": "Pool water beads across her bare shoulders and collarbone while blue underwater light traces the velvet contours.",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "small glowing deck lantern beside a frosty glass on the wet poolside tiles",
+        "bbox": [
+          0.46,
+          0.04,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "aqua lit swimming pool water surface covered in gentle shimmering ripples",
+        "bbox": [
+          0.62,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "ornamental grasses swaying beside a low glass fence in the right midground",
+        "bbox": [
+          0.18,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
     ]
   }
 }

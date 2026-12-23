@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "jeanne_chapel_morning_prayer",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 232,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "jeanne_chapel_morning_prayer",
     "title": "圣女贞德 · 晨光小教堂的祈祷",
     "category": "神圣日常",
     "characterId": "jeanne_d_arc",
     "description": "晨光斜斜地穿过高窗，落在跪于祭坛前的贞德身上。她已卸下胸铠，只着素白的Ruler礼裙，双手合十抵着额头，金色的长辫安静地垂过腰际。睫毛在圣光下泛着细软的金边，唇间流淌着为逝者与生者诵出的祷词——连尘埃都在光柱里缓缓起伏，仿佛应和着圣女的呼吸。",
-    "location": "乡野小教堂祭坛前",
-    "action": "跪于祭坛前双手合十祈祷，白裙金辫垂落，晨光光柱笼罩周身",
+    "location": "乡野石砌小教堂祭坛前",
+    "action": "安静跪于祭坛石阶前双手合十闭目祈祷，晨光光柱洒满周身",
     "timeOfDay": "清晨",
     "lighting": "高窗斜射的丁达尔晨光光柱，尘埃微粒浮游其间",
-    "camera": "medium shot, side view",
+    "camera": "symmetrical wide aisle view drawing eye toward stained glass window，宽画幅",
     "mood": "圣洁静谧、温柔慈悲",
     "sceneTags": [
       "village_chapel",
@@ -29,29 +29,41 @@
       "side_view",
       "medium_shot"
     ],
-    "promptProse": "Framed in a reverent side-view medium shot before the quiet stone altar of a rustic countryside chapel at dawn, Jeanne kneels in peaceful prayer with her bare hands joined gently against her forehead and eyes closed in devotion. Slanted golden morning sunbeams pour from a high window, illuminating drifting dust motes and tracing her lashes and folded dress.",
+    "promptProse": "Inside a serene countryside stone chapel at dawn, she kneels upright on a low wooden kneeler before the simple carved altar, palms pressed gently together in silent prayer. Her eyes remain peacefully lowered toward the flickering row of beeswax candles lining the ledge ahead. Tall narrow stained-glass windows pierce the soaring lime-washed stone wall, channeling crisp diagonal shafts of gold and pale blue morning light through the quiet nave. Weathered oak pews frame the central flagstone aisle symmetrically, softened by fine floating dust motes. Cool slate stone shadows contrast reverently against the luminous sunbeam resting softly across her shoulders.",
     "promptTokens": [
-      "countryside chapel",
-      "stone altar",
-      "high arched window",
-      "kneeling",
-      "praying",
-      "hands joined at forehead",
-      "closed eyes",
-      "serene devout expression",
+      "countryside stone chapel",
+      "dawn morning light",
+      "wooden kneeler",
+      "kneeling prayer pose",
+      "palms pressed together",
+      "peaceful closed eyes",
+      "off-camera downward gaze",
+      "carved stone altar",
+      "beeswax candles",
+      "tall stained glass window",
+      "vertical architecture",
+      "diagonal sunbeams",
       "floating dust motes",
-      "early morning",
-      "sunrise",
-      "slanted sunbeams",
-      "volumetric morning light",
-      "from side",
-      "medium shot",
-      "depth of field"
+      "lime-washed stone walls",
+      "weathered oak pews",
+      "central flagstone aisle",
+      "symmetrical composition",
+      "cool slate shadows",
+      "golden light shafts",
+      "sacred stillness",
+      "solemn serene mood",
+      "tall soaring arches",
+      "candle flame glow",
+      "historical interior",
+      "fine masonry texture",
+      "natural bounce light",
+      "quiet sanctuary",
+      "solo composition"
     ],
     "negativeTokens": [
       "armor"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -62,6 +74,41 @@
       "signature",
       "story"
     ],
-    "animaCaption": "In a reverent side-view medium shot before a countryside chapel altar, she kneels with bare hands joined at her forehead and eyes closed in prayer beneath slanted golden morning sunbeams."
+    "animaCaption": "In a quiet countryside stone chapel at dawn, she kneels calmly on a wooden kneeler before the altar with hands folded together in quiet prayer. Her gaze stays peacefully lowered toward gentle beeswax candle flames flickering along the stone ledge. High stained-glass windows cast radiant shafts of golden morning light across tall limestone arches. Empty weathered oak pews flank the central flagstone aisle in tranquil symmetry. Floating dust motes and cool shadows evoke a solemn, luminous sacred stillness.",
+    "mossCharacterBox": [
+      0.44,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "stained glass window",
+        "bbox": [
+          0.08,
+          0.32,
+          0.46,
+          0.68
+        ]
+      },
+      {
+        "caption": "carved stone altar",
+        "bbox": [
+          0.56,
+          0.22,
+          0.74,
+          0.78
+        ]
+      },
+      {
+        "caption": "beeswax candles",
+        "bbox": [
+          0.5,
+          0.6,
+          0.6,
+          0.78
+        ]
+      }
+    ]
   }
 }

@@ -1,43 +1,61 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_r18_spring_bath",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 644,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "裹好浴巾坐在水下石阶，一手扶尾巴，另一手扶石阶。",
+    "action": "安稳坐在池畔温热石阶上，一手轻扶粗糙石沿，另一手轻拨水面飘荡的枫叶。",
     "adult": false,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "",
-    "camera": "tranquil slightly high three-quarter hot-spring angle through soft lantern mist looking down at submerged stone step and lifted tails, medium shot",
+    "camera": "低角度斜侧拍，借前景竹篱与水汽虚化层次，避免正面直拍",
     "category": "日常生活",
     "characterId": "suzuran_arknights",
-    "description": "夜间温泉里，铃兰裹好不透明白色浴巾，坐在水下石阶上，一手扶住浮起的尾巴，另一手扶着石阶。灯笼倒影在蒸汽与水波间轻晃。",
+    "description": "夜晚蒸腾的露天温泉石池边，她安稳坐在温热的石阶旁，一手轻搭石壁边缘，目光静静追随水面飘过的落叶。",
     "id": "suzuran_arknights_r18_spring_bath",
     "kreaStyleHint": "",
-    "lighting": "steam and lantern light",
-    "location": "泰拉温泉",
-    "mood": "温和安静",
+    "lighting": "池畔纸灯笼散发温润琥珀光晕，与深蓝夜色和升腾水汽形成柔和明暗对照",
+    "location": "夜色静谧、蒸汽缭绕的岩石露天温泉",
+    "mood": "安心、温暖、如童话夜色般柔和",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_bath_wrap",
-    "promptProse": "Viewed from a tranquil slightly elevated three-quarter perspective across the steamy stone hot spring, Suzuran sits on a submerged step securely wrapped in an opaque white bath towel while steadying a floating tail amid rippling lantern reflections.",
+    "promptProse": "Seated comfortably along the smooth stone step beside the steaming thermal pool, she turns her gaze downward away from the camera to watch a crimson maple leaf drift gently across the rippling water while steadying one palm against the mossy boulder edge. Resting upon a flat rock shelf sit a wooden bath bucket, a small folded washcloth, and a smooth cedar ladle. Scattered pine needles, pebbles washed slick by droplets, and faint mineral rings mark the damp stonework around her feet. Tall bamboo fencing and warm stone lanterns anchor the left perimeter, rocky shrubs lean inward from the right, and dark cedar treetops silhouette beneath the misty night sky in the background. Glowing amber lantern reflections dance against deep indigo shadows as pale steam drifts upward across a low angled candid frame.",
     "promptTokens": [
-      "white towel",
-      "wrapped towel",
-      "sitting",
-      "hot spring",
-      "steam",
-      "lantern",
-      "medium shot",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "seated",
+      "stone step",
+      "outdoor hot spring",
+      "looking down",
+      "off-camera gaze",
+      "floating maple leaf",
+      "rippling water",
+      "wooden bucket",
+      "cedar ladle",
+      "folded washcloth",
+      "mossy boulders",
+      "bamboo fence",
+      "stone lantern",
+      "pine needles",
+      "wet pebbles",
+      "rising steam",
+      "night sky",
+      "cedar silhouettes",
+      "amber lantern glow",
+      "indigo shadows",
+      "water reflections",
+      "tranquil atmosphere",
+      "gentle mood",
+      "low angle",
+      "side framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic steam",
+      "serene"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "hot_spring",
@@ -51,11 +69,46 @@
       "three_quarter_view"
     ],
     "timeOfDay": "夜晚",
-    "title": "铃兰 · 温泉休憩",
+    "title": "铃兰 · 夜晚露天温泉的石阶休憩",
     "coverageTags": [
       "daily"
     ],
     "styleHint": "",
-    "animaCaption": "Viewed from a tranquil slightly elevated three-quarter angle through warm lantern-lit steam, Suzuran sits neatly on a submerged stone step securely wrapped in an opaque white towel steadying one floating tail."
+    "animaCaption": "Seated on a warm stone step beside a steaming outdoor spring, she watches a floating maple leaf while resting one hand against the mossy rock edge. A wooden bucket, folded washcloth, and cedar ladle sit on a flat ledge nearby. Scattered pine needles, wet pebbles, and damp mineral lines mark the stonework. Bamboo fencing and glowing stone lanterns line the left, rocky shrubs border the right, and dark cedar trees fade into misty sky behind. Warm lantern light dances over deep night shadows as steam rises through a low angled candid view.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a warm glowing stone lantern beside bamboo fencing",
+        "bbox": [
+          0.16,
+          0.04,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "a wooden bath bucket and cedar ladle on flat rock",
+        "bbox": [
+          0.6,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "misty cedar silhouettes beneath the dark night sky",
+        "bbox": [
+          0.02,
+          0.42,
+          0.28,
+          0.96
+        ]
+      }
+    ]
   }
 }

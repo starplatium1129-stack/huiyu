@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_blue_ribbon",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3038,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "nightingale_arknights_blue_ribbon",
     "characterId": "nightingale_arknights",
     "outfitId": "blue_ribbon_knit",
-    "title": "夜莺 · 蓝色丝带",
+    "title": "夜莺 · 书桌旁的静谧蓝光",
     "category": "泰拉日常",
     "description": "书上的蓝丝带松开了，她重新系好，把蝴蝶结留在书脊旁边。",
-    "location": "书桌",
-    "action": "整理一本书上的丝带",
+    "location": "午后微风轻拂的安静书桌前",
+    "action": "安静坐在木质靠背椅上微微低头，双手指尖轻柔抚平厚重书页间夹着的一枚蓝色书签，神情恬淡温和。",
     "timeOfDay": "下午",
     "lighting": "书桌侧光",
-    "camera": "中近景，书与丝带清晰",
+    "camera": "serene window-side desk angle lit by soft diffused curtains and warm timber glow",
     "mood": "细心",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,77 @@
       "window light",
       "medium close-up"
     ],
-    "promptProse": "At an antique writing bureau bathed in afternoon window glow, Nightingale carefully knots a slender cornflower-blue silk ribbon around a pressed volume of healing hymns. Vials of medicinal tinctures, dried lavender bundles, and illuminated parchment pages create a tranquil, sacred sanctuary around her tender movements.",
-    "animaCaption": "Seated at an antique writing desk beside tincture vials and dried lavender, she carefully ties a slender blue silk ribbon into a neat bow along a hymn book spine. Warm afternoon side light bathes her gentle hands.",
+    "promptProse": "She sits quietly on a cushioned wooden chair before a pale writing desk tucked softly beside a breezy afternoon window. Both fingertips brush tenderly across the smooth paper crease of a pressed blue bookmark tucked gently between open hardcover pages. Her serene eyes lower peacefully toward the quiet text, bathed in calm unhurried light. Sheer white window curtains billow gently inward on a soft breeze, illuminating a small ceramic flower cup, glass inkwell, and folded linen stack along the tabletop. Soft sky blues, warm bleached oak, and feathery shadows craft restorative, tender quiet.",
+    "animaCaption": "She sits calmly at a pale sunlit writing desk beside an open breezy window, fingers gently smoothing a blue bookmark inside an open book. Her peaceful gaze stays softly lowered over the resting pages in serene stillness. Sheer white curtains drift gently inward, casting diffused daylight across a tiny ceramic vase and glass inkwell. Warm timber grain and soft plaster walls dissolve calmly into airy light. Pale sky blues and soft cream tones evoke delicate, healing quiet.",
     "promptTokens": [
-      "sitting",
-      "tying ribbon",
-      "blue ribbon",
-      "book",
-      "desk",
-      "glass vials",
-      "dried lavender",
-      "focused",
-      "indoors",
-      "afternoon",
-      "window light",
-      "side lighting",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "writing desk",
+      "wooden chair",
+      "seated pose",
+      "open hardcover",
+      "blue bookmark",
+      "gentle fingers",
+      "lowered gaze",
+      "serene expression",
+      "sheer curtains",
+      "open window",
+      "afternoon breeze",
+      "ceramic vase",
+      "glass inkwell",
+      "diffused daylight",
+      "sky blue accents",
+      "bleached oak",
+      "feathery shadows",
+      "healing quiet",
+      "window-side view",
+      "airy mood",
+      "soft focus",
+      "calm stillness",
+      "gentle warmth",
+      "delicate light",
+      "fantasy sanctuary"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.32,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open book",
+        "bbox": [
+          0.58,
+          0.42,
+          0.78,
+          0.66
+        ]
+      },
+      {
+        "caption": "sheer curtains",
+        "bbox": [
+          0.08,
+          0.06,
+          0.78,
+          0.34
+        ]
+      },
+      {
+        "caption": "ceramic vase",
+        "bbox": [
+          0.42,
+          0.7,
+          0.68,
+          0.84
+        ]
+      }
+    ]
   }
 }

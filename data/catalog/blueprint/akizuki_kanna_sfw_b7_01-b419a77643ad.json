@@ -1,43 +1,61 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_sfw_b7_01",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1152,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "用木搅棒轻搅虹吸壶上层咖啡，另一手扶稳杯子。",
+    "action": "轻倚着虹吸壶柜台坐在高脚凳上，一手用细木棒轻搅玻璃上壶，另一手稳稳扶住瓷杯底座。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, environmental portrait",
+    "camera": "吧台斜侧面中近取景，借前景虚化的玻璃储豆罐衬托虹吸壶热气与专注神态",
     "category": "日常生活",
     "characterId": "akizuki_kanna",
     "coverageTags": [
       "daily"
     ],
-    "description": "栞那穿白衬衫、深色马甲和围裙，站在咖啡馆柜台边观察虹吸壶。金属支架托着下方圆形玻璃烧瓶，上方是竖直透明玻璃筒，两层之间以细玻璃管相连。她用木棒轻轻搅拌上层咖啡，另一只手扶着台边的干净杯子，粉色眼睛认真追随旋动的液面。",
+    "description": "清晨安静的咖啡馆柜台前，她坐在高脚圆凳上专注前倾，一手轻握木搅棒缓慢搅拌虹吸壶上层咖啡，神情沉静认真。",
     "id": "akizuki_kanna_sfw_b7_01",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "soft frontal morning light",
-    "location": "咖啡馆虹吸壶柜台",
-    "mood": "自然日常",
+    "lighting": "清澈晨光斜打在虹吸壶与琥珀色咖啡液面，暖色酒精灯火焰点亮桌面细节",
+    "location": "晨光通透、摆满玻璃器具的精品咖啡馆吧台",
+    "mood": "澄澈、专注、慢节奏的晨间仪式感",
     "negativeTokens": [],
     "outfitId": "sfw_cafe",
-    "promptProse": "She stirs the siphon's upper glass chamber with a wooden stick in one hand while the other steadies a cup on the counter. Her gaze follows the swirling coffee; morning light outlines the connecting tube and lower flask.",
+    "promptProse": "Seated slightly forward on a high timber counter stool, she focuses her gaze steadily downward on swirling amber liquid inside a glowing glass siphon brewer while turning a slim wooden paddle gently with one hand and steadying a white saucer with the other. Immediately beside the brewer rest a tiny flickering alcohol burner, a small ceramic scoop filled with ground beans, and a brushed metal timer dial. Scattered coffee grounds, a damp linen cloth folded flat, and a faint water ring mark the polished bar surface. Rows of glass bean canisters line the left edge, sunlit storefront panes pour pale morning beams from the right, and dark tiled shelving with porcelain mugs anchors the background. Cool dawn rays clash softly with warm burner amber as curling steam rises past a diagonal side-profile candid shot.",
     "promptTokens": [
-      "cafe",
-      "siphon coffee",
-      "stirring",
-      "cup",
-      "morning",
-      "medium shot",
-      "vacuum coffee brewer",
-      "wooden stick",
-      "counter",
+      "seated",
+      "high bar stool",
+      "cafe counter",
+      "photo background",
       "looking down",
-      "morning light"
+      "off-camera gaze",
+      "siphon coffee brewer",
+      "wooden paddle",
+      "alcohol burner",
+      "ceramic scoop",
+      "metal timer",
+      "porcelain saucer",
+      "coffee grounds",
+      "folded linen cloth",
+      "bean canisters",
+      "tiled shelves",
+      "storefront window",
+      "morning daylight",
+      "warm burner glow",
+      "rising steam",
+      "amber liquid",
+      "focused mood",
+      "calm ritual",
+      "diagonal framing",
+      "side profile",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic lighting",
+      "crisp"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "cafe",
@@ -53,7 +71,42 @@
       "medium_shot"
     ],
     "timeOfDay": "morning",
-    "title": "明月栞那 · 虹吸壶里的晨光",
-    "animaCaption": "One hand stirs the upper chamber while the other steadies the cup."
+    "title": "明月栞那 · 晨光虹吸壶柜台的咖啡香气",
+    "animaCaption": "Seated on a high wooden bar stool, she looks intently down at swirling coffee inside a glass siphon brewer while stirring lightly with a slim paddle. A flickering burner, bean scoop, and metal timer sit beside the glass stand. Stray coffee grounds, a damp folded cloth, and a water ring dot the polished wood. Glass bean canisters stand left, bright storefront windows light the right, and dark tiled mug shelves fill the background. Crisp morning daylight blends with warm flame amber as steam curls up in a diagonal side-profile candid frame.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing glass siphon coffee brewer over a small burner",
+        "bbox": [
+          0.38,
+          0.14,
+          0.88,
+          0.38
+        ]
+      },
+      {
+        "caption": "glass bean canisters arranged neatly along the counter",
+        "bbox": [
+          0.08,
+          0.02,
+          0.5,
+          0.24
+        ]
+      },
+      {
+        "caption": "dark tiled shelves lined with white porcelain mugs",
+        "bbox": [
+          0.08,
+          0.7,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

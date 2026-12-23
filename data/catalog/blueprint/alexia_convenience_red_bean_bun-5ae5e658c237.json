@@ -1,45 +1,56 @@
 {
   "kind": "blueprint",
   "id": "alexia_convenience_red_bean_bun",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2514,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "alexia_convenience_red_bean_bun",
     "characterId": "alexia_midgar",
     "outfitId": "street_casual_hoodie",
-    "title": "阿蕾克希亚 · 小巷石阶的半块面包",
+    "title": "阿蕾克希亚 · 小巷石阶的半块红豆包",
     "category": "平民日常",
-    "description": "暮色笼罩的王都背街僻静石阶上。阿蕾克希亚把卫衣兜帽拉得低低的，小心翼翼地将热腾腾的红豆面包掰成两半，红着耳尖把较大的一半递到席德面前：“别误会，我只是吃不完而已。”",
-    "recommendedSize": "832x1216",
-    "location": "cobblestone alley staircase beside brick townhouse walls under lamplight",
-    "action": "把卫衣兜帽拉得低低的，小心翼翼地将热腾腾的红豆面包掰成两半",
+    "description": "黄昏暮色笼罩石板小巷，她坐在砖墙旁的石阶上，双手小心翼翼地将热气腾腾的红豆面包掰成两半，神情专注又带着一丝满足。",
+    "recommendedSize": "1536x960",
+    "location": "黄昏街灯初亮、砖墙夹道的石板小巷石阶",
+    "action": "坐在略显潮湿的石阶上微微俯身，双手轻捏温热的红豆面包缓缓掰开，目光低垂紧盯着面包裂开处涌出的细微热气。",
     "timeOfDay": "dusk",
-    "lighting": "warm golden streetlamp glow mixing with cool evening ambient shadows",
-    "camera": "slightly low three-quarter side angle up cobblestone alley steps, steaming half bun extended, medium shot",
-    "mood": "私密温存",
-    "promptProse": "Shot from a slightly low three-quarter side angle along the cobblestone alley steps under a warm streetlamp, Alexia sits in her casual hoodie holding out half of a steaming warm bun toward the viewer with a stubborn, endearing blush.",
+    "lighting": "头顶复古铁艺路灯洒下温暖橘黄光晕，与暮色渐沉的深蓝石巷形成强烈冷暖对比",
+    "camera": "沿石阶斜上方的微俯抓拍视角，以砖墙纹理与路灯铁杆构成纵深框架",
+    "mood": "朴实温暖、偷得浮生半日闲的惬意与烟火气",
+    "promptProse": "She sits on a worn stone step tucked beside an aged brick townhouse wall, leaning forward to carefully split a warm red bean bun in half between both hands with her gaze locked onto the rising steam. Nearby rest a crumpled brown paper bakery bag resting on the step, a flickering wrought-iron streetlamp overhead, and a small carved stone ledge bordering the stairs. Everyday clutter adds realism with scattered bread crumbs, a fallen autumn leaf clinging to damp cobblestones, and a tiny wooden crate tucked beneath the gutter pipe. On the left, textured brick masonry climbs upward into dusk haze; on the right, winding alleyway steps descend past shuttered windows toward warm distant tavern lights in the background. Golden lamplight washes over her hands against cool twilight blue shadows as faint steam drifts upward, in a candid angled high-side shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "sitting on stone steps",
+      "leaning forward",
+      "breaking red bean bun",
+      "looking down at hands",
+      "off-camera gaze",
       "cobblestone alley",
-      "stone stairs",
-      "street lamp",
-      "sitting on steps",
-      "holding half steaming bun",
-      "reaching out to offer food",
-      "stubborn blush",
-      "casual hoodie",
-      "warm lamp lighting",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "brick townhouse wall",
+      "wrought-iron streetlamp",
+      "warm orange lamplight",
+      "brown paper bag",
+      "rising steam",
+      "bread crumbs",
+      "fallen autumn leaf",
+      "damp cobblestones",
+      "wooden crate",
+      "drain gutter pipe",
+      "shuttered windows",
+      "distant glowing lights",
+      "dusk twilight haze",
+      "cool blue shadows",
+      "warm cool contrast",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "humble cozy mood",
+      "fantasy town street",
+      "quiet evening atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a slightly low three-quarter angle looking up the cobblestone alley steps, she offers half a steaming bun with a stubborn blush beneath the warm streetlamp.",
+    "animaCaption": "She sits on a worn stone step beside a brick townhouse wall, leaning forward to split a warm red bean bun in half while watching the faint steam rise. A brown paper bakery bag, an overhead wrought-iron streetlamp, and a narrow stone ledge frame the scene. Scattered crumbs, a fallen leaf on damp cobblestones, and a wooden crate add quiet street clutter. Brick masonry rises on the left, while alley steps descend toward shuttered windows and glowing distant lights rightward. Warm lamplight contrasts cool dusk blue shadows as steam curls upward in a candid angled frame.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -56,6 +67,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "brown paper bakery bag resting on the stone step beside her",
+        "bbox": [
+          0.68,
+          0.14,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "glowing wrought-iron streetlamp mounted on the brick wall",
+        "bbox": [
+          0.06,
+          0.68,
+          0.38,
+          0.86
+        ]
+      },
+      {
+        "caption": "small wooden crate tucked near the alley drain pipe",
+        "bbox": [
+          0.62,
+          0.74,
+          0.88,
+          0.94
+        ]
+      }
     ]
   }
 }

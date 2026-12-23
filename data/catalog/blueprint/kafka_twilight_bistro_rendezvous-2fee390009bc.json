@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kafka_twilight_bistro_rendezvous",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1037,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kafka_twilight_bistro_rendezvous",
-    "title": "卡芙卡 · 街角酒馆黄昏邂逅",
+    "title": "卡芙卡 · 街角酒馆的黄昏邂逅",
     "category": "现代浪漫",
     "characterId": "kafka",
-    "description": "异星殖民都市具有欧式复古风情的街角露天咖啡酒馆，金黄色的落日余晖洒在铸铁圆桌上。卡芙卡坐在遮阳篷下的靠背椅上，双手交叉抵住下颌，微笑着注视着坐到对面的你——「比预定的时间晚了三分钟哦。不过……我愿意为你破例等待。」",
-    "location": "欧式复古街角露天咖啡馆",
-    "action": "坐在铸铁圆桌旁微笑着注视对面，双手交叉抵住下颌，夕阳余晖洒在红酒发丝上",
+    "description": "黄昏日落将欧式复古街角露天咖啡馆染成琥珀色，她从容倚坐在铸铁圆桌旁，双手交叉轻抵下颌，嘴角挂着淡然而神秘的笑意望向远方街景。",
+    "location": "夕阳金红洒落的欧式复古街角露天酒馆",
+    "action": "优雅坐在露天铸铁圆桌旁的藤椅上，双手交叉轻抵下颌，目光悠然越过桌沿高脚杯望向夕阳西沉的街道。",
     "timeOfDay": "黄昏日落",
-    "lighting": "温暖绚烂的金色落日余晖与街角路灯初上",
-    "camera": "medium shot, angled across-table three-quarter perspective, slightly low angle at sunset",
-    "mood": "浪漫惬意",
+    "lighting": "浓烈绚烂的黄昏逆光给发梢与桌面镀上琥珀金边，店内暖灯刚刚亮起形成深邃冷暖层次",
+    "camera": "斜侧低视角电影感构图，以高脚杯折射与复古铁艺栏杆作前景引导",
+    "mood": "成熟从容、浪漫神秘、暮色微醺的电影质感",
     "sceneTags": [
       "outdoor_bistro",
       "street_cafe",
@@ -31,27 +31,78 @@
       "low_angle",
       "angled_composition"
     ],
-    "promptProse": "Captured from a relaxed slightly low three-quarter angle across the cast-iron bistro table, Kafka leans forward with her chin perched on clasped hands, holding the viewer's gaze with an easy, alluring smile as golden-hour sunlight warms her wine-red hair.",
+    "promptProse": "She sits poised in a woven bistro chair beside a small cast-iron terrace table, interlacing her fingers beneath her chin with a faint enigmatic smile while gazing off down the sunset-lit avenue. Nearby rest a stemmed crystal glass half-filled with deep burgundy wine, a slim brass candleholder beginning to flicker, and a dark bottle angled loosely inside a frosted glass bucket. Small details include a folded linen napkin, a cork resting near a ceramic olive dish, and a faint wine ring glistening on the damp tabletop. To the left, tall arched café windows glow with warm interior lamps; to the right, wrought-iron railings border cobblestone streets fading into rosy twilight fog. Deep golden sunset rays contrast cool amethyst dusk shadows as breeze nudges nearby hanging vines, in a candid angled low-side shot.",
     "promptTokens": [
-      "sitting",
-      "hands under chin",
-      "smile",
-      "cafe",
-      "outdoors",
-      "sunset",
-      "medium shot",
-      "cast iron table",
-      "streetlight",
-      "golden hour",
-      "three-quarter view",
-      "slightly low angle"
+      "sitting in bistro chair",
+      "hands laced under chin",
+      "enigmatic faint smile",
+      "looking down avenue",
+      "off-camera gaze",
+      "outdoor european bistro",
+      "cast-iron round table",
+      "burgundy wine glass",
+      "brass candleholder",
+      "wine bottle bucket",
+      "folded linen napkin",
+      "wine cork",
+      "ceramic olive dish",
+      "arched cafe windows",
+      "warm interior lamps",
+      "wrought-iron railings",
+      "cobblestone street",
+      "hanging vines",
+      "golden sunset rays",
+      "cool amethyst shadows",
+      "warm amber rim light",
+      "twilight haze",
+      "candid angled shot",
+      "slight low angle",
+      "shallow depth of field",
+      "cinematic romantic mood",
+      "mysterious calm vibe",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual_trench_coat",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from an intimate slightly low angled three-quarter perspective across the cobblestone street bistro table, Kafka rests her chin on clasped hands and watches the viewer with an enigmatic, charming smile. Golden sunset rays and early streetlamps warm her wine-colored hair."
+    "animaCaption": "She sits poised in a woven bistro chair at a cast-iron table, hands laced under her chin as she smiles faintly and gazes down the sunset avenue. A crystal glass of burgundy wine, a flickering brass candleholder, and a bottle in a chilled bucket anchor the table. A linen napkin, a loose cork, and a ceramic olive dish add subtle evening clutter. Glowing arched cafe windows line the left, while iron railings overlook twilight cobblestones rightward. Golden sunset light contrasts cool amethyst shadows in a candid angled low view.",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal wine glass and brass candleholder on the cast-iron table",
+        "bbox": [
+          0.54,
+          0.56,
+          0.84,
+          0.84
+        ]
+      },
+      {
+        "caption": "warm glowing arched cafe window along the left facade",
+        "bbox": [
+          0.08,
+          0.03,
+          0.62,
+          0.27
+        ]
+      },
+      {
+        "caption": "chilled wine bottle bucket resting near the table edge",
+        "bbox": [
+          0.64,
+          0.14,
+          0.88,
+          0.3
+        ]
+      }
+    ]
   }
 }

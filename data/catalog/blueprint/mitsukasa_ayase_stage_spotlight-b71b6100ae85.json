@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_stage_spotlight",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2435,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:51.063703300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mitsukasa_ayase_stage_spotlight",
     "characterId": "mitsukasa_ayase",
@@ -12,30 +12,46 @@
     "title": "三司绫濑 · 聚光灯亮起",
     "category": "舞台时刻",
     "description": "灯光落下时，绫濑走到舞台中央，朝观众席挥手。她把紧张藏在动作里，站稳后才露出笑容。",
-    "location": "stage",
-    "action": "她把紧张藏在动作里，站稳后才露出笑容",
+    "location": "傍晚聚光灯骤然亮起的空旷舞台",
+    "action": "微倚在复古立式麦克风架旁轻抬下颌，舒缓一口气后展露自信微笑，目光望向耀眼的大厅远方",
     "timeOfDay": "evening",
     "lighting": "spotlight",
-    "camera": "heroic low-angle wide three-quarter full-body shot from audience-edge perspective under piercing stage spotlight",
+    "camera": "Sweeping dramatic stage view framed through glowing overhead spotlight beam",
     "mood": "明亮",
-    "promptProse": "Captured from a soaring low-angle full-body perspective looking up from the edge of the darkened hall, Ayase stands poised at center stage in a sharp white spotlight, waving gracefully with a radiant smile as her glossy costume and radial floor reflections gleam through light stage haze.",
+    "promptProse": "At the center of a vast darkened theater stage during the evening, she leans lightly beside a gleaming chrome microphone stand bathed in one brilliant overhead spotlight. With her fingers curling steadily around the smooth vertical shaft, she lifts her chin calmly and lets a confident, relieved smile bloom toward the distant glowing hall. Dense drifting sparkles of stage haze catch crisp ivory rays pouring steeply downward across dark scuffed hardwood floorboards and curved monitor wedges. Far beyond the radiant cone of light, empty tiered theater balconies fade peacefully into velvety indigo shadows sprinkled with tiny amber exit glows. Triumphant poise and breathless calm unite cleanly inside the luminous beam, celebrating the exact instant nervous energy turns into grace.",
     "promptTokens": [
-      "vast darkened stage center",
-      "intense white spotlight beam",
-      "standing poised",
-      "waving gracefully at audience",
-      "radiant smile",
-      "glossy performance costume reflection",
-      "radial light patterns on wooden floor",
-      "subtle stage smoke haze",
-      "from below",
-      "low angle",
-      "three-quarter view",
-      "full body",
-      "depth of field"
+      "1girl",
+      "solo",
+      "leaning",
+      "holding mic stand",
+      "looking up",
+      "off-camera gaze",
+      "confident smile",
+      "microphone stand",
+      "chrome stand",
+      "overhead spotlight",
+      "stage haze",
+      "theater stage",
+      "wooden floorboards",
+      "floor monitors",
+      "empty balconies",
+      "indigo shadows",
+      "aisle lights",
+      "evening",
+      "dramatic rim light",
+      "dust motes",
+      "ivory beam",
+      "cinematic contrast",
+      "horizontal framing",
+      "shallow depth of field",
+      "photo background",
+      "triumphant mood",
+      "poised grace",
+      "vast scale",
+      "luminous glow"
     ],
-    "animaCaption": "Captured from a soaring low-angle full-body perspective at stage front, she stands radiant in a piercing white spotlight waving gracefully through soft stage haze.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She leans softly against a gleaming chrome microphone stand right inside a towering overhead spotlight at the heart of a dark theater stage. One steady hand rests lightly along the stand as she lifts her head calmly with a poised, joyful smile facing the vast shadowed hall ahead. Thick glowing stage haze illuminates swirling dust motes descending across dark wooden planks and angled floor monitor speakers. Distant velvet balconies recede quietly into rich midnight blue shadows dotted with faint warm aisle lights. Crisp dramatic backlighting traces her silhouette, capturing the luminous instant calm triumph replaces tension.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -52,6 +68,50 @@
       "low_angle",
       "full_body",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering bright ivory spotlight beam from above",
+        "bbox": [
+          0.02,
+          0.24,
+          0.96,
+          0.76
+        ]
+      },
+      {
+        "caption": "gleaming chrome vertical microphone stand",
+        "bbox": [
+          0.28,
+          0.56,
+          0.94,
+          0.68
+        ]
+      },
+      {
+        "caption": "curved dark floor monitor speaker on wooden stage",
+        "bbox": [
+          0.76,
+          0.14,
+          0.96,
+          0.42
+        ]
+      },
+      {
+        "caption": "distant shadowed theater balconies in blue haze",
+        "bbox": [
+          0.08,
+          0.02,
+          0.58,
+          0.28
+        ]
+      }
     ]
   }
 }

@@ -1,44 +1,56 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_desert_ruins_tactical_patrol",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2126,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sunaookami_shiroko_desert_ruins_tactical_patrol",
     "characterId": "sunaookami_shiroko",
     "outfitId": "abydos_foreclosure_uniform",
-    "title": "砂狼白子 · 阿拜多斯荒漠废墟的战术巡查",
+    "title": "砂狼白子 · 荒漠废墟的静默巡查",
     "category": "战术特勤",
     "description": "阿拜多斯风沙弥漫的古代废墟神殿前，残垣断壁在无垠黄沙中静静伫立。白子双手紧握战术突击步枪警惕前行，标志性的蓝白条纹围巾在干燥狂风中猛烈猎猎作响。她神色冷峻果断，狼耳敏锐竖起捕捉远方的动静，展现出顶尖先锋突击手的凌厉气魄。",
-    "recommendedSize": "832x1216",
-    "location": "wind-blown Abydos desert ruins amidst golden sand dunes",
-    "action": "她神色冷峻果断，狼耳敏锐竖起捕捉远方的动静，展现出顶尖先锋突击手的凌厉气魄",
+    "recommendedSize": "1536x960",
+    "location": "风沙轻扬的金色沙丘荒漠废墟",
+    "action": "半跪伏于风化的混凝土断墙后，单手轻按石沿保持警惕，冷峻目光越过沙丘望向远方地平线",
     "timeOfDay": "day",
     "lighting": "bright desert sun casting harsh shadows across golden dunes and stone ruins",
-    "camera": "low wide three-quarter angle across sweeping Abydos desert ruins, billowing scarf, cowboy shot",
+    "camera": "wide dramatic desert angle showing sweeping golden dunes and ruined concrete arches",
     "mood": "默契与独处",
-    "promptProse": "Shot from a crisp low three-quarter tactical angle among the sunlit Abydos desert ruins, Sunaookami Shiroko advances alertly with her assault rifle raised as desert gusts whip her signature blue-and-white striped scarf against the golden dunes.",
+    "promptProse": "Across vast wind-swept desert ruins beneath a bleached midday sky, drifting golden sand snakes over cracked concrete pillars and collapsed freeway arches. She kneels low behind a weathered chest-high barrier wall, balancing cleanly on one knee while pressing a steady palm against the sun-baked stone ledge. Her sharp eyes scan coolly outward across the shimmering horizon, focused and alert against the steady desert wind. Half-buried steel girders, sunlit dust plumes, and distant bleached ridges create monumental open scale behind her. Crisp cerulean sky contrasts boldly with ochre sand and cool architectural shadows for stark cinematic tension.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "holding assault rifle",
-      "tactical stance",
       "desert ruins",
-      "sweeping sand dunes",
-      "windblown striped scarf",
-      "serious focus",
-      "day",
-      "warm sunlight",
-      "from below",
-      "low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "golden sand dunes",
+      "cracked concrete wall",
+      "kneeling pose",
+      "hand on ledge",
+      "alert expression",
+      "off-camera gaze",
+      "windblown sand",
+      "bleached midday sky",
+      "collapsed pillars",
+      "rusted rebar",
+      "distant mountain ridge",
+      "dust plumes",
+      "ochre palette",
+      "cool shadows",
+      "wide dramatic angle",
+      "arid atmosphere",
+      "monumental scale",
+      "crisp sunlight",
+      "sharp focus",
+      "detailed masonry",
+      "tactical mood",
+      "depth of field",
+      "cinematic framing",
+      "bright horizon",
+      "stark contrast",
+      "high clarity"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a crisp low three-quarter tactical angle amidst the windswept Abydos desert ruins, Shiroko raises her assault rifle as her striped scarf streams behind her.",
+    "animaCaption": "Sweeping golden dunes engulf weathered concrete ruins beneath a blazing pale blue desert sky. She kneels cautiously behind a crumbling stone wall, bracing one hand on the dusty ledge while scanning the distant horizon. Her expression stays calm, sharp, and alert as loose sand drifts gently across the sunlit slabs around her. Collapsed pillars, rusted steel rebar, and distant bleached ridges stretch deep into the hazy arid backdrop. Strong desert sunlight, ochre dunes, and crisp cobalt shadows build an intense atmospheric outpost mood.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -53,6 +65,41 @@
       "low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered cracked concrete barrier wall half-buried in sand",
+        "bbox": [
+          0.54,
+          0.04,
+          0.96,
+          0.72
+        ]
+      },
+      {
+        "caption": "collapsed concrete arch and exposed rusted rebar",
+        "bbox": [
+          0.12,
+          0.58,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "drifting golden sand plume across sun-baked dunes",
+        "bbox": [
+          0.46,
+          0.48,
+          0.78,
+          0.98
+        ]
+      }
     ]
   }
 }

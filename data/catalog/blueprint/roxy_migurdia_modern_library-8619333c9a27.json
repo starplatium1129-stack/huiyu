@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_modern_library",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 457,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "双前臂托住厚课本，双手撑住底书两侧，书堆低于眼睛，向阅读桌小步走去。",
+    "action": "坐在靠窗阅览桌旁的木椅上，双臂环稳一叠厚重的参考书籍轻轻码放整齐，微低头仔细核对书脊标签",
     "animaStyleHint": "soft_daily_illustration",
-    "camera": "medium shot, eye level, supported book stack and reading aisle visible",
+    "camera": "quiet wide library framing looking diagonally down the sunlit aisle past tall bookshelves toward the reading desk",
     "category": "现代日常",
     "characterId": "roxy_migurdia",
     "coverageTags": [
@@ -18,26 +18,46 @@
     "id": "roxy_migurdia_modern_library",
     "kreaStyleHint": "soft_daily_illustration",
     "lighting": "slanting high-window light from the right on braids and book edges; layered shade between volumes",
-    "location": "市立图书馆阅读过道，书车与两侧书架通向高窗下的阅读桌",
+    "location": "市立图书馆高窗下的安静阅览区，书架与木质书车沿过道排开",
     "mood": "认真专注",
     "negativeTokens": [
       "sweater",
       "long ears"
     ],
     "outfitId": "sfw_library_tailored_vest",
-    "promptProse": "Roxy supports the textbooks on both forearms, hands under the bottom corners and eyes above the stack. Slanting light from the high window on the right catches her braids and page edges, leaving layered shade between the volumes. The shelves and a low book cart frame the aisle toward the long reading table, with a reference rack beside the distant window.",
+    "promptProse": "Inside a sunlit municipal library during a hushed afternoon, towering oak bookshelves and a wheeled book cart frame a wide aisle leading toward tall arched windows. Seated attentively at a polished reading table, she steadies a neat stack of thick hardcover reference volumes with both hands as she aligns their spines. Soft daylight beams filter through translucent blinds, scattering tiny golden specks across brass desk lamps, crisp white bookmarks, and open notebooks. With her gaze focused thoughtfully downward on the printed labels, she wears an expression of quiet earnest concentration. The diagonal aisle composition evokes crisp scholarly peace, tactile paper warmth, and timeless afternoon calm.",
     "promptTokens": [
-      "books",
-      "library",
-      "medium shot",
-      "carrying books",
-      "both forearms",
-      "library cart",
+      "modern library",
+      "tall oak bookshelves",
+      "wheeled book cart",
       "reading table",
-      "document rack",
-      "window light"
+      "stack of hardcovers",
+      "brass desk lamp",
+      "arched windows",
+      "afternoon sunbeams",
+      "open notebook",
+      "white bookmarks",
+      "seated pose",
+      "aligning books",
+      "focused expression",
+      "in-scene gaze",
+      "earnest concentration",
+      "wooden chair",
+      "quiet aisle",
+      "dust motes",
+      "translucent blinds",
+      "warm natural light",
+      "scholarly atmosphere",
+      "tactile paper",
+      "muted warm palette",
+      "diagonal framing",
+      "deep perspective",
+      "detailed background",
+      "soft shadows",
+      "photo background",
+      "1girl"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "modern_library",
       "supported_textbook_stack",
@@ -53,6 +73,41 @@
     ],
     "timeOfDay": "午后",
     "title": "洛琪希 · 现代图书馆",
-    "animaCaption": "Both forearms support the stack below her eyes, her hands beneath the bottom book's corners."
+    "animaCaption": "She sits at a polished oak table in a quiet sunlit municipal library, carefully steadying a thick stack of hardcover books with both hands. Her gaze stays lowered earnestly as she checks the catalog labels along the colorful book spines beside an open notebook. Afternoon daylight pours through tall arched windows, illuminating rows of wooden bookshelves, a wheeled metal book cart, and warm brass lamps. Soft dust motes hang peacefully over the hushed reading aisle stretching back into calm scholarly shadows. The diagonal wide framing captures tactile warmth, ordered stillness, and gentle academic charm.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "stack of books",
+        "bbox": [
+          0.46,
+          0.42,
+          0.66,
+          0.62
+        ]
+      },
+      {
+        "caption": "reading table",
+        "bbox": [
+          0.6,
+          0.16,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "bookshelf aisle",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.44
+        ]
+      }
+    ]
   }
 }

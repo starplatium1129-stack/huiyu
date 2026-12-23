@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 285,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_03",
     "title": "克洛伊 · 游戏厅的连胜",
@@ -12,11 +12,11 @@
     "characterId": "chloe_von_einzbern",
     "outfitId": "sfw_school",
     "description": "放学后游戏厅，她盘腿坐在格斗游戏机前打出连胜，围观的小学生越来越多；赢到最后的仰天大笑毫无形象，是真正的孩子气瞬间。",
-    "location": "放学后的街机游戏台",
-    "action": "放学后游戏厅，她盘腿坐在格斗游戏机前打出连胜，围观的小学生越来越多",
+    "location": "放学后的复古街机游戏厅，发光的格斗机台排成一列",
+    "action": "盘腿坐在格斗游戏机前的圆凳上专心搓动摇杆，盯着闪烁的屏幕打出连胜，身旁几名孩子凑近观看",
     "timeOfDay": "日间",
     "lighting": "colored_lighting",
-    "camera": "energetic three-quarter medium shot beside glowing fighting-game arcade cabinet",
+    "camera": "candid three-quarter environmental shot from slightly behind the arcade stool, wide enough to capture the glowing cabinet row，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "arcade",
@@ -30,28 +30,40 @@
       "colored_lighting",
       "medium_shot"
     ],
-    "promptProse": "Framed in a lively three-quarter medium shot at a bustling after-school arcade cabinet, Chloe sits cross-legged on the stool with her left hand on the joystick and right hand poised over the buttons, bursting into a triumphant, carefree grin after a winning streak while onlookers gather behind. Vivid colored light from the arcade screen splashes across her face and fingertips.",
+    "promptProse": "Inside a lively after-school arcade filled with humming cabinets and soft neon reflections, she sits cross-legged on a padded low stool facing a classic fighting-game machine. Her hands work the joystick and colorful buttons with practiced speed as pixelated sparks flash across the curved CRT screen. Warm magenta and cyan glow spills from the marquee panel over her focused expression while she tilts slightly toward the monitor. Along the aisle behind her, small rows of rhythm booths, coin baskets, and glossy floor tiles stretch into warm tungsten shadows. The candid wide composition balances vibrant arcade energy with intimate focus on the winning streak unfolding right before her.",
     "promptTokens": [
-      "game arcade",
-      "arcade cabinet",
-      "fighting game",
-      "sitting",
-      "crossed legs",
-      "holding joystick",
-      "hand on buttons",
-      "triumphant grin",
-      "laughing",
-      "looking up",
-      "watching crowd background",
-      "neon arcade lights",
-      "colored screen glow",
-      "warm highlights",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "arcade interior",
+      "fighting game cabinet",
+      "crt screen",
+      "glowing joystick",
+      "colorful buttons",
+      "padded stool",
+      "cross-legged seated pose",
+      "after school afternoon",
+      "neon marquee",
+      "magenta cyan glow",
+      "screen reflections",
+      "glossy floor tiles",
+      "cabinet aisle",
+      "rhythm game machines",
+      "coin tray",
+      "sticker decals",
+      "focused expression",
+      "off-camera gaze",
+      "leaning forward",
+      "candid framing",
+      "shallow depth of field",
+      "warm tungsten ceiling",
+      "lively atmosphere",
+      "vibrant highlights",
+      "detailed background",
+      "retro electronics",
+      "photo background",
+      "cinematic lighting",
+      "1girl"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a lively three-quarter medium shot at an arcade cabinet, she sits cross-legged with her hands on the joystick and buttons, breaking into a triumphant grin bathed in colorful screen light."
+    "animaCaption": "She sits cross-legged on a low padded stool before a glowing fighting-game cabinet inside an after-school arcade. Her fingers tap the illuminated buttons and push the red joystick while she leans toward the bright CRT screen. Cyan and magenta marquee light washes across the joystick deck, sticker-covered side panels, and polished linoleum floor. Rows of humming machines and warm hanging ceiling lamps recede softly along the narrow aisle behind her. The candid three-quarter framing captures her competitive grin reflected faintly in the curved monitor glass.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "arcade cabinet",
+        "bbox": [
+          0.1,
+          0.5,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "padded stool",
+        "bbox": [
+          0.68,
+          0.3,
+          0.94,
+          0.52
+        ]
+      },
+      {
+        "caption": "joystick deck",
+        "bbox": [
+          0.5,
+          0.52,
+          0.64,
+          0.72
+        ]
+      }
+    ]
   }
 }

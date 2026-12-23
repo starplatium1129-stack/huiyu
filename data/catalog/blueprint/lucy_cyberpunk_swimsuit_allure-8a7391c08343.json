@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "lucy_cyberpunk_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3195,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "lucy_cyberpunk_swimsuit_allure",
     "characterId": "lucy_cyberpunk",
-    "title": "露西 · 天际泳池边俯瞰夜之城灯海的喘息",
+    "title": "露西 · 天际泳池俯瞰夜之城灯海",
     "category": "夏日海滩",
-    "action": "赤足坐在摩天楼顶层悬空无边泳池边缘，双腿在池水中轻轻晃动漾开涟漪，仰首注视着巨幅全息浮空广告",
-    "location": "荒坂高塔顶层私人奢华玻璃天际泳池",
+    "action": "安静坐在高空无边泳池微凉石边，双腿浸入泛起微澜的蓝光池水中轻轻晃动，仰首静静凝望远处闪烁巨幅全息霓虹",
+    "location": "摩天高塔顶层悬空玻璃天际无边泳池边",
     "timeOfDay": "深宵蓝调",
     "lighting": "水下青蓝霓虹光管照亮池底，天际线五彩斑斓的赛博全息投影与巨幅广告荧光在潮湿肌肤上折射冷艳光晕",
-    "camera": "medium full shot, slightly low angle, glittering futuristic megacity background, neon contrast",
+    "camera": "breathtaking wide nocturnal rooftop panorama spanning glowing skyline fog and infinity glass",
     "mood": "冷艳疏离、孤寂向往与短暂卸防的平静",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "摩天楼顶的海风裹挟着高空的寒意与喧嚣残响。露西坐在透明泳池边缘，彩色短发随风轻舞，幻彩质感的泳装在霓虹映照下闪烁着冷冽流光。她双腿浸在恒温池水里，仰头凝视着虚无夜空中的巨幅月球全息图，低语声淹没在风中——「在这个城市里，只有这里能稍微离月亮更近一点。别出声……就坐下陪我看一会儿吧。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -38,29 +38,73 @@
       "multicolored_hair"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "multicolored hair",
-      "short hair",
-      "bob cut",
-      "gradient hair",
-      "purple eyes",
-      "eyeliner",
-      "holographic swimsuit",
-      "highleg monokini",
-      "sitting at edge of pool",
-      "dangling legs in water",
       "rooftop infinity pool",
-      "night city skyline",
-      "neon lighting",
-      "cyberpunk atmosphere",
-      "gazing up",
-      "depth of field"
+      "neon metropolis skyline",
+      "midnight high-altitude",
+      "seated on pool edge",
+      "dangling legs ripples",
+      "cyan glowing water",
+      "translucent holograms",
+      "cantilevered glass edge",
+      "dark basalt coping",
+      "serene upward gaze",
+      "skyline reflections",
+      "urban indigo haze",
+      "recessed led deck strips",
+      "futuristic solitude",
+      "distant skyscrapers",
+      "minimalist luxury deck",
+      "magenta neon bokeh",
+      "aerial panorama",
+      "tranquil night air",
+      "dark glass railings",
+      "vivid night contrast",
+      "moody ambient glow",
+      "rippling mirror surface",
+      "breathtaking scale",
+      "calm contemplative mood",
+      "wide rooftop framing",
+      "cool midnight palette"
     ],
     "negativeTokens": [],
-    "promptProse": "Lucy from Cyberpunk sits at the edge of a high-rise infinity pool at night in her holographic high-cut cyber-swimsuit, dangling her feet into glowing water against the radiant neon megacity backdrop.",
-    "animaCaption": "Neon-lit mist and holographic glow shimmer against her cool porcelain skin atop the towering city.",
+    "promptProse": "She sits quietly perched along the narrow dark basalt coping of a sky-high cantilevered glass infinity pool perched high above a sprawling neon metropolis after midnight. Her legs dip effortlessly into serene turquoise-lit water, slow gentle kicks tracing delicate glowing rings across mirrored skyscrapers swimming softly on the dark surface. Tilting her face gracefully upward toward colossal translucent holographic advertisements floating serenely through warm urban haze, she inhales rare tranquil air high above chaotic streets below. Sleek recessed LED deck strips and dark wet architectural glass enclose the luxury penthouse deck against deep midnight indigo sky. Vast breathtaking scale balances isolated vulnerability against dazzling futuristic night beauty.",
+    "animaCaption": "High atop a sleek skyscraper rooftop at night, she sits calmly along the edge of an illuminated glass infinity pool overlooking an endless neon skyline. Letting her legs drift gently through glowing cyan pool water, she sends soft rippling reflections across dark skyscrapers shimmering below the surface. Her serene face tilts upward toward towering translucent holograms glowing softly through hazy indigo clouds. Minimalist dark steel railings, subtle amber deck markers, and towering distant megastructures surround the elevated sanctuary. Wide panoramic framing celebrates futuristic solitude, vibrant night reflections, and serene aerial calm.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.27,
+      0.29,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated cyan glass infinity pool edge with ripples",
+        "bbox": [
+          0.64,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "sprawling neon skyscraper skyline shrouded in night haze",
+        "bbox": [
+          0.22,
+          0.04,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "colossal translucent glowing holographic sky billboards",
+        "bbox": [
+          0.04,
+          0.56,
+          0.38,
+          0.94
+        ]
+      }
+    ]
   }
 }

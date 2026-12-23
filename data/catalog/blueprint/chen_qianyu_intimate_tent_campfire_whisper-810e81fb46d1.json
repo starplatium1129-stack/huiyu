@@ -1,47 +1,95 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_intimate_tent_campfire_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2020,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "characterId": "chen_qianyu",
     "outfitId": "weekend_overall",
     "id": "chen_qianyu_intimate_tent_campfire_whisper",
-    "title": "陈千语 · 营地帐篷的微火独处",
+    "title": "陈千语 · 营地帐篷微火独处",
     "category": "私密温存",
-    "description": "塔卫二冰冷刺骨的荒野黑夜里，简易保温帐篷内跳动着小型发热炉的橙红微光。千语卸下了厚重的防风护甲，只穿着贴身的无袖黑色背心。火光映红了她坚毅而优美的下颌线与锁骨，她倒了半杯温茶递过去，低声诉说着白日未言的关切。",
-    "recommendedSize": "832x1216",
-    "location": "insulated expedition tent",
-    "action": "火光映红了她坚毅而优美的下颌线与锁骨，她倒了半杯温茶递过去，低声诉说着白日未言的关切",
+    "description": "夜幕下的保温远征帐篷内，暖橘色露营灯映亮金属茶壶与折叠桌。",
+    "recommendedSize": "1536x960",
+    "location": "夜间雪山脚下的保温远征帐篷内部。",
+    "action": "屈膝盘坐在厚实的折叠垫上，双手稳稳斟满半杯温茶，垂眼凝望升腾的白色热气。",
     "timeOfDay": "night",
-    "lighting": "warm glowing camp heater illuminating shadows",
-    "camera": "medium_shot",
-    "mood": "荒野温存",
-    "promptProse": "Inside an insulated exploration tent on a freezing wasteland, Chen Qianyu rests without her bulky armor in a fitted black sleeveless tank top. The glowing orange heater highlights her sculpted shoulders and collarbone as she hands over a cup of warm tea.",
+    "lighting": "帐内低悬露营灯散发暖橘光晕，与帐外微透的幽蓝夜色形成柔和反差。",
+    "camera": "近地斜侧抓拍，金属杯沿与上升水汽在前景轻虚，弧形帐壁环绕四周。",
+    "mood": "沉静、温热、可靠",
+    "promptProse": "She sits cross-legged on a thick insulated floor mat inside a cozy expedition tent, tilting a steel kettle to pour steaming tea while gazing off-camera at the rising vapor. A compact folding camp table holds two enamel mugs, a hanging brass lantern, and a folded topographic map. Scattered dry rations, a small compass, and coiled paracord add lived-in expedition clutter. On the left rests a packed canvas rucksack against curved insulated panels, while the slightly parted tent entrance on the right reveals deep blue night snowfields. Warm amber lantern glow contrasts cleanly against frigid cobalt twilight as delicate steam curls upward, framed from a candid low angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "ponytail",
-      "tank top",
-      "black tank top",
-      "bare shoulders",
-      "collarbone",
-      "tent",
-      "camping",
-      "heater",
-      "warm lighting",
-      "holding cup",
-      "tea",
-      "wilderness",
-      "night",
-      "medium shot"
+      "sitting cross-legged",
+      "pouring tea",
+      "off-camera gaze",
+      "looking at steam",
+      "expedition tent",
+      "insulated mat",
+      "steel kettle",
+      "enamel mug",
+      "folding camp table",
+      "hanging lantern",
+      "topographic map",
+      "ration tins",
+      "brass compass",
+      "coiled cord",
+      "canvas rucksack",
+      "curved tent wall",
+      "snowfield outside",
+      "night camp",
+      "warm amber glow",
+      "cobalt night light",
+      "rising steam",
+      "cold and warm contrast",
+      "intimate atmosphere",
+      "calm mood",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Qianyu resting comfortably in a warm wasteland tent in her tank top.",
+    "animaCaption": "She sits cross-legged on a padded mat inside an expedition tent, pouring warm tea while watching rising steam off-camera. A low folding table carries two enamel mugs, a glowing camp lantern, and a creased map. Small ration tins, a brass compass, and coiled cord clutter the corner. A canvas pack leans along the left wall, and the cracked entrance on the right reveals cold blue night snow. Warm lantern firelight meets icy midnight blue while tea vapor drifts upward, framed from a candid low angle.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "folding camp table holding enamel mugs and glowing lantern",
+        "bbox": [
+          0.58,
+          0.62,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "packed canvas rucksack resting against curved tent wall",
+        "bbox": [
+          0.24,
+          0.04,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "parted tent flap showing deep blue snowy night",
+        "bbox": [
+          0.1,
+          0.76,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

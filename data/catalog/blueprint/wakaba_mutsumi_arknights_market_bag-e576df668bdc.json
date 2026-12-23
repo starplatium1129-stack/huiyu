@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_market_bag",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2971,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_market_bag",
     "characterId": "wakaba_mutsumi_arknights",
     "outfitId": "market_duffle",
-    "title": "若叶睦 · 集市上的种苗",
+    "title": "若叶睦 · 晨间集市的种苗纸袋",
     "category": "泰拉日常",
-    "description": "她买到两株小苗，提着纸袋走得很慢，免得叶子碰到袋沿。回去的路上还顺便看了看天气。",
-    "location": "街边集市",
-    "action": "提着装有种苗的纸袋",
+    "description": "上午阳光清朗的街边集市角落，她安静坐在木质果箱旁长凳上，怀抱装着翠绿种苗的牛皮纸袋垂眸轻看嫩叶。",
+    "location": "铺满蔬果与花苗的清晨街边露市角落",
+    "action": "端坐于集市角落的木凳上，双手稳稳护着立在膝前的牛皮纸袋，目光柔和垂落在探出袋口的嫩绿幼苗上。",
     "timeOfDay": "上午",
-    "lighting": "晴朗日光",
-    "camera": "slightly low angle, three-quarter view, medium shot",
-    "mood": "期待",
+    "lighting": "明朗温暖的上午阳光穿过彩色遮阳棚，在石板路面上投下柔和清爽的花影",
+    "camera": "斜侧平视近景，借前景盆栽与木箱构筑自然层次",
+    "mood": "恬静、清新、沾满泥土香气的治愈日常",
     "sceneTags": [
       "standing",
       "holding_paper_bag",
@@ -28,28 +28,79 @@
       "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Framed from a clear slightly low three-quarter angle along a bright open-air market stall, Mutsumi holds a brown paper bag overflowing with leafy vegetable seedlings carefully against her chest. Wooden produce crates and potted culinary herbs line the sunny morning alleyway.",
-    "animaCaption": "Shot from a crisp slightly low three-quarter angle along a sunny cobblestone farmers market, Mutsumi cradles a brown paper bag of tender green seedlings against her chest beside rustic wooden herb crates.",
+    "promptProse": "She sits calmly on a small wooden bench beside an outdoor market stall, cradling an upright kraft paper bag brimming with fresh green plant seedlings while directing her quiet attentive gaze down at the tender young leaves. Stacked terracotta flower pots, a weathered chalk price sign leaning against a crate, and a small wicker basket overflowing with blooming herbs anchor the rustic foreground. Stray dark soil crumbs on the paving stones, damp watering droplets, folded twine scraps, and a tiny wooden plant marker lend earthy realism. On the left striped canvas awnings shade lively wooden produce bins, on the right cobblestone lanes curve past quaint brick storefronts, and in the background leafy plane trees sparkle beneath crisp morning sky. Clear sunlit warmth contrasts gently with cool awning shadows as soft breezes tremble the delicate seedling tips, captured from a candid angled viewpoint.",
+    "animaCaption": "She sits calmly on a market bench, cradling an upright kraft paper bag filled with green plant seedlings while looking quietly down at the leaves. Terracotta pots, a chalk price sign, and a wicker herb basket frame the stall corner. Soil crumbs, water droplets, twine scraps, and wooden plant markers add earthy charm. Striped awnings shade produce bins left, cobblestone lanes curve right, and sunlit plane trees sparkle behind. Crisp morning sun contrasts with cool awning shade and swaying seedlings from a candid angle.",
     "promptTokens": [
-      "standing at farmers market",
-      "holding brown paper bag",
-      "green plant seedlings",
-      "wooden crates",
-      "market stalls",
-      "potted herbs",
-      "sunny morning",
-      "daylight",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot"
+      "sitting on wooden bench",
+      "holding paper bag",
+      "looking at seedlings",
+      "off-camera gaze",
+      "quiet calm expression",
+      "outdoor morning market",
+      "kraft paper bag",
+      "fresh green seedlings",
+      "terracotta flower pots",
+      "chalk price sign",
+      "wicker herb basket",
+      "dark soil crumbs",
+      "wooden plant marker",
+      "striped canvas awning",
+      "wooden produce bins",
+      "cobblestone lane",
+      "brick storefronts",
+      "leafy plane trees",
+      "bright morning sun",
+      "cool awning shadows",
+      "delicate breeze motion",
+      "fresh earthy mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "natural daylight",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "stacked terracotta flower pots and wicker herb basket resting on the right",
+        "bbox": [
+          0.54,
+          0.64,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "wooden produce bins shaded beneath a striped canvas awning on the left",
+        "bbox": [
+          0.14,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit leafy plane trees towering above brick storefronts in the background",
+        "bbox": [
+          0.06,
+          0.56,
+          0.34,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 786,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "她的房间，松垮卫衣、盘腿坐地毯，左手薯片右手漫画，头发乱翘",
+    "action": "盘腿随意坐在蓬松地毯上，一手伸进脆片包装袋，一手稳稳捧着翻开的漫画书，凌乱发梢翘起神情惬意。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "cowboy shot",
+    "camera": "Slightly high-angle wide framing capturing her relaxed cross-legged posture surrounded by comic stacks, floor cushions, and warm evening desk glow.",
     "category": "日常生活",
     "characterId": "suou_yuki",
     "coverageTags": [
@@ -19,30 +19,41 @@
     "id": "suou_yuki_sfw_b8_03",
     "kreaStyleHint": "anime_portrait_sharp",
     "lighting": "lamplight",
-    "location": "家中漫画地毯角",
+    "location": "铺着柔软绒毯与漫画堆的居家卧室地毯角",
     "mood": "自然日常",
     "negativeTokens": [],
     "outfitId": "sfw_casual",
-    "promptProse": "Sitting cross-legged on the bedroom carpet, she laughs at the manga in her right hand while holding a chip in her left, warm lamplight falling across the pages.",
+    "promptProse": "Seated cross-legged comfortably across a plush woven rug tucked into a cozy bedroom reading corner, she relaxes effortlessly against a cluster of soft patterned floor cushions. One hand holds an open paperback manga volume angled cleanly toward her face while her other fingers dip casually into a crinkly open bag of crisp potato chips. Unbrushed dark hair springs playfully upward in relaxed evening comfort as her amused half-lidded gaze tracks excitedly across printed action panels. Neat yet leaning towers of comic volumes, a glowing bedside desk lamp, and a half-empty chilled soda can crowd the warm wooden floor nearby. Rich amber lamp light contrasts gently with cool twilight blues peeking past closed blinds.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "cross-legged",
-      "bedroom",
-      "rug",
-      "messy hair",
-      "laughing",
-      "holding manga",
-      "potato chips",
-      "casual",
+      "cozy bedroom corner",
       "evening",
-      "warm lamp light",
-      "warm lighting",
-      "cowboy shot",
-      "eye level"
+      "plush rug",
+      "seated cross-legged",
+      "floor cushions",
+      "reading manga",
+      "open comic book",
+      "bag of chips",
+      "messy hair",
+      "relaxed expression",
+      "downward gaze",
+      "off-camera gaze",
+      "manga stacks",
+      "desk lamp",
+      "warm amber glow",
+      "soda can",
+      "wooden floor",
+      "closed blinds",
+      "twilight blue hints",
+      "cozy clutter",
+      "high-angle wide shot",
+      "slice of life",
+      "shallow depth of field",
+      "warm shadows",
+      "carefree mood",
+      "photo background",
+      "anime illustration"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "bedroom",
@@ -57,7 +68,42 @@
       "horizontal_composition"
     ],
     "timeOfDay": "傍晚或夜间",
-    "title": "周防有希 · 房间里的「俺」模式",
-    "animaCaption": "Curled cross-legged on her bedroom rug in a slouchy hoodie, she bursts out laughing at the open manga in her right hand while pinching a potato chip in her left. Warm evening lamp light glows across the scattered pages."
+    "title": "周防有希 · 房间里的自在模式",
+    "animaCaption": "Seated cross-legged on a plush rug in a cozy bedroom corner, she leans comfortably near soft floor cushions surrounded by leaning manga stacks. One hand flips through an open comic volume while the other reaches casually into a bag of crisp chips. Messy loose hair tufts stand playfully above her relaxed amused eyes glued cleanly to the pages. Warm golden light from a desk lamp illuminates a chilled soda can and textured wooden floorboards nearby. Slightly high-angle wide framing captures unhurried at-home comfort.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "manga stacks",
+        "bbox": [
+          0.44,
+          0.08,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "bag of chips",
+        "bbox": [
+          0.56,
+          0.6,
+          0.84,
+          0.8
+        ]
+      },
+      {
+        "caption": "desk lamp",
+        "bbox": [
+          0.14,
+          0.76,
+          0.48,
+          0.94
+        ]
+      }
+    ]
   }
 }

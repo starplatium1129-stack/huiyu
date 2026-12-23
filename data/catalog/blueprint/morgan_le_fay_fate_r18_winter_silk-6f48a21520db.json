@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_r18_winter_silk",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 198,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
     "sampleRating": "R15",
     "id": "morgan_le_fay_fate_r18_winter_silk",
-    "title": "摩根 · 冬之王座阳光殿堂露背私享",
+    "title": "摩根 · 冬宫暖阁的雪光私享",
     "category": "成人",
     "characterId": "morgan_le_fay_fate",
     "description": "晴空天光倾泻的王座殿堂内，摩根身着细肩带露背黑缎礼服，裙缘带着窄窄的深蓝滚边，王冠置于王座扶手旁，明亮高光勾勒出她无瑕的美背脊线、优美侧乳与傲人腰臀轮廓，独占威严而深情。",
-    "location": "冬宫雪景暖阁",
-    "action": "王座殿堂日光下展露露背礼服与侧乳",
+    "location": "阳光洒满的冬宫雪景暖阁",
+    "action": "优雅倚坐在雕花冰晶王座边沿，一手轻扶温润扶手，侧首静望高大拱窗外纷飞素雪与澄澈冬阳。",
     "timeOfDay": "白天",
     "lighting": "落地窗纯净雪光与室内明亮暖光",
-    "camera": "intimate medium shot, bright palace daylight rim lighting",
+    "camera": "regal wide conservatory framing contrasting warm golden interior rays against cool snowfall",
     "mood": "威严独占",
     "sceneTags": [
       "throne_room",
@@ -32,27 +32,35 @@
       "daylight",
       "rim_lighting"
     ],
-    "promptProse": "Adult Morgan steadies the crown on the throne arm with one hand and lowers a side strap with the other, turning back in her silk gown. Snow-bright daylight from the tall windows rims her back and gown while warm hall light fills the throne recess.",
+    "promptProse": "She sits composed and regal along the carved marble armrest of a winter throne inside a sunlit palace solarium overlooking snowfields. One poised hand rests calmly against the ornate gilt rail while her slender shoulders angle gently toward the window glare. Her serene, imperious gaze drifts off-camera across silent snowflakes drifting past towering arched glass panes. Brilliant pale winter sunlight pours across smooth alabaster floors, silver braziers, and crystalline frost tracing the leaded window edges. Crisp ice blues, luminous pearl whites, and warm royal gold create serene, majestic winter solitude.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult Morgan",
-      "backless dress",
-      "strap slip",
-      "sideboob",
-      "looking back",
-      "crown",
-      "throne",
-      "winter light",
-      "black dress",
-      "blue piping",
-      "adult",
-      "holding crown",
-      "lowering strap",
-      "window light",
-      "warm fill light"
+      "winter palace",
+      "marble throne",
+      "solarium window",
+      "seated pose",
+      "gilt armrest",
+      "off-camera gaze",
+      "composed poise",
+      "falling snow",
+      "arched glass",
+      "frost patterns",
+      "alabaster floor",
+      "silver brazier",
+      "winter sunlight",
+      "glacial blue",
+      "pearl white",
+      "royal gold",
+      "wide framing",
+      "majestic mood",
+      "serene solitude",
+      "backlit haze",
+      "regal sanctuary",
+      "crisp reflections",
+      "silent snow",
+      "refined contrast",
+      "fantasy castle"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "black_backless_gown",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -61,6 +69,41 @@
     "coverageTags": [
       "intimate"
     ],
-    "animaCaption": "One hand steadies the crown on the throne arm while the other lowers a strap."
+    "animaCaption": "She sits gracefully on a carved white marble throne inside a sunlit winter palace chamber overlooking falling snow. One hand rests lightly upon the gilt armrest as her composed profile turns toward the radiant arched window. Her calm gaze stays fixed off-camera across distant snowflakes sweeping peacefully over frozen gardens. Pale winter sunlight illuminates smooth alabaster flooring, delicate frost patterns, and glowing silver braziers. Crisp glacial blues and warm royal gold radiate majestic tranquil poise.",
+    "mossCharacterBox": [
+      0.2,
+      0.32,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "marble throne",
+        "bbox": [
+          0.24,
+          0.14,
+          0.9,
+          0.56
+        ]
+      },
+      {
+        "caption": "arched window",
+        "bbox": [
+          0.08,
+          0.58,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "silver brazier",
+        "bbox": [
+          0.52,
+          0.06,
+          0.86,
+          0.22
+        ]
+      }
+    ]
   }
 }

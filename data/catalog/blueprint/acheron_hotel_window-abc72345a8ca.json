@@ -1,36 +1,56 @@
 {
   "kind": "blueprint",
   "id": "acheron_hotel_window",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2065,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-08T06:36:43.004228700+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "acheron_hotel_window",
     "title": "黄泉 · 旅店雨声",
     "category": "私密时光",
     "outfitId": "soft_loungewear",
     "description": "雨敲着旅店窗沿。黄泉穿居家长衫倚坐窗边，手搭在膝上，看着远处被雨雾遮住的街灯。",
-    "location": "旅店窗边",
-    "action": "倚坐窗边看雨",
+    "location": "雨夜灯火微晕的旅店落地窗边",
+    "action": "静静倚坐在宽阔窗台上屈膝而坐，手背轻靠凉爽玻璃边缘，偏首静望窗外划过的雨痕",
     "timeOfDay": "雨夜",
     "lighting": "街灯透过雨窗",
-    "camera": "medium shot",
+    "camera": "wide moody night shot angled past the rain-streaked glass toward distant blurred city lights",
     "mood": "安静",
-    "promptProse": "Seated beside an expansive, rain-streaked window in a high-rise travelers' hotel, Acheron rests her chin in hand, watching neon amber and blue streetlights blur through the heavy downpour below. Raindrops race in shimmering rivulets down the glass, reflecting her quiet violet eyes as warm indoor lamplight softly illuminates the hotel room.",
+    "promptProse": "She rests quietly perched on the deep padded sill of a tall hotel window overlooking a rainy metropolis late at night. Drawing one knee lightly up near her chest, she balances her hand lazily along the cold aluminum frame while listening to steady raindrops tapping the pane. Bright streaks of distant neon magenta and pale cyan blur softly through meandering trails of water running down the exterior glass. Inside the hushed room, muted ambient glow outlines her calm side profile as her gaze drifts silently outward into the storm. The cinematic nocturnal composition balances glassy cool reflections, solitary poise, and hypnotic rainy stillness.",
     "promptTokens": [
-      "sitting",
-      "leaning against window",
-      "chin in hand",
-      "high-rise hotel window",
-      "rain on window",
-      "blurred neon lights",
-      "warm lamplight",
-      "medium shot"
+      "hotel window",
+      "rainy night",
+      "deep window sill",
+      "seated side pose",
+      "leaning against frame",
+      "rain-streaked glass",
+      "running water trails",
+      "blurred city lights",
+      "indigo night glow",
+      "violet neon bokeh",
+      "side profile gaze",
+      "outward contemplation",
+      "cool glass reflections",
+      "dim hotel room",
+      "padded sill",
+      "hand on frame",
+      "solitary poise",
+      "steady rain",
+      "wide moody framing",
+      "shallow depth of field",
+      "cinematic shadows",
+      "amber highlights",
+      "quiet storm",
+      "nocturnal stillness",
+      "hypnotic mood",
+      "glassy textures",
+      "soft rim light",
+      "muted interior"
     ],
-    "animaCaption": "The streetlights blur beyond the rain. Gentle room light reaches her face and the hotel room beside the rainy window.",
+    "animaCaption": "Seated gently on a wide hotel window sill during a quiet rainstorm at night, she leans casually against the cool pane. Her hand rests near the dark frame while countless raindrops trace shimmering vertical paths across the glass beside her. Far beyond the drenched window, blurred urban lights shimmer softly in deep indigo, amber, and violet hues. Her peaceful side-profile gaze lingers calmly outward through the wet reflections. The wide atmospheric shot captures quiet solitude, glossy rain textures, and moody late-night calm.",
     "characterId": "acheron",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -38,6 +58,41 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "rain-streaked window",
+        "bbox": [
+          0.06,
+          0.44,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "padded window sill",
+        "bbox": [
+          0.68,
+          0.08,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "blurred city bokeh",
+        "bbox": [
+          0.18,
+          0.58,
+          0.66,
+          0.94
+        ]
+      }
+    ]
   }
 }

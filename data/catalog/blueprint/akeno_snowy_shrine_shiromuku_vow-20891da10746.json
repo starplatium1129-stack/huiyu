@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "akeno_snowy_shrine_shiromuku_vow",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1291,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "akeno_snowy_shrine_shiromuku_vow",
-    "title": "姬岛朱乃 · 白雪神社的纯白无垢",
+    "title": "姬岛朱乃 · 雪后古庭的静谧祈愿",
     "category": "纯白誓约",
     "characterId": "akeno_himejima",
     "description": "冬日落雪纷飞的神社庭院里，万籁俱寂。朱乃身披传统华贵的日本新娘“白无垢”和服，头戴纯白角隐，雪花静静落在她的肩头与长发上。角隐下露出一张美到令人窒息的含羞脸庞，眼尾微翘泛着绯红，双手交叠于袖前深深向你行礼——「从今天起，不管是雷电还是阴霾，朱乃都会一直在您身边守护您。」",
-    "location": "银装素裹、静谧落雪的冬日神社古庭",
-    "action": "身着传统白无垢新娘服，双手交叠在袖前微微躬身行礼，眼神含情脉脉微带娇羞",
+    "location": "银装素裹、细雪轻扬的冬日古老神社庭院木廊",
+    "action": "安静跪坐在覆雪木廊边缘，双手温柔交叠于膝前微微颔首行礼，眼神含笑望向庭院落雪",
     "timeOfDay": "雪后晴晨",
     "lighting": "纯白雪地折射的清冽纯净光线",
-    "camera": "solemn slightly low three-quarter snowy courtyard angle framing bowing white bridal shiromuku and gently falling snowflakes, cowboy shot",
+    "camera": "serene wide side angle across the snow-blanketed shrine courtyard, wooden veranda, and frosted pine branches",
     "mood": "神圣纯爱",
     "sceneTags": [
       "snow",
@@ -32,31 +32,78 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Captured from a solemn slightly low three-quarter perspective amid drifting snow in the quiet shrine courtyard, Akeno folds her hands before her white shiromuku bowing tenderly as pale winter light reveals the fine silk folds.",
+    "promptProse": "She kneels gracefully along the smooth wooden veranda edge of a quiet historic shrine overlooking a freshly snow-covered winter courtyard. With both hands folded neatly together over her lap and shoulders gently bowed in a serene greeting, she turns a tender, faintly shy smile off-camera toward the softly falling flakes. Delicate powdery snow rests heavily along sculpted stone lanterns, mossy garden rocks, and sweeping crimson-edged shrine eaves. Crisp pale morning sunlight breaks gently through frosted cedar boughs, sparkling across untouched drifts of pure white snow. Quiet blue winter shadows settle smoothly beneath the veranda timber, crafting a timeless, sacred winter vow.",
     "promptTokens": [
-      "bowing",
-      "smile",
-      "shrine",
-      "snow",
-      "cowboy shot",
-      "hands together",
-      "shy smile",
-      "blush",
-      "shrine courtyard",
-      "winter",
-      "reflected light",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "snowy shrine courtyard",
+      "wooden veranda edge",
+      "kneeling gentle bow",
+      "folded hands in lap",
+      "tender shy smile",
+      "off-camera snow gaze",
+      "falling white snowflakes",
+      "frosted cedar branches",
+      "snow-capped stone lanterns",
+      "dark tiled shrine eaves",
+      "crisp winter sunlight",
+      "untouched snow drifts",
+      "cool blue shadows",
+      "warm amber cedar",
+      "wide side angle",
+      "sacred winter calm",
+      "sparkling snow crystals",
+      "serene morning haze",
+      "historic garden rocks",
+      "quiet peaceful stillness",
+      "soft natural backlighting",
+      "pure alabaster palette",
+      "delicate winter beauty",
+      "traditional courtyard depth",
+      "calm ceremonial poise",
+      "timeless seasonal scene"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_white_shiromuku",
     "coverageTags": [
       "bridal",
       "vow",
       "snow"
     ],
-    "animaCaption": "Captured from a solemn slightly low three-quarter angle in the snow-dusted shrine courtyard, Akeno folds her hands before her white bridal shiromuku sleeves bowing gently with a shy winter blush."
+    "animaCaption": "In a tranquil snow-blanketed shrine courtyard on a crisp winter morning, she kneels composed along the polished wooden veranda edge. Folding both hands gently together before her lap, she bows slightly with a warm, tenderly shy smile directed toward drifting snowflakes off-frame. Heavy fresh snow crowns old stone lanterns, dark cedar branches, and sweeping dark tiled shrine roofs around the garden. Soft morning sunbeams shimmer brightly off floating crystals in the cold still air. Pale alabaster snow and cool blue shadows balance warm amber cedar tones in sacred stillness.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished wooden shrine veranda overlooking fresh white snow",
+        "bbox": [
+          0.62,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "weathered stone lantern heavily capped with fresh morning snow",
+        "bbox": [
+          0.24,
+          0.68,
+          0.72,
+          0.92
+        ]
+      },
+      {
+        "caption": "frosted cedar branches framing gently falling snowflakes",
+        "bbox": [
+          0.02,
+          0.04,
+          0.38,
+          0.56
+        ]
+      }
+    ]
   }
 }

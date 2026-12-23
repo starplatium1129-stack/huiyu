@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_flower_press",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2882,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "muelsyse_arknights_flower_press",
     "characterId": "muelsyse_arknights",
@@ -12,11 +12,11 @@
     "title": "缪尔赛思 · 夹在纸里的花",
     "category": "泰拉日常",
     "description": "她小心抚平花瓣，将它夹进两页吸水纸之间。册子合上前，缪尔赛思想起还没写地点，又重新翻开。",
-    "location": "工作室",
-    "action": "把小花放进压花册",
+    "location": "傍晚金光洒落的安静植物工作室",
+    "action": "坐于原木工作台前微微低首，指尖轻捏一朵小花平稳放置于敞开的压花册棉纸之上",
     "timeOfDay": "傍晚",
     "lighting": "窗边金色余光",
-    "camera": "中近景，压花册和花朵可见",
+    "camera": "wide warm sunset studio shot angled across the wooden workbench, specimen books, and glass jars",
     "mood": "温柔",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,80 @@
       "golden hour light",
       "medium close-up"
     ],
-    "promptProse": "Seated at a sun-splashed wooden studio table, Muelsyse delicately flattens a fresh blue wildflower between crisp sheets of absorbent paper inside an antique wooden botanical press. Tiny floating water droplets hover playfully around her fingertips, while scattered pressed ferns, drying herb bundles, and bottles of nutrient solution line the sunlit workshop shelves.",
-    "animaCaption": "Seated at the wooden studio table, she flattens a fresh blue wildflower inside an open botanical press as tiny water droplets float near her fingertips. Golden hour window light warms her gentle smile.",
+    "promptProse": "She sits gently hunched forward at a sunlit oak workbench inside a tranquil botanical studio bathed in warm golden evening light. Pinching the slender stem of a tiny white wildflower lightly between her fingers, she positions it carefully flat atop crisp cream cotton pages inside an open flower press album. Glass specimen jars, slender brass tweezers, dried fern fronds, and coiled twine crowd neatly along the warm wood surface. Slanting amber sunset beams stream through tall paned windows behind her, illuminating tiny swirling dust motes and hanging herb bundles. Her affectionate downward gaze lingers gently on the delicate blossom preserved between timeless pages.",
+    "animaCaption": "Seated gracefully before a sunlit wooden workbench in a cozy botanical studio at sunset, she leans closely over an open specimen book. Her fingertips delicately lay a fresh miniature blossom onto smooth textured cotton paper beside older pressed leaves. Glass jars of dried herbs, small brass tweezers, and neat stacks of kraft notebooks fill the warm tabletop. Amber evening light pours softly through high arched windows across hanging plant sprigs behind her. She gazes peacefully downward with a gentle, satisfied smile inside wide warm framing.",
     "promptTokens": [
-      "sitting",
-      "wooden table",
-      "open book",
-      "flower press",
-      "blue flower",
-      "pressed flowers",
-      "water droplets",
-      "gentle smile",
-      "workshop",
-      "golden hour",
-      "window light",
-      "warm lighting",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "botanical studio",
+      "evening sunset",
+      "oak workbench",
+      "seated leaning pose",
+      "open flower press book",
+      "tiny white wildflower",
+      "cream cotton pages",
+      "glass specimen jars",
+      "brass tweezers",
+      "dried fern fronds",
+      "hanging herb bundles",
+      "arched paned windows",
+      "amber sunbeams",
+      "floating dust motes",
+      "downward smile",
+      "gentle preservation",
+      "warm natural tones",
+      "wide studio framing",
+      "shallow depth of field",
+      "cozy workshop",
+      "tactile paper texture",
+      "delicate nature",
+      "soft evening shadows",
+      "peaceful stillness",
+      "rich wood grain",
+      "warm highlights",
+      "curated clutter",
+      "serene craft"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "flower press album",
+        "bbox": [
+          0.62,
+          0.3,
+          0.9,
+          0.66
+        ]
+      },
+      {
+        "caption": "specimen jars",
+        "bbox": [
+          0.38,
+          0.7,
+          0.76,
+          0.94
+        ]
+      },
+      {
+        "caption": "hanging herb bundles",
+        "bbox": [
+          0.08,
+          0.06,
+          0.42,
+          0.3
+        ]
+      }
+    ]
   }
 }

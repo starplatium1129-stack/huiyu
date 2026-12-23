@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_r18_dorm_night",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 205,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
     "sampleRating": "R15",
     "id": "mash_kyrielight_r18_dorm_night",
-    "title": "玛修 · 前辈书桌前晨光热茶",
+    "title": "玛修 · 晨光书桌前的温热茶盏",
     "category": "成人",
     "characterId": "mash_kyrielight",
-    "description": "清晨的迦勒底私人宿舍里，玛修独自坐在木书桌边。宽大针织毛衣从双肩滑落并卷到胸下，热茶因她屈膝转身洒在大腿，薄薄蒸汽沿裸露胸线上升。她一手稳住茶杯，另一手探入毛衣下摆擦拭腿间水迹，紫色短发贴着红透的脸颊，隔着眼镜露出慌乱而信赖的目光。",
-    "location": "迦勒底宿舍晨景",
-    "action": "独坐书桌边稳住热茶，宽大毛衣滑至胸下，一手擦拭大腿与腿间水迹，隔着眼镜羞红凝视",
+    "description": "清晨明亮的宿舍书桌旁，她安静坐着双手稳稳扶住温热陶瓷杯，垂眸欣赏窗外洒入桌面的清亮金色晨光。",
+    "location": "采光柔和、洒满晨光的个人宿舍书桌",
+    "action": "坐于整洁的木质书桌前，一手轻护热茶杯壁，另一手轻抚桌角打开的记事本，侧首望向晨光微笑。",
     "timeOfDay": "清晨",
-    "lighting": "百叶窗透射的明亮淡金晨光与室内漫射天光",
-    "camera": "side view, medium shot, horizontal framing",
-    "mood": "纯情娇羞",
+    "lighting": "清透金色朝阳从窗帘缝隙洒在杯面与纸页上，背光墙角浮现淡淡灰蓝暗影",
+    "camera": "微低斜侧近景，以热茶蒸汽与叠放书册构建前景层次",
+    "mood": "柔和、宁静、开启一天的安心与温柔",
     "sceneTags": [
       "desk",
       "tea_cup",
@@ -33,28 +33,37 @@
       "blush",
       "daylight"
     ],
-    "promptProse": "Adult Mash steadies the tilted teacup with one hand and wipes spilled droplets between her thighs with the other beneath her slipped sweater. Pale-gold morning light through the blinds falls across the desk and steaming cup, softened by diffuse room daylight.",
+    "promptProse": "She sits calmly at a minimalist wooden dormitory desk bathed in crisp early sunlight, cradling a ceramic teacup while directing her tranquil gaze toward the glowing window. An open lined journal with a clipped fountain pen, a sleek matte desk lamp switched off, and a neat stack of thick hardcover manuals anchor the bright surface. A small round coaster beaded with droplets, stray sticky tab markers, a resting brass bookmark, and a tiny potted succulent soften the orderly corner. On the left soft sheer curtains brighten beside smooth painted metal frames, on the right corkboard notes cluster above a chair, and behind a bed rests in morning shadow. Crisp pale gold sunrise rays contrast gently with delicate blue-gray room shadows as faint wisps of tea steam curl upward, captured from a candid angled viewpoint.",
     "promptTokens": [
-      "off shoulder",
-      "1girl",
-      "solo",
-      "adult Mash",
-      "oversized knit sweater",
-      "bare breasts",
-      "raised thigh",
-      "teacup",
-      "spilled tea",
-      "desk",
-      "morning",
-      "glasses",
-      "adult",
-      "holding teacup",
-      "spilled droplets",
-      "slipped sweater",
-      "blinds light",
-      "morning light"
+      "sitting at desk",
+      "holding warm teacup",
+      "looking at window",
+      "off-camera gaze",
+      "gentle serene smile",
+      "neat dorm room",
+      "minimalist wooden desk",
+      "ceramic teacup",
+      "open lined journal",
+      "fountain pen",
+      "matte desk lamp",
+      "hardcover manuals",
+      "round wooden coaster",
+      "sticky tab markers",
+      "brass bookmark",
+      "tiny potted succulent",
+      "sheer window curtains",
+      "pinned corkboard",
+      "dorm bed background",
+      "early morning light",
+      "pale gold sunbeams",
+      "soft blue-gray shadows",
+      "curling tea steam",
+      "calm refreshing mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic indoor"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "loose_knit_sweater",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -64,6 +73,41 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "One hand steadies the tilted cup while the other wipes the spilled droplets."
+    "animaCaption": "She sits calmly at a wooden dorm desk in early sunlight, cupping a warm ceramic teacup while gazing softly toward the bright window. An open journal with a fountain pen, matte desk lamp, and stacked hardcover manuals sit neatly beside her. A wet coaster, sticky tabs, brass bookmark, and potted succulent soften the tidy desk. Sheer curtains glow on the left, a note-pinned corkboard hangs right, and a bed waits behind in cool morning shadow. Golden dawn rays meet soft blue shadows and curling steam from a candid angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open lined journal beside stacked hardcover manuals on the right side of the desk",
+        "bbox": [
+          0.56,
+          0.64,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "sheer glowing morning window curtains brightening the left side of the room",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "matte desk lamp and tiny potted succulent tucked neatly along the left corner",
+        "bbox": [
+          0.34,
+          0.06,
+          0.72,
+          0.26
+        ]
+      }
+    ]
   }
 }

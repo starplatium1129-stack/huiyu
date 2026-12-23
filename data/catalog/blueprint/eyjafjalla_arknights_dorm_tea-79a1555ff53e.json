@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_dorm_tea",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 549,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:41:25.094970500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "托腮看着蛋糕两眼放光",
-    "camera": "three quarter view, medium shot",
+    "action": "坐在软垫木椅上微微俯身，双手托着脸颊，亮晶晶的眸子满怀期待地盯着面前点缀草莓的奶油蛋糕。",
+    "camera": "Eye-level close-up three-quarter framing across the sunlit café table, shallow bokeh warming the potted succulents and framed geological maps behind her.",
     "category": "泰拉日常",
     "characterId": "eyjafjalla_arknights",
     "coverageTags": [
@@ -16,28 +16,42 @@
     "description": "温馨可爱的宿舍小圆桌前，艾雅法拉双手托腮，看着面前刚出炉的草莓奶油小蛋糕两眼放光，羊角在头顶欢快地晃动——「哇！前辈特意为我带了蛋糕吗？因为听力不太好，平时总让前辈费心大声说话……真的太谢谢前辈了！」",
     "id": "eyjafjalla_arknights_dorm_tea",
     "lighting": "bright cheerful light",
-    "location": "罗德岛·艾雅法拉宿舍",
+    "location": "午后阳光温暖的罗德岛个人宿舍圆桌旁",
     "mood": "天真烂漫",
     "negativeTokens": [],
     "outfitId": "cozy_sheep_fleece_loungewear",
-    "promptProse": "In her Rhodes Island dorm room, Eyjafjalla rests both elbows on a round wooden table and cups her cheeks as she takes in the fresh strawberry shortcake. The sleeves of her cream fleece hoodie gather at her wrists, with rose-colored drawstrings and socks picking up the red of the berries. Two saucers sit on opposite sides of the cake, with the nearer cup at the edge of the frame. Afternoon light comes through the side curtain and catches the steam, leaving enough detail in the background to see the folded plaid blanket at the foot of her bunk.",
+    "promptProse": "Seated comfortably in a cushioned wooden chair inside a sunlit dormitory room, she rests both elbows on the pale round tabletop and cradles her cheeks softly between her palms. Her warm golden-red eyes sparkle eagerly as they lock downward onto a fresh slice of sponge cake crowned with whipped cream and glossy ripe strawberries. A tiny porcelain teapot with drifting floral steam sits beside a delicate teacup, silver fork, and neatly folded paper napkin. Warm afternoon sunlight pours through sheer linen curtains, painting gentle diagonal stripes across her fluffy sheep horns, tabletop ceramic glaze, and potted desk succulents. Framed geological sketches and stacked field journals line the cozy shelf in the soft cream-toned background.",
     "promptTokens": [
-      "sitting",
+      "dormitory room",
+      "afternoon sunlight",
+      "round wooden table",
+      "seated pose",
       "elbows on table",
-      "hands on own cheeks",
-      "looking at food",
-      "smile",
-      "strawberry shortcake",
+      "cupping cheeks",
+      "downward gaze",
+      "delighted expression",
+      "strawberry cream cake",
+      "porcelain plate",
+      "steaming teapot",
       "teacup",
-      "steam",
-      "wooden table",
-      "bedroom",
-      "curtains",
-      "plaid blanket",
-      "window light",
-      "medium shot"
+      "silver fork",
+      "sheep horns",
+      "sheer curtains",
+      "warm sunbeams",
+      "potted succulents",
+      "geological sketches",
+      "field journals",
+      "cozy interior",
+      "cream color palette",
+      "soft bokeh",
+      "eye-level three-quarter",
+      "ceramic sheen",
+      "gentle shadows",
+      "slice of life",
+      "warm ambiance",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dorm",
       "cake",
@@ -47,7 +61,42 @@
     ],
     "timeOfDay": "午后",
     "title": "艾雅法拉 · 宿舍茶点",
-    "animaCaption": "Resting both elbows on the round dorm table, she cups her cheeks and gazes eagerly at the fresh strawberry shortcake. Two steaming teacups sit beside the plate as afternoon window light reaches the folded plaid blanket at the foot of her bed.",
-    "compositionIntent": "single"
+    "animaCaption": "Seated at a bright round table in a cozy dormitory, she rests both elbows on the wood and cups her cheeks gently in her palms. Her eyes shine with delighted focus on a slice of strawberry cream cake resting on a porcelain plate. A steaming teapot, matching teacup, and small silver fork arrange cleanly beside it. Sheer curtains diffuse warm afternoon sunlight across her curved sheep horns, tabletop ceramics, and potted succulents. Eye-level three-quarter framing highlights geological sketches and journals in soft background bokeh.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "strawberry cake",
+        "bbox": [
+          0.64,
+          0.34,
+          0.88,
+          0.62
+        ]
+      },
+      {
+        "caption": "porcelain teapot",
+        "bbox": [
+          0.5,
+          0.12,
+          0.78,
+          0.32
+        ]
+      },
+      {
+        "caption": "potted succulents",
+        "bbox": [
+          0.36,
+          0.76,
+          0.66,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_r18_b6_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1601,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "tatsumaki_r18_b6_03",
-    "title": "战栗的龙卷 · 高叉黑裙被念动风压撕扯的走光事故",
+    "title": "战栗的龙卷 · 黄昏废墟窗框的翠绿念力",
     "category": "更衣事故",
     "characterId": "tatsumaki",
-    "description": "消灭龙级怪人后念力风暴将自己的高叉黑裙两侧彻底扯碎。龙卷双手撑在残破的落地窗框上，裙摆两侧的高叉直接裂到了腋下，整条白嫩纤细的玉腿与完全真空无内裤的私密沟壑毫无遮挡地暴露在外，胸前布料紧贴勒出凸点。她猛然回头，眼角带泪咬牙切齿——「你刚才绝对看到了吧！给我把记忆消除掉啊笨蛋！」",
-    "location": "战斗后废墟落地窗前·黄昏",
-    "action": "撑残破窗框塌腰回眸黑裙撕裂至腋下，无内裤全露雪臀玉腿，羞怒交加念力爆发",
+    "description": "黄昏余晖洒满的破损高楼废墟窗前，她轻扶着裂纹钢制窗框侧望远方渐暗的天际，周身淡翠念力微光与浮尘缓缓升腾。",
+    "location": "黄昏夕阳笼罩的破损高楼废墟落地窗前",
+    "action": "单手轻撑破损高楼的金属窗框边缘，偏头俯望黄昏下弥漫尘雾的城市天际与废墟碎石",
     "timeOfDay": "afternoon",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "intimate horizontal medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "血橙色黄昏夕阳斜穿残破窗框，与淡翠色超能微光形成强烈碰撞",
+    "camera": "微低斜侧角广感抓拍，前景悬浮碎石与玻璃碎片虚化",
+    "mood": "冷傲凌厉、余烬沧桑",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,20 +30,41 @@
       "torn_clothes",
       "open_clothes"
     ],
-    "promptProse": "Tatsumaki braces both palms against the broken window frame and looks back angrily above the smoking city, her black gown split along both sides to the underarms while the front fabric still covers her chest.",
+    "promptProse": "Leaning one small palm sharply against the bent steel sill of a shattered skyscraper window, she tilts her chin slightly aside and stares down coolly across the dusk-lit ruined skyline below. Faint emerald kinetic sparks ripple silently along drifting pebbles and jagged concrete chunks floating just outside the empty frame. Around the cracked interior floor scatter powdered plaster dust, snapped glass shards, and an overturned office desk lamp covered in debris. To the left, fiery orange sunset clouds burn brightly behind scarred distant towers, while shattered interior pillars retreat into deep violet gloom along the right background. Blazing sunset backlight clashes intensely with glowing emerald highlights as dust swirls swiftly in a candid low-angle shot.",
     "promptTokens": [
-      "torn black dress",
-      "bent over",
-      "looking back",
-      "observation deck",
-      "sunset",
-      "hands on window frame",
-      "angry",
-      "smoke",
-      "medium shot"
+      "ruined skyscraper window",
+      "leaning on bent window sill",
+      "off-camera gaze",
+      "looking over dusk skyline",
+      "emerald kinetic sparks",
+      "floating concrete pebbles",
+      "shattered window frame",
+      "cracked concrete floor",
+      "broken glass shards",
+      "plaster dust clouds",
+      "overturned desk lamp",
+      "scarred distant towers",
+      "ruined interior pillars",
+      "fiery orange sunset clouds",
+      "deep violet gloom",
+      "intense sunset backlight",
+      "glowing emerald rim light",
+      "swirling dust motion",
+      "dramatic sci-fi clash",
+      "aloof fierce mood",
+      "epic aftermath atmosphere",
+      "candid low angle",
+      "shallow depth of field",
+      "high contrast cinematic",
+      "gritty ruined textures",
+      "floating debris particles",
+      "powerful quiet tension",
+      "dusk twilight",
+      "abandoned high-rise",
+      "afternoon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -58,6 +79,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "The gown splits at both sides to the underarms while its front still covers her chest."
+    "animaCaption": "She leans one hand firmly against the bent metal sill of a ruined skyscraper window, glancing coolly out over the dusk-lit city skyline below. Emerald energy sparks shimmer faintly around floating pebbles and jagged concrete fragments suspended outside the frame. Cracked plaster dust, shattered glass shards, and an overturned desk lamp litter the broken floor. Fiery sunset clouds blaze behind scarred towers on the left while ruined pillars fade into dark violet shadows on the right. Intense orange backlight clashes vividly with cool green energy glow in a candid low angled shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating concrete pebbles and jagged debris glowing with faint emerald sparks",
+        "bbox": [
+          0.22,
+          0.04,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "shattered glass shards and overturned office lamp amid plaster dust",
+        "bbox": [
+          0.68,
+          0.62,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "scarred distant skyscrapers silhouetted against fiery orange sunset clouds",
+        "bbox": [
+          0.06,
+          0.62,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

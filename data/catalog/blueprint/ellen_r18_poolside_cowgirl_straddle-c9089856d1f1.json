@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ellen_r18_poolside_cowgirl_straddle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1066,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:21:23.951428600+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "独自跨坐池阶，一手撑地、一手腿间自抚",
+    "action": "独自坐在微暖的池边石阶上，一手轻撑池沿，低眸注视水面荡开的涟漪",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "from below, medium shot",
+    "camera": "wide three-quarter angle across the glossy tiled deck, low horizon line reflecting underwater cyan lights and quiet evening steam",
     "category": "深层欢愉",
     "characterId": "ellen_joe",
     "coverageTags": [
@@ -33,22 +33,40 @@
       "masturbation"
     ],
     "outfitId": "shark_swimsuit",
-    "promptProse": "Seen from a low angle at the quiet poolside at night, Ellen sits astride a wide submerged stone step with one palm planted on the wet edge and her shark tail trailing cleanly into the water behind her. Underwater blue lamps cast shifting caustics across her flushed skin.",
+    "promptProse": "Inside a hushed indoor heated pool hall at night, she sits relaxed on the top submerged stone step with one palm braced lightly against the damp tiled rim. Her other hand trails gently across the warm water surface, stirring slow concentric ripples that catch the glowing aqua reflections below. With her gaze lowered softly toward the shimmering pool, soft steam drifts upward around her shoulders and curls toward the dark vaulted ceiling. Deep cobalt lane tiles and diffused recessed wall sconces bathe the empty poolside in an intimate, velvety twilight glow. A quiet stillness fills the vaulted room, broken only by faint water lapping against the smooth concrete edge.",
     "promptTokens": [
-      "straddling",
-      "hand on ground",
-      "poolside",
-      "water",
-      "wet skin",
-      "heavy blush",
-      "parted lips",
-      "caustics",
-      "blue lighting",
-      "night",
-      "from below",
-      "medium shot"
+      "indoor pool",
+      "nighttime",
+      "seated on steps",
+      "poolside rim",
+      "warm water",
+      "water ripples",
+      "submerged lights",
+      "cyan reflections",
+      "caustic light",
+      "rising steam",
+      "glossy tiles",
+      "hand on tile",
+      "trailed fingertips",
+      "downward gaze",
+      "relaxed posture",
+      "vaulted ceiling",
+      "wall sconces",
+      "dark windows",
+      "cobalt water",
+      "intimate mood",
+      "quiet atmosphere",
+      "wide shot",
+      "three-quarter angle",
+      "soft mist",
+      "low light",
+      "ambient glow",
+      "wet stone",
+      "evening solitude",
+      "cinematic lighting",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "straddling",
@@ -59,8 +77,43 @@
       "heavy_blush"
     ],
     "timeOfDay": "夜间",
-    "title": "艾莲·乔 · 泳池台阶的湿身独处",
-    "animaCaption": "Straddling the broad wet stone pool step with her dark crimson-and-black bikini pushed below her bare chest and aside at the hip, she braces one hand on the stone while touching herself between her thighs as her shark tail rests in the blue-lit water behind her.",
-    "compositionIntent": "single"
+    "title": "艾莲·乔 · 泳池台阶的微澜独处",
+    "animaCaption": "She rests seated on the warm stone steps of a quiet indoor swimming pool at night, leaning slightly with one hand pressed to the wet tile border. Her free fingertips skim the glossy surface of the water, watching gentle glowing ripples spread outward. Thin wisps of heated mist curl across the pool and fade into the shadowy glass windows along the far wall. Submerged cyan lights illuminate the rippling surface from beneath, casting dancing caustic patterns over her cheek and the pale poolside stones. The deserted nocturnal setting feels calm, intimate, and deeply atmospheric.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiled pool edge",
+        "bbox": [
+          0.52,
+          0.04,
+          0.92,
+          0.96
+        ]
+      },
+      {
+        "caption": "glowing water surface",
+        "bbox": [
+          0.6,
+          0.12,
+          0.98,
+          0.95
+        ]
+      },
+      {
+        "caption": "wall sconces",
+        "bbox": [
+          0.12,
+          0.72,
+          0.32,
+          0.86
+        ]
+      }
+    ]
   }
 }

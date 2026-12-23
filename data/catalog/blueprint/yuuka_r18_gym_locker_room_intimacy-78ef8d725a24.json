@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "yuuka_r18_gym_locker_room_intimacy",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 924,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐在更衣室长凳上，运动背心与脖套白毛巾，双手递上运动水壶，双颊微红元气含羞直视观众",
+    "action": "坐在长木凳边缘微喘歇息，双手轻握凉爽运动水壶递向桌前空位，脸颊微红目光含笑偏望窗光",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "three-quarter side bench angle with sunset blind stripes, slightly high intimate framing, cowboy shot",
+    "camera": "Warm late-afternoon horizontal framing across wooden equipment room bench",
     "category": "成人",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "yuuka_r18_gym_locker_room_intimacy",
     "kreaStyleHint": "",
     "lighting": "百叶窗透入的黄昏金色暖光与更衣室顶灯",
-    "location": "黄昏体育器材室内跳箱长木凳边缘",
+    "location": "黄昏斜阳照入的体育器材室木凳旁",
     "mood": "青春少女运动后的健康红晕与贴心关怀",
     "negativeTokens": [
       "from behind",
@@ -30,34 +30,39 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gym_tank_variant",
-    "promptProse": "Viewed from a warm, slightly elevated three-quarter side angle beside the wooden locker-room bench, Yuuka rests with a towel around her neck in a snug gym tank top revealing her sweat-kissed collarbone, cleavage, and midriff as striped sunset light falls across her flustered smile.",
+    "promptProse": "Inside a quiet athletic equipment room at dusk, she sits relaxed along the worn surface of a long wooden bench beside stacked vaulting boxes. With both hands curled steadily around a frosted sports water bottle, she leans gently forward with a rosy, warm smile turned softly toward the glowing doorway light. Long slanted rays of amber sunset pour through high slatted ventilation windows, illuminating chalk dust hanging faintly above scuffed hardwood planks. Wicker ball baskets, neatly stacked floor mats, and a metal locker wall fade quietly into muted orange and slate shadows behind her. The tranquil hush after afternoon practice settles evenly over the room, blending honest fatigue with bright, refreshing warmth.",
     "promptTokens": [
-      "eye contact",
-      "dark blue hair",
-      "twintails",
-      "tight gym tank top",
-      "scoop neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare midriff",
-      "navel",
-      "gym shorts",
-      "bare thighs",
-      "sweat sheen",
-      "white towel around neck",
-      "sitting on wooden bench",
-      "flushed cheeks",
-      "teasing smile",
-      "locker room",
-      "sunset light through blinds",
-      "cowboy shot",
-      "from side",
-      "three-quarter view",
-      "slightly high angle",
-      "depth of field"
+      "1girl",
+      "solo",
+      "seated",
+      "wooden bench",
+      "holding water bottle",
+      "leaning forward",
+      "gentle smile",
+      "looking aside",
+      "off-camera gaze",
+      "lightly flushed",
+      "equipment room",
+      "vaulting boxes",
+      "floor mats",
+      "ball basket",
+      "metal lockers",
+      "slatted window",
+      "sunset",
+      "golden hour",
+      "light beams",
+      "chalk dust",
+      "hardwood floor",
+      "warm amber light",
+      "cool shadows",
+      "afternoon",
+      "peaceful break",
+      "horizontal framing",
+      "shallow depth of field",
+      "photo background",
+      "refreshing mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "locker_room",
@@ -72,7 +77,51 @@
       "depth_of_field"
     ],
     "timeOfDay": "黄昏",
-    "title": "早濑优香 · 器材室的运动休憩",
-    "animaCaption": "Viewed from a warm slightly elevated three-quarter angle beside the locker-room bench, her snug gym tank top highlights her collarbone, cleavage, and bare midriff in striped sunset light."
+    "title": "早濑优香 · 器材室的黄昏休憩",
+    "animaCaption": "She rests seated on the edge of a weathered wooden bench inside an athletic equipment room at sunset. Holding a cool sports water bottle with both hands, she smiles softly with lightly flushed cheeks as her gaze drifts toward the golden hallway light. High slatted windows send diagonal beams of amber sun through fine floating dust motes across the scuffed gym floor. Stacked vaulting boxes, woven ball baskets, and dark storage mats fill the shadowed corners behind her bench. Warm orange highlights contrast gently with cool dusk shadows, capturing a peaceful, refreshing pause after training.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "long worn wooden bench across foreground",
+        "bbox": [
+          0.64,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "frosted sports water bottle held in hands",
+        "bbox": [
+          0.48,
+          0.44,
+          0.66,
+          0.56
+        ]
+      },
+      {
+        "caption": "stacked wooden vaulting boxes in shadow",
+        "bbox": [
+          0.22,
+          0.68,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "high slatted window casting golden sunbeams",
+        "bbox": [
+          0.02,
+          0.04,
+          0.34,
+          0.38
+        ]
+      }
+    ]
   }
 }

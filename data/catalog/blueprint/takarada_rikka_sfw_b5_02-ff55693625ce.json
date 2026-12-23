@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1534,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_02",
     "title": "宝多六花 · 电车里的唱片纸袋",
@@ -12,11 +12,11 @@
     "characterId": "takarada_rikka",
     "outfitId": "sfw_refined_daily",
     "description": "周末返程电车里，六花穿浅色牛仔外套和黑色长裤，把装着二手唱片的纸袋竖在膝上。她用手挡住将要滑落的封套，低头确认后靠回座椅，窗外掠过的光斑照亮一个不经意的笑。",
-    "location": "周末返程电车",
-    "action": "扶正纸袋里滑出的唱片封套，安心靠回座位。",
+    "location": "周末返程的靠窗电车座位",
+    "action": "安心靠坐在电车长椅上，双手轻扶膝头纸袋里滑出的唱片封套，带着惬意眼神望向窗外掠过的傍晚街景。",
     "timeOfDay": "afternoon",
     "lighting": "soft passing daylight",
-    "camera": "three quarter view, medium shot",
+    "camera": "natural horizontal framing down the quiet sunlit commuter train car alongside large side windows",
     "mood": "自然日常、细腻表情",
     "sceneTags": [
       "train_interior",
@@ -28,25 +28,37 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "Seated inside a quiet weekend commuter train in her light-wash cropped denim jacket, Rikka balances a brown paper record shop bag upright across her lap. She reaches down quickly with one hand to steady a secondhand vinyl record sleeve sliding out of the top, then settles back against the plush train seat with a relaxed, unguarded smile. Soft bands of passing afternoon daylight sweep across the train window and catch her sleeves and the glossy record jacket.",
+    "promptProse": "She settles comfortably back against the cushioned green bench seat of a quiet weekend commuter train during late afternoon. Both hands carefully tuck a printed vinyl record cover neatly back inside the brown kraft paper bag resting on her lap. Her relaxed contented gaze floats off-camera across the wide windowpane where warm suburban rooftops glide smoothly past. Hanging plastic hand straps, brushed steel vertical poles, and soft sunlit floorboards stretch cleanly down the nearly empty carriage. Golden amber afternoon sun slants heavily through the glass, framing the nostalgic warmth of returning home with a treasured find.",
     "promptTokens": [
-      "sitting",
-      "train interior",
-      "paper bag",
-      "vinyl",
-      "holding",
-      "looking down",
-      "soft smile",
-      "train window",
-      "hand strap",
-      "indoors",
-      "afternoon",
-      "window light",
-      "three quarter view",
-      "medium shot"
+      "quiet commuter train interior",
+      "photo background",
+      "late afternoon golden sun",
+      "seated on train bench",
+      "adjusting vinyl record cover",
+      "brown kraft paper bag",
+      "relaxed contented gaze",
+      "off-camera gaze",
+      "gazing out train window",
+      "plush green train seat",
+      "large glass side window",
+      "blurred passing rooftops",
+      "hanging white hand straps",
+      "brushed steel poles",
+      "sunlit railcar floor",
+      "slanted golden sunbeams",
+      "nostalgic weekend ride",
+      "nearly empty carriage",
+      "warm peaceful mood",
+      "horizontal aisle framing",
+      "shallow depth of field",
+      "tactile paper texture",
+      "natural daylight reflections",
+      "everyday slice of life",
+      "calm unhurried energy",
+      "warm amber color cast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,7 +66,33 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seated by the commuter train window in her cropped denim jacket, Rikka catches a slipping vinyl sleeve above the paper bag on her lap with a relaxed, unguarded smile. Passing afternoon light sweeps across the glass and the glossy record edge.",
-    "compositionIntent": "single"
+    "animaCaption": "She leans relaxed into the plush bench seat beside a large train window during a peaceful weekend ride home. Both hands carefully guide a glossy record cover back into a crisp brown paper shopping bag resting securely on her lap. Her peaceful eyes drift happily off-camera toward golden late-afternoon city buildings passing gently outside. Row upon row of hanging commuter straps, metal poles, and warm sunlit flooring fade down the quiet empty railcar. Slanted honey-colored sunshine warms the carriage interior, capturing effortless slice-of-life nostalgia and quiet satisfaction.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "brown bag with vinyl record",
+        "bbox": [
+          0.56,
+          0.38,
+          0.84,
+          0.62
+        ]
+      },
+      {
+        "caption": "sunlit train window",
+        "bbox": [
+          0.04,
+          0.04,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

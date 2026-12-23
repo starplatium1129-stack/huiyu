@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mikan_r18_living_room_sofa_sensual_embrace",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1927,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mikan_r18_living_room_sofa_sensual_embrace",
     "characterId": "yuuki_mikan",
-    "title": "结城美柑 · 客厅沙发围裙轻解的微喘心跳",
+    "title": "结城美柑 · 客厅沙发黄昏微醺心跳",
     "description": "黄昏只有两人的结城家客厅，做完家务的美柑坐在软沙发边缘。暖黄围裙系带不知何时松散滑落，内里的居家无袖衫领口微斜，露出修长优美的颈线与泛红锁骨。她双手揪着围裙布料，睫毛轻颤迎上靠近的你，神情在害羞与依恋中悄然融化。",
     "category": "成人",
-    "location": "结城家静谧客厅的双人布艺沙发",
-    "action": "坐在沙发扶手旁，围裙滑脱露肩，手揪布料娇羞垂眸",
+    "location": "黄昏暖光斜照的静谧客厅双人布艺沙发",
+    "action": "安静蜷坐在松软的布艺沙发扶手旁，一手轻抱软枕贴在身前，微垂双眸神情柔和羞怯地望向茶几上的夕阳倒影",
     "mood": "青涩情愫",
     "lighting": "窗外斜照的浓郁暖橙色夕阳光芒",
     "timeOfDay": "黄昏",
-    "camera": "cowboy shot, eye level",
+    "camera": "warm intimate living-room framing across amber sunset rays and soft fabric textures",
     "outfitId": "casual_home_apron",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "living_room",
       "sofa",
@@ -31,23 +31,38 @@
       "sunset_glow"
     ],
     "promptTokens": [
-      "living room",
+      "solo",
+      "1girl",
+      "seated",
+      "curled up",
       "fabric sofa",
-      "casual home apron",
-      "yellow apron untied",
-      "apron slipping off shoulder",
-      "sleeveless top",
-      "bare collarbone",
-      "sitting on sofa",
-      "gripping apron cloth",
-      "heavy blush on cheeks",
-      "parted trembling lips",
-      "brown eyes glistening",
-      "cowboy shot",
-      "golden hour twilight"
+      "holding pillow",
+      "looking down",
+      "shy blush",
+      "gentle smile",
+      "relaxed pose",
+      "living room",
+      "sofa armrest",
+      "throw pillow",
+      "wooden coffee table",
+      "glass of tea",
+      "sheer curtains",
+      "wall shelves",
+      "potted plant",
+      "sunset",
+      "golden hour",
+      "diagonal sunbeams",
+      "amber glow",
+      "warm shadows",
+      "cozy home",
+      "quiet mood",
+      "intimate atmosphere",
+      "soft focus background",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Sitting on the quiet living room sofa in the amber dusk, the straps of her yellow kitchen apron slip from her shoulders. Warm sunset light traces her flushing collarbone as she grips the fabric with nervous, tender surrender.",
-    "animaCaption": "She sits on the sofa as her kitchen apron loosens, blushing deeply in the sunset glow.",
+    "promptProse": "Tucked quietly beside the plush armrest of a cozy fabric sofa in a silent suburban living room, she curls her legs comfortably beneath her along the textured cream cushions. Both hands gather softly around a plump mustard throw pillow resting gently against her lap, fingers sinking slightly into its woven seams. Her head dips sideways with a delicate shy blush across her cheeks, watching diagonal beams of orange sunset slide slowly over the low wooden coffee table. A half-empty glass of barley tea, sheer white living-room curtains billowing faintly, and framed wall shelves recede cleanly into warm amber dusk. Soft hazy evening radiance wraps the familiar household room in intimate, unhurried tenderness.",
+    "animaCaption": "She curls quietly next to the plush armrest of a soft fabric sofa inside a peaceful living room at sunset. Hugging a cozy woven throw pillow lightly in her lap, she turns her shy, gently blushing face sideways. Her calm gaze drifts downward toward golden evening rays gleaming across a low wooden coffee table and resting glass. Sheer curtains, potted indoor greenery, and soft warm shelves recede gracefully into mellow dusk shadows. Golden hour sunlight fills the quiet home sanctuary with cozy, heartfelt warmth.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -55,6 +70,41 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@yoneyama_mai",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a plush woven throw pillow held softly against the cream fabric sofa",
+        "bbox": [
+          0.46,
+          0.36,
+          0.72,
+          0.6
+        ]
+      },
+      {
+        "caption": "a low wooden coffee table holding a sunlit glass of iced barley tea",
+        "bbox": [
+          0.66,
+          0.56,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "sheer ivory window curtains glowing richly with orange sunset rays",
+        "bbox": [
+          0.04,
+          0.02,
+          0.64,
+          0.32
+        ]
+      }
+    ]
   }
 }

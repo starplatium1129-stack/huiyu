@@ -1,45 +1,55 @@
 {
   "kind": "blueprint",
   "id": "alexia_midgar_night_market_hotdog_bite",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2541,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "alexia_midgar_night_market_hotdog_bite",
-    "title": "阿蕾克希亚 · 微服夜市的平民小吃",
+    "title": "阿蕾克希亚 · 热闹夜市的平民小吃",
     "category": "平民日常",
     "outfitId": "street_casual_hoodie",
-    "description": "王都繁华下町的夜市摊位长廊，蒸汽弥漫。偷偷溜出王宫的阿蕾克希亚双手捧着刚出炉的平民热狗大口咬下，脸颊鼓鼓，红眸闪烁满足。",
-    "location": "lively cobbled food market alley with steaming open-air stalls and paper lanterns",
-    "action": "双手捧着刚出炉的平民热狗大口咬下，脸颊鼓鼓，红眸闪烁满足",
+    "description": "夜晚灯火通明的石板小吃街热气腾腾，她坐在路边木箱矮凳上双手捧着刚出炉的热狗大口咬下，红眸里闪烁着藏不住的满足感。",
+    "location": "夜晚纸灯笼高挂、热气升腾的石板小吃夜市",
+    "action": "略微前倾坐在热气氤氲的小吃摊木凳上，双手稳稳捧着纸托里的热腾腾小吃轻轻咬下，目光满足地停留在眼前冒着白雾的摊台炉火上。",
     "timeOfDay": "夜晚",
-    "lighting": "摊位蒸汽灯光与金黄暖路灯",
-    "camera": "candid three-quarter side angle across steaming night-market stall bench, blurred lantern foreground, wide medium shot",
-    "mood": "反差娇憨",
-    "promptProse": "Caught from a candid three-quarter side angle past glowing stall lanterns and rising steam at a bustling night market, Alexia sits on a wooden bench in her oversized hoodie taking a hearty bite with puffed cheeks and a tsundere blush.",
+    "lighting": "暖红与琥珀色纸灯笼照亮熙攘小巷，炭火炉灶微光与深蓝夜空形成鲜明冷暖对比",
+    "camera": "略低斜侧近景抓拍，以升腾水汽与悬挂纸灯笼营造纵深层次",
+    "mood": "鲜活烟火气、微服逛夜市的愉悦满足",
+    "promptProse": "She perches on a weathered wooden stall stool beside a bustling cobbled market alley, cradling a freshly grilled hot dog wrapped in waxed paper with both hands while taking a hearty bite and glancing at the glowing grill. Nearby rest a row of hanging warm paper lanterns, a rustic timber counter displaying stacked condiments, and rising clouds of savory steam illuminated by bare bulbs. Small details include a crumpled paper napkin, a small tin coin tray resting near a spice jar, and glistening damp streaks across the cobblestones. To the left, timber stall eaves shelter sizzling copper griddles and wooden signage; to the right, bustling lantern-lit alleyways wind softly into indigo night haze. Fiery amber stall light contrasts deep midnight blue sky shadows as steam swirls upward, in a candid angled low-side shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "oversized casual hoodie",
-      "night market",
-      "food stall",
-      "sitting on bench",
-      "eating hot street snack",
-      "puffed cheeks",
-      "tsundere blush",
-      "rising steam",
-      "warm lantern light",
-      "from side",
-      "three-quarter view",
-      "blurred foreground",
-      "wide medium shot",
-      "bokeh",
-      "depth of field"
+      "sitting on wooden stool",
+      "holding street food",
+      "taking a happy bite",
+      "looking at glowing grill",
+      "off-camera gaze",
+      "cobbled night market",
+      "hanging paper lanterns",
+      "waxed paper wrap",
+      "rustic timber counter",
+      "condiment jars",
+      "rising savory steam",
+      "crumpled napkin",
+      "tin coin tray",
+      "damp cobblestones",
+      "copper griddles",
+      "wooden stall signage",
+      "winding market alley",
+      "indigo night haze",
+      "warm amber glow",
+      "cool midnight sky",
+      "warm cool contrast",
+      "candid angled shot",
+      "low side perspective",
+      "shallow depth of field",
+      "lively joyful mood",
+      "fantasy evening market",
+      "warm bokeh lanterns"
     ],
-    "animaCaption": "Caught from a candid three-quarter side angle past glowing night-market lanterns and stall steam, she munches street food with puffed cheeks and a flustered blush.",
+    "animaCaption": "She sits on a wooden stool beside a lively cobbled market alley, holding a freshly grilled hot dog in waxed paper with both hands while smiling happily at the glowing stall. Hanging warm paper lanterns, a rustic timber counter with condiments, and rising savory steam frame the scene. A crumpled napkin, a tin coin tray, and damp stone streaks add authentic street texture. Sizzling griddles line the left eaves, while lantern-lit alleys wind into indigo night rightward. Warm amber light contrasts cool night shadows as steam rises in a candid angled shot.",
     "characterId": "alexia_midgar",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -57,6 +67,41 @@
       "three_quarter_view",
       "blurred_foreground",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "rustic timber food counter with condiment jars and rising steam",
+        "bbox": [
+          0.46,
+          0.04,
+          0.84,
+          0.3
+        ]
+      },
+      {
+        "caption": "cluster of warm glowing paper lanterns hanging overhead",
+        "bbox": [
+          0.06,
+          0.6,
+          0.32,
+          0.94
+        ]
+      },
+      {
+        "caption": "small tin coin tray resting near the stall corner",
+        "bbox": [
+          0.64,
+          0.68,
+          0.86,
+          0.86
+        ]
+      }
     ]
   }
 }

@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_library",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2444,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "arihara_nanami_library",
     "characterId": "arihara_nanami",
     "outfitId": "yellow_cardigan",
-    "title": "在原七海 · 书架上的一本书",
+    "title": "在原七海 · 书架午后的微光书卷",
     "category": "日常休息",
-    "description": "七海在书架前找到想看的书，抽出来时小心扶住了旁边一排。她看了看封面，决定借回去慢慢读。",
-    "location": "library bookshelf",
-    "action": "她看了看封面，决定借回去慢慢读",
+    "description": "静谧宽敞的午后图书馆书架过道间，她轻倚在厚重橡木书架端头，低头翻阅手中的精装书封面，窗光在地板上拉出斜长光影。",
+    "location": "高窗洒满阳光、木质书架林立的安静现代图书馆",
+    "action": "单肩轻靠橡木书架侧板，双手稳持一本抽出的精装书仔细端详封面与目录",
     "timeOfDay": "afternoon",
-    "lighting": "window light",
-    "camera": "slightly low three-quarter aisle angle looking up tall mahogany bookshelves in golden slanted sunbeams, medium shot",
-    "mood": "安静",
-    "promptProse": "Framed from a slightly low three-quarter perspective down a quiet library aisle, Nanami eases a hardcover volume from a towering mahogany shelf while steadying neighboring spines as golden afternoon rays slant through tall arched windows.",
+    "lighting": "高处落地窗射入柔和金黄午后斜阳，照亮书脊与飘浮微尘",
+    "camera": "斜侧角走廊纵深抓拍，前景书脊与木梯自然虚化",
+    "mood": "沉静悠然、书香淡雅",
+    "promptProse": "Leaning one shoulder comfortably against the end panel of a tall oak bookshelf, she holds an open hardcover book lightly between both hands and examines its illustrated cover with calm absorption. A small rolling wooden book cart parked nearby carries a neat stack of returned volumes, a tiny desk clock, and a yellow paper bookmark strip. Slipping index cards, slightly tilted clothbound spines, and a forgotten clear water bottle sit along the middle shelf edge. To the left, tall library windows stream warm afternoon sunshine across polished linoleum rows, while deep corridors of receding bookshelves disappear into tranquil shadow on the right background. Bright sunlit stripes contrast with muted amber shade as fine dust drifts slowly in a candid angled shot.",
     "promptTokens": [
-      "sunlit library aisle",
-      "towering mahogany bookshelf",
-      "sliding hardcover volume out",
-      "steadying neighboring books",
-      "tall arched windows",
-      "golden afternoon sunbeams",
-      "slanted geometric shadows",
+      "quiet modern library",
+      "photo background",
+      "leaning on oak bookshelf",
+      "off-camera gaze",
+      "examining book cover",
+      "hardcover book",
+      "tall wooden bookshelves",
+      "rows of colorful spines",
+      "rolling book cart",
+      "stacked returned books",
+      "paper bookmark strip",
+      "tiny desk clock",
+      "shelf index dividers",
+      "clear water bottle",
+      "tall sunlit windows",
+      "polished library floor",
+      "receding aisle depth",
+      "warm afternoon sunlight",
+      "striped floor shadows",
       "floating dust motes",
-      "serene expression",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "calm scholarly mood",
+      "serene reading atmosphere",
+      "candid angled framing",
+      "shallow depth of field",
+      "warm wood tones",
+      "clean naturalistic light",
+      "quiet solitude",
+      "soft depth bokeh",
+      "academic sanctuary",
+      "afternoon"
     ],
-    "animaCaption": "Framed from a slightly low three-quarter aisle angle beneath towering mahogany shelves, she eases a hardcover volume out while golden afternoon sunbeams light floating dust motes.",
+    "animaCaption": "She leans against the oak end panel of a tall bookshelf, cradling a hardcover book and studying its cover quietly. A small wooden rolling cart nearby holds neatly stacked volumes, a tiny clock, and a loose paper bookmark. Tilted book spines, index dividers, and a small water bottle add subtle everyday library detail. Tall windows sweep golden afternoon sun across the left aisle while endless shadowed bookshelves recede down the right background. Warm sunlit bands contrast softly with quiet amber shade in a candid angled frame.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -52,6 +69,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall oak bookshelf packed with rows of textured hardcover and paper volumes",
+        "bbox": [
+          0.06,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden rolling book cart holding stacked volumes and a paper bookmark strip",
+        "bbox": [
+          0.54,
+          0.64,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall sunlit library windows casting warm striped shadows across the aisle",
+        "bbox": [
+          0.06,
+          0.66,
+          0.48,
+          0.96
+        ]
+      }
     ]
   }
 }

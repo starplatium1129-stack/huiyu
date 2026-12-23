@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_salon_solitaire_tea",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 12,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "furina_salon_solitaire_tea",
     "title": "芙宁娜 · 独奏沙龙午后茶歇",
@@ -12,10 +12,10 @@
     "characterId": "furina",
     "description": "午后阳光穿过沙龙的落地窗，留声机旁的茶桌上摆着草莓蛋糕。芙宁娜戴着黑色贝雷帽，身穿深蓝开衫侧坐在雕花扶手椅上，一手托茶碟，另一手把骨瓷杯停在唇边。她的视线追着茶桌上方轻轻跃动的一只小水形幻灵，忍不住笑了起来，连刚才想好的开场白也忘掉了。",
     "location": "枫丹私人公寓阳光沙龙",
-    "action": "侧坐扶手椅，一手托茶碟，一手端杯停在唇边，微笑注视茶桌上方的小水形幻灵。",
+    "action": "侧坐在雕花扶手椅中，一手托稳鎏金茶碟，另一手端起骨瓷茶杯停在唇畔，微笑望向茶桌上方浮动的微光水滴。",
     "timeOfDay": "afternoon",
     "lighting": "soft afternoon window light",
-    "camera": "three-quarter side view past blurred foreground tea table treats, medium shot",
+    "camera": "graceful mid-wide framing viewed past the sunlit marble tea table and arched curtains",
     "mood": "温馨惬意",
     "sceneTags": [
       "fontaine_salon",
@@ -38,33 +38,75 @@
       "blurred_foreground",
       "depth_of_field"
     ],
-    "promptProse": "Framed from a graceful three-quarter side angle past softly blurred tea table treats in the foreground, she sits sideways in the carved armchair smiling at a small water spirit bobbing above the strawberry cake while holding her teacup and saucer in afternoon window light.",
+    "promptProse": "She sits gracefully sideways in a plush velvet armchair inside a sunlit salon, knees tucked neatly beneath her resting posture. One delicate hand steadies a gilded porcelain saucer while the other lifts a matching teacup near her smiling lips. Her gaze tilts affectionately toward small translucent water droplets hovering playfully above the marble table instead of the camera. Tall arched windows draped in pale sheer curtains flood the ornate paneling with radiant afternoon light, gleaming off blue porcelain, tiered pastry trays, and cut crystal. Airy cyan reflections and warm champagne gold build an elegant, whimsical afternoon sanctuary.",
     "promptTokens": [
-      "teacup",
-      "saucer",
-      "cake",
-      "water spirit",
+      "ornate salon",
       "armchair",
-      "gramophone",
-      "afternoon",
-      "medium shot",
-      "sitting sideways",
-      "holding teacup",
-      "holding saucer",
-      "looking at creature",
-      "smile",
-      "window light",
-      "three-quarter view",
-      "from side",
-      "blurred foreground",
-      "depth of field"
+      "seated sideways",
+      "teacup",
+      "gilded saucer",
+      "smiling lips",
+      "floating water droplets",
+      "off-camera gaze",
+      "marble table",
+      "arched windows",
+      "sheer curtains",
+      "tiered cake stand",
+      "blue porcelain",
+      "crystal glass",
+      "carved paneling",
+      "afternoon light",
+      "champagne gold",
+      "cyan reflections",
+      "airy mood",
+      "whimsical elegance",
+      "soft bokeh",
+      "european interior",
+      "radiant daylight",
+      "refined tea",
+      "gentle warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual_director",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from an angled salon-side perspective past softly blurred cake and teaware, she watches the bobbing water spirit with cup at her lips and saucer supported."
+    "animaCaption": "She sits sideways on a plush carved armchair in a sunlit European salon, holding a gilded saucer and teacup. Lifting the rim near her smiling lips, she gazes fondly at shimmering water droplets floating above the marble table. Tall arched windows with sheer curtains illuminate ornate pale paneling, blue porcelain, and a tiered cake stand. Sunlight scatters delicate cyan glints and warm gold highlights across crystal glassware and floral molding. Bright airy tones convey refined whimsy and quiet joy.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "tea table",
+        "bbox": [
+          0.56,
+          0.44,
+          0.86,
+          0.82
+        ]
+      },
+      {
+        "caption": "water droplets",
+        "bbox": [
+          0.34,
+          0.54,
+          0.52,
+          0.72
+        ]
+      },
+      {
+        "caption": "arched window",
+        "bbox": [
+          0.1,
+          0.08,
+          0.72,
+          0.3
+        ]
+      }
+    ]
   }
 }

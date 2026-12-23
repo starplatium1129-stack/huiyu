@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_winter_letters",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2948,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "rosa_arknights_winter_letters",
     "characterId": "rosa_arknights",
@@ -13,10 +13,10 @@
     "category": "泰拉日常",
     "description": "信已经写完，早露又检查了一遍收件人的名字。她将纸张对折放进信封，留出明天去寄信的时间。",
     "location": "窗边书桌",
-    "action": "给信封写收件人",
+    "action": "坐在木质书桌前握着蘸水笔在信封表面工整书写收件人，目光低垂望向暖灯照亮的信纸",
     "timeOfDay": "傍晚",
     "lighting": "落日照亮纸张",
-    "camera": "俯角中景，信笺与笔清晰",
+    "camera": "calm side-profile framing beside the frosted windowpane, warm desk lamp balancing cold blue twilight snow",
     "mood": "认真",
     "sceneTags": [
       "sitting",
@@ -26,27 +26,79 @@
       "sunset light",
       "medium shot"
     ],
-    "promptProse": "At a mahogany desk inside a brightly lit winter parlor, Rosa finishes sealing a thick, cream-colored envelope with a traditional red wax stamp. A roaring fireplace crackles nearby, casting dancing, warm orange light across the writing desk, stacks of winter holiday letters, a vintage fountain pen, and the soft, festive coziness of the parlor scene.",
-    "animaCaption": "Seated at the mahogany parlor desk, she presses a red wax seal neatly onto a thick cream envelope beside her fountain pen and stacked winter letters. Dancing orange firelight from the nearby hearth bathes the cozy room in warmth.",
+    "promptProse": "Pale blue dusk hangs outside a tall timber-framed window dusted along the corners with crisp crystalline frost. Seated upright at a heavy carved writing desk, she angles her shoulders slightly toward the warm amber pool cast by a shaded brass desk lamp. Holding a slender dark fountain pen steadily, she guides its nib across the cream cotton paper of an unsealed envelope, her eyes softly lowered to her neat cursive lines. A glass inkwell, a brass wax seal stamp, and a neat stack of tied parchment letters occupy the polished wood surface to her left. Snowflakes drift silently against dark evergreens beyond the glass while indoor candlelight glows softly across the back wall.",
+    "animaCaption": "She sits gracefully beside a frosted window at twilight, leaning gently over a dark carved wooden desk. A slender fountain pen moves slowly in her fingers as she addresses a crisp cream envelope under warm lamplight. Her eyes stay fixed on the ink lines with serene concentration. A cut-glass inkwell, a brass wax seal, and bundled letters lie neatly arranged across the blotter pad beside her elbow. Cool winter twilight pours through the frosted glass pane, contrasting delicately against the golden amber glow pooling around her workspace.",
     "promptTokens": [
-      "sitting",
-      "mahogany writing desk",
-      "wax seal",
-      "envelope",
-      "winter holiday letters",
-      "vintage fountain pen",
-      "roaring fireplace glow",
-      "festive parlor coziness",
-      "warm dancing firelight",
-      "medium shot"
+      "frosted window",
+      "winter twilight",
+      "carved wooden desk",
+      "seated gracefully",
+      "fountain pen",
+      "cream envelope",
+      "wax seal stamp",
+      "glass inkwell",
+      "bundled letters",
+      "brass desk lamp",
+      "warm amber glow",
+      "cold blue dusk",
+      "falling snow outside",
+      "evergreen silhouettes",
+      "downward gaze",
+      "serene expression",
+      "side profile",
+      "rich wood grain",
+      "leather desk blotter",
+      "tactile paper",
+      "atmospheric lighting",
+      "quiet solitude",
+      "fantasy winter study",
+      "refined anime art",
+      "crisp ink details",
+      "balanced contrast",
+      "shallow depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream envelope",
+        "bbox": [
+          0.6,
+          0.42,
+          0.8,
+          0.66
+        ]
+      },
+      {
+        "caption": "brass desk lamp",
+        "bbox": [
+          0.14,
+          0.7,
+          0.56,
+          0.92
+        ]
+      },
+      {
+        "caption": "frosted window",
+        "bbox": [
+          0.08,
+          0.04,
+          0.74,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,48 +1,55 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_intimate_hair_down_mirror",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2007,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "characterId": "togakushi_touko",
     "outfitId": "quiet_silk_robe",
     "id": "togakushi_touko_intimate_hair_down_mirror",
-    "title": "户隐憧子 · 梳妆镜前解开发髻",
+    "title": "户隐憧子 · 梳妆镜前的晚间轻梳",
     "category": "私密温存",
     "description": "深夜卧室内，憧子独自坐在梳妆镜前，纤手轻轻取下最后一根发簪。如丝缎般的浓密长发如瀑般披散在微敞的雪白丝绸睡袍上，衬得肌肤如雪。她侧倚梳妆台，修长指尖穿过柔顺的发丝，眼波含情地注视着镜中倒映的自己，唇角微扬，流露出毫无保留的妩媚与温柔。",
-    "recommendedSize": "832x1216",
-    "location": "private bedroom vanity mirror",
-    "action": "她侧倚梳妆台，修长指尖穿过柔顺的发丝，眼波含情地注视着镜中倒映的自己，唇角微扬",
+    "recommendedSize": "1536x960",
+    "location": "夜晚柔光映照的私密卧室木质梳妆台",
+    "action": "侧倚坐在梳妆圆凳上，纤细指尖穿过柔顺发丝，安静注视镜中微暖的灯光与倒影",
     "timeOfDay": "night",
     "lighting": "soft bedroom lamp casting warm golden glow",
-    "camera": "medium_shot",
+    "camera": "intimate over-shoulder mirror framing capturing the warm vanity bulbs, wooden frame, and quiet bedroom depth",
     "mood": "温存与柔媚",
-    "promptProse": "Sitting alone before her bedroom vanity mirror at night, Togakushi Touko pulls out her hairpin, letting her luxuriant black hair tumble across her bare collarbone and silk robe. She gently combs fingers through her hair, gazing into the mirror with alluring gentle grace and soft affection.",
+    "promptProse": "Soft amber glow from a pair of frosted bedside lamps warms a quiet wooden bedroom vanity late at night. Seated lightly sideways on a cushioned round stool before the oval mirror, she lifts one graceful hand to comb slender fingers smoothly through long silky hair falling loose across her shoulder. Her calm affectionate gaze rests softly on her own reflection nestled inside the beveled glass frame, keeping her eyes entirely within the scene. Ceramic jars, a small glass perfume bottle, and a carved wooden brush rest neatly across the dark polished vanity top. Warm beveled glass highlights and soft walnut grain preserve the quiet elegance of a private evening.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "hair down",
-      "robe",
-      "silk robe",
-      "white robe",
-      "bare shoulders",
-      "collarbone",
-      "mirror",
-      "reflection",
-      "taking off hairpin",
-      "hands in hair",
-      "bedroom",
-      "night",
-      "warm lighting",
-      "intimate",
-      "alluring",
-      "medium shot"
+      "photo background",
+      "wooden bedroom vanity",
+      "oval beveled mirror",
+      "seated on cushioned stool",
+      "combing fingers through hair",
+      "warm frosted bedside lamp",
+      "soft mirror reflection",
+      "glass perfume bottle",
+      "wooden hairbrush prop",
+      "ceramic trinket dishes",
+      "polished dark wood top",
+      "tender inward gaze",
+      "nighttime intimate glow",
+      "shallow depth of field",
+      "realistic home bedroom",
+      "amber rim lighting",
+      "gentle curved posture",
+      "quiet evening ritual",
+      "muted walnut and gold",
+      "soft shadowed room",
+      "over-shoulder mirror framing",
+      "delicate hand motion",
+      "peaceful solo night",
+      "warm glass highlights",
+      "restful domestic calm",
+      "serene nocturnal elegance"
     ],
     "negativeTokens": [],
-    "animaCaption": "Togakushi Touko taking off her hairpin before the vanity mirror, letting her dark hair fall over her silk robe as she gazes into the reflection.",
+    "animaCaption": "She sits sideways at a wooden bedroom vanity mirror lit softly by warm bedside lamps at night. One hand combs smoothly through her loose flowing hair as she leans faintly toward the beveled oval glass. Her serene gaze watches her own quiet reflection in the mirror rather than looking outward. Small ceramic trinket dishes, a glass bottle, and a wooden hairbrush line the polished surface below. Soft golden shadows and intimate bedroom warmth frame the tender nocturnal moment.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -54,6 +61,41 @@
       "yellow_eyes"
     ],
     "identityProseOverride": "Adult Togakushi Touko from Sabbat of the Witch. Long dark hair worn loose and amber-yellow eyes.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "oval vanity mirror",
+        "bbox": [
+          0.08,
+          0.18,
+          0.68,
+          0.62
+        ]
+      },
+      {
+        "caption": "wooden vanity desk",
+        "bbox": [
+          0.62,
+          0.1,
+          0.94,
+          0.9
+        ]
+      },
+      {
+        "caption": "glass perfume bottle",
+        "bbox": [
+          0.48,
+          0.68,
+          0.68,
+          0.82
+        ]
+      }
+    ]
   }
 }

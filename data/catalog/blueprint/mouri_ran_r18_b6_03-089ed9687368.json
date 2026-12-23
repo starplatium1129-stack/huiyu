@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_r18_b6_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1615,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mouri_ran_r18_b6_03",
-    "title": "毛利兰 · 伊豆海滩更衣室红色比基尼系带松脱事故",
+    "title": "毛利兰 · 伊豆海滨木屋的午后休憩",
     "category": "更衣事故",
     "characterId": "mouri_ran",
-    "description": "准备去海滩游泳换衣服时，大红色分体比基尼的脖颈挂脖细绳意外解开。小兰左掌撑在木质更衣台上，右手按住胸前滑落的泳衣布料，健美修长的小麦色身躯在阳光下闪闪发亮，胸口布料滑落，两团极富弹性的雪峰直接溢出掌心，下身系带微型泳裤卡在紧实翘臀间。她慌忙回头满脸通红——「新一！不许看！……快闭上眼睛帮我系好啦！」",
-    "location": "伊豆海滨更衣木屋·午后",
-    "action": "左掌撑住更衣台、右手按住滑落的泳衣前片，俯身回头求助，脸颊通红。",
+    "description": "午后的海风穿过木质百叶窗，她在更衣木屋的木凳上侧坐歇息，耳边是远处海浪拍岸的轻响，桌面放着温热的柠檬水与贝壳发夹。",
+    "location": "伊豆海滨木屋休憩角",
+    "action": "侧坐在靠窗的矮木长凳上，左掌轻按温热的原木台面，右手扶着桌面上的玻璃水杯，微微侧头望向百叶窗缝隙外的海平面。",
     "timeOfDay": "afternoon",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "intimate horizontal medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "午后斜阳透过木百叶在墙面与地板切出温暖条纹光影，与室内柔和阴凉形成明暗对比。",
+    "camera": "微低角度斜侧构图，透过半敞的木门框捕捉人物与窗外海光。",
+    "mood": "慵懒、潮湿海风、宁静私密、夏日午后",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,24 +30,41 @@
       "strap_slip",
       "open_clothes"
     ],
-    "promptProse": "Ran braces her left palm on the changing bench and holds the loose bikini front with her right, looking back to her off-frame companion. The undone neck tie hangs in afternoon light.",
+    "promptProse": "She sits sideways on a cedar bench in a coastal cabin, one palm pressed against the vanity ledge the other steadying a beaded glass of lemon water, her gaze turned toward bright ocean light filtering through angled louver slats. Across the scarred tabletop sit a mist bottle, a woven seagrass basket holding rolled linen cloths, and a tray dotted with pebbles. Clutter gathers below, including a canvas beach tote sagging beside a wall hook, a pair of seashell hairpins, and a folded paper map tucked beneath a comb. On the left stands a timber cabinet framed by slatted shutters, while on the right a foggy wall mirror reflects drifting afternoon glare, and through the open doorway behind her lies a strip of boardwalk and horizon. Warm striped sunlight slashes across cool shadowed planks as fine sea dust floats in the draft, from a candid angle.",
     "promptTokens": [
-      "tanned skin",
-      "red bikini",
-      "untied bikini",
-      "breast slip",
-      "covering breasts",
-      "bent over",
-      "looking back",
-      "changing room",
-      "sunlight",
-      "hand on bench",
-      "blush",
-      "loose neck tie",
-      "medium shot"
+      "coastal wooden cabin",
+      "sitting on cedar bench",
+      "leaning palm on table",
+      "off-camera gaze",
+      "looking out louver window",
+      "glass of lemon water",
+      "condensation droplets",
+      "weathered timber ledge",
+      "seagrass basket",
+      "mist bottle",
+      "ceramic pebble tray",
+      "seashell hairpins",
+      "canvas beach tote",
+      "wooden comb",
+      "folded paper map",
+      "foggy wall mirror",
+      "timber cabinet",
+      "sunlit boardwalk background",
+      "striped afternoon sunlight",
+      "warm cool contrast",
+      "floating dust motes",
+      "sea breeze draft",
+      "candid low angle",
+      "three-quarter perspective",
+      "doorway framing",
+      "summer afternoon",
+      "intimate quiet mood",
+      "photo background",
+      "cinematic natural lighting",
+      "rich wood grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -60,6 +77,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Her left palm braces on the bench while her right holds the loose bikini front as she looks back for help."
+    "animaCaption": "She sits sideways on a low cedar bench inside a coastal wooden cabin, one palm on the ledge and the other holding a cool glass of lemon water gazing through slatted shutters. The weathered tabletop displays a mist bottle, a seagrass basket, and a pebble tray. Nearby clutter includes a sagging canvas tote, seashell hairpins, and a folded map under a wooden comb. A timber cabinet anchors the left, a misty mirror sits on the right, and the open doorway reveals a sunlit boardwalk behind her. Striped afternoon sunlight cuts through cool shadows with drifting dust in a candid angled view.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden vanity ledge with lemon water glass",
+        "bbox": [
+          0.48,
+          0.56,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "slatted louver shutters letting in sunlight",
+        "bbox": [
+          0.1,
+          0.04,
+          0.58,
+          0.3
+        ]
+      },
+      {
+        "caption": "foggy mirror on wooden wall",
+        "bbox": [
+          0.14,
+          0.66,
+          0.52,
+          0.95
+        ]
+      }
+    ]
   }
 }

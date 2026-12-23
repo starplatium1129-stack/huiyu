@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3335,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kanroji_mitsuri_lingerie_whisper",
     "characterId": "kanroji_mitsuri",
-    "title": "甘露寺蜜璃 · 抱着特大号樱饼的幸福脸红",
+    "title": "甘露寺蜜璃 · 榻榻米暖室的樱饼幸福时光",
     "category": "私密内衣",
-    "action": "盘腿坐在榻榻米上，双手捧着第十个特大号樱饼大口咀嚼，粉绿渐变麻花辫晃动，两颊通红眼眸如蜜",
-    "location": "恋之宅邸榻榻米居室心形毛绒坐垫上",
+    "action": "盘腿安稳坐在毛绒坐垫上，双手捧起饱满的樱饼小口品尝，双眼闪亮地低头望着点心。",
+    "location": "纸灯柔和、榻榻米香气微暖的日式居室",
     "timeOfDay": "睡前",
-    "lighting": "和风暖纸灯笼投射下如同春日暖樱般的粉白柔光，映照在蜜桃粉纯棉超弹睡衣与丰腴健美的身段上",
-    "camera": "medium shot, eye level",
-    "mood": "元气甜美、幸福心动、吃饱喝足后的纯真脸红",
+    "lighting": "低矮木框地灯散发暖蜜色光晕，把榻榻米与樱饼叶片染得柔和通透",
+    "camera": "矮桌侧斜前方低机位取景，借前景热茶杯与叠放的坐垫营造安心居家感",
+    "mood": "甜美、明朗、纯粹治愈的睡前小确幸",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "鬼杀队恋之宅邸充满香气的夜晚。恋柱甘露寺蜜璃洗完澡，换上一套特别定制的蜜桃粉纯棉超弹舒适睡衣。她开心地盘腿坐在软垫上，双手捧着比脸还大的自制特大号樱饼大口吃着，粉绿渐变的三股粗麻花辫随着咀嚼欢快地一甩一甩。看到伊黑小芭内（或你）提着新点心盒走进来，她立刻把塞得鼓鼓的腮帮子咽下去，整张小脸瞬间烧成大番茄，幸福地合起双手——「呀啊啊——！好开心！今天竟然还有蜂蜜红豆大福吗？！……那个，蜜璃今天已经吃了九个樱饼了……会不会被讨厌太能吃呀？但是……真的好喜欢、好幸福哦！」",
+    "description": "睡前温馨的日式榻榻米居室里，她盘腿坐在柔软毛绒坐垫上，双手珍重地捧着一只粉嫩的特大号樱饼，双颊满是纯真幸福的红晕。",
     "outfitId": "pink_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,22 +37,39 @@
       "love_hashira"
     ],
     "promptTokens": [
-      "sitting",
+      "seated",
       "cross-legged",
-      "cushion",
-      "eating",
-      "mochi",
-      "puffed cheeks",
-      "happy",
-      "heavy blush",
-      "tatami",
-      "paper lantern",
-      "warm lighting",
-      "medium shot"
+      "floor cushion",
+      "tatami room",
+      "looking down",
+      "off-camera gaze",
+      "cherry-blossom sweet",
+      "ceramic plate",
+      "clay teapot",
+      "small teacups",
+      "low wood table",
+      "sweet wrappers",
+      "shoji doors",
+      "alcove scroll",
+      "stacked bedding",
+      "warm floor lamp",
+      "honey glow",
+      "rising steam",
+      "soft shadows",
+      "cozy evening",
+      "blissful smile",
+      "cheerful mood",
+      "japanese interior",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic warmth",
+      "healing"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside her fragrant estate room at night lit by warm paper lanterns, Mitsuri sits cross-legged on a plush heart cushion happily munching a giant sakura mochi wrapped in a cherry leaf, cheeks puffed and glowing with joyful embarrassment.",
-    "animaCaption": "Sitting cross-legged on a heart-shaped tatami cushion in her peach-pink cherry-blossom cotton lounge set, she holds an oversized sakura mochi in both hands with puffed cheeks and a delighted crimson blush under warm lantern glow.",
+    "promptProse": "Seated comfortably cross-legged atop a plush heart-shaped floor cushion on woven tatami mats, she gazes blissfully downward away from the camera at an oversized pink cherry-blossom sweet cradled carefully in both hands. Resting immediately ahead on the low wooden table sit a ceramic plate stacked with neatly wrapped sweets, a round clay teapot, and two small matching teacups. Crinkled sweet wrappers, faint powdered sugar specks, and a stray wooden toothpick lend cozy authentic warmth. Sliding shoji paper doors glow faintly along the left wall, folded floral bedding stacks softly on the right, and a hanging decorative scroll fades gently across the dim alcove background. Warm honey-colored floor lamp light softens deep interior shadows as delicate steam rises lazily from the teapot inside a low diagonal candid frame.",
+    "animaCaption": "Seated cross-legged on a plush floor cushion over woven tatami, she gazes happily downward at a large cherry-blossom sweet held tenderly in both hands. A ceramic plate of wrapped sweets, a round clay teapot, and two tiny teacups occupy the low wood table. Crinkled wrappers, sugar specks, and a small toothpick add cozy detail. Shoji paper doors glow left, stacked bedding rests right, and a hanging scroll softens the alcove behind. Honey-warm lamp light blends into quiet evening shadows as steam rises through a low diagonal candid shot.",
     "nsfwTokens": [
       "pink loungewear",
       "pink camisole",
@@ -62,6 +79,41 @@
       "bare thighs"
     ],
     "nsfwProse": "She wears a soft pastel peach-pink combed-cotton lounge set with delicate cherry-blossom embroidery along its generous sweetheart neckline and comfortable sleep shorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing wooden shoji paper doors along the left wall",
+        "bbox": [
+          0.04,
+          0.02,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "a low wooden table with a clay teapot and sweet plate",
+        "bbox": [
+          0.58,
+          0.5,
+          0.92,
+          0.86
+        ]
+      },
+      {
+        "caption": "a quiet wall alcove with a hanging decorative scroll",
+        "bbox": [
+          0.08,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_shower_towel_mirror_steam",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19073,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_sorasaki_hina_shower_towel_mirror_steam",
     "characterId": "sorasaki_hina",
     "outfitId": "shower_towel",
     "title": "空崎日奈 · 氤氲镜前的浴后吹发",
     "description": "刚洗完热水澡的洗漱间里还浮着薄薄一层温润水雾，镜面边缘凝着细小水珠。日奈裹着紫滚边纯白华夫格浴巾赤足站在台盆前，一手抬起将湿润的银白长发拢向肩侧准备吹干，察觉镜中映出的身影后耳尖泛起浅红，轻声问你毛巾是不是拿过来了。",
-    "location": "薄雾未散的暖光洗漱间台盆镜前",
-    "action": "赤足立于雾气镜前抬手轻拢湿发，透过镜面微羞回望",
+    "location": "薄雾未散、暖灯微亮的洗漱间台盆镜前",
+    "action": "微倚在瓷质洗手台边缘轻拢微湿发梢，透过氤氲水雾凝望镜中自己，面颊微红神情柔缓",
     "timeOfDay": "夜晚浴后",
     "lighting": "镜柜暖白柔光穿透轻薄水雾，映出润泽肩颈与发梢水光",
-    "camera": "over-the-shoulder three-quarter mirror angle through bathroom steam, medium close-up, depth of field",
+    "camera": "Intimate fogged-mirror perspective framing her soft reflection through swirling warm steam and amber sconce glow.",
     "mood": "温润、微羞、松弛安心的日常亲近",
     "category": "浴后微光",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bathroom_mirror",
       "steam",
@@ -37,23 +37,35 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "steamy bathroom mirror",
-      "soft condensation",
-      "standing by vanity sink",
-      "gathering damp hair over shoulder",
-      "flushed cheeks",
-      "bare shoulders",
-      "warm vanity light",
-      "medium close-up",
-      "indoors",
-      "over-the-shoulder",
-      "three-quarter view",
-      "looking back",
-      "mirror reflection",
-      "depth of field"
+      "1girl",
+      "solo",
+      "leaning",
+      "washbasin",
+      "fogged mirror",
+      "steam",
+      "touching hair",
+      "damp hair",
+      "reflection",
+      "looking down",
+      "soft blush",
+      "hairdryer",
+      "chrome faucet",
+      "ceramic tile",
+      "wall sconce",
+      "amber glow",
+      "toothbrush cup",
+      "bathroom",
+      "indoor",
+      "night",
+      "intimate atmosphere",
+      "warm haze",
+      "dreamy lighting",
+      "shallow focus",
+      "quiet mood",
+      "photo background"
     ],
-    "promptProse": "Framed from an angled over-the-shoulder perspective before the misted bathroom vanity mirror, Hina gathers her damp silver hair over one bare shoulder and meets the viewer’s gaze through the steamy reflection with a faint blush above her purple-piped white towel wrap.",
-    "animaCaption": "Framed from an angled over-the-shoulder bathroom perspective catching her flushed reflection in the misted mirror, she sweeps damp silver hair over one bare shoulder.",
+    "promptProse": "She leans softly against the cool stone edge of a porcelain washbasin inside a quiet bathroom still veiled in drifting post-bath steam. One hand gently lifts damp strands of hair away from her cheek while her other rests lightly beside a quiet cordless hairdryer on the counter. Through a cleared crescent across the condensation-misted mirror, her faint flushed reflection returns a calm, unguarded gaze downward toward the sink. Warm amber wall sconces diffuse delicately through pearly vapor, tracing glowing edges across glossy cream ceramic tiles and silver fixtures. The tranquil night corner radiates soft domestic stillness and comforting post-shower warmth.",
+    "animaCaption": "Inside a cozy steam-filled washroom illuminated by amber sconces, she leans comfortably against the edge of a pale stone vanity counter. One hand brushes damp locks of hair behind her ear while she glances shyly at her blurred reflection peeking through fogged mirror glass. Soft warm condensation glows pearly against ceramic wall tiles and polished chrome faucet handles. A compact hairdryer and ceramic toothbrush cup sit quietly along the damp ledge beside her elbow. Intimate peaceful atmosphere, dreamy hazy lighting, warm golden tones, soft shallow focus.",
     "negativeTokens": [],
     "nsfwTokens": [
       "bath towel wrap",
@@ -63,6 +75,41 @@
     "nsfwProse": "Warm bath steam softens her damp bare shoulders and collarbones above the securely knotted white waffle-weave towel.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "condensation-misted vanity mirror showing her faint reflection",
+        "bbox": [
+          0.06,
+          0.2,
+          0.6,
+          0.78
+        ]
+      },
+      {
+        "caption": "pale stone washbasin counter with chrome faucet fixture",
+        "bbox": [
+          0.64,
+          0.06,
+          0.98,
+          0.94
+        ]
+      },
+      {
+        "caption": "compact hairdryer resting beside a ceramic cup",
+        "bbox": [
+          0.6,
+          0.68,
+          0.8,
+          0.9
+        ]
+      }
     ]
   }
 }

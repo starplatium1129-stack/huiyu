@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_bread_bag",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3047,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-06T14:56:43.090Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "ptilopsis_arknights_bread_bag",
     "characterId": "ptilopsis_arknights",
     "outfitId": "bakery_tweed",
-    "title": "白面鸮 · 面包店采购",
+    "title": "白面鸮 · 清晨街角面包店的纸袋小憩",
     "category": "泰拉日常",
-    "description": "她对照清单确认了面包数量，提起纸袋离开柜台，还记得多带一份给同事。",
-    "location": "面包店",
-    "action": "提着装面包的纸袋",
+    "description": "清晨阳光刚照亮街角面包店，她坐在店外木制长凳上，双手稳稳扶着鼓鼓的牛皮纸面包袋，低头嗅着刚出炉的麦香。",
+    "location": "麦香四溢、晨光通透的街角欧式面包店外",
+    "action": "安静坐在面包店窗外木凳上，双手抱住装满面包的牛皮纸袋，微倾首看着微微露出的面包边角。",
     "timeOfDay": "清晨",
-    "lighting": "店窗暖光",
-    "camera": "中景，面包和纸袋清晰",
-    "mood": "轻松",
+    "lighting": "低角度清晨日光斜打在玻璃橱窗与牛皮纸袋上，室内陈列柜散发暖黄灯光",
+    "camera": "橱窗外侧斜前方取景，借前景盆栽绿叶与反光玻璃带出清爽的晨间街角",
+    "mood": "温暖、朴实、带着刚出炉麦香的清晨满足",
     "sceneTags": [
       "standing",
       "holding paper bag",
@@ -26,26 +26,80 @@
       "morning light",
       "medium shot"
     ],
-    "promptProse": "Standing beside a sunlit glass bakery counter, Ptilopsis holds a brown paper bag filled with fresh artisan baguettes while verifying an itemized receipt. Golden morning light floods through plate-glass windows across pristine pastry displays and polished tile flooring.",
-    "animaCaption": "Holding the warm bag of bread securely in one arm, she reviews the receipt with disciplined precision before stepping into the street.",
+    "promptProse": "Seated neatly on a small wooden bench tucked beneath the striped awning outside a corner bakery, she lowers her quiet off-camera gaze toward a crisp kraft paper bag brimming with warm bread loaves resting carefully in both hands. Beside her sit a small ceramic espresso cup placed on a saucer, a folded parchment receipt, and a tiny wooden napkin clip. Stray sesame crumbs, faint condensation dots on the window ledge, and two fallen green leaves add everyday street realism. Glowing glass display windows stacked with golden croissants line the left wall, sunlit cobblestone pavement runs across the right, and low shopfronts recede faintly into clear morning mist in the background. Bright golden dawn sun contrasts cool awning shadows as soft steam rises lightly from the open bag top in a diagonal candid shot.",
+    "animaCaption": "Seated neatly on a wooden bench outside a corner bakery, she looks down softly at a crisp kraft paper bag overflowing with fresh bread loaves. A small espresso cup, folded receipt, and tiny wooden clip rest beside her. Sesame crumbs, window condensation, and stray leaves add authentic street charm. Glowing pastry windows span the left, sunlit cobblestones stretch right, and quiet shopfronts fade into soft morning mist behind. Golden dawn light meets cool awning shade as warmth rises from the bag in a diagonal candid frame.",
     "promptTokens": [
-      "standing at bakery counter",
-      "holding kraft paper bag",
-      "fresh baguettes",
-      "checking paper receipt",
-      "glass bakery showcase",
-      "pastry display",
-      "morning sunlight",
-      "bright clean interior",
-      "medium shot"
+      "seated",
+      "wooden bench",
+      "corner bakery",
+      "photo background",
+      "looking down",
+      "off-camera gaze",
+      "kraft paper bag",
+      "fresh bread loaves",
+      "espresso cup",
+      "paper receipt",
+      "wooden clip",
+      "sesame crumbs",
+      "display window",
+      "golden croissants",
+      "striped awning",
+      "cobblestones",
+      "shopfronts",
+      "morning mist",
+      "dawn sunlight",
+      "cool shade",
+      "rising warmth",
+      "cozy morning",
+      "calm mood",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic daylight",
+      "fresh"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing bakery window filled with golden croissants",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "a crisp kraft paper bag holding fresh bread loaves",
+        "bbox": [
+          0.46,
+          0.36,
+          0.78,
+          0.6
+        ]
+      },
+      {
+        "caption": "sunlit cobblestones receding past quiet street fronts",
+        "bbox": [
+          0.22,
+          0.7,
+          0.9,
+          0.98
+        ]
+      }
+    ]
   }
 }

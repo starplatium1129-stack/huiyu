@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "elaina_r18_inn_room",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 383,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "elaina_r18_inn_room",
-    "title": "伊雷娜 · 灰之魔女的旅夜",
+    "title": "伊雷娜 · 旅夜灯火下的静谧翻阅",
     "category": "成人",
     "characterId": "elaina",
     "description": "异国小旅馆的单人木床上，脱下魔女帽与外套的伊蕾娜仅着轻薄内衬，优雅地倚靠在床头翻阅画册。她微微掀起眼帘，嘴角噙着一抹狡黠自恋的弧度——「特意在深夜敲响这位成年魔女的房门……你该不会，正对着我这副毫无防备的模样动歪脑筋吧？」",
-    "location": "魔法旅店房间",
-    "action": "穿着轻薄衬衣倚坐床头翻阅旅行画册，帽子和外袍放在旅行箱上",
+    "location": "暖灯摇曳的魔法旅店客房",
+    "action": "斜倚在松软的木架床头靠枕间，膝上摊开一本厚重旅行画册，一手轻捻书页边缘，目光安静停留在插画与窗外星夜之间。",
     "timeOfDay": "夜晚",
     "lighting": "warm magic lantern and window moonlight",
-    "camera": "intimate medium shot, upper body focus",
+    "camera": "relaxed three-quarter bedroom framing viewed past the carved wooden nightstand and candle",
     "mood": "俏皮自恋与娇羞反差",
     "sceneTags": [
       "witch_inn",
@@ -25,27 +25,36 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She rests against the wooden headboard with an illustrated travel journal open on her knees, one hand supporting its pages and the other tracing a route. Her robe and witch hat lie on the travel trunk. Lantern warmth meets cool moonlight across the page.",
+    "promptProse": "She reclines comfortably against plush woven pillows on a tall carved wooden bed inside a cozy fantasy inn room. Both legs tuck quietly beneath folded linen sheets while her fingers pause along the curled edge of an open illustrated travel journal. Her gaze rests softly downward across the watercolor pages, bathed in the flickering amber pool of a brass bedside lantern. Beside the bed, a leather travel trunk, folded map scroll, and arched mullioned window frame a quiet indigo village sky sprinkled with stars. Warm candlelight, dark oak grain, and soft shadow folds craft a restful, intimate nocturnal mood.",
     "promptTokens": [
-      "open shirt",
-      "topless",
-      "sitting",
-      "on bed",
-      "knee up",
-      "journal",
-      "inn",
-      "night",
-      "lamplight",
-      "ivory shirt",
-      "gray cuffs",
-      "headboard",
-      "open journal",
-      "tracing map",
-      "moonlight",
-      "lantern"
+      "fantasy inn",
+      "wooden bed",
+      "reclining pose",
+      "plush pillows",
+      "travel journal",
+      "open book",
+      "turned page",
+      "lowered gaze",
+      "bedside lantern",
+      "amber candlelight",
+      "leather trunk",
+      "mullioned window",
+      "starry sky",
+      "indigo night",
+      "carved oak",
+      "textured plaster",
+      "soft shadows",
+      "intimate mood",
+      "folded sheets",
+      "quiet evening",
+      "cozy interior",
+      "three-quarter view",
+      "warm highlights",
+      "resting posture",
+      "serene night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -54,6 +63,41 @@
     "adultArtistHint": "@anmi",
     "outfitId": "ivory_travel_shirt",
     "sampleRating": "R15",
-    "animaCaption": "One hand supports the travel journal while the other traces a route."
+    "animaCaption": "She reclines against soft pillows on a carved wooden inn bed with an open travel journal resting before her. Her fingers linger lightly on a turned page while her calm gaze stays lowered onto the illustrations. Flickering amber light from a bedside lantern illuminates the textured wall plaster and oak bedpost. A leather trunk, rolled parchment, and arched window overlooking a starry village sky sit calmly behind her. Warm candlelit tones and deep wood shadows create an intimate night atmosphere.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "travel journal",
+        "bbox": [
+          0.58,
+          0.42,
+          0.78,
+          0.66
+        ]
+      },
+      {
+        "caption": "bedside lantern",
+        "bbox": [
+          0.3,
+          0.12,
+          0.58,
+          0.26
+        ]
+      },
+      {
+        "caption": "leather trunk",
+        "bbox": [
+          0.58,
+          0.74,
+          0.88,
+          0.94
+        ]
+      }
+    ]
   }
 }

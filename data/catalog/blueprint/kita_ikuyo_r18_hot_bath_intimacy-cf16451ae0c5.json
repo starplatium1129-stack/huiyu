@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_r18_hot_bath_intimacy",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1839,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kita_ikuyo_r18_hot_bath_intimacy",
     "characterId": "kita_ikuyo",
-    "title": "喜多郁代 · 温泉私汤的湿润娇吟",
+    "title": "喜多郁代 · 露天桧木温泉的夜雾轻憩",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
@@ -16,33 +16,41 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "合宿旅馆热气腾腾的露天桧木私汤里，湿漉漉的红发黏在白皙细腻的双肩与锁骨上。喜多完全赤裸地仰靠在木桶边缘，修长双腿在澄澈的温水中微启，水珠顺着挺拔的胸尖与平坦小腹滑落，失神的琥珀金瞳在月光下泛着迷醉春意——「水温……好舒服……身体都要融化了……」",
-    "action": "赤裸仰靠在温泉木桶内，双腿在温水中微启，满身水珠微红娇喘",
-    "location": "日式旅馆露天桧木温泉私汤",
+    "action": "肩部以下浸在温暖的桧木温泉池水中，仰靠着圆润木桶边缘闭目轻憩，面颊泛起微红热意，指尖轻划漂浮的水面花瓣",
+    "location": "日式旅馆被竹林与石灯笼环绕的露天桧木温泉池",
     "timeOfDay": "夜晚",
     "mood": "湿润迷醉",
     "lighting": "竹林石灯笼暖光与银白月光穿透温泉水汽",
-    "camera": "steamy slightly high three-quarter full-body cedar-tub angle looking down through moonlight vapor over wet bare skin",
+    "camera": "low tranquil water-level angle skimming across misty cedar bath ripples toward glowing stone lanterns in the garden",
     "promptTokens": [
-      "adult",
-      "nude",
-      "hot spring",
-      "wooden tub",
-      "onsen",
-      "wet hair",
-      "wet body",
-      "water droplets",
-      "spread legs",
-      "steam",
-      "moonlight",
-      "blush",
-      "full body",
-      "reclining",
-      "head on rim",
-      "half-closed eyes",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "1girl",
+      "solo",
+      "resting head back",
+      "soaking in bath",
+      "head tilted",
+      "relaxed expression",
+      "eyes half-closed",
+      "soft blush",
+      "gentle smile",
+      "outdoor hot spring",
+      "cypress tub",
+      "wooden rim",
+      "rising steam",
+      "water ripples",
+      "floating petals",
+      "cedar ladle",
+      "mossy rocks",
+      "bamboo forest",
+      "stone lantern",
+      "night garden",
+      "warm amber glow",
+      "silvery mist",
+      "water reflections",
+      "intimate calm",
+      "serene mood",
+      "low angle",
+      "soft focus background",
+      "atmospheric lighting"
     ],
     "sceneTags": [
       "onsen",
@@ -60,16 +68,51 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Viewed from a steamy slightly high three-quarter full-body perspective above the moonlit wooden hot spring tub, completely nude adult Kita reclines against the cedar rim with half-closed eyes, water beads shimmering across her flushed wet skin and parted thighs.",
+    "promptProse": "She rests deeply relaxed inside an outdoor cypress hot spring bath at night, leaning her head back comfortably against the smooth wooden rim. Rising steam curls delicately around her shoulders and chin as faint rosy warmth tints her cheeks from the mineral water. With eyes half-closed and a peaceful, dreamy smile, she tilts her face toward the quiet bamboo canopy overhead while her hand ripples the warm surface. Thick cedar planking, mossy garden boulders, a wooden water ladle, and pale drifting petals frame the steaming bath edges. Amber glow from stone garden lanterns pierces the silvery mist, creating soft luminous reflections across the calm ripples.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Viewed from a steamy slightly high three-quarter full-body angle above the moonlit cedar hot spring, nude adult Kita reclines with head resting on the wooden rim, glistening water droplets tracing her flushed bare skin and parted legs through warm rising steam.",
+    "animaCaption": "Soaking quietly inside an outdoor wooden hot spring bath at night, she rests her head back against the smooth cypress edge. Soft white steam rises around her face as she keeps her eyes relaxed and smiles gently toward the night sky. One hand lightly grazes the steaming water surface, sending faint ripples toward drifting blossoms. Mossy garden stones, bamboo stalks, and a small cedar ladle surround the warm bath basin. Warm amber light from a stone lantern filters softly through the thick evening mist.",
     "nsfwTokens": [
       "nipples",
       "pussy"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.8,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "cypress wooden hot spring rim and steaming water",
+        "bbox": [
+          0.44,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "glowing stone garden lantern among bamboo",
+        "bbox": [
+          0.08,
+          0.74,
+          0.44,
+          0.92
+        ]
+      },
+      {
+        "caption": "mossy boulders and wooden bath ladle",
+        "bbox": [
+          0.56,
+          0.04,
+          0.88,
+          0.28
+        ]
+      }
     ]
   }
 }

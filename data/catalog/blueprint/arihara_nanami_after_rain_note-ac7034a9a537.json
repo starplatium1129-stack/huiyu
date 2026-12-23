@@ -1,39 +1,56 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_rain_note",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2506,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "arihara_nanami_after_rain_note",
     "characterId": "arihara_nanami",
     "outfitId": "home_apron",
-    "title": "在原七海 · 雨夜的留言",
+    "title": "在原七海 · 雨夜餐桌的温柔留言",
     "category": "恋爱后日谈",
-    "description": "外面的雨还没停，七海在纸条上写好第二天的安排，顺手加了一句“别忘了带伞”。她把纸条放在你常坐的位置，等你回来一起喝茶。",
-    "location": "home table",
-    "action": "她把纸条放在你常坐的位置，等你回来一起喝茶",
+    "description": "雨夜的客厅安静温馨，她俯身坐在餐桌旁，指尖将写好的浅色便签纸轻轻压在温热茶杯下，目光落在窗玻璃上滑落的雨痕。",
+    "location": "雨夜灯光柔和的居家木质餐桌旁",
+    "action": "坐在木质餐桌一侧微微前倾，指尖轻抚写好留言的便签纸边缘，偏头静静望向映着夜色与雨滴的阳台窗户。",
     "timeOfDay": "night",
-    "lighting": "table lamp",
-    "camera": "intimate slightly high three-quarter dining-table angle with handwritten note, teacup, and rain-streaked glass beyond, medium shot",
-    "mood": "惦念",
-    "promptProse": "Framed from a quiet slightly elevated three-quarter perspective across the wooden dining table at night, Nanami places a handwritten note beside a steaming porcelain teacup as rain streaks the dark windowpane and warm table-lamp light fills the cozy room.",
+    "lighting": "低垂暖黄餐桌吊灯柔和照亮桌面与茶具，窗外蓝黑色雨夜形成静谧对比",
+    "camera": "斜俯近景抓拍，以桌角热茶与玻璃雨滴作前后呼应",
+    "mood": "静谧安心、雨夜守候的细微温柔",
+    "promptProse": "She sits slightly leaned forward at a warm wooden dining table, smoothing the corner of a handwritten pale yellow note beneath a ceramic teacup while gazing toward rain streaks running down the dark window. Nearby rest a matching second empty mug waiting opposite her, a small glass teapot filled with amber brew, and a capped gel pen angled neatly beside the memo pad. Small details include a folded paper coaster, a tiny dish of wrapped mint candies, and a small house key placed near a wooden napkin holder. To the left, tall windowpanes glisten with drifting rain droplets; to the right, two cushioned dining chairs frame a dimly lit kitchen counter receding into the cozy background. Soft golden pendant lamplight casts gentle pools against cool indigo night reflections outside as rain slides softly down the glass, in a candid angled high-side view.",
     "promptTokens": [
-      "quiet home dining table",
-      "setting down handwritten note",
-      "steaming porcelain teacup",
-      "rain-streaked windowpane behind",
-      "warm table lamp glow",
-      "cozy rainy night atmosphere",
-      "gentle caring expression",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "sitting at dining table",
+      "leaning slightly forward",
+      "touching handwritten note",
+      "looking out rainy window",
+      "off-camera gaze",
+      "wooden dining table",
+      "ceramic teacup",
+      "empty second mug",
+      "glass teapot",
+      "amber tea",
+      "gel pen",
+      "memo pad",
+      "paper coaster",
+      "house key",
+      "napkin holder",
+      "rain streaks on glass",
+      "dark night window",
+      "cushioned dining chairs",
+      "dim kitchen counter",
+      "warm pendant light",
+      "cool indigo reflections",
+      "warm cool contrast",
+      "quiet rainy night",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "gentle cozy mood",
+      "photo background"
     ],
-    "animaCaption": "Framed from a quiet slightly elevated three-quarter angle over the lamplit dining table, she leaves a handwritten note beside a steaming teacup while rain streaks the dark windowpane behind her.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She sits leaned slightly forward at a wooden dining table, smoothing a handwritten yellow note beneath a teacup while gazing toward rain streaks on the window. A second empty mug, a glass teapot of amber tea, and a gel pen on a memo pad rest across the wood. A paper coaster, wrapped candies, and a house key sit beside a napkin holder. Rain-streaked glass shines on the left, while dining chairs and a dim kitchen counter fade rightward. Warm pendant lamplight contrasts cool blue night rain in a candid angled frame.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -50,6 +67,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass teapot and two ceramic mugs resting on the wooden table",
+        "bbox": [
+          0.56,
+          0.56,
+          0.82,
+          0.84
+        ]
+      },
+      {
+        "caption": "rain-streaked dark glass window along the left wall",
+        "bbox": [
+          0.1,
+          0.03,
+          0.66,
+          0.25
+        ]
+      },
+      {
+        "caption": "wooden napkin holder and small house key near the table corner",
+        "bbox": [
+          0.64,
+          0.16,
+          0.84,
+          0.32
+        ]
+      }
     ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sparkle_hsr_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3301,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "sparkle_hsr_swimsuit_allure",
     "characterId": "sparkle_hsr",
     "title": "花火 · 泳池浮岛上的剧目开场",
     "category": "夏日海滩",
-    "action": "盘腿坐在巨大的粉红火烈鸟充气浮筏上，一手提着半掩面容的狐狸面具，一手摇晃着漂浮气泡饮品，俏皮地吐了吐舌头，红黑双眸满是恶作剧的光芒",
-    "location": "浮空娱乐星舰顶层的全息透明幻影水上乐园",
+    "action": "盘腿坐在巨大粉红充气浮筏上摇晃着发光气泡饮品，一手轻提狐狸面具俏皮地侧望霓虹水波",
+    "location": "浮空星舰顶层的幻影水上乐园",
     "timeOfDay": "夜晚",
     "lighting": "霓虹粉紫与水面全息光影斑斓交错",
-    "camera": "动感近景斜角微仰视，火烈鸟与水花增添荒诞趣味",
+    "camera": "playful elevated three-quarter framing across the neon-lit rooftop pool, iridescent reflections rippling across holographic glass",
     "mood": "戏谑混沌、狡黠狂欢、充满戏剧张力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "星舰水上乐园霓虹泛滥的深夜。花火身着假面愚者绯红戏偶层叠比基尼，盘坐在巨大的火烈鸟浮筏中央。她歪戴着狐狸面具，吐舌眨眼摇晃着发光饮料，红黑异色的眼眸闪烁着难以捉摸的捉弄笑意，仿佛随时会将眼前的平静掀成狂欢的浪潮。",
     "outfitId": "masked_fool_ruffle_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,27 +37,73 @@
       "floating"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "crimson ruffled bikini",
-      "thigh garters",
-      "barefoot",
-      "cross-legged",
-      "inflatable flamingo",
-      "fox mask",
-      "holding drink",
-      "wink",
-      "tongue out",
-      "swimming pool",
-      "night",
-      "colorful lighting",
-      "medium shot",
-      "low angle"
+      "rooftop neon pool",
+      "sci-fi pleasure ship",
+      "nighttime festival",
+      "pink inflatable float",
+      "seated cross legged",
+      "decorative fox mask",
+      "fizzy glowing drink",
+      "off-camera gaze",
+      "mischievous playful grin",
+      "magenta cyan reflections",
+      "holographic glass dome",
+      "rippling pool water",
+      "floating lanterns",
+      "skyline bokeh",
+      "elevated three-quarter angle",
+      "glossy vinyl highlights",
+      "vibrant night palette",
+      "theatrical atmosphere",
+      "water droplets",
+      "soft neon bloom",
+      "whimsical mood",
+      "crisp reflections",
+      "dynamic balance",
+      "anime illustration",
+      "refined linework",
+      "rich contrast",
+      "energetic lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Sparkle sitting cross-legged playfully atop an oversized pink inflatable flamingo in a luminescent rooftop pool. She wears an eccentric theatrical crimson and black ruffled bikini decorated with miniature golden bells and cheeky garters. Peeking from behind her stylized kitsune mask, she winks and playfully sticks out her tongue amidst neon reflections dancing across the pool water.",
-    "animaCaption": "Perched cross-legged on a pink flamingo float in her ruffled crimson bikini and garters, she peeks past her fox mask with a cheeky wink and tongue out. Pink-violet pool lights ripple across the night water.",
+    "promptProse": "Electric magenta and cyan reflections ripple softly across a grand panoramic infinity pool crowning a hovering pleasure ship at night. Seated cross-legged atop a wide glossy pink inflatable flamingo float drifting calmly near the center, she lifts a brightly garnished sparkling mocktail in one hand while her other fingers tilt a decorative white-and-crimson fox mask near her temple. Her mischievous glance drifts sideways across glowing floating lanterns and shimmering water trails rather than straight at the lens, punctuated by a teasing grin. Holographic arches and translucent glass walls frame the sparkling night skyline sprawling out far below. Crisp colored rim light pops vividly along water droplets and glossy vinyl curves, turning the pool deck into a theatrical midnight stage.",
+    "animaCaption": "She sits cross-legged atop a large glossy pink flamingo float drifting across a glowing neon pool at night. One hand lightly lifts a painted fox mask slightly beside her ear while her other swirls a luminous fizzy glass drink. Her bright eyes slant playfully off to the side with a cheeky, theatrical smile gleaming in the colorful glare. Shimmering cyan ripples, hovering paper lanterns, and translucent holographic arches frame the extravagant rooftop deck behind her. Deep midnight sky glitters faintly through glass domes, bathing the whimsical aquatic stage in vibrant festival energy.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "pink inflatable float",
+        "bbox": [
+          0.44,
+          0.16,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "fox mask",
+        "bbox": [
+          0.24,
+          0.36,
+          0.4,
+          0.5
+        ]
+      },
+      {
+        "caption": "glowing drink glass",
+        "bbox": [
+          0.34,
+          0.62,
+          0.52,
+          0.74
+        ]
+      }
+    ]
   }
 }

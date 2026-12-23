@@ -1,40 +1,56 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_dorm_window",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 516,
   "createdAt": null,
-  "updatedAt": "2026-11-08T16:14:52.666436200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "赤足蜷坐于宽厚窗台抱膝，侧首凝望窗外荒原晚霞",
-    "camera": "medium shot, eye level, 中景平视，窗台木框、抱膝少女与窗外地平线同框",
+    "action": "蜷坐在宽厚的金属窗台上双臂环抱膝盖，下巴轻抵臂弯，侧首凝望窗外火烧云晚霞。",
+    "camera": "斜侧低角度中近景，突出窗外广袤天际与室内冷暖对比",
     "category": "泰拉日常",
     "characterId": "surtr_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "罗德岛生活区单人宿舍内，史尔特尔赤足蜷坐在宽厚的木制窗台上，双臂环抱着膝盖，静静注视着窗外地平线上翻滚的晚霞与苍茫荒原。晚风吹拂着额前酒红色的发丝，夕阳将她的剪影拉得很长。",
+    "description": "黄昏时分的舰内个人宿舍宽厚窗台上，她蜷坐抱膝，静静侧首凝望窗外被晚霞染红的苍茫荒原。",
     "id": "surtr_arknights_dorm_window",
-    "lighting": "窗外漫天铺洒的赤金色夕阳余晖与室内阴影",
-    "location": "罗德岛生活区个人宿舍窗台",
-    "mood": "沉思静谧",
+    "lighting": "灼热的橘红色夕照透过厚玻璃铺满半间宿舍，背光处沉入深邃紫蓝阴影",
+    "location": "工业风舰内生活区个人宿舍宽窗台",
+    "mood": "寂寥、炽热、黄昏独处时的冷淡温柔",
     "negativeTokens": [],
     "outfitId": "lava_silk_loungewear",
-    "promptProse": "Perched barefoot on a wide wooden windowsill inside her quarters, Surtr sits hugging her knees comfortably. She gazes out the large window at vast desolate plains stretching toward a fiery amber sunset, warm golden dusk washing over her quiet profile.",
+    "promptProse": "She curls up on a wide recessed dormitory windowsill with her arms wrapped tightly around her knees, resting her chin lightly as her pensive gaze follows the glowing horizon off-camera. A small matte-black insulated flask, an empty ceramic spoon saucer, and a folded paper napkin sit along the cool painted sill beside her. A half-melted ice cream cup lid, a dark notebook, a tangle of earphone wires, and a tiny desk figurine add quiet everyday clutter to the nearby ledge. On the left thick glass panels frame jagged desert mesas beneath towering amber clouds, on the right a minimalist metal wall rack holds potted ivy, and in the background a tidy bunk disappears into cool twilight shadow. Blazing sunset orange contrasts starkly with slate-violet indoor shadows as high-altitude dust clouds drift slowly across the glass, captured from a candid angled view.",
     "promptTokens": [
-      "on windowsill",
-      "sitting",
-      "barefoot",
+      "curled up sitting",
       "hugging knees",
-      "window",
+      "sitting on windowsill",
       "looking out window",
-      "wasteland",
-      "sunset",
-      "dusk",
-      "medium shot",
-      "eye level"
+      "off-camera gaze",
+      "pensive calm expression",
+      "sci-fi dorm room",
+      "wide recessed windowsill",
+      "matte-black flask",
+      "ceramic saucer",
+      "folded paper napkin",
+      "dark notebook",
+      "tangled earphones",
+      "small desk figurine",
+      "thick glass window",
+      "desert mesa landscape",
+      "blazing sunset clouds",
+      "metal wall rack",
+      "potted ivy",
+      "dorm bunk shadow",
+      "amber dusk lighting",
+      "cool violet contrast",
+      "drifting cloud haze",
+      "quiet solitary mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic sci-fi indoor"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "on_windowsill",
       "sitting",
@@ -50,6 +66,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "史尔特尔 · 宿舍窗畔的晚霞抱膝",
-    "animaCaption": "Sitting barefoot on the windowsill with knees hugged close, she gazes across the distant plains in the amber dusk."
+    "animaCaption": "She curls on a wide recessed windowsill hugging her knees, gazing pensively out at the blazing dusk horizon. A matte-black insulated flask, a small ceramic saucer, and a folded napkin sit along the painted sill. An empty dessert lid, dark notebook, tangled earphones, and tiny figurine clutter the ledge nearby. Thick windows reveal desert mesas on the left, a metal wall rack with ivy occupies the right, and a dim bunk fades into background shadow. Fiery sunset orange contrasts with cool violet shadows from a candid angled perspective.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide thick glass window framing blazing amber sunset clouds and desert mesas",
+        "bbox": [
+          0.06,
+          0.03,
+          0.64,
+          0.36
+        ]
+      },
+      {
+        "caption": "matte-black insulated flask and ceramic saucer resting on the painted windowsill",
+        "bbox": [
+          0.66,
+          0.08,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "metal wall rack holding a small potted ivy plant on the right",
+        "bbox": [
+          0.24,
+          0.72,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

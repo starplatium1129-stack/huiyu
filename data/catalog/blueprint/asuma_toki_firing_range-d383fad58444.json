@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_firing_range",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 868,
   "createdAt": null,
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "外骨骼装甲举枪瞄准",
+    "action": "单膝稳跪在防滑战术垫上，双手稳托精密训练步枪瞄准远方电子靶标，神情冷静专注",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "upper body, from below",
+    "camera": "low tactical side framing, crisp cool fluorescent lane lighting",
     "category": "特工训练",
     "characterId": "asuma_toki",
     "coverageTags": [
@@ -20,26 +20,42 @@
     "id": "asuma_toki_firing_range",
     "kreaStyleHint": "",
     "lighting": "训练场冷光",
-    "location": "千年C&C射击训练场",
+    "location": "高科技室内射击训练场",
     "mood": "专注凌厉",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_white_combat_suit",
-    "promptProse": "In Abi-Eshuh armor, she shoulders the rifle with one hand at the grip and the other supporting the fore-end, aiming down the range. The muzzle flash warms her glove against the cold training lights.",
+    "promptProse": "Kneeling cleanly on one knee atop a dark textured firing mat inside a sleek indoor tactical shooting range, she maintains disciplined, rock-steady posture. Both hands cradle the matte-polymer grip and forend of a precision training rifle leveled cleanly down the lane toward distant glowing electronic targets. Her calm, focused gaze narrows sideways along the optical sight, free of tension or hesitation. Cool overhead LED light bars reflect crisply along brushed steel lane dividers, soundproofing baffle ceilings, and neatly arranged brass shell casings resting beside the mat edge. Sterile slate blues and sharp white highlights emphasize cool technical precision and silent concentration.",
     "promptTokens": [
-      "firing range",
-      "exoskeleton",
-      "assault rifle",
-      "goggles",
-      "upper body",
-      "from below",
-      "holding gun",
-      "aiming",
-      "muzzle flash",
-      "cool lighting"
+      "indoor firing range",
+      "tactical lane dividers",
+      "dark firing mat",
+      "one knee kneeling",
+      "precision training rifle",
+      "optical sight",
+      "focused sideways gaze",
+      "calm composure",
+      "glowing electronic target",
+      "overhead led bars",
+      "brushed steel panels",
+      "acoustic ceiling baffles",
+      "brass shell casings",
+      "sterile slate blue",
+      "sharp white highlights",
+      "modern tactical bay",
+      "clean geometry",
+      "disciplined posture",
+      "low side framing",
+      "technical precision",
+      "silent concentration",
+      "cool lighting",
+      "crisp reflections",
+      "deep perspective",
+      "matte polymer",
+      "sharp focus"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",
@@ -49,7 +65,42 @@
       "training"
     ],
     "timeOfDay": "白天",
-    "title": "飞鸟马时 · 外骨骼射击训练",
-    "animaCaption": "One hand grips the rifle; the other supports its fore-end."
+    "title": "飞鸟马时 · 精密靶场的战术校准",
+    "animaCaption": "She kneels steadily on one knee on a dark firing mat inside a modern indoor tactical shooting range. Holding a matte precision training rifle leveled down the lane, she sights carefully sideways along the optic with calm, unwavering composure. Bright overhead LED strip lights gleam over brushed steel dividers, acoustic baffle panels, and a few spent brass casings on the floor. Distant illuminated target frames recede cleanly into the crisp cool depth of the shooting bay. The low tactical side framing showcases discipline, sharp geometry, and focused accuracy.",
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "matte precision training rifle aimed down firing lane",
+        "bbox": [
+          0.34,
+          0.34,
+          0.52,
+          0.8
+        ]
+      },
+      {
+        "caption": "brushed steel lane divider and distant illuminated target",
+        "bbox": [
+          0.1,
+          0.56,
+          0.68,
+          0.98
+        ]
+      },
+      {
+        "caption": "overhead LED light bars reflecting across range ceiling",
+        "bbox": [
+          0,
+          0.04,
+          0.22,
+          0.96
+        ]
+      }
+    ]
   }
 }

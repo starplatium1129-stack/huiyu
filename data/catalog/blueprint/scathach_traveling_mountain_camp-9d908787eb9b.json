@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "scathach_traveling_mountain_camp",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 243,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "scathach_traveling_mountain_camp",
     "title": "斯卡哈 · 山道旅装的篝火休憩",
     "category": "旅路日常",
     "characterId": "scathach_fate",
     "description": "褪去紧身衣的斯卡哈换上白衬衫与棕色束腰旅装，长旅外套披在肩上，宽檐帽的阴影里赤瞳平静地眺望山谷。她以女王般端正的坐姿坐在篝火边的圆木上，用树枝拨弄火堆，动作却出奇地一丝不苟——「火候、风向、柴薪的间距……嗯，这些和武艺一样，都有讲究。」",
-    "location": "山道观景营地篝火边",
-    "action": "端坐篝火旁圆木，一手持树枝拨柴，另一手放膝上，行囊置于身旁",
+    "location": "黄昏山道观景营地的温暖篝火旁，远山轮廓浸入晚霞",
+    "action": "端坐在篝火旁的粗糙圆木上，一手持细长树枝轻轻拨动余烬，另一手自然搭在膝侧静赏暮色山岚",
     "timeOfDay": "黄昏",
     "lighting": "橙金篝火光与青蓝暮色的冷暖交映",
-    "camera": "medium shot, sitting on log by campfire, mountain dusk vista, calm warmth",
+    "camera": "wide twilight outdoor shot looking past the glowing campfire embers toward sweeping misty mountain ridges，宽画幅",
     "mood": "沉稳治愈、旅人风骨",
     "sceneTags": [
       "mountain_overlook",
@@ -30,29 +30,40 @@
       "dusk_firelight",
       "medium_shot"
     ],
-    "promptProse": "Framed horizontally in an atmospheric three-quarter medium shot beside a crackling mountain-overlook campfire at dusk, Scathach sits with regal poise on a fallen log with her travel coat draped over her shoulders, using a twig in one hand to carefully tend the embers while her other hand rests on her knee. Warm orange firelight glows against the cool indigo mountain valley.",
+    "promptProse": "Along a quiet mountain ridge campsite at dusk, purple and burnt-orange clouds settle slowly behind cascading pine valleys and drifting evening mist. Seated composedly on a thick weathered log beside a crackling stone-ringed campfire, she extends a slender wooden twig gently to nudge glowing embers. Her free hand rests effortlessly nearby while a canvas travel pack leans quietly against the rough bark just beside her. Dancing firelight paints warm amber contours across her serene profile, metallic kettle, and surrounding granite stones as twilight deepens. The sweeping wide composition balances rugged wilderness grandeur with dignified calm beside a solitary evening blaze.",
     "promptTokens": [
-      "mountain overlook camp",
-      "wooden log seat",
-      "crackling campfire",
-      "travel pack nearby",
-      "sitting on log",
-      "upright regal posture",
-      "holding twig",
-      "stoking campfire",
-      "hand resting on knee",
-      "coat draped on shoulders",
-      "calm contemplative gaze",
-      "dusk",
-      "warm orange firelight",
-      "cool blue twilight valley",
-      "warm cool contrast",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "mountain campsite",
+      "stone-ringed campfire",
+      "glowing embers",
+      "rising sparks",
+      "weathered log seat",
+      "wooden stirring stick",
+      "metal camping kettle",
+      "canvas travel pack",
+      "pine valley",
+      "misty mountain ridges",
+      "dusk twilight sky",
+      "burnt orange clouds",
+      "deep purple horizon",
+      "seated composed pose",
+      "calm profile",
+      "off-camera gaze",
+      "warm firelight glow",
+      "cool ambient dusk",
+      "dramatic color contrast",
+      "granite stones",
+      "alpine wilderness",
+      "serene solitude",
+      "crackling flames",
+      "wide landscape framing",
+      "deep atmospheric perspective",
+      "tactile bark",
+      "detailed scenery",
+      "painterly lighting",
+      "1girl"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -62,6 +73,41 @@
       "daily",
       "story"
     ],
-    "animaCaption": "In an atmospheric horizontal medium shot by a mountain campfire at dusk, she sits poised on a log stoking embers with a twig while warm orange firelight contrasts against the cool blue twilight valley."
+    "animaCaption": "She sits calmly on a weathered log beside a glowing stone-ringed campfire perched on a mountain overlook at dusk. Holding a thin wooden branch casually, she stirs the bright crackling embers while her eyes drift peacefully toward the dusky horizon. A rugged metal kettle and resting travel pack sit nearby as amber sparks rise gently into cool indigo air. Layered pine ridges fade gradually into misty purple valleys under fading burnt-orange sunset bands. The wide atmospheric shot captures quiet solitude, crisp alpine twilight, and comforting campfire warmth.",
+    "mossCharacterBox": [
+      0.18,
+      0.2,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "campfire",
+        "bbox": [
+          0.6,
+          0.52,
+          0.92,
+          0.84
+        ]
+      },
+      {
+        "caption": "camping kettle",
+        "bbox": [
+          0.52,
+          0.66,
+          0.68,
+          0.8
+        ]
+      },
+      {
+        "caption": "log seat",
+        "bbox": [
+          0.68,
+          0.12,
+          0.94,
+          0.54
+        ]
+      }
+    ]
   }
 }

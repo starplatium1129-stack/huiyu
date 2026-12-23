@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_abyss_shore",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 607,
   "createdAt": null,
-  "updatedAt": "2026-11-08T16:14:52.666436200+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "单膝抵在潮湿砂石上，单手扶稳大剑剑柄，侧身望向灰紫暮色",
-    "camera": "low angle, medium shot, 低机位中景，大剑插于黑砂与浪花同框",
+    "action": "单膝抵在潮湿砂石上，单手扶稳重型大剑剑柄，侧身安静望向灰紫暮色中的汹涌海面",
+    "camera": "monumental low-angle coastal framing pairing dark wet basalt rocks and oversized greatsword against brooding dusk surf",
     "category": "泰拉自然",
     "characterId": "skadi_arknights",
     "coverageTags": [
@@ -16,26 +16,40 @@
     "description": "暴风雨后的伊比利亚暗礁滩，狂浪撞击着嶙峋黑石。斯卡蒂单膝抵在潮湿黑砂上，单手按住深海大剑的剑柄，任由咸涩的浪沫打在脸颊。她没有看身后的恐鱼残骸，只是静静望着海平面微弱的暮光——「海风很冷，你该回去了。别离我太近……」",
     "id": "skadi_arknights_abyss_shore",
     "lighting": "暴风雨后天际微弱的灰紫暮色冷光",
-    "location": "泰拉深渊海岸暗礁滩",
+    "location": "黄昏薄雾笼罩的深渊海岸暗礁滩",
     "mood": "肃杀孤绝",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "On a bleak rocky coastline after a violent storm, Skadi kneels on one knee upon wet dark sand, holding her massive greatsword planted firmly beside her. A cold sea breeze whips her long silver hair as twilight settles over crashing waves in muted purple and grey tones.",
+    "promptProse": "Brooding gray-violet twilight hangs low over a windswept rocky shoreline pounded softly by pale foaming surf. Resting firmly on one knee atop damp dark gravel and slick volcanic stones, she steadies her upright monumental greatsword planted deeply beside her shoulder with one poised hand. Her quiet resolute gaze turns far outward across the endless misty horizon where storm clouds gather over churning slate-blue seas, completely off-camera. Sea spray mists delicately around jagged dark reefs while faint cold sky light glints along the weathered steel blade. Deep coastal fog and cold steel gleam frame the solemn majesty of a quiet twilight shore.",
     "promptTokens": [
-      "kneeling",
-      "holding sword",
-      "sword in ground",
-      "greatsword",
-      "rocks",
-      "wet sand",
-      "black sand",
-      "crashing waves",
-      "sea foam",
-      "dusk",
-      "low angle",
-      "medium shot"
+      "brooding coastal dark reef",
+      "kneeling on wet gravel",
+      "massive upright greatsword",
+      "hand resting on sword hilt",
+      "gray-violet dusk sky",
+      "pale foaming ocean surf",
+      "slick volcanic dark rocks",
+      "misty sea spray haze",
+      "churning slate-blue sea",
+      "off-camera resolute profile",
+      "gathering storm clouds",
+      "cold glinting steel blade",
+      "low-angle monumental framing",
+      "shallow depth of field",
+      "windswept abyssal shore",
+      "muted violet and slate",
+      "dramatic twilight atmosphere",
+      "wet stone reflections",
+      "quiet solitary sentinel",
+      "expansive ocean horizon",
+      "poised grounded posture",
+      "fine rock grain detail",
+      "cool diffused storm light",
+      "crisp distant fog",
+      "solemn epic calm",
+      "serene dark twilight"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kneeling",
       "holding_sword",
@@ -51,6 +65,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "斯卡蒂 · 深渊海岸的独行残响",
-    "animaCaption": "Kneeling on one knee upon the wet shore with her greatsword planted in the sand, she gazes toward the dimming horizon under the cool twilight sky."
+    "animaCaption": "She kneels firmly on one knee across damp dark gravel beside jagged coastal reefs under brooding dusk skies. One hand rests steadily atop the hilt of a massive greatsword planted straight into the rocky shore beside her. Cool misty waves crash softly against slick volcanic boulders far behind as her quiet profile faces the gray-violet ocean horizon. Pale storm light glimmers faintly across wet rock facets and cold steel edges. Monumental coastal solitude defines the atmospheric twilight scene.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive greatsword",
+        "bbox": [
+          0.08,
+          0.54,
+          0.88,
+          0.72
+        ]
+      },
+      {
+        "caption": "wet volcanic boulders",
+        "bbox": [
+          0.54,
+          0.08,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "foaming ocean surf",
+        "bbox": [
+          0.24,
+          0.66,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

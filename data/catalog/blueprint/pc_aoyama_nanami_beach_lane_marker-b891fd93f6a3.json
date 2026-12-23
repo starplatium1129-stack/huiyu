@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_aoyama_nanami_beach_lane_marker",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19004,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_aoyama_nanami_beach_lane_marker",
     "characterId": "aoyama_nanami",
     "outfitId": "summer_resort_navy_bikini",
-    "title": "青山七海 · 练习道的黄浮标",
+    "title": "青山七海 · 海滨练习道的黄浮标",
     "description": "七海顺着海滨练习道走到浅水边，把一枚脱离绳子的黄浮标推回原位。她给岸上的同伴比了个手势，确认最后一个标记在一条线上才回头。",
-    "location": "海滨浅水游泳练习道",
-    "action": "在齐膝的海水里扶住黄色浮标，抬手示意",
+    "location": "晨光清澈的海滨浅水游泳练习道",
+    "action": "屈膝坐于齐膝浅水的浮动浮标旁，单手扶住亮黄浮标抬手朝岸边轻快示意",
     "timeOfDay": "上午",
     "lighting": "太阳从海面反光，岸边有白色浪线",
-    "camera": "与人物平视的全身，练习道延向画外",
+    "camera": "crisp eye-level three-quarter shot skimming over sunlit turquoise coastal shallows",
     "mood": "认真，整理完有些得意",
     "category": "日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "ocean",
       "beach",
@@ -34,23 +34,79 @@
       "full_body"
     ],
     "promptTokens": [
-      "ocean",
-      "beach",
-      "water",
-      "yellow",
-      "standing in water",
-      "outdoors",
-      "sunlight",
-      "daytime",
-      "full body"
+      "1girl",
+      "solo",
+      "crouching in water",
+      "holding buoy",
+      "yellow buoy",
+      "waving hand",
+      "off-camera gaze",
+      "cheerful smile",
+      "shallow seawater",
+      "lane markers",
+      "turquoise ripples",
+      "sunlit caustics",
+      "clear water",
+      "morning beach",
+      "cobalt sky",
+      "cumulus clouds",
+      "sea breeze",
+      "bright contrast",
+      "athletic spirit",
+      "fresh daylight",
+      "eye-level three-quarter shot",
+      "shallow depth of field",
+      "vibrant palette",
+      "outdoor sports",
+      "sparkling surface",
+      "summer morning",
+      "lively energy",
+      "crisp water spray",
+      "coastal horizon",
+      "photo background"
     ],
-    "promptProse": "Nanami stands knee-deep on the outside of a marked swimming lane and guides a yellow float back against its rope. Her navy halterneck swimsuit has a clean white edge. She raises her free hand toward a teammate on the beach while shallow sunlit water ripples around her legs.",
-    "animaCaption": "She holds the yellow float against its line and raises her other hand toward the shore.",
+    "promptProse": "Resting steadily beside a bright yellow floating lane marker in crystal-clear knee-deep morning surf, she crouches slightly with one palm hooked smoothly over the weathered buoy. Her free hand lifts warmly off-camera in a cheerful signal toward the sandy practice beach curving softly behind her. Sparkling silver ripples scatter bright sunlit caustics over smooth pebbles visible right beneath the shallow turquoise waterline. Red-and-white distance markers trail neatly into shimmering open bay under crisp cumulus clouds and clean cobalt sky. Fresh morning breeze and bright primary contrast lend lively athletic spirit to the seaside scene.",
+    "animaCaption": "She rests half-kneeling in bright knee-deep turquoise seawater beside a weathered yellow lane buoy on a clear summer morning. Steadying herself with one hand atop the buoyant float, she raises her other arm cheerfully off-camera in a crisp wave. Sparkling ripples catch blinding sunlight across clear shallow water trailing neatly past floating red-and-white lane lines. Crisp coastal clouds drift high over the sunlit bay horizon framing the energetic seaside practice lane. An eye-level three-quarter composition highlights bright morning vitality and sparkling coastal color.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright yellow floating lane buoy glistening with sea spray",
+        "bbox": [
+          0.46,
+          0.56,
+          0.72,
+          0.78
+        ]
+      },
+      {
+        "caption": "clear knee-deep turquoise seawater with sunlit ripples",
+        "bbox": [
+          0.62,
+          0.02,
+          0.99,
+          0.98
+        ]
+      },
+      {
+        "caption": "floating red-and-white lane markers stretching into bay",
+        "bbox": [
+          0.34,
+          0.04,
+          0.48,
+          0.48
+        ]
+      }
     ]
   }
 }

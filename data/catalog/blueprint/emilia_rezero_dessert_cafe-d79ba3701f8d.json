@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_dessert_cafe",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 446,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "emilia_rezero_dessert_cafe",
-    "title": "爱蜜莉雅 · 甜品店",
+    "title": "爱蜜莉雅 · 午后甜品店的莓果圣代",
     "category": "现代日常",
     "characterId": "emilia_rezero",
-    "description": "现代步行街热闹的甜品店内，换上便服短裙的爱蜜莉雅正像个纯真的孩子一样，两眼放光地盯着面前巨大的彩虹水果圣代——「哇！这个叫‘圣代’的甜点看起来好厉害！里面竟然有这么多没见过的甜甜果子！昴，我们可以开动了吗？」",
-    "location": "甜品店",
-    "action": "好奇地盯着圣代",
+    "description": "阳光柔和的午后甜品店内，她坐在靠窗木椅上好奇倾身望着面前高高的莓果圣代，眼神明亮单纯。",
+    "location": "明净温馨的欧风甜品店靠窗座位",
+    "action": "微前倾坐在窗边圆桌木椅上，双手轻扶金属长柄勺与冰凉玻璃杯座，专注打量层层叠叠的莓果圣代",
     "timeOfDay": "午后",
-    "lighting": "明亮暖光",
-    "camera": "sweet first-person slightly high cafe-table angle framing towering fruit parfait glass and poised spoon in warm afternoon light, medium shot",
-    "mood": "天真雀跃",
+    "lighting": "柔和午后日光穿透薄纱窗帘，照亮冰凉玻璃杯壁与晶莹莓果",
+    "camera": "越过餐桌对面空位斜角拍向窗边，展现甜美舒缓的日常感",
+    "mood": "纯真好奇、甜美温暖",
     "sceneTags": [
       "dessert_cafe",
       "parfait",
@@ -29,33 +29,80 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Seen from a sweet first-person slightly elevated three-quarter perspective across the afternoon dessert-cafe table, Emilia holds a spoon ready beside a tall fruit parfait smiling with bright innocent curiosity.",
+    "promptProse": "She leans curiously forward seated on a cushioned cafe chair at a small round marble table, resting both hands lightly near the base of a tall frosted parfait glass while gazing off-camera at the glistening berries on top. The layered strawberry parfait, a long slender silver spoon, and a small white saucer anchor the foreground. Everyday cafe clutter consists of a folded paper napkin, a miniature ceramic sugar pot, and a printed seasonal dessert menu propped against a glass water carafe. To the left stretches a tall sunlit storefront window framing quiet cobblestone street life, to the right gleams a pastel display counter stacked with tarts, and behind her hangs a chalkboard menu lettered neatly in chalk. Soft golden afternoon light balances cool indoor pastel shadows as faint condensation slides down the cold glass, framed from a candid angled over-the-table perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "parfait",
-      "spoon",
-      "cafe",
-      "table",
-      "curious",
-      "smile",
-      "medium shot",
-      "holding spoon",
-      "fruit parfait",
-      "warm light",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "leaning forward seated",
+      "hands near glass",
+      "off-camera gaze",
+      "looking at parfait",
+      "dessert cafe interior",
+      "round marble table",
+      "strawberry parfait",
+      "frosted glass",
+      "slender silver spoon",
+      "white saucer",
+      "paper napkin",
+      "ceramic sugar pot",
+      "dessert menu",
+      "glass water carafe",
+      "sunlit storefront window",
+      "cobblestone street",
+      "pastry display counter",
+      "chalkboard menu",
+      "condensation droplets",
+      "golden afternoon light",
+      "cool pastel shadows",
+      "innocent curiosity",
+      "sweet cozy mood",
+      "over-the-table angle",
+      "candid framing",
+      "depth of field",
+      "airy composition",
+      "soft highlights"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "dreamy_pastel",
     "animaStyleHint": "dreamy_pastel",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seen from a sweet first-person slightly elevated angle across the warm cafe table, Emilia holds her spoon poised beside a towering fruit parfait studying it with delighted curiosity."
+    "animaCaption": "She leans forward seated at a round marble cafe table, hands near a tall frosted parfait glass while gazing off-camera at glistening berries. The layered strawberry parfait, silver spoon, and white saucer anchor the foreground. A paper napkin, ceramic sugar pot, and tabletop menu add cafe clutter. A sunlit window overlooking cobblestones opens left, a tart display counter gleams right, and a chalkboard hangs behind. Warm afternoon light meets cool pastel shadows as droplets slide down the glass, shot from an angled view.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall frosted strawberry parfait glass",
+        "bbox": [
+          0.5,
+          0.56,
+          0.88,
+          0.78
+        ]
+      },
+      {
+        "caption": "sunlit storefront window left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "pastry display counter with chalk menu",
+        "bbox": [
+          0.14,
+          0.7,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

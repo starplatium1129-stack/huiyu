@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "lala_r18_bathroom_tub_solo_fingering",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1244,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "倚在浴缸里，一手扶缸沿，一膝抬起，另一手留在身下",
+    "action": "斜倚大理石浴缸内壁轻扶缸沿，低头凝望水面上轻荡的波纹与漂浮花瓣",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, looking into steaming bathtub, focus on wet pink hair and blushing smile",
+    "camera": "斜侧角近景构图，前景浴缸边缘肥皂盒与雾气柔化画面",
     "category": "私密探索",
     "characterId": "lala_satalin_deviluke",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "雾气弥漫的浴室中，成年菈菈穿湿透的吊带衫倚在浴缸里，一手扶住缸沿，一膝抬起，尾巴浮在膝旁。磨砂玻璃透入柔和夜光。",
+    "description": "热气蒸腾的大理石家庭浴室内，她放松斜倚在温热浴缸壁旁，微屈一膝轻扶缸沿，低头看水面上晃动的暖色灯光倒影。",
     "id": "lala_r18_bathroom_tub_solo_fingering",
     "kreaStyleHint": "",
-    "lighting": "浴室磨砂玻璃透进的柔白夜光与水波荡漾的粼粼波光倒影",
-    "location": "热气蒸腾的家庭浴室大理石浴缸内",
-    "mood": "极乐沉沦",
+    "lighting": "暖色天花射灯与壁灯穿透氤氲蒸汽，在湿润石材表面泛起微光",
+    "location": "雾气弥漫、灯影温柔的现代大理石家庭浴室",
+    "mood": "松弛安逸、温暖静谧",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -32,24 +32,40 @@
       "heavy blush"
     ],
     "outfitId": "pink_bath_camisole",
-    "promptProse": "Lala reclines against the tub, gripping its edge while fingering herself underwater as her heart-tipped tail floats beside her raised knee. Soft white night light filters through frosted glass and reflects across the rippling water.",
+    "promptProse": "Reclining smoothly back inside the deep marble-rimmed bathtub, she rests one hand lazily across the warm stone ledge while watching delicate rose petals drift gently across the steaming water. A small cedar bath shelf perched over the far corner holds a round ceramic dispenser bottle, a tiny lit floating candle, and a wooden bath brush. Thick pearled moisture coats the curved glass shower divider beside neatly lined shampoo bottles and a tiny glass dish of sea salts. To the left, frosted high window panes glow faintly blue against the midnight sky, while tiled cream walls reflect soft amber sconce halos along the right background. Warm vaporous lighting softens crisp marble edges as rising steam curls lazily upward in a candid angled shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "bathtub",
-      "bathroom",
-      "steam",
-      "wet hair",
-      "wet clothes",
-      "pink camisole",
-      "knee up",
-      "heart-shaped tail",
-      "moonlight",
-      "soft lighting",
-      "medium shot"
+      "steamy marble bathroom",
+      "photo background",
+      "reclining in bathtub",
+      "off-camera gaze",
+      "watching floating petals",
+      "marble-rimmed bathtub",
+      "steaming bathwater",
+      "floating rose petals",
+      "cedar bath shelf",
+      "ceramic dispenser bottle",
+      "tiny lit candle",
+      "wooden bath brush",
+      "glass shower partition",
+      "condensation droplets",
+      "bath salt dish",
+      "cream tiled walls",
+      "frosted night window",
+      "warm wall sconces",
+      "indigo moonlight spill",
+      "rising thick steam",
+      "peaceful restful mood",
+      "warm evening sanctuary",
+      "candid angled framing",
+      "shallow depth of field",
+      "wet stone reflections",
+      "soft ambient haze",
+      "tranquil bath atmosphere",
+      "subtle vapor motion",
+      "indoors",
+      "night"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathtub",
@@ -64,7 +80,42 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "菈菈 · 浴缸水汽中的爱心尾巴私密抚弄",
-    "animaCaption": "Reclining inside the steaming marble bathtub in a soaked, translucent pink camisole exposing her bare breasts, Lala grips the tub rim with one hand while fingering herself underwater beside her floating heart-tipped tail. Pale moonlight through frosted glass shimmers across her flushed skin."
+    "title": "菈菈 · 水汽浴缸的静谧夜浴",
+    "animaCaption": "She reclines calmly in the deep marble-rimmed bathtub, resting one hand along the smooth ledge while watching floating petals drift across warm steaming water. A cedar shelf holds a ceramic dispenser bottle, tiny lit candle, and wooden bath brush. Condensed moisture streaks the nearby glass partition beside lined soap bottles and a small dish of bath salts. Cool midnight light shows through frosted glass on the left while warm sconces light cream tiles across the right background. Soft amber steam light contrasts with pale indigo shadows in a candid angled frame.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "cedar bath shelf holding ceramic dispenser bottle, candle, and wooden brush",
+        "bbox": [
+          0.46,
+          0.68,
+          0.76,
+          0.94
+        ]
+      },
+      {
+        "caption": "frosted bathroom window glowing softly blue against midnight sky",
+        "bbox": [
+          0.06,
+          0.04,
+          0.5,
+          0.24
+        ]
+      },
+      {
+        "caption": "condensed moisture droplets glistening along curved glass shower partition",
+        "bbox": [
+          0.12,
+          0.7,
+          0.52,
+          0.94
+        ]
+      }
+    ]
   }
 }

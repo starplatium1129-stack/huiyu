@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_r18_desk_disciplinary_doggystyle_thrust",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1263,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:25:49.757873800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "水手服大敞露淡蓝蕾丝内衣与大胸，红袖标醒目，撩裙露黑丝单手探入自抚含泪破防",
+    "action": "坐在木质跳箱软垫边缘双手轻扣膝前，偏首凝望高窗斜射入室的琥珀夕阳神色微羞而矜持",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, eye level",
+    "camera": "diagonal side framing, dramatic golden sunset dust beams",
     "category": "深层欢愉",
     "characterId": "kotegawa_yui",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "kotegawa_r18_desk_disciplinary_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "夕阳穿透百叶窗的金色逆光尘埃与室内暗影形成的强烈私密氛围",
-    "location": "黄昏体育器材室内跳箱木椅软垫上",
+    "location": "黄昏体育器材室内木质跳箱旁",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her white short-sleeved sailor blouse hangs completely unbuttoned to reveal a translucent pale-blue lace bra and deep cleavage while her teal pleated skirt is raised to her waist above black thigh-high stockings, one hand on her chest and the other slipping beneath her panties.",
@@ -34,22 +34,36 @@
       "masturbation"
     ],
     "outfitId": "sainan_uniform",
-    "promptProse": "In a quiet gym equipment storeroom bathed in warm golden sunset backlighting, Yui leans against a vaulting horse with her teeth catching her lower lip and embarrassed tears glistening on her crimson cheeks.",
+    "promptProse": "Seated upright along the cushioned leather top of a vintage wooden vaulting box inside a quiet gymnasium storage room, she perches neatly with both hands resting tightly on the edge beside her thighs. Turning her head slightly away toward the high barred clerestory window, she glances sideways with a shy, guarded expression softened by glowing sunset light. Thick slanted beams of amber dust pour across stacked blue foam mats, scuffed parquet flooring, wooden springboards, and netted basketball racks. Long dramatic shadows stretch lazily between tall shelving units along the far brick wall. The hush of an empty post-clubroom fills the warm afternoon frame with restrained cinematic mood.",
     "promptTokens": [
-      "sitting",
-      "leaning",
-      "hand on chest",
-      "biting lip",
-      "teary eyes",
-      "heavy blush",
-      "vaulting horse",
-      "storage room",
-      "sunset",
-      "backlighting",
-      "warm lighting",
-      "cowboy shot"
+      "photo background",
+      "gymnasium storage room",
+      "wooden vaulting box",
+      "cushioned leather top",
+      "seated perch pose",
+      "hands on edge",
+      "sideways glance",
+      "shy guarded expression",
+      "high barred window",
+      "amber sunset beams",
+      "floating dust motes",
+      "stacked foam mats",
+      "parquet gym floor",
+      "wooden springboard",
+      "netted ball rack",
+      "long sunset shadows",
+      "brick wall shelves",
+      "warm golden light",
+      "restrained mood",
+      "after school hush",
+      "diagonal side framing",
+      "cinematic contrast",
+      "tactile wood grain",
+      "quiet solitude",
+      "shallow depth",
+      "dramatic rim light"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "gym_storage",
@@ -67,8 +81,43 @@
       "heavy_blush"
     ],
     "timeOfDay": "日落",
-    "title": "古手川唯 · 黄昏器材室水手服大敞露淡蓝蕾丝与红袖标破防自抚",
-    "animaCaption": "Sitting against the vaulting horse in the backlit sunset gym storeroom with her red disciplinary armband still neat on her sleeve, she wears her white sailor blouse unbuttoned over a sheer pale-blue lace bra and her teal pleated skirt hiked up, cupping her chest while touching herself beneath her panties.",
-    "compositionIntent": "single"
+    "title": "古手川唯 · 黄昏器材室的静默沉思",
+    "animaCaption": "She sits neatly on the cushioned top of a wooden vaulting box inside a quiet sunlit gymnasium storage room. Resting both hands lightly along the leather edge, she turns her gaze sideways toward glowing amber light streaming through a high barred window. Her guarded, slightly shy expression catches soft golden rim light amid floating motes of gym dust. Stacked foam mats, netted ball racks, wooden springboards, and scuffed hardwood floorboards recede into deep warm shadows behind her. The diagonal side framing emphasizes dramatic sunset light shafts and quiet solitude.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden vaulting box with cushioned leather top",
+        "bbox": [
+          0.46,
+          0.14,
+          0.96,
+          0.72
+        ]
+      },
+      {
+        "caption": "high barred window casting slanted sunset dust beams",
+        "bbox": [
+          0,
+          0.58,
+          0.36,
+          0.98
+        ]
+      },
+      {
+        "caption": "stacked blue foam mats and ball rack in shadow",
+        "bbox": [
+          0.36,
+          0.62,
+          0.84,
+          0.98
+        ]
+      }
+    ]
   }
 }

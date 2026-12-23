@@ -1,52 +1,96 @@
 {
   "kind": "blueprint",
   "id": "amiya_intimate_blanket_black_tea",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2018,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "characterId": "amiya",
     "outfitId": "restday_knit",
     "id": "amiya_intimate_blanket_black_tea",
-    "title": "阿米娅 · 暴风雨夜的毛毯相偎",
+    "title": "阿米娅 · 暴风雨夜的暖茶微光",
     "category": "私密温存",
-    "description": "本舰穿行在荒野风暴中的漆黑夜晚，颠簸与雷鸣让人无法入眠。休息室里，两人同披一条宽大的厚毛毯并肩而坐。阿米娅双手捧着刚泡好的热红茶，白汽蒸腾间，她微微侧过身子，将头轻轻靠在博士的肩上，任由外面的风暴如何喧嚣，心底只有安宁。",
-    "recommendedSize": "832x1216",
-    "location": "cozy living cabin lounge",
-    "action": "双手捧着刚泡好的热红茶，白汽蒸腾间，她微微侧过身子，将头轻轻靠在博士的肩上",
+    "description": "窗外暴雨敲打玻璃的深夜起居舱内，她裹着蓬松厚毛毯窝在沙发角落，双手捧着冒白汽的热红茶凝望雨滴划落的窗景。",
+    "recommendedSize": "1536x960",
+    "location": "窗外暴雨如注、室内温暖昏黄的起居休息舱",
+    "action": "屈膝窝坐于柔软布艺沙发角落，双手捧着热气腾腾的红茶马克杯望向被雨幕模糊的落地窗",
     "timeOfDay": "night",
-    "lighting": "soft dim warm ceiling light against stormy window",
-    "camera": "medium_shot",
-    "mood": "温馨治愈",
-    "promptProse": "Sharing a warm wool blanket inside the lounge during a violent wasteland sandstorm, Amiya rests her head on the Doctor's shoulder. She holds a steaming porcelain teacup with both hands, finding complete sanctuary and serenity.",
+    "lighting": "落地灯散发柔暖橘黄光晕，与窗外闪电泛起的冷蓝雨夜对比",
+    "camera": "斜侧角近中景抓拍，前景茶几蜡烛与窗面雨痕虚化",
+    "mood": "安心依恋、雨夜温存",
+    "promptProse": "Tucked snugly into the plush corner of the cushioned lounge sofa, she cradles a steaming ceramic mug of black tea between both palms and watches rain streaks slide down the dark windowpane. A low timber coffee table sits beside her knees holding a round glass coaster, a small tin of tea leaves, and an open hardcover novel. Everyday details include a folded wool throw draped over the armrest, a distant brass reading lamp, and a small potted fern soaking up warm amber light. To the left, glowing floor-lamp warmth envelopes the cozy lounge wall, while torrential storm rain blurs distant city lights into silver smudges across the right glass wall. Cozy amber lamplight contrasts strongly with cold stormy indigo as delicate steam wisps curl upward in a candid angled shot.",
     "promptTokens": [
-      "amiya",
-      "1girl",
-      "solo",
-      "rabbit ears",
-      "rabbit girl",
-      "sweater",
-      "blanket",
-      "shared blanket",
-      "head on shoulder",
-      "teacup",
-      "steam",
-      "storm",
-      "window",
-      "night",
-      "cozy",
-      "medium shot",
-      "ceiling light",
-      "window light",
-      "overcast",
-      "warm lighting",
-      "soft lighting"
+      "cozy stormy cabin lounge",
+      "photo background",
+      "curled on lounge sofa",
+      "off-camera gaze",
+      "watching rain on window",
+      "steaming ceramic mug",
+      "hot black tea",
+      "low timber coffee table",
+      "tea leaf tin",
+      "open hardcover novel",
+      "glass coaster",
+      "folded wool throw",
+      "warm floor reading lamp",
+      "potted indoor fern",
+      "rain-streaked glass window",
+      "blurred city lights",
+      "heavy night rainstorm",
+      "cold stormy indigo",
+      "warm amber lamplight",
+      "rising tea steam",
+      "cozy comforting mood",
+      "quiet intimate shelter",
+      "candid angled framing",
+      "shallow depth of field",
+      "soft cushion textures",
+      "dramatic warm-cool contrast",
+      "gentle night ambience",
+      "rainy window bokeh",
+      "restful evening",
+      "night"
     ],
     "negativeTokens": [],
-    "animaCaption": "Amiya resting peacefully on the Doctor's shoulder under a shared blanket.",
+    "animaCaption": "She tucks herself comfortably into the soft corner of the lounge sofa, holding a steaming ceramic mug of tea while watching raindrops race down the window. On the wooden coffee table sit a glass coaster, loose-leaf tea tin, and open hardcover novel. A folded throw over the sofa arm, glowing reading lamp, and small potted fern add cozy lived-in warmth. Warm amber light fills the left lounge while heavy storm rain smears distant lights across the right glass wall. Golden interior glow contrasts against cold blue storm shadows as steam rises gently in a candid angled frame.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden coffee table with steaming tea tin, coaster, and open hardcover book",
+        "bbox": [
+          0.6,
+          0.5,
+          0.88,
+          0.8
+        ]
+      },
+      {
+        "caption": "rain-streaked windowpane blurring distant storm-lit night lights outside",
+        "bbox": [
+          0.06,
+          0.66,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "warm glowing floor lamp illuminating a potted fern in the cozy corner",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

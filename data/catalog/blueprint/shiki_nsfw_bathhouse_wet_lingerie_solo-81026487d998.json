@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shiki_nsfw_bathhouse_wet_lingerie_solo",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1354,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "斜靠在木桶浴池边缘，湿透黑蕾丝贴肤，单手在水下自抚，微仰头咬唇娇喘",
+    "action": "微倚着湿润的木桶浴池边缘闭目休憩，温热泉水轻没肩侧，水珠沿发梢滑落，神色冷峻中带着难得的松弛",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "steamy slightly high three-quarter bath-edge angle peering down through lantern reflections onto translucent wet black lace, cowboy shot",
+    "camera": "atmospheric low water-level perspective through curling steam past dark cedar walls and flickering paper wall lamps",
     "category": "水光私语",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -22,31 +22,42 @@
     "id": "shiki_nsfw_bathhouse_wet_lingerie_solo",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "水面反射出的古朴纸灯笼暖黄烛光",
-    "location": "弥漫温暖杉木与水汽的和风私密温泉浴室",
+    "location": "弥漫温暖杉木香气与厚重水汽的和风私密温泉浴室",
     "mood": "唯美水光",
     "negativeTokens": [],
     "outfitId": "black_lace_sensual_lingerie",
-    "promptProse": "Viewed from a steamy slightly high three-quarter perspective over the wooden bathhouse tub, Shiki reclines against the cedar rim touching herself beneath the steaming surface as wet black lace clings translucently to her skin in warm yellow paper-lantern reflections.",
+    "promptProse": "She reclines effortlessly against the damp polished edge of a traditional cedar soaking bath late at night. One forearm drapes loosely along the warm timber rim while faint beads of condensation glisten across her brow and damp dark hair. With eyelids half-lowered and lips parted slightly, she turns her gaze aside into the drifting steam with quiet, detached serenity. Thick wooden slats, a small cedar bucket, mossy stone tiles along the drain, and a slatted bamboo screen frame the secluded sanctuary. Soft amber lantern glow filters through swirling white vapor, creating rich chiaroscuro shadows across the glistening water surface.",
     "promptTokens": [
-      "black lingerie",
-      "wet clothes",
-      "bath",
-      "steam",
-      "head back",
-      "masturbation",
-      "hand between legs",
-      "see-through",
-      "cowboy shot",
-      "reclining",
-      "biting lip",
+      "1girl",
+      "solo",
+      "damp hair",
+      "reclining against edge",
+      "arm on rim",
+      "eyes half-closed",
+      "looking away",
+      "calm expression",
+      "relaxed posture",
+      "night",
+      "traditional bathhouse",
+      "cedar soaking tub",
+      "dense steam",
+      "water ripples",
+      "water droplets",
+      "cedar bucket",
+      "wet stone tiles",
+      "bamboo screen",
       "paper lantern",
-      "warm lighting",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "warm amber glow",
+      "chiaroscuro",
+      "deep shadows",
+      "misty air",
+      "water reflections",
+      "serene solitude",
+      "low angle",
+      "intimate mood",
+      "soft focus background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "onsen",
@@ -65,9 +76,44 @@
       "depth_of_field"
     ],
     "timeOfDay": "深夜沐浴",
-    "title": "两仪式 · 氤氲古风浴池的湿身黑丝自抚",
+    "title": "两仪式 · 氤氲木浴池畔的深夜沉思",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from a steamy slightly high three-quarter angle above the cedar bath rim, Shiki leans her head back biting her lip in wet translucent black lace lingerie while touching herself beneath lantern-lit steaming water."
+    "animaCaption": "Late at night inside a steam-filled traditional cedar bathhouse, she leans her back quietly against the damp wooden tub edge. One arm rests lazily across the polished rim while moisture beads delicately on her damp dark hair. Her eyes drift half-shut as she looks off into the swirling white mist with calm, distant composure. Dark wet timber walls, a cedar water bucket, and smooth river stones frame the intimate soaking pool. Warm lantern light slices softly through thick vapor, reflecting amber ripples across the quiet water.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.82,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "damp cedar soaking tub rim and steaming water",
+        "bbox": [
+          0.44,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "small wooden bath bucket on stone tiles",
+        "bbox": [
+          0.58,
+          0.72,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "warm glowing wall lantern behind bamboo screen",
+        "bbox": [
+          0.06,
+          0.08,
+          0.44,
+          0.34
+        ]
+      }
+    ]
   }
 }

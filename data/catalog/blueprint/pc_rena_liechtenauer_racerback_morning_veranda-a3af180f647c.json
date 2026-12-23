@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_rena_liechtenauer_racerback_morning_veranda",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19062,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_rena_liechtenauer_racerback_morning_veranda",
     "characterId": "rena_liechtenauer",
@@ -12,16 +12,16 @@
     "title": "蕾娜·莉希特娜瓦 · 山间晨风的舒展深呼吸",
     "description": "清晨的穗织山谷还笼着一层薄雾，推开拉门便涌进清甜的松木与露水气息。蕾娜赤脚踩在微凉的木廊上，双臂向两侧大大张开做了个痛快的深呼吸，晴空蓝白边网眼背心衬得她朝气蓬勃，转身便笑着喊你快趁早去逛早市。",
     "location": "面向薄雾青山的旅馆二楼木质回廊",
-    "action": "赤足立于木廊张开双臂迎风深呼吸，朝气满满回头微笑",
+    "action": "倚坐于木质回廊栏杆长凳上，双臂舒展迎向山间清风，闭眼深吸晨光并露出明媚笑意",
     "timeOfDay": "山间清晨",
     "lighting": "穿透山谷薄雾的清澄朝日光晕洒满发梢与木廊",
-    "camera": "侧面四分之三全身，山景晨雾与利落身姿相映",
+    "camera": "expansive scenic balcony shot overlooking layered misty mountain ridges, glowing sunrise sky, and timber inn eaves",
     "mood": "清爽、朝气、自由舒展",
     "category": "居家日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "wooden_veranda",
       "mountain_mist",
@@ -33,23 +33,78 @@
       "full_body"
     ],
     "promptTokens": [
-      "wooden inn veranda",
-      "misty green mountains",
-      "standing barefoot",
-      "stretching arms wide",
+      "1girl",
+      "solo",
+      "mountain inn veranda",
+      "wooden bench",
+      "seated",
+      "arms stretched",
+      "leaning back",
+      "eyes closed",
+      "joyful smile",
       "morning breeze",
-      "bright energetic smile",
-      "fresh morning sunlight",
-      "full body",
-      "outdoors"
+      "misty mountains",
+      "layered blue ridges",
+      "valley fog",
+      "golden sunrise",
+      "peach clouds",
+      "cedar railing",
+      "dewy potted ferns",
+      "steaming mug",
+      "timber eaves",
+      "crisp morning air",
+      "wide shot",
+      "expansive panorama",
+      "bright natural light",
+      "refreshing energy",
+      "alpine scenery",
+      "warm gold highlights",
+      "cool mist shadows",
+      "peaceful vitality",
+      "photo background"
     ],
-    "promptProse": "Stepping barefoot onto the second-floor timber veranda overlooking misty green hills, Lena throws her arms wide to breathe in the crisp morning air. Cool sunrise light outlines her sky-blue mesh racerback camisole and sleep boyshorts as she turns back with boundless morning energy.",
-    "animaCaption": "Barefoot on the veranda facing misty morning mountains, she stretches her arms wide with an energetic smile.",
+    "promptProse": "She sits energized along a weathered wooden veranda bench overlooking sweeping misty mountain valleys at crisp early morning. Extending both arms gently outward along the smooth balcony railing behind her, she tilts her face skyward with eyes happily closed to breathe cool pine air. A radiant refreshed smile lights her cheeks as golden sunrise crests distant blue ridges, weaving warm beams through drifting valley fog. Dewy potted ferns, natural cedar siding, and a steaming mug resting quietly beside her on the rail frame the expansive outdoor panorama. The generous horizontal composition captures exhilarating dawn openness, crisp mountain clarity, and pure unhurried morning vitality.",
+    "animaCaption": "She leans comfortably back on a wooden inn veranda bench opening directly onto layered misty mountain peaks bathed in golden sunrise. Stretching her arms joyfully along the warm cedar railing, she lifts her chin with a bright peaceful smile to soak up fresh alpine wind. Early sunlight breaks across wispy white clouds hovering over dark green valleys, rimming distant ridges in shimmering peach and gold. A warm ceramic coffee mug and tiny dewy potted plants rest peacefully along the sunlit timber sill. Framed widely against the breathtaking horizon, the invigorating morning scene radiates crisp air, open freedom, and joyful energy.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "sweeping layered misty mountain ridges glowing under golden sunrise clouds",
+        "bbox": [
+          0.04,
+          0.02,
+          0.56,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered cedar veranda railing holding a warm steaming ceramic mug",
+        "bbox": [
+          0.56,
+          0.62,
+          0.78,
+          0.92
+        ]
+      },
+      {
+        "caption": "dewy green potted fern resting on the sunlit timber balcony deck",
+        "bbox": [
+          0.64,
+          0.06,
+          0.94,
+          0.26
+        ]
+      }
     ]
   }
 }

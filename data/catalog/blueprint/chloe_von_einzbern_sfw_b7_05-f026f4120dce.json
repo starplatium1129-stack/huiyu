@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_05",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 287,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_05",
-    "title": "克洛伊 · 海滨冰淇淋的胜负",
+    "title": "克洛伊 · 海滨沙滩毯的融化冰激凌",
     "category": "海滨度假",
     "characterId": "chloe_von_einzbern",
     "outfitId": "sfw_beach",
-    "description": "克洛伊穿着白粉泳装坐在沙滩毯上，举着两层冰淇淋和海浪比赛谁先融化；她舔掉手背上的奶油后朝镜头比出胜利手势，浅粉长发在阳光里轻轻飘动。",
-    "location": "Einzbern private beach",
-    "action": "沙滩毯上举双层冰淇淋和海浪比赛融化，救下奶油后朝镜头比胜利手势",
+    "description": "阳光灿烂的私人海滩上，她盘坐在条纹沙滩垫上举着双层冰淇淋甜筒，笑眯眯盯着快要化开的奶油尖。",
+    "location": "阳光耀眼的私人海湾沙滩垫上",
+    "action": "屈膝盘坐在浅色沙滩垫中央，双手小心捧着快要融化的双层蛋筒，偏头俏皮地盯着垂落的奶油边缘",
     "timeOfDay": "日间",
-    "lighting": "bright noon light with candy-colored surf",
-    "camera": "medium shot, horizontal framing",
-    "mood": "把休假也过成可爱的胜负局",
+    "lighting": "清透强烈的夏日日光打亮海面与白沙，遮阳伞下落下清凉的蓝色暗部",
+    "camera": "微低斜向构图，收入湛蓝海浪与明亮云朵",
+    "mood": "鲜活欢快、夏日明朗",
     "sceneTags": [
       "swimsuit",
       "ruffled_swimsuit",
@@ -30,21 +30,39 @@
       "playful",
       "noon"
     ],
-    "promptProse": "Seated on the blanket, she raises her double-scoop ice cream in one hand and flashes a victory sign with the other. Noon light glitters along the surf behind her.",
+    "promptProse": "She sits cross-legged on a woven striped beach mat spread over bright white sand, holding a tall double-scoop ice cream cone carefully upright while peering off-camera at a glistening drip tracing the rim. A folded canvas beach umbrella, a colorful plastic bucket, and a cooling gel pack define the foreground. Casual beach clutter includes scattered sand grains dusting the mat corner, a pair of small paper napkins fluttering near a fruit cup, and tiny smooth pebbles lined along the foam edge. To the left rolls clear turquoise surf under puffy white cumulus clouds, to the right rise sun-bleached rocky cliffs, and behind her stretches the curved sparkling shoreline. Bright golden summer sun contrasts cleanly with cool translucent shade under the umbrella as a brisk ocean breeze tugs the mat corner, framed from a candid low diagonal angle.",
     "promptTokens": [
-      "beach",
-      "ice cream",
-      "peace sign",
-      "sitting",
-      "noon",
-      "holding ice cream",
-      "beach blanket",
-      "ocean",
-      "sunlight",
-      "medium shot"
+      "sitting cross-legged",
+      "holding ice cream cone",
+      "off-camera gaze",
+      "looking at dessert",
+      "private sandy beach",
+      "striped beach mat",
+      "double-scoop cone",
+      "melting cream",
+      "canvas beach umbrella",
+      "plastic bucket",
+      "paper napkins",
+      "fruit cup",
+      "scattered sand",
+      "smooth pebbles",
+      "turquoise surf",
+      "rocky cliffs",
+      "cumulus clouds",
+      "bright summer sun",
+      "cool blue shade",
+      "sea breeze motion",
+      "playful energy",
+      "sunny vacation mood",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "crisp daylight",
+      "vibrant atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +72,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "She raises the double-scoop ice cream in one hand and makes a victory sign with the other."
+    "animaCaption": "She sits cross-legged on a striped beach mat, carefully holding a tall double-scoop ice cream cone while glancing off-camera at melting cream. A canvas umbrella, plastic bucket, and cooling pack anchor the foreground. Scattered sand grains, paper napkins beside a fruit cup, and smooth pebbles clutter the mat. Turquoise surf rolls left, rocky cliffs rise right, and the shoreline curves behind. Summer sunlight meets cool umbrella shade as breeze lifts the mat corner, shot from a low diagonal angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall double-scoop ice cream cone",
+        "bbox": [
+          0.42,
+          0.56,
+          0.72,
+          0.76
+        ]
+      },
+      {
+        "caption": "striped beach umbrella and sand mat edge",
+        "bbox": [
+          0.06,
+          0.03,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "turquoise ocean surf and rocky cliff",
+        "bbox": [
+          0.22,
+          0.72,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

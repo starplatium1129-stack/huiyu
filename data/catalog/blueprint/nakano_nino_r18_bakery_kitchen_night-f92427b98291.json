@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_r18_bakery_kitchen_night",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1862,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "nakano_nino_r18_bakery_kitchen_night",
     "characterId": "nakano_nino",
-    "title": "中野二乃 · 蛋糕房打烊后的甜腻纠缠",
+    "title": "中野二乃 · 打烊糕点房的甜腻微醺",
     "category": "私密情欲",
     "outfitId": "short_hair_revival_bakery",
     "adult": true,
@@ -16,27 +16,39 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "深夜熄灯的REVIVAL糕点房内，冰冷的不锈钢操作台上，二乃短发微乱，厨师短袖完全被解开推向双肩，饱满挺拔的雪白双乳上沾着一抹雪白的甜奶油。酒红围裙卷在腰间，少女大张双腿任由索取，粉嫩乳尖在指尖与舌尖玩弄下挺立战栗——「奶油沾到胸口了啦……笨蛋，还不快点……帮我全部舔干净……」",
-    "action": "仰躺在不锈钢料理台上，衬衫全开胸部沾奶油，大开双腿娇啼索取",
-    "location": "打烊后的REVIVAL法式糕点厨房",
+    "action": "斜倚在冰凉不锈钢料理台边指尖轻蘸奶油碗沿，偏头望着暖灯折射下的糖霜糕点微扬嘴角",
+    "location": "打烊后的法式糕点厨房料理台旁",
     "timeOfDay": "深夜",
     "mood": "甜腻诱人",
     "lighting": "厨房月光与料理台微弱冷暖反光",
-    "camera": "cowboy shot, slightly high angle, intimate framing",
+    "camera": "intimate side-angle framing, rich amber pastry lamp glow，宽画幅",
     "promptTokens": [
-      "adult",
-      "short hair",
-      "open shirt",
-      "bare breasts",
-      "pink nipples",
-      "whipped cream on body",
-      "whipped cream on breasts",
-      "lying on counter",
-      "spread legs",
-      "blush",
-      "night",
-      "cowboy shot",
-      "moonlight",
-      "high angle"
+      "photo background",
+      "closed patisserie kitchen",
+      "stainless steel counter",
+      "reclining lean",
+      "ceramic cream bowl",
+      "whipped cream",
+      "fresh strawberries",
+      "sideways glance",
+      "confident half smile",
+      "amber pastry lamp",
+      "hanging copper pots",
+      "marble rolling pin",
+      "glass sugar jars",
+      "white ceramic tiles",
+      "midnight stillness",
+      "warm golden reflections",
+      "cool steel sheen",
+      "deep shadows",
+      "intimate culinary mood",
+      "vanilla warmth",
+      "side angle framing",
+      "shallow depth",
+      "sleek textures",
+      "soft highlights",
+      "cozy midnight",
+      "refined atmosphere"
     ],
     "sceneTags": [
       "bakery",
@@ -50,12 +62,47 @@
       "spread_legs",
       "heavy_blush"
     ],
-    "promptProse": "Reclining across the stainless bakery preparation counter with her short hair tossed and chef shirt parted open to show rosy breasts decorated with dollops of whipped cream, parting her thighs in breathless anticipation.",
+    "promptProse": "Reclining lightly on one hip and forearm along the smooth brushed edge of a stainless-steel pastry counter inside a quiet closed patisserie, she relaxes amid lingering scents of vanilla and toasted sugar. Her free fingers touch delicately near the rim of a chilled ceramic bowl holding swirled whipped cream beside fresh red berries. Turning her gaze sideways toward a warm display case glowing dimly behind her, she offers a playful, confident half-smile warmed by amber light. Gleaming copper saucepans, stacked cake rings, and marble rolling pins catch soft golden reflections across shadowed tile walls. Deep nocturnal quiet transforms the sleek commercial kitchen into a cozy, intimate midnight retreat.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "From a high angle, she reclines across the stainless preparation counter with her legs parted beneath faint kitchen moonlight."
+    "animaCaption": "She leans softly against a brushed stainless-steel counter inside a quiet closed patisserie kitchen late at night. One hand rests casually beside a chilled ceramic bowl of whipped cream and scattered ripe strawberries on the counter surface. Glancing sideways toward warm amber light radiating from a pastry lamp, she wears a teasing, confident half-smile. Hanging copper pots, neat glass jars, and white ceramic backsplash tiles gleam softly against deep evening shadows. The side-angle framing balances intimate warmth with refined culinary elegance.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "brushed stainless-steel pastry counter",
+        "bbox": [
+          0.54,
+          0.02,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "caption": "chilled ceramic bowl of whipped cream and berries",
+        "bbox": [
+          0.46,
+          0.58,
+          0.66,
+          0.78
+        ]
+      },
+      {
+        "caption": "hanging copper saucepans glowing dimly on tile wall",
+        "bbox": [
+          0.06,
+          0.06,
+          0.44,
+          0.42
+        ]
+      }
+    ]
   }
 }

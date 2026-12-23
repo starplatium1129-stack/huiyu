@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3166,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "virtuosa_arknights_lingerie_whisper",
     "characterId": "virtuosa_arknights",
     "title": "塑心 · 大提琴弦上的灵魂放逐",
     "category": "私密内衣",
-    "action": "双膝轻夹着漆黑的大提琴侧坐，单手持弓悬在琴弦上方，黑白异色头环在发间微光流转，微侧首闭目聆听琴弦共振，嘴角勾起探究人心深处欲望的从容微笑。",
-    "location": "莱塔尼亚古堡回音大厅，月光透过玫瑰花窗洒在冰冷的大理石地面上",
+    "action": "侧坐在雕花木椅上双膝轻夹漆黑大提琴，单手持弓悬停弦上微闭双眼聆听共鸣，嘴角勾起从容笑意",
+    "location": "古堡回音大厅，月光透过高耸玫瑰花窗洒在冷冽大理石地面上",
     "timeOfDay": "深夜无人的乐音鸣响之刻",
     "lighting": "冷白月光经由哥特花窗滤成幽紫与暗红光柱，将少女白皙的身躯与黑色大提琴融为一体",
-    "camera": "low angle, medium shot",
+    "camera": "tall vertical gothic architectural framing centering the rose window and luminous moonlight pool around the cello",
     "mood": "引导人们直面内心深层欲望与本能的魔性演奏家，优雅、深邃而极度蛊惑",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "莱塔尼亚古堡回音大厅，月光透过玫瑰花窗洒在冰冷的大理石地面上。双膝轻夹着漆黑的大提琴侧坐，单手持弓悬在琴弦上方，黑白异色头环在发间微光流转，微侧首闭目聆听琴弦共振，嘴角勾起探究人心深处欲望的从容微笑。 她微微抬眸轻语——“博士……你的灵魂深处，正奏响着怎样不可告人的旋律呢？别压抑它……在我的琴声里彻底释放吧。”",
     "outfitId": "nocturne_silk_gown",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,25 +40,39 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "playing cello",
-      "black cello",
+      "gothic castle hall",
+      "stained glass rose window",
+      "moonlight beams",
+      "veined marble floor",
+      "glossy black cello",
       "cello bow",
-      "closed eyes",
-      "head tilt",
-      "enigmatic smile",
-      "gothic hall",
-      "stained glass",
-      "marble floor",
-      "moonlight",
-      "purple light",
-      "night",
-      "low angle",
-      "medium shot"
+      "carved wooden chair",
+      "fluted stone pillars",
+      "vaulted ceiling",
+      "silvery light pool",
+      "seated sideways",
+      "eyes gently closed",
+      "calm knowing smile",
+      "listening expression",
+      "suspended bow",
+      "nocturnal atmosphere",
+      "haunting serenity",
+      "deep shadows",
+      "cool blue lighting",
+      "tactile wood sheen",
+      "sacred architecture",
+      "vertical framing",
+      "wide tall perspective",
+      "dust motes in moonlight",
+      "dramatic contrast",
+      "detailed masonry",
+      "refined mood",
+      "painterly lighting",
+      "1girl"
     ],
     "negativeTokens": [],
-    "promptProse": "Virtuosa sits in an echoing gothic castle hall at midnight, wearing a deep midnight-purple watered-silk slip gown trimmed with black lace whose thigh-high slit parts cleanly around a lacquered black cello held between her knees. With her bow poised over the strings and eyes gently closed in a hypnotic smile, she rests within purple and crimson shafts of stained-glass moonlight.",
-    "animaCaption": "Seated sideways with a polished black cello cradled between her knees through the thigh-high slit of her midnight-purple silk slip gown, she pauses with bow poised above the strings and eyes closed in a serene, entrancing smile. Colored moonlight from tall stained glass washes over the marble hall.",
+    "promptProse": "Beneath soaring stone arches of a silent gothic hall, silvery moonlight streams diagonally through an intricate stained-glass rose window onto pale veined marble. Seated poised on a carved high-backed chair, she cradles a glossy ebony cello gently between her knees with calm authority. One slender hand holds the horsehair bow suspended millimeters above the taut strings while her eyes drift softly shut to listen. A faint knowing smile touches her lips as cool blue reflections glide across brass tuning pegs, curved spruce edges, and distant fluted columns. The tall vertical composition turns sacred cavernous stillness into a haunting stage of resonant nocturnal beauty.",
+    "animaCaption": "She sits poised on a carved wooden chair inside a moonlit gothic hall, cradling a glossy black cello gently between her knees. Holding the bow delicately just above the strings, she closes her eyes with a faint serene smile to savor the lingering resonance. Silvery beams pour through a towering stained-glass rose window overhead, painting soft luminous geometry across the polished marble floor. Tall stone pillars recede gracefully into deep shadowed alcoves flanking the quiet vaulted hall. The vertical architectural framing balances majestic cathedral scale with hushed intimate musical enchantment.",
     "nsfwTokens": [
       "dark purple slip dress",
       "silk nightgown",
@@ -68,6 +82,41 @@
       "bare legs",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears a deep midnight-purple watered-silk slip gown trimmed with black lace, featuring an open back and a thigh-high side slit parting around her knees."
+    "nsfwProse": "She wears a deep midnight-purple watered-silk slip gown trimmed with black lace, featuring an open back and a thigh-high side slit parting around her knees.",
+    "mossCharacterBox": [
+      0.36,
+      0.24,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "rose window",
+        "bbox": [
+          0.04,
+          0.22,
+          0.38,
+          0.78
+        ]
+      },
+      {
+        "caption": "black cello",
+        "bbox": [
+          0.42,
+          0.34,
+          0.88,
+          0.62
+        ]
+      },
+      {
+        "caption": "carved chair",
+        "bbox": [
+          0.56,
+          0.22,
+          0.9,
+          0.56
+        ]
+      }
+    ]
   }
 }

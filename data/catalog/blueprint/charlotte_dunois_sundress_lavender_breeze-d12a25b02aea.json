@@ -1,48 +1,59 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_sundress_lavender_breeze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2731,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "charlotte_dunois_sundress_lavender_breeze",
     "characterId": "charlotte_dunois",
     "outfitId": "summer_breeze_sundress",
-    "title": "夏洛特 · 薰衣草花田的法式吊带裙",
+    "title": "夏洛特 · 薰衣草花田的盛夏微风",
     "category": "盛夏回忆",
     "description": "普罗旺斯风情盛开的无垠紫色薰衣草花田，夏日微风送来沁人心脾的花香。夏洛特身穿一袭轻盈飘逸的浅黄色碎花细吊带夏日连衣裙，头戴宽檐草帽。金色的长马尾在微风中轻扬，她一手扶着草帽檐，另一手提起裙摆转过身来，脸颊泛着阳光晒出的淡粉红晕，笑容比晴空更加明媚纯真。",
-    "action": "身穿碎花吊带裙头戴草帽，金发马尾随风轻扬，在花田前回眸灿烂微笑",
-    "recommendedSize": "832x1216",
-    "location": "endless blooming lavender field under clear azure summer sky",
+    "action": "屈膝坐于花田木栅小径边，轻拂摇曳的紫色花穗侧首望向远方云影",
+    "recommendedSize": "1536x960",
+    "location": "晴空碧蓝的无边盛开薰衣草花田",
     "timeOfDay": "afternoon",
     "lighting": "dazzling warm summer sunshine illuminating purple flowers and golden hair",
-    "camera": "low angle, from below, full body",
+    "camera": "expansive sunny three-quarter shot sweeping across vibrant purple lavender rows",
     "mood": "温存与神圣",
-    "promptProse": "Framed from a low full-body angle amid swaying purple lavender beneath a clear summer sky, Charlotte Dunois wears her breezy white floral sundress and sandals. She presses one hand to her wide-brimmed straw hat against the warm wind, looking down toward the camera with a radiant sun-kissed smile.",
+    "promptProse": "Seated comfortably along a sunlit timber marker path bordered by endless rows of blooming purple lavender, she brushes her fingertips lightly across fragrant flower spikes. A radiant summer breeze ripples through curved violet ridges marching cleanly toward rolling green hills under a crisp cerulean sky. Her cheerful, relaxed smile turns sideways and off-camera toward fluffy cumulus clouds drifting high above the valley horizon. Warm midday sunlight highlights silvery-green foliage, tiny hovering honeybees, and vivid amethyst blossoms dancing in the foreground. The open panoramic depth delivers pure summer clarity, warmth, and effortless lightness.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "side ponytail",
-      "orange eyes",
-      "white floral sundress",
-      "backless dress",
-      "bare shoulders",
-      "collarbone",
-      "straw hat",
-      "lavender",
-      "flower field",
-      "sunlight",
-      "wind",
-      "radiant smile",
-      "looking down",
-      "low angle",
-      "from below",
-      "full body"
+      "seated on path",
+      "touching flowers",
+      "lavender field",
+      "off-camera gaze",
+      "bright smile",
+      "purple blossoms",
+      "wooden border",
+      "cerulean sky",
+      "cumulus clouds",
+      "rolling hills",
+      "summer breeze",
+      "silvery foliage",
+      "midday sun",
+      "pollen sparkles",
+      "vivid violet",
+      "open landscape",
+      "sunny warmth",
+      "expansive depth",
+      "three-quarter shot",
+      "shallow depth of field",
+      "joyful mood",
+      "natural lighting",
+      "crisp focus",
+      "aromatic summer",
+      "colorful rows",
+      "clear horizon",
+      "breezy atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a breezy low angle against the bright summer sky in a blooming lavender field, Charlotte holds her wide-brimmed straw hat against the wind in her white floral sundress with a radiant smile.",
+    "animaCaption": "She sits along a warm wooden path winding through endless blooming lavender fields under a brilliant blue summer sky. Trailing her fingertips lightly over swaying purple flower spikes, she tilts her head off-camera with a radiant, carefree smile. Vibrant violet rows sweep smoothly toward distant sunlit hills crowned by soft drifting cumulus clouds. Crisp afternoon light illuminates silvery leaves, tiny floating pollen sparkles, and rich amethyst shadows between rows. This expansive three-quarter composition celebrates bright open air and joyful midsummer color.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -56,6 +67,41 @@
       "low_angle",
       "from_below",
       "full_body"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "dense swaying rows of blooming purple lavender blossoms",
+        "bbox": [
+          0.46,
+          0.02,
+          0.99,
+          0.98
+        ]
+      },
+      {
+        "caption": "sunlit low wooden border marking the narrow field path",
+        "bbox": [
+          0.64,
+          0.04,
+          0.96,
+          0.34
+        ]
+      },
+      {
+        "caption": "fluffy white cumulus clouds over cerulean sky horizon",
+        "bbox": [
+          0,
+          0.06,
+          0.32,
+          0.96
+        ]
+      }
     ]
   }
 }

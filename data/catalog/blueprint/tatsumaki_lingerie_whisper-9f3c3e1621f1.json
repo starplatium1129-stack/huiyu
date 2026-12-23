@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3338,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "tatsumaki_lingerie_whisper",
     "characterId": "tatsumaki",
-    "title": "战栗的龙卷 · 虚空漂浮的傲慢念动力",
+    "title": "战栗的龙卷 · 深夜高层客厅的微光悬浮",
     "category": "私密内衣",
-    "action": "抱胸赤足悬浮在半空中，翠绿卷发如海藻般无重力散开，居高临下地微扬下巴，淡绿念动力光晕在身周流转，眼眸充满不屑却耳根微红。",
-    "location": "现代高层公寓宽敞客厅，家具与茶杯在念动力场中静静漂浮",
+    "action": "懒洋洋地斜倚在漂浮起的沙发软垫边缘，单手微抬轻拨半空旋转的茶杯，侧脸望向窗外霓虹。",
+    "location": "家具微浮、落地窗俯瞰夜色的高层公寓客厅",
     "timeOfDay": "深宵独自休整的放空时刻",
-    "lighting": "翠绿色的念动力荧光如极光般包裹身躯，在雪白肌肤上镀上剔透荧玉光泽",
-    "camera": "from below, medium shot",
-    "mood": "S级顶尖超能力者的傲慢与体型娇小的反差萌，霸道、任性而透着极度纯情",
+    "lighting": "城市霓虹透过落地玻璃洒入冷蓝微光，与身周淡淡翠绿荧光形成清冷幻想感",
+    "camera": "低角度广角斜拍，展现漂浮的家具与窗外城市天际线的空间张力",
+    "mood": "傲娇、空灵、寂静深夜的超然气息",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "现代高层公寓宽敞客厅，家具与茶杯在念动力场中静静漂浮。抱胸赤足悬浮在半空中，翠绿卷发如海藻般无重力散开，居高临下地微扬下巴，淡绿念动力光晕在身周流转，眼眸充满不屑却耳根微红。 她微微抬眸轻语——“喂，你那是什么眼神啊？！别以为我漂浮着就是给你欣赏的！再敢直勾勾盯着看，我就把你拧成麻花！”",
+    "description": "深夜高层公寓的宽敞客厅里，她轻倚在浮起的软垫扶手边微微悬空，淡绿微光托起茶杯与书本，目光傲然望向落地窗外的城市灯海。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -34,24 +34,38 @@
       "low_angle"
     ],
     "promptTokens": [
-      "floating",
-      "crossed arms",
-      "barefoot",
-      "looking down",
-      "blush",
-      "frown",
-      "living room",
-      "floating objects",
-      "window",
-      "green aura",
-      "green lighting",
-      "night",
-      "from below",
-      "medium shot"
+      "reclining",
+      "levitating",
+      "modern penthouse",
+      "looking away",
+      "off-camera gaze",
+      "floating teacup",
+      "hovering book",
+      "emerald luminescence",
+      "panoramic window",
+      "city skyline",
+      "cushioned sofa",
+      "coffee table",
+      "glass coasters",
+      "water carafe",
+      "magazine pages",
+      "minimalist shelves",
+      "sparkling dust",
+      "night lighting",
+      "cool indigo reflections",
+      "green rim light",
+      "high contrast",
+      "low angle",
+      "wide diagonal frame",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic sci-fi",
+      "aloof mood",
+      "serene night"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from a low upward angle inside a sleek night apartment where furniture and teacups drift weightlessly around her, Tatsumaki hovers barefoot with folded arms and an indignant glare while emerald psychic light flickers around her fingertips.",
-    "animaCaption": "Floating barefoot in midair above her high-rise living room surrounded by levitating teacups and glowing emerald telekinetic aura, she crosses her arms with a haughty blush as her sheer black waist-high side-slit slip dress billows around her bare legs.",
+    "promptProse": "Reclining weightlessly just inches above the edge of a cushioned modern sofa as faint green luminescence ripples beneath her, she gazes disdainfully off-camera toward the sprawling night skyline outside the tall glass wall while lightly directing a drifting teacup with one raised finger. Suspended in mid-air around the low coffee table float an open paperback book, a crystal saucer, and several softly tilting glass coasters. Scattered magazine pages, a half-full water carafe, and small cushion indentations bring grounded domestic texture to the floor below. A sleek minimalist shelving unit stands along the left wall, panoramic floor-to-ceiling windows dominate the right, and dim kitchen counters recede far into the background. Pale emerald energy glows cleanly against deep indigo city reflections as fine suspended dust sparkles inside a low wide diagonal candid frame.",
+    "animaCaption": "Reclining lightly just above a cushioned sofa with soft emerald luminescence glowing beneath her, she gazes off-camera toward night city lights while tilting a floating teacup with one finger. An open book, crystal saucer, and glass coasters hover effortlessly above the low coffee table. Scattered magazine pages, a water carafe, and cushion creases ground the room below. Minimalist shelves line the left wall, panoramic night windows dominate the right, and dark counters fade behind. Pale green glow contrasts cool urban blue light as sparkling dust hangs in a low wide candid shot.",
     "nsfwTokens": [
       "black dress",
       "black slip",
@@ -61,6 +75,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a minimalist inky-black sheer slip dress with slender straps and waist-high floating side slits revealing her bare shoulders and legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a hovering ceramic teacup and saucer illuminated in emerald glow",
+        "bbox": [
+          0.36,
+          0.14,
+          0.6,
+          0.32
+        ]
+      },
+      {
+        "caption": "panoramic floor-to-ceiling windows overlooking night city lights",
+        "bbox": [
+          0.04,
+          0.68,
+          0.82,
+          0.98
+        ]
+      },
+      {
+        "caption": "a modern low coffee table with scattered magazine pages",
+        "bbox": [
+          0.66,
+          0.24,
+          0.92,
+          0.62
+        ]
+      }
+    ]
   }
 }

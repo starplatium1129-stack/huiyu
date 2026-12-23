@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_r18_apartment_blue",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 969,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐在窗边弯起一腿，一手伸向背后拉链，另一手留在裙内",
+    "action": "屈膝坐在宽大明亮的公寓窗台上，一手轻搭膝头，另一手轻轻拨开垂落的窗纱，侧望窗外柔和蓝天出神",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "full body, eye-level",
+    "camera": "soft backlit three-quarter framing along the bright apartment windowsill with sheer curtains framing the morning skyline",
     "category": "成人",
     "characterId": "kurokawa_akane",
     "coverageTags": [],
@@ -17,28 +17,43 @@
     "id": "kurokawa_akane_r18_apartment_blue",
     "kreaStyleHint": "",
     "lighting": "宽大落地窗倾泻的淡金晨光与漫射天光",
-    "location": "晨光公寓窗边",
+    "location": "晨光洒满的现代公寓窗台与柔软坐垫旁",
     "mood": "温存依恋",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "long_zip_dress",
-    "promptProse": "Adult Akane reaches behind for her dress zipper while fingering herself beneath its loose skirt, seated with one leg bent on the window seat beside the billowing curtains. Pale-gold morning light and diffuse daylight enter through the tall window.",
+    "promptProse": "She sits comfortably on the wide sunlit wooden sill of a quiet apartment window during the early morning, drawing one knee lightly upward. One hand rests softly beside her hip while her other fingers gently draw back the edge of a sheer white curtain swaying in the breeze. Turning her profile toward the bright glass, she watches the pale blue sky and distant rooftops with a calm, reflective gaze. Sheer billowing drapery, a small ceramic teacup on a low side table, and potted greenery along the inner ledge establish an airy domestic quiet. Crisp morning daylight floods the glass pane, rim-lighting her hair and casting long soft shadows across the pale floorboards.",
     "promptTokens": [
       "1girl",
       "solo",
-      "adult",
-      "open long dress",
-      "bare breasts",
-      "sitting",
-      "bent leg",
-      "fingering",
-      "window seat",
-      "curtain",
-      "morning light",
-      "full body"
+      "seated on windowsill",
+      "knee drawn up",
+      "touching curtain",
+      "profile view",
+      "looking out window",
+      "reflective expression",
+      "calm mood",
+      "morning",
+      "modern apartment",
+      "wide window",
+      "sheer curtains",
+      "blue sky",
+      "distant rooftops",
+      "ceramic teacup",
+      "wooden stool",
+      "potted plant",
+      "pale floorboards",
+      "backlighting",
+      "soft daylight",
+      "rim light",
+      "airy atmosphere",
+      "blue and white palette",
+      "shallow depth of field",
+      "quiet solitude",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "window",
@@ -54,7 +69,42 @@
       "daylight"
     ],
     "timeOfDay": "清晨",
-    "title": "黑川茜 · 晴窗白纱长裙微敞",
-    "animaCaption": "One hand reaches behind for the dress zipper beside the billowing curtain."
+    "title": "黑川茜 · 晴窗晨光里的安静沉思",
+    "animaCaption": "In a quiet apartment bathed in early morning light, she sits on the wide window ledge with one knee drawn softly up. One hand touches the billowing edge of a sheer white curtain as she looks calmly out toward the bright pale sky. Clean morning sunlight pours through the glass, softly backlighting her hair and tracing delicate highlights along her profile. A small ceramic mug on an adjacent wooden stool and potted indoor leaves sit nearby in gentle focus. Pale blue tones and airy shadows fill the calm, unhurried room.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide wooden windowsill and glass pane",
+        "bbox": [
+          0.56,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "billowing sheer white curtain",
+        "bbox": [
+          0.02,
+          0.58,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "wooden stool with small ceramic cup",
+        "bbox": [
+          0.64,
+          0.06,
+          0.94,
+          0.28
+        ]
+      }
+    ]
   }
 }

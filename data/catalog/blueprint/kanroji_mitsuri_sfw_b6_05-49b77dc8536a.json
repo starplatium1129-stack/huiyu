@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1462,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "遮阳伞下抱高高刨冰，浪花打湿沙滩巾后护住樱花糖浆大笑",
+    "action": "欢快地屈膝坐在沙滩凉席上，双臂护住淋满粉色糖浆的高高刨冰碗，偏头看着拍湿席边的浪花灿烂大笑",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, horizontal framing",
+    "camera": "略低斜向构图，收入漫天祭典彩旗与湛蓝海浪",
     "category": "海滨度假",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -17,28 +17,46 @@
       "summer",
       "beach"
     ],
-    "description": "蜜璃穿着粉绿花纹泳装，双手举着堆得极高的彩色刨冰，坐在遮阳伞下笑得停不下来；浪花打湿脚边的条纹沙滩巾，她赶紧把最后一勺樱花糖浆护在怀里。",
+    "description": "热闹明媚的祭典海滩粉色遮阳伞下，她盘坐在凉席上双手护着高高的樱花刨冰，开怀大笑望向涌来的白浪。",
     "id": "kanroji_mitsuri_sfw_b6_05",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "saturated summer sun and sparkling surf",
-    "location": "festival beach with pink parasols",
-    "mood": "食欲与恋爱感一起满格的假日",
+    "lighting": "明艳阳光穿透粉色伞面，给沙滩凉席与晶莹碎冰染上梦幻暖粉光泽",
+    "location": "插满粉色遮阳伞的祭典海滨沙滩",
+    "mood": "明媚热烈、甜美欢脱",
     "negativeTokens": [],
     "outfitId": "sfw_beach",
-    "promptProse": "Mitsuri laughs and lifts the tall shaved ice with both hands to protect it from the wave crossing her towel. Parasol shade covers her seat against the sparkling surf.",
+    "promptProse": "She sits happily tucked on a woven straw beach mat beneath a bright pink parasol, cradling a towering bowl of cherry-syrup shaved ice with both hands while laughing off-camera toward foamy waves creeping up the sand. The brimming glass bowl, a small plastic spoon, and a bright festival paper fan anchor the foreground. Playful clutter includes tiny glistening puddles of melted pink syrup, scattered seashells glistening wet, and a stray wooden skewer dropped beside a fruit box. To the left stretch rows of vibrant pink parasols and swaying festival bunting, to the right sparkle turquoise ocean swells under clear summer clouds, and behind her rise festive timber food stalls. Bright midday sunlight glows pink through the parasol canopy against cool wet beach shadows as ocean spray drifts lightly past, framed from a candid low diagonal angle.",
     "promptTokens": [
-      "shaved ice",
-      "parasol",
-      "beach",
-      "medium shot",
-      "sitting",
-      "holding food",
-      "both hands",
-      "laughing",
-      "sunlight",
-      "waves"
+      "sitting on beach mat",
+      "holding shaved ice bowl",
+      "off-camera gaze",
+      "laughing at waves",
+      "festival beach",
+      "pink beach parasol",
+      "towering shaved ice",
+      "cherry syrup",
+      "paper festival fan",
+      "plastic spoon",
+      "wet seashells",
+      "swaying bunting flags",
+      "wooden food stalls",
+      "turquoise ocean swells",
+      "foaming waves",
+      "summer clouds",
+      "pink canopy glow",
+      "bright midday sun",
+      "cool wet shadows",
+      "ocean spray breeze",
+      "joyful energy",
+      "festive summer mood",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "vibrant palette",
+      "photo background"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "swimsuit",
@@ -53,7 +71,42 @@
       "summer"
     ],
     "timeOfDay": "日间",
-    "title": "甘露寺蜜璃 · 海滨刨冰大作战",
-    "animaCaption": "She lifts the shaved ice away from the wave crossing her towel."
+    "title": "甘露寺蜜璃 · 海滨祭典的粉色刨冰",
+    "animaCaption": "She sits tucked on a woven beach mat under a pink parasol, cradling a towering bowl of shaved ice while laughing off-camera at creeping waves. The brimming ice bowl, plastic spoon, and paper fan anchor the foreground. Melted pink syrup droplets, wet seashells, and a fruit box clutter the edge. Rows of pink parasols and bunting stretch left, turquoise ocean swells sparkle right, and wooden stalls rise behind. Sunlight glows warmly through the canopy against cool shadows, framed from a low diagonal angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright pink beach parasol canopy overhead",
+        "bbox": [
+          0.06,
+          0.14,
+          0.36,
+          0.84
+        ]
+      },
+      {
+        "caption": "towering bowl of pink shaved ice",
+        "bbox": [
+          0.54,
+          0.56,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "rows of festival bunting and beach stalls",
+        "bbox": [
+          0.16,
+          0.03,
+          0.6,
+          0.28
+        ]
+      }
+    ]
   }
 }

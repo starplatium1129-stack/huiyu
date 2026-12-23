@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_r18_b6_02",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1469,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "靠木栏湿透绿条纹长袜裹腿，上身赤裸单手探水底自抚，眼泛水光娇声呻吟",
+    "action": "安静地斜倚在露天硫磺温泉边缘的木质护栏旁，双手轻搭在温热的石阶与水面之间，微红脸颊望向被晚霞映照的升腾水汽。",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate vertical medium shot",
+    "camera": "略低斜侧构图，借由湿润木栏与前景水纹营造柔和梦幻的黄昏层次。",
     "category": "水光湿身",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -17,36 +17,51 @@
       "wet",
       "special_nsfw"
     ],
-    "description": "只穿着伊黑先生送的草绿色条纹过膝长袜泡在水里。蜜璃赤裸着上身靠在光滑的木栏边，被水泡湿的绿色长袜紧紧包裹着丰满强健的修长大腿。单手在热水中探入湿漉漉的花径快速抽弄，整个人舒服得眼角挂泪——「哈啊……温泉好舒服……樱饼好好吃……还有你……最喜欢了……」",
+    "description": "黄昏暮色染红的刀匠村露天温泉边，她安心倚靠着温润木栏凝望雾气氤氲的乳白泉水，四周枫影随晚风轻晃。",
     "id": "kanroji_mitsuri_r18_b6_02",
     "kreaStyleHint": "",
-    "lighting": "liquid_reflection_lighting",
-    "location": "刀匠村天然硫磺温泉·黄昏",
-    "mood": "湿身水光与私密自持",
+    "lighting": "落日余晖将升腾白汽染成蜜桃粉与琥珀金，远处木墙与山林沉入蓝紫暮色。",
+    "location": "黄昏时分的刀匠村露天硫磺温泉",
+    "mood": "温暖、放松、带着山村黄昏独有的温柔治愈感。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "green_striped_stockings",
-    "promptProse": "Mitsuri reclines in the outdoor spring wearing only her green striped stockings, touching herself beneath the water with her back against the smooth wooden railing, reflected water light crossing her wet stockings.",
+    "promptProse": "She rests leaning her back against the smooth weathered wooden balustrade of a natural outdoor sulfur hot spring at dusk, trailing one hand through warm milky water while gazing off-camera toward golden mist drifting across the basin. Along the flat wet stone coping sit a small cypress bath bucket, a delicate ceramic dish holding floating petals, and a carved wooden comb resting on dry rock. rustic details enrich the twilight bath, including glistening droplets across dark timber, fallen amber leaves stuck near the edge, mossy cracks between boulders, and steady plumes of fragrant vapor. Left, towering cedar trees darken into deep indigo, right, warm paper lanterns flicker along a wooden wall, and behind, jagged village rooftops fade beneath peach-pink sunset clouds. Radiant dusk gold contrasts with cool violet steam shadows, in a candid low angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "striped thighhighs",
-      "wet skin",
-      "masturbation",
-      "hand between legs",
-      "hot spring",
-      "steam",
-      "twilight",
-      "reclining",
-      "wooden railing",
-      "water reflection",
-      "medium shot"
+      "sulfur hot spring",
+      "dusk",
+      "wooden balustrade",
+      "leaning pose",
+      "off-camera gaze",
+      "looking at mist",
+      "trailing hand",
+      "milky warm water",
+      "rising steam",
+      "cypress bucket",
+      "ceramic dish",
+      "wooden comb",
+      "wet stone coping",
+      "fallen amber leaves",
+      "mossy boulders",
+      "cedar trees",
+      "paper lanterns",
+      "peach sunset clouds",
+      "village rooftops",
+      "dusk gold light",
+      "violet shadows",
+      "rustic bathhouse",
+      "peaceful warmth",
+      "candid low angle",
+      "angled framing",
+      "atmospheric haze",
+      "natural clutter",
+      "gentle mood",
+      "soft glow"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "wet",
@@ -62,7 +77,42 @@
       "water_droplets"
     ],
     "timeOfDay": "黄昏",
-    "title": "甘露寺蜜璃 · 绿白条纹过膝袜未脱的水光湿身",
-    "animaCaption": "Her back rests against the smooth wooden railing beneath the spring water."
+    "title": "甘露寺蜜璃 · 黄昏硫磺温泉的木栏微汽",
+    "animaCaption": "She leans against a weathered wooden balustrade inside a natural sulfur hot spring at dusk, trailing one hand in milky water while gazing off-camera at golden mist. A cypress bucket, ceramic petal dish, and wooden comb rest on flat stone. Water droplets, fallen amber leaves, and mossy cracks detail the edge. Dark cedars frame the left, glowing lanterns line a wall on the right, and village rooftops fade under peach clouds behind her. Dusk gold meets violet steam shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "small cypress bath bucket and wooden comb on wet stone",
+        "bbox": [
+          0.6,
+          0.68,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "glowing paper lantern mounted along dark weathered wood wall",
+        "bbox": [
+          0.12,
+          0.72,
+          0.44,
+          0.94
+        ]
+      },
+      {
+        "caption": "fallen amber leaves clinging to mossy hot spring boulder",
+        "bbox": [
+          0.72,
+          0.08,
+          0.92,
+          0.3
+        ]
+      }
+    ]
   }
 }

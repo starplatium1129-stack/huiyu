@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3383,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "nakano_miku_swimsuit_allure",
     "characterId": "nakano_miku",
-    "title": "中野三玖 · 泳池畔低头用吸管喝抹茶汽水的羞涩侧影",
+    "title": "中野三玖 · 泳池畔低头轻啜抹茶汽水的静谧侧影",
     "category": "夏日海滩",
-    "action": "曲腿坐在泳池边铺着的淡蓝色浴巾上，双手护住高腰泳裤边沿，侧头低低含着抹茶冷饮吸管，眼神悄悄上瞄",
-    "location": "热带度假酒店家庭式私人内庭泳池畔",
+    "action": "屈腿坐于泳池石砖边缘旁，低首轻含插着吸管的冰镇抹茶汽水杯，目光微垂带着羞涩笑意",
+    "location": "盛夏午后阳光明媚的度假酒店私人内庭泳池畔",
     "timeOfDay": "盛夏午后",
     "lighting": "树影斑驳的午后阳光照在水蓝色的泳池与瓷砖上，柔和漫射光为少女白皙的香肩与脸颊镀上柔粉色",
-    "camera": "medium shot, slightly low angle intimate framing, soft natural lighting, bashful romantic mood",
+    "camera": "wide sunlit summer courtyard shot across shimmering turquoise pool ripples and tropical palm shadows",
     "mood": "羞涩内敛、纯情守护与悄然萌动的少女情愫",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "蝉鸣在庭院棕榈树间拉长声调。三玖小心翼翼地把脖颈上的防水耳机往上推了推，高腰泳装适度地包裹着姣好的少女身线。她小口吸着抹茶汽水，额前的刘海稍稍遮住一只眼，悄悄用余光打量着身侧走近的身影，声音轻若蚊蚋——「那个……这个颜色，会不会看起来太保守了？但是二乃说……很适合我。你……觉得好看吗？」",
     "outfitId": "matcha_halter_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -40,27 +40,74 @@
       "summer_afternoon"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hair over one eye",
-      "matcha blue bikini",
-      "high-waist bikini",
-      "teal headphones around neck",
-      "sitting poolside on towel",
-      "drinking with straw",
-      "blushing shyly",
-      "looking up through bangs",
-      "summer afternoon",
-      "gentle ripples",
-      "depth of field",
-      "sunlight",
-      "water reflection",
-      "poolside"
+      "private courtyard pool",
+      "midsummer afternoon",
+      "stone pool edge",
+      "seated folded knees",
+      "chilled matcha soda",
+      "tall frosty glass",
+      "paper straw",
+      "sipping pose",
+      "turquoise pool ripples",
+      "golden water caustics",
+      "cream stucco walls",
+      "potted palm fronds",
+      "wooden deck chair",
+      "woven poolside mat",
+      "downward shy gaze",
+      "gentle summer reserve",
+      "bright daylight",
+      "crisp tropical shadows",
+      "wide resort shot",
+      "shallow depth of field",
+      "emerald drink highlight",
+      "breezy atmosphere",
+      "sunlit terrace",
+      "sparkling surface",
+      "peaceful relaxation",
+      "refreshing mood",
+      "warm sunlit tiles",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Nakano Miku sits bashfully on a poolside towel in her retro matcha-blue high-waisted bikini with teal headphones around her neck, sipping matcha soda through a straw while glancing up shyly through her bangs. Warm afternoon sunlight glints across the calm resort pool, casting gentle dancing caustic reflections across her modest high-waisted swimsuit.",
-    "animaCaption": "Soft afternoon poolside ripples bathe her modest, lovely silhouette as she gathers courage for your praise. Warm afternoon sunlight glints across the calm resort pool, casting gentle dancing caustic reflections across her modest high-waisted swimsuit.",
+    "promptProse": "She sits with knees drawn neatly beside the pale stone coping of a private resort courtyard pool during a sparkling midsummer afternoon. Holding a frosty tall glass of vibrant emerald matcha soda lightly with both hands, she lowers her lips gently toward a slim striped paper straw. Bright sunlight dances across rippling aquamarine water right beside her, projecting wavering golden caustics up cream stucco walls and potted palm fronds. A woven sun mat and shaded wooden deck chair rest peacefully across the sunlit terrace behind her calm side profile. Her downcast eyes glint shyly over the frosty rim, radiating breezy summer stillness and gentle sweet reserve.",
+    "animaCaption": "Seated gracefully with folded knees along the bright stone edge of a private tropical courtyard pool on a sunny afternoon, she relaxes in warm light. Holding a chilled glass of vivid green matcha soda, she leans downward slightly to sip slowly through a slim straw. Turquoise water ripples sparkle brightly beside her, casting wavy sunlit reflections across stucco arches and lush palm shadows. With soft shy eyes resting downward beside the frosty glass, she savors the cool midsummer treat. The wide resort framing highlights crisp daylight, emerald drink tones, and tranquil poolside calm.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "matcha soda glass",
+        "bbox": [
+          0.46,
+          0.44,
+          0.68,
+          0.6
+        ]
+      },
+      {
+        "caption": "turquoise pool",
+        "bbox": [
+          0.56,
+          0.04,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "palm fronds",
+        "bbox": [
+          0.08,
+          0.68,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

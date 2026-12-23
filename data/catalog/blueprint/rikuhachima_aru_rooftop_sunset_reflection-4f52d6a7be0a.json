@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_rooftop_sunset_reflection",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2108,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "rikuhachima_aru_rooftop_sunset_reflection",
     "characterId": "rikuhachima_aru",
     "outfitId": "hardboiled_casual_trench",
-    "title": "陆八魔阿露 · 黄昏天台的社长沉思",
+    "title": "陆八魔阿露 · 黄昏天台的安静侧影",
     "category": "都市风景",
-    "description": "老旧商业楼的高层天台，落日余晖将远处的都市地平线镀上一层壮丽熔金。阿露双手扶在生锈的铁栏杆上，大衣下摆与酒红色波浪发丝在晚风中猎猎翻飞。她微微侧过头望向身旁的老师，收敛了平日的夸张架势，琥珀色的眼眸在夕阳下泛着无比真挚而沉静的光芒。",
-    "recommendedSize": "1216x832",
-    "location": "weathered rooftop overlooking sunset metropolis",
-    "action": "她微微侧过头望向身旁的老师，收敛了平日的夸张架势",
+    "description": "略显斑驳的都市楼顶天台护栏边，她敛去平日的夸张架势安静倚坐下来，任由晚风吹动发梢望向落日城市。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰落日都市的略斑驳天台",
+    "action": "微侧身子倚靠在黄昏天台的金属栏杆与矮水泥台上，手臂自然搭着栏杆，微微偏头望向远方亮起万家灯火的橘红天际线。",
     "timeOfDay": "sunset",
-    "lighting": "brilliant golden hour rim lighting and warm dusk atmosphere",
-    "camera": "slightly low over-the-shoulder three-quarter rooftop angle, looking back over golden skyline, medium shot",
-    "mood": "宁静祥和",
-    "promptProse": "Framed from a slightly low over-the-shoulder three-quarter angle along the rusty rooftop railing, Rikuhachima Aru turns back with windblown wine-red hair and a rare, sincere gaze against the glowing sunset skyline.",
+    "lighting": "浓烈落日余晖将整座城市镀上熔金与珊瑚粉，楼顶水泥阴影拉得很长。",
+    "camera": "略低的宽幅斜侧构图，借由铁丝网与天际线拉出开阔电影感。",
+    "mood": "沉静、温柔、带着收起伪装后的真实与淡淡落寞。",
+    "promptProse": "She rests half-seated along a low weathered concrete parapet on a rooftop overlooking a sprawling city at sunset, leaning one arm loosely against the chained wire rail while turning her gaze off-camera toward the glowing horizon. Beside her on the chipped ledge sit a crushed canned coffee tin, a open pocket notebook, and a worn leather desk pen resting across the paper. rooftop details fill the frame, including dry moss along expansion joints, rust streaks near the fence bolts, chalk marks on the concrete, and drifting wind-blown scraps by the drain. Left, a bulky ventilation box casts long slate-blue shadows, right, endless mid-rise buildings catch brilliant orange reflections, and behind, highway lights flicker beneath streaked magenta clouds. Fiery sunset gold collides with cool violet shadows as warm breeze lifts dust specks, in a candid angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "rooftop",
-      "rusty railing",
+      "weathered rooftop",
       "sunset",
-      "golden hour",
-      "cityscape",
-      "windblown hair",
-      "calm sincere gaze",
-      "over-the-shoulder",
-      "slightly low angle",
-      "three-quarter view",
-      "looking back",
-      "medium shot",
-      "depth of field"
+      "photo background",
+      "city skyline",
+      "half-seated pose",
+      "leaning on parapet",
+      "off-camera gaze",
+      "horizon view",
+      "chain link fence",
+      "canned coffee",
+      "pocket notebook",
+      "ventilation box",
+      "rust streaks",
+      "dry moss",
+      "concrete ledge",
+      "distant highway lights",
+      "magenta clouds",
+      "fiery golden light",
+      "violet shadows",
+      "long shadows",
+      "windy dusk",
+      "reflective mood",
+      "quiet sincerity",
+      "candid angled framing",
+      "wide environmental shot",
+      "natural clutter",
+      "urban sunset",
+      "cinematic haze",
+      "warm contrast"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a slightly low over-the-shoulder rooftop angle against the golden cityscape, Aru turns back calmly as dusk wind lifts her wine-red hair.",
+    "animaCaption": "She sits half-leaning against a weathered rooftop parapet above a sunset city, arm resting along the wire fence while gazing off-camera at the horizon. A canned coffee tin, open pocket notebook, and pen rest beside her. Dry moss, rust streaks, and faint chalk marks texture the concrete. A ventilation box casts shadows on the left, glowing rooftops stretch on the right, and highway lights sparkle beneath magenta clouds behind her. Fiery gold meets violet shadows in a candid angled frame.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -52,6 +66,41 @@
       "over_the_shoulder",
       "slightly_low_angle",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "canned coffee tin and open pocket notebook on concrete ledge",
+        "bbox": [
+          0.6,
+          0.64,
+          0.8,
+          0.86
+        ]
+      },
+      {
+        "caption": "weathered metal ventilation box casting long sunset shadow",
+        "bbox": [
+          0.24,
+          0.04,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "glowing sunset city skyline behind chain link fence",
+        "bbox": [
+          0.1,
+          0.68,
+          0.48,
+          0.96
+        ]
+      }
     ]
   }
 }

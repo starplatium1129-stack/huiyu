@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "yuuka_r18_bedside_thigh_entanglement",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 925,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
   "data": {
-    "action": "独自仰卧屈起双腿，一手抓床单、一手腿间自抚",
+    "action": "安静地仰靠在微暖的床头软枕间，一手轻搭在起皱的浅色床单边缘，视线柔和地望向窗边缓缓浮动的晨光与微尘。",
     "adult": true,
     "adultArtistHint": "@mizuryu kei",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, directly overhead, vertical framing with foreshortened bent legs",
+    "camera": "略高斜侧俯拍构图，前景窗纱与床头闹钟营造宁静晨间节奏。，宽画幅",
     "category": "卧室缠绵",
     "characterId": "hayase_yuuka",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "成年优香独自在白色床单上屈起丰润双腿，一手抓紧床褥，另一手在腿间自抚，湿润痕迹与黑丝勒痕在晨光中清楚可见。",
+    "description": "破晓初透的温馨卧室里，她慵懒地仰靠在松软枕头与床褥间，柔和晨光透过薄纱窗帘铺满整张书桌与地毯。",
     "id": "yuuka_r18_bedside_thigh_entanglement",
     "kreaStyleHint": "",
-    "lighting": "窗纱透过的柔和淡金晨光与微尘浮光",
-    "location": "温馨私人卧室大床",
-    "mood": "深情极乐",
+    "lighting": "淡金与粉蓝交织的破晓微光穿过纱帘，温柔抚平室内冷暗角落。",
+    "location": "晨光初透的整洁私人卧室",
+    "mood": "慵懒、安心、充满周末清晨赖床时的恬静温柔。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,26 +29,39 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She draws her knees toward her chest with ankles crossed, gripping the white sheets while her other hand moves between her legs. Pale golden morning light filters through the sheer curtains.",
+    "promptProse": "She rests languidly propped against stacked pillows on a warm lived-in bed at dawn, letting one hand curl into the wrinkled sheet beside her while gazing off-camera toward the glowing morning curtains. On the oak nightstand sit a quiet analog alarm clock, a half-full glass of water, and a folded memo card beneath a brass reading lamp. bedroom touches add authenticity, including a neat stack of slim ledgers on a corner desk, a charging cable trailing behind the table leg, stray dust motes floating in early light, and indented pillow corners. Left, translucent white curtains brighten with peach sunrise, right, minimalist shelving holds tidy storage boxes, and behind, a closed door melts into cool morning shade. Gentle golden dawn light balances muted lavender shadows as breeze moves the drapes, in a candid angled selevated viewpoint.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "nude",
-      "thick thighs",
-      "on back",
-      "knees up",
-      "crossed ankles",
-      "masturbation",
-      "grabbing sheets",
-      "bed",
-      "morning",
-      "from above",
-      "curtains",
-      "morning light",
-      "medium shot"
+      "cozy bedroom",
+      "dawn",
+      "photo background",
+      "morning bed",
+      "reclining pose",
+      "off-camera gaze",
+      "looking at window",
+      "hand on sheet",
+      "soft pillows",
+      "wrinkled pale sheet",
+      "oak nightstand",
+      "analog alarm clock",
+      "water glass",
+      "brass lamp",
+      "stacked ledgers",
+      "charging cable",
+      "sheer curtains",
+      "peach sunrise",
+      "lavender shadows",
+      "dust motes",
+      "minimalist shelves",
+      "storage boxes",
+      "peaceful morning",
+      "relaxed mood",
+      "candid angled framing",
+      "slightly elevated angle",
+      "natural clutter",
+      "warm glow",
+      "quiet waking"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -62,7 +75,42 @@
       "tears_of_pleasure"
     ],
     "timeOfDay": "清晨破晓",
-    "title": "早濑优香 · 晨光微熹中的丰盈交尾",
-    "animaCaption": "Lying on her back, her knees draw toward her chest with ankles crossed above the white sheets."
+    "title": "早濑优香 · 晨光微熹中的安静醒转",
+    "animaCaption": "She rests against soft pillows on a cozy bed at dawn, fingers curled lightly in the pale sheet while gazing off-camera toward bright morning curtains. An analog clock, water glass, and folded memo sit on the oak nightstand. Stacked ledgers, a charging cable, and drifting dust motes add natural charm. White curtains glow peach on the left, neat shelving lines the right, and a closed door softens into shadow behind her. Soft dawn light meets lavender shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.26,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "analog alarm clock and glass of water on oak nightstand",
+        "bbox": [
+          0.54,
+          0.7,
+          0.78,
+          0.92
+        ]
+      },
+      {
+        "caption": "translucent white curtains glowing with peach dawn sunlight",
+        "bbox": [
+          0.09,
+          0.04,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "neatly stacked slim ledgers on corner wooden desk",
+        "bbox": [
+          0.72,
+          0.06,
+          0.92,
+          0.26
+        ]
+      }
+    ]
   }
 }

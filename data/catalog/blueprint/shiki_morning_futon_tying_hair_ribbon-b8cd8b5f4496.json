@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_morning_futon_tying_hair_ribbon",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1341,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐在被褥边双手撩起发丝，嘴唇咬着发带准备束发，衣襟微敞眼神慵懒",
-    "camera": "intimate slightly high three-quarter angle over sunlit tatami futon catching ribbon between lips and loose collar, cowboy shot",
+    "action": "坐在折叠被褥边缘双手轻撩耳边黑发，指尖整理发梢望向晨光洒入的庭院绿意微显慵懒",
+    "camera": "Calm diagonal morning shot looking across freshly woken tatami toward sunlit wooden veranda and garden maple.",
     "category": "晨间女友",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -22,23 +22,36 @@
     "mood": "晨间慵懒",
     "negativeTokens": [],
     "outfitId": "casual_blue_kimono",
-    "promptProse": "Captured from an intimate slightly high three-quarter perspective at the edge of the sunlit tatami futon, Shiki gathers her short hair with both hands holding a black ribbon between her lips as morning shoji light traces her loosened blue kimono collar.",
+    "promptProse": "She sits lazily at the edge of a folded morning futon inside a serene tatami room filled with the fresh scent of woven rush grass and crisp early air. Both hands lift gracefully to gather messy short dark strands behind her head as she blinks drowsily toward the bright sunlit garden outside. Pale gold morning rays stream across the polished wooden veranda, casting crisp swaying shadows of green maple leaves onto the paper screen edges. A low ceramic teacup sits undisturbed near the corner pillar in calm morning stillness. Effortless domestic grace and quiet peaceful awakening harmonize gently inside the airy room.",
     "promptTokens": [
-      "ribbon in mouth",
-      "tying hair",
-      "futon",
-      "tatami",
-      "cowboy shot",
-      "sitting",
-      "both hands",
-      "lazy gaze",
-      "morning light",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "1girl",
+      "solo",
+      "seated",
+      "futon edge",
+      "gathering hair",
+      "sleepy expression",
+      "looking at garden",
+      "tatami room",
+      "wooden veranda",
+      "maple leaves",
+      "paper screen",
+      "morning sunlight",
+      "diagonal rays",
+      "leaf shadows",
+      "ceramic teacup",
+      "folded cushions",
+      "indoor",
+      "morning",
+      "calm mood",
+      "fresh green palette",
+      "warm natural light",
+      "serene awakening",
+      "minimalist room",
+      "soft shadows",
+      "quiet elegance",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "tatami_room",
       "futon",
@@ -56,7 +69,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "清晨",
-    "title": "两仪式 · 晨光微醒的咬发带束发",
-    "animaCaption": "Captured from an intimate slightly high three-quarter angle across the morning-lit tatami futon, Shiki gathers her hair with both hands holding the black ribbon between her lips with her blue kimono collar loose."
+    "title": "两仪式 · 晨光微醒的慵懒束发",
+    "animaCaption": "Seated quietly atop a soft morning futon in a bright Japanese room, she lifts both hands casually to gather tousled dark hair behind her neck. Her calm, sleepy gaze drifts toward open wooden veranda doors revealing fresh emerald garden leaves catching early golden sunlight. Clean diagonal rays illuminate the woven tatami texture, casting soft botanical silhouettes across pale plaster walls. A serene ceramic cup rests nearby beside a neat stack of folded cushions. Peaceful morning stillness, fresh natural palette, gentle waking atmosphere, clean architectural framing.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open veranda framing sunlit green garden maple leaves",
+        "bbox": [
+          0.04,
+          0.64,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "soft morning futon spread over woven tatami mats",
+        "bbox": [
+          0.58,
+          0.04,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "small ceramic teacup resting near the corner wooden pillar",
+        "bbox": [
+          0.56,
+          0.08,
+          0.72,
+          0.22
+        ]
+      }
+    ]
   }
 }

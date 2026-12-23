@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "ishtar_nsfw_throne_supine_devotion",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 260,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "ishtar_nsfw_throne_supine_devotion",
-    "title": "伊什塔尔 · 神座下的奉献夜",
+    "title": "伊什塔尔 · 星辉神座下的静夜憩息",
     "category": "成人私密",
     "characterId": "ishtar_fate",
     "description": "女神在圣座上仰起头，婚纱般的薄纱散落在台阶上。动情的欢愉让她的十指扣紧了王座扶手，金环耳饰在散发间摇晃，红瞳里泛起诸神都不曾见过的泪光——「哈啊……这里、这里可是本女神的圣座……要、要对圣座温柔一点……凡、凡人的大胆……也太越权了……」",
-    "location": "神殿圣座台阶",
-    "action": "仰卧神殿圣座台阶双腿轻微分开自抚，金纱散落金环摇晃，红瞳含泪恍惚喘息",
+    "location": "铺满金色星纹大理石的宏伟神殿圣座台阶",
+    "action": "仰倚在凉滑的深色大理石圣座台阶上，单手轻抬指尖仿佛触碰高空垂落的星光，双眸微阖神情恍惚宁静。",
     "timeOfDay": "深夜",
     "lighting": "圣座烛台的暖光与金饰反光",
-    "camera": "full-body shot, first-person view, from above",
+    "camera": "Elevated sweeping high-angle shot framing her reclining form diagonally across glowing gilded steps bathed in cool midnight moonlight.，宽画幅",
     "mood": "女神失守、越权甜蜜",
     "sceneTags": [
       "nsfw",
@@ -27,28 +27,40 @@
       "tears",
       "jewelry"
     ],
-    "promptProse": "Adult Ishtar reclines against the throne steps, one hand gripping the armrest and the other resting at her inner thigh. Thin veils lie around her in the candlelight.",
+    "promptProse": "Reclining gracefully along the wide sweeping curves of dark veined marble steps directly beneath an imposing celestial throne, she lets her long dark hair fan softly across the smooth gilded inlay. One arm rests lightly along her side while the other lifts lazily upward toward silver moonbeams pouring straight through an open starry dome overhead. Delicate brass floor lanterns flicker faintly along the lower landing, painting warm amber halos that mingle quietly with crisp cerulean starlight. Fine golden leaf patterns trace intricate constellations across every polished stair riser. Her half-lidded crimson gaze drifts serenely upward into infinite night sky, enveloped in hushed sacred grandeur.",
     "nsfwProse": "",
     "promptTokens": [
-      "adult",
-      "temple",
-      "throne",
-      "marble steps",
-      "veil",
-      "topless",
-      "on back",
-      "spread legs",
-      "arched back",
-      "hand between legs",
-      "hoop earrings",
-      "tears",
-      "candlelight",
-      "lying on back",
-      "hand on armrest",
-      "hand on thigh"
+      "temple throne steps",
+      "midnight",
+      "reclining pose",
+      "dark marble stairs",
+      "gold constellation inlay",
+      "long dark hair",
+      "raised slender hand",
+      "half-lidded gaze",
+      "looking upward",
+      "off-camera gaze",
+      "silver moonbeams",
+      "open starry dome",
+      "sapphire starlight",
+      "brass floor lanterns",
+      "amber halos",
+      "polished stone",
+      "celestial throne",
+      "sacred grandeur",
+      "quiet atmosphere",
+      "high-angle shot",
+      "diagonal composition",
+      "warm cool contrast",
+      "glowing dust",
+      "opulent temple",
+      "shallow depth of field",
+      "dreamy mood",
+      "crisp reflections",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -70,6 +82,41 @@
       "red_eyes"
     ],
     "identityProseOverride": "Ishtar from Fate/Grand Order, a goddess with loose black hair and red eyes.",
-    "animaCaption": "Lying on her back with her legs parted, one hand grips the throne armrest while the other rests at her inner thigh."
+    "animaCaption": "Reclining gracefully along broad dark marble steps beneath a towering celestial temple throne, she spreads her long dark hair across shimmering gold constellation inlays. One slender hand rises gently toward silver moonbeams streaming through an open starry oculus far overhead. Flickering brass lanterns along the landing cast warm amber glows that soften cool sapphire starlight across the stone. Her half-lidded gaze rests dreamily upward toward the quiet night zenith. Elevated high-angle framing blends hushed reverence with radiant nocturnal elegance.",
+    "mossCharacterBox": [
+      0.28,
+      0.24,
+      0.86,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "celestial throne",
+        "bbox": [
+          0.04,
+          0.3,
+          0.38,
+          0.7
+        ]
+      },
+      {
+        "caption": "brass floor lantern",
+        "bbox": [
+          0.44,
+          0.08,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "gold inlay steps",
+        "bbox": [
+          0.62,
+          0.14,
+          0.96,
+          0.9
+        ]
+      }
+    ]
   }
 }

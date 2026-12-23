@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "makina_living_room_knee_hug_dad_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1795,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "makina_living_room_knee_hug_dad_whisper",
-    "title": "入巢莳菜 · 客厅沙发依偎雄二膝头的安详晨曦",
+    "title": "入巢莳菜 · 客厅沙发晨曦里的安详假寐",
     "characterId": "irisu_makina",
     "outfitId": "oversized_dad_shirt",
     "adult": false,
     "category": "温馨日常",
     "description": "清晨柔和纯净的晨光透过落地窗纱帘洒在美滨学园宿舍的布艺沙发上。莳菜身上套着一件宽大洁白的男士衬衫，衬衫长长地下垂盖过臀部，领口松垮地露出精致的锁骨与雪白小香肩。她像一只慵懒黏人的小猫般整个人蜷缩在雄二身侧，双手环抱着雄二的大腿，下巴软绵绵地搁在雄二膝头假寐。系着蓝丝带的浅棕双马尾随着安稳的呼吸轻轻伏在肩畔，嘴角挂着安心甜美的浅笑，整个世界在此刻静止为最温暖的避风港。",
-    "location": "美浜学园宿舍洒满温暖晨曦的舒适布艺客厅沙发",
-    "action": "蜷缩在沙发上像考拉一样依偎着雄二的膝盖假寐，双手环抱雄二双腿，下巴抵在膝头，神情安恬",
+    "location": "洒满温暖晨曦的舒适布艺客厅沙发",
+    "action": "蜷缩在柔软宽大的布艺沙发角落枕着蓬松靠垫闭目假寐，神情安恬松弛",
     "timeOfDay": "清晨",
     "lighting": "晨曦透过薄白窗帘漫射进来的纯净柔和白金色顺光与空气感光尘",
-    "camera": "slightly high angle, three-quarter view, warm medium shot",
+    "camera": "peaceful horizontal three-quarter framing across the sunlit living room sofa, radiant morning beams warming plush cushions",
     "mood": "安恬依恋",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "emotional",
       "character_featured"
@@ -41,31 +41,73 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sunlit living room",
-      "fabric sofa",
+      "sunny living room",
+      "early morning light",
+      "linen upholstered sofa",
+      "curled sleeping pose",
+      "plump sofa cushion",
+      "bolster pillow",
+      "closed eyes",
+      "contented peaceful smile",
       "sheer white curtains",
-      "soft morning light",
-      "sunbeams",
-      "curled up",
-      "snuggling",
-      "resting head on knee",
-      "arms around legs",
-      "peaceful smile",
-      "eyes closed",
-      "gentle expression",
-      "light brown twintails",
-      "blue ribbons",
-      "bare legs",
-      "barefoot",
-      "warm atmosphere",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "wooden coffee table",
+      "ceramic teapot",
+      "potted green plants",
+      "oak wall paneling",
+      "hardwood floorboards",
+      "golden sunbeams",
+      "soft contact shadows",
+      "gentle breeze",
+      "domestic comfort",
+      "airy atmosphere",
+      "horizontal three-quarter angle",
+      "warm pastel palette",
+      "shallow depth of field",
+      "tranquil mood",
+      "anime illustration",
+      "crisp linework",
+      "delicate bounce light",
+      "photo background"
     ],
-    "promptProse": "Framed from a tender slightly high three-quarter angle on a cozy dorm sofa washed in morning sunbeams through sheer curtains, Makina curls affectionately against Yuuji's legs in an oversized white collared shirt. With her arms circling his legs and her chin resting on his knee, her blue-ribboned light brown twintails settle softly in peaceful morning serenity.",
+    "promptProse": "Golden early-morning sunlight floods across a spacious, tidy living room lined with pale oak paneling and potted green plants. Curled peacefully into a snug corner of a deep linen-upholstered sofa, she rests her cheek softly atop a plump cotton cushion with both arms tucked lightly around a folded bolster pillow. Her eyes stay serenely closed and her breathing looks slow and unhurried, softened by a faint contented smile. A low wooden coffee table bearing a ceramic teapot and an open picture book occupies the warm diagonal shadow across the floorboards. Sheer white curtains billow gently in the fresh morning breeze, filling the calm room with unhurried domestic comfort.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from a gentle slightly high three-quarter angle across a sunlit morning sofa, Makina curls up in an oversized white dress shirt with bare legs tucked close, resting her chin peacefully on her companion's knee with her blue-ribboned light brown twintails relaxed beside her."
+    "animaCaption": "She curls snugly along the plush corner of a wide sunlit living room sofa during early morning. Resting her chin gently against a plump soft cushion, she hugs a folded bolster pillow close with peaceful ease. Her eyes remain calmly shut while warm sunrise rays brush delicate golden highlights across her cheek and hair. Potted leafy plants, a timber coffee table, and a steaming ceramic teapot rest quietly in the bright airy background. Sheer window curtains catch the gentle morning breeze, bathing the tranquil lounge in soft reassuring warmth.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "plump sofa cushion",
+        "bbox": [
+          0.34,
+          0.14,
+          0.76,
+          0.44
+        ]
+      },
+      {
+        "caption": "ceramic teapot",
+        "bbox": [
+          0.56,
+          0.74,
+          0.72,
+          0.88
+        ]
+      },
+      {
+        "caption": "sheer white curtains",
+        "bbox": [
+          0.04,
+          0.04,
+          0.7,
+          0.24
+        ]
+      }
+    ]
   }
 }

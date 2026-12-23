@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3362,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "fiona_frost_swimsuit_allure",
     "characterId": "fiona_frost",
-    "title": "夜帷 · 奢华海滩遮阳伞下的绝密心率过载",
+    "title": "夜帷 · 海滨遮阳伞下的静默观察",
     "category": "夏日海滩",
-    "action": "端坐在躺椅边缘，手握报纸做侦查掩护，墨镜微垂，表面冰冷如霜的面容下，耳根早已泛起无法抑制的绯红",
-    "location": "海滨奢华度假酒店专属私人遮阳伞下的双人躺椅",
+    "action": "端正地坐在沙滩躺椅边缘，双手举着摊开的英文报纸遮挡半侧，视线越过纸沿斜望闪耀的蓝色海面",
+    "location": "度假海滩私人遮阳伞下的木质双人躺椅",
     "timeOfDay": "上午十一点",
-    "lighting": "遮阳伞边缘折射进来的耀眼热带白光，在冷白短发与白皙毫无瑕疵的面孔上勾勒出极具反差的高冷美感",
-    "camera": "medium shot, eye level, stylish espionage thriller aesthetic, poker face with hidden blush",
-    "mood": "表面绝对冷静、内心情绪疯狂暴走反差萌",
+    "lighting": "上午十一点清透海风日光打亮白色遮阳伞与细沙，椅面笼罩清爽冷蓝阴影",
+    "camera": "略低斜向广角构图，保留宽阔海平面与优雅度假氛围",
+    "mood": "冷峻反差、明媚克制",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "沙滩上的阳光灿烂明丽。代号「夜帷」的顶尖特工手持报纸遮掩视线，纯白竞速泳装将完美无瑕的线条修饰得如同冰雕。墨镜滑下鼻梁，那张在审讯室里让无数敌人胆寒的极寒扑克脸此刻一片平静，但内心独白早已如狂潮般咆哮——（『黄昏前辈就坐在相距不到三十厘米的左侧沙滩椅上！他看了我换上的新泳装整整三秒钟！这绝对意味着……妻子候补的评估得分上升了十万分！好想立刻和前辈一起游向天涯海角！！』）",
+    "description": "阳光明媚的度假海滩私人遮阳伞下，她端坐在双人躺椅边缘手捧折叠报纸，看似冷静却默默望向海浪方向。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,25 +37,74 @@
       "bright_daylight"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short pale blue hair",
-      "blue eyes",
-      "white competition swimsuit",
-      "sunglasses tilted down",
-      "holding newspaper",
-      "beach lounge chair",
-      "stone-cold expression",
-      "bright summer sunlight",
-      "slight blush on ear",
-      "sleek athletic silhouette",
+      "sitting upright on lounger",
+      "holding folded newspaper",
+      "off-camera gaze",
+      "looking across ocean",
+      "luxury resort beach",
+      "white canvas umbrella",
+      "wooden beach lounger",
+      "iced citrus water",
+      "woven straw basket",
+      "paperback book",
+      "fine pale sand",
+      "linen napkin",
+      "glittering azure ocean",
+      "distant buoys",
+      "swaying palm fronds",
+      "whitewashed terrace wall",
+      "bright morning sun",
+      "cool cerulean shade",
+      "newspaper fluttering",
+      "sea breeze motion",
+      "composed demeanor",
+      "crisp summer mood",
+      "low wide angle",
+      "three-quarter candid framing",
       "depth of field",
-      "cinematic lighting"
+      "high contrast daylight",
+      "vacation atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Fiona Frost maintains an absolute poker face on a luxury beach lounge in her sleek white racing swimsuit, peering over her sunglasses with a completely hidden, explosive internal devotion.",
-    "animaCaption": "Immaculate white fabric and cool composure conceal a wildly racing heartbeat beneath the shade of the beach umbrella.",
+    "promptProse": "She sits stiffly upright along the edge of a wide slatted resort lounger beneath a crisp white canvas umbrella, holding a folded newspaper neatly in front of her while glancing off-camera across the sunlit shoreline. The wooden chair frame, a small frosted glass of iced citrus water, and a woven straw side basket anchor the foreground. Subtle beach clutter includes a crumpled corner of a paperback book, tiny grains of pale sand swept onto the frame, and a folded linen napkin tucked beneath the coaster. To the left stretches glittering azure ocean dotted with distant buoys, to the right rise manicured resort palm fronds swaying slowly, and behind her glimmers the whitewashed terrace wall. Bright eleven o'clock sun clashes sharply with cool cerulean umbrella shade as a warm sea breeze ruffles the newspaper edges, framed from a candid low three-quarter wide angle.",
+    "animaCaption": "She sits upright on a wooden resort lounger under a white canvas umbrella, holding a folded newspaper while glancing off-camera across the shoreline. The slatted chair frame, frosted citrus drink, and woven side basket anchor the foreground. A paperback book, fine sand grains, and a folded napkin add realistic detail. Glittering azure water spans left, swaying palm fronds rise right, and a whitewashed wall gleams behind. Bright sun meets cool umbrella shade as breeze ruffles the newspaper, framed from a low wide angle.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "white canvas beach umbrella overhead",
+        "bbox": [
+          0.06,
+          0.14,
+          0.34,
+          0.84
+        ]
+      },
+      {
+        "caption": "iced citrus glass and woven basket",
+        "bbox": [
+          0.6,
+          0.64,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "glittering azure ocean shoreline left",
+        "bbox": [
+          0.26,
+          0.03,
+          0.72,
+          0.28
+        ]
+      }
+    ]
   }
 }

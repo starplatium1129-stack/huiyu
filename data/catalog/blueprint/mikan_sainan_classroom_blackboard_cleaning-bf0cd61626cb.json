@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mikan_sainan_classroom_blackboard_cleaning",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1924,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mikan_sainan_classroom_blackboard_cleaning",
     "characterId": "yuuki_mikan",
-    "title": "结城美柑 · 放学后初中教室擦黑板的值日回眸",
+    "title": "结城美柑 · 夕阳教室的值日时光",
     "description": "放学后的彩南中学初中部空旷教室内，夕阳将课桌拉出长长的影子。美柑身穿整洁的初中部水手服制服，正踮起脚尖用板擦擦拭黑板高处的粉笔字。听到门边脚步声，她轻巧转过身来，手中扬起淡淡的粉笔微尘，露出元气体贴的微笑。",
     "category": "相伴日常",
-    "location": "彩南中学初中部夕阳下的教室讲台",
-    "action": "踮脚擦黑板，听到动静回头露出明朗温暖的笑容",
+    "location": "彩南中学夕阳斜照的教室讲台与黑板前",
+    "action": "坐靠在讲台木桌沿上，手执沾着粉笔灰的黑板擦轻轻拍落浮尘，侧首露出温暖明朗的笑容",
     "mood": "青春温馨",
     "lighting": "金黄色的夕阳斜照整面黑板与窗格",
     "timeOfDay": "黄昏",
-    "camera": "cowboy shot, eye level",
+    "camera": "wide warm classroom shot framed past rows of empty wooden desks",
     "outfitId": "sainan_junior_uniform",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "classroom",
       "blackboard",
@@ -31,25 +31,75 @@
       "sunset_light"
     ],
     "promptTokens": [
-      "classroom",
-      "sainan junior uniform",
-      "navy sailor collar",
-      "pleated skirt",
-      "standing by blackboard",
-      "holding chalk eraser",
-      "erasing board",
-      "looking back over shoulder",
-      "cheerful bright smile",
-      "brown hair half updo",
-      "cowboy shot",
-      "warm orange sunset rays",
-      "empty desks"
+      "school classroom",
+      "golden sunset",
+      "wooden desks",
+      "front lectern",
+      "perched pose",
+      "chalkboard eraser",
+      "green chalkboard",
+      "chalk dust",
+      "warm smile",
+      "off-camera gaze",
+      "pastel chalk sticks",
+      "wooden chalk tray",
+      "slanted sunbeams",
+      "tall windows",
+      "empty room",
+      "wide framing",
+      "nostalgic mood",
+      "amber palette",
+      "long shadows",
+      "soft backlight",
+      "after-school calm",
+      "realistic interior",
+      "photo background",
+      "detailed wood grain",
+      "floating motes",
+      "depth of field",
+      "peaceful atmosphere",
+      "gentle glow"
     ],
-    "promptProse": "Reaching on tiptoe to erase the upper blackboard in the empty classroom, her sailor uniform pleats catch the amber dusk. She turns back with the chalk eraser in hand, beaming warmly as footsteps approach the doorway.",
-    "animaCaption": "She pauses while cleaning the classroom blackboard, turning back with a bright sunset smile.",
+    "promptProse": "Inside an empty school classroom flooded with deep golden sunset, bright light streams across long rows of neatly aligned wooden desks. She rests perched casually along the edge of the front wooden lectern, holding a felt chalkboard eraser while turning her face toward the glowing doorway. A warm cheerful smile lights her expression as tiny clouds of white chalk dust sparkle delicately in the slanting amber beams. The wide dark green chalkboard behind her shows soft wiped swirls beside a tray of pastel chalk sticks and a sliding calendar. Nostalgic evening rays soften every corner, evoking peaceful after-school warmth.",
+    "animaCaption": "Late sunset fills an empty school classroom with warm orange beams across tidy wooden desks. She sits perched lightly on the front wooden lectern, holding a felt eraser near the dark green chalkboard. Turning warmly toward the sunlit side window, she smiles gently as sparkling chalk dust drifts through the golden air. Soft eraser streaks, pastel chalk sticks, and a wooden tray detail the wide chalkboard behind her. Nostalgic amber tones, crisp shadow lines, and realistic classroom depth deliver classic after-school serenity.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.36,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide dark green chalkboard with chalk dust streaks",
+        "bbox": [
+          0.06,
+          0.06,
+          0.56,
+          0.9
+        ]
+      },
+      {
+        "caption": "front wooden teacher lectern catching sunset light",
+        "bbox": [
+          0.54,
+          0.18,
+          0.94,
+          0.62
+        ]
+      },
+      {
+        "caption": "rows of empty wooden student desks in soft focus",
+        "bbox": [
+          0.58,
+          0.66,
+          0.98,
+          0.98
+        ]
+      }
     ]
   }
 }

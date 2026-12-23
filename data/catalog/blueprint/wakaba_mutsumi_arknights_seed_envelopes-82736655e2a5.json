@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_seed_envelopes",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2968,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_seed_envelopes",
     "characterId": "wakaba_mutsumi_arknights",
@@ -12,11 +12,11 @@
     "title": "若叶睦 · 种子信封",
     "category": "泰拉日常",
     "description": "她把种子分进几个小纸袋，逐一写上名称。最后一个袋子写错了一笔，睦就把那一面折到背后。",
-    "location": "书桌旁",
-    "action": "在纸袋上写种子名称",
+    "location": "窗边安静的木质书桌旁",
+    "action": "坐于书桌前低头专注地在牛皮纸袋上工整书写种子名称",
     "timeOfDay": "午后",
     "lighting": "桌边日光",
-    "camera": "high angle, from above, three-quarter medium shot",
+    "camera": "soft oblique wide angle past the sunlit desk edge, neat rows of kraft paper envelopes laid out beneath bright afternoon foliage shadows",
     "mood": "认真",
     "sceneTags": [
       "sitting",
@@ -28,30 +28,82 @@
       "from_above",
       "medium_shot"
     ],
-    "promptProse": "Captured from a serene high angle looking down over a sunlit pale wooden desk, Mutsumi prints careful plant labels onto kraft paper seed envelopes. A glass jar filled with dried cucumber seeds and tidy stacks of seed pouches sit neatly across the tabletop in clear morning window light.",
-    "animaCaption": "Viewed from a clean high angle above a sunlit wooden desk, Mutsumi neatly labels small brown kraft seed envelopes with a felt-tip pen beside a glass jar of dried cucumber seeds.",
+    "promptProse": "Seated quietly at a warm wooden desk beside an open garden window, she leans slightly forward over a tidy row of folded kraft paper seed envelopes. Her right hand guides a fine black pen slowly across a crisp packet, carefully lettering each botanical name in neat delicate strokes. With calm composure, her downward gaze concentrates wholly on the textured paper surface beneath her fingertips. Small glass jars filled with assorted seeds, a brass ruler, and a folded linen cloth rest smoothly beside an open botanical sketchbook. Dappled afternoon light shifts across the grain of the desk, turning the simple task into a quiet moment of meditative calm.",
+    "animaCaption": "She sits peacefully at a sunlit wooden desk carefully writing seed names onto neatly folded brown paper envelopes. Her steady hand holds a dark pen while her quiet eyes stay fixed on the crisp ink letters forming on the packet. Arranged across the timber surface sit small corked seed vials, an illustrated plant notebook, and dried leaf clippings. Soft window light projects dappled green leaf shadows along the pale plaster wall and tabletop. The unhurried afternoon scene feels gentle, orderly, and deeply serene.",
     "promptTokens": [
-      "sitting at desk",
-      "writing on kraft envelope",
-      "seed packets",
-      "glass jar of seeds",
-      "felt tip pen",
       "wooden desk",
-      "indoor plant",
-      "window light",
-      "morning atmosphere",
-      "high angle",
-      "from above",
-      "three-quarter view",
-      "medium shot"
+      "afternoon",
+      "seated",
+      "kraft paper envelopes",
+      "seed packets",
+      "black pen",
+      "handwriting",
+      "glass seed jars",
+      "botanical sketchbook",
+      "brass ruler",
+      "dried leaves",
+      "open window",
+      "leaf shadows",
+      "dappled sunlight",
+      "downward gaze",
+      "calm expression",
+      "steady hands",
+      "leaning forward",
+      "neat arrangement",
+      "oblique wide shot",
+      "soft focus",
+      "warm wood grain",
+      "quiet meditation",
+      "natural light",
+      "pastel wall",
+      "minimalist desk",
+      "gentle mood",
+      "depth of field",
+      "peaceful afternoon",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.82,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "paper seed envelopes",
+        "bbox": [
+          0.62,
+          0.34,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "glass seed jars",
+        "bbox": [
+          0.44,
+          0.74,
+          0.7,
+          0.92
+        ]
+      },
+      {
+        "caption": "botanical sketchbook",
+        "bbox": [
+          0.56,
+          0.08,
+          0.84,
+          0.3
+        ]
+      }
+    ]
   }
 }

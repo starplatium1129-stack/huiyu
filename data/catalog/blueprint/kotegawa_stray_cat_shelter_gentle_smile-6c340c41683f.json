@@ -1,43 +1,56 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_stray_cat_shelter_gentle_smile",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1253,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "蹲在纸箱前单手轻抚小花猫下巴，百褶裙微拢，眼神极尽温柔，嘴角漾起浅笑",
-    "camera": "medium shot, eye-level with the crouching subject",
+    "action": "蹲在避雨纸箱前单手轻抚小花猫下巴，目光极尽温柔地注视着蜷缩的幼猫。",
+    "camera": "低角度平视斜拍，贴近地面与小猫同高视角捕捉细腻互动",
     "category": "日常纯善",
     "characterId": "kotegawa_yui",
     "coverageTags": [
       "daily"
     ],
-    "description": "放学后雨过天晴的安静小巷拐角处，水洼倒映着碧蓝天光。唯换上端庄的针织开衫与百褶长裙，收起雨伞，温柔地蹲在一只躲在纸箱里的受伤小花猫面前。她伸出一只纤细白嫩的手指，轻轻挠着小猫的下巴，嘴角绽放出平日严厉外表下绝难得见的圣洁纯真微笑，眼神中满是少女独有的纯情与怜爱。",
+    "description": "雨后傍晚的居民区青石板小巷湿润安静，她蹲在木栅栏旁的纸箱前轻抚一只小花猫，嘴角噙着温柔浅笑。",
     "id": "kotegawa_stray_cat_shelter_gentle_smile",
-    "lighting": "雨后初霁的透亮金黄斜阳穿透巷道木格栅形成的丁达尔光束",
+    "lighting": "雨后云隙漏出的柔和橘光映亮湿润青石板，与深巷微凉青灰阴影相衬",
     "location": "居民区青石板小巷木栅栏旁纸箱前",
-    "mood": "纯真温柔",
+    "mood": "柔软善意、雨后清新、治愈宁静",
     "negativeTokens": [],
     "outfitId": "casual_sweater",
-    "promptProse": "Yui crouches beside the cardboard shelter and scratches the kitten gently beneath its chin with one fingertip. Sunlight through the wooden fence falls across her hand and the rain-darkened paving.",
+    "promptProse": "She crouches on rain-darkened flagstones beside a wooden neighborhood fence, extending one careful hand to stroke beneath the chin of a calico kitten curled inside an open cardboard shelter while her softened smile remains fixed on the purring animal. A plastic saucer of fresh water sits beside the carton corner next to a clear folded umbrella leaned against the wet timber slats. Shalpuddles mirror bits of evening cloud, stray damp maple leaves cling to the concrete drain edge, and a smudge of pencil labels the recycled cardboard flap. Weathered cedar fence boards and climbing wet ivy anchor the left side, while the right lane curves past brick garden walls toward glowing distant apartment windows beneath clearing indigo skies. Gentle post-rain amber light reflects across slick stones against slate shadows as drops still tremble from leaves, shot from a candid low ground-level angle.",
     "promptTokens": [
-      "medium shot",
-      "eye level",
-      "three-quarter view",
-      "squatting",
-      "petting kitten",
-      "kitten",
-      "cardboard box",
-      "gentle smile",
-      "looking down",
-      "wet alley",
-      "wooden fence",
-      "puddles",
-      "sunbeam",
-      "golden hour"
+      "crouching on flagstones",
+      "off-camera gaze",
+      "looking at calico kitten",
+      "stroking kitten chin",
+      "cardboard cat shelter",
+      "plastic water saucer",
+      "folded clear umbrella",
+      "wet cedar fence",
+      "climbing damp ivy",
+      "rain-darkened stones",
+      "reflective street puddles",
+      "damp maple leaves",
+      "concrete drain edge",
+      "distant brick garden walls",
+      "warm apartment windows",
+      "clearing indigo sky",
+      "post-rain amber glow",
+      "cool slate shadows",
+      "trembling leaf droplets",
+      "tender kind mood",
+      "quiet healing moment",
+      "low ground-level angle",
+      "candid eye-level kitten",
+      "shallow depth of field",
+      "photo background",
+      "slick wet reflections",
+      "fresh evening air"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "alley",
       "cat",
@@ -50,6 +63,41 @@
     ],
     "timeOfDay": "傍晚",
     "title": "古手川唯 · 雨后巷口的心软小猫呢喃",
-    "animaCaption": "Crouching beside a cardboard shelter in the rain-washed alley, she scratches a small kitten under the chin with a tender, unguarded smile. Golden evening sunbeams slant through the wooden fence."
+    "animaCaption": "She crouches softly on damp flagstones beside a wooden fence, gently stroking a tiny calico kitten inside a cardboard box. A small saucer of water sits near the flap beside a clear folded umbrella leaning against wet wood. Shallow puddles reflect sky tones, damp maple leaves cling to stone edges, and faded print marks the carton. Cedar fence slats and wet ivy occupy the left while brick walls and warm distant windows curve to the right. Soft amber dusk reflections contrast with cool alley shadows as water drips lightly, framed from a candid low angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiny calico kitten curled peacefully inside an open cardboard shelter box",
+        "bbox": [
+          0.58,
+          0.56,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "clear folded umbrella leaning against the wet cedar fence slats",
+        "bbox": [
+          0.26,
+          0.06,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "shallow rain puddle reflecting warm sky light on dark flagstones",
+        "bbox": [
+          0.76,
+          0.66,
+          0.96,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,94 @@
 {
   "kind": "blueprint",
   "id": "power_meat_feast_celebration",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1993,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "power_meat_feast_celebration",
     "characterId": "power",
-    "title": "帕瓦 · 烤肉派对的总统欢宴",
+    "title": "帕瓦 · 烤肉店包间的喧嚣盛宴",
     "outfitId": "public_safety_devil_hunter_suit",
     "category": "日常搞笑",
-    "description": "热气蒸腾的烤肉店内，帕瓦双手抓着滋滋冒油的烤牛排大骨头，两颊塞得鼓鼓囊囊，满嘴油光却得意洋洋地向周围宣布自己的战绩。",
-    "recommendedSize": "832x1216",
-    "location": "bustling yakiniku restaurant",
-    "action": "双手抓着滋滋冒油的烤牛排大骨头，两颊塞得鼓鼓囊囊，满嘴油光却得意洋洋地向周围宣布自己的战绩",
+    "description": "热气腾腾的夜晚烤肉店内，她斜坐在木质卡座长椅上，双手捧起冒烟烤盘边的夹子，兴冲冲盯着滋滋作响的肉排。",
+    "recommendedSize": "1536x960",
+    "location": "灯火喧嚣的日式炭火烤肉店卡座",
+    "action": "兴奋地前倾坐在卡座长椅上，一手抓着金属烤夹，一手指向烤网上翻滚油花的厚切牛排，眉眼亮晶晶",
     "timeOfDay": "night",
-    "lighting": "warm golden tavern lamps and sizzling grill smoke",
-    "camera": "medium_shot",
-    "mood": "温馨治愈",
-    "promptProse": "Sitting at a lively yakiniku table surrounded by sizzling grills, Power happily chomps on a massive grilled meat bone with cheeks puffed full and eyes sparkling with glee.",
+    "lighting": "暖红灯笼与吊灯照亮升腾白烟，炭火红光自烤网下方映亮桌沿",
+    "camera": "低斜角越过烤炉拍向卡座，充满热闹的生活临场感",
+    "mood": "豪爽热闹、欢快喧腾",
+    "promptProse": "She perches forward on a padded booth bench at a bustling yakiniku table, gripping metal tongs over a sizzling grill while staring off-camera with delight at a thick bone-in steak. A glowing charcoal grate, a chipped ceramic platter stacked with raw cuts, and a brass exhaust hood dominate the foreground and midground. Everyday clutter consists of small soy sauce saucers, torn wet-wipe wrappers, wooden chopstick sleeves, and a tall frosted soda glass beaded with condensation. To the left hangs a weathered timber menu board, to the right sits a crowded wooden partition, and behind her blur glowing amber paper lanterns across the restaurant. Bright crimson charcoal embers clash with warm overhead pendant light as white smoke erupts upward, framed from a candid low diagonal angle across the grill.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "horns",
-      "red horns",
-      "sharp teeth",
-      "cross-pupils",
-      "eating",
-      "meat",
-      "restaurant",
-      "table",
-      "happy",
-      "blush",
-      "medium shot",
-      "lamp",
-      "warm lighting"
+      "leaning forward seated",
+      "holding metal tongs",
+      "off-camera gaze",
+      "looking at grill",
+      "yakiniku restaurant",
+      "padded booth bench",
+      "charcoal grill grate",
+      "sizzling steak",
+      "ceramic meat platter",
+      "brass exhaust hood",
+      "soy sauce saucers",
+      "frosted glass",
+      "chopstick sleeves",
+      "wooden menu board",
+      "booth partition",
+      "amber paper lanterns",
+      "billowing white smoke",
+      "glowing embers",
+      "warm neon bounce",
+      "bustling night",
+      "lively atmosphere",
+      "joyful energy",
+      "low diagonal angle",
+      "across-table framing",
+      "depth of field",
+      "candid moment",
+      "wet highlights",
+      "photo background"
     ],
-    "animaCaption": "Power joyfully feasting on a giant grilled meat bone at a restaurant.",
+    "animaCaption": "She leans forward on a padded yakiniku booth bench, holding metal tongs over a sizzling grill while gazing excitedly off-camera at a thick steak. A glowing charcoal grate, ceramic meat platter, and brass exhaust hood anchor the foreground. Sauce saucers, torn wet-wipe packets, chopstick sleeves, and a frosted glass clutter the table. A wooden menu hangs left, a booth partition sits right, and amber lanterns blur behind. Charcoal embers meet overhead light as smoke billows upward, framed from a low diagonal angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing charcoal grill with sizzling steak",
+        "bbox": [
+          0.6,
+          0.34,
+          0.94,
+          0.82
+        ]
+      },
+      {
+        "caption": "ceramic platter and sauce saucers on table",
+        "bbox": [
+          0.58,
+          0.72,
+          0.92,
+          0.96
+        ]
+      },
+      {
+        "caption": "hanging brass exhaust hood overhead",
+        "bbox": [
+          0.06,
+          0.44,
+          0.32,
+          0.78
+        ]
+      }
+    ]
   }
 }

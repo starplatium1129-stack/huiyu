@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_record_player",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2992,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "hoshiguma_arknights_record_player",
     "characterId": "hoshiguma_arknights",
@@ -12,11 +12,11 @@
     "title": "星熊 · 旧唱片",
     "category": "泰拉日常",
     "description": "唱片封套有些旧了，她抽出唱片仔细放好。第一段旋律响起来时，星熊靠回椅背，跟着打起节拍。",
-    "location": "起居室",
-    "action": "把唱片放上唱机",
+    "location": "傍晚温暖的木质起居室唱机旁",
+    "action": "微倾坐在木矮凳上将黑胶唱片稳稳放上唱机，神态悠闲专注",
     "timeOfDay": "傍晚",
     "lighting": "落日余光",
-    "camera": "中景，唱机和唱片清晰",
+    "camera": "warm evening side angle framing turntable, vinyl rack, and floor lamp",
     "mood": "放松",
     "sceneTags": [
       "standing",
@@ -26,28 +26,80 @@
       "sunset light",
       "medium shot"
     ],
-    "promptProse": "In the golden glow of a quiet sunset, Hoshiguma carefully lowers the needle onto a vintage turntable resting on a dark wood credenza. Dusty amber light spills through sheer curtains across an eclectic living room filled with potted ferns, vinyl sleeves leaning against the wall, and the warm patina of aged wooden furniture as mellow music begins to play.",
-    "animaCaption": "Standing beside a dark wood credenza in dusty amber sunset light, she carefully lowers the tonearm needle onto a vintage turntable. Sheer curtains soften the late glow across vinyl sleeves and potted ferns.",
+    "promptProse": "Inside a relaxed wooden living room during warm dusk, she sits leaned slightly forward on a sturdy low stool right before a vintage turntable resting on a credenza. Both hands hold the rim of a glossy black vinyl record steadily while lowering it gently toward the brass center spindle, her gaze calm and engrossed. Neatly stacked cardboard album sleeves, a small warm glass of amber tea, and glowing floor speakers frame the tidy music corner. Slanting sunset orange cuts lightly past sheer linen curtains, painting smooth long highlights across spinning platter edges and hardwood floorboards. Ambient lamplight gently softens cool blue dusk shadows, soaking the room in laid-back analog warmth.",
+    "animaCaption": "At warm dusk in a cozy wooden living room, she sits leaned gently forward on a low stool placing a black vinyl record onto a vintage turntable. Her steady hands grip only the glossy disc rim as her calm eyes focus closely on the center spindle. Rows of colorful album sleeves, a floor speaker, and a small glass of amber tea flank the tidy credenza. Golden sunset rays slip through sheer curtains across dark hardwood boards and brushed brass hardware. Soft evening glow gives the music corner relaxed, nostalgic analog warmth.",
     "promptTokens": [
-      "standing beside turntable",
-      "vinyl record player",
-      "vintage credenza",
-      "vinyl record sleeves",
-      "potted ferns",
-      "living room interior",
-      "golden hour sunset",
-      "sheer curtains",
-      "warm amber lighting",
-      "relaxed peaceful mood",
-      "medium shot"
+      "cozy wooden living room",
+      "warm dusk light",
+      "vintage vinyl turntable",
+      "low wooden stool",
+      "seated leaning forward",
+      "placing black vinyl record",
+      "holding disc rim",
+      "calm engrossed gaze",
+      "off-camera downward gaze",
+      "wooden credenza",
+      "stacked album sleeves",
+      "tall floor speaker",
+      "small glass of tea",
+      "sheer linen curtains",
+      "slanting sunset rays",
+      "hardwood floorboards",
+      "brushed brass accents",
+      "evening side angle",
+      "analog nostalgic mood",
+      "soft blue dusk shadows",
+      "golden warm highlights",
+      "glossy vinyl reflection",
+      "tidy music corner",
+      "laid-back calm",
+      "natural light falloff",
+      "rich wood grain",
+      "tactile interior",
+      "solo composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage vinyl turntable",
+        "bbox": [
+          0.48,
+          0.46,
+          0.72,
+          0.82
+        ]
+      },
+      {
+        "caption": "stacked album sleeves",
+        "bbox": [
+          0.68,
+          0.64,
+          0.92,
+          0.9
+        ]
+      },
+      {
+        "caption": "sunlit curtain window",
+        "bbox": [
+          0.08,
+          0.04,
+          0.64,
+          0.28
+        ]
+      }
+    ]
   }
 }

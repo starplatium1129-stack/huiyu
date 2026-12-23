@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_sfw_b6_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1594,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "fubuki_one_punch_sfw_b6_06",
     "title": "吹雪 · 书房的人事档案",
     "category": "日常生活",
     "characterId": "fubuki_one_punch",
     "outfitId": "sfw_casual",
-    "description": "她的书房，墙上挂着城市地图，桌上摊着各队人事评估表；台灯下她逐页批注，偶尔在某个名字旁画星——女王的王国是这样一块块垒起来的。",
-    "location": "家中书房地图墙前",
-    "action": "她的书房，墙上挂着城市地图，桌上摊着各队人事评估表",
+    "description": "傍晚安静的私人书房灯光柔和，她坐在宽大书桌前俯视铺开的人事评估表，身后整面城市地图墙在台灯微光里清晰可见。",
+    "location": "傍晚挂满城市地图的家中私人书房",
+    "action": "坐在书房宽大木桌前微倾上身，指尖轻压人事评估表边缘，冷静垂眸审阅档案内容。",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "desk_lamp",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "黄铜桌灯倾泻温润局部亮光，与墙面城市地图柔和余晖及窗外暮蓝形成对比",
+    "camera": "略高斜侧构图，借桌边文件夹与城市地图大头针细节突出干练氛围",
+    "mood": "理性审慎、深夜谋划、沉稳优雅",
     "sceneTags": [
       "study",
       "city_map",
@@ -31,22 +31,37 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "She steadies a personnel assessment with one hand and marks a star beside a name with the other; the desk lamp lights her hands while the city map hangs behind her.",
+    "promptProse": "She sits focused behind a sleek walnut study desk during twilight, resting one slim finger along the corner of an open personnel evaluation sheet while her sharp thoughtful eyes scan printed columns illuminated beneath lamplight. A brushed brass banker lamp glows beside a black ceramic coffee mug, a heavy glass paperweight, and two aligned red folders bound with elastic cords. Tiny colored pushpins cluster densely across marked sectors on the backdrop, a penciled margin check dots the open page, and spare paper clips rest in a leather valet tray. A huge detailed city map spans the shadowed left wall behind her, while curtained study windows on the right reveal twinkling skyline lights fading into indigo dusk clouds. Focused warm tungsten light contrasts cleanly against cool nocturnal room shadows as dust lingers softly near the bulb, framed from a candid elevated side angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "writing",
-      "paperwork",
-      "map",
-      "study",
-      "desk lamp",
-      "medium shot",
-      "holding paper",
-      "focused",
-      "night"
+      "sitting at walnut desk",
+      "off-camera gaze",
+      "looking at evaluation sheet",
+      "personnel evaluation report",
+      "brass banker lamp",
+      "black ceramic mug",
+      "glass desk paperweight",
+      "red elastic folders",
+      "leather valet tray",
+      "paper clips detail",
+      "huge city wall map",
+      "colored map pushpins",
+      "penciled margin notes",
+      "tall curtained windows",
+      "twinkling night skyline",
+      "deep indigo dusk",
+      "warm tungsten lighting",
+      "cool nocturnal shadows",
+      "analytical calm mood",
+      "quiet executive focus",
+      "elevated oblique angle",
+      "candid study framing",
+      "shallow depth of field",
+      "photo background",
+      "rich walnut wood grain",
+      "cinematic dusk contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand steadies the assessment while the other marks a star beside a name."
+    "animaCaption": "She sits composed behind a walnut study desk at dusk, scanning an open personnel evaluation sheet lit warmly by a desk lamp. A brass banker lamp, black coffee mug, glass paperweight, and red bound folders sit cleanly across the surface. Colored pushpins dot marked map sectors behind her, pencil checks line the page, and paper clips shine in a tray. A large city wall map anchors left while curtained windows glow faintly with dusk skyline lights on the right. Warm tungsten glow balances cool evening shadows as quiet focus settles over the room, shot from a candid angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "large detailed wall city map pinned thickly with colored pushpins",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.36
+        ]
+      },
+      {
+        "caption": "glowing brass banker lamp beside red bound folders and black mug",
+        "bbox": [
+          0.46,
+          0.62,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall curtained window overlooking twinkling twilight city skyline lights",
+        "bbox": [
+          0.08,
+          0.72,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_private_onsen_clinging",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2140,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "scarlet_private_onsen_clinging",
     "characterId": "scarlet_nikke",
@@ -12,32 +12,47 @@
     "title": "红莲 · 竹林私汤的月下舒展",
     "category": "私密温存",
     "description": "幽静竹林掩映的私人露天温泉，夜空悬挂着一轮皎洁明月。红莲倚靠在光滑的池边青石上，清澈泉水没至胸际。雪白的长发浸润在温热泉水中如丝散开，水珠滑过她泛红的光洁脊背，她侧眸回望，冷冽的剑气在升腾的热气中化作脉脉深情。",
-    "recommendedSize": "832x1216",
-    "location": "secluded outdoor natural hot spring surrounded by bamboo and night mist",
-    "action": "倚靠在光滑的池边青石上，清澈泉水没至胸际，雪白的长发浸润在温热泉水中如丝散开",
+    "recommendedSize": "1536x960",
+    "location": "竹林与夜雾环绕的露天天然石砌温泉",
+    "action": "倚靠池边光滑青石浸于温热泉水中，银白发梢随水波散开仰望竹梢明月",
     "timeOfDay": "night",
     "lighting": "cool blue moonlight blending with warm submerged stone lights and mist",
-    "camera": "from behind, three quarter view, cowboy shot",
+    "camera": "serene low-angle three-quarter shot skimming across steaming moonlit hot spring water",
     "mood": "柔媚与宁静",
-    "promptProse": "In a secluded outdoor hot spring bordered by bamboo groves under a bright full moon, Scarlet leans against the smooth dark stone ledge with her long wet hair trailing across the warm water. She turns over her shoulder with a soft, unguarded gaze through the rising mist.",
+    "promptProse": "Resting lazily back against a smooth moss-flecked granite boulder inside a secluded outdoor hot spring, she lets warm mineral water buoy her relaxed shoulders. Rising wisps of soft white steam curl upward into cool night mist, blurring the emerald bamboo stalks swaying quietly above the garden fence. Her calm, serene gaze tilts skyward and off-camera toward pale moonlight breaking gently through feathery bamboo leaves. A single weathered stone lantern flickers softly at the water margin, scattering amber sparks alongside cool silver ripples over the dark pool. Intimate warmth and crisp forest silence weave an effortless nocturnal sanctuary.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "resting in water",
+      "leaning on boulder",
       "hot spring",
-      "onsen",
-      "bamboo",
-      "rock",
-      "soaking",
-      "steam",
-      "wet hair",
-      "wet skin",
-      "looking back",
-      "blush",
+      "off-camera gaze",
+      "peaceful expression",
+      "rising steam",
+      "bamboo forest",
+      "stone lantern",
+      "mossy granite",
       "moonlight",
-      "night",
-      "from behind",
-      "cowboy shot"
+      "night mist",
+      "amber reflections",
+      "silver ripples",
+      "dark pool water",
+      "outdoor onsen",
+      "warm vs cool",
+      "tranquil night",
+      "serene sanctuary",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "soft steam glow",
+      "emerald shadows",
+      "intimate calm",
+      "natural stone",
+      "drifting vapor",
+      "restful pose",
+      "poetic atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Resting nude against the mossy stone rim of the bamboo-ringed hot spring with water up to her chest, she glances back over her bare wet shoulder with flushed cheeks as her damp hair drifts across the moonlit surface.",
+    "animaCaption": "She leans back comfortably against a smooth wet granite rock inside a secluded outdoor hot spring surrounded by tall bamboo. Steaming mineral water wraps quietly around her shoulders as luminous moonlight ripples softly across the calm dark surface. Her peaceful eyes lift off-camera toward bright silver night sky glimpsed gently through swaying bamboo silhouettes. A glowing stone lantern along the mossy rim casts muted amber reflections into drifting wisps of warm mist. A serene low-angle three-quarter view captures restful harmony and hushed nocturnal luxury.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +67,41 @@
       "submerged",
       "water"
     ],
-    "nsfwProse": "Completely unclothed in the steaming spring with water reaching her chest, droplets glisten down her bare back, shoulders, and curved side."
+    "nsfwProse": "Completely unclothed in the steaming spring with water reaching her chest, droplets glisten down her bare back, shoulders, and curved side.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming dark hot spring pool with silver moonlight ripples",
+        "bbox": [
+          0.58,
+          0.02,
+          0.99,
+          0.98
+        ]
+      },
+      {
+        "caption": "flickering traditional stone lantern on mossy rim",
+        "bbox": [
+          0.28,
+          0.72,
+          0.64,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall emerald bamboo stalks swaying in night mist",
+        "bbox": [
+          0,
+          0.02,
+          0.56,
+          0.34
+        ]
+      }
+    ]
   }
 }

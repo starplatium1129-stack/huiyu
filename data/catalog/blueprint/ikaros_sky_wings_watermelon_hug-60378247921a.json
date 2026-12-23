@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ikaros_sky_wings_watermelon_hug",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1208,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "悬浮于云海天际展开巨大白羽翼，双手紧抱大西瓜，神情呆萌纯真，长双马尾飘扬",
-    "camera": "full body, dynamic mid-air upward angle, wide cloudscape scale",
+    "action": "轻盈悬浮在翻涌的云海上空，宽大洁白的羽翼舒展如帆，双臂紧紧搂住圆滚滚的翠绿大西瓜，神情纯真柔和。",
+    "camera": "Expansive low-angle wide shot against colossal sunlit cumulus billows, luminous sky backlighting tracing translucent edges across her sweeping white wings.",
     "category": "空之女王",
     "characterId": "ikaros",
     "coverageTags": [
@@ -16,24 +16,42 @@
     "description": "空美町上空积云环绕的蔚蓝天际，巨大耀眼的白云积雨云在身侧如雪山般耸立。伊卡洛斯背后展开展幅数米的纯白机械天使羽翼，微风扬起她粉红色的长双马尾与白色轻纱裙角。她双手小心翼翼地紧紧环抱着一颗圆滚滚、带有墨绿条纹的大西瓜，翡翠绿色的清澈眼眸带着呆萌三无的神情俯瞰着大地——「主人，今天的西瓜非常圆润健康……这是要献给您的重要宝物。」",
     "id": "ikaros_sky_wings_watermelon_hug",
     "lighting": "高空极度纯净通透的日光与羽毛边缘剔透的金色透射光",
-    "location": "蔚蓝天穹之巅与浩瀚积雨云海前",
+    "location": "蔚蓝晴空之巅与浩瀚洁白积雨云海前",
     "mood": "空灵纯真",
     "negativeTokens": [],
     "outfitId": "angeloid_dress",
-    "promptProse": "Ikaros cradles a round watermelon in both arms high above Sorami, her wings spread beside towering clouds. Clear sunlight shines through the feather edges above the blue distance.",
+    "promptProse": "Floating effortlessly high above an endless ocean of sunlit cumulus clouds, she curls her legs gently upward in midair while cradling a huge glossy green watermelon tightly against both forearms. Her vast symmetrical white wings spread wide against the vivid cerulean zenith, catching brilliant golden rim lighting across hundreds of crisp layered feathers. Long soft pink hair streams gracefully sideways in the rushing high-altitude breeze as her wide innocent gaze drifts quietly across the bright horizon. Distant sunlit cloud towers gleam like sculpted marble valleys miles below her floating form. The dazzling contrast of crisp azure air, radiant white plumage, and deep emerald melon creates a breezy, whimsical skyborne vignette.",
     "promptTokens": [
-      "flying",
-      "spread wings",
-      "holding watermelon",
-      "wind",
-      "clouds",
-      "full body",
-      "from below",
-      "both arms",
-      "sunlight",
-      "transmitted light"
+      "high altitude sky",
+      "morning sunlight",
+      "floating midair",
+      "tucked legs",
+      "huge white wings",
+      "layered feathers",
+      "hugging watermelon",
+      "striped green melon",
+      "long flowing hair",
+      "off-camera gaze",
+      "innocent expression",
+      "cumulus clouds",
+      "sea of clouds",
+      "cerulean sky",
+      "sunlit rim lighting",
+      "high-altitude breeze",
+      "backlit plumage",
+      "distant horizon",
+      "dazzling brightness",
+      "whimsical mood",
+      "low-angle wide shot",
+      "dynamic drift",
+      "crisp clouds",
+      "emerald accent",
+      "airy atmosphere",
+      "expansive scale",
+      "clear daylight",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "sky",
       "clouds",
@@ -50,6 +68,41 @@
     "title": "伊卡洛斯 · 碧空云海的西瓜守护",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both arms cradle the watermelon high above Sorami beneath the spread wings."
+    "animaCaption": "Floating high above a vast sea of sunlit cumulus clouds, she tucks her legs lightly in midair while hugging a huge striped green watermelon snugly with both arms. Enormous white feathered wings unfurl wide against a brilliant cerulean sky glowing with warm sunlit rim light. Her long flowing hair sweeps softly across the breeze as she gazes quietly toward the distant cloud horizon. Towering sunlit cloud banks stretch endlessly beneath her buoyant silhouette. Low-angle wide framing celebrates crisp open sky and gentle innocent wonder.",
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.88,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "green watermelon",
+        "bbox": [
+          0.48,
+          0.36,
+          0.74,
+          0.62
+        ]
+      },
+      {
+        "caption": "white feathered wings",
+        "bbox": [
+          0.06,
+          0.04,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "cumulus cloud sea",
+        "bbox": [
+          0.68,
+          0.02,
+          0.96,
+          0.98
+        ]
+      }
+    ]
   }
 }

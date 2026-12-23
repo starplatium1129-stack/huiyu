@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_r18_witch_robes",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 196,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
     "sampleRating": "R15",
     "id": "morgan_le_fay_fate_r18_witch_robes",
-    "title": "摩根 · 林间魔女木屋晴窗",
+    "title": "摩根 · 妖精林间木屋晴窗",
     "category": "成人",
     "characterId": "morgan_le_fay_fate",
-    "description": "妖精秘境的林间木屋里，二十岁以上成年梣形态的摩根独坐深窗台。宽大蓝色魔女法袍滑落并聚在腰际，显露成熟锁骨与丰满胸线；她把一条腿踩在法术箱上，用双手收紧刻有雨之卢恩的腿带，蓝光映出肌肤勒痕。银发在晴窗前发亮，冰蓝眼眸保留梣的真挚，却明确呈现成年女王体态。",
-    "location": "妖精森林日光木屋",
-    "action": "独坐木屋窗台，一腿踩在法术箱上，蓝袍滑至腰间，双手收紧雨之卢恩腿带。",
+    "description": "妖精森林深处的古老木屋安静澄明，阳光透过格子木窗洒在厚重的魔法木箱与草药束上。",
+    "location": "妖精森林深处的日光木屋窗台。",
+    "action": "独坐在宽厚木窗台上，单脚轻踩在身旁雕花木箱边沿，手指缓慢抚过摊开的旧符文手卷，目光投向窗外婆娑林影。",
     "timeOfDay": "白天",
-    "lighting": "树冠透射的金绿阳光与斑驳光柱",
-    "camera": "medium shot, seated three-quarter view, window bench and both hands on thigh sash visible",
-    "mood": "纯真羞涩",
+    "lighting": "翠绿林隙透出的明亮晨光斜射入室，尘埃在冷暖交错的树影光斑中浮动。",
+    "camera": "斜侧低角度仰拍，木窗框与悬垂干花形成天然框架，远方古树层叠虚化。",
+    "mood": "空灵、静谧、幽邃",
     "sceneTags": [
       "cabin",
       "window",
@@ -34,32 +34,79 @@
       "sitting",
       "daylight"
     ],
-    "promptProse": "Adult Aesc sits on the window bench with one foot on a spell chest, her blue robe gathered at her waist, tightening the rune-marked thigh sash with both hands. Gold-green canopy light falls through the window against the sash’s blue rune glow.",
+    "promptProse": "She perches gracefully atop a broad carved wooden windowsill inside a secluded forest cottage, resting one hand atop a weathered brass-bound chest while turning her gaze off-camera toward shimmering woodland canopy. A bundle of dried lavender, an ink-stained leather grimoire, and a stoppered crystal vial sit across the sunlit ledge. Loose pressed leaves, tarnished wax seals, and scattered rune pebbles lend aged cottage clutter. Beamed shelves packed with bottled herbs line the shadowed left corner, while open casement panes on the right reveal towering ancient oaks glistening after morning dew. Vibrant emerald forest light cuts crisply into dim amber timber shadows as pollen motes float gently, shot from a candid angled camera.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult Aesc",
-      "open blue robe",
-      "bare breasts",
-      "folded knee",
-      "sash around thigh",
-      "window bench",
-      "magic",
-      "silver edging",
-      "adult",
-      "sitting",
-      "foot on storage chest",
-      "both hands",
-      "glowing runes",
-      "canopy light"
+      "perching on windowsill",
+      "hand on wooden chest",
+      "off-camera gaze",
+      "looking at forest",
+      "fairy forest cottage",
+      "sunlit timber room",
+      "carved windowsill",
+      "brass-bound chest",
+      "dried lavender",
+      "leather grimoire",
+      "crystal vial",
+      "pressed leaves",
+      "wax seals",
+      "rune pebbles",
+      "herbal apothecary shelves",
+      "bottled herbs",
+      "casement window",
+      "ancient oaks",
+      "morning dew",
+      "emerald forest light",
+      "warm wood shadows",
+      "floating pollen",
+      "ethereal mood",
+      "quiet atmosphere",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "aesc_rain_witch",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [],
-    "animaCaption": "Both hands tighten the rune-marked sash above the spell chest."
+    "animaCaption": "She perches softly on a wide timber windowsill in a forest cottage, resting her fingers on a brass-bound chest while gazing outside off-camera. Dried lavender bundles, an old grimoire, and a crystal vial line the sunny sill. Pressed leaves, wax seals, and small rune stones create subtle clutter. Herbal shelves fill the shadowed left wall, while open casement panes on the right frame sunlit ancient forest oaks. Bright emerald daylight slices into dim warm timber as faint forest pollen drifts lazily, framed from a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered brass-bound wooden chest beneath sunlit sill",
+        "bbox": [
+          0.64,
+          0.14,
+          0.94,
+          0.48
+        ]
+      },
+      {
+        "caption": "timber apothecary shelves lined with bottled herbs",
+        "bbox": [
+          0.1,
+          0.04,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "open casement window overlooking glowing green forest oaks",
+        "bbox": [
+          0.08,
+          0.72,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

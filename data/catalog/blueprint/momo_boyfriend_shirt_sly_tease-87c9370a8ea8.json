@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "momo_boyfriend_shirt_sly_tease",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1773,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "momo_boyfriend_shirt_sly_tease",
-    "title": "梦梦 · 闺房软榻的滑肩白衬衫与狡黠轻语",
+    "title": "梦梦 · 晨光软榻边的狡黠轻语",
     "characterId": "momo_velia_deviluke",
     "outfitId": "boyfriend_shirt_lingerie",
     "adult": false,
     "category": "展会纪念",
-    "action": "倚坐在松软卧室榻旁，双手轻提微敞的白衬衫衣领，衬衫顺着圆润双肩滑落，小恶魔尾巴在身后勾起，嘴角浮现狡黠浅笑",
-    "camera": "medium shot, slightly low angle, intimate framing",
+    "action": "斜倚在松软大靠垫上单手轻托腮边，眉眼弯起狡黠浅笑，目光俏皮投向窗畔飘动的光尘",
+    "camera": "warm morning bed-level side framing with sheer curtains diffusing golden light across soft cushions",
     "lighting": "室内透过百叶软帘的暖白漫射柔光，局部带有朦胧空气感",
-    "location": "摆放着松软大靠垫的静谧卧房软榻边",
+    "location": "清晨阳光洒入的静谧卧房软榻边",
     "mood": "小恶魔戏谑",
     "timeOfDay": "早晨",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "lounge_couch",
@@ -35,27 +35,72 @@
     ],
     "description": "清晨柔和的光线下，梦梦倚在软榻上的大靠垫旁。宽大的白衬衫领口两端顺势滑落至上臂，露出光洁优美的香肩与锁骨。她双手提着领角微偏头凝视，心形尾巴尖在身后轻俏勾起，紫眸里泛着小恶魔专属的狡黠笑意——「早上好呀，穿成这样……您心动了吗？」",
     "promptTokens": [
-      "bedroom",
-      "lounge",
-      "cushions",
-      "sitting",
-      "off shoulder",
-      "bare shoulders",
-      "short hair",
-      "curled hair strands",
-      "sly smile",
-      "demon tail",
-      "heart tail",
-      "soft ambient light",
-      "holding lapels",
-      "head tilt",
-      "medium shot",
-      "low angle"
+      "sunlit morning bedroom",
+      "reclining on ivory cushions",
+      "chin propped on hand",
+      "playful sly smile",
+      "slender curved devil tail",
+      "sheer white curtains",
+      "golden dawn sunbeams",
+      "rumpled morning bedding",
+      "floating dust motes",
+      "sideways sparkling gaze",
+      "ceramic teacup edge",
+      "warm cream interior",
+      "soft diffused daylight",
+      "shallow depth of field",
+      "relaxed lounging posture",
+      "airy peaceful warmth",
+      "bed-level side framing",
+      "gentle pastel shadows",
+      "lighthearted intimate mood",
+      "plump soft pillows",
+      "glowing window light",
+      "calm morning solitude",
+      "delicate curved lines",
+      "cozy sunlit sanctuary",
+      "bright neutral palette",
+      "serene playful charm"
     ],
-    "promptProse": "Resting against a plush lounge cushion in the softly lit room, Momo lightly holds the lapels of her oversized white shirt as it slips off her shoulders. With her black spade-heart tail curling up behind her, she tilts her head with a demure, mischievously seductive smile.",
+    "promptProse": "Bright early morning sunbeams drift through sheer white curtains into a tranquil bedroom where she reclines playfully sideways against a mound of plump ivory cushions. Resting one elbow deep into the soft mattress, she props her chin gently on curled knuckles while a playful small dark devil tail curls upward lazily behind the pillows. A sly knowing smile softens her features as her sparkling gaze darts sideways toward drifting golden motes in the sunlight, staying away from the camera. Warm cream walls, rumpled morning sheets, and a delicate ceramic cup craft bright, lighthearted charm. Bright dawn reflections and playful stillness fill the airy bedroom corner with effortless lighthearted warmth.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands lightly hold the shirt lapels as the tail curls behind her."
+    "animaCaption": "She lounges sideways among plump ivory cushions on a sunlit morning bed, propping her chin playfully on one hand. A slender dark tail curves slyly upward from behind the layered pillows in buoyant amusement. Golden dawn light streams through sheer curtains across soft crumpled sheets while her bright gaze glances sideways toward the glowing window breeze. Her faint teasing smile brings cheerful warmth to the airy bedroom nook. Soft cream tones and diffused morning glow anchor the lighthearted scene.",
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.89,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "plump ivory cushions",
+        "bbox": [
+          0.36,
+          0.12,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "sheer sunlit curtain",
+        "bbox": [
+          0.04,
+          0.68,
+          0.68,
+          0.98
+        ]
+      },
+      {
+        "caption": "curved dark tail",
+        "bbox": [
+          0.34,
+          0.16,
+          0.62,
+          0.34
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "asuna_sunny_beach_volleyball_splash",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 937,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "在球网前高高腾空跃起做扣杀动作，比基尼勾勒极致身段，笑容灿烂明朗",
-    "camera": "full body, low angle, dynamic mid-air view",
+    "action": "屈膝蹲坐于松软金沙球网旁，单手轻拍沾满细沙的排球，仰首望向明亮晴空露出灿烂明朗的笑容",
+    "camera": "wide low beach perspective past the volleyball net toward dazzling turquoise surf",
     "category": "海滨运动",
     "characterId": "ichinose_asuna",
     "coverageTags": [
@@ -16,25 +16,41 @@
     "description": "热带碧海蓝天的细白沙滩排球场边，海风扬起漫天细沙。明日奈身着清爽明亮的白黄双色比基尼，高挑健美、比例逆天的大长腿在阳光下闪闪发亮。她高高跃起在排球网上空，舒展腰肢单臂准备重扣，灿烂的金色长发与饱满晃动的巨乳在空中划出优美抛物线，展现出惊人的运动活力美感。",
     "id": "asuna_sunny_beach_volleyball_splash",
     "lighting": "万里无云的热带透亮烈日与白沙反射光",
-    "location": "热带度假海滩排球场地",
+    "location": "阳光炽烈的度假海滩排球场地",
     "mood": "健康健美",
     "negativeTokens": [],
     "outfitId": "summer_bikini",
-    "promptProse": "She rises beside the net with one arm drawn back for a spike and the ball just above her open hand. Clear sunlight catches her airborne hair; her shadow falls on the sand with the sea beyond.",
+    "promptProse": "Along a bright tropical beach court under dazzling morning sun, crisp taut netting stretches across sparkling golden sand beside rolling turquoise surf. She crouches lightly near the boundary line on one bent knee, cradling a scuffed white-and-blue volleyball with one hand while wiping a stray bead of sunlight off her brow. Turning her radiant face toward the bright seaside horizon, she laughs warmly as crisp ocean breezes lift scattered grains of sand. Colorful beach umbrellas, leaning palm silhouettes, and puffy cumulus clouds dot the vivid coastal expanse behind her. Brilliant high-key sunlight saturates the entire shore with infectious athletic summer energy.",
     "promptTokens": [
-      "beach",
-      "volleyball",
-      "jumping",
-      "raised arm",
-      "full body",
-      "volleyball net",
-      "smile",
-      "sunlight",
-      "airborne",
-      "shadow",
-      "from below"
+      "tropical beach",
+      "volleyball court",
+      "golden sand",
+      "morning sunlight",
+      "crouching pose",
+      "beach volleyball",
+      "taut net",
+      "radiant smile",
+      "off-camera gaze",
+      "turquoise surf",
+      "beach umbrellas",
+      "swaying palms",
+      "clear blue sky",
+      "cumulus clouds",
+      "sea breeze",
+      "low wide framing",
+      "high-key sunlight",
+      "energetic mood",
+      "vivid colors",
+      "sharp shadows",
+      "detailed sand grains",
+      "athletic vibe",
+      "shallow depth of field",
+      "summer joy",
+      "photo background",
+      "coastal horizon",
+      "crisp clarity"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "volleyball",
@@ -46,7 +62,42 @@
       "athletic"
     ],
     "timeOfDay": "上午",
-    "title": "一之濑明日奈 · 耀阳金滩的活力扣杀",
-    "animaCaption": "The ball hangs just above her open hand as she rises beside the net for a spike."
+    "title": "一之濑明日奈 · 耀阳金滩的排球午后",
+    "animaCaption": "Golden sand and sparkling turquoise ocean frame a sunny beach volleyball court under a clear morning sky. She crouches energetically beside the taut net boundary, resting one palm atop a classic beach volleyball on the soft sand. Looking brightly away toward the sunlit sea horizon, she beams with joyful athletic energy. Vibrant beach umbrellas, swaying palms, and white summer clouds animate the lively shoreline behind her. Crisp high-key lighting, warm golden sand, and flying dust grains capture breezy tropical exhilaration.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "scuffed beach volleyball resting on bright golden sand",
+        "bbox": [
+          0.62,
+          0.44,
+          0.84,
+          0.62
+        ]
+      },
+      {
+        "caption": "taut white beach volleyball net against turquoise surf",
+        "bbox": [
+          0.16,
+          0.04,
+          0.56,
+          0.58
+        ]
+      },
+      {
+        "caption": "colorful resort umbrellas along the sunny shoreline",
+        "bbox": [
+          0.26,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

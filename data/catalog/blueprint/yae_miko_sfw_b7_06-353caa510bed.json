@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_sfw_b7_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 37,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yae_miko_sfw_b7_06",
-    "title": "八重神子 · 冬日围巾的参拜",
+    "title": "八重神子 · 冬日神社的绘马心愿",
     "category": "日常生活",
     "characterId": "yae_miko",
     "outfitId": "sfw_winter",
-    "description": "冬日初诣，她难得以普通参拜客的装扮混在人群里，围着围巾在绘马上写字；写的是愿望还是新刊企划，只有狐狸自己知道。",
-    "location": "冬日神社绘马桌",
-    "action": "冬日初诣，她难得以普通参拜客的装扮混在人群里，围着围巾在绘马上写字",
+    "description": "清冽的冬日午后神社里，她靠在木质绘马架边微微俯身，执起毛笔在木牌上从容落下最后一笔，嘴角挂着神秘浅笑。",
+    "location": "冬日古神社木质绘马桌旁",
+    "action": "微倾身体斜倚在冬日神社的木质书写台边缘，一手轻稳住栓着红绳的杉木绘马，另一手握着小毛笔写下愿望，眼波微斜欣赏着自己飘逸的字迹。",
     "timeOfDay": "日间",
-    "lighting": "winter_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "清透冬日暖阳穿过常青松枝与朱红鸟居，在结霜木面与叠挂绘马上洒下斑驳明亮的光影。",
+    "camera": "微斜侧平视角度，透过前景飘动的纸垂虚化展现神社冬日的清雅层次。",
+    "mood": "冬日清冽、优雅神秘、祈愿暖意、古风雅趣",
     "sceneTags": [
       "shrine",
       "ema",
@@ -31,20 +31,35 @@
       "winter_light",
       "medium_shot"
     ],
-    "promptProse": "Yae Miko holds the wooden ema steady with one hand and writes with a brush in the other. A private, amused smile rests above her cream scarf in the clear winter shrine light.",
+    "promptProse": "She leans gracefully against a cedar writing desk beside a wooden ema rack inside a winter shrine courtyard, steadying a prayer plaque tied with crimson cord while guiding a calligraphy brush across it, her amused gaze admiring the curved ink strokes. The narrow shelf displays a stone inkwell, spare brushes inside a ceramic cup, and a folded paper fortune slip resting beside frost. Seasonal details enrich the corner, including swaying layered plaques, stray pine needles along timber joints, and faint frost clinging to stone paving. Vermilion torii beams frame tall evergreen pines on the left, a crowded plaque rack sits on the right, and sunlit wooden eaves anchor the background. Crisp winter sunlight contrasts cool pine shadows as crimson cords tremble gently, from a candid angled view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "ema",
-      "brush",
-      "winter",
-      "shrine",
-      "scarf",
-      "medium shot",
-      "writing",
-      "holding brush",
-      "smile",
-      "winter light"
+      "winter shrine courtyard",
+      "cedar writing desk",
+      "leaning on wooden desk",
+      "off-camera gaze",
+      "admiring ink calligraphy",
+      "wooden ema prayer plaque",
+      "crimson hanging cord",
+      "slender calligraphy brush",
+      "stone inkwell",
+      "ceramic brush cup",
+      "folded fortune slip",
+      "layered swaying plaques",
+      "stray pine needles",
+      "morning stone frost",
+      "vermilion torii beams",
+      "tall evergreen pines",
+      "crowded ema rack",
+      "sunlit wooden eaves",
+      "crisp winter sunlight",
+      "cool blue pine shadows",
+      "warm cool contrast",
+      "trembling crimson cords",
+      "serene playful mood",
+      "candid angled framing",
+      "paper streamer foreground",
+      "shallow depth of field",
+      "cinematic shrine lighting"
     ],
     "negativeTokens": [
       "readable writing",
@@ -52,7 +67,7 @@
       "clone",
       "duplicate"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +76,41 @@
       "daily"
     ],
     "compositionIntent": "single",
-    "animaCaption": "Standing alone at the winter shrine rack, one hand steadies the wooden ema while the other writes with a brush above her cream scarf."
+    "animaCaption": "She leans against a cedar writing desk beside a shrine ema rack in crisp winter, steadying a wooden prayer plaque while guiding a brush across it with an amused gaze on her ink strokes. The shelf holds a stone inkwell, spare brushes in a cup, and a folded fortune slip. Details include swaying layered plaques, stray pine needles, and faint frost on stone. Vermilion torii beams stand left, a crowded plaque rack sits right, and sunlit shrine eaves frame the background. Crisp winter sunlight contrasts cool pine shadows in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "cedar desk with inkwell and prayer plaque",
+        "bbox": [
+          0.54,
+          0.14,
+          0.9,
+          0.56
+        ]
+      },
+      {
+        "caption": "crowded wooden rack of swaying ema plaques",
+        "bbox": [
+          0.08,
+          0.68,
+          0.72,
+          0.97
+        ]
+      },
+      {
+        "caption": "vermilion torii pillars among evergreen pines",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.28
+        ]
+      }
+    ]
   }
 }

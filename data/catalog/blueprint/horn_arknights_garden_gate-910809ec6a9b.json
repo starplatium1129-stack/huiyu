@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_garden_gate",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2996,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "horn_arknights_garden_gate",
     "characterId": "horn_arknights",
@@ -12,11 +12,11 @@
     "title": "号角 · 花园门前",
     "category": "泰拉日常",
     "description": "门边的花盆被风吹得偏了方向。她蹲下扶正，顺手摘去已经枯萎的叶子。",
-    "location": "花园入口",
-    "action": "整理门边的花盆",
+    "location": "晨光微凉的铁艺花园入口",
+    "action": "屈膝半蹲在石阶门柱旁，双手仔细扶正一只盛放白花与绿植的陶土花盆，目光沉稳温和停留在枝叶与泥土间。",
     "timeOfDay": "清晨",
     "lighting": "晨间日光",
-    "camera": "中景，花盆和门廊同框",
+    "camera": "fresh wide morning angle looking past the open wrought-iron gate into sunlit hedges",
     "mood": "沉静",
     "sceneTags": [
       "crouching",
@@ -25,28 +25,77 @@
       "morning light",
       "medium shot"
     ],
-    "promptProse": "Beside an ornate black wrought-iron garden gate intertwined with blooming white jasmine, Horn pauses to straighten a terracotta planter with her gloved hands. Morning dew glistens on green hedge leaves and flagstone pathways, while the peaceful brick courtyard behind her basks in soft dawn sunlight.",
-    "animaCaption": "Crouching beside a wrought-iron garden gate draped in blooming white jasmine, she straightens a terracotta planter with gloved hands. Soft dawn sunlight catches the morning dew along the flagstone path and brick courtyard.",
+    "promptProse": "She crouches steadily on the damp cobblestone threshold beside an arched wrought-iron garden gate open to crisp dawn air. Both hands carefully straighten and adjust a heavy terracotta planter brimming with fresh white blossoms and glossy leaves. Her steady eyes stay focused softly downward on the potted arrangement rather than the lens, exuding quiet dependable warmth. Pale morning sunshine angles across manicured boxwood hedges, limestone gateposts, and dew-glistening ironwork stretching into the serene courtyard beyond. Crisp sage greens, warm stone creams, and clear sky highlights frame a composed, refreshing morning.",
+    "animaCaption": "She crouches calmly beside an open wrought-iron garden gate, hands steadying a heavy terracotta pot of fresh white flowers. Her focused gaze stays lowered gently onto the leafy green blooms while arranging them beside the weathered stone pillar. Crisp early morning sunlight illuminates manicured green hedges, damp cobblestones, and tall scrolled iron bars. Soft garden mist dissolves across distant courtyard trees under a clear pale sky. Sage greens and warm limestone tones evoke dependable morning tranquility.",
     "promptTokens": [
-      "crouching",
-      "wrought-iron garden gate",
-      "blooming white jasmine",
-      "straightening terracotta planter",
-      "gloved hands",
-      "morning dew on hedges",
-      "flagstone path",
-      "brick courtyard",
-      "soft dawn sunlight",
-      "calm vigilant mood",
-      "medium shot"
+      "garden gate",
+      "wrought iron",
+      "limestone pillar",
+      "crouching pose",
+      "terracotta planter",
+      "white flowers",
+      "adjusting pot",
+      "lowered gaze",
+      "calm focus",
+      "cobblestone path",
+      "boxwood hedges",
+      "morning mist",
+      "dew drops",
+      "dawn sunlight",
+      "courtyard depth",
+      "sage green",
+      "warm stone",
+      "crisp morning",
+      "wide framing",
+      "natural light",
+      "refreshing mood",
+      "clean shadows",
+      "quiet routine",
+      "botanical texture",
+      "fantasy estate"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.32,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "terracotta planter",
+        "bbox": [
+          0.58,
+          0.44,
+          0.84,
+          0.64
+        ]
+      },
+      {
+        "caption": "wrought-iron gate",
+        "bbox": [
+          0.1,
+          0.06,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "boxwood hedges",
+        "bbox": [
+          0.28,
+          0.68,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

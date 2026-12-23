@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "modernia_morning_apron_breakfast",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2130,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "modernia_morning_apron_breakfast",
     "characterId": "modernia",
@@ -12,30 +12,83 @@
     "title": "神罚 · 清晨厨房的爱心煎蛋",
     "category": "日常约会",
     "description": "温馨的现代公寓厨房内，阳光穿过透明纱帘。神罚身穿浅灰针织裙外系棉麻围裙，端着刚出锅的爱心煎蛋转头对你甜甜微笑，嘴角沾着一点面粉，满心欢喜。",
-    "recommendedSize": "832x1216",
-    "location": "warm modern sunlit kitchen",
-    "action": "身穿浅灰针织裙外系棉麻围裙，端着刚出锅的爱心煎蛋转头对你甜甜微笑，嘴角沾着一点面粉",
+    "recommendedSize": "1536x960",
+    "location": "晨光洒满白色瓷砖与木质台面的现代阳光厨房",
+    "action": "坐在早餐岛台的高脚木凳上微微前倾，双手稳稳端起盛着爱心煎蛋的陶瓷盘，眉眼弯弯朝向餐桌侧边。",
     "timeOfDay": "morning",
     "lighting": "soft natural morning sunlight filtering through sheer curtains",
-    "camera": "cowboy_shot",
+    "camera": "Bright airy waist-up framing across the sunlit kitchen counter, soft morning sunbeams flaring gently past sheer window curtains behind her.",
     "mood": "温存与神圣",
-    "promptProse": "Modernia cooks breakfast in a bright sunny kitchen wearing an apron over a knit dress, holding a pan with a fried egg and smiling sweetly at the viewer.",
+    "promptProse": "Seated eagerly upon a warm oak breakfast stool beside a spotless sunlit kitchen island, she leans slightly forward while balancing a matte ceramic plate with both hands. Resting neatly atop the plate is a golden-edged fried egg shaped cleanly into a plump heart alongside crisp toasted bread and bright cherry tomatoes. A tiny speck of white pastry flour lingers playfully near the corner of her joyful curving smile as her warm eyes turn toward the sunlit dining place beside her. Morning sunbeams flood through a tall window behind the tiled backsplash, sparking clean reflections across a stainless kettle, wooden cutting board, and potted basil sprigs. The crisp domestic morning exudes cheerful warmth and heartfelt simplicity.",
     "promptTokens": [
-      "kitchen",
-      "cooking",
-      "apron",
-      "holding pan",
-      "fried egg",
-      "sweet smile",
+      "modern sunlit kitchen",
       "morning",
-      "sunlight",
-      "cowboy shot"
+      "seated on stool",
+      "breakfast island",
+      "holding ceramic plate",
+      "heart-shaped fried egg",
+      "toasted bread",
+      "cherry tomatoes",
+      "joyful smile",
+      "off-camera gaze",
+      "tiny flour speck",
+      "white backsplash tiles",
+      "wooden countertop",
+      "stainless kettle",
+      "potted basil",
+      "sheer curtains",
+      "morning sunbeams",
+      "bright airy mood",
+      "soft lens flare",
+      "clean domestic scene",
+      "waist-up framing",
+      "shallow depth of field",
+      "warm golden highlights",
+      "fresh breakfast",
+      "cheerful warmth",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "animaCaption": "Modernia holding a frying pan in a warm morning kitchen with a sweet smile.",
+    "animaCaption": "Seated brightly on an oak breakfast stool beside a sunlit modern kitchen counter, she lifts a ceramic plate holding a golden heart-shaped fried egg. A tiny fleck of white flour dots the corner of her cheerful smile as she turns warmly toward the side of the table. Crisp toast, bright cherry tomatoes, a stainless kettle, and potted basil rest along the pale wooden countertop. Brilliant morning sunlight filters through sheer window curtains across clean white backsplash tiles. Airy waist-up framing celebrates simple morning joy and gentle warmth.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic breakfast plate",
+        "bbox": [
+          0.56,
+          0.34,
+          0.82,
+          0.66
+        ]
+      },
+      {
+        "caption": "stainless kettle",
+        "bbox": [
+          0.42,
+          0.72,
+          0.72,
+          0.9
+        ]
+      },
+      {
+        "caption": "potted basil",
+        "bbox": [
+          0.4,
+          0.08,
+          0.68,
+          0.24
+        ]
+      }
+    ]
   }
 }

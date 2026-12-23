@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "jeanne_bridal_vow_cathedral",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 237,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "jeanne_bridal_vow_cathedral",
-    "title": "圣女贞德 · 大教堂的纯白花嫁",
+    "title": "圣女贞德 · 大教堂玫瑰窗下的纯白花束",
     "category": "圣洁花嫁",
     "characterId": "jeanne_d_arc",
     "description": "彩绘玫瑰窗把正午阳光滤成万花筒，倾泻在身着纯白婚纱的贞德身上。她双手捧着白玫瑰与铃兰的花束，长长的头纱自金辫上温柔垂落。听见你的脚步声，她抬起头来，紫蓝色的眼眸里蓄满不敢置信的泪光——为法兰西献出了一生的圣女，此刻终于有人对她说：这一次，换我来守护你的一生。",
-    "location": "哥特式大教堂玫瑰窗下",
-    "action": "捧白玫瑰花束立于玫瑰窗光瀑中，闻声抬头，泪光与圣洁微笑交织",
+    "location": "高耸彩绘玫瑰窗洒下神圣光瀑的哥特式大教堂",
+    "action": "单膝轻跪在光束洒落的石阶上，双手虔诚捧着纯白玫瑰花束微微仰头，泪光与圣洁微笑在彩光中交织。",
     "timeOfDay": "正午",
     "lighting": "玫瑰彩窗滤出的七彩光瀑笼罩婚纱与面庞",
-    "camera": "wide shot",
+    "camera": "Towering vertical low-angle shot emphasizing radiant stained-glass sunbeams pouring straight over her kneeling figure and the echoing nave.",
     "mood": "神圣感动、泪光倾城",
     "sceneTags": [
       "cathedral_rose_window",
@@ -29,21 +29,38 @@
       "stained_glass_light",
       "full_body"
     ],
-    "promptProse": "Holding white roses and lilies of the valley in both hands, she lifts her tearful gaze toward the approaching viewer; rose-window light crosses her gown and the stone aisle.",
+    "promptProse": "Kneeling reverently on one knee across pale sunlit marble steps inside an immense gothic cathedral at high noon, she cradles an abundant bouquet of fresh white roses tenderly against both forearms. Soaring cascades of prismatic sapphire, crimson, and gold daylight pour straight down from a monumental stained-glass rose window high above the vaulted stone nave. Glistening tears catch shimmering sunbeams along her joyful flushed cheeks as her luminous upturned gaze greets the radiant skyward glow. Towering carved stone pillars and flickering tall brass candelabras frame the hushed stone aisle behind her. Drifting incense dust elevates the awe-inspiring silence into sacred serene grace.",
     "promptTokens": [
-      "braid",
-      "bouquet",
-      "stained glass",
-      "cathedral",
-      "wide shot",
-      "holding bouquet",
-      "both hands",
-      "looking up",
-      "teary eyes",
-      "colored light"
+      "gothic cathedral",
+      "high noon",
+      "rose window",
+      "stained glass beams",
+      "kneeling pose",
+      "holding white roses",
+      "abundant bouquet",
+      "blonde hair",
+      "upturned head",
+      "off-camera gaze",
+      "glistening tears",
+      "serene smile",
+      "prismatic light",
+      "marble steps",
+      "vaulted arches",
+      "carved stone pillars",
+      "brass candelabras",
+      "floating incense dust",
+      "sacred majesty",
+      "vertical low-angle",
+      "towering scale",
+      "radiant backlighting",
+      "golden sapphire glow",
+      "peaceful awe",
+      "shallow depth of field",
+      "divine atmosphere",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +71,41 @@
       "iconic",
       "romance"
     ],
-    "animaCaption": "She raises her gaze toward the approaching viewer above the bouquet."
+    "animaCaption": "Kneeling reverently on sunlit marble steps inside a soaring gothic cathedral at noon, she cradles a generous bouquet of pure white roses with both hands. Brilliant stained-glass light cascades straight down from a towering rose window overhead, painting prismatic gold and sapphire shafts across vaulted arches. Joyful glistening tears trace delicate light along her serene upturned smile facing the radiant glow. Tall brass candelabras and floating incense motes shimmer quietly between towering stone pillars. Vertical low-angle framing captures breathtaking sacred majesty.",
+    "mossCharacterBox": [
+      0.42,
+      0.28,
+      0.9,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "stained-glass rose window",
+        "bbox": [
+          0.04,
+          0.16,
+          0.34,
+          0.84
+        ]
+      },
+      {
+        "caption": "white rose bouquet",
+        "bbox": [
+          0.62,
+          0.36,
+          0.8,
+          0.64
+        ]
+      },
+      {
+        "caption": "brass candelabra",
+        "bbox": [
+          0.46,
+          0.74,
+          0.88,
+          0.92
+        ]
+      }
+    ]
   }
 }

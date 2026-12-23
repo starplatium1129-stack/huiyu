@@ -1,45 +1,93 @@
 {
   "kind": "blueprint",
   "id": "claire_protect_barrier_battle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2487,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "claire_protect_barrier_battle",
     "characterId": "claire_kagenou",
     "outfitId": "midgar_academy_uniform",
-    "title": "克莱尔 · 庭院草坪的膝枕摸头小憩",
+    "title": "克莱尔 · 庭院草坪的树荫小憩",
     "category": "温情依偎",
     "description": "阳光明媚的男爵庭院草坪树荫下，克莱尔轻抚膝头少年的发梢，嘴角泛着温柔宠溺的红晕。",
-    "recommendedSize": "832x1216",
-    "location": "sun-dappled baron manor garden lawn beneath a leafy shady tree",
-    "action": "轻抚膝头少年的发梢，嘴角泛着温柔宠溺的红晕",
+    "recommendedSize": "1536x960",
+    "location": "树荫斑驳的庄园庭院草坪",
+    "action": "安详坐在苍翠大树浓荫下的软毯草地上，轻倚粗糙树干偏头微笑欣赏微风摇曳的花瓣",
     "timeOfDay": "afternoon",
     "lighting": "gentle dappled sunlight filtering through green tree leaves",
-    "camera": "cowboy shot",
+    "camera": "low eye-level wide framing, dappled green afternoon light",
     "mood": "温存与宁静",
-    "promptProse": "Under the shade of a lush garden tree on a sunny afternoon lawn, Claire Kagenou sits gracefully on the grass offering a gentle lap pillow, softly stroking hair with a tender blushing smile.",
+    "promptProse": "Seated peacefully on a woven picnic cloth spread beneath the sweeping boughs of an ancient manor oak tree, she leans one shoulder softly against the mossy trunk. Her relaxed hands rest folded lightly in her lap beside an open leather-bound book and a small porcelain teapot. Gazing gently sideways toward sun-dappled white wildflowers drifting across the manicured lawn, she wears a warm, protective smile softening her cheeks. Golden afternoon light filters down through dense layers of emerald leaves, painting playful moving shadows over distant stone balustrades and hedge arches. A calm breeze carries faint pollen motes across the sunlit estate garden.",
     "promptTokens": [
-      "garden",
-      "lawn",
-      "shady tree",
-      "sitting on grass",
-      "lap pillow",
-      "gentle touch",
-      "stroking hair",
-      "tender smile",
-      "soft blush",
-      "looking down",
+      "manor garden lawn",
+      "ancient oak tree",
+      "mossy tree trunk",
+      "woven picnic cloth",
+      "seated pose",
+      "leaning shoulder",
+      "sideways smile",
+      "tender expression",
+      "open leather book",
+      "porcelain teapot",
+      "white wildflowers",
       "dappled sunlight",
-      "afternoon sun",
-      "cowboy shot"
+      "emerald canopy",
+      "stone balustrade",
+      "hedge arches",
+      "afternoon breeze",
+      "drifting petals",
+      "pollen motes",
+      "golden highlights",
+      "soft green shadows",
+      "low wide framing",
+      "tranquil estate",
+      "storybook warmth",
+      "natural daylight",
+      "shallow depth",
+      "restful mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Resting on the shaded garden lawn, she gently strokes the viewer's hair with a tender elder-sister blush.",
+    "animaCaption": "She sits peacefully on a woven cloth under a broad leafy tree on a sun-dappled manor lawn. Leaning lightly against the mossy bark trunk, she rests her hands softly beside a closed book and porcelain teapot while gazing sideways toward wildflowers swaying in the breeze. Warm golden sunlight streams through layered green branches, splashing bright pools across manicured grass, distant stone balustrades, and manicured hedge arches. Tiny drifting petals catch bright rim light above the quiet estate grounds. The wide low framing captures restful warmth and classic storybook calm.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "broad mossy oak tree trunk shading the lawn",
+        "bbox": [
+          0,
+          0.02,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "woven picnic cloth with book and porcelain teapot",
+        "bbox": [
+          0.64,
+          0.16,
+          0.96,
+          0.82
+        ]
+      },
+      {
+        "caption": "distant stone manor balustrade beyond sunlit hedges",
+        "bbox": [
+          0.28,
+          0.56,
+          0.54,
+          0.98
+        ]
+      }
+    ]
   }
 }

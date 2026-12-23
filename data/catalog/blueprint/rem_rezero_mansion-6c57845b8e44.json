@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_mansion",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 432,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "rem_rezero_mansion",
-    "title": "雷姆 · 宅邸女仆日常",
+    "title": "雷姆 · 宅邸长廊的午后小憩",
     "category": "奇幻",
     "characterId": "rem_rezero",
-    "description": "罗兹瓦尔豪宅宽敞整洁的走廊与庭院间，雷姆穿着黑白相间的女仆装轻快地穿梭忙碌，水蓝色的短发在阳光下散发着清新的香气。看到迎面走来的昴，她立刻提起裙摆优雅欠身——「昴君，早上好！今天的打扫与茶点准备全部顺利完成，只要能帮上昴君的忙，雷姆就是最幸福的。」",
-    "location": "罗兹瓦尔宅邸",
-    "action": "在通向庭院的走廊停步，双手轻提裙侧，向迎面而来的同行者欠身问好。",
+    "description": "阳光明亮的宅邸石柱长廊旁，她坐在靠窗的矮长凳上整理托盘里的茶具，低头轻笑望向庭院花丛。",
+    "location": "罗兹瓦尔宅邸通向庭院的采光长廊",
+    "action": "坐在石柱旁的木质长凳上，双手稳稳扶着银色茶盘边缘，侧首望向廊外明亮的庭院绿意。",
     "timeOfDay": "白天",
-    "lighting": "明亮日光",
-    "camera": "medium shot, slightly low-angle three-quarter corridor view in arched-window daylight",
-    "mood": "温柔勤恳",
+    "lighting": "拱窗洒入温暖通透的午后日光，大理石地面映出清晰柔和的柱影",
+    "camera": "斜角侧前近景，借长廊拱门透视拉出古典纵深",
+    "mood": "优雅、端庄、明快宁静的奇幻宅邸日常",
     "sceneTags": [
       "maid",
       "mansion",
@@ -28,27 +28,81 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "Framed from a slightly low three-quarter perspective along the sunlit mansion corridor, Rem lifts the edges of her maid skirt with both hands in a gentle curtsy toward the viewer as banded daylight from arched windows stretches toward the courtyard.",
+    "promptProse": "She sits upright on a carved wooden bench along a sunlit mansion corridor, resting both hands lightly on the rim of a polished silver tea tray while glancing peacefully out toward the courtyard garden off-camera. A porcelain teapot painted with delicate blue flourishes, two matching teacups, and a small glass vase of white roses sit arranged beside the tray. A folded napkin, brass bell, fallen petal, and small ledger rest near the bench. On the left tall arched windows frame trimmed hedges and flowering borders, on the right paneled stone walls hold gilded sconces, and in the background a long checkerboard hallway recedes beneath high vaulted ceilings. Bright warm daylight contrasts sharply with cool shadowed arches as faint breezes stir the window drapes, framed from a candid angled three-quarter perspective.",
     "promptTokens": [
-      "curtsy",
-      "holding skirt",
-      "hallway",
-      "arched window",
-      "daylight",
-      "both hands",
-      "window light",
-      "medium shot",
-      "three-quarter view",
-      "slightly low angle"
+      "sitting on bench",
+      "hands on tray",
+      "looking out window",
+      "off-camera gaze",
+      "serene gentle smile",
+      "grand mansion corridor",
+      "carved wooden bench",
+      "silver tea tray",
+      "porcelain teapot",
+      "matching teacups",
+      "glass vase",
+      "white roses",
+      "folded napkin",
+      "tiny brass bell",
+      "fallen petal",
+      "leather-bound ledger",
+      "tall arched windows",
+      "courtyard hedges",
+      "checkerboard stone floor",
+      "vaulted ceiling",
+      "gilded wall sconces",
+      "afternoon sunlight",
+      "cool arch shadows",
+      "airy drapery breeze",
+      "elegant peaceful mood",
+      "fantasy manor",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "maid_uniform",
     "coverageTags": [
       "iconic"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from a graceful slightly low three-quarter angle down the bright Roswaal mansion corridor, Rem lifts both sides of her maid skirt into a crisp curtsy toward the approaching viewer. Tall arched windows stripe the hallway floor with clean courtyard daylight."
+    "animaCaption": "She sits poised on a carved wooden corridor bench, hands steadying a silver tea tray while looking peacefully toward the sunlit garden outside. A floral porcelain teapot, two teacups, and a glass vase of white roses rest neatly beside her. A folded napkin, brass bell, fallen rose petal, and small ledger add lived-in detail. Tall arched windows line the left wall, stone paneling with sconces runs along the right, and a vaulted checkerboard hallway recedes behind. Warm afternoon light contrasts with cool corridor shadows from a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished silver tea tray holding a porcelain teapot and two teacups on the bench",
+        "bbox": [
+          0.56,
+          0.56,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall arched corridor windows opening onto sunlit courtyard hedges on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "glass vase with white roses beside gilded wall sconces along the right paneling",
+        "bbox": [
+          0.22,
+          0.74,
+          0.56,
+          0.94
+        ]
+      }
+    ]
   }
 }

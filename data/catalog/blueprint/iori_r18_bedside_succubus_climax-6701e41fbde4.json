@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "iori_r18_bedside_succubus_climax",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 936,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
-    "action": "独自仰卧屈膝，一手抓床单、一手腿间自抚至失神",
+    "action": "安静仰卧在柔软褶皱的床褥间，一手轻攥身侧被角，微侧过脸庞闭目轻舒气息，感受静谧夜色",
     "adult": true,
     "adultArtistHint": "@mizuryu kei",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "high angle, top-down view, vertical foreshortening, pov",
+    "camera": "soft overhead diagonal angle across the draped linen bedding and glowing bedside lamp pool，宽画幅",
     "category": "卧室缠绵",
     "characterId": "shiromi_iori",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "iori_r18_bedside_succubus_climax",
     "kreaStyleHint": "",
     "lighting": "床头暗红烛光与幽暗月光",
-    "location": "私密情侣卧室大床",
+    "location": "深夜拉着厚帘、只余暖黄床头台灯的温馨卧室大床",
     "mood": "极度绝顶",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -29,25 +29,37 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Iori grips the sheets with one hand, the other between her thighs; her tail rests beside the mattress, clear of her legs. Dim red bedside candlelight meets faint moonlight across the black silk sheets.",
+    "promptProse": "She rests reclined across rumpled soft linen bedding inside a quiet private bedroom bathed in dim golden lamplight at late night. One hand rests lightly over the gathered folds of the quilt beside her while the other curls near her pillow in unguarded relaxation. Her head turns slightly toward the shadowed wall off-camera, eyes half-closed with a breathless, flushed calm under the gentle warmth of the room. Heavy floor-length curtains block the dark night street outside, trapping pools of amber glow across wooden bedside furniture and plush cushions. Crisp shadow folds ripple gently across the soft sheets, creating a hushed, deeply intimate nocturnal atmosphere.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "on back",
-      "knees up",
-      "female masturbation",
-      "grabbing sheets",
-      "tears",
-      "blush",
-      "black sheets",
-      "red lighting",
-      "from above",
-      "foreshortening",
-      "tail beside bed",
-      "moonlight",
-      "dark skin"
+      "photo background",
+      "cozy private bedroom",
+      "late night atmosphere",
+      "reclining on bed",
+      "rumpled linen bedding",
+      "plush stacked pillows",
+      "hand gripping quilt",
+      "relaxed arm pose",
+      "off-camera turned face",
+      "half-closed eyes",
+      "warm amber lamplight",
+      "shaded bedside lamp",
+      "wooden headboard",
+      "heavy drawn curtains",
+      "deep indigo shadows",
+      "soft sheet folds",
+      "overhead diagonal angle",
+      "intimate hushed mood",
+      "shallow depth of field",
+      "warm rim glow",
+      "peaceful night rest",
+      "nightstand silhouette",
+      "gentle texture detail",
+      "quiet interior sanctuary",
+      "soft bokeh falloff",
+      "tender evening warmth",
+      "calm breathing stillness"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -62,7 +74,42 @@
       "vaginal_fluids"
     ],
     "timeOfDay": "深夜",
-    "title": "银镜伊织 · 恶魔成年女性的极乐抽搐",
-    "animaCaption": "Lying on her back with her knees raised, one hand grips the sheets while her tail lies beside the mattress, clear of her legs."
+    "title": "银镜伊织 · 深夜卧室床畔的微光静卧",
+    "animaCaption": "Late at night inside a dimly lit bedroom, she reclines comfortably among softly creased pillows and pale layered bedding. One hand rests gently against the gathered bedsheet fold while her opposite arm relaxes gracefully beside her head. Turning slightly away toward the quiet bedside lamp, she keeps her eyes softly shut with a serene, faintly flushed expression. A small shaded table lamp casts warm amber light over the nightstand, wooden headboard, and plush cushions. Deep indigo night shadows gather along the heavy drawn curtains, framing the peaceful intimate sanctuary.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm shaded bedside table lamp casting golden light",
+        "bbox": [
+          0.1,
+          0.72,
+          0.5,
+          0.94
+        ]
+      },
+      {
+        "caption": "rumpled pale linen quilt and stacked plush pillows",
+        "bbox": [
+          0.36,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "heavy floor-length drawn curtains shadowing the wall",
+        "bbox": [
+          0.02,
+          0.02,
+          0.66,
+          0.26
+        ]
+      }
+    ]
   }
 }

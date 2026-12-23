@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_r18_pantyhose_tear",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1851,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_miku_r18_pantyhose_tear",
     "characterId": "nakano_miku",
-    "title": "中野三玖 · 课后空教室的破损黑丝纠缠",
+    "title": "中野三玖 · 黄昏空教室的静默独处",
     "category": "私密情欲",
     "outfitId": "asahi_high_school_uniform",
     "adult": true,
@@ -16,29 +16,40 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "黄昏落幕后的空荡教室内，三玖的旭高校百褶裙被掀至腰际，腿上紧绷整洁的黑色连裤袜在腿心处被撕开了一道湿润的破口。修长紧致的黑丝长腿被迫大张搭在课桌两侧，被撕破的丝袜边缘勒在雪白腿根，少女双手死死抓着桌沿，咬住下唇失神娇喘——「黑丝……被撕破了……唔……！别看那里……好害羞……」",
-    "action": "坐在课桌上双腿大张搭在桌沿，黑丝腿心被撕开，双手抓桌娇喘失神",
-    "location": "黄昏封闭的旭高校空教室",
+    "action": "安静斜坐在靠窗课桌边缘，双手轻撑桌面稳住重心，微仰脸庞闭目聆听窗外操场的远去风声",
+    "location": "黄昏余晖洒满课桌椅的高中空教室",
     "timeOfDay": "黄昏",
     "mood": "羞耻沉沦",
     "lighting": "窗外斜照的浓郁金红夕阳残阳",
-    "camera": "cowboy shot, slightly high angle, intimate framing",
+    "camera": "warm nostalgic side angle across rows of wooden desks bathed in low amber sunset shafts",
     "promptTokens": [
-      "adult",
-      "school uniform",
-      "skirt lift",
-      "torn pantyhose",
-      "torn tights",
-      "black pantyhose",
-      "sitting on desk",
-      "spread legs",
-      "exposed pussy",
-      "blush",
-      "tears",
-      "sunset light",
-      "cowboy shot",
-      "hands gripping desk",
-      "trembling",
-      "from above"
+      "photo background",
+      "empty classroom dusk",
+      "perched on wooden desk",
+      "tall school windows",
+      "golden amber sunset",
+      "both palms bracing desk",
+      "eyes gently closed",
+      "tilted chin profile",
+      "sheer fluttering curtains",
+      "rows of vacant desks",
+      "stacked wooden chairs",
+      "floating chalk dust",
+      "elongated dusk shadows",
+      "violet shadow pools",
+      "scuffed pale floorboards",
+      "side nostalgic angle",
+      "warm tangerine glow",
+      "quiet after-school mood",
+      "weathered desk grain",
+      "shallow depth of field",
+      "bittersweet sunset calm",
+      "breezy open window",
+      "backlit golden rim",
+      "chalkboard far wall",
+      "peaceful solitude",
+      "cinematic school interior",
+      "soft dusk haze"
     ],
     "sceneTags": [
       "classroom",
@@ -53,12 +64,47 @@
       "heavy_blush",
       "teary_eyes"
     ],
-    "promptProse": "Perched along the wooden classroom desk in the deep red sunset, her school skirt lifted as her black pantyhose is torn open between parted thighs, her hands gripping the wood in trembling, tearful ecstasy.",
+    "promptProse": "She perches quietly on the polished corner of a wooden classroom desk as deep amber sunset pours through tall bank windows. Both palms brace softly beside her on the scarred desktop while she tilts her chin slightly upward, eyes gently closed against the warm breeze drifting inward. Fine golden dust motes swirl lazily across empty rows of desks and stacked chairs along the back wall. Long elongated shadows stretch cleanly across the pale scuffed floorboards, dividing the tranquil room into luminous tangerine and soft violet pools. Her hushed off-camera profile embodies the bittersweet calm of an empty schoolhouse at dusk.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Both hands grip the desk while her legs rest apart along its edge beneath the sunset."
+    "animaCaption": "Inside an empty high-school classroom at golden sunset, she sits perched along the edge of a weathered wooden student desk near tall open windows. Both hands rest firmly on the tabletop behind her as she leans slightly back, eyes gently closed in quiet reflection. Warm orange sunlight washes over her cheek and sweeps diagonally across rows of vacant wooden desks and chairs. Sheer white curtains flutter lightly inward on the dusk breeze against a glowing horizon outside. Deep violet dusk shadows mingle with bright amber beams and floating chalk dust for a nostalgic cinematic mood.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered wooden student desk bathed in warm amber sunset",
+        "bbox": [
+          0.54,
+          0.14,
+          0.96,
+          0.78
+        ]
+      },
+      {
+        "caption": "tall classroom windows with fluttering sheer white curtains",
+        "bbox": [
+          0.02,
+          0.04,
+          0.66,
+          0.34
+        ]
+      },
+      {
+        "caption": "rows of vacant desks and chairs receding into violet shadows",
+        "bbox": [
+          0.42,
+          0.66,
+          0.92,
+          0.98
+        ]
+      }
+    ]
   }
 }

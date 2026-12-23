@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_recording_desk_climax",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1844,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yamada_ryo_r18_recording_desk_climax",
     "characterId": "yamada_ryo",
-    "title": "山田凉 · 录音调音台前的深情绝顶",
+    "title": "山田凉 · 深夜调音台的声波余韵",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
@@ -16,35 +16,40 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "深夜关闭录音室的巨大数字调音台前，完全赤裸的成年凉坐在高脚皮转椅上，双手紧紧反抓着调音台边缘，双腿大张悬空。修长冷白的体态在仪器跳动的指示灯微光下泛着粉色潮红，泪痣下方的眼眸失神半睁、轻咬下唇迎接着汹涌而来的高潮战栗——「唔……身体深处……全部变成你的节奏了……」",
-    "action": "全裸坐在调音台转椅上，双手反抓台沿，双腿大张高潮痉挛",
-    "location": "专业录音室主控台前",
+    "action": "深陷坐于调音台转椅中微微后仰，双手轻扶扶手边缘，闭眼沉浸在玻璃隔音窗外透出的静谧音律里",
+    "location": "昏暗霓虹微光的专业录音室主控台前",
     "timeOfDay": "深夜",
     "mood": "极度绝顶",
     "lighting": "调音台LED指示灯五彩微光与微弱顶射暖光",
-    "camera": "tilted high three-quarter angle past glowing mixing console foreground, cowboy shot",
+    "camera": "wide cinematic studio framing behind the glowing mixing console and acoustic foam walls",
     "promptTokens": [
-      "adult",
-      "nude",
-      "sitting on chair",
-      "spread legs",
-      "grabbing edge",
-      "mixing console",
       "recording studio",
-      "slender",
-      "blush",
-      "tears",
-      "climax",
-      "mole under eye",
-      "night",
-      "cowboy shot",
-      "arching back",
-      "LED lights",
-      "warm lighting",
-      "dutch angle",
-      "high angle",
-      "three-quarter view",
-      "blurred foreground",
-      "depth of field"
+      "mixing console",
+      "glowing faders",
+      "swivel studio chair",
+      "reclining pose",
+      "hands on armrests",
+      "closed eyes",
+      "tilted head",
+      "absorbed expression",
+      "acoustic foam wall",
+      "dual monitors",
+      "cyan screen glow",
+      "amber indicators",
+      "audio cables",
+      "soundproof glass window",
+      "vocal booth",
+      "wide studio framing",
+      "moody lighting",
+      "deep shadows",
+      "shallow depth of field",
+      "nocturnal calm",
+      "photo background",
+      "detailed equipment",
+      "cinematic contrast",
+      "emerald accents",
+      "hypnotic atmosphere",
+      "crisp reflections"
     ],
     "sceneTags": [
       "recording_studio",
@@ -63,16 +68,51 @@
       "blurred_foreground",
       "depth_of_field"
     ],
-    "promptProse": "Framed from a tilted high three-quarter perspective past illuminated mixing-console faders in the foreground, she grips the desk edge naked in the leather studio chair, arching her slender body in intense climax beneath colored control LEDs.",
+    "promptProse": "Inside a soundproof recording control room deep at night, rows of glowing amber and emerald fader lights shimmer across a sweeping mixing console. She leans deeply back into a cushioned swivel studio chair, resting her palms lazily along the curved armrests while tilting her head slightly upward. Her eyes drift gently closed in quiet absorption as soft cyan reflections wash across her serene profile from the dual monitor screens. Thick acoustic foam panels, tangled braided audio cables, and the dark glass window facing the empty vocal booth recede into shadow behind her. Rich moody contrast between glowing console indicators and dark studio walls evokes hypnotic nocturnal focus.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Framed from an angled high three-quarter perspective past the glowing mixing console foreground, both hands grip the desk edge from the leather studio chair.",
+    "animaCaption": "Rows of glowing console LEDs illuminate a dark quiet recording studio control room late at night. She reclines comfortably in a padded swivel chair before the sweeping mixing desk, resting her hands softly along the chair edges. With eyes peacefully closed and head tilted gently upward, she breathes calmly in the hushed glow of twin monitors. Textured acoustic foam panels, analog rack units, and the soundproof glass partition frame the shadowy backdrop. Subtle cyan and amber console lights give the nocturnal studio crisp atmospheric depth.",
     "nsfwTokens": [
       "nipples",
       "pussy"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide analog mixing console glowing with amber and green LEDs",
+        "bbox": [
+          0.56,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "dual studio monitor displays casting soft cyan glow",
+        "bbox": [
+          0.16,
+          0.64,
+          0.5,
+          0.94
+        ]
+      },
+      {
+        "caption": "textured dark acoustic foam wall beside booth window",
+        "bbox": [
+          0.02,
+          0.02,
+          0.54,
+          0.38
+        ]
+      }
     ]
   }
 }

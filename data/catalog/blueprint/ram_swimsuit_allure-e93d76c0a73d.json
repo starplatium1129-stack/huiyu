@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "ram_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3201,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "ram_swimsuit_allure",
     "characterId": "ram",
-    "title": "拉姆 · 凉棚下双臂交叠品尝去皮葡萄的毒舌审视",
+    "title": "拉姆 · 凉棚下品尝葡萄的审视",
     "category": "夏日海滩",
-    "action": "坐在白色遮阳躺椅边沿，单腿叠在另一腿上，双手交叠在胸前，偏头以挑剔的眼神审视前方，唇角微挑",
-    "location": "罗兹瓦尔府邸私人温水花园泳池回廊下",
+    "action": "端坐白色遮阳躺椅边沿，交叠双腿双臂轻抱于身前，偏头微微眯眼审视身旁玻璃果盘中晶莹的去皮青葡萄，唇角微挑",
+    "location": "府邸私人温水花园泳池白色遮阳回廊",
     "timeOfDay": "午后蝉鸣",
     "lighting": "雕花石柱阻挡了盛夏烈日，柔和的石阶阴影中，泳池反光在粉色短发与精致锁骨上折射出浅浅碧波",
-    "camera": "cowboy shot, slightly high angle, haughty tsundere framing, aristocratic private garden vibe",
+    "camera": "refined poolside veranda framing under breezy cream sun canopy shadows",
     "mood": "骄傲毒舌、不怒自威与深藏心底的温情关照",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "微风吹拂着回廊上悬挂的淡紫藤花。拉姆神态优雅地坐在躺椅边，桃粉色的荷叶边泳装将少女小巧玲珑的身姿勾勒得无比可爱，神色却保持着一贯的居高临下。她微微扬起下巴，红宝石般的眸子冷冷打量过来，嘴上毫不留情——「哼，居然敢用这种痴迷的眼神盯着拉姆看，巴鲁斯那家伙真是越来越不知分寸了。既然闲着，就去把洗好的冰镇葡萄端过来，拉姆只吃剥好皮的。」",
     "outfitId": "crimson_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,24 +39,73 @@
       "afternoon_shade"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair over one eye",
-      "hair flower",
-      "peach pink bikini",
-      "black ribbons",
-      "sitting on poolside lounger",
-      "arms crossed under chest",
-      "legs crossed",
-      "smug haughty smirk",
-      "marble colonnade poolside",
-      "dappled garden light",
-      "depth of field"
+      "garden poolside veranda",
+      "white sun canopy",
+      "slatted wooden lounger",
+      "cross-legged seating",
+      "folded arms poise",
+      "crystal fruit bowl",
+      "peeled green grapes",
+      "tranquil pool ripples",
+      "afternoon shade",
+      "discerning sideways gaze",
+      "subtle smirk",
+      "painted stucco arches",
+      "potted white hydrangeas",
+      "manicured cypress trees",
+      "terracotta paving",
+      "turquoise reflections",
+      "refined estate mood",
+      "breezy summer leisure",
+      "dappled light",
+      "side table",
+      "aristocratic calm",
+      "bright courtyard view",
+      "airy colonnade",
+      "clean lines",
+      "gentle contrast",
+      "soft background blur",
+      "three-quarter framing"
     ],
     "negativeTokens": [],
-    "promptProse": "Ram from Re:Zero sits proudly on a shaded marble poolside lounger in her ruffled peach-pink bikini, arms crossed under her chest with a haughty, sharp-tongued smirk under the garden colonnade.",
-    "animaCaption": "Cool garden shadows and gentle turquoise ripples frame the elder maid's unyielding, adorable superiority.",
+    "promptProse": "She sits upright along the crisp edge of a white slatted poolside lounger sheltered beneath an airy shaded pavilion beside a tranquil garden pool. With legs crossed neatly and arms folded with regal composure, she tilts her chin slightly while glancing coolly sideways at a frosted crystal bowl of peeled green grapes resting on a side table. A subtle amused curl touches her lips as soft turquoise water reflections ripple quietly across painted stucco arches overhead. Lush manicured cypress trees, potted white hydrangeas, and bright sunlit terracotta paving stretch gracefully beyond the breezy colonnade. Generous afternoon shadows balance refined estate elegance with playful, sharp-witted summer leisure.",
+    "animaCaption": "Beneath a breezy white poolside canopy in bright afternoon shade, she sits neatly cross-legged on the edge of a sculpted wooden lounger. Her arms fold cleanly with quiet aristocratic poise as she casts a discerning sideways glance toward a small glass dish of glossy peeled green grapes beside her. Soft cerulean ripples shimmer brightly across the calm garden pool beyond, bouncing gentle light onto pale stucco pillars. Neatly trimmed greenery, blooming white hydrangeas, and sun-warmed stone tiles frame the serene estate courtyard. Crisp horizontal composition conveys refined calm, subtle wit, and effortless summer elegance.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal bowl of peeled green grapes on side table",
+        "bbox": [
+          0.56,
+          0.68,
+          0.78,
+          0.87
+        ]
+      },
+      {
+        "caption": "white slatted poolside lounger under canopy shade",
+        "bbox": [
+          0.62,
+          0.14,
+          0.95,
+          0.72
+        ]
+      },
+      {
+        "caption": "sunlit turquoise garden pool framed by stucco arches",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.36
+        ]
+      }
+    ]
   }
 }

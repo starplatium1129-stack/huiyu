@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "anis_commander_office_couch_boyfriend_shirt",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1821,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "anis_commander_office_couch_boyfriend_shirt",
-    "title": "阿尼斯 · 指挥官室沙发上的宽大衬衫小憩",
+    "title": "阿尼斯 · 指挥官室沙发上的晨光小憩",
     "category": "私密温存",
     "characterId": "anis_nikke",
     "outfitId": "cozy_boyfriend_shirt",
     "adult": false,
     "description": "安静温暖的指挥官私人办公室内，百叶窗透入清晨斑驳的浅金光影。阿尼斯慵懒地蜷缩在深色皮质大沙发上，身上只松松垮垮套着指挥官宽大的白衬衫。最上面的几颗纽扣未系，露出大片雪白饱满的深邃乳沟与玲珑精致的锁骨；下摆堪堪遮住大腿根部，露出一双丰腴雪白的肉感美腿与圆润脚趾。她侧枕在抱枕上，眼波流转地抬眸看向走进房间的指挥官，唇角挂着一丝狡黠又依赖的轻笑。",
-    "location": "指挥官私人办公室，温暖柔和的晨光皮质沙发区域",
-    "action": "身穿男友衬衫蜷缩侧卧在沙发上，抱枕半抱怀中，抬眸轻笑注视",
+    "location": "指挥官私人办公室的温暖晨光皮质沙发区",
+    "action": "蜷缩侧卧在柔软皮质沙发上怀抱靠枕，抬眸向窗外晨光方向露出慵懒轻笑",
     "timeOfDay": "清晨",
     "lighting": "百叶窗透入的柔和晨曦条纹光影与室内静谧暖光",
-    "camera": "slightly high angle, three-quarter view, medium shot",
+    "camera": "wide lounge composition across the sleek low coffee table, soft sunrise stripes glowing through tall office blinds onto the dark leather sofa",
     "mood": "慵懒暧昧",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "cozy",
       "sensual",
@@ -38,31 +38,75 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "commander office",
+      "private office",
+      "early morning",
       "leather sofa",
-      "oversized white collared shirt",
-      "unbuttoned shirt",
-      "deep cleavage",
-      "bare shoulders",
-      "lying on side",
+      "curled sideways",
       "hugging pillow",
-      "bare legs",
-      "plump thighs",
-      "barefoot",
-      "teasing smile",
-      "morning sunlight",
-      "blinds shadow",
-      "looking up",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "glass coffee table",
+      "soda can",
+      "folder stack",
+      "ceramic mug",
+      "window blinds",
+      "sunrise stripes",
+      "golden dawn",
+      "plush rug",
+      "desk terminal",
+      "sleepy smile",
+      "off-camera gaze",
+      "playful warmth",
+      "relaxed posture",
+      "wide shot",
+      "lounge angle",
+      "warm shadows",
+      "sleek interior",
+      "cozy hideaway",
+      "soft contrast",
+      "natural light",
+      "depth of field",
+      "quiet workspace",
+      "morning calm",
+      "anime illustration"
     ],
-    "promptProse": "Framed from an intimate slightly high three-quarter angle beside the leather couch in the Commander's quarters, Anis lounges barefoot in an unbuttoned oversized white dress shirt slipping over her bare shoulders and cleavage. Hugging a velvet pillow against her curves, she looks upward with a warm, teasing morning smirk.",
+    "promptProse": "Inside a quiet private office bathed in soft early sunrise light, she curls comfortably sideways along a broad dark leather couch. Both arms hug a plump textured throw pillow loosely against her chest while her shoulders sink relaxed into the supple cushions. With playful warmth, she lifts her sleepy gaze slightly off-camera toward the bright window blinds, a lazy knowing smile touching her lips. On the low glass table nearby sit two cold soda cans, a neat folder stack, and an unplugged desk terminal glowing faintly. Golden dawn stripes stretch smoothly across the plush rug, softening the sleek workspace into an intimate morning hideaway.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from a cozy slightly high three-quarter angle over the office leather sofa in morning blind-striped light, barefoot Anis curls on her side hugging a pillow in an unbuttoned oversized white shirt, gazing up with bare thighs and a playful smirk."
+    "animaCaption": "She rests curled sideways on a roomy leather office sofa during the quiet first light of morning, hugging a soft cushion comfortably in her arms. Looking gently off toward the sunlit louvered window blinds, she wears a drowsy, playful smile full of easy familiarity. A sleek low glass table in front holds a soda can, stacked mission folders, and a small warm ceramic mug. Long horizontal bands of amber sunlight slice across the dark couch and pale floor carpet, warming the whole room. The tranquil dawn office feels relaxed, cozy, and quietly affectionate.",
+    "mossCharacterBox": [
+      0.24,
+      0.18,
+      0.8,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "leather sofa",
+        "bbox": [
+          0.3,
+          0.04,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "throw pillow",
+        "bbox": [
+          0.42,
+          0.32,
+          0.7,
+          0.56
+        ]
+      },
+      {
+        "caption": "glass coffee table",
+        "bbox": [
+          0.66,
+          0.58,
+          0.96,
+          0.96
+        ]
+      }
+    ]
   }
 }

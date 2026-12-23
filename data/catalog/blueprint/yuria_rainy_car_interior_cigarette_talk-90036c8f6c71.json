@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "yuria_rainy_car_interior_cigarette_talk",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1202,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yuria_rainy_car_interior_cigarette_talk",
-    "title": "春寺由梨亚 · 雨夜车厢的密语与摘镜揉眸",
+    "title": "春寺由梨亚 · 雨夜防波堤车厢的静默靠歇",
     "category": "私密交心",
     "characterId": "harudera_yuria",
     "outfitId": "executive_suit",
     "coverageTags": [
       "rain"
     ],
-    "description": "停泊在无人海滨防波堤旁的黑色公务轿车内，车窗玻璃上爬满了细密的雨滴。JB坐在驾驶位上，单手搭在方向盘上。她将鼻梁上的红框眼镜摘下放在仪表台上，抬手轻轻揉捏着发酸的鼻梁与眼角，蜂蜜色的金卷发散落在肩头。封闭车厢内弥漫着私密的香水余香，她侧过身，深蓝色的美眸在暗光中带着深沉的叹息与化不开的柔情注视着身旁——「今天辛苦你了……回到我身边就好。今晚……去我那里过夜吧？」",
-    "location": "停在海滨防波堤旁的黑色轿车封闭车厢内",
-    "action": "坐在驾驶座单手搭方向盘，摘下红框眼镜轻轻揉捏鼻梁，侧身深情无奈凝视",
+    "description": "雨夜停靠在海滨防波堤旁的轿车里，她疲惫却温柔地倚坐在驾驶座上，一手轻搭方向盘，目光望向雨痕交错的车窗外。",
+    "location": "停在海滨防波堤旁的雨夜轿车封闭车厢内",
+    "action": "斜靠在皮质驾驶座椅背上，单手松松搭在方向盘上缘，微微揉按鼻梁望向窗外海面夜灯。",
     "timeOfDay": "深夜",
-    "lighting": "dim blue dashboard glow and streetlights diffused by rain on the windows",
-    "camera": "medium shot, passenger seat pov",
-    "mood": "成熟缱绻",
+    "lighting": "车外港口橘黄路灯穿透挂满雨珠的车窗，与仪表盘微弱的冷蓝微光交错",
+    "camera": "副驾侧斜前方低机位取景，将仪表盘与挂满雨水的挡风玻璃纳入前景虚化",
+    "mood": "沉静、略带倦意、雨夜独处的坦诚氛围",
     "sceneTags": [
       "car_interior",
       "rainy_window",
@@ -32,28 +32,80 @@
       "touching_face",
       "intimate"
     ],
-    "promptProse": "One hand rests on the wheel of the parked car while the other rubs the bridge of her nose; she turns toward the offscreen passenger, red glasses on the dashboard amid blue instrument light and rain-softened streetlights.",
+    "promptProse": "Reclining slightly back against the contoured driver seat inside the quiet parked sedan, she turns her gaze away toward rain-streaked glass overlooking the harbor while resting one hand lightly along the upper wheel and gently pinching the bridge of her nose. On the matte center console sit a folded paper map, a lidded metal travel mug, and a dark glass tray holding thin wire rims set carefully aside. Damp receipt slips, a spare parking token, and faint condensation streaks lining the lower windshield ground the cabin in everyday realism. Rain-beaded side glass reveals amber seawall lamps along the left, soft dashboard gauges glow cool blue on the right, and dark blurred breakwater lights shimmer across the wet harbor background. Warm streetlamp reflections cut across cool midnight shadows as droplets slide down glass in a low passenger-side candid frame.",
     "promptTokens": [
-      "hand on steering wheel",
-      "rubbing eyes",
-      "tired",
+      "reclining",
       "car interior",
-      "rain",
-      "night",
-      "medium shot",
-      "pov",
-      "rubbing nose bridge",
-      "parked car",
-      "folded glasses",
-      "dashboard light"
+      "driver seat",
+      "photo background",
+      "looking away",
+      "off-camera gaze",
+      "steering wheel",
+      "rainy night",
+      "rain-streaked window",
+      "dashboard gauges",
+      "center console",
+      "travel mug",
+      "folded map",
+      "parking token",
+      "receipt slips",
+      "condensation",
+      "harbor lights",
+      "seawall lamps",
+      "amber reflections",
+      "cool blue glow",
+      "sliding raindrops",
+      "quiet cabin",
+      "tired warmth",
+      "low angle",
+      "passenger-side view",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic bokeh",
+      "moody"
     ],
     "negativeTokens": [
       "cigarette",
       "glasses worn"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand rests on the wheel while the other rubs her nose bridge above the glasses on the dashboard."
+    "animaCaption": "Reclining slightly in a parked car driver seat, she gazes away through rain-beaded glass while resting one hand on the wheel and softly easing the bridge of her nose. A folded map, travel mug, and dark glass tray rest on the center console. Receipt slips, a parking token, and windshield condensation add lived-in realism. Wet side glass glows amber left, dashboard gauges shine blue right, and distant harbor lights blur outside. Warm streetlights contrast deep night shadows as raindrops trickle past a low passenger-side candid view.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a rain-streaked car window reflecting amber harbor lights",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.34
+        ]
+      },
+      {
+        "caption": "a matte center console with a travel mug and map",
+        "bbox": [
+          0.6,
+          0.42,
+          0.94,
+          0.78
+        ]
+      },
+      {
+        "caption": "softly glowing dashboard gauges and steering wheel",
+        "bbox": [
+          0.46,
+          0.72,
+          0.88,
+          0.98
+        ]
+      }
+    ]
   }
 }

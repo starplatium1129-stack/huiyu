@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_r18_chamber",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 3,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "raiden_shogun_r18_chamber",
-    "title": "雷电将军 · 天守深闺的紫纱微颤",
+    "title": "雷电将军 · 天守深闺的紫影静夜",
     "category": "成人",
     "characterId": "raiden_shogun",
     "description": "深夜静谧的天守阁寝殿内烛火摇曳。影身着一袭轻柔半透的深紫色雪纺薄纱睡裙，优雅地斜倚在织锦软枕堆上，一侧肩带自然滑落露出纤细雪白的锁骨与成熟圆润的肩线。长发如瀑散落于紫绸被褥，紫眸泛着微醺的水汽，带着仅在独处时展露的温存与依赖看向眼前之人——「唯独在此刻，卸下鸣神之责。靠近些，让我听听你的心音。」",
     "location": "稻妻天守阁内寝",
-    "action": "斜倚于锦榻紫绸软枕，深紫薄纱睡裙轻裹曼妙娇躯，单手抚过肩头锁骨，紫眸含情直视观众",
+    "action": "斜倚于锦榻深紫软枕间，单手轻触肩头，紫眸静谧温柔地望向纸屏摇曳的烛光",
     "timeOfDay": "夜晚",
     "lighting": "寝殿内摇曳暖烛与紫色边缘光",
-    "camera": "sensual high-angle three-quarter bedside view looking down over silk tatami, sheer purple babydoll, and flickering electro sparks, cowboy shot",
+    "camera": "wide noble chamber composition framing the raised tatami dais, painted folding screens, and soft glowing floor lanterns",
     "mood": "深宫独处时的卸防与深情",
     "sceneTags": [
       "tenshukaku",
@@ -29,39 +29,44 @@
       "three_quarter_view",
       "looking_up"
     ],
-    "promptProse": "Seen from a sensual high-angle three-quarter perspective over silk tatami mats in warm lantern glow, Ei leans on one elbow wearing a translucent dark-purple babydoll revealing delicate collarbone, deep cleavage, and bare legs while tiny purple Electro sparks glimmer beside her flushed gaze.",
+    "promptProse": "She reclines with poised grace across thick plum-colored cushions arranged atop a raised tatami bedstead inside a secluded high-tower sanctuary. One hand rests softly near her collarbone while her opposite elbow anchors comfortably against an embroidered silk bolster pillow. Her serene expression softens as her calm gaze drifts gently sideways toward warm candlelight flickering across gold-leaf folding screens. Carved wooden latticework, porcelain incense burners sending slender ribbons of violet smoke upward, and dark cedar beams frame the regal gloom. The expansive horizontal framing pairs aristocratic stillness with rich plum, indigo, and burnished gold nocturnal ambiance.",
     "promptTokens": [
-      "dark purple sheer babydoll",
-      "translucent nightgown",
-      "see-through",
-      "sheer fabric",
-      "plunging neckline",
-      "cleavage",
-      "thin shoulder straps",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
-      "reclining on silk tatami",
-      "leaning on elbow",
-      "long purple braid",
-      "heavy blush",
-      "private chamber",
-      "purple electro sparks",
-      "gold screen background",
-      "warm lantern light",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "looking up",
-      "cowboy shot",
-      "depth of field"
+      "1girl",
+      "solo",
+      "castle bedchamber",
+      "tatami dais",
+      "reclining",
+      "violet cushions",
+      "bolster pillow",
+      "hand near shoulder",
+      "serene gaze",
+      "looking sideways",
+      "gold folding screen",
+      "floor lanterns",
+      "incense burner",
+      "rising smoke",
+      "lacquered table",
+      "lattice doors",
+      "moonlight",
+      "plum palette",
+      "amber candlelight",
+      "cedar beams",
+      "wide shot",
+      "noble sanctuary",
+      "east asian fantasy",
+      "regal stillness",
+      "rich shadows",
+      "soft bokeh",
+      "intimate warmth",
+      "night atmosphere",
+      "refined elegance"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -70,9 +75,44 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "sheer_babydoll",
     "sampleRating": "R15",
-    "animaCaption": "Seen from a sensual high-angle three-quarter view over amber-lit silk tatami, Ei reclines on one elbow in a sheer dark-purple babydoll showcasing her collarbone, deep cleavage, and bare legs as violet sparks flicker around her flushed cheeks.",
+    "animaCaption": "She lounges calmly across deep violet bolsters inside a hushed upper castle bedchamber illuminated by low glowing floor lanterns. Resting one graceful palm near her shoulder, she turns her poised gaze softly toward warm shadows dancing across painted folding screens. Slender wisps of fragrant incense rise quietly from a bronze burner resting atop a low black lacquered table nearby. Beyond open lattice doors, pale moonlight catches dark purple tree silhouettes swaying under a clear nocturnal sky. Shot widely across the tatami dais, the intimate noble chamber blends regal serenity with rich plum and amber warmth.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep plum-colored bolster pillows piled across the raised tatami bedstead",
+        "bbox": [
+          0.46,
+          0.08,
+          0.94,
+          0.8
+        ]
+      },
+      {
+        "caption": "low black lacquered table holding a smoking bronze incense burner",
+        "bbox": [
+          0.58,
+          0.72,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "gold-leaf painted folding screen glowing under warm floor lantern light",
+        "bbox": [
+          0.04,
+          0.04,
+          0.54,
+          0.42
+        ]
+      }
     ]
   }
 }

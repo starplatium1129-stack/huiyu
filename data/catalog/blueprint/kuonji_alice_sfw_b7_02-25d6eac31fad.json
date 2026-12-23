@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_sfw_b7_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1624,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kuonji_alice_sfw_b7_02",
-    "title": "久远寺有珠 · 药草调配的深夜",
+    "title": "久远寺有珠 · 深夜洋馆工作间的草药调配",
     "category": "日常生活",
     "characterId": "kuonji_alice",
     "outfitId": "sfw_work",
-    "description": "深夜工作间，她对着一排小药瓶与研钵调配药剂，烛光把她的侧影投在古老的石墙上；动作精准得像仪式，是她「童话咒术与药学」的日常面。",
-    "location": "深夜洋馆工作间",
-    "action": "深夜工作间，她对着一排小药瓶与研钵调配药剂，烛光把她的侧影投在古老的石墙上",
+    "description": "幽静古老的洋馆工作间内，她俯身坐在厚重橡木桌前，借着摇曳烛光研磨研钵里的干枯草药。",
+    "location": "深夜洋馆石墙工作间橡木桌前",
+    "action": "微前倾坐在高背木椅上，一手扶住石质研钵，另一手缓缓转动研杵，专注凝视碗中细粉",
     "timeOfDay": "深夜",
-    "lighting": "candlelight",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "烛台暖橙色火光在石墙上拉出修长摇曳的侧影，四周沉入深邃冷暗阴影",
+    "camera": "低斜侧逆光构图，突出烛火与玻璃药瓶的透光质感",
+    "mood": "神秘幽静、古典专注",
     "sceneTags": [
       "workroom",
       "glass_vial",
@@ -30,20 +30,39 @@
       "candlelight",
       "side_view"
     ],
-    "promptProse": "Alice steadies the mortar with one hand and grinds a remedy with the other among the small bottles. The candle casts her profile onto the workshop stone wall.",
+    "promptProse": "She leans forward seated on a carved high-back wooden chair at an apothecary oak table, gripping a heavy stone mortar while slowly grinding dried herbs with a pestle, her gaze fixed down on the powder. A row of amber glass apothecary vials, a brass candelabra holding three lit tapers, and a leather-bound herbalist journal rest across the foreground. Around them lie scattered lavender sprigs, stray cork stoppers, and a dusting of pale green powder beside a small brass spoon. On the left rises a rough-hewn stone wall lined with dark wood shelving, on the right sits a leaded lancet window draped in night mist, and behind her recede shadows of stacked crates. Flickering orange candlelight clashes with cool slate window glow while faint aromatic smoke lifts from the bowl, captured from a candid low side angle.",
     "promptTokens": [
-      "mortar and pestle",
-      "medicine bottles",
-      "workshop",
-      "candlelight",
+      "leaning forward seated",
       "grinding herbs",
-      "focused",
-      "stone wall",
-      "cast shadow",
-      "medium shot"
+      "off-camera gaze",
+      "looking down at mortar",
+      "gothic mansion workshop",
+      "oak apothecary table",
+      "stone mortar and pestle",
+      "amber glass vials",
+      "brass candelabra",
+      "flickering candles",
+      "leather journal",
+      "dried lavender",
+      "cork stoppers",
+      "herb powder",
+      "brass spoon",
+      "rough stone wall",
+      "leaded window",
+      "dark wood shelving",
+      "deep shadows",
+      "orange and slate contrast",
+      "rising smoke",
+      "low side angle",
+      "candid framing",
+      "depth of field",
+      "mysterious atmosphere",
+      "vintage interior",
+      "quiet focus",
+      "rich textures"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand steadies the mortar while the other grinds the remedy beside the small bottles."
+    "animaCaption": "She leans forward on a carved wooden chair at an oak apothecary table, grinding dried herbs in a stone mortar with her gaze fixed downward. Amber glass vials, a three-branch brass candelabra, and a leather-bound journal anchor the foreground. Scattered lavender sprigs, cork stoppers, and green powder surround a brass spoon. A stone wall with dark shelves rises left, a leaded window sits right, and shadowed crates recede behind. Warm flickering candlelight contrasts with cool mist while delicate smoke drifts, framed from a low side angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "row of amber glass apothecary vials",
+        "bbox": [
+          0.54,
+          0.62,
+          0.86,
+          0.95
+        ]
+      },
+      {
+        "caption": "brass candelabra with three lit candles",
+        "bbox": [
+          0.24,
+          0.68,
+          0.64,
+          0.92
+        ]
+      },
+      {
+        "caption": "rough stone wall with dark shelving",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.25
+        ]
+      }
+    ]
   }
 }

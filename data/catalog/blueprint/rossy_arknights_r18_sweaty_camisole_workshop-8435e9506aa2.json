@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_sweaty_camisole_workshop",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 773,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "rossy_arknights_r18_sweaty_camisole_workshop",
     "characterId": "rossy_arknights",
-    "title": "洛茜 · 汗湿车间白背心春光",
-    "description": "高强度抢修后汗水浸透白吊带，薄衣完全透明紧贴娇嫩挺拔的双乳与粉红乳晕，洛茜拉开领口喘息，羞红了整张俏脸。",
+    "title": "洛茜 · 重型机修车间的午后小憩",
+    "description": "闷热明亮的重型机修车间里，她疲惫地坐在滚轮工具凳上靠着工作台，握着微凉的金属水壶仰头喘息，阳光照亮空气中浮动的尘埃。",
     "category": "成人",
-    "location": "重型机修封闭车间",
-    "action": "高强度抢修后汗水浸透白吊带，薄衣完全透明紧贴娇嫩挺拔的双乳与粉红乳晕",
-    "mood": "娇羞喘息",
-    "lighting": "车间强光探照灯与金属冷暖反光",
+    "location": "设备林立、光线充沛的重型机修封闭车间",
+    "action": "坐在工具凳上微靠金属工作台，一手握住不锈钢水壶一手拭去额角细汗，目光望向高窗光束",
+    "mood": "劳作后的酣畅、工业硬朗",
+    "lighting": "高处工业采光窗投下锐利白昼光柱，与角落冷灰金属阴影形成对比",
     "timeOfDay": "白天",
-    "camera": "intimate slightly low three-quarter workshop angle beside engine block emphasizing sweat-damp translucent white camisole and neck pull, medium shot",
+    "camera": "斜侧角低景深抓拍，前景散落的扳手与零件盘微微虚化",
     "outfitId": "wet_camisole",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "workshop",
       "wet_camisole",
@@ -32,25 +32,38 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "white camisole",
-      "wet clothes",
-      "see-through",
-      "sweat",
-      "clothes pull",
-      "leaning back",
-      "engine",
-      "workshop",
-      "adult",
-      "leaning",
-      "pulling neckline",
-      "work light",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "heavy repair workshop",
+      "photo background",
+      "sitting on shop stool",
+      "off-camera gaze",
+      "looking toward high window",
+      "steel workbench",
+      "insulated metal flask",
+      "open socket kit",
+      "torque wrench",
+      "magnetic bolt bowl",
+      "hex bolts and washers",
+      "coiled air hoses",
+      "shop clipboard",
+      "stacked storage racks",
+      "lifted engine block",
+      "concrete floor",
+      "clerestory industrial windows",
+      "sharp daylight beams",
+      "floating dust motes",
+      "slate gray shadows",
+      "warm sunlit highlights",
+      "candid angled framing",
+      "shallow depth of field",
+      "gritty realistic texture",
+      "restful break mood",
+      "authentic workshop clutter",
+      "metallic sheen",
+      "high contrast lighting",
+      "industrial atmosphere",
+      "daytime"
     ],
-    "promptProse": "Captured from an intimate slightly low three-quarter perspective beside the heavy engine block after repairs, adult Rossi leans back pulling her sweat-drenched translucent white camisole neckline forward to cool off under bright workshop lamps.",
+    "promptProse": "Sitting heavily on a scuffed rolling shop stool beside a steel workbench, she leans one shoulder back slightly and rests a cool insulated flask against her knee while glancing upward toward the bright clerestory windows. The scarred tabletop holds an open metal socket kit, a heavy torque wrench, and a magnetic bowl brimming with hex bolts and washers. Nearby clutter includes coiled pneumatic air hoses, smeared oil rags stacked neatly near a clipboard, and a dusty thermos cap. To the left, bright beams of afternoon sun slice across stacked storage racks, while the massive silhouette of a lifted engine block fills the dim concrete right background. Sharp daylight beams contrast with deep slate workshop shadows as floating dust motes drift slowly in a candid angled shot.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -62,6 +75,41 @@
     "adultArtistHint": "@tsunako",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from an intimate slightly low three-quarter angle beside the workshop engine block, adult Rossi leans back glistening with sweat and tugs the neckline of her soaked see-through white camisole outward with a flushed blush under work lights."
+    "animaCaption": "She sits on a worn rolling stool beside a steel workbench, leaning back slightly with a cool insulated flask resting near her knee as she looks toward the high windows. An open socket kit, heavy torque wrench, and magnetic bolt bowl clutter the scratched metal tabletop. Coiled air hoses, clean shop rags, and a smudged clipboard occupy the surrounding work zone. Sharp afternoon sunlight streams past shelving racks on the left while a suspended engine block looms inside deep shadows on the right. Crisp bright daylight cuts through cool industrial shadows as dust floats slowly in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open metal socket kit, torque wrench, and magnetic bowl of bolts on workbench",
+        "bbox": [
+          0.54,
+          0.56,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "massive engine block hanging from steel chains in shadowed workshop corner",
+        "bbox": [
+          0.06,
+          0.66,
+          0.5,
+          0.96
+        ]
+      },
+      {
+        "caption": "bright afternoon sunlight streaming through high industrial clerestory windows",
+        "bbox": [
+          0.05,
+          0.04,
+          0.44,
+          0.3
+        ]
+      }
+    ]
   }
 }

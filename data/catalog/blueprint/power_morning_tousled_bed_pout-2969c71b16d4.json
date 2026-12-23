@@ -1,45 +1,93 @@
 {
   "kind": "blueprint",
   "id": "power_morning_tousled_bed_pout",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1997,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "power_morning_tousled_bed_pout",
     "characterId": "power",
     "title": "帕瓦 · 阳光杂乱卧榻的晨起噘嘴",
     "outfitId": "fleece_cat_hoodie_pajamas",
     "category": "私密温存",
-    "description": "早晨凌乱的床榻上，穿着居家睡袍的帕瓦顶着一头乱蓬蓬的金长发醒来，绯红小角从被窝钻出，气鼓鼓地踢开被子伸手索要早餐。",
-    "recommendedSize": "832x1216",
-    "location": "messy cozy bedroom",
-    "action": "顶着一头乱蓬蓬的金长发醒来，绯红小角从被窝钻出，气鼓鼓地踢开被子伸手索要早餐",
+    "description": "阳光洒满凌乱温馨的卧室，她坐在软绵绵的枕头堆与被窝里噘嘴伸手，困倦却不甘心地瞪着窗边空空的早餐托盘。",
+    "recommendedSize": "1536x960",
+    "location": "清晨阳光杂乱的温馨卧室床榻",
+    "action": "坐在凌乱蓬松的床铺被窝中央微鼓脸颊，伸出一手指向窗边矮桌方向，目光赌气般望向斜侧。",
     "timeOfDay": "day",
-    "lighting": "soft morning sun pouring over white messy sheets",
-    "camera": "medium_shot",
-    "mood": "逗趣温存",
-    "promptProse": "Sitting up amidst messy white bed sheets in the golden morning light, Power rubs her eyes with a delightfully grumpy pout in cozy sleepwear, her long blonde hair charmingly disheveled.",
+    "lighting": "明亮暖金的上午阳光穿过半拉窗帘，在凌乱白色被单上铺开耀眼亮斑",
+    "camera": "略高斜侧构图，借蓬松枕头边缘与洒落地面的书本营造日常混乱感",
+    "mood": "鲜活吵闹、赖床任性、暖阳喜剧",
+    "promptProse": "She sits upright tangled among rumpled pillows and puffed white duvets across a wide messy bed, puffing her cheeks in a playful morning pout while gesturing sideways toward an empty wooden tray perched near the sunny window. A small alarm clock rings tilted on the nightstand beside a half-empty carton of orange juice and a plush toy flopped awkwardly sideways. Crumpled comic magazines sprawl across the patterned floor rug, a stray ribbon lies knotted near the bedpost, and golden sunlight illuminates floating specks of bedroom lint. A cluttered bookshelf stacked loosely with paperbacks and potted vines leans against the left wall, while bright open curtains on the right flood the room with pale blue sky light and warm sunlit neighbor rooftops. Sharp morning sunbeams cut diagonally across cozy lavender shadows as curtains drift lazily, captured from a candid slightly elevated side angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "horns",
-      "red horns",
-      "sharp teeth",
-      "cross-pupils",
-      "messy hair",
-      "in bed",
-      "white sheets",
-      "pout",
-      "morning",
-      "sunlight",
-      "medium shot"
+      "sitting on messy bed",
+      "off-camera gaze",
+      "looking toward side tray",
+      "playful morning pout",
+      "rumpled white pillows",
+      "puffed cotton duvet",
+      "empty wooden tray",
+      "tilted alarm clock",
+      "orange juice carton",
+      "floppy plush toy",
+      "sprawled comic magazines",
+      "patterned bedroom rug",
+      "cluttered paperback shelf",
+      "potted trailing vines",
+      "wide open curtains",
+      "sunlit neighbor rooftops",
+      "floating bedroom lint",
+      "bright morning sunbeams",
+      "cozy lavender shadows",
+      "gentle curtain breeze",
+      "lively chaotic mood",
+      "lazy morning humor",
+      "elevated oblique angle",
+      "candid bedroom framing",
+      "shallow depth of field",
+      "photo background",
+      "warm sunlit clutter"
     ],
-    "animaCaption": "Power waking up with adorable tousled hair and a grumpy morning pout.",
+    "animaCaption": "She sits tangled in rumpled pillows on a messy bed, pouting playfully while pointing sideways toward an empty breakfast tray. A tilted alarm clock, orange juice carton, and floppy plush toy rest casually around the sunlit bedside space. Open comic magazines scatter across the rug, a stray cord curls near the bedpost, and lint floats in sunbeams. A crowded bookshelf lines the left wall while wide open curtains glow brightly over morning rooftops on the right. Warm crisp daylight contrasts softly with cozy bedroom shadows as curtains drift lightly, shot from a candid elevated angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tilted alarm clock and orange juice carton resting on the nightstand",
+        "bbox": [
+          0.46,
+          0.06,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "sprawled comic magazines scattered across the patterned floor rug",
+        "bbox": [
+          0.76,
+          0.56,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "bright sunlit open curtains revealing morning rooftops outside",
+        "bbox": [
+          0.06,
+          0.68,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

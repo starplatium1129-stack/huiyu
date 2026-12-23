@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_garden_wheel",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3013,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "blemishine_arknights_garden_wheel",
     "characterId": "blemishine_arknights",
@@ -12,11 +12,11 @@
     "title": "瑕光 · 花园里的小推车",
     "category": "泰拉日常",
     "description": "推车的轮子终于不再晃动。她推着走了一小圈确认，才把工具收回盒里。",
-    "location": "花园",
-    "action": "修好小推车的轮子",
+    "location": "阳光洒满的庭院花园",
+    "action": "跪坐在泥土小径旁专注地修好小推车的轮子",
     "timeOfDay": "上午",
     "lighting": "花园柔光",
-    "camera": "中景，推车和工具同框",
+    "camera": "low-angle wide environmental shot from the garden path, softly blurred flowerbeds in the foreground, warm daylight framing the wooden cart and her seated work posture",
     "mood": "满足",
     "sceneTags": [
       "crouching",
@@ -26,27 +26,82 @@
       "soft daylight",
       "medium shot"
     ],
-    "promptProse": "Kneeling on the soft grass of a blossoming flower garden, Blemishine tightens the wheel axle of a rustic green wooden handcart with an open-ended wrench. Surrounding her are vibrant blooming roses, clay planting pots, and watering cans, all drenched in warm morning light filtering through overhead trellis vines.",
-    "animaCaption": "Kneeling on the soft grass of a rose-filled garden, she uses a wrench to tighten the wheel axle of a rustic green wooden handcart. Warm morning sunlight filters through overhead trellis vines across the clay pots beside her.",
+    "promptProse": "In a sunlit courtyard garden bordered by low stone planters, she kneels carefully beside a weathered wooden wheelbarrow resting on the packed dirt path. Her head tilts downward as both hands steady the loose iron-rimmed wheel and tighten the wooden axle pin with focused precision. A small canvas tool pouch, coiled hemp twine, and scattered marigold petals sit neatly on the dry grass within easy reach. Bright morning sunlight filters through leafy overhead trellises, casting dappled golden shadows across her kneeling profile and the textured garden soil. Warm air carries a quiet sense of morning purpose as flowering shrubs frame the distant stone archway behind her.",
+    "animaCaption": "She kneels on the packed dirt path of a sunlit courtyard garden beside a wooden wheelbarrow with its wheel detached for repair. Looking down at the axle, her hands fit the spokes smoothly into the bracket with gentle care. Small wooden mallets, spare pegs, and fallen petals rest along the grassy border beside her knees. Filtered morning sunlight streams through overhead vines, painting crisp dappled shadows across the stone planters and garden bench. Soft blooming hedges recede into the warm background, framing a peaceful outdoor repair scene.",
     "promptTokens": [
-      "kneeling on garden grass",
-      "repairing wooden handcart",
-      "holding wrench",
-      "blooming rose bushes",
-      "clay pots and watering cans",
-      "trellis vines",
-      "morning sunlight",
-      "lush garden scenery",
-      "industrious mood",
-      "medium shot"
+      "sunlit garden",
+      "kneeling",
+      "wooden wheelbarrow",
+      "wheel repair",
+      "axle pin",
+      "packed dirt path",
+      "stone planters",
+      "marigold petals",
+      "dappled sunlight",
+      "morning light",
+      "leafy trellis",
+      "overhead vines",
+      "canvas tool pouch",
+      "wooden mallet",
+      "hemp twine",
+      "low-angle",
+      "wide shot",
+      "depth of field",
+      "focused expression",
+      "downward gaze",
+      "blooming shrubs",
+      "stone archway",
+      "warm palette",
+      "natural lighting",
+      "outdoor scene",
+      "soft shadows",
+      "grassy border",
+      "rustic wood",
+      "peaceful atmosphere",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.91,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden wheelbarrow",
+        "bbox": [
+          0.34,
+          0.45,
+          0.89,
+          0.88
+        ]
+      },
+      {
+        "caption": "tool pouch",
+        "bbox": [
+          0.68,
+          0.14,
+          0.88,
+          0.31
+        ]
+      },
+      {
+        "caption": "stone planters",
+        "bbox": [
+          0.24,
+          0.02,
+          0.62,
+          0.26
+        ]
+      }
+    ]
   }
 }

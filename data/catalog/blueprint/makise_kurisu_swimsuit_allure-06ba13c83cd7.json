@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "makise_kurisu_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3478,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "makise_kurisu_swimsuit_allure",
     "characterId": "makise_kurisu",
-    "title": "牧濑红莉栖 · 遮阳伞下整理冰饮吸管的恼羞回护",
+    "title": "牧濑红莉栖 · 遮阳伞下的芒果冰沙",
     "category": "夏日海滩",
-    "action": "盘腿坐在沙滩双人躺椅上，双手抱着一杯插着彩色吸管的冰镇芒果冰沙，脸颊通红地反驳打量视线",
-    "location": "冲绳离岛度假村海风沙滩遮阳伞下",
+    "action": "盘腿坐在遮阳伞覆盖的沙滩木躺椅上，双手抱紧一杯插着彩色吸管的冰镇芒果冰沙，脸颊微红偏头望向海面假装冷静。",
+    "location": "盛夏午后的海风沙滩遮阳伞躺椅下",
     "timeOfDay": "盛夏午后",
-    "lighting": "浓密椰子树叶在白沙与亚麻衬衫上洒下斑驳光斑，海滩强光在白衬衫边缘透射出柔和轮廓光",
-    "camera": "medium shot, slightly low angle, lively bright vacation atmosphere, tsundere expression",
-    "mood": "傲娇羞怯、生动认真与不加掩饰的少女心境",
+    "lighting": "烈日被宽大帆布遮阳伞温柔挡去，周遭细白沙滩泛着耀眼清爽的碧海反光。",
+    "camera": "略偏侧的平视微斜构图，前景杯壁水珠与阳光光斑充满夏日活力。",
+    "mood": "微羞、清爽、带着一点傲娇可爱的盛夏海滨气息。",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "盛夏的热浪被头顶的编织大伞与冰沙的寒气驱散。红莉栖宽大的白衬衫半滑在臂弯，栗色长发被风吹得稍显凌乱。注意到你的视线一直停留在她露出的锁骨和腰线上，她慌忙把冰沙抱在胸前遮挡，耳根泛红地扬起下巴——「喂！别、别一直盯着我看啊！穿成这样只是因为冲绳的气温过高符合散热的热力学逻辑！才不是为了让你高兴呢……笨蛋！」",
+    "description": "盛夏午后的离岛海滩遮阳伞下，她盘腿坐在木质躺椅上双手抱紧冰镇芒果冰沙，微红双颊别过头嘟囔。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,27 +39,75 @@
       "dappled_sunlight"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "violet eyes",
-      "chestnut bikini",
-      "open white shirt",
-      "sitting on beach chair",
-      "holding fruit smoothie",
-      "flustered blush",
-      "pout",
-      "tsundere",
+      "summer beach",
+      "afternoon",
+      "photo background",
       "beach umbrella",
-      "dappled sunlight",
-      "tropical beach",
-      "summer",
-      "depth of field"
+      "wooden lounger",
+      "cross-legged pose",
+      "off-camera gaze",
+      "shy blush",
+      "mango smoothie",
+      "holding cold cup",
+      "colorful straw",
+      "condensation droplets",
+      "side table",
+      "cork coaster",
+      "soda bottle",
+      "folded map",
+      "fine white sand",
+      "palm shadows",
+      "turquoise bay",
+      "puffy clouds",
+      "island headland",
+      "cool umbrella shade",
+      "bright beach glare",
+      "sea breeze",
+      "candid angled framing",
+      "refreshing summer",
+      "natural clutter",
+      "vibrant tones",
+      "playful calm"
     ],
     "negativeTokens": [],
-    "promptProse": "Makise Kurisu sits cross-legged on a beach lounger in her chestnut-red sporty bikini and oversized unbuttoned white shirt, clutching a cold fruit smoothie with a flustered tsundere blush under the sun umbrella.",
-    "animaCaption": "Dappled palm shadows flicker over her linen shirt as she averts her gaze with a flustered pout.",
+    "promptProse": "She sits cross-legged on a cushioned slatted beach lounger beneath a wide canvas umbrella during a bright midsummer afternoon, clasping a frosted plastic cup of chilled mango smoothie with both hands while turning her flushed gaze off-camera toward the sparkling turquoise bay. On the wooden side table next to her rest a round cork coaster, a folded paper map, and a bottle of soda glistening with droplets. beach clutter dots the sunlit sand below, including scattered crushed ice melt on the plastic rim, stray grains stuck near the lounger frame, a colorful paper cocktail straw, and swaying canvas fringe. Left, vibrant blue shallows shimmer under dazzling sun, right, palm frond shadows ripple across white sand, and behind, puffy summer clouds float over an island headland. Crisp shade contrasts with blazing sunlit sand as sea breeze lifts spray, in a candid angled perspective.",
+    "animaCaption": "She sits cross-legged on a beach lounger under a wide canvas umbrella, holding a frosted cup of mango smoothie with both hands while gazing shyly off-camera toward the turquoise bay. A cork coaster, folded map, and soda bottle rest on a side table. Condensation, stray sand grains, and a colorful straw add summer detail. Blue shallows sparkle on the left, palm shadows ripple on the right, and summer clouds drift over a headland behind her. Cool shade meets bright sun in a candid angled shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "frosted cup of mango smoothie with colorful striped straw",
+        "bbox": [
+          0.46,
+          0.42,
+          0.68,
+          0.56
+        ]
+      },
+      {
+        "caption": "chilled soda bottle and cork coaster on wooden side table",
+        "bbox": [
+          0.6,
+          0.68,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "wide canvas beach umbrella casting crisp cool shade",
+        "bbox": [
+          0.09,
+          0.04,
+          0.34,
+          0.66
+        ]
+      }
+    ]
   }
 }

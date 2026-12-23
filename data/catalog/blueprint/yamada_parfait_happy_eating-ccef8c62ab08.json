@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yamada_parfait_happy_eating",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1494,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yamada_parfait_happy_eating",
-    "title": "山田杏奈 · 甜品店特盛巨无霸芭菲的幸福笑颜",
+    "title": "山田杏奈 · 甜品店的草莓芭菲时光",
     "category": "街头约会",
     "characterId": "yamada_anna",
     "outfitId": "model_casual_oversized",
-    "description": "周末的家庭餐厅里，杏奈坐在卡座上，面前摆着一大杯草莓巧克力芭菲。她用长勺舀起草莓和奶油递到你面前，嘴角还沾着一点刚才偷吃留下的奶油。看到你准备接下这一口，她开心地眯起眼睛，连马尾都随着笑声轻轻晃动。",
-    "location": "温馨家庭餐厅卡座矮桌前",
-    "action": "坐在餐厅卡座上，用长勺递来草莓奶油，嘴角带着奶油痕迹开心微笑。",
+    "description": "午后温馨明亮的家庭餐厅卡座里，高高的草莓奶油芭菲杯摆在矮桌中央，她坐在柔软皮卡座上用长柄银勺舀起草莓奶油，笑得眉眼弯弯。",
+    "location": "午后阳光洒入的温馨家庭餐厅卡座矮桌前",
+    "action": "坐在温馨餐厅的软垫卡座上微微前倾，右手握着银色长勺轻舀芭菲顶端的草莓与奶油，目光亮晶晶地停留在勺尖甜点上，嘴角沾着一点笑意。",
     "timeOfDay": "afternoon",
-    "lighting": "bright restaurant interior lights",
-    "camera": "medium shot, angled across-booth three-quarter perspective, slightly low angle at the dessert cafe",
-    "mood": "吃货幸福、甜蜜喂食",
+    "lighting": "柔和明亮的午后日光透过临街窗格洒满桌面，玻璃芭菲杯折射出通透晶莹的高光",
+    "camera": "斜侧微俯近景抓拍，以高耸芭菲杯与菜单架作为前景层次",
+    "mood": "甜蜜明媚、幸福满溢的午后甜品约会感",
     "sceneTags": [
       "family_restaurant",
       "booth",
@@ -37,21 +37,39 @@
       "low_angle",
       "angled_composition"
     ],
-    "promptProse": "Seen from a cheerful slightly low three-quarter perspective across the bright restaurant booth, Yamada leans slightly forward offering a long spoonful of towering strawberry-chocolate parfait toward the offscreen viewer, beaming with a dab of whipped cream at her lip.",
+    "promptProse": "She sits happily angled in a cushioned diner booth, leaning forward with a long-handled silver spoon lifted gently above a towering strawberry cream parfait while smiling down at the glistening berries. Nearby rest the fluted parfait glass with red berries and whipped cream, a beaded water glass, and a laminated tabletop menu stand tucked beside a small napkin box. Small details include a crumpled straw wrapper, a damp paper coaster, and a spare folded napkin laid neatly near the salt shaker. To the left, sunlit street windows filter warm daylight across sheer cafe blinds; to the right, warm timber booth partitions and softly blurred pendant lights stretch into the bustling diner background. Bright afternoon sunlight catches sparkling glass highlights against cool interior booth shadows as condensation slides slowly downward, in a candid angled side shot.",
     "promptTokens": [
-      "parfait",
-      "spoon",
-      "restaurant",
-      "medium shot",
-      "offering spoon",
-      "smile",
-      "cream on mouth",
-      "restaurant light",
-      "three-quarter view",
-      "slightly low angle"
+      "sitting in diner booth",
+      "leaning forward happily",
+      "holding long silver spoon",
+      "looking down at parfait",
+      "off-camera gaze",
+      "strawberry cream parfait",
+      "fluted glass cup",
+      "fresh red berries",
+      "whipped cream layers",
+      "family restaurant booth",
+      "beaded water glass",
+      "laminated menu stand",
+      "napkin dispenser",
+      "straw wrapper",
+      "damp paper coaster",
+      "salt shaker",
+      "sunlit cafe window",
+      "sheer window blinds",
+      "timber booth partitions",
+      "pendant diner lights",
+      "bright afternoon daylight",
+      "sparkling glass highlights",
+      "cool booth shadows",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "joyful sweet mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,6 +78,41 @@
       "daily",
       "date"
     ],
-    "animaCaption": "Framed from an upbeat slightly low angled three-quarter perspective across the bright family-restaurant booth, Yamada holds out a long dessert spoon piled with strawberry and whipped cream toward the viewer. A tiny dab of cream clings to the corner of her joyful smile beneath warm interior lights."
+    "animaCaption": "She sits angled in a cushioned diner booth, leaning forward with a long silver spoon above a tall strawberry cream parfait while smiling brightly down at the dessert. The fluted parfait glass, a beaded water glass, and a laminated menu stand beside a napkin box fill the table. A straw wrapper, a damp paper coaster, and a spare napkin add natural diner clutter. Sunlit windows shine softly left, while warm timber booths and pendant lights fade rightward. Crisp afternoon light sparks glass highlights in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall fluted glass strawberry cream parfait resting on the table",
+        "bbox": [
+          0.38,
+          0.54,
+          0.84,
+          0.78
+        ]
+      },
+      {
+        "caption": "laminated menu stand and napkin dispenser near the right corner",
+        "bbox": [
+          0.54,
+          0.78,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "sunlit cafe window with sheer blinds along the left wall",
+        "bbox": [
+          0.08,
+          0.03,
+          0.62,
+          0.26
+        ]
+      }
+    ]
   }
 }

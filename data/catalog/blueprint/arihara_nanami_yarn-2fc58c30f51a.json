@@ -1,45 +1,58 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_yarn",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2446,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
   "data": {
     "id": "arihara_nanami_yarn",
     "characterId": "arihara_nanami",
     "outfitId": "yellow_cardigan",
-    "title": "在原七海 · 织到一半的围巾",
+    "title": "在原七海 · 客厅沙发的针脚重织",
     "category": "居家手作",
-    "description": "七海把织到一半的围巾摊在膝上，数了数刚完成的针脚。发现漏了一针，她拆回去一点，重新织好。",
-    "location": "living room sofa",
-    "action": "发现漏了一针，她拆回去一点，重新织好",
+    "description": "午后安静温馨的客厅沙发上，她盘腿窝在柔软抱枕间，发现漏了一针便微微蹙眉拆回毛线，重新专注编织。",
+    "location": "阳光温暖的居家客厅布艺沙发",
+    "action": "窝坐在客厅布艺沙发上微微低头，双手持着竹质棒针轻柔解开毛线环，目光紧紧跟随着指尖针脚。",
     "timeOfDay": "afternoon",
-    "lighting": "soft daylight",
-    "camera": "warm slightly high three-quarter sofa angle looking down at knitting needles and colorful yarn basket, medium shot",
-    "mood": "耐心",
-    "promptProse": "Viewed from a gentle slightly high three-quarter perspective beside the plush patterned living room sofa, Nanami focuses intently on knitting a soft wool scarf spread across her lap while afternoon sunlight highlights colorful yarn skeins in the floor basket beside her.",
+    "lighting": "柔和午后日光从落地窗洒满毛线团与抱枕，室内木家具泛着温润光泽",
+    "camera": "微低斜侧近景，借前景毛线篮与木茶几构筑温馨层次，宽画幅",
+    "mood": "恬静、认真、慢节奏的居家手作午后",
+    "promptProse": "She curls comfortably into the corner of a plush upholstered living-room sofa, lowering her attentive gaze to carefully unravel a dropped stitch along wooden knitting needles held in both hands. A woven wicker basket brimming with pastel yarn skeins, a half-finished knitted panel draped across the armrest, and a low oak coffee table bearing a ceramic teacup sit within reach. A pair of tiny thread snips, stray yarn snippets, a folded pattern chart, and two rumpled cushions clutter the cozy nook. On the left sheer daylight curtains brighten the room beside potted indoor foliage, on the right a warm floor rug spreads beneath a simple bookcase, and in the background a quiet kitchen archway glows softly. Mild afternoon sunlight contrasts with gentle warm-gray sofa shadows as trailing yarn strands sway delicately in motion, captured from a candid angled viewpoint.",
     "promptTokens": [
-      "cozy living room",
-      "patterned sofa",
-      "sitting",
-      "knitting wool scarf",
+      "curled up on sofa",
       "knitting needles",
-      "colorful yarn basket",
-      "looking down",
+      "looking down at hands",
+      "off-camera gaze",
       "focused gentle expression",
-      "afternoon",
-      "warm afternoon sunlight",
-      "soft indoor shadows",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "cozy living room",
+      "plush upholstered sofa",
+      "wicker yarn basket",
+      "pastel yarn skeins",
+      "wooden knitting needles",
+      "oak coffee table",
+      "ceramic teacup",
+      "thread snips",
+      "folded pattern chart",
+      "rumpled cushions",
+      "sheer daylight curtains",
+      "potted indoor plant",
+      "warm floor rug",
+      "wooden bookcase",
+      "kitchen archway",
+      "afternoon sunlight",
+      "soft warm shadows",
+      "swaying yarn strand",
+      "peaceful crafting mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "homey atmosphere",
+      "photo background"
     ],
-    "animaCaption": "Viewed from a gentle slightly high three-quarter angle beside the sunlit sofa, she looks down intently knitting a soft woolly scarf across her lap next to a basket of colorful yarn.",
+    "animaCaption": "She curls into a plush upholstered sofa, looking down closely as she carefully unravels a stitch on wooden knitting needles. A wicker basket full of pastel yarn, a half-finished knit panel, and a teacup on an oak coffee table sit nearby. Tiny snips, stray yarn threads, a folded chart, and rumpled cushions add cozy clutter. Sheer curtains and foliage brighten the left, a rug and bookcase anchor the right, and a kitchen archway glows faintly behind. Soft afternoon sun meets gentle shadows and swaying yarn strands from a candid angle.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -55,6 +68,41 @@
       "from_above",
       "slightly_high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven wicker basket brimming with pastel yarn skeins beside the sofa",
+        "bbox": [
+          0.56,
+          0.62,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "low oak coffee table holding a ceramic teacup and small thread snips",
+        "bbox": [
+          0.62,
+          0.04,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "sheer daylight curtains framing bright window light and a potted plant on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.54,
+          0.26
+        ]
+      }
     ]
   }
 }

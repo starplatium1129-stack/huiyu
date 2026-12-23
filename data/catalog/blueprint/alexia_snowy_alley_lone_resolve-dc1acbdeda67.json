@@ -1,48 +1,57 @@
 {
   "kind": "blueprint",
   "id": "alexia_snowy_alley_lone_resolve",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2475,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "alexia_snowy_alley_lone_resolve",
     "characterId": "alexia_midgar",
     "outfitId": "midgar_academy_uniform",
-    "title": "阿蕾克希亚 · 放学街角的可丽饼投喂",
+    "title": "阿蕾克希亚 · 暮色街角的可丽饼时刻",
     "category": "校园日常",
-    "description": "放学后的静谧商业小巷中，夕阳将青石地面染成温暖的橙黄。阿蕾克希亚双手捧着刚出炉的草莓奶油可丽饼，微红着脸颊把最甜的一侧递向少年，语气傲娇却满眼宠溺。",
-    "recommendedSize": "832x1216",
-    "location": "cozy cobblestone academy town street corner at dusk",
-    "action": "双手捧着刚出炉的草莓奶油可丽饼，微红着脸颊把最甜的一侧递向少年，语气傲娇却满眼宠溺",
+    "description": "黄昏石板路街角亮起温暖街灯，她坐在木质花坛矮沿上双手捧着刚出炉的草莓奶油可丽饼，微红着脸低头端详溢出的甜香。",
+    "recommendedSize": "1536x960",
+    "location": "学园小镇暮色石板街角",
+    "action": "安静坐在街角被夕阳晒暖的石砌花坛沿上，双手小心捧着纸卷草莓奶油可丽饼，微红着脸颊低头欣赏鲜红草莓与融化奶油的层次。",
     "timeOfDay": "dusk",
-    "lighting": "golden sunset backlighting framing silver hair with warm streetlamp glow",
-    "camera": "first-person slightly high three-quarter street-corner view with foreshortened strawberry crepe, medium shot",
-    "mood": "傲娇与温存",
-    "promptProse": "Captured from an inviting first-person three-quarter angle on a sunset cobblestone street corner, Alexia Midgar leans forward extending her strawberry cream crepe toward the lens with subtle foreshortening and a fond, blushing tsundere pout.",
+    "lighting": "黄昏粉紫晚霞与街角复古路灯暖黄光晕交融，将石板街与刚出炉的甜点照得温柔浪漫。",
+    "camera": "微低斜侧角度，借前景飘落树叶与街灯景深虚化营造放学约会般的暖心感。",
+    "mood": "黄昏甜意、傲娇温柔、放学街角、复古浪漫",
+    "promptProse": "She perches on a low stone planter wall at a cobblestone town corner at dusk, cradling a paper-wrapped strawberry cream crepe in both hands, her blushing gaze smiling fondly down at the swirling berries. Beside her rest a folded bakery napkin, a wooden tasting spoon, and a chilled bottle of sparkling berry soda. Clutter enriches the corner, including a fallen autumn leaf near the step, a paper menu board against the wall, and glowing patio string bulbs overhead. Timber-framed bakery windows spill warm amber light on the left, vintage iron streetlamps curve along the lane on the right, and indigo clouds linger over rooftops behind her. Warm storefront glow balances cool twilight shadows as dusk breeze stirs hanging greenery, from a candid low angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "cobblestone street",
-      "street corner",
-      "holding strawberry crepe",
-      "offering food toward viewer",
-      "leaning forward",
-      "tsundere pout",
-      "heavy blush",
-      "golden hour",
-      "sunset",
-      "street lamp",
-      "warm lighting",
-      "pov",
-      "slightly high angle",
+      "cobblestone town corner",
+      "dusk twilight atmosphere",
+      "perching on stone planter",
+      "off-camera gaze",
+      "blushing smile at dessert",
+      "strawberry cream crepe",
+      "crisp paper wrapper",
+      "folded bakery napkin",
+      "wooden tasting spoon",
+      "sparkling berry soda",
+      "fallen autumn leaf",
+      "sidewalk menu board",
+      "glowing patio bulbs",
+      "timber-framed bakery",
+      "amber window spill",
+      "vintage iron streetlamps",
+      "curving quiet lane",
+      "tiled rooftops silhouette",
+      "indigo evening clouds",
+      "warm tungsten glow",
+      "cool twilight shadows",
+      "warm cool contrast",
+      "gentle evening breeze",
+      "sweet romantic mood",
+      "candid low angle",
       "three-quarter view",
-      "foreshortening",
-      "medium shot",
-      "depth of field"
+      "shallow depth of field",
+      "cinematic dusk lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from an inviting first-person slightly elevated street-corner angle with the strawberry crepe foreshortened forward, she leans in offering a bite with an adorable flustered pout.",
+    "animaCaption": "She perches on a low stone planter wall at a cobblestone town corner at dusk, holding a paper-wrapped strawberry cream crepe in both hands with a blushing gaze on the sweet berries. Beside her rest a bakery napkin, a wooden spoon, and berry soda. Clutter includes a fallen leaf, a cafe menu board, and glowing patio string bulbs. Timber-framed bakery windows glow left, iron streetlamps curve right, and indigo clouds hang over rooftops. Warm storefront light contrasts cool twilight shadows in a candid low angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -59,6 +68,41 @@
       "slightly_high_angle",
       "foreshortening",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "timber-framed bakery window spilling amber light",
+        "bbox": [
+          0.08,
+          0.02,
+          0.66,
+          0.3
+        ]
+      },
+      {
+        "caption": "berry soda and menu board on planter wall",
+        "bbox": [
+          0.54,
+          0.62,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "iron streetlamps along curving cobblestone lane",
+        "bbox": [
+          0.08,
+          0.68,
+          0.56,
+          0.97
+        ]
+      }
     ]
   }
 }

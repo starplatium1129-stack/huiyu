@@ -1,46 +1,57 @@
 {
   "kind": "blueprint",
   "id": "kei_cafe_date_parfait_feeding",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2239,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kei_cafe_date_parfait_feeding",
     "characterId": "karuizawa_kei",
     "outfitId": "sweet_gyaru_casual_cardigan",
-    "title": "轻井泽惠 · 咖啡厅的草莓芭菲喂食",
+    "title": "轻井泽惠 · 咖啡厅的草莓芭菲时光",
     "category": "假日出行",
-    "description": "时尚购物中心咖啡厅靠窗卡座，换上软萌针织开衫的惠端着草莓芭菲。她舀起一勺满满的草莓奶油举到你嘴边，傲娇地鼓起腮帮命令你张嘴，眼神里全是被宠溺的甜蜜。",
-    "recommendedSize": "832x1216",
-    "location": "pastel aesthetic modern shopping mall cafe booth",
-    "action": "她舀起一勺满满的草莓奶油举到你嘴边，傲娇地鼓起腮帮命令你张嘴，眼神里全是被宠溺的甜蜜",
+    "description": "明快甜美的购物中心咖啡厅卡座里，她兴奋地舀起一勺堆满奶油与新鲜草莓的芭菲，鼓起脸颊笑意盈盈地欣赏甜品。",
+    "recommendedSize": "1536x960",
+    "location": "明快购物中心甜品咖啡厅卡座",
+    "action": "坐在粉白色调的软垫卡座里微微前倾，一手稳住高脚草莓芭菲玻璃杯，另一手用银色长勺舀起饱满草莓奶油，歪头笑看勺尖颤巍巍的糖浆。",
     "timeOfDay": "afternoon",
-    "lighting": "bright cheery daylight through large glass windows",
-    "camera": "first-person high tabletop angle across mall cafe table with foreshortened parfait spoon, medium shot",
-    "mood": "温存与俏皮",
-    "promptProse": "Shot from a bright first-person slightly elevated angle across the mall cafe table, Kei Karuizawa leans in extending a spoonful of strawberry parfait with subtle foreshortening, wearing a playful pout and sweet blush.",
+    "lighting": "通透顶灯与玻璃橱窗自然日光叠加，奶油草莓色泽鲜亮诱人，桌面泛出柔和反光。",
+    "camera": "略高斜侧视角，突出草莓芭菲层叠质感与轻快甜美的午后氛围。",
+    "mood": "甜美活泼、轻快假日、草莓奶油香、少女心事",
+    "promptProse": "She leans eagerly forward inside a pastel cushioned cafe booth, steadying a tall strawberry parfait glass with one hand while lifting a spoonful of whipped cream and ruby berries with the other, her playful gaze sparkling at the dessert. The terrazzo table holds an iced caramel macchiato, a folded floral menu card, and a small dish of wrapped sugar cubes. Clutter stays lively, including a twisted straw wrapper, a mini mirror propped by napkins, and a shopping bag resting beside the bench. Arched cream wall niches display ceramic mugs on the left, glass storefront partitions show sunlit walkways on the right, and hanging pendant bulbs glow overhead. Diffused daylight glints off glossy glass against lavender booth shadows, from a candid elevated angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bright mall cafe",
-      "table",
-      "sitting",
-      "strawberry parfait glass",
-      "extending spoon toward viewer",
-      "playful pout",
-      "blush",
-      "sweet smile",
-      "daylight",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "foreshortening",
-      "medium shot",
-      "depth of field"
+      "modern mall cafe booth",
+      "pastel cushioned booth",
+      "leaning forward eagerly",
+      "off-camera gaze",
+      "looking at dessert spoon",
+      "tall strawberry parfait",
+      "whipped cream and berries",
+      "silver dessert spoon",
+      "terrazzo tabletop",
+      "iced caramel macchiato",
+      "floral menu card",
+      "sugar cube dish",
+      "twisted straw wrapper",
+      "mini tabletop mirror",
+      "napkin dispenser",
+      "shopping bag beside bench",
+      "arched wall niches",
+      "decorative ceramic mugs",
+      "glass atrium partitions",
+      "hanging pendant bulbs",
+      "bright diffused daylight",
+      "soft lavender shadows",
+      "glossy glass highlights",
+      "playful sweet mood",
+      "candid elevated angle",
+      "shallow depth of field",
+      "photo background",
+      "airy clean lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a playful first-person slightly elevated angle across the cafe table, Kei extends a spoonful of strawberry parfait forward with an adorable pouting blush.",
+    "animaCaption": "She leans forward in a pastel cafe booth inside a modern shopping mall, steadying a tall strawberry parfait glass and lifting a spoonful of whipped cream and berries while smiling playfully at the dessert. The terrazzo table holds an iced macchiato, a floral menu, and sugar cubes. Clutter includes a twisted straw wrapper, a mini mirror, and a leaning shopping bag. Arched ceramic niches sit left, sunlit glass atrium partitions lie right, and pendant bulbs glow above. Bright diffused daylight contrasts soft lavender booth shadows in a candid angled shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -57,6 +68,41 @@
       "high_angle",
       "foreshortening",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall strawberry parfait and iced coffee on table",
+        "bbox": [
+          0.5,
+          0.26,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "arched wall niche displaying ceramic mugs",
+        "bbox": [
+          0.08,
+          0.02,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit glass atrium walkway partition",
+        "bbox": [
+          0.08,
+          0.72,
+          0.66,
+          0.97
+        ]
+      }
     ]
   }
 }

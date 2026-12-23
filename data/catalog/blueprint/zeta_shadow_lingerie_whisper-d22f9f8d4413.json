@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3514,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:28:58.740024100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "zeta_shadow_lingerie_whisper",
     "characterId": "zeta_shadow",
-    "title": "泽塔 · 猫影潜行的黄金獠牙",
+    "title": "泽塔 · 暗影神殿横梁的月夜潜行",
     "category": "私密内衣",
-    "action": "轻盈倒挂在天花板的横梁上，黑色猫耳与修长猫尾在空中自如摆动，暗金双眸在阴影中闪烁着猫科掠食者的专注光芒，无声无息地向暗影大人的床榻前俯冲降落。",
-    "location": "暗影庭园古代遗迹神殿顶梁阴影处，下方的宏伟大厅沉浸在静谧月光中",
+    "action": "轻盈伏身蹲踞在神殿高处布满青苔的古代石雕横梁上，一手轻按横梁边缘保持平衡，另一手虚扶身侧，暗金眼眸从高处阴影里沉静注视月光照亮的大厅石阶。",
+    "location": "古代神殿高处月夜横梁阴影",
     "timeOfDay": "午夜执行密令的暗夜潜伏时刻",
-    "lighting": "遗迹高窗斜射入的一道苍白月光恰好切过猫耳与暗金眼眸，在黑色紧身胸衣上折射出冷光",
-    "camera": "from above, medium shot",
-    "mood": "暗影庭园第六席的猫系致命敏捷与对暗影大人的狂热神化崇拜",
+    "lighting": "苍白银蓝月柱穿过破损高窗斜照大厅地面，横梁深处隐匿着幽深冷暗与微弱金色眸光。",
+    "camera": "略高斜侧俯拍角度，借高处横梁阴影拉出辽阔宏大的神殿纵深感。",
+    "mood": "暗夜静谧、灵猫潜行、月光神殿、锐利专注",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "暗影庭园古代遗迹神殿顶梁阴影处，下方的宏伟大厅沉浸在静谧月光中。轻盈倒挂在天花板的横梁上，黑色猫耳与修长猫尾在空中自如摆动，暗金双眸在阴影中闪烁着猫科掠食者的专注光芒，无声无息地向暗影大人的床榻前俯冲降落。 她微微抬眸轻语——“喵呜……暗影大人。泽塔已经将妨碍您大业的残渣全部抹除了。今晚……能给乖巧的泽塔一些摸头奖励吗？”",
+    "description": "静谧的古代神殿穹顶浸在银白月色中，她如灵猫般伏低蹲踞在高处石雕横梁上，暗金眼眸在阴影里安静俯瞰下方空旷大厅。",
     "outfitId": "feline_harness_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,22 +40,38 @@
       "high_angle"
     ],
     "promptTokens": [
-      "crouching",
-      "wooden beam",
-      "daggers",
-      "smirk",
-      "looking down",
-      "temple ruins",
-      "rafters",
-      "shadows",
-      "moonlight",
-      "night",
-      "from above",
-      "medium shot"
+      "ancient stone temple",
+      "high vaulted crossbeam",
+      "crouching feline poise",
+      "balancing palm on stone",
+      "off-camera gaze",
+      "looking down at hall",
+      "keen amber gaze",
+      "carved relief runes",
+      "mossy weathered stone",
+      "unlit iron lantern",
+      "windblown dry leaves",
+      "silver cobwebs",
+      "fine mortar dust",
+      "cold ledge condensation",
+      "cracked stone arches",
+      "tall lancet windows",
+      "streaming silver moonbeams",
+      "shadowed temple rafters",
+      "patterned marble floor below",
+      "vast moonlit chamber",
+      "cool silver-blue moonlight",
+      "dramatic deep shadows",
+      "floating dust motes",
+      "stealth nocturnal mood",
+      "candid high angle",
+      "steep depth perspective",
+      "shallow depth of field",
+      "cinematic fantasy lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from an elevated angle among the dark timber rafters of an ancient moonlit temple ruin, Zeta balances lightly above the vast hall below with poised feline readiness and a sharp, playful grin.",
-    "animaCaption": "Crouching agilely atop a high shadowy temple rafter with twin daggers sheathed at her waist overlooking the moonlit hall below, she glances down with a sleek feline grin wearing a sheer black elastic tactical monokini laced with flexible criss-cross harness cords.",
+    "promptProse": "She crouches with feline poise along a carved stone crossbeam high beneath an ancient temple vault at midnight, bracing one palm against weathered masonry while balancing along her knee, her amber gaze directed downward across the moonlit hall. Near her perch sit mossy relief runes, an unlit iron lantern, and stray dry leaves carried through high arches. Ruin textures cling to the stone, including thin cobwebs glistening silver in faint breeze, loosened mortar dust, and faint condensation along cold ledges. Massive cracked arches frame lancet windows streaming moonbeams on the left, shadowed rafters drop into darkness on the right, and patterned marble floors shimmer below. Cool silver moonlight carves dramatic shadows across stone as dust drifts slowly, from a candid high angle.",
+    "animaCaption": "She crouches with feline poise on a carved stone crossbeam high inside an ancient temple at midnight, balancing one palm on weathered stone while gazing keenly down into the moonlit hall below. Nearby details include mossy relief runes, an unlit iron lantern, and windblown leaves. Ruin textures include glistening cobwebs, fine mortar dust, and faint ledge condensation. Open arched windows stream moonlight left, dark rafters recede right, and patterned marble floors gleam below. Cool silver moonlight carves dramatic shadows across ancient stone from a candid high angle.",
     "nsfwTokens": [
       "black monokini",
       "black bodysuit",
@@ -65,6 +81,41 @@
       "bare thighs"
     ],
     "nsfwProse": "She wears a sleek inky-black tactical elastic sheer monokini bound with criss-cross harness cords and cut open at the back for her tail, highlighting her agile silhouette.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched windows streaming silver moonbeams",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.3
+        ]
+      },
+      {
+        "caption": "unlit iron lantern on mossy stone ledge",
+        "bbox": [
+          0.56,
+          0.64,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "vast moonlit patterned marble floor far below",
+        "bbox": [
+          0.48,
+          0.2,
+          0.96,
+          0.68
+        ]
+      }
+    ]
   }
 }

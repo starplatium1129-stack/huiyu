@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3181,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "laevatain_arknights_swimsuit_allure",
     "characterId": "laevatain_arknights",
-    "title": "莱万汀 · 蒸汽喷涌地热潮池边的核心冷却",
+    "title": "莱万汀 · 火山潮池拂晓的蒸汽微光",
     "category": "夏日海滩",
-    "action": "整个人浸泡在冰冷海浪与地下温泉交汇的浅石池中，单手搭在岩石边缘，长长的白发漂浮在泛着白汽的水面上",
-    "location": "临海活火山岩浆岩与冰冷海水交汇的天然潮汐温泉池",
+    "action": "安静地浸泡倚靠在天然火山岩浅石池边缘，单手搭在微温粗糙的玄武岩石壁上，目光平淡望向破晓海平线升腾的白雾。",
+    "location": "临海火山岩与冷海交汇的天然地热潮池",
     "timeOfDay": "拂晓",
-    "lighting": "初升红日刺破厚重地热蒸汽，在冷热交替的水面折射出耀眼的赤金色光斑，高反差光线勾勒出冷峻肌肉轮廓",
-    "camera": "medium shot, low angle water level, steamy industrial sci-fi atmosphere",
-    "mood": "冷冽从容、狂暴力量被压制后的安宁与致命爆发感",
+    "lighting": "拂晓冰蓝天色与地热蒸汽隙间透出的淡橘晨光形成强烈冷暖对撞。",
+    "camera": "低角度斜侧宽幅构图，借由黑岩与白汽勾勒出极具史诗感的静谧画面。",
+    "mood": "凛冽、宏阔、带着核心冷却后的宁静与超然。",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "地热喷口在冰冷海水里激起大片咕嘟作响的白色蒸汽。莱万汀浸在冷热交织的潮池中，黑金色的战术泳衣紧贴身躯，白发如霜雪般在升腾的白汽与水流中漂浮散开。她缓缓抬起如熔岩般炽烈的红眸，手臂上的冷却装置亮起平稳的绿光，语气淡漠而坚定——「核心炉温度已降至安全阈值。海水的冷凝效率超出了预期。……管理员，坐到上风口的岩石上去，蒸汽里含有微量硫磺，不要吸入过多。」",
+    "description": "拂晓微光的火山岩天然地热潮池里，她安静靠在黑亮玄武岩边缘，白汽在微冷海浪与温热泉水间翻涌散开。",
     "outfitId": "molten_tactical_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,25 +37,75 @@
       "fierce_composure"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long white hair",
-      "crimson eyes",
-      "black tactical bikini",
-      "cooling sleeves",
-      "submerged in coastal geothermal pool",
+      "volcanic tide pool",
+      "dawn",
+      "geothermal pool",
+      "leaning on rock",
+      "off-camera gaze",
+      "looking at horizon",
+      "arm on basalt",
       "rising steam",
-      "floating white hair",
-      "volcanic rocks",
-      "dawn sunlight",
-      "intense cool gaze",
-      "depth of field",
-      "cinematic lighting"
+      "black volcanic rock",
+      "sulfur crusts",
+      "metal canteen",
+      "obsidian shard",
+      "wet pebbles",
+      "white sea spray",
+      "sapphire ocean swells",
+      "volcanic spires",
+      "distant sea stacks",
+      "coastal mist",
+      "peach dawn sky",
+      "icy blue shadows",
+      "warm horizon glow",
+      "elemental contrast",
+      "quiet calm",
+      "candid low angle",
+      "angled framing",
+      "wide dramatic view",
+      "raw nature",
+      "misty atmosphere",
+      "epic serenity"
     ],
     "negativeTokens": [],
-    "promptProse": "Laevatain soaks in a steaming seaside volcanic tide pool in her lava-black and gold tactical bikini, white hair fanning across the water as her crimson eyes pierce through the rising dawn vapor.",
-    "animaCaption": "Searing geothermal steam curls over icy ocean tides as the living weapon cools her internal core at dawn.",
+    "promptProse": "She rests immersed up to her shoulders inside a natural coastal geothermal pool carved into dark volcanic rock at dawn, draping one arm across the rough warm basalt rim while turning her composed gaze off-camera toward glowing steam curling across the ocean edge. Resting near a flat mineral ledge sit a metal canteen, a sharp obsidian shard, and sulfur crusts ringing the water seam. elemental details fill the stark cove, including wet shimmering pebbles beneath clear ripples, wisps of ash resting in crevices, crashing white sea spray beyond the outer ridge, and thick drifting plumes of hot vapor. Left, jagged volcanic spires silhouette against brightening peach skies, right, cold sapphire ocean swells collide near warm steam vents, and behind, hazy coastal mist softens sea stacks. Icy dawn blues clash with warm magma-tinted horizon light, in a candid low angled perspective.",
+    "animaCaption": "She rests calmly inside a natural volcanic geothermal pool at dawn, draping one arm on the rough basalt rim while gazing off-camera across curling steam and ocean waves. A metal canteen, obsidian shard, and pale sulfur crusts rest on a mineral ledge. Wet pebbles, sea spray, and rising plumes of vapor texture the cove. Volcanic spires rise on the left, cold sapphire swells lap on the right, and distant sea stacks fade into mist. Dawn blues clash with warm horizon light in a candid angled frame.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "small metal canteen and obsidian shard on mineral rock ledge",
+        "bbox": [
+          0.58,
+          0.68,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "jagged dark volcanic spires silhouetted against peach dawn",
+        "bbox": [
+          0.09,
+          0.04,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "cold sapphire ocean spray breaking beyond steaming rock rim",
+        "bbox": [
+          0.26,
+          0.7,
+          0.58,
+          0.96
+        ]
+      }
+    ]
   }
 }

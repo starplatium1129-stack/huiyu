@@ -1,44 +1,60 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_r18_futon_morning",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 645,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐在被褥中，一手揉眼，另一手拢住被角。",
+    "action": "安稳坐在叠起的软被褥中央，一手轻揉眼角，另一手拉稳被褥边缘，侧脸迎向温暖窗光。",
     "adult": false,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "",
-    "camera": "warm slightly high three-quarter morning futon angle catching sunlit shoji glow as she rubs one sleepy eye, medium shot",
+    "camera": "床褥斜侧方低视角取景，利用前景矮桌与小闹钟虚化层次，呈现可爱晨起瞬间",
     "category": "日常生活",
     "characterId": "suzuran_arknights",
-    "description": "清晨窗纸透入暖光，铃兰穿系好的奶油白睡袍坐在被褥中，一手揉睡眼，另一手拢住被角。九条尾巴舒展在身侧。",
+    "description": "清晨微风拂动的宿舍里，她刚醒来坐在松软的被褥中央，一手轻揉尚带睡意的双眼，另一手轻轻拢住温热的被角。",
     "id": "suzuran_arknights_r18_futon_morning",
     "kreaStyleHint": "",
-    "lighting": "pale morning light",
-    "location": "罗德岛·铃兰宿舍",
-    "mood": "温和安静",
+    "lighting": "晨光穿过素净窗帘洒在柔和被面，在木地板上拉出明亮温暖的光带",
+    "location": "清晨阳光铺洒、温馨整洁的罗德岛宿舍",
+    "mood": "乖巧、恬静、带着刚睡醒时的柔软暖意",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "cream_sleep_robe",
-    "promptProse": "Captured from a soft slightly elevated three-quarter perspective over the morning-lit tatami futon, Suzuran sits in her closed cream sleep robe rubbing one sleepy eye and holding the blanket corner with nine golden tails fanned across the quilt.",
+    "promptProse": "Seated cozily upright amidst folded pale bedding inside the quiet morning dormitory, she turns her sleepy face sideways away from the camera toward soft window light while rubbing one eye gently with a curled hand and holding the soft quilt corner with the other. Resting on a low wooden bedside box sit a small analog alarm clock, a plastic cup of water, and a neatly folded paper bookmark beside a picture book. Slight bedding creases, a tiny stray button resting in a wooden tray, and a faint water ring add genuine lived-in warmth. Simple white window curtains glow brightly along the left wall, a wooden wardrobe painted pale cream stands along the right, and a neat hanging calendar fades softly in the sunlit background. Warm early sunshine contrasts gently against cool dawn shadows as dust motes drift slowly across a low diagonal candid frame.",
     "promptTokens": [
-      "sitting",
-      "rubbing eyes",
-      "blanket",
-      "futon",
-      "morning",
-      "multiple tails",
-      "warm lighting",
-      "medium shot",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "seated",
+      "pale bedding",
+      "dormitory room",
+      "looking away",
+      "off-camera gaze",
+      "rubbing eye",
+      "sleepy morning",
+      "quilt corner",
+      "analog alarm clock",
+      "water cup",
+      "picture book",
+      "bedside box",
+      "white curtains",
+      "cream wardrobe",
+      "hanging calendar",
+      "morning sunbeams",
+      "cool dawn shadows",
+      "floating dust",
+      "gentle warmth",
+      "cozy room",
+      "calm mood",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic light",
+      "sweet morning",
+      "serene"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "morning_light",
@@ -52,11 +68,46 @@
       "three_quarter_view"
     ],
     "timeOfDay": "清晨",
-    "title": "铃兰 · 晨起的窗光",
+    "title": "铃兰 · 清晨宿舍被褥间的窗光苏醒",
     "coverageTags": [
       "daily"
     ],
     "styleHint": "",
-    "animaCaption": "Captured from a soft slightly elevated three-quarter morning angle across the sunlit tatami futon, Suzuran sits in her closed cream robe rubbing one sleepy eye while nine fluffy tails rest lazily beside the blanket."
+    "animaCaption": "Seated softly upright inside rumpled pale bedding, she turns her sleepy gaze sideways toward morning window light while rubbing one eye lightly and holding the quilt corner. An analog clock, water cup, and picture book sit on a low bedside box. Gentle bedding creases, a tiny tray, and soft fabric folds add authentic charm. Glowing curtains line the left, a cream wardrobe stands right, and a hanging calendar blurs behind. Warm dawn sunlight balances cool shadows as dust floats in a low diagonal candid shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing pale window curtains in morning sunlight",
+        "bbox": [
+          0.02,
+          0.02,
+          0.8,
+          0.24
+        ]
+      },
+      {
+        "caption": "a low wooden box holding an alarm clock and book",
+        "bbox": [
+          0.56,
+          0.64,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "a pale cream wooden wardrobe against the back wall",
+        "bbox": [
+          0.08,
+          0.72,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

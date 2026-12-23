@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_kotegawa_yui_pink_camisole_mirror_brushing",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19045,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_kotegawa_yui_pink_camisole_mirror_brushing",
     "characterId": "kotegawa_yui",
     "outfitId": "pink_silk_camisole",
-    "title": "古手川唯 · 睡前镜台的柔发梳理",
+    "title": "古手川唯 · 睡前矮镜台的柔发梳理",
     "description": "洗完澡后的卧室飘着淡淡皂香，古手川唯换上浅粉真丝吊带睡裙坐在木质矮镜台前，轻柔地梳理垂落腰间的漆黑长发。听见轻敲门声时她停下梳子微微回首，平日严厉的眉眼在暖黄台灯下化开，只余几分羞怯与柔软。",
     "location": "弥漫浴后暖意的少女卧室矮镜台前",
-    "action": "坐于镜台前停下梳发动作，略带羞涩地回眸相望",
+    "action": "端坐于矮木镜台软垫前停下木梳，略带羞涩地侧首望向台灯暖黄光晕",
     "timeOfDay": "睡前夜晚",
     "lighting": "暖黄床头台灯映出真丝柔和光泽与温润肤色",
-    "camera": "四分之三中近景，镜台与木梳入画",
+    "camera": "soft warm eye-level three-quarter shot framed beside the glowing vanity mirror",
     "mood": "柔和、卸下防备后的少女娇羞",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "vanity_mirror",
@@ -33,23 +33,39 @@
       "night"
     ],
     "promptTokens": [
-      "sitting",
-      "bedroom",
-      "vanity",
-      "mirror",
-      "holding hairbrush",
-      "cushion",
-      "looking back",
-      "blush",
-      "indoors",
-      "night",
-      "lamplight",
-      "warm lighting",
-      "upper body",
-      "over-the-shoulder"
+      "1girl",
+      "solo",
+      "seated on stool",
+      "holding wooden comb",
+      "vanity mirror",
+      "shy blush",
+      "off-camera gaze",
+      "gentle expression",
+      "bedtime room",
+      "amber lamp",
+      "glass bottles",
+      "porcelain dish",
+      "polished wood",
+      "cream walls",
+      "drawn curtains",
+      "mirror reflection",
+      "soft honey light",
+      "cozy shadows",
+      "quiet ritual",
+      "evening calm",
+      "eye-level three-quarter shot",
+      "shallow depth of field",
+      "warm palette",
+      "candid stillness",
+      "intimate corner",
+      "clean arrangement",
+      "peaceful night",
+      "delicate highlights",
+      "indoor scene",
+      "photo background"
     ],
-    "promptProse": "Seated on a floor cushion before her low wooden mirror after a bath, Yui pauses mid-stroke with her wooden hairbrush as she glances back toward the door. Soft amber lamplight shines across her pale-pink sheer silk camisole and smooth dark hair, catching a shy flush across her cheeks.",
-    "animaCaption": "Paused mid-stroke with a wooden hairbrush before her low vanity mirror, she turns back with a shy blush after her bath. Warm bedside lamplight illuminates her sheer pink silk camisole, lace trim, and bare shoulders.",
+    "promptProse": "Seated neatly on a small tufted stool before a low wooden vanity mirror glowing softly after an evening bath, she pauses with a smooth boxwood comb resting in her hand. Her shy, gentle eyes glance sideways off-camera toward the warm amber bedside lamp casting mellow honey light across crisp cream walls. Neat glass skincare bottles, a folded lace mat, and a tiny porcelain trinket dish line the polished tabletop cleanly beside her reflection. Soft muted shadows gather along drawn curtains behind her chair, enveloping the cozy corner in quiet bedtime serenity. Gentle warm tones and unhurried stillness capture an endearing, softly candid evening ritual.",
+    "animaCaption": "She sits poised on a small cushioned stool before a low wooden vanity mirror in a quiet, warmly lit bedroom at night. Pausing with a smooth wooden comb held lightly near her lap, she turns sideways off-camera with a shy, delicate flush. Glass lotion bottles and a tiny porcelain dish sit neatly arranged along the glowing tabletop surface beside her reflection. Warm amber lamp glow wraps the cream walls and soft drawn curtains in peaceful bedtime comfort. A soft eye-level three-quarter view celebrates hushed femininity and quiet nightly calm.",
     "negativeTokens": [],
     "nsfwTokens": [
       "pink camisole",
@@ -61,6 +77,41 @@
     "nsfwProse": "Slender shoulder straps and white lace neckline trim trace her collarbone over the translucent pale-pink silk.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "low wooden vanity table with mirror and glass bottles",
+        "bbox": [
+          0.22,
+          0.62,
+          0.94,
+          0.98
+        ]
+      },
+      {
+        "caption": "smooth wooden comb held gently near her lap",
+        "bbox": [
+          0.5,
+          0.42,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "glowing amber bedside lamp casting soft honey light",
+        "bbox": [
+          0.16,
+          0.04,
+          0.48,
+          0.24
+        ]
+      }
     ]
   }
 }

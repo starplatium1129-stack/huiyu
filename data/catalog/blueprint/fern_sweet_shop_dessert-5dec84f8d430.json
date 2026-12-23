@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "fern_sweet_shop_dessert",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 118,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "fern_sweet_shop_dessert",
     "characterId": "fern_frieren",
-    "title": "菲伦 · 城镇甜品店·巨型圣代与鼓鼓腮帮",
+    "title": "菲伦 · 城镇甜品店的巨型圣代",
     "description": "装潢温馨的城镇甜品屋里，菲伦坐在桌前，双手捧着比脸还大的巨型草莓冰淇淋圣代。她鼓起塞得满满的腮帮子幸福地眯起眼睛，头顶仿佛冒出了小花——「这家店的奶油甜度非常完美……芙莉莲大人要是再赖床的话，我就要把属于她的那份也全部吃掉了。」",
     "outfitId": "town_casual",
     "sceneTags": [
@@ -24,21 +24,34 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "She steadies the oversized sundae glass on the table with both hands, cheeks still full after a bite and spoon resting on the saucer; afternoon light catches the frosted glass beneath the shop's warm lamp.",
+    "promptProse": "She sits happily upright inside a sunlit wooden booth at a charming town pastry shop bustling gently outside the window. Both slender hands carefully steady the chilled base of a towering glass parfait overflowing with swirled cream, ripe strawberries, and wafer biscuits. Having just taken a generous bite, she holds slightly puffed cheeks in quiet bliss while her silver tasting spoon rests neatly across a small ceramic saucer. Her contented gaze drifts pleasantly off-camera across the glowing dessert display case and sunny half-timbered street facade outside. Bright afternoon sunbeams sparkle across cut glassware, lacy table runners, and warm wooden paneling.",
     "promptTokens": [
-      "sitting",
-      "dessert shop",
-      "cafe table",
-      "holding parfait glass",
-      "both hands",
-      "giant strawberry sundae",
+      "cozy fantasy sweet shop",
+      "sunlit wooden booth",
+      "seated leaning forward",
+      "towering strawberry parfait",
+      "both hands on glass",
+      "slightly puffed cheeks",
+      "blissful satisfied expression",
+      "off-camera window gaze",
       "silver spoon on saucer",
-      "puffed cheeks",
-      "happy expression",
-      "warm pendant lighting",
-      "afternoon window light",
-      "three-quarter view",
-      "eye level"
+      "whipped cream peaks",
+      "ripe fresh strawberries",
+      "crispy wafer biscuits",
+      "glass dessert display",
+      "sunny cobblestone street",
+      "half-timbered facade",
+      "three-quarter table angle",
+      "sparkling afternoon light",
+      "warm timber paneling",
+      "charming bakery interior",
+      "cut glassware gleam",
+      "shallow depth of field",
+      "joyful cozy treat",
+      "bright natural daylight",
+      "delicate table runner",
+      "peaceful daytime pause",
+      "vibrant dessert colors"
     ],
     "negativeTokens": [
       "spoon in hands"
@@ -46,16 +59,51 @@
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "奥伊萨斯特繁华城镇甜点屋",
-    "action": "双手稳住桌上的巨型草莓圣代杯，刚吃完一口而脸颊微鼓，银勺留在托碟上",
+    "location": "午后阳光洒入窗棂的繁华城镇木质甜品店靠窗卡座",
+    "action": "安静坐在软垫卡座里，双手小心翼翼稳住桌上比脸还高的巨型草莓圣代杯，鼓着腮帮满足咀嚼银勺留在托碟上",
     "timeOfDay": "午后",
     "lighting": "甜品店温馨暖色吊灯与午后阳光，玻璃杯上的冰霜与奶油高光通透诱人",
-    "camera": "medium close-up, cafe table depth of field, delicious food focus",
+    "camera": "delightful sunlit three-quarter booth angle showcasing the towering strawberry parfait and bustling cobblestone town window",
     "mood": "治愈甜美",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Steadying an oversized strawberry sundae glass with both hands at the dessert shop table, she savors a bite with puffed cheeks beside the resting spoon. Warm pendant lamps and afternoon light glint on the frosted glass."
+    "animaCaption": "Seated comfortably in a bright wooden corner booth of a cozy fantasy town bakery, she leans eagerly over a giant strawberry parfait glass. Both hands cradle the frosty glass stem gently while her cheeks puff softly with delight after a sweet spoonful. A slender silver spoon rests neatly beside a tiny plate on the sunlit table runner. Her cheerful, satisfied gaze looks slightly off-frame toward colorful pastries behind glass and sunny cobblestone lanes beyond the window. Golden afternoon light sparkles brightly across whipped cream peaks, fresh berries, and warm timber decor.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering chilled glass strawberry parfait topped with cream and berries",
+        "bbox": [
+          0.38,
+          0.5,
+          0.8,
+          0.72
+        ]
+      },
+      {
+        "caption": "slender silver tasting spoon resting neatly on a small ceramic saucer",
+        "bbox": [
+          0.76,
+          0.34,
+          0.9,
+          0.54
+        ]
+      },
+      {
+        "caption": "sunlit town bakery window looking out onto cobblestone lanes",
+        "bbox": [
+          0.02,
+          0.02,
+          0.58,
+          0.32
+        ]
+      }
+    ]
   }
 }

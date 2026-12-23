@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_puzzle_dog",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3061,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ceobe_arknights_puzzle_dog",
     "characterId": "ceobe_arknights",
@@ -12,11 +12,11 @@
     "title": "刻俄柏 · 小狗拼图",
     "category": "泰拉日常",
     "description": "拼图里的小狗还缺一只耳朵。她在盒子里翻了半天，终于找到那块边角。",
-    "location": "活动室",
-    "action": "寻找拼图边角",
+    "location": "下午阳光暖融融的活动室矮桌边",
+    "action": "盘腿坐在活动室软垫上俯身翻找，认真在五彩拼图块里挑选直边角块",
     "timeOfDay": "下午",
     "lighting": "明亮室内光",
-    "camera": "俯角中景，拼图清晰",
+    "camera": "wide cheerful activity-room shot slightly elevated above the colorful dog-themed puzzle mat and warm sunlight stripes",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,26 +26,81 @@
       "bright light",
       "medium shot"
     ],
-    "promptProse": "At a bright activity room table covered in jigsaw puzzle pieces, Ceobe triumphantly holds up the final interlocking piece of an illustrated golden puppy puzzle, grinning from ear to ear. Colored markers, craft paper, and completed puzzles decorate the cozy room, while warm natural light through high casement windows reflects off the polished tabletop.",
-    "animaCaption": "Seated at a bright activity room table strewn with jigsaw pieces, she holds up the final interlocking piece of a puppy puzzle with a triumphant grin. Crisp casement window light reflects off the polished wooden tabletop.",
+    "promptProse": "Seated cross-legged upon a plush woven rug inside a sunlit afternoon activity room, she leans eagerly over a broad low table scattered with colorful cardboard jigsaw pieces. Her fingers tap excitedly through loose bright fragments, pulling aside straight edge pieces to frame a cheerful dog illustration taking shape in the center. Golden diagonal rays from wide courtyard windows illuminate floating dust motes, cozy floor cushions, and neatly cubbied board games along the timber wall. A half-empty glass of apple juice and a cardboard puzzle box lid rest steadily near the tabletop corner. Warm wood tones, vibrant puzzle hues, and crisp afternoon shadows capture pure, energetic tabletop delight.",
+    "animaCaption": "Sitting cross-legged on a cozy rug beside a low timber table in a bright activity room, she leans forward intently sorting scattered jigsaw puzzle pieces. Her hands excitedly gather bright border fragments as a playful dog illustration gradually comes together across the center board. Warm afternoon sunbeams stream through tall windows, casting soft golden bands across stacked board games, floor cushions, and smooth wood grain. The colorful cardboard box lid rests upright beside a chilled glass of juice at the table edge. Lively colors and inviting sunlight shape a joyful, wholesome daytime puzzle session.",
     "promptTokens": [
-      "sitting at table",
-      "holding jigsaw puzzle piece",
-      "triumphant cheerful grin",
-      "dog jigsaw puzzle",
-      "scattered puzzle pieces",
-      "activity room craft supplies",
-      "bright casement window light",
-      "polished table reflection",
-      "medium shot"
+      "1girl",
+      "seated cross-legged",
+      "leaning forward",
+      "sorting puzzle",
+      "jigsaw puzzle",
+      "puzzle pieces",
+      "colorful board",
+      "focused smile",
+      "looking down",
+      "puzzle box lid",
+      "low timber table",
+      "woven rug",
+      "floor cushions",
+      "juice glass",
+      "board game shelves",
+      "activity room",
+      "afternoon sunbeams",
+      "tall windows",
+      "dust motes",
+      "wood grain",
+      "wide angle",
+      "slight high angle",
+      "depth of field",
+      "high detail",
+      "cheerful mood",
+      "vibrant accents",
+      "warm light",
+      "wholesome scene",
+      "cozy clutter"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "jigsaw puzzle",
+        "bbox": [
+          0.56,
+          0.36,
+          0.88,
+          0.8
+        ]
+      },
+      {
+        "caption": "puzzle box lid",
+        "bbox": [
+          0.36,
+          0.66,
+          0.58,
+          0.86
+        ]
+      },
+      {
+        "caption": "juice glass",
+        "bbox": [
+          0.48,
+          0.16,
+          0.64,
+          0.26
+        ]
+      }
+    ]
   }
 }

@@ -1,41 +1,57 @@
 {
   "kind": "blueprint",
   "id": "charlotte_lavender_field_handhold",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2180,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "charlotte_lavender_field_handhold",
     "characterId": "charlotte_dunois",
     "outfitId": "summer_breeze_sundress",
-    "title": "夏洛特 · 薰衣草花田的裙摆回眸",
+    "title": "夏洛特 · 薰衣草花海的微风回眸",
     "category": "浪漫约会",
     "description": "普罗旺斯起伏如紫色波浪的花田中，微风吹拂。身穿法式碎花裙的夏洛特一手按着草帽，另一手与你十指相扣，回眸浅笑，裙摆在紫色的花海与晴空间飞扬。",
-    "recommendedSize": "832x1216",
-    "location": "vast rolling lavender field under blue summer sky",
-    "action": "一手按着草帽，另一手与你十指相扣，回眸浅笑，裙摆在紫色的花海与晴空间飞扬",
+    "recommendedSize": "1536x960",
+    "location": "湛蓝夏日晴空下连绵起伏的紫色薰衣草花田",
+    "action": "半蹲在花田间柔和的土径边缘，一手轻拂身旁盛开的紫色花穗，回首望向随风涌动的花海波浪，展露明朗浅笑",
     "timeOfDay": "day",
     "lighting": "brilliant summer daylight with soft purple flower reflections",
-    "camera": "from behind, three-quarter view, looking back, cowboy shot",
+    "camera": "sweeping wide floral landscape framing down curved purple lavender rows toward distant sunlit hills",
     "mood": "温存与明媚",
-    "promptProse": "Walking ahead through a sea of purple lavender in a white floral sundress under brilliant summer sunlight, Charlotte Dunois is framed from a three-quarter angle from behind as she looks back over her shoulder, holding hands with a radiant smile.",
+    "promptProse": "She crouches gracefully beside a narrow dirt footpath winding through vast rolling rows of blooming lavender under a bright summer sky. One hand lightly brushes the fragrant violet blossoms swaying beside her knee while her other hand steadies gently against the warm sunlit breeze. Turning her head in a joyful three-quarter profile, she gazes out across the rippling purple hillside with a bright, radiant smile. Neatly curved floral furrows, drifting white cumulus clouds, scattered cypress trees, and sunlit distant hills expand toward the clean horizon. Crisp midday sunshine saturates the violet petals and emerald stems while gentle breeze trails highlight her wind-tossed hair.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "crouching",
+      "touching flowers",
+      "wind-blown hair",
+      "bright smile",
+      "side view",
+      "looking across field",
+      "summer day",
       "lavender field",
-      "flowers",
-      "holding hands",
-      "looking back",
-      "from behind",
-      "three-quarter view",
-      "straw hat",
-      "summer breeze",
-      "sunny day",
+      "purple blossoms",
+      "dirt footpath",
+      "rolling hills",
+      "blue sky",
+      "white clouds",
+      "cypress trees",
+      "vast landscape",
       "sunlight",
-      "soft lighting",
-      "cowboy shot"
+      "vibrant colors",
+      "violet and green palette",
+      "breezy atmosphere",
+      "wide shot",
+      "leading lines",
+      "floral texture",
+      "joyful mood",
+      "crisp detail",
+      "open air",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seen from a three-quarter rear angle amidst blooming purple lavender under bright summer sunlight, Charlotte turns back with an enchanting smile while holding hands in the breeze.",
+    "animaCaption": "Amid a vast rolling field of blooming purple lavender on a sunny summer day, she crouches gently along a narrow dirt path. Her fingertips brush softly over the swaying violet flower spikes as she turns sideways with a warm, radiant smile. Soft gusts lift loose strands of hair against the brilliant blue sky dotted with fluffy white clouds. Sweeping curved rows of lavender guide the eye toward quiet green hills on the far horizon. Bright natural sunlight enriches the vivid purple blooms and casts crisp short shadows across the path.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -49,6 +65,41 @@
       "three_quarter_view",
       "looking_back",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "dense rows of blooming purple lavender",
+        "bbox": [
+          0.44,
+          0,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "caption": "narrow dirt footpath curving through field",
+        "bbox": [
+          0.68,
+          0.28,
+          0.98,
+          0.62
+        ]
+      },
+      {
+        "caption": "rolling green hills beneath summer clouds",
+        "bbox": [
+          0.06,
+          0,
+          0.42,
+          0.98
+        ]
+      }
     ]
   }
 }

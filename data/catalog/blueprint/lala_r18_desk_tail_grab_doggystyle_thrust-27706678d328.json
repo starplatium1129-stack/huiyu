@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lala_r18_desk_tail_grab_doggystyle_thrust",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1241,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:25:49.757873800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "水手服纽扣全解露粉色蕾丝内衣与丰满巨乳，靠坐长凳单手揉捏心形尾巴尖端自抚，失神娇喘",
+    "action": "侧坐在靠窗木质长凳上轻轻抱膝，敏感的长尾自然垂晃，望着玻璃窗外晚霞浅笑",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, eye level",
+    "camera": "Warm sunset interior framing aligned down the quiet locker aisle, amber rays gilding the wooden bench.",
     "category": "深层欢愉",
     "characterId": "lala_satalin_deviluke",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "lala_r18_desk_tail_grab_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "百叶窗透入的金色夕阳逆光与更衣室顶灯交织的柔美光晕",
-    "location": "私密更衣室内反光储物柜前软长凳上",
+    "location": "反光储物柜旁洒落夕阳余晖的木质长凳上",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her white short-sleeved sailor blouse hangs wide open over a pink lace bra with deep cleavage, and her teal pleated miniskirt is lifted to her waist while her free hand slips beneath her panties.",
@@ -34,22 +34,36 @@
       "masturbation"
     ],
     "outfitId": "sainan_uniform",
-    "promptProse": "In a quiet changing room lined with half-open lockers as golden sunset slants through the blinds, Lala sits leaning back on the padded bench with flushed cheeks and misty eyes, her fingers gently teasing the sensitive tip of her demon tail.",
+    "promptProse": "She sits comfortably along a polished wooden bench nestled beside rows of quiet reflective lockers as golden sunset pours across the room. Drawing one knee lightly up near her chest with fingers resting on the warm wood grain, she lets her delicate slender tail curl softly along the edge behind her. Her glowing amber gaze lingers wistfully on streaks of peach and coral clouds drifting outside the high transom windows. Long diagonal shadows slice neatly across the linoleum floor, mixing rosy dusk reflections with gleaming brushed-metal highlights on the cabinet doors. The quiet end-of-day space glows with tranquil sweetness, dreamy warmth, and unhurried repose.",
     "promptTokens": [
-      "sitting",
-      "bench",
-      "holding own tail",
-      "heavy blush",
-      "teary eyes",
-      "tongue out",
+      "1girl",
+      "solo",
+      "seated",
+      "wooden bench",
+      "slender tail",
+      "hugging knee",
+      "gentle smile",
+      "looking at window",
       "locker room",
-      "lockers",
-      "blinds",
+      "reflective lockers",
+      "transom window",
+      "coral sunset",
+      "peach clouds",
+      "diagonal shadows",
+      "linoleum floor",
+      "golden rays",
+      "rim lighting",
+      "indoor",
       "sunset",
-      "warm lighting",
-      "cowboy shot"
+      "warm palette",
+      "quiet room",
+      "nostalgic mood",
+      "end of day",
+      "clean lines",
+      "soft shadows",
+      "serene"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "locker_room",
@@ -65,8 +79,43 @@
       "heavy_blush"
     ],
     "timeOfDay": "日落",
-    "title": "菈菈 · 更衣柜前水手服纽扣大解与敏感爱心尾巴过载自抚",
-    "animaCaption": "Seated against the locker-room bench in golden sunset light, she wears her white sailor blouse unbuttoned over a pink lace bra and her teal pleated skirt hiked up, stroking her sensitive spade-tipped tail with one hand while touching herself beneath her panties with the other.",
-    "compositionIntent": "single"
+    "title": "菈菈 · 日落窗边的轻柔依偎",
+    "animaCaption": "Inside a quiet sunlit alcove lined with sleek metallic lockers, she sits relaxed on a warm wooden bench bathed in late afternoon sunset. Resting one hand on the smooth bench surface, she curls her slender tail gently behind her while gazing softly toward coral dusk clouds outside. Rich golden rays paint clean diagonal stripes across the polished floor and sparkle faintly against brushed steel locker doors. Soft peachy shadows lend gentle nostalgic calm to the peaceful, empty end-of-day room. Warm sunset palette, clean architectural lines, affectionate serene mood, crisp rim light.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished wooden bench illuminated by golden sunset stripes",
+        "bbox": [
+          0.6,
+          0.08,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "rows of brushed metal lockers catching rosy reflections",
+        "bbox": [
+          0.06,
+          0.02,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "high transom window revealing coral sunset clouds",
+        "bbox": [
+          0.04,
+          0.58,
+          0.36,
+          0.96
+        ]
+      }
+    ]
   }
 }

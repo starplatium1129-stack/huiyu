@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yoshino_r18_shrine_altar_doggystyle_thrust",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1152,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:21:23.951428600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "倚在神乐案旁，白衣敞开，一手抚胸，另一手探入撩起的红袴下摆，含泪望向前方",
+    "action": "安静跪坐于神案前厚实朱红软垫上，双手轻扶身侧深色漆面矮案边缘，侧颜迎着烛火微光凝望飘渺升起的清香烟缕",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "three quarter view, cowboy shot",
+    "camera": "serene low interior shrine shot lit warmly by flickering paper lanterns and taper candles",
     "category": "深层欢愉",
     "characterId": "tomotake_yoshino",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "yoshino_r18_shrine_altar_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "神案铜烛台微光与夜风烛影在庄严朱红与纯白巫女服上的幽玄光影",
-    "location": "神社内殿神案前软榻红垫上",
+    "location": "神社内殿神乐案前铺着朱红软垫的静谧木榻",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her white wide-sleeved miko kimono hangs open off her bare breasts and her crimson pleated hakama is hiked up over her thighs as one hand cups her chest and the other slips underneath.",
@@ -34,22 +34,37 @@
       "masturbation"
     ],
     "outfitId": "shrine_maiden",
-    "promptProse": "Inside the dim inner shrine hall lit by flickering altar candles, Yoshino leans back against the kagura stand with flushed cheeks and misty tears as she bites her lower lip.",
+    "promptProse": "She kneels gracefully upon a thick vermilion sitting cushion beside a low dark-lacquered sacred table deep inside a quiet wooden shrine sanctuary at midnight. Her slender fingers rest softly along the polished wooden edge of the altar table, keeping calm composed poise amidst hushed nocturnal stillness. Turning her delicate profile slowly toward flickering amber candlelight, she gazes pensively at fragile ribbons of fragrant incense curling upward into shadowy cedar beams. Ornamental brass offering vessels, pale white paper streamers, and sliding lattice screens frame the reverent inner chamber with timeless understated warmth. Gentle warm lantern pools melt naturally into deep indigo night shadows beyond the open veranda, creating refined poetic atmosphere.",
     "promptTokens": [
-      "reclining",
-      "hand on chest",
-      "biting lip",
-      "teary eyes",
-      "heavy blush",
-      "shrine",
-      "altar",
-      "candlelight",
-      "warm lighting",
-      "night",
-      "three quarter view",
-      "cowboy shot"
+      "shrine sanctuary",
+      "vermilion cushion",
+      "kneeling gracefully",
+      "dark lacquered table",
+      "flickering taper candles",
+      "brass candlesticks",
+      "rising incense smoke",
+      "shoji lattice screens",
+      "sacred paper streamers",
+      "cedar timber beams",
+      "midnight hush",
+      "amber candlelight",
+      "indigo night shadows",
+      "pensively serene",
+      "profile gaze",
+      "polished wood grain",
+      "quiet interior",
+      "reverent atmosphere",
+      "low interior angle",
+      "soft shadow falloff",
+      "warm lantern glow",
+      "traditional woodwork",
+      "calm poise",
+      "delicate smoke wisps",
+      "minimalist sacred space",
+      "intimate warmth",
+      "subtle rim light"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "shrine",
@@ -66,8 +81,43 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "朝武芳乃 · 内殿神乐案前巫女白衣半解露香肩酥胸与红袴自抚",
-    "animaCaption": "Reclining beside the candlelit inner-shrine kagura altar with her white miko top unfastened to bare her chest and her scarlet hakama gathered up, she presses one hand over her breast while sliding the other beneath the lifted skirt with tearful, flushed longing.",
-    "compositionIntent": "single"
+    "title": "朝武芳乃 · 内殿神乐案前的幽灯",
+    "animaCaption": "Deep inside a tranquil wooden shrine sanctuary late at night, she kneels quietly on a plush vermilion floor cushion beside a dark lacquered altar table. Both hands steady lightly against smooth carved wood while her serene profile turns softly toward fluttering taper candles. Her calm thoughtful gaze follows delicate white incense wisps drifting gently beneath towering dark timber rafters. Polished brass candlesticks, folded sacred paper streamers, and translucent shoji screens enclose the warm intimate chamber. Soft low framing captures reverent hush, warm amber shadows, and timeless nocturnal beauty.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark lacquered low shrine table with brass candlesticks",
+        "bbox": [
+          0.54,
+          0.05,
+          0.88,
+          0.35
+        ]
+      },
+      {
+        "caption": "plush vermilion sitting cushion on dark wooden floor",
+        "bbox": [
+          0.74,
+          0.24,
+          0.96,
+          0.74
+        ]
+      },
+      {
+        "caption": "translucent shoji lattice screen glowing dimly at night",
+        "bbox": [
+          0.06,
+          0.68,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

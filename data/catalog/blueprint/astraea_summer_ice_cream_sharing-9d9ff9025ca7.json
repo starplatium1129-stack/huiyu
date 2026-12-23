@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_summer_ice_cream_sharing",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2210,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "astraea_summer_ice_cream_sharing",
     "characterId": "astraea",
@@ -12,32 +12,85 @@
     "title": "阿斯特蕾亚 · 烈日沙滩的冰淇淋共享",
     "category": "浪漫约会",
     "description": "盛夏海滨遮阳伞下，身穿向日葵吊带裙的阿斯特蕾亚正舔着大号双球冰淇淋。看到你走来，她急忙把快融化的冰淇淋送到你的嘴唇边，金色侧马尾随风摇晃，一脸单纯可爱。",
-    "recommendedSize": "832x1216",
-    "location": "sandy beach promenade under colorful parasol",
-    "action": "正舔着双球冰淇淋，急忙把快融化的冰淇淋递到对方嘴边投喂",
+    "recommendedSize": "1536x960",
+    "location": "彩色遮阳伞下的金色沙滩长廊",
+    "action": "坐在沙滩遮阳伞下的木阶上，握着快融化的双球甜筒微倾身体，焦急又开心微笑望向海面",
     "timeOfDay": "day",
     "lighting": "radiant midday tropical sunlight and azure sea bokeh",
-    "camera": "cowboy_shot",
+    "camera": "wide sunny coastal promenade shot framing colorful beach parasols, wooden boardwalk steps, and sparkling azure sea",
     "mood": "温存与俏皮",
-    "promptProse": "On a sunny beach in a sunflower sundress, Astraea offers a bite of her melting ice cream cone with an adorable beaming grin. Radiant tropical midday sunlight sparkles against the azure sea, bathing the beach promenade in vibrant coastal warmth and shimmering bokeh reflections.",
+    "promptProse": "She sits perched lightly on warm bleached wooden steps along a sunlit sandy beach promenade shaded beneath a bright striped parasol. Both hands lift a double-scoop waffle cone brimming with soft vanilla and berry ice cream starting to glint warmly in the midday glare. Her cheeks brighten with an eager flustered smile as she angles the cone gently outward toward the salty ocean breeze before it drips. Brilliant turquoise waves roll smoothly onto white sand behind her, lined with distant colorful umbrellas and sparkling white sunlit foam. The expansive wide framing packs uplifting coastal vibrancy, vivid primary summer hues, and lighthearted spontaneous beach joy.",
     "promptTokens": [
-      "beach",
-      "holding ice cream",
-      "feeding viewer",
-      "sundress",
-      "angel wings",
-      "ocean breeze",
-      "sunny day",
-      "cowboy shot",
-      "sunlight",
-      "direct sunlight",
-      "water reflection"
+      "1girl",
+      "solo",
+      "sandy beach",
+      "boardwalk steps",
+      "seated",
+      "striped parasol",
+      "double-scoop cone",
+      "melting ice cream",
+      "eager smile",
+      "looking sideways",
+      "turquoise ocean",
+      "white sea foam",
+      "golden sand",
+      "distant umbrellas",
+      "clear summer sky",
+      "bright midday sun",
+      "cool shade",
+      "warm wood steps",
+      "sea breeze",
+      "vivid colors",
+      "wide shot",
+      "coastal promenade",
+      "holiday cheer",
+      "spontaneous joy",
+      "natural light",
+      "sparkling surf",
+      "soft bokeh",
+      "summer vibe",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Astraea offering a bite of melting ice cream on a sunny beach promenade. Radiant tropical midday sunlight sparkles against the azure sea, bathing the beach promenade in vibrant coastal warmth and shimmering bokeh reflections.",
+    "animaCaption": "She sits happily along wooden boardwalk steps tucked beneath a colorful scalloped beach parasol overlooking dazzling golden sand. Holding a melting double-scoop waffle cone delicately in both hands, she leans gently sideways with an eager amused smile against the bright breeze. Glistening sunlit drips gather lightly along the crisp wafer rim while soft striped shade keeps her profile cool and luminous. Expansive azure surf, foamy shoreline breakers, and distant vacation umbrellas stretch brightly beneath crisp clear summer skies. Composed widely at seaside level, the exuberant coastal scene radiates breezy holiday cheer and sunlit sparkling energy.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "colorful striped beach parasol casting cool shade across sunlit sand",
+        "bbox": [
+          0.02,
+          0.08,
+          0.36,
+          0.86
+        ]
+      },
+      {
+        "caption": "melting double-scoop waffle ice cream cone held delicately in both hands",
+        "bbox": [
+          0.42,
+          0.48,
+          0.6,
+          0.6
+        ]
+      },
+      {
+        "caption": "sparkling turquoise ocean surf rolling along the bright sandy shore",
+        "bbox": [
+          0.28,
+          0.56,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

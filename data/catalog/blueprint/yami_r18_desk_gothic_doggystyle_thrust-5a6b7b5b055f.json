@@ -1,53 +1,62 @@
 {
   "kind": "blueprint",
   "id": "yami_r18_desk_gothic_doggystyle_thrust",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1230,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "侧卧微蜷双手抱胸，金色发丝化作触手轻缠床柱，战裙半解露肩，红眸湿润咬唇轻颤",
+    "action": "侧身蜷坐在窗前软垫上，双手轻轻环抱膝头，微仰下巴将视线静静投向窗外高悬的银月，发梢随夜风轻拂。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "side view, intimate medium shot, focus on blushing face and transformed hair tresses",
+    "camera": "斜侧俯拍的电影感构图，以雕花窗框与飘动薄帘作为前景遮挡",
     "category": "深层欢愉",
     "characterId": "golden_darkness",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜微风吹拂的卧室窗前，月光如银倾泻。小暗身上的黑色抹胸哥特战裙半解滑落，露出娇小玲珑的白皙双肩与娇嫩酥胸。体内的纳米体细胞因过载的极致快感而微微失控，及踝的璀璨金发在无意识中化为柔软而修长的发丝触手，轻轻缠绕在床柱与两人的手腕脚踝上。她侧卧微蜷在丝绒软垫上，双手抱胸抵抗着阵阵酥麻颤栗，红宝石般的双眸泛起一层迷离水雾，咬紧下唇发出幼猫般断续的娇喘——「哈啊……身体的变形能力……不受控制了……明明最讨厌色情的事情了……身体却……！」",
+    "description": "清冷月光洒满静谧的哥特式卧室，她蜷坐在窗前厚软垫上微低着头，指尖轻抵木质床柱，周遭暗影与月色交织出克制而神秘的氛围。",
     "id": "yami_r18_desk_gothic_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
-    "lighting": "皎洁银白月光与室内微弱暖地灯交融，在白皙肌肤与金色发丝触手上勾勒冷艳轮廓光",
-    "location": "月光洒入的静谧卧室窗前软垫",
-    "mood": "极乐沉沦",
+    "lighting": "银白冷月光从落地窗倾泻而下，与室内角落微弱的琥珀壁灯形成鲜明冷暖对比",
+    "location": "月光洒入的静谧哥特风卧室窗前软垫",
+    "mood": "静谧清冷、神秘温柔、月夜独处的微澜",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gothic_dress",
-    "promptProse": "Yami curls on her side with both arms folded across her chest as her golden hair transforms into soft tendrils around the bedposts. Her loosened strapless dress catches silver moonlight and the faint warmth of a floor lamp.",
+    "promptProse": "She curls sideways atop a thick floor cushion beside a tall arched bedroom window, arms folded lightly near her knees as she looks out past the glass toward the silver moon. Core foreground and midground props include a carved dark wood bedpost, a low antique side table supporting a brass candlestick, and a heavy velvet bolster pillow. Everyday clutter rests nearby with a closed leather-bound book, a small porcelain saucer holding a pocket watch, and a pair of scattered bookmarks. On the left, tall mullioned panes open to misty night rooftops; on the right, dark paneled walls frame a tall full-length mirror receding into shadowed room depth. Cool silvery moonlight slashes across deep charcoal shadows and a warm flickering candle glow as sheer window drapes billow faintly, captured in a candid angled side view.",
     "promptTokens": [
-      "crimson lining",
-      "silver chain clasps",
-      "adult",
-      "1girl",
-      "solo",
-      "black leather strapless dress",
-      "loosened dress",
-      "on side",
-      "curled up",
-      "crossed arms",
-      "prehensile hair",
-      "bed",
-      "window",
-      "moonlight",
-      "hair around bedposts",
-      "teary eyes",
-      "parted lips",
-      "floor lamp",
-      "medium shot"
+      "curled on floor cushion",
+      "leaning near bedpost",
+      "looking out window",
+      "off-camera gaze",
+      "gothic bedroom",
+      "tall arched window",
+      "silver moonlight",
+      "carved dark wood",
+      "antique side table",
+      "brass candlestick",
+      "warm candle flame",
+      "velvet bolster pillow",
+      "leather-bound book",
+      "pocket watch",
+      "porcelain saucer",
+      "scattered bookmarks",
+      "mullioned window panes",
+      "misty night rooftops",
+      "paneled walls",
+      "floor mirror",
+      "cool blue highlights",
+      "deep charcoal shadows",
+      "billowing window drapes",
+      "candid angled shot",
+      "cinematic composition",
+      "shallow depth of field",
+      "serene mysterious mood",
+      "moonlit quiet atmosphere"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "side_view",
@@ -62,7 +71,42 @@
       "small_breasts"
     ],
     "timeOfDay": "深夜",
-    "title": "金色暗影 · 月下体细胞变形失控的意乱情迷",
-    "animaCaption": "Both arms fold across her chest while transformed hair tendrils curl around the bedposts."
+    "title": "金色暗影 · 月下窗畔的静谧蜷坐",
+    "animaCaption": "She curls sideways on a thick floor cushion beside a tall arched window, resting her arms near her knees while gazing out toward the night moon. A carved dark bedpost, an antique side table with a brass candlestick, and a velvet bolster pillow anchor the foreground. A leather-bound book, a porcelain saucer with a pocket watch, and scattered bookmarks rest beside her. Tall mullioned windows reveal misty rooftops on the left, while dark wood paneling and a mirror fade into the right background. Silver moonlight contrasts faint amber candlelight as drapes drift softly in a candid angled frame.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched mullioned window with billowing sheer drapes",
+        "bbox": [
+          0.08,
+          0.03,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "antique side table holding a glowing brass candlestick and book",
+        "bbox": [
+          0.54,
+          0.68,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "carved dark wood bedpost rising near the right edge",
+        "bbox": [
+          0.12,
+          0.76,
+          0.56,
+          0.88
+        ]
+      }
+    ]
   }
 }

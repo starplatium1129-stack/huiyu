@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_picnic_basket",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3058,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ceobe_arknights_picnic_basket",
     "characterId": "ceobe_arknights",
@@ -12,11 +12,11 @@
     "title": "刻俄柏 · 野餐篮",
     "category": "泰拉日常",
     "description": "篮子里的三明治被她分成几份，最大的一块留到最后，大家都拿到以后她才开始吃。",
-    "location": "草地",
-    "action": "从篮子里拿出三明治",
+    "location": "白日绿草茵茵的开阔草地野餐垫上",
+    "action": "跪坐在铺开的格子野餐垫上，双手打开藤编野餐篮，欢喜地取出包好的三明治",
     "timeOfDay": "白日",
     "lighting": "树荫散射光",
-    "camera": "中景，野餐垫和篮子同框",
+    "camera": "wide sunny meadow perspective framed across the checkered blanket, wicker basket, and sweeping park trees",
     "mood": "期待",
     "sceneTags": [
       "sitting",
@@ -27,31 +27,81 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Sitting on a red-and-white checkered picnic blanket spread under the cool shade of an ancient oak tree, Ceobe happily holds up a thick, layered deli sandwich with fresh lettuce and cheese. An open wicker picnic hamper sits beside glass bottles of cold lemonade and fruit bowls, with bright sunbeams filtering through the leafy tree canopy.",
-    "animaCaption": "Sitting on a checkered blanket in the cool shade of an oak tree, she happily holds up a thick layered sandwich beside an open wicker hamper and lemonade bottles. Bright sunbeams filter through the leafy canopy above.",
+    "promptProse": "Kneeling eagerly on a red-and-white checkered blanket spread across a lush sunlit meadow, she leans forward lifting a neat wax-paper-wrapped sandwich from an open wicker picnic basket. Freshly cut fruit containers, a thermos flask, and clean paper napkins sit happily arranged beside her knee while golden grass blades sway softly in the gentle afternoon breeze. Her cheerful, delighted expression glows brightly under clear cerulean skies dappled with soft drifting cumulus clouds. Broad leafy oak trees scatter airy dappled shadows across the rolling park hill receding gently into the sunlit distance. Crisp outdoor freshness and appetizing lunchtime warmth capture an effortless, joyous daytime picnic.",
+    "animaCaption": "Kneeling excitedly upon a checkered picnic blanket spread across bright sunlit grass, she reaches into an open wicker basket lifting out a freshly wrapped sandwich. Nearby sit tidy fruit containers, a pastel thermos, and folded napkins resting flat against the soft meadow mat. Her bright, joyful gaze studies the lunch treat happily as gentle wind rustles blades of green grass and leafy oak branches overhead. Fluffy white clouds drift lazily across a clear blue sky above the sunlit park hill. Vibrant natural daylight and cheerful textures create an uplifting, carefree outdoor lunch.",
     "promptTokens": [
-      "meadow",
-      "picnic blanket",
-      "sitting",
-      "holding sandwich",
-      "sandwich",
+      "1girl",
+      "kneeling",
+      "leaning forward",
       "picnic basket",
-      "lemonade",
-      "happy",
-      "smile",
-      "tree shade",
-      "dappled sunlight",
-      "sunbeam",
-      "three-quarter view",
-      "medium shot"
+      "wicker basket",
+      "wrapped sandwich",
+      "happy expression",
+      "looking down",
+      "checkered blanket",
+      "fruit container",
+      "thermos flask",
+      "paper napkins",
+      "green meadow",
+      "swaying grass",
+      "oak trees",
+      "dappled shade",
+      "cumulus clouds",
+      "cerulean sky",
+      "bright daytime",
+      "park hill",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "carefree mood",
+      "appetizing lunch",
+      "vibrant palette",
+      "natural sunlight",
+      "fresh breeze",
+      "joyful picnic"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "wicker basket",
+        "bbox": [
+          0.48,
+          0.36,
+          0.82,
+          0.64
+        ]
+      },
+      {
+        "caption": "sandwich",
+        "bbox": [
+          0.38,
+          0.42,
+          0.52,
+          0.56
+        ]
+      },
+      {
+        "caption": "checkered blanket",
+        "bbox": [
+          0.6,
+          0.08,
+          0.96,
+          0.94
+        ]
+      }
+    ]
   }
 }

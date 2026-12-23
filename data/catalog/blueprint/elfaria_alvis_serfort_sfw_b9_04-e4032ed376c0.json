@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_sfw_b9_04",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1688,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_sfw_b9_04",
     "title": "艾尔菲利亚 · 冰晶高塔的蓝色花嫁",
@@ -12,11 +12,11 @@
     "characterId": "elfaria_alvis_serfort",
     "outfitId": "sfw_bridal",
     "description": "艾尔菲利亚穿着雪白长袍婚纱站在冰晶拱门下，极长蓝发铺在地面，手里捧着由冰玫瑰组成的花束；她向镜头伸出一朵不会融化的花，严肃表情只在那一刻软成温柔笑意。",
-    "location": "Magia Vander crystal ceremony hall",
-    "action": "冰晶礼堂捧不融冰玫瑰，向镜头递出一朵，威严表情化成温柔笑",
+    "location": "高耸晶莹的蓝色冰晶仪式大殿",
+    "action": "安静跪坐于冰晶大殿剔透阶梯前的霜纹软垫上，双手轻捧一束永不融化的冰蓝玫瑰，威严神态化为温柔纯净浅笑",
     "timeOfDay": "黄昏",
     "lighting": "blue-violet sunset refracted through ice",
-    "camera": "cowboy shot, eye level",
+    "camera": "vertical crystalline palace architectural angle rising toward soaring icy twilight vaults",
     "mood": "冰姬只对旧约柔软的花嫁",
     "sceneTags": [
       "wedding_dress",
@@ -29,24 +29,38 @@
       "soft_smile",
       "twilight"
     ],
-    "promptProse": "Beneath the ice arch, she holds the bouquet in one arm and offers a single preserved rose to the viewer with her free hand. Blue-violet sunset refracts along the flower's frozen edges.",
+    "promptProse": "She kneels serenely upon a pale icy-patterned cushion positioned on luminous crystalline steps inside a soaring sapphire ice tower ceremony hall at dusk. Both hands lift an exquisite sculpted bouquet of translucent sapphire roses glowing softly with delicate inner ice light and crisp crystalline facets. Her regal composure melts gracefully into a tender, gentle smile as her luminous eyes admire one delicate frosted petal resting cleanly in clear twilight radiance. Colossal faceted ice pillars, soaring pointed crystal arches, and shimmering snowflake chandeliers rise dramatically overhead into cool cerulean evening haze. Tall vertical framing honors monumental translucent grandeur while holding pure fragile warmth delicately at the center.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bouquet",
-      "rose",
-      "ice",
-      "arch",
-      "sunset",
-      "cowboy shot",
-      "holding bouquet",
-      "offering flower",
-      "soft smile",
-      "blue light",
-      "purple light"
+      "crystalline ice tower",
+      "ceremony hall",
+      "vertical architecture",
+      "kneeling gracefully",
+      "blue ice rose bouquet",
+      "translucent crystal roses",
+      "faceted ice pillars",
+      "pointed crystal arches",
+      "violet twilight sky",
+      "inner ice light glow",
+      "tender gentle smile",
+      "sideways admiring gaze",
+      "floating icy motes",
+      "snowflake chandelier",
+      "reflective ice floor",
+      "sapphire blue palette",
+      "soaring vaulted ceiling",
+      "wintry majesty",
+      "crystalline sparkle",
+      "regal composure",
+      "fragile warmth",
+      "cool cerulean haze",
+      "monumental scale",
+      "ethereal dusk light",
+      "delicate faceted reflections",
+      "serene sanctuary",
+      "fantasy palace"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +70,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "She holds the bouquet in one arm and offers a single ice-preserved rose with her free hand."
+    "animaCaption": "Deep inside a towering crystalline ice ceremony hall during violet twilight, she kneels gracefully on pale steps glowing softly with inner ice light. Presenting a delicate bouquet of luminous translucent blue ice roses with both hands, she wears a calm gentle smile replacing proud sovereign austerity. Faceted sapphire crystal columns, soaring ribbed ice arches, and floating silver ice motes shimmer smoothly high above her across the vaulted hall. Reflective glossy ice floors mirror bright blue dusk windows and soft luminous sparkles downward. The vertical architectural angle captures breathtaking wintry majesty and refined crystalline elegance.",
+    "mossCharacterBox": [
+      0.48,
+      0.29,
+      0.87,
+      0.71
+    ],
+    "mossObjects": [
+      {
+        "caption": "luminous sculpted bouquet of translucent blue ice roses",
+        "bbox": [
+          0.58,
+          0.39,
+          0.73,
+          0.61
+        ]
+      },
+      {
+        "caption": "soaring faceted sapphire crystal pillars and arches",
+        "bbox": [
+          0.02,
+          0.06,
+          0.48,
+          0.94
+        ]
+      },
+      {
+        "caption": "reflective icy ceremony steps glowing faintly blue",
+        "bbox": [
+          0.76,
+          0.04,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

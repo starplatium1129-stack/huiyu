@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3527,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "shinjou_akane_lingerie_whisper",
     "characterId": "shinjou_akane",
     "title": "新条茜 · 怪兽手办堆里的寂寞神明",
     "category": "私密内衣",
-    "action": "盘腿坐在散满美工刀与削刮胶屑的地毯上，单手拿着怪兽雕刻原型，赤足轻晃，侧头冷漠又空虚地看着你，嘴角挑起一丝戏谑笑意。",
-    "location": "凌乱昏暗的粉灰调少女卧室，满墙货架摆满了亲手雕刻的邪恶怪兽软胶手办",
+    "action": "盘腿坐在散满模型工具与胶屑的地毯上，单手托着怪兽原型，偏头冷漠又空虚地望向窗外微光",
+    "location": "昏暗凌乱的粉灰调卧室，满墙货架摆满怪兽软胶手办",
     "timeOfDay": "午夜造物时刻",
     "lighting": "电脑显示器惨白的光芒正面打在脸上，背景房间沉浸在暗淡阴郁的冷灰阴影中",
-    "camera": "medium close-up, low angle, 低角度平视中近景，怪兽头雕的前景虚化凸显赤足与少女不带温度的笑脸",
+    "camera": "wide cluttered bedroom shot framing towering shelves of sculpted monster figurines, scattered hobby tools, and pale window light",
     "mood": "病态、寂寞、渴望被爱又企图毁灭世界的创世神明魅力，极具中毒性",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "凌乱昏暗的粉灰调少女卧室，满墙货架摆满了亲手雕刻的邪恶怪兽软胶手办。盘腿坐在散满美工刀与削刮胶屑的地毯上，单手拿着怪兽雕刻原型，赤足轻晃，侧头冷漠又空虚地看着你，嘴角挑起一丝戏谑笑意。 她微微抬眸轻语——“哼……这个世界的怪兽可都是我亲手捏出来的哦。那么……像你这样不听话的人类，该用什么方式吃掉呢？”",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,27 +37,75 @@
       "low_angle"
     ],
     "promptTokens": [
-      "medium close-up",
-      "low angle",
-      "indoors",
-      "bedroom",
-      "night",
-      "cool lighting",
-      "sitting",
-      "smile",
       "1girl",
       "solo",
-      "bare feet",
-      "pale skin",
-      "relaxed casual fit",
-      "monitor glow",
-      "dim lighting",
-      "shadow"
+      "cluttered bedroom",
+      "floor rug",
+      "cross-legged",
+      "holding kaiju figurine",
+      "vinyl monster",
+      "sculpted shelves",
+      "hobby tools",
+      "paint bottles",
+      "vinyl shavings",
+      "detached smirk",
+      "looking sideways",
+      "dusty blinds",
+      "muted daylight",
+      "rose-gray wallpaper",
+      "jagged silhouettes",
+      "cardboard boxes",
+      "crowded sanctuary",
+      "floor level",
+      "wide shot",
+      "moody shadows",
+      "obsessive artistry",
+      "lonely atmosphere",
+      "cool highlights",
+      "intricate clutter",
+      "psychological calm",
+      "soft depth",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Akane Shinjou sits cross-legged on messy carpet holding hand-sculpted kaiju figure, wearing a smoky pink ribbed knit off-shoulder camisole slip. Bare feet, short lilac-pink hair, glowing pink eyes with empty cold smile amidst shelves packed with custom monster figurines, moody computer monitor glow.",
-    "animaCaption": "Akane Shinjou sits cross-legged on messy carpet holding hand-sculpted kaiju figure, wearing a smoky pink ribbed knit off-shoulder camisole slip.",
+    "promptProse": "She sits cross-legged upon a pale dusty carpet cluttered with hobby knives, curled vinyl shavings, and open paint jars inside her dim bedroom. One palm holds an intricate unpainted kaiju figure prototype tilted gently toward her gaze while her other arm braces loosely near her knee. A faint detached smirk lingers on her tired profile as she glances sideways toward pale slate daylight leaking past half-closed blinds. Towering shelves packed tightly with rows of sculpted soft-vinyl monsters rise behind her, casting eerie jagged silhouettes across dusty pastel wallpaper. The expansive wide angle turns her crowded creative sanctuary into an atmospheric portrait of brilliant isolation and hollow midnight calm.",
+    "animaCaption": "She sits cross-legged on a messy rug scattered with precision craft blades, paint bottles, and sculpted scraps inside a dimly lit room. Holding a small detailed monster prototype delicately in one hand, she tilts her head sideways with an aloof, quietly weary smile. Crowded wall shelving packed shoulder-to-shoulder with grotesque vinyl monster figures looms dramatically in soft moody shadow behind her. Cool muted daylight slides thinly through dusty blinds, slicing pale highlights over cluttered boxes and faded rose-gray walls. Framed widely from floor level, the psychological slice-of-life scene evokes obsessive artistry, cluttered solitude, and eerie quiet beauty.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering wall shelves crowded with rows of sculpted soft-vinyl monster figurines",
+        "bbox": [
+          0.02,
+          0.02,
+          0.58,
+          0.96
+        ]
+      },
+      {
+        "caption": "detailed unpainted kaiju figure prototype balanced delicately in her hand",
+        "bbox": [
+          0.42,
+          0.48,
+          0.6,
+          0.62
+        ]
+      },
+      {
+        "caption": "scattered hobby tools, paint jars, and curled shavings across the dusty rug",
+        "bbox": [
+          0.66,
+          0.08,
+          0.96,
+          0.88
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_sfw_b7_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1628,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kuonji_alice_sfw_b7_06",
     "title": "久远寺有珠 · 茶杯旁的第一声雨",
     "category": "日常生活",
     "characterId": "kuonji_alice",
     "outfitId": "sfw_refined_daily",
-    "description": "雨将落下的清晨，有珠穿烟灰羊毛长裙，把深梅色披肩拢好，坐在洋馆早餐桌前。她用茶匙接住将落下的茶滴，抬眼听第一阵雨点敲窗，动作依然安静而精确。",
-    "location": "洋馆早餐桌",
-    "action": "用茶匙接住壶嘴的茶滴，抬眼聆听初雨。",
+    "description": "幽雅古朴的洋馆晨间餐桌旁，她静坐雕花高背椅上微抬茶匙接住壶嘴垂落的最后茶滴，偏头静听窗外敲落的初雨。",
+    "location": "铺设刺绣桌布与古董茶具的清晨洋馆餐厅",
+    "action": "端坐洋馆晨间餐桌旁，手持银质茶匙轻接瓷壶嘴余滴，偏头安静聆听窗外初雨轻响",
     "timeOfDay": "morning",
-    "lighting": "cool window light with warm lamp fill",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "阴雨清晨清冷天光透过彩绘玻璃窗，与桌面银器微光交融",
+    "camera": "斜侧角近景抓拍，前景水珠窗面与白瓷茶碟营造诗意",
+    "mood": "冷冽优雅、幽微静谧",
     "sceneTags": [
       "breakfast_table",
       "sitting",
@@ -30,21 +30,41 @@
       "morning",
       "medium_shot"
     ],
-    "promptProse": "Alice holds a spoon beneath the teapot spout to catch the last drop, looking toward the window at the first rain. Cool window light meets the warm table lamp on the spoon and her hands.",
+    "promptProse": "Sitting poised on a carved high-backed wooden chair beside the morning breakfast table, she balances a delicate silver spoon beneath a porcelain teapot spout while turning her ear softly toward the rain-tapped window. A tiny amber tea drop glistens cleanly above a fine bone-china cup resting on a matching floral saucer beside a small brass sugar dish. Subtle table details include a crystal jam jar, a neat stack of folded linen napkins, and an unopened letter sealed with dark wax. To the left, tall leaded-glass windows reveal misty rain streaks over dark ivy outside, while deep mahogany wainscoting and a towering antique clock fade gently into the right background. Cool overcast rain light balances faint ivory porcelain highlights as fresh raindrops slide downward in a candid angled shot.",
     "promptTokens": [
-      "teaspoon",
-      "teapot",
-      "breakfast",
-      "rainy window",
-      "sitting",
-      "looking toward window",
-      "listening",
-      "window light",
-      "table lamp",
-      "medium shot"
+      "antique mansion dining room",
+      "sitting on carved chair",
+      "off-camera gaze",
+      "listening to rain",
+      "silver teaspoon",
+      "porcelain teapot spout",
+      "bone-china teacup",
+      "floral saucer",
+      "brass sugar dish",
+      "crystal jam jar",
+      "folded linen napkins",
+      "wax-sealed letter",
+      "leaded-glass windows",
+      "rain streaks on glass",
+      "dark outdoor ivy",
+      "mahogany wainscoting",
+      "antique grandfather clock",
+      "cool overcast rain light",
+      "subtle silver reflections",
+      "quiet porcelain highlights",
+      "refined poetic mood",
+      "calm melancholic elegance",
+      "candid angled framing",
+      "shallow depth of field",
+      "classic European interior",
+      "rich antique textures",
+      "misty rainy morning",
+      "atmospheric stillness",
+      "soft diffused light",
+      "morning"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her spoon catches the last drop beneath the teapot spout as she looks toward the rainy window."
+    "animaCaption": "She sits upright in a carved wooden chair at the mansion breakfast table, holding a silver spoon under the teapot spout while listening sideways to the first rain. A glistening drop hangs above a fine bone-china cup beside a small brass sugar dish. A crystal jam jar, folded napkins, and a wax-sealed letter add quiet morning clutter. Tall leaded-glass windows show rain over dark ivy on the left while mahogany paneling and an antique clock recede into shadows on the right. Cool overcast light illuminates subtle porcelain reflections as droplets trace down glass in a candid angled frame.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "porcelain teapot, bone-china cup, and brass sugar dish on embroidered tablecloth",
+        "bbox": [
+          0.54,
+          0.44,
+          0.84,
+          0.78
+        ]
+      },
+      {
+        "caption": "tall leaded-glass window streaked with raindrops overlooking dark outdoor ivy",
+        "bbox": [
+          0.06,
+          0.03,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "antique grandfather clock resting against dark mahogany dining room wall",
+        "bbox": [
+          0.08,
+          0.72,
+          0.66,
+          0.94
+        ]
+      }
+    ]
   }
 }

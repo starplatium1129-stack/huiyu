@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_r18_glasses_lounge",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 207,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
     "sampleRating": "R15",
     "id": "mash_kyrielight_r18_glasses_lounge",
-    "title": "玛修 · 阳光活动室沙发抱枕依偎",
+    "title": "玛修 · 阳光休息室的午后依偎",
     "category": "成人",
     "characterId": "mash_kyrielight",
-    "description": "迦勒底活动室明媚阳光洒落的布艺沙发上，玛修抱枕依偎前倾，粉色短发垂落，丰满饱满的双峰在俯身姿态下挤压出跌宕起伏的优美弧度，紫眸中满溢着毫无保留的爱意。",
-    "location": "迦勒底阳光休息室",
-    "action": "阳光活动室沙发上抱枕俯身前倾注视",
+    "description": "洒满暖阳的玻璃休息室里，她怀抱着松软大靠枕陷进宽大沙发里，隔着细框眼镜温柔地望着窗边盛开的绿植与光斑。",
+    "location": "迦勒底阳光玻璃休息室沙发",
+    "action": "屈腿坐在铺满阳光的米色布艺沙发里，双臂轻轻环抱一只松软靠枕微向前倾，透过轻盈眼镜微笑望着窗外浮动的云影。",
     "timeOfDay": "下午",
-    "lighting": "宽大落地窗倾泻的温暖午后阳光与室内通透漫射光",
-    "camera": "medium shot",
-    "mood": "极致温存",
+    "lighting": "明媚柔和的午后阳光穿透大幅落地玻璃，在沙发纹理与矮茶几上洒下通透温暖的光斑。",
+    "camera": "微斜侧平视构图，借前景绿植叶片轻度虚化烘托安心温暖的居家感。",
+    "mood": "安心温柔、阳光午后、松弛治愈、信赖柔和",
     "sceneTags": [
       "lounge",
       "sofa",
@@ -31,23 +31,38 @@
       "blush",
       "daylight"
     ],
-    "promptProse": "Adult Mash leans over the sofa cushion, forearms braced on top as it presses against her bare chest. Warm afternoon sun enters through the broad floor-length windows, with diffuse daylight filling the lounge.",
+    "promptProse": "She sinks into a wide sunlit cream fabric sofa in a sunlit glass lounge, hugging a plump knitted throw pilagainst her torso while leaning forward, her warm gentle gaze behind glasses drifting toward fluttering potted leaves athe window sill. On the birch coffee table sit a carafe of citrus-infused water, two ceramic mugs, and a thick hardcover field archive open with a bookmark. Clutter gathers nearby, including a folded knitted blanket draped over the sofa arm, a stray pen resting on a notepad, and a tray holding wrapped butter biscuits. On the left floor-to-ceiling panes frame pale sky clouds above terraced planters, while on the right neat wooden bookshelves hold stacked journals and small botanical pots, and clean paneled corridors gbehind her. Golden afternoon sunbeams cast warm dappled shadows across cool interior neutrals as small dust motes float steadily, from a candid angled view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult Mash",
-      "open cardigan",
-      "bare breasts",
-      "glasses",
-      "kneeling",
-      "leaning forward",
-      "cushion",
-      "sofa",
-      "adult",
-      "forearms on cushion",
-      "window light"
+      "sunlit glass lounge",
+      "sitting on cream sofa",
+      "hugging plump pillow",
+      "leaning slightly forward",
+      "slender wire glasses",
+      "off-camera gaze",
+      "looking at window plants",
+      "birch coffee table",
+      "citrus water carafe",
+      "ceramic tea mugs",
+      "open hardcover book",
+      "ribbon bookmark",
+      "draped knitted blanket",
+      "notepad and pen",
+      "wrapped butter biscuits",
+      "floor-to-ceiling windows",
+      "terraced plant boxes",
+      "wooden bookshelves",
+      "botanical pots",
+      "bright paneled corridor",
+      "golden afternoon sunbeams",
+      "dappled leaf shadows",
+      "cool neutral shadows",
+      "floating dust motes",
+      "gentle comforting mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic daylight"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "lounge_cardigan",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -56,6 +71,41 @@
     "coverageTags": [
       "intimate"
     ],
-    "animaCaption": "Both forearms brace on the cushion beneath the broad lounge windows."
+    "animaCaption": "She sinks into a wide cream sofa in a sunlit glass lounge, hugging a plump pillow while leaning slightly forward and gazing softly behind slender glasses toward window plants. The birch coffee table holds infused water, two ceramic mugs, and an open hardcover book. Clutter includes a draped blanket, a pen on a notepad, and wrapped biscuits. Tall sunlit windows stand left, wooden bookshelves sit right, and a bright paneled corridor stretches behind her. Golden sunbeams cast dappled shadows across cool neutral tones in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "birch table with water carafe and open book",
+        "bbox": [
+          0.58,
+          0.2,
+          0.92,
+          0.72
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling windows with potted greenery",
+        "bbox": [
+          0.06,
+          0.02,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden bookshelves holding stacked journals",
+        "bbox": [
+          0.1,
+          0.72,
+          0.68,
+          0.97
+        ]
+      }
+    ]
   }
 }

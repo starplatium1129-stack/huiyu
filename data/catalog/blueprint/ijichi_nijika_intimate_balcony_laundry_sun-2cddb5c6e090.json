@@ -1,47 +1,92 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_intimate_balcony_laundry_sun",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2027,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "characterId": "ijichi_nijika",
     "outfitId": "record_store",
     "id": "ijichi_nijika_intimate_balcony_laundry_sun",
     "title": "伊地知虹夏 · 晨光阳台的被单捉迷藏",
     "category": "私密温存",
-    "description": "晴空万里的清晨阳台上，微风扬起刚刚洗净的白床单。虹夏躲在纯白的棉布被单后，双手探出拉开一道缝隙，露出明媚耀眼的笑颜。阳光穿透薄薄的被单为她整个人镀上一圈金色绒边，宛如真正降临凡间的大天使。",
-    "recommendedSize": "832x1216",
-    "location": "sun-drenched apartment balcony",
-    "action": "阳光穿透薄薄的被单为她整个人镀上一圈金色绒边，宛如真正降临凡间的大天使",
+    "description": "明朗的清晨阳光穿透晾晒的白色床单，她安静坐在阳台矮凳上，仰面微笑着感受暖金晨光与清新微风。",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒满的清晨公寓露天阳台",
+    "action": "安静坐在铺满阳光的公寓阳台矮凳上，一手轻触身旁随风轻晃的洁白棉布被单，侧头享受温暖透亮的晨光。",
     "timeOfDay": "morning",
-    "lighting": "dazzling fresh morning sunbeams",
-    "camera": "medium_shot",
-    "mood": "神圣与明媚",
-    "promptProse": "Peeking playfully from behind freshly washed white bedsheets hanging in the morning sun on the balcony, Ijichi Nijika beams like a true angel. Golden sunbeams backlight her blonde hair and signature dorito ahoge as she giggles warmly.",
+    "lighting": "通透金色的清晨阳光穿透半透明白色棉单，在她的轮廓周围镀上一圈明亮而温柔的逆光金边。",
+    "camera": "低机位斜侧逆光抓拍，飞扬白单与光斑营造极具生命力的透明感。",
+    "mood": "明朗、纯粹、温暖、清晨微风",
+    "promptProse": "She sits cheerfully on a low plastic balcony stool beside crisp white sheets hanging in the breeze, lightly brushing the glowing sunlit fabric with one hand while turning her bright face sideways toward the morning sun. A woven laundry basket, wooden clothespins clipped along a silver rail, and a small terracotta herb pot fill the foreground ledge. Lively home details include sunlit water beads drying near the drain, gentle ripples across the translucent cotton, and faint tiled shadows dancing along the balcony floor. To the left wide billowing white sheets glow like soft sails, to the right clear railings look out over bright neighborhood rooftops, and pale blue morning clouds drift peacefully in the background. Radiant golden backlight rims the airy fabric while brisk morning breeze sends the corners fluttering softly, captured from a candid low balcony angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "side ponytail",
-      "ahoge",
-      "casual",
-      "t-shirt",
-      "balcony",
-      "laundry",
-      "bedsheet",
-      "peeking",
-      "morning sun",
-      "sunbeam",
-      "radiant smile",
-      "angelic",
-      "summer sky",
-      "medium shot"
+      "sitting on balcony stool",
+      "touching hanging sheet",
+      "off-camera gaze",
+      "smiling at sun",
+      "sunny apartment balcony",
+      "hanging white sheets",
+      "billowing cotton fabric",
+      "wooden clothespins",
+      "woven laundry basket",
+      "terracotta herb pot",
+      "balcony tiled floor",
+      "clear metal railing",
+      "neighborhood rooftops",
+      "pale blue clouds",
+      "bright morning sky",
+      "radiant golden backlight",
+      "translucent glowing cloth",
+      "brisk morning breeze",
+      "fluttering sheet corners",
+      "airy bright colors",
+      "cheerful pure mood",
+      "domestic warmth",
+      "candid low angle",
+      "shallow depth of field",
+      "fresh sunlit morning",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nijika peeking playfully behind fresh white bedsheets on a sunny balcony.",
+    "animaCaption": "She sits cheerfully on a low balcony stool beside crisp white hanging sheets, brushing the glowing fabric while smiling toward the morning sun. A woven laundry basket, wooden clothespins, and a terracotta herb pot sit in the foreground. Drying water beads, translucent ripples, and soft tile shadows add everyday warmth. Billowing white sheets glow left, clear metal railings show rooftops right, and blue clouds drift behind. Radiant golden backlight rims fluttering cotton in a candid low angle.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.36,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "billowing white cotton sheets glowing in golden morning backlight left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "woven laundry basket and terracotta herb pot on tiled floor",
+        "bbox": [
+          0.62,
+          0.62,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "sunlit neighborhood rooftops and blue sky beyond railing right",
+        "bbox": [
+          0.1,
+          0.7,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

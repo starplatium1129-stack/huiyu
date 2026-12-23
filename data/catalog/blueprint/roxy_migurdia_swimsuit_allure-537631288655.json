@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3171,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "roxy_migurdia_swimsuit_allure",
     "characterId": "roxy_migurdia",
-    "title": "洛琪希 · 礁石顶端手握木质魔杖凝聚微型水浪的认真示范",
+    "title": "洛琪希 · 珊瑚海湾礁石上的水环魔法",
     "category": "夏日海滩",
-    "action": "端坐在露出水面的平坦礁石上，单手平举短木魔杖，杖尖泛起一圈圈晶莹的旋转水环，认真向身前讲解魔法回路",
-    "location": "米格路德故土近海清澈幽静的碎石珊瑚海湾",
+    "action": "安静稳坐在清澈海湾露出的平坦礁石顶端，单手平举短木魔杖引导旋转微型水环，专注凝视水流轨迹",
+    "location": "晴空下幽静清澈的碎石珊瑚海湾礁石",
     "timeOfDay": "晴空下午",
-    "lighting": "下午三点纯净无瑕的蔚蓝海光，魔杖顶端凝聚的纯净水球折射出奇幻瑰丽的彩虹光晕，点亮认真微红的俏脸",
-    "camera": "medium shot, eye level, magical fantasy atmosphere, earnest mentor perspective",
-    "mood": "为人师表的认真、微带羞涩的严谨与值得信赖的师长温存",
+    "lighting": "明澈晴空日光直射浅海碎石，水环折射出清亮虹彩与细碎水波反光",
+    "camera": "微低贴近海面的斜角构图，收入湛蓝天空与透明浅滩",
+    "mood": "认真沉静、清澈梦幻",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "即使是海边休假，水圣级魔术师的专业素养也绝不松懈。洛琪希小巧的身姿裹在深蓝色的条纹泳装里，修长双腿并拢悬在海水上空，双马尾随海风微扬。她严肃地握着魔杖在指尖聚拢起一团翻滚的水精灵，推了推并不存在的讲台架势，轻声板起脸——「听好了鲁迪，即使在海边玩水，水魔术的重力平衡与形变控制也是绝佳的修行。看清楚这道涡流……欸？你眼睛到底在看哪里啊？认真看魔杖尖端啦！」",
+    "description": "晴空午后的幽静珊瑚海湾里，她端坐在平坦浅礁石上单手平举木质魔杖，杖尖泛起一圈晶莹剔透的旋转水环。",
     "outfitId": "migurd_sapphire_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,30 +39,76 @@
       "sunny_afternoon"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twin braids",
-      "mini hat clip",
-      "sapphire striped bikini",
-      "halterneck",
-      "barefoot",
-      "sitting on rock",
-      "holding staff",
-      "water magic",
-      "serious expression",
-      "slight blush",
-      "ocean",
-      "afternoon",
-      "sunlight",
-      "medium shot",
-      "eye level"
+      "sitting on reef boulder",
+      "holding wooden staff",
+      "off-camera gaze",
+      "focusing on water magic",
+      "coral cove",
+      "turquoise shallow water",
+      "spinning water ring",
+      "floating droplets",
+      "carved wooden staff",
+      "underwater pebbles",
+      "coral stone ledge",
+      "coastal scrub",
+      "sapphire horizon",
+      "cumulus clouds",
+      "gentle coastal hills",
+      "sparkling cyan refraction",
+      "bright afternoon sun",
+      "cool wet rock shadows",
+      "crystal clear tide",
+      "dispersing mist",
+      "focused serene mood",
+      "magical clarity",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "fantasy beach",
+      "ethereal water glow"
     ],
     "negativeTokens": [
       "long ears"
     ],
-    "promptProse": "Roxy Migurdia sits primly upon a coastal rock in her sapphire-blue striped bikini, conjuring swirling rings of water magic with her wand while giving an earnest, slightly flustered lecture.",
-    "animaCaption": "Sitting barefoot on a coastal rock in her sapphire-striped bikini, she raises her wooden staff to spin water rings with an earnest, blushing frown. Afternoon sunlight shimmers across the clear bay.",
+    "promptProse": "She sits composed atop a flat wave-smoothed reef boulder rising from a secluded turquoise coral cove, raising a carved short wooden staff smoothly with one hand while focusing off-camera on a miniature spinning ring of shimmering water hovering at its tip. The glowing levitating water spiral, crystal-clear shallow ripples, and a textured coral stone ledge anchor the foreground. Coastal details include tiny sunlit pebbles visible beneath the glass-like tide, delicate droplets suspended midair around the vortex, and faint white froth tracing distant rocks. To the left curves a quiet sunlit cove bordered by pale coastal scrub, to the right stretches the vast shimmering sapphire horizon, and behind her drift crisp cumulus clouds over gentle hills. Radiant afternoon sunlight refracts sparkling cyan light through the swirling water ring against cool wet stone shadows as delicate mist disperses softly, framed from a candid low diagonal angle.",
+    "animaCaption": "She sits composed on a flat reef boulder in a secluded turquoise cove, holding a carved wooden staff while focusing off-camera on a spinning miniature water ring at its tip. The glowing water spiral, clear ripples, and coral ledge anchor the foreground. Underwater pebbles, suspended droplets, and distant rock froth add crisp detail. A sunlit cove curves left, sapphire horizon stretches right, and cumulus clouds drift behind hills. Afternoon sun refracts sparkling cyan light through the swirling mist, framed from a low diagonal angle.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "spinning miniature water ring on wooden staff tip",
+        "bbox": [
+          0.22,
+          0.56,
+          0.54,
+          0.86
+        ]
+      },
+      {
+        "caption": "clear turquoise shallow water and submerged pebbles",
+        "bbox": [
+          0.64,
+          0.04,
+          0.94,
+          0.62
+        ]
+      },
+      {
+        "caption": "pale coastal hills and cumulus clouds right",
+        "bbox": [
+          0.06,
+          0.68,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

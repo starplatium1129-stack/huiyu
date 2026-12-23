@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "komari_chika_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3472,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T17:40:57.147763+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "komari_chika_lingerie_whisper",
     "characterId": "komari_chika",
-    "title": "小鞠知花 · 书堆深处的羞赧缩影",
+    "title": "小鞠知花 · 书堆深处的羞赧低语",
     "category": "私密内衣",
-    "action": "蜷缩在厚厚的榻榻米坐垫上，双手紧抓着睡裙下摆遮住膝盖，推了推鼻梁上的红框眼镜，脸红到耳根轻声喃喃，目光局促不敢直视。",
-    "location": "堆满精装书与手稿的书房一隅，黄铜台灯散发昏黄暖光",
+    "action": "蜷缩在厚实的榻榻米坐垫上微微抱膝，双手轻捏身前散开的厚稿纸边角，耳根泛红目光局促低垂避开四周光线。",
+    "location": "堆满精装书与手稿的昏黄书房一隅",
     "timeOfDay": "黄昏暮色时分",
     "lighting": "桌面小台灯的暖黄色聚光笼罩周身，房间其余角落沉浸在蓝调暮霭中",
-    "camera": "medium shot, high angle, 侧平视微俯中景，表现将自己缩成一团的小巧身形与局促攥紧的细白手指",
+    "camera": "cozy enclosed study view peeking between tall stacked hardcovers and glowing brass lamp",
     "mood": "内向文学少女的极度害羞，安静怯弱却让人怜惜",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "堆满精装书与手稿的书房一隅，黄铜台灯散发昏黄暖光。蜷缩在厚厚的榻榻米坐垫上，双手紧抓着睡裙下摆遮住膝盖，推了推鼻梁上的红框眼镜，脸红到耳根轻声喃喃，目光局促不敢直视。 她微微抬眸轻语——“那、那个……不要一直盯着我看啦……文艺部的前辈们，才不会穿这种衣服给人看呢……”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,27 +39,71 @@
       "high_angle"
     ],
     "promptTokens": [
-      "medium shot",
-      "high angle",
-      "study",
-      "books",
-      "desk",
-      "dusk",
-      "sunset",
-      "warm lighting",
-      "reclining",
-      "blush",
-      "tatami",
-      "cushion",
-      "glasses",
-      "desk lamp",
-      "mint blue cotton camisole set",
-      "indoors"
+      "home study",
+      "book stacks",
+      "floor cushion",
+      "curled pose",
+      "drawn-up knees",
+      "manuscript paper",
+      "blushing cheeks",
+      "lowered gaze",
+      "shy expression",
+      "brass lamp",
+      "golden light pool",
+      "tatami mat",
+      "wooden shelves",
+      "scattered notebooks",
+      "dust motes",
+      "walnut shadows",
+      "sepia tones",
+      "cozy clutter",
+      "enclosed view",
+      "intimate mood",
+      "shallow depth",
+      "warm dusk",
+      "paper texture",
+      "endearing shyness",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Chika Komari curls up on tatami cushion, wearing a mint blue cotton camisole set. Hugging knees tightly, pulling hemline over knees, red-framed eyeglasses amidst extremely blushing face, brown hair with twin tails, messy stacks of literature books around, warm desk lamp lighting, shy nervous expression.",
-    "animaCaption": "Chika Komari curls up on tatami cushion, wearing a mint blue cotton camisole set.",
+    "promptProse": "She curls bashfully atop a plush woven floor cushion tucked deep inside a cluttered home study lined with towering stacks of hardcover books. Both hands hold quietly onto the corner of a loose manuscript sheet resting across her drawn-up knees. Her head ducks slightly sideways with blushing cheeks and shy lowered eyes fixed nervously on the woven tatami edge. A single brass banker lamp spills a small intimate dome of golden light across scattered notebooks, stacked paperbacks, and amber dust motes. Deep walnut shadows and cozy paper textures evoke quiet, endearing shyness.",
+    "animaCaption": "She curls shyly onto a thick floor cushion nestled amid towering stacks of hardcover books in a dim home study. Both hands fidget gently against a loose manuscript page resting over her drawn-up knees. Her blushing gaze stays nervously lowered away from the camera toward the woven tatami floor. Warm amber light from a brass desk lamp pools across wooden bookshelves, scattered notebooks, and drifting dust. Rich sepia shadows and cozy clutter foster quiet endearing intimacy.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.32,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass lamp",
+        "bbox": [
+          0.24,
+          0.72,
+          0.56,
+          0.9
+        ]
+      },
+      {
+        "caption": "book stacks",
+        "bbox": [
+          0.22,
+          0.06,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "floor cushion",
+        "bbox": [
+          0.66,
+          0.28,
+          0.92,
+          0.7
+        ]
+      }
+    ]
   }
 }

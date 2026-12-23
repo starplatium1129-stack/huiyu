@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_nsfw_bath_silk_nightwear_wet",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1365,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "斜倚缸沿湿身半透真丝睡裙，水下手指自我抚慰，仰头失神轻喘泛潮红",
+    "action": "斜倚温热浴缸边缘仰靠瓷枕，一手轻搭缸沿另一手轻点水面泛起细微涟漪",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, steam haze, wet translucent silk, sensual solo framing",
+    "camera": "斜侧角平视抓拍，前景升腾蒸汽与水珠玻璃柔化画面层次",
     "category": "单人成人",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -17,31 +17,49 @@
       "solo",
       "special_nsfw"
     ],
-    "description": "卸下一切军衔的深夜，蕾娜穿着深蓝真丝吊带睡裙泡在温热的浴缸边缘。水汽把真丝浸得半透，紧贴着丰盈的曲线，深蓝布料下的粉色樱点若隐若现。她仰头靠在缸沿，银白长发垂进水中，一只手在水面之下缓缓地抚过最敏感的花瓣，潮红的脸颊与失神的轻喘在蒸汽里化开——只有此刻，她允许自己不再是少校。",
+    "description": "深夜微光的石材浴室内，她斜倚在温热瓷质浴缸边缘，轻抬指尖拂过水面涟漪，氤氲水汽在壁灯光晕中缓缓升腾。",
     "id": "lena_nsfw_bath_silk_nightwear_wet",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "浴室壁灯暖光穿透氤氲水汽，湿透真丝泛出诱惑水光",
-    "location": "军官浴室浴缸",
-    "mood": "湿身媚态、私密失神",
+    "lighting": "磨砂壁灯透出柔和暖金光芒，在水汽与瓷砖表面折射出朦胧水光",
+    "location": "雾气弥漫、点着暖光壁灯的安静夜间浴室",
+    "mood": "静谧放松、微醺幽谧",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "sensual_silk_nightwear",
-    "promptProse": "Adult Lena reclines against the tub rim in her soaked nightgown, touching herself beneath the water as her hair trails into the bath. Warm light from the bathroom wall lamp diffuses through the steam.",
+    "promptProse": "Reclining lightly back against the curved rim of the warm ceramic bathtub, she rests one forearm along the cool porcelain edge while watching delicate ripples radiate from her fingertips across the clear water. A small wooden bath tray spans the far corner, holding a frosted amber bottle of bath oil, a tiny round ceramic candle, and a neatly folded sponge. Condensed water droplets bead thickly down a polished wall mirror beside two glass jars of sea salts and a small brass soap dish. To the left, frosted high windows admit faint cool indigo night light through rolling steam, while pale tiled walls glow under warm wall sconces along the right background. Golden lamp haze blends with pale blue moonlight as rising vapor drifts smoothly in a candid angled frame.",
     "promptTokens": [
-      "lace trim",
-      "blue silk nightgown",
-      "wet clothes",
-      "see-through",
-      "masturbation",
-      "hand between legs",
-      "bathtub",
-      "steam",
-      "reclining",
-      "floating hair",
-      "warm lighting",
-      "medium shot"
+      "steamy quiet bathroom",
+      "photo background",
+      "reclining in bathtub",
+      "off-camera gaze",
+      "watching water ripples",
+      "ceramic bathtub rim",
+      "warm bathwater",
+      "wooden bath tray",
+      "amber bath oil bottle",
+      "round ceramic candle",
+      "natural sea sponge",
+      "fogged wall mirror",
+      "condensation droplets",
+      "glass jars bath salts",
+      "brass soap dish",
+      "frosted high window",
+      "pale tiled walls",
+      "warm wall sconces",
+      "indigo night glow",
+      "rising steam vapor",
+      "soft water reflections",
+      "golden ambient haze",
+      "cool twilight contrast",
+      "candid angled framing",
+      "shallow depth of field",
+      "tranquil restful mood",
+      "quiet nighttime sanctuary",
+      "delicate moisture texture",
+      "atmospheric softness",
+      "night"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -54,8 +72,43 @@
       "steam"
     ],
     "timeOfDay": "深夜",
-    "title": "芙拉蒂蕾娜 · 真丝睡裙的浴室湿身独奏",
+    "title": "芙拉蒂蕾娜 · 雾气浴室的静水夜憩",
     "nsfwTokens": [],
-    "animaCaption": "Her long hair trails into the bath as she rests against the tub rim."
+    "animaCaption": "She reclines against the smooth rim of the warm bathtub, resting one arm along the edge while watching gentle ripples spread across the calm water. A wooden bath tray holds an amber oil bottle, a small lit candle, and a natural sponge. Thick condensation coats the nearby mirror above glass jars of bath salts and a brass soap dish. Cool indigo night light filters through a frosted window on the left while tiled walls reflect warm sconces across the right background. Golden haze meets pale blue twilight as steam curls steadily upward from a candid angled camera.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bath tray holding amber oil bottle, ceramic candle, and natural sponge",
+        "bbox": [
+          0.46,
+          0.64,
+          0.72,
+          0.9
+        ]
+      },
+      {
+        "caption": "fogged wall mirror covered in water droplets above glass salt jars",
+        "bbox": [
+          0.06,
+          0.64,
+          0.44,
+          0.92
+        ]
+      },
+      {
+        "caption": "frosted bathroom window glowing softly with cool indigo night light",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

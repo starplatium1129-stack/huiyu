@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "ishtar_nsfw_desk_offering_rear",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 262,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ishtar_nsfw_desk_offering_rear",
-    "title": "伊什塔尔 · 供品桌上的参拜",
+    "title": "伊什塔尔 · 暮色神台前的金光回望",
     "category": "成人私密",
     "characterId": "ishtar_fate",
     "description": "「今日供品质量不合格——缺少了最重要的东西。」女神把供品桌上的果盘推到一边，俯身撑住桌沿，裙裾被掀到腰际，金链内衣在暮色里叮当作响——「缺的东西就是……嗯哈……你自己想想是什么！供品检查，由内到外哦♪ 稍微仔细一点……才算合格……」",
-    "location": "神殿供品桌",
-    "action": "撑供品桌塌腰翘臀更衣整理受力，金链内衣勒出肉感，红瞳含泪回眸微嗔",
+    "location": "摆放青金石香炉与果盘的古老神殿石质供台",
+    "action": "俯身双手轻撑雕刻繁复的供品石台边缘，微偏侧脸回望洒满落日余晖的柱廊，神情骄矜又带着柔和倦意。",
     "timeOfDay": "黄昏",
     "lighting": "黄昏橙光斜洒供品与肌肤",
-    "camera": "wide shot, first-person view, from behind",
+    "camera": "Diagonal three-quarter framing sweeping along the gilded altar table, warm crimson sunset beams pouring cleanly between towering fluted stone columns.",
     "mood": "女神傲娇、供品参拜",
     "sceneTags": [
       "nsfw",
@@ -28,26 +28,40 @@
       "exposed_pussy",
       "biting_lip"
     ],
-    "promptProse": "Adult Ishtar braces herself on the offering table beside the displaced fruit, looking back toward the viewer with her skirt gathered above the gold chains at her hips.",
+    "promptProse": "Leaning forward with both palms pressed smoothly against the polished lapis-inlaid edge of an ancient sandstone offering table, she tilts her head slightly over her shoulder toward the amber blaze of dusk flooding the temple colonnade. Tall brass incense braziers trail delicate ribbons of fragrant smoke straight through long diagonal shafts of crimson sunset light. Surrounding golden bowls brim with glossy figs, pomegranates, and pale jasmine blossoms scattered softly across dark polished stone. Her deep dark twin-tails drift softly past gleaming golden hoop ornaments catching bright sunset reflections. Towering carved reliefs recede into violet evening shadows, framing an opulent, atmospheric sanctuary filled with fading warmth and mythic majesty.",
     "nsfwProse": "",
     "promptTokens": [
-      "adult",
-      "temple",
-      "offering table",
-      "black skirt",
-      "skirt lift",
-      "gold lingerie",
-      "waist chain",
-      "crotchless panties",
-      "bent over",
-      "looking back",
+      "ancient temple altar",
       "sunset",
-      "wide shot",
-      "hands on table",
-      "displaced fruit"
+      "leaning forward",
+      "hands on stone edge",
+      "glancing over shoulder",
+      "off-camera gaze",
+      "dark twin-tails",
+      "gold ornaments",
+      "lapis inlaid table",
+      "brass incense brazier",
+      "incense smoke",
+      "pomegranates",
+      "ripe figs",
+      "jasmine blossoms",
+      "golden bowls",
+      "fluted stone columns",
+      "carved temple reliefs",
+      "crimson sunset beams",
+      "violet shadows",
+      "amber reflections",
+      "diagonal three-quarter",
+      "opulent atmosphere",
+      "mythic grandeur",
+      "shallow depth of field",
+      "warm glow",
+      "dust motes",
+      "serene majesty",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -58,6 +72,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She braces on the offering table beside the displaced fruit."
+    "animaCaption": "Leaning forward with both hands resting on a polished lapis-inlaid temple altar at dusk, she glances sideways over her shoulder toward glowing colonnades outside. Tall brass braziers curl delicate trails of pale incense smoke through sweeping shafts of crimson sunset light. Golden bowls filled with figs, pomegranates, and fresh jasmine blossoms line the dark stone tabletop beside her. Her flowing dark hair and shimmering gold ornaments catch rich amber reflections against towering carved temple columns. Diagonal three-quarter framing captures lavish dusk warmth and quiet mythic allure.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "stone offering table",
+        "bbox": [
+          0.56,
+          0.08,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "brass incense brazier",
+        "bbox": [
+          0.24,
+          0.74,
+          0.62,
+          0.92
+        ]
+      },
+      {
+        "caption": "fruit offering bowls",
+        "bbox": [
+          0.48,
+          0.1,
+          0.7,
+          0.34
+        ]
+      }
+    ]
   }
 }

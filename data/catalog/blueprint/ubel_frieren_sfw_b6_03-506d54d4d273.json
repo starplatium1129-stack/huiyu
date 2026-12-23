@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_sfw_b6_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 129,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "ubel_frieren_sfw_b6_03",
-    "title": "尤贝尔 · 旅店里的皮带修补",
+    "title": "尤贝尔 · 旅店窗边的皮具修补",
     "category": "日常生活",
     "characterId": "ubel_frieren",
     "outfitId": "sfw_refined_daily",
-    "description": "旅店午休时，尤贝尔穿酒红衬衫和棕马甲坐在窗边，把松开的皮包带平放在桌上。她一手压住皮带，另一手将黄铜扣穿回扣眼，拉紧后微微一笑，像是享受这件微不足道却顺利完成的小事。",
-    "location": "旅店窗边",
-    "action": "把包带压在桌上穿回黄铜扣，拉紧检查后微笑。",
+    "description": "午后安静的木质旅店窗边，她坐在高背木椅上将厚实的旅行包背带压在桌面，细心穿回黄铜扣环并轻拉检查。",
+    "location": "采光朴实的木质旅店靠窗桌边",
+    "action": "安静倾身坐在旅店木窗旁的圆桌前，双手稳稳将深棕色旧包带穿过黄铜金属扣环，专注低头拉紧检验",
     "timeOfDay": "afternoon",
-    "lighting": "soft window sunlight",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "温和午后斜阳穿透格子木窗，打亮粗木桌面纹路与黄铜扣环高光",
+    "camera": "越过木椅侧肩斜向拍向桌面，凸显手工专注质感",
+    "mood": "松弛随性、朴实专注",
     "sceneTags": [
       "inn",
       "sitting_at_table",
@@ -29,27 +29,39 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "She presses the bag strap against the table with one hand and threads it through the brass buckle with the other, a small smile in the inn's window light.",
+    "promptProse": "She leans casually forward seated on a sturdy timber chair beside a sunlit tavern inn window, pressing a thick weathered canvas bag handle flat onto the table while threading a tarnished brass buckle back through its loop, looking down off-camera with quiet amusement. A small wooden awl, coiled waxed linen thread, and a chipped stoneware mug anchor the foreground. Rustic traveler clutter includes tiny trimmed thread snippets, faint chalk marks on the tabletop grain, and a brass coin resting beside the open travel satchel. To the left opens a deep wooden casement window overlooking terracotta village rooftops, to the right stretches a timber-beamed plaster wall hung with a woven rug, and behind her recede quiet shadowed stair rails. Warm golden afternoon rays clash softly with cool shadowed corners as fine dust swirls slowly near the open sill, framed from a candid over-the-shoulder angled perspective.",
     "promptTokens": [
-      "sitting",
-      "at table",
-      "bag strap",
+      "leaning forward seated",
+      "threading brass buckle",
+      "off-camera gaze",
+      "looking down at hands",
+      "rustic medieval inn",
+      "sunlit wooden table",
+      "weathered canvas bag",
       "brass buckle",
-      "fixing",
-      "hands on table",
-      "small smile",
-      "looking down",
-      "window",
-      "inn",
-      "indoors",
-      "afternoon",
-      "window light",
-      "soft sunlight",
-      "medium shot",
-      "three-quarter view"
+      "wooden awl",
+      "waxed linen thread",
+      "stoneware mug",
+      "trimmed thread snippets",
+      "brass coin",
+      "casement window",
+      "terracotta rooftops",
+      "timber-beamed wall",
+      "woven wall rug",
+      "shadowed stair rails",
+      "golden afternoon sun",
+      "cool indoor shadows",
+      "floating dust motes",
+      "relaxed focused mood",
+      "quiet craftsmanship",
+      "over-the-shoulder angle",
+      "candid framing",
+      "depth of field",
+      "textured raw wood",
+      "fantasy slice of life"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seated by the inn window in soft afternoon sunlight, she presses a leather bag strap flat on the table and threads the brass buckle tight with a quiet, pleased smile."
+    "animaCaption": "She leans forward on a timber chair beside an inn window, threading a tarnished brass buckle onto a weathered canvas bag handle while looking down off-camera. A wooden awl, waxed linen thread, and stoneware mug anchor the foreground. Thread snippets, faint chalk marks, and a brass coin add traveler clutter. A casement window overlooks terracotta rooftops left, a plastered wall with woven rug sits right, and shadowed stairs recede behind. Golden afternoon sun meets cool corners as dust swirls, shot from an over-the-shoulder angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open casement window overlooking terracotta roofs",
+        "bbox": [
+          0.06,
+          0.03,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered bag handle, brass buckle, and awl",
+        "bbox": [
+          0.58,
+          0.48,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "timber-beamed plaster wall with woven rug",
+        "bbox": [
+          0.08,
+          0.7,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

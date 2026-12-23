@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_r18_b9_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 806,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "撑换衣桌塌腰回眸礼服后背崩裂露玉背，巨乳深陷勒肉，温柔包容浅笑",
+    "action": "轻靠并双手撑在梳妆木桌边缘，微偏头温柔望向桌上的鲜花花瓶与柔和镜影。",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "intimate horizontal medium shot",
+    "camera": "斜侧微低构图，借前景花瓶与柔焦窗帘营造优雅纵深",
     "category": "更衣事故",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
@@ -17,33 +17,47 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "description": "准备出席晚宴时试穿修身墨绿丝绒礼服，因胸围过大导致背部拉链整条崩开。玛夏双手撑在换衣桌上，礼服后背全开，丰腴诱人的脊背凹线与几乎勒爆的前胸软肉一览无余。她有些困扰却依然温柔地回头微笑着——「政近君……帮玛夏姐姐拉一下好吗？要是弄坏了，可得罚你陪我跳第一支舞哦♪」",
+    "description": "午后的更衣准备室洒满柔和金光，她轻撑在雕花木桌沿回望桌上的镜子与花束，唇角含着温柔包容的浅笑。",
     "id": "maria_mikhailovna_kujou_r18_b9_03",
     "kreaStyleHint": "",
-    "lighting": "warm_cinematic_lighting",
-    "location": "舞会更衣间·午后",
-    "mood": "意外失控与羞赧",
+    "lighting": "柔和午后阳光穿透薄纱窗帘，在雕花木面与镀金镜框间晕出温润高光",
+    "location": "午后暖光下的舞会准备室木桌旁",
+    "mood": "温婉柔美、静谧从容、午后暖意",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "dark_green_velvet_gown",
-    "promptProse": "Masha braces both palms on the dressing table and looks back bashfully, the back zipper of her green velvet gown split open and its neckline slipping beneath the chandelier light.",
+    "promptProse": "She leans forward resting both palms against the smooth edge of an antique carved dressing table, turning her head aside as her gentle gaze settles on a glass vase of fresh white roses perched on the tabletop. A framed oval tabletop mirror catches diffused sunlight beside a porcelain trinket tray and a fine wooden hairbrush waiting beside a folded card. Two fallen rose petals curl on the polished varnish, faint golden reflection streaks slide across the beveled mirror glass, and a small glass perfume atomizer rests saskew near the corner. A paneled cream wall and gilded picture molding frame the left recess, while tall draped curtains on the right filter rich afternoon sunlight glowing over leafy garden treetops outside. Soft warm window rays mingle smoothly with cool ivory interior shadows as curtains breathe lightly in breeze, captured from a candid angled perspective.",
     "promptTokens": [
-      "dark green evening dress",
-      "velvet",
-      "broken zipper",
-      "open back",
-      "breast slip",
-      "bent over",
-      "looking back",
-      "vanity",
-      "chandelier",
-      "hands on vanity",
-      "shy smile",
-      "warm lighting",
-      "medium shot"
+      "leaning on wooden table",
+      "off-camera gaze",
+      "looking at white roses",
+      "antique dressing table",
+      "glass vase white roses",
+      "oval beveled mirror",
+      "porcelain trinket tray",
+      "wooden hairbrush",
+      "folded paper note card",
+      "fallen rose petals",
+      "glass perfume atomizer",
+      "cream paneled wall",
+      "gilded picture molding",
+      "tall draped curtains",
+      "leafy garden treetops",
+      "warm afternoon sunlight",
+      "cool ivory shadows",
+      "soft diffused highlights",
+      "gentle curtain sway",
+      "tender serene mood",
+      "refined quiet warmth",
+      "candid oblique angle",
+      "soft floral foreground",
+      "shallow depth of field",
+      "photo background",
+      "cinematic sunlit palette",
+      "polished wood reflections"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",
@@ -59,7 +73,42 @@
       "open_back"
     ],
     "timeOfDay": "afternoon",
-    "title": "玛夏 · 舞会试衣间修身礼服拉链撑开事故",
-    "animaCaption": "Both palms brace on the vanity as she looks back over the gown's split rear zipper."
+    "title": "玛夏 · 舞会准备室午后的温柔回眸",
+    "animaCaption": "She leans gently with both palms against an antique wooden dressing table, smiling warmly toward a glass vase of white roses. An oval tabletop mirror reflects soft light beside a porcelain trinket tray, a wooden hairbrush, and a folded note card. Two fallen rose petals rest on dark wood, bright glare touches the beveled mirror, and a perfume bottle rests nearby. Cream wall paneling lines the left while draped curtains filter golden afternoon sun over garden trees on the right. Warm sunlit beams blend smoothly with gentle ivory shadows as curtains sway lightly, shot from a candid oblique angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass vase of fresh white roses beside a beveled oval tabletop mirror",
+        "bbox": [
+          0.34,
+          0.6,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "cream paneled interior wall with delicate gilded molding on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.82,
+          0.26
+        ]
+      },
+      {
+        "caption": "tall sunlit window curtains softly glowing with afternoon garden light",
+        "bbox": [
+          0.06,
+          0.7,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

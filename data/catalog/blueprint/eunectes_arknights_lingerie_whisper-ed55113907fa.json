@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3231,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "eunectes_arknights_lingerie_whisper",
     "characterId": "eunectes_arknights",
     "title": "森蚺 · 钢铁暴君大脚边的油污小憩",
     "category": "私密内衣",
-    "action": "靠坐在巨大机甲的脚掌履带旁，手里拿着扳手，脸上还沾着一小道机油污迹，翡翠绿眼眸专注地凝视机甲结构",
-    "location": "罗德岛重工业整备间大丑机甲钢铁脚掌旁",
+    "action": "背靠巨大机甲钢铁脚掌履带席地而坐，手里稳握重型扳手，专注凝视眼前的精密机械结构",
+    "location": "深夜灯火低垂的重工业整备间机甲脚掌旁",
     "timeOfDay": "深夜",
     "lighting": "整备架高悬的工业射灯光芒从机甲钢铁骨架缝隙穿透，在热带蛇纹抹胸与结实腹肌上投下硬朗暗影",
-    "camera": "low angle, medium shot",
+    "camera": "wide dramatic low-angle hangar shot emphasizing the colossal weathered steel mech foot rising beside her seated silhouette",
     "mood": "专注执着、热带野性、醉心钢铁巨兽的纯粹少女心",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛地下重型机甲整备库。来自萨尔贡雨林的森蚺祖玛玛，在检修‘大丑’机甲直到深夜。她只穿了一套墨绿蛇纹抹胸与不对称系带短裙，身上还留有干爽的机油香气。她随性地靠坐在钢铁巨兽的脚掌旁，纤手里握着重型套筒扳手，绿宝石般的眼眸中倒映着机甲电路的指示灯光。看见博士提着工具箱走近，她抹了抹脸颊上的油污，眼神发亮地招手——「博士！快看，大丑的左腿液压轴承改装完成了！听听这声音……多么美妙的钢铁心脏啊！」",
     "outfitId": "emerald_python_bandeau_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,23 +37,39 @@
       "wild_mechanic"
     ],
     "promptTokens": [
-      "sitting",
-      "leaning back",
-      "giant mech foot",
+      "1girl",
+      "seated on floor",
+      "leaning on mech",
       "holding wrench",
-      "oil smudge on cheek",
-      "focused gaze",
-      "hangar",
-      "industrial bay",
-      "overhead spotlight",
-      "hard shadows",
-      "night",
+      "heavy wrench",
+      "focused expression",
+      "looking up",
+      "grease smudge",
+      "giant mech foot",
+      "steel treads",
+      "hydraulic pistons",
+      "riveted metal",
+      "coiled hoses",
+      "industrial hangar",
+      "maintenance bay",
+      "rolling tool cart",
+      "concrete floor",
+      "diagnostic screen",
+      "warm floodlights",
+      "amber glow",
+      "cool shadows",
       "low angle",
-      "medium shot"
+      "wide framing",
+      "depth of field",
+      "high detail",
+      "dramatic scale",
+      "oiled steel",
+      "late night",
+      "quiet atmosphere"
     ],
     "negativeTokens": [],
-    "promptProse": "Leaning back against the colossal steel foot of her mech inside Rhodes Island's midnight maintenance bay, Eunectes wears a deep-green python-scaled stretch bandeau top and side-tie wrap micro skirt. Holding a wrench with a smudge of grease on her cheek, her golden eyes gleam with pure mechanical pride under stark overhead hangar spotlights.",
-    "animaCaption": "Seated against the massive steel tread of her mech in a deep-green python-print stretch bandeau and wrap miniskirt, she rests a heavy wrench across her knee with a faint smudge of grease on her cheek and bright golden focus. High industrial spotlights cast crisp shadows across her toned midriff.",
+    "promptProse": "Inside a cavernous industrial hangar bathed in late-night tungsten light, she rests seated squarely against the massive riveted foot and tread housing of a towering mech unit. A faint smudge of dark grease marks her cheek while one hand cradles a heavy steel wrench across her knee and her emerald-bright gaze studies the hydraulic linkage overhead. Warm overhead floodlights carve gleaming specular ridges across oil-stained pistons, coiled hoses, and scarred concrete floor plates. An open rolling tool cart, spare steel bolts, and glowing diagnostic screens dot the misty lower shadows of the maintenance bay. Immense architectural scale juxtaposed with quiet human focus creates a grounded, atmospheric sanctuary of heavy engineering.",
+    "animaCaption": "Seated on the concrete floor leaning back against the towering steel foot of a massive industrial mech, she pauses briefly during late-night maintenance. Holding a heavy metal wrench calmly near her lap, she tilts her head slightly upward to inspect the intricate hydraulic joints with a focused expression. Warm amber bay lamps cut through cool steel hangar shadows, glinting off oiled cables, rivets, and metallic treads. A rolling tool cart and small diagnostic monitor glow softly beside scattered bolts across the foreground floor. Dramatic scale and crisp industrial textures create a quiet, tactile engineering mood.",
     "nsfwTokens": [
       "green bandeau",
       "snakeskin print",
@@ -64,6 +80,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a supportive deep-green python-scaled stretch bandeau top and a side-tie wrap micro skirt fitted around her toned waist and snake tail.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.34,
+      0.32,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "mech foot",
+        "bbox": [
+          0.06,
+          0.08,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "heavy wrench",
+        "bbox": [
+          0.62,
+          0.42,
+          0.74,
+          0.6
+        ]
+      },
+      {
+        "caption": "tool cart",
+        "bbox": [
+          0.48,
+          0.68,
+          0.92,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mitsukasa_ayase_lingerie_bed_pillow_whisper",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19051,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_mitsukasa_ayase_lingerie_bed_pillow_whisper",
     "characterId": "mitsukasa_ayase",
@@ -12,16 +12,16 @@
     "title": "三司绫濑 · 卸下伪装的枕边轻靠",
     "description": "关掉顶灯的卧室里只余床头一盏柔光小灯，绫濑抱着软枕侧靠在床头，幽蓝蕾丝波浪边与米白被单映出沉静反差。没有客套的营业微笑，她只是轻轻拉住你的袖口，垂着眼睫小声说「今晚就这样多陪我聊一会儿吧」。",
     "location": "柔暗温暖的深夜卧室床头软枕间",
-    "action": "侧靠床头抱枕轻拉身侧衣角，垂眸带着真实柔意",
+    "action": "侧靠床头软枕轻拥抱枕，垂眸望向暖黄床头灯晕开的微光",
     "timeOfDay": "深夜",
     "lighting": "床头小灯低饱和暖光洒在肩头与深蓝蕾丝上",
-    "camera": "近景略俯，突出眼神真诚与亲密氛围",
+    "camera": "intimate low-angle three-quarter shot from across the dim bedroom headboard",
     "mood": "卸防、依赖、真挚而微颤的心动",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bed",
       "pillows",
@@ -33,18 +33,39 @@
       "intimate"
     ],
     "promptTokens": [
-      "bedroom bed",
-      "leaning against pillows",
-      "soft bedside lamp",
-      "gentle trusting gaze",
-      "faint blush",
-      "night",
-      "slightly from above",
-      "medium close-up",
-      "indoors"
+      "1girl",
+      "solo",
+      "side leaning",
+      "resting on pillows",
+      "hugging cushion",
+      "off-camera gaze",
+      "downcast eyes",
+      "soft smile",
+      "late night",
+      "quiet bedroom",
+      "headboard pillows",
+      "wrinkled bedding",
+      "bedside lamp",
+      "amber glow",
+      "wooden nightstand",
+      "drawn curtains",
+      "dark window",
+      "warm key light",
+      "indigo shadows",
+      "soft contrast",
+      "shallow depth of field",
+      "low-angle three-quarter shot",
+      "intimate mood",
+      "calm expression",
+      "relaxed posture",
+      "indoor scene",
+      "cozy atmosphere",
+      "muted palette",
+      "cinematic lighting",
+      "photo background"
     ],
-    "promptProse": "Resting back against soft cream pillows in the dim glow of her bedside lamp, Ayase lets her polished public smile fade into genuine warmth. Her deep-blue sheer lace camisole contrasts softly against the pale bedding as she gazes up with quiet trust and a faint flush.",
-    "animaCaption": "Leaning against cream pillows by a dim bedside lamp, she looks up with quiet trust and a faint blush.",
+    "promptProse": "Late at night inside a quiet bedroom, she rests sideways against plump headboard pillows with one arm looped loosely around a soft cushion. Her chin dips near her shoulder as her gaze drifts softly toward the warm amber bedside lamp beside the timber frame. Creased cotton bedding folds across the mattress edge, while drawn drapes hold back the dark city window behind her. Low tungsten light traces her cheek, collarbone shadow, and the curve of her elbow against cool indigo wall shadows. The composition settles into a hushed, candid moment of quiet relief long after the evening crowds have faded.",
+    "animaCaption": "She leans sideways against stacked pillows on a quiet bedroom mattress at night, hugging a soft cushion loosely against her torso. Her head tilts down slightly as she gazes off-camera toward a glowing amber bedside lamp on the wooden nightstand. Deep creases cross the cool linen bedding while heavy curtains seal out the midnight window in the background. Warm tungsten light highlights her profile and relaxed shoulders against muted slate wall shadows. A low-angle three-quarter framing captures the hushed, intimate stillness of late-night rest.",
     "negativeTokens": [],
     "nsfwTokens": [
       "sheer blue lace",
@@ -55,6 +76,41 @@
     "nsfwProse": "Delicate scalloped deep-blue lace rests lightly against her collarbone and waist amid the rumpled pale sheets.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing amber bedside lamp on a wooden nightstand",
+        "bbox": [
+          0.28,
+          0.72,
+          0.76,
+          0.94
+        ]
+      },
+      {
+        "caption": "stacked soft headboard pillows and creased bedding",
+        "bbox": [
+          0.34,
+          0.08,
+          0.96,
+          0.78
+        ]
+      },
+      {
+        "caption": "heavy drawn bedroom curtains along the dark back wall",
+        "bbox": [
+          0.02,
+          0.04,
+          0.48,
+          0.62
+        ]
+      }
     ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "yumiko_nsfw_crimson_gown_sofa_sensual",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1923,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yumiko_nsfw_crimson_gown_sofa_sensual",
     "characterId": "sakaki_yumiko",
-    "title": "榊由美子 · 宴后休息室沙发礼服半解的傲娇喘息",
+    "title": "榊由美子 · 宴后休息室沙发的微醺侧倚",
     "description": "名门宴会结束后幽暗的私密贵宾休息室，由美子精疲力竭地倚倒在长绒沙发上。露背绯红礼服的侧边拉链滑开，深红裙料凌乱堆迭在腰侧，露出大片白皙如雪的肌肤。她双手撑在沙发靠垫上，咬唇别过绯红的面庞，眼眶含泪却止不住急促的热息。",
     "category": "成人",
-    "location": "宴会厅深处私密贵宾休息室沙发",
-    "action": "半倚沙发，礼服滑脱露肩，手抓抱枕泪眼傲娇侧视",
+    "location": "宴会厅深处灯光柔和的私密贵宾休息室丝绒沙发",
+    "action": "半倚在柔软的丝绒沙发扶手上，怀抱深色靠垫，微微侧过脸颊垂眸避开正面视线，神态带着几分倔强与微红的倦意",
     "mood": "傲娇溃败",
     "lighting": "壁炉残火与桌角水晶烛台的昏暗摇曳暖红",
     "timeOfDay": "深夜",
-    "camera": "cowboy shot, eye level",
+    "camera": "angled close three-quarter framing across the plush sofa cushions toward the warm brass sconce glow in the darkened lounge",
     "outfitId": "gala_backless_crimson_gown",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "lounge",
       "sofa",
@@ -32,24 +32,37 @@
       "parted_lips"
     ],
     "promptTokens": [
-      "private lounge",
+      "1girl",
+      "solo",
+      "reclining",
+      "leaning on armrest",
+      "holding cushion",
+      "looking away",
+      "side glance",
+      "soft blush",
+      "guarded expression",
+      "parted lips",
+      "vip lounge",
+      "private room",
       "velvet sofa",
-      "gala backless crimson gown",
-      "gown unzipped",
-      "dress slipping off shoulders",
-      "bare back",
-      "collarbone",
-      "reclining on side",
-      "clutching sofa cushion",
-      "heavy blush",
-      "teary purple eyes",
-      "parted trembling lips",
-      "long black hair disheveled",
-      "cowboy shot",
-      "fireplace warm glow"
+      "tufted upholstery",
+      "dark cushion",
+      "mahogany side table",
+      "crystal glass",
+      "brass wall sconce",
+      "wood paneling",
+      "patterned rug",
+      "night",
+      "dim lighting",
+      "warm amber glow",
+      "chiaroscuro",
+      "deep shadows",
+      "intimate atmosphere",
+      "soft focus background",
+      "photo background"
     ],
-    "promptProse": "Sinking into the velvet settee of the private salon, her unzipped crimson gown falls loose across her shoulders. The dying embers of the hearth bathe her trembling back in amber as she looks away with flushed, tearful defiance.",
-    "animaCaption": "She leans back on the velvet sofa with her crimson gown slipping loose, blushing fiercely.",
+    "promptProse": "She reclines diagonally against the curved armrest of a deep plush velvet sofa inside a hushed VIP lounge late at night. Her fingers sink gently into the dark cushion resting against her lap while her posture softens with quiet exhaustion after a long evening. With a subtle flush across her cheeks and slightly lowered brows, she turns her head sideways and fixes her gaze on the warm pool of lamplight across the carpet. A low mahogany side table holding an untouched crystal glass and a flickering brass wall sconce anchor the quiet luxury of the room. Heavy shadow fills the paneled corners while amber highlights trace the edges of her hair, shoulder line, and the tufted sofa upholstery.",
+    "animaCaption": "Inside a dimly lit private lounge at night, she lounges back against the armrest of a plush velvet sofa while holding a dark cushion close. Her head turns slightly sideways with a soft blush and guarded, tired expression as she looks off toward the glowing floor lamp. Warm amber light from a brass wall sconce grazes her hair and illuminates the tufted upholstery around her. A mahogany side table with a crystal glass rests beside the sofa over a patterned rug. Deep midnight shadows quiet the wood-paneled background and emphasize the intimate late-night calm.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -57,6 +70,41 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@yoneyama_mai",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "plush velvet sofa with tufted cushions",
+        "bbox": [
+          0.3,
+          0.08,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "mahogany side table with crystal glass",
+        "bbox": [
+          0.56,
+          0.72,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "glowing brass wall sconce",
+        "bbox": [
+          0.12,
+          0.76,
+          0.34,
+          0.9
+        ]
+      }
+    ]
   }
 }

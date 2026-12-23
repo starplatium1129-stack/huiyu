@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_goldenglow_arknights_home_letter_for_family",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3936,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_goldenglow_arknights_home_letter_for_family",
     "characterId": "goldenglow_arknights",
@@ -12,29 +12,41 @@
     "title": "澄闪 · 信封上留一点空白",
     "category": "泰拉日常",
     "description": "澄闪把沙龙草稿本翻到末页，给家里写完近况。微敞的白衬衫下叠着一件不透的素白内搭，珠扣在宿舍窗边的日光下泛金。她把信折小一截，好给信封上那朵自己画的花留出位置。",
-    "location": "宿舍窗边的写字桌",
-    "action": "把写好的家书折进信封，再用笔在信封一角画一朵花。",
+    "location": "晨光温和的宿舍窗边写字桌",
+    "action": "坐在窗边木椅上微微俯身，一手轻扶折好的素色家书信封，另一手握笔在信封一角细细画上一朵小花，神情温柔专注。",
     "timeOfDay": "日间",
     "lighting": "soft afternoon window light",
-    "camera": "medium shot, eye level",
+    "camera": "cozy desk-level sunlit framing beside the windowsill plants and folded correspondence",
     "mood": "温柔踏实",
     "promptTokens": [
-      "indoors",
-      "sitting",
-      "window",
-      "table",
-      "letter",
-      "envelope",
-      "paper",
-      "pen",
-      "writing",
-      "undershirt",
-      "looking down",
-      "sunlight",
-      "medium shot"
+      "writing desk",
+      "dormitory window",
+      "wooden chair",
+      "seated pose",
+      "folded envelope",
+      "fine ink pen",
+      "drawing flower",
+      "lowered gaze",
+      "warm smile",
+      "potted succulents",
+      "glass ink bottle",
+      "sealing wax",
+      "porcelain teacup",
+      "stamps",
+      "morning sunlight",
+      "leafy shadows",
+      "parchment ivory",
+      "peach highlights",
+      "tender mood",
+      "desk-level view",
+      "shallow depth",
+      "quiet sweetness",
+      "clean daylight",
+      "heartfelt letter",
+      "fantasy dorm"
     ],
-    "promptProse": "At her desk by the dormitory window, she folds a finished letter into an envelope and draws a small flower in one corner. Her gold-buttoned white shirt is worn over an opaque plain white undershirt, and she keeps her rolled cuffs away from the ink.",
-    "animaCaption": "An opaque white undershirt covers her beneath the loose blouse while she draws the little flower.",
+    "promptProse": "She sits happily hunched forward at a tidy wooden writing desk tucked right beneath a bright dormitory window. One hand steadies a neatly folded cream paper envelope while her other guides a fine ink pen to draw a delicate tiny flower in the bottom corner. Her gentle eyes remain focused warmly downward on the heartfelt little sketch, lips curved softly in tender affection. Crisp daytime sunlight washes across potted succulents lined along the wooden sill, casting leafy shadows over stamps, sealing wax, and a cooling teacup. Warm parchment ivory, gentle peach highlights, and soft daylight shadows evoke homesick sweetness.",
+    "animaCaption": "She sits forward at a sunlit wooden desk beside a bright dormitory window, steadying a cream folded envelope with one hand. With her other hand, she carefully sketches a tiny flower onto the paper corner using a fine pen. Her tender smiling gaze stays locked warmly downward onto the heartfelt family letter. Small potted succulents, glass ink bottles, and a porcelain teacup sit calmly along the bright window ledge. Soft ivory paper tones and gentle morning sunlight radiate warm affection.",
     "sceneTags": [
       "indoors",
       "sitting",
@@ -57,6 +69,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded envelope",
+        "bbox": [
+          0.58,
+          0.44,
+          0.78,
+          0.66
+        ]
+      },
+      {
+        "caption": "potted succulents",
+        "bbox": [
+          0.22,
+          0.08,
+          0.54,
+          0.28
+        ]
+      },
+      {
+        "caption": "porcelain teacup",
+        "bbox": [
+          0.46,
+          0.7,
+          0.7,
+          0.86
+        ]
+      }
+    ]
   }
 }

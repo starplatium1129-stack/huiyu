@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mahiru_nsfw_bath_steam_solo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1481,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mahiru_nsfw_bath_steam_solo",
-    "title": "椎名真昼 · 温泉白汽下的剔透水光独奏",
+    "title": "椎名真昼 · 温泉白汽下的深夜水光",
     "category": "水光湿身",
     "characterId": "shiina_mahiru",
-    "description": "白雾缭绕的石池边，真昼斜倚在光滑的石头上，浸湿的白纱浴巾紧贴在玲珑有致的身躯上。水波在腰腹间荡漾，她低头看着自己被热水浸红的指尖探入水下——「周送的手绳……还戴着呢。如果这个时候你在身边……该有多好……」",
-    "location": "温泉旅馆·深夜私汤",
-    "action": "斜倚温泉池边湿透白纱贴身，单腿微屈手探水底自抚，金发浮水泛光",
+    "description": "深夜无人的木质露天私汤里，她静倚在温润石沿旁凝视水面晃动的灯影，白汽如薄纱般在水面缓缓聚散。",
+    "location": "温泉旅馆深夜静谧的露天私汤",
+    "action": "安静地斜倚在热气氤氲的温泉石沿边缘，一手轻触温热的水面激起微澜，视线安静地落在水中摇曳的纸灯笼倒影上。",
     "timeOfDay": "深夜",
-    "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "medium shot, from above",
-    "mood": "唯美动情、私密深情",
+    "lighting": "角落竹灯笼洒出琥珀微光，与清冷蓝白月色和升腾白汽融合成柔雾。",
+    "camera": "微斜侧景水面对称构图，前景竹叶与薄雾带来静谧呼吸感。",
+    "mood": "澄澈、温柔、如同深夜独享山间宁静的治愈时刻。",
     "sceneTags": [
       "indoors",
       "onsen",
@@ -25,27 +25,41 @@
       "reclining",
       "medium_shot"
     ],
-    "promptProse": "Adult Mahiru rests against the stone bath ledge and touches herself underwater, a soaked white towel clinging around her body, one knee bent and her long hair floating on the water.",
+    "promptProse": "She leans against the smooth basalt rim of a private outdoor hot spring bath late at night, trailing the fingertips of one hand across the rippling surface while gazing down at floating lantern reflections. Along the damp stone coping rest a small wooden cedar bucket, a folded bamboo ladle, and a ceramic sake flask beside a tiny porcelain cup. bathhouse details fill the edges, including wet mossy pebbles, two fallen maple leaves clinging to the stone, condensation beads on dark timber, and drifting curls of pale vapor. Left, a weathered bamboo fence shields the garden in cool shadow, on the right a stone lantern casts honeyed light across wet cedar planks, and in the background dark hillside pines dissolve into mist. Warm lantern amber meets silver-blue moonlight through swirling steam, in a candid angled lakeside perspective.",
     "nsfwProse": "",
     "promptTokens": [
-      "medium shot",
-      "indoors",
+      "hot spring bath",
       "night",
-      "warm lighting",
-      "reclining",
-      "wet towel",
-      "see-through",
-      "masturbation",
-      "hand between legs",
-      "onsen",
-      "steam",
-      "leaning",
-      "bent knee",
-      "floating hair",
-      "from above"
+      "photo background",
+      "private onsen",
+      "basalt stone rim",
+      "leaning pose",
+      "off-camera gaze",
+      "looking at water",
+      "trailing fingertips",
+      "water ripples",
+      "rising steam",
+      "lantern reflections",
+      "cedar bucket",
+      "bamboo ladle",
+      "ceramic flask",
+      "stone lantern",
+      "bamboo fence",
+      "fallen maple leaves",
+      "mossy pebbles",
+      "misty pines",
+      "moonlight",
+      "amber glow",
+      "cool silver shadows",
+      "tranquil mood",
+      "candid angled framing",
+      "foreground foliage",
+      "wet stone texture",
+      "peaceful solitude",
+      "soft mist"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -56,6 +70,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Her soaked towel clings around her as one bent knee rises beside the stone ledge."
+    "animaCaption": "She leans quietly against the basalt rim of a private hot spring bath at night, trailing fingertips in the water while gazing at lantern reflections. A cedar bucket, bamboo ladle, and ceramic flask rest on the damp stone coping. Wet pebbles, fallen maple leaves, and drifting vapor add gentle detail. A bamboo fence shadows the left, a stone lantern glows on the right, and misty pines fade into the background. Warm amber light contrasts with silver moonlight through rising steam in a candid angled view.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden cedar bucket and bamboo ladle on wet basalt coping",
+        "bbox": [
+          0.58,
+          0.68,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "glowing stone lantern beside dark wet bamboo fence",
+        "bbox": [
+          0.12,
+          0.06,
+          0.56,
+          0.25
+        ]
+      },
+      {
+        "caption": "ceramic flask and porcelain cup resting on flat stone",
+        "bbox": [
+          0.76,
+          0.14,
+          0.92,
+          0.3
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuria_night_apartment_coffee_unbuttoned",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1198,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yuria_night_apartment_coffee_unbuttoned",
-    "title": "春寺由梨亚 · 私寓深夜的黑咖啡温香与摘镜眷恋",
+    "title": "春寺由梨亚 · 私寓深夜的黑咖啡温香",
     "category": "居家私享",
     "characterId": "harudera_yuria",
     "outfitId": "home_casual_shirt",
@@ -16,10 +16,10 @@
     ],
     "description": "高层私密公寓温暖幽暗的开放式厨房吧台前，手冲咖啡壶升腾着浓醇焦香热气。褪去长官防备的JB，鼻梁上的红框眼镜已摘下叠放在大理石台面上。她身上套着一件宽大的男式白衬衫，半边领口慵懒滑落露出雪白圆润的香肩与黑色蕾丝边缘。修长性感的黑丝美腿交叠踩在吧台踏板上，双手捧着白瓷咖啡杯轻吹热气，深蓝眸子泛着罕见的疲惫与化不开的柔情——「雄二，平安回来就好……今晚不聊任务，喝完这杯咖啡……就早点去休息吧。」",
     "location": "高层私寓开放式厨房暖光吧台前",
-    "action": "摘下红框眼镜放在台面，身穿宽松白衬衫单肩滑落捧咖啡杯，黑丝长腿交叠，眼神深情温柔",
+    "action": "优雅坐在高脚吧凳上双手轻捧热黑咖啡杯，柔和笑意浮现唇角，安静望向玻璃窗外璀璨都市夜景",
     "timeOfDay": "深夜",
     "lighting": "吧台上方低色温暖黄吊灯光斑与窗外微弱星夜天光",
-    "camera": "cowboy shot, slightly high-angle three-quarter side view across the late-night kitchen bar",
+    "camera": "Refined nocturnal apartment bar framing backed by expansive skyline glass",
     "mood": "慵懒温存",
     "sceneTags": [
       "apartment",
@@ -34,29 +34,88 @@
       "side_view",
       "high_angle"
     ],
-    "promptProse": "Viewed from a mellow slightly high three-quarter side perspective along her late-night apartment kitchen bar, Yuria perches sideways with crossed legs blowing across a mug of black coffee held in both hands while her folded red glasses rest by the brewer under warm pendant light.",
+    "promptProse": "Late at night inside a sleek high-rise apartment, she perches gracefully on a dark leather bar stool along the polished stone kitchen island. Cradling a matte ceramic mug filled with steaming black coffee between both palms, she gazes softly sideways toward floor-to-ceiling windows gleaming with distant skyline lights. Thin wisps of fragrant steam curl gently upward into the warm amber cone cast by minimalist brass pendant lamps suspended overhead. A closed leather notebook, small brass coaster, and polished glass carafe rest unhurriedly across the smooth marble surface nearby. Cool cobalt city light meets cozy interior warmth along her calm silhouette, turning the midnight pause into an intimate portrait of serene sophistication.",
     "promptTokens": [
-      "crossed legs",
-      "coffee mug",
-      "kitchen counter",
-      "night",
-      "cowboy shot",
-      "sitting",
+      "1girl",
+      "solo",
+      "perched",
+      "bar stool",
       "holding mug",
-      "both hands",
-      "blowing on coffee",
-      "folded glasses",
-      "pendant light",
-      "three-quarter view",
-      "side view",
-      "slightly high angle"
+      "black coffee",
+      "rising steam",
+      "gentle smile",
+      "looking aside",
+      "off-camera gaze",
+      "marble counter",
+      "kitchen island",
+      "high-rise apartment",
+      "floor-to-ceiling window",
+      "city skyline",
+      "night lights",
+      "brass pendant lamp",
+      "glass carafe",
+      "amber light",
+      "cobalt twilight",
+      "night",
+      "sophisticated mood",
+      "quiet luxury",
+      "horizontal framing",
+      "shallow depth of field",
+      "photo background",
+      "intimate warmth",
+      "soft reflections",
+      "serene solitude"
     ],
     "negativeTokens": [
       "glasses worn"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a relaxed slightly high three-quarter side angle across her apartment kitchen counter at night, Yuria sits sideways with crossed legs in an off-shoulder oversized shirt and black pantyhose, holding a mug in both hands to blow gently across hot black coffee. Her folded red glasses rest beside the brewer beneath a warm yellow pendant lamp."
+    "animaCaption": "She sits gracefully on a tall leather bar stool beside a polished stone island inside a quiet high-rise apartment at night. Holding a dark ceramic mug of steaming black coffee lightly in both hands, she turns her gentle, affectionate gaze toward wide glass walls overlooking glowing city lights. Delicate ribbons of steam float peacefully beneath minimalist brass pendant lamps radiating warm golden pools over the marble counter. A glass coffee carafe and neat brass coaster rest undisturbed beside her resting elbow. Cool midnight skyline reflections balance the soft amber sanctuary, conveying refined calm and quiet nocturnal warmth.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished stone kitchen island counter",
+        "bbox": [
+          0.6,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark ceramic mug emitting delicate white steam",
+        "bbox": [
+          0.44,
+          0.44,
+          0.6,
+          0.56
+        ]
+      },
+      {
+        "caption": "minimalist brass pendant lamp overhead",
+        "bbox": [
+          0.02,
+          0.36,
+          0.24,
+          0.62
+        ]
+      },
+      {
+        "caption": "wide glass window showing glowing city skyline",
+        "bbox": [
+          0.04,
+          0.66,
+          0.58,
+          0.96
+        ]
+      }
+    ]
   }
 }

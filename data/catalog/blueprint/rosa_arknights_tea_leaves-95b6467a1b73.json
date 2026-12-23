@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_tea_leaves",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2946,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "rosa_arknights_tea_leaves",
     "characterId": "rosa_arknights",
@@ -12,11 +12,11 @@
     "title": "早露 · 红茶的时间",
     "category": "泰拉日常",
     "description": "早露把茶叶仔细量好，再把热水注进壶里。等待的几分钟里，她替对面的空杯也摆好了茶托。",
-    "location": "休息室",
-    "action": "把茶叶舀进茶壶",
+    "location": "午后休息室茶桌旁",
+    "action": "端坐在茶桌前优雅地用银茶匙将红茶叶舀入白瓷茶壶，目光安静垂落于茶香升起之处",
     "timeOfDay": "午后",
     "lighting": "窗边日光",
-    "camera": "中景，茶具与手部清晰",
+    "camera": "refined three-quarter framing across the sunlit afternoon tea table, delicate rim light illuminating porcelain edges",
     "mood": "平静",
     "sceneTags": [
       "preparing tea",
@@ -26,27 +26,79 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "In a minimalist, serene tea-ceremony room, Rosa carefully measures dried tea leaves from a ceramic canister into a delicate porcelain teapot with a tiny bamboo scoop. The room is quiet, featuring tatami mats, a simple wooden tea table, and a soft, filtered light that emphasizes the minimalist aesthetic and the precision of her meditative, traditional activity.",
-    "animaCaption": "Seated calmly on tatami mats beside a low wooden table, she uses a slender bamboo scoop to measure dried tea leaves from a ceramic canister into a porcelain teapot. Soft filtered daylight settles across the serene minimalist room.",
+    "promptProse": "Calm afternoon daylight pours softly across a polished parlor table overlooking a tranquil snow-dusted courtyard. Seated upright on an upholstered wooden chair, she cradles the arched handle of a delicate bone-china teapot steadily while her right hand tips a slender silver scoop of dark loose tea leaves into the rim. Her poised gaze stays softly lowered toward the fragrant dried leaves tumbling inside, her expression serene and refined. A lidded brass tea caddy, matching porcelain cups, and a tiny hourglass timer sit precisely arranged along a crisp woven runner. Muted winter reflections glide across tall arched windowpanes behind her, underscoring the quiet ceremony of the afternoon break.",
+    "animaCaption": "She sits with quiet elegance at a sunlit parlor table overlooking frosty afternoon trees. Using a dainty silver scoop, she carefully transfers aromatic loose black tea leaves from a lidded tin into an open porcelain teapot. Her eyes stay lowered gently toward the teapot opening with a serene, attentive poise. Matching china cups, a brass tea caddy, and a miniature sand timer rest cleanly along a pale woven table runner. Soft silvery window light traces luminous edges along porcelain and glass, lending calm aristocratic warmth to the break room.",
     "promptTokens": [
-      "sitting",
-      "serene tea-ceremony room",
-      "measuring tea leaves",
-      "bamboo scoop",
-      "ceramic teapot and canister",
-      "tatami mats",
-      "minimalist aesthetic",
-      "filtered soft light",
-      "meditative precise activity",
-      "medium shot"
+      "afternoon parlor",
+      "polished tea table",
+      "upholstered chair",
+      "seated gracefully",
+      "bone china teapot",
+      "silver tea scoop",
+      "loose black tea leaves",
+      "brass tea caddy",
+      "porcelain teacups",
+      "sand timer",
+      "woven table runner",
+      "arched window light",
+      "snowy courtyard view",
+      "downward gaze",
+      "serene refined expression",
+      "delicate rim light",
+      "quiet ceremony",
+      "three-quarter framing",
+      "soft daylight",
+      "clean shadows",
+      "muted winter palette",
+      "shallow depth of field",
+      "fantasy break room",
+      "anime illustration",
+      "crisp linework",
+      "tactile porcelain",
+      "calm mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "bone china teapot",
+        "bbox": [
+          0.5,
+          0.42,
+          0.74,
+          0.64
+        ]
+      },
+      {
+        "caption": "brass tea caddy",
+        "bbox": [
+          0.48,
+          0.68,
+          0.7,
+          0.84
+        ]
+      },
+      {
+        "caption": "porcelain teacup",
+        "bbox": [
+          0.58,
+          0.18,
+          0.76,
+          0.34
+        ]
+      }
+    ]
   }
 }

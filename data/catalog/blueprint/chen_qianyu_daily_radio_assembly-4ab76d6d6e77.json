@@ -1,37 +1,51 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_radio_assembly",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2001,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "chen_qianyu_daily_radio_assembly",
     "title": "陈千语 · 还差最后一颗螺丝",
     "description": "旧收音机的外壳摊在工作垫上。千语扶着后盖拧紧螺丝，抬头听了听刚恢复的广播声，笑得像完成了一场小挑战。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "sitting",
-      "workbench",
-      "radio",
-      "screwdriver",
-      "repairing",
-      "focused",
-      "smile",
-      "desk lamp",
-      "tools"
+      "workshop repair bench",
+      "seated on wooden stool",
+      "vintage analog radio",
+      "tiny metal screwdriver",
+      "tightening brass screw",
+      "articulated desk lamp",
+      "coiled solder wire",
+      "magnetic screw tray",
+      "schematic open notebook",
+      "perforated tool pegboard",
+      "scarred wood surface",
+      "focused downward gaze",
+      "warm amber pool light",
+      "dark workshop shadows",
+      "shallow depth of field",
+      "spare plastic knobs",
+      "delicate hand precision",
+      "evening hobby atmosphere",
+      "crisp metal textures",
+      "cozy base interior",
+      "leaning working posture",
+      "soft rim highlights",
+      "earthy brown and brass",
+      "corner workbench framing",
+      "tactile mechanical detail",
+      "calm productive night"
     ],
-    "promptProse": "Chen Qianyu sits at a hobby workbench in sand-colored overalls and a brick-red T-shirt. She holds a radio back panel steady while tightening its final screw with a small screwdriver, smiling at the restored sound. A desk lamp lights the rubber work mat and scattered screws.",
-    "animaCaption": "The screwdriver meets a screw in the radio casing while her other hand holds the panel still.",
-    "camera": "medium shot",
-    "recommendedSize": "1216x832",
+    "promptProse": "Under the focused pool of an articulated workshop lamp at night, she leans forward from a sturdy wooden stool over a scarred repair bench. Both hands steady a miniature metal screwdriver carefully aligning the final brass screw along the open rear plate of a vintage analog radio. Her eyes narrow in lively concentration directly onto the screw head, fully absorbed in the delicate fix. Scattered neatly beside the radio sit coiled solder wire, spare knobs, small magnetic trays, and schematic notebooks against a perforated tool pegboard glowing softly in amber shadows. Tactile brass hardware and warm bench grain reward steady patience in the quiet evening room.",
+    "animaCaption": "She sits leaned over a cluttered wooden repair bench late at night, tightening the last screw onto an old radio backplate with a slender screwdriver. Her head tilts downward with bright focus on the tiny metal fastener. Warm overhead task light illuminates the scarred wood grain, scattered brass screws, coiled wire, and spare dials. Behind her, a workshop pegboard and shelves fade gently into warm dim shadows. Detailed mechanical textures give the scene grounded handmade charm.",
+    "camera": "tight over-corner workshop framing showcasing the vintage radio chassis, hand tools, and warm desk lamp",
+    "recommendedSize": "1536x960",
     "lighting": "warm workbench lamp",
-    "location": "基地的手作工作台",
+    "location": "晚间灯火暖黄的基地手作工作台",
     "characterId": "chen_qianyu",
     "outfitId": "weekend_overall",
-    "action": "用螺丝刀固定旧收音机后盖",
+    "action": "坐在工作凳前略微俯身，双手握着细螺丝刀专注固定旧收音机金属后盖",
     "timeOfDay": "晚间",
     "mood": "修好东西的成就感",
     "category": "日常相处",
@@ -52,6 +66,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage radio chassis",
+        "bbox": [
+          0.56,
+          0.42,
+          0.84,
+          0.72
+        ]
+      },
+      {
+        "caption": "metal screwdriver",
+        "bbox": [
+          0.48,
+          0.36,
+          0.62,
+          0.5
+        ]
+      },
+      {
+        "caption": "magnetic screw tray",
+        "bbox": [
+          0.66,
+          0.74,
+          0.8,
+          0.9
+        ]
+      }
     ]
   }
 }

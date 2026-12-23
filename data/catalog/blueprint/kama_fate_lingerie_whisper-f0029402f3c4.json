@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3199,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kama_fate_lingerie_whisper",
     "characterId": "kama_fate",
-    "title": "迦摩 · 虚空莲花座上的嘲弄与堕落诱惑",
+    "title": "迦摩 · 虚空莲座的午夜凝思",
     "category": "私密内衣",
-    "action": "虚悬漂浮在半空中，修长白嫩的娇躯被暗紫琉璃薄纱若即若离地缠绕，单手托腮冷笑着邀请你彻底堕落",
-    "location": "大奥深层虚无宇宙中漂浮的暗红莲花宝座上",
+    "action": "从容斜倚在漂浮于星幕虚空中的巨大暗红莲花宝座中央，一手轻托腮帮，另一手随意搭在宽厚莲瓣边缘，眉眼微垂带着淡漠笑意凝视指尖旁缓缓飘过的光点。",
+    "location": "午夜无垠虚空中漂浮的暗红莲花宝座",
     "timeOfDay": "午夜",
-    "lighting": "背后虚空暗黑魔力光环散发的幽紫与暗红光斑，将薄纱下的曼妙身姿照得亦正亦邪、摄人心魄",
-    "camera": "from below, medium shot",
-    "mood": "神明堕落、嘲讽挑逗、游走于毁灭与溺爱边缘的诱惑",
+    "lighting": "宝座底部泛起神秘暗红与紫金光晕，四周无垠深空星尘散发出冷冽微光形成极致冷暖对比",
+    "camera": "略低斜侧广角构图，以巨大绽放莲瓣与漂浮火星拉伸宏大空间感",
+    "mood": "神秘高傲、冷冽梦幻的宇宙莲台意境",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
-    "description": "大奥深渊无尽虚空的深夜。爱之魔王迦摩换上一袭由暗紫琉璃薄纱缠绕而成的虚空吊带衣，布料薄如蝉翼，随着魔力气流若即若离地贴合在雪白的娇躯上。她悬浮在盛开的暗红魔力莲花之上，单手托着下巴，另一只小手勾着虚空中的金色爱之箭矢。红宝石般的双眸闪烁着嘲讽与沉沦的微光，嘴角勾勒出危险至极的玩味弧度——「呵呵呵……真可怜呢，御主。明明满身都是无法承受的沉重重担，却还要在梦里强撑着正义的架子……来吧，投入迦摩的怀抱。只要你点头，我就用无尽的爱与放纵，彻底烧毁你的理性哦♡」",
+    "description": "午夜深邃的无垠虚空中漂浮着暗红莲花宝座，点点绯色流火微尘缓慢盘旋，她单手托腮斜倚在莲座花瓣间，冷淡而从容地垂眸注视漂浮星火。",
     "outfitId": "violet_lotus_veil_bodysuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,23 +37,35 @@
       "corrupted_love_god"
     ],
     "promptTokens": [
-      "floating",
-      "lotus",
-      "chin on hand",
-      "holding arrow",
-      "golden arrow",
-      "seductive smile",
-      "smirk",
-      "looking down",
-      "dark background",
-      "purple lighting",
-      "glowing",
-      "from below",
-      "medium shot"
+      "lounging on lotus throne",
+      "cheek resting on knuckles",
+      "cool faint smile",
+      "looking down at embers",
+      "off-camera gaze",
+      "floating crimson lotus",
+      "gold-veined petals",
+      "vast cosmic void",
+      "amethyst crystal shards",
+      "amethyst nebula mist",
+      "shimmering star motes",
+      "drifting glowing embers",
+      "geometric light rings",
+      "deep indigo starfield",
+      "towering lotus petals",
+      "crimson-gold radiance",
+      "cold amethyst darkness",
+      "dramatic glow contrast",
+      "zero gravity float",
+      "candid angled shot",
+      "low angle perspective",
+      "shallow depth of field",
+      "aloof mystical mood",
+      "ethereal midnight fantasy",
+      "epic calm atmosphere"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from a low upward angle in the endless shadowy expanse of the Ooku, Kama floats effortlessly above a glowing dark-red lotus resting her chin on one palm while spinning a golden arrow between her fingers with a teasing smirk.",
-    "animaCaption": "Hovering weightlessly above an abyssal crimson lotus throne with her chin propped in one hand and a golden arrow balanced in the other, she smiles down mockingly wrapped in floating dark-violet gossamer veils and an open-waist gold-clasped harness.",
+    "promptProse": "She lounges gracefully across the velvet inner petals of a colossal crimson lotus throne floating inside a vast midnight void, resting one cheek on her knuckles while gazing coolly down at tiny drifting embers beside her fingertips. Nearby rest curved dark-red lotus petals veined with subtle gold luminescence, translucent amethyst crystal shards suspended quietly in orbit, and curling wisps of amethyst cosmic nebula smoke. Small details include shimmering star motes, glowing ash sparks, and delicate geometric light rings drifting in zero gravity. To the left, deep indigo starfields stretch endlessly beyond faint nebula clouds; to the right, towering outer petals arc gracefully away into shadowed cosmic abyss in the background. Rich crimson-gold bottom glow clashes dramatically against cold icy amethyst darkness as glowing embers rise upward, in a candid angled low perspective.",
+    "animaCaption": "She lounges across the inner petals of a giant floating crimson lotus throne in a dark void, resting her cheek on one hand while gazing coolly down at drifting embers. Gold-veined dark red petals, suspended amethyst crystal shards, and amethyst cosmic mist anchor the composition. Shimmering star motes, glowing sparks, and faint light rings float serenely around her. Deep indigo starfields open left, while towering outer lotus petals curve into dark abyss rightward. Rich crimson-gold radiance contrasts cold amethyst void shadows in a candid angled low shot.",
     "nsfwTokens": [
       "purple veil",
       "see-through",
@@ -64,6 +76,41 @@
       "bare legs"
     ],
     "nsfwProse": "Weightless translucent dark-violet gossamer chiffon veils drift around her bare shoulders and legs over a sheer open-waist harness fastened with intricate gold lotus clasps.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "giant dark-red gold-veined lotus petals curving around the seat",
+        "bbox": [
+          0.56,
+          0.06,
+          0.9,
+          0.36
+        ]
+      },
+      {
+        "caption": "suspended amethyst crystal shards floating inside cosmic mist",
+        "bbox": [
+          0.12,
+          0.68,
+          0.56,
+          0.94
+        ]
+      },
+      {
+        "caption": "drifting glowing embers and faint light ring along lower right",
+        "bbox": [
+          0.64,
+          0.68,
+          0.9,
+          0.92
+        ]
+      }
+    ]
   }
 }

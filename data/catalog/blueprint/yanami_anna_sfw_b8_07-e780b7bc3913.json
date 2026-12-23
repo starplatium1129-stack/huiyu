@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_07",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1674,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_07",
-    "title": "八奈见杏菜 · 厨房里的失败煎蛋",
+    "title": "八奈见杏菜 · 厨房里的“半熟”煎蛋",
     "category": "居家日常",
     "characterId": "yanami_anna",
     "outfitId": "sfw_home",
-    "description": "杏菜系着奶油色围裙尝试给自己做煎蛋，蛋黄不小心破开后她盯着锅沉默三秒；随后把“失败品”装进盘子，举向镜头宣布这叫半熟风味。",
-    "location": "Anna’s home kitchen",
-    "action": "厨房里煎蛋破黄沉默三秒，把失败品装盘宣布为半熟风味",
+    "description": "明亮热闹的居家厨房灶台边，她扶着台面默默盯着平底锅里流黄的煎蛋三秒，随后坦然拿起锅铲宣布这是特制半熟风味。",
+    "location": "阳光居家厨房灶台边",
+    "action": "微倾倚在干净的居家厨房大理石灶台旁，一手轻撑台面，另一手握着硅胶锅铲悬在冒烟平底锅上方，略显无奈又倔强地端详锅里破黄的煎蛋。",
     "timeOfDay": "日间",
-    "lighting": "fresh morning light over the stove",
-    "camera": "medium shot, vertical framing",
-    "mood": "把失败料理也吃成自信名场面",
+    "lighting": "柔和日间窗光映亮瓷砖墙面与上升的煎锅白烟，整个厨房显得温暖而富有烟火气。",
+    "camera": "略高斜侧角度，聚焦平底锅细节、餐具台面与她可爱认真的小表情。",
+    "mood": "烟火幽默、可爱倔强、居家日常、明快轻松",
     "sceneTags": [
       "kitchen",
       "apron",
@@ -30,20 +30,39 @@
       "morning_light",
       "afternoon_light"
     ],
-    "promptProse": "Yanami presents the plated egg toward the viewer with renewed confidence, its broken yolk visible on the plate. Fresh morning light falls over her cream apron and the pan left on the stove.",
+    "promptProse": "She leans slightly against a pale counter inside a sunlit home kitchen, resting one palm near a wooden cutting board while gripping a silicone spatula above a cast-iron skillet, her determined gaze fixed down on a broken-yolk fried egg. The countertop holds a waiting ceramic dinner plate, a bottle of soy sauce, cracked eggshells in a bowl, and a glass pepper jar. Clutter brings warmth, including a folded potholder beside the dial, a salt shaker tilted crookedly, and faint oil splatters shimmering near the grate. A sunlit window with potted herbs overlooks rooftops on the left, upper cabinets hang above a steel dish rack on the right, and tiled backsplash walls glow behind her. Morning daylight contrasts cool cabinet shadows as skillet steam curls upward, from a candid elevated angle.",
     "promptTokens": [
-      "fried egg",
-      "plate",
-      "kitchen",
-      "morning",
-      "medium shot",
-      "offering plate",
-      "confidence",
-      "broken yolk",
-      "morning light"
+      "bright home kitchen",
+      "leaning on kitchen counter",
+      "off-camera gaze",
+      "staring at fried egg",
+      "broken-yolk fried egg",
+      "warm cast-iron skillet",
+      "silicone cooking spatula",
+      "wooden cutting board",
+      "waiting ceramic plate",
+      "soy sauce bottle",
+      "cracked eggshells bowl",
+      "black pepper jar",
+      "folded potholder",
+      "crooked salt shaker",
+      "stove burner grate",
+      "sunlit herb window",
+      "neighborhood rooftops",
+      "upper kitchen cabinets",
+      "steel dish rack",
+      "tiled backsplash wall",
+      "rising skillet steam",
+      "crisp morning daylight",
+      "soft blue shadows",
+      "warm cool contrast",
+      "humorous homey mood",
+      "candid elevated angle",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The broken yolk stays visible on the plate while the pan remains on the stove."
+    "animaCaption": "She leans against a bright home kitchen counter, resting one hand near a cutting board while holding a spatula above a skillet and staring determinedly down at a broken-yolk fried egg. Nearby sit a waiting dinner plate, soy sauce, eggshells in a bowl, and pepper. Clutter includes a potholder, a crooked salt shaker, and light stove splatters. A sunlit herb window stands left, cabinets and a dish rack sit right, and pale tiles fill the background. Crisp daylight contrasts cool cabinet shadows with rising steam in a candid elevated angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "cast-iron skillet with fried egg on stove",
+        "bbox": [
+          0.54,
+          0.34,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "sunlit kitchen window with potted herbs",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "upper kitchen cabinets and steel dish rack",
+        "bbox": [
+          0.1,
+          0.72,
+          0.72,
+          0.97
+        ]
+      }
+    ]
   }
 }

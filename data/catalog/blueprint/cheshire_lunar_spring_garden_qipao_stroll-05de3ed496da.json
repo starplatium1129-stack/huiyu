@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cheshire_lunar_spring_garden_qipao_stroll",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1088,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "cheshire_lunar_spring_garden_qipao_stroll",
-    "title": "柴郡 · 冰雪仙子新春旗袍漫步",
+    "title": "柴郡 · 冰雪水榭新春漫步",
     "category": "新春国风",
     "characterId": "cheshire_azur",
     "outfitId": "cheongsam_spring",
@@ -15,11 +15,11 @@
       "festival"
     ],
     "description": "张灯结彩的重樱东煌庭院雪景中，红灯笼在白雪屋檐下摇曳。柴郡身穿冰蓝刺金的高叉丝绸旗袍，肩披雪白狐毛披肩，双腿裹在薄透白丝中亭亭玉立。她俏皮地单脚点地转身，高叉下白皙丰腴的腿根若隐若现，笑颜如春花般灿烂——「亲爱的快看！东煌的这套旗袍是不是显得柴郡更可爱了呢？」",
-    "location": "积雪覆檐的东煌水榭回廊",
-    "action": "身穿高叉旗袍单脚轻盈转身，手提毛绒暖手筒，双马尾与猫耳发箍相映",
+    "location": "积雪覆檐的东煌水榭朱红回廊",
+    "action": "轻盈侧坐于覆雪回廊的朱红木栏边，一手轻托绒毛暖手筒，微微回首凝视飘落枝头的雪花与碧波倒影",
     "timeOfDay": "下午",
     "lighting": "红灯笼暖光与庭院白雪漫射的明丽冷暖交织",
-    "camera": "full body, three-quarter view, flowing fabric",
+    "camera": "wide scenic corridor composition framing curved snowy eaves and red lanterns",
     "mood": "明媚喜庆",
     "sceneTags": [
       "cheongsam",
@@ -32,22 +32,73 @@
       "fake_hair_ornament",
       "smile"
     ],
-    "promptProse": "Holding the fur muff near her waist, she turns lightly on one foot in the snowy garden. Warm lanterns and cool snowlight meet across the qipao beneath the red eaves.",
+    "promptProse": "She perches gracefully sideways along the carved vermilion railing of a lakeside pavilion corridor blanketed in crisp winter snow. Her hands cradle a soft plush hand warmer resting on her lap, while swirling snow flurries drift gently past curved glazed roof tiles overhead. Turning her bright cheerful smile sideways toward falling snowflakes settling onto blooming red plum branches, she radiates lively festive warmth amid quiet winter chill. Round crimson paper lanterns glow tenderly beneath dark timber beams, casting warm amber reflections across the still jade pond below. Open stone causeways and misty winter mountains recede quietly into pale afternoon fog, preserving classic eastern garden depth and graceful seasonal balance.",
     "promptTokens": [
-      "garden",
-      "twirling",
-      "snow",
-      "lantern",
-      "full body",
-      "fur muff",
-      "holding muff",
-      "one foot raised",
-      "smile",
-      "lantern light",
-      "reflected light"
+      "eastern pavilion corridor",
+      "vermilion railing",
+      "winter snow",
+      "perched sideways",
+      "plush hand warmer",
+      "red paper lanterns",
+      "curved tiled eaves",
+      "red plum blossoms",
+      "falling snowflakes",
+      "cheerful smile",
+      "sideways gaze",
+      "jade pond reflection",
+      "misty winter hills",
+      "dark timber beams",
+      "stone causeway",
+      "festive atmosphere",
+      "amber lantern glow",
+      "cool icy tones",
+      "afternoon haze",
+      "seasonal contrast",
+      "carved woodwork",
+      "delicate flurries",
+      "open corridor view",
+      "calm water surface",
+      "graceful garden depth",
+      "traditional architecture",
+      "soft winter light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "She turns lightly on one foot, holding the fur muff near her waist."
+    "recommendedSize": "1536x960",
+    "animaCaption": "Along a snowy eastern pavilion corridor in afternoon light, she rests perched sideways against a vivid red lacquered railing. Cradling a fluffy round hand warmer close in both hands, she turns her sparkling smile softly toward drifting snowflakes and red plum blossoms. Curved dark roof eaves piled thickly with fresh snow shelter glowing vermilion paper lanterns swaying calmly overhead. Below the balustrade, pale jade pond water mirrors icy branches and misty winter hills fading into silver haze. Balanced horizontal framing contrasts warm festive reds against serene frosty blues.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing round red paper lanterns under snowy eaves",
+        "bbox": [
+          0.05,
+          0.08,
+          0.32,
+          0.88
+        ]
+      },
+      {
+        "caption": "carved vermilion lacquered pavilion railing",
+        "bbox": [
+          0.61,
+          0.04,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "blooming red plum branch dusted with fresh snow",
+        "bbox": [
+          0.16,
+          0.69,
+          0.6,
+          0.97
+        ]
+      }
+    ]
   }
 }

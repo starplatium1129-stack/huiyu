@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lappland_biker_midnight_highway_drift",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 674,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "斜靠在黑色重型改装机车旁，手指转动车钥匙，皮衣敞开露出小蛮腰，狂野挑衅",
-    "camera": "cowboy shot, low angle",
+    "action": "斜靠在黑色重型改装机车旁，手指转动金属车钥匙，望向远处流淌的车河露出张扬笑意",
+    "camera": "low-angle wide environmental framing, slightly off-center",
     "category": "街头日常",
     "characterId": "lappland_arknights",
     "coverageTags": [
@@ -20,20 +20,37 @@
     "mood": "狂野叛逆",
     "negativeTokens": [],
     "outfitId": "casual_leather",
-    "promptProse": "Lappland leans beside her heavy motorcycle and spins its keys around one finger with a challenging grin. The headlamp lights the near guardrail while distant city neon traces the elevated roads below.",
+    "promptProse": "On a concrete overpass lookout above a glowing midnight highway, she leans back casually against the fuel tank of a matte-black custom motorcycle. One hand rests on the cool metal seat while her other fingers spin a silver ignition key in a relaxed arc. She turns her head sideways toward the sweeping ribbons of amber and crimson traffic lights below, wearing a bold, playful smirk. Wind sweeps across the elevated terrace past weathered steel guardrails, asphalt cracks, and sodium streetlamps casting sharp rim light across the chassis. Deep indigo sky stretches above distant skyscraper silhouettes while subtle bokeh blurs the expressway lanes beneath her.",
     "promptTokens": [
-      "motorcycle",
-      "keys",
-      "highway",
-      "night",
-      "from below",
-      "leaning",
-      "spinning keys",
-      "grin",
-      "headlight",
-      "neon"
+      "overpass lookout",
+      "midnight highway",
+      "custom motorcycle",
+      "matte black chassis",
+      "silver key",
+      "leaning pose",
+      "sideways gaze",
+      "playful smirk",
+      "concrete terrace",
+      "steel guardrail",
+      "sodium streetlamp",
+      "amber rim light",
+      "crimson tail lights",
+      "distant skyline",
+      "indigo night sky",
+      "asphalt texture",
+      "chrome exhaust",
+      "city bokeh",
+      "windswept atmosphere",
+      "low angle",
+      "wide framing",
+      "urban overlook",
+      "dramatic shadows",
+      "nocturnal mood",
+      "cinematic depth",
+      "metallic reflections",
+      "cool night air"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "highway",
       "overlook",
@@ -47,7 +64,42 @@
       "smirk"
     ],
     "timeOfDay": "午夜",
-    "title": "拉普兰德 · 午夜公路的狂放飞驰",
-    "animaCaption": "The motorcycle headlamp lights the nearby guardrail beneath the distant neon."
+    "title": "拉普兰德 · 午夜公路的狂放停驻",
+    "animaCaption": "She leans casually against a matte-black custom motorcycle on a concrete overpass lookout overlooking a bright midnight highway. Turning sideways, she gazes toward the glowing traffic lanes below with a bold, playful smirk while spinning a silver key between her fingers. Overhead sodium streetlamps throw crisp amber highlights across the steel guardrails, asphalt surface, and chrome exhaust pipes. Distant skyscraper silhouettes stand against a deep indigo night sky filled with faint urban haze. The wide environmental framing places the motorcycle and sweeping highway curves clearly across the scene with balanced depth.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "matte-black custom motorcycle parked beside concrete curb",
+        "bbox": [
+          0.36,
+          0.42,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "steel highway guardrail overlooking glowing traffic lanes",
+        "bbox": [
+          0.46,
+          0,
+          0.72,
+          0.44
+        ]
+      },
+      {
+        "caption": "tall sodium streetlamp glowing over overpass terrace",
+        "bbox": [
+          0.02,
+          0.72,
+          0.45,
+          0.92
+        ]
+      }
+    ]
   }
 }

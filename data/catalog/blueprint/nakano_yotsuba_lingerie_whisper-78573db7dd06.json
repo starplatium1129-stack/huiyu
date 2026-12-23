@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3391,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:33:33.025688300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_yotsuba_lingerie_whisper",
     "characterId": "nakano_yotsuba",
-    "title": "中野四叶 · 朝风露台的四叶灿笑",
+    "title": "中野四叶 · 朝风露台的元气伸展",
     "category": "私密内衣",
-    "action": "正在阳台上做晨间伸展，双手向上拉伸展示柔韧腰腹，回头看到你时绽开毫无防备的元气灿笑，绿缎带随风飘扬。",
-    "location": "清晨的阳光露台，木质花架上摆放着几盆绿意盎然的吊兰与多肉",
+    "action": "坐于阳光露台木凳上高举双臂迎风舒展，朝绿意花架方向绽开明亮灿笑",
+    "location": "初夏清晨摆放吊兰与多肉的阳光木露台",
     "timeOfDay": "初夏清晨六点的活力朝气",
     "lighting": "明艳的初夏晨光自侧面泼洒而入，在紧致白皙的小腹与修长四肢上泛起健康光芒",
-    "camera": "wide shot, low angle, rear three quarter view, 侧后仰角全身镜头，捕捉双手上举时伸展的优美脊柱线条与回眸笑容",
+    "camera": "bright airy low-angle three-quarter shot framed through sunlit terrace plants",
     "mood": "如向日葵般灿烂纯净的治愈活力，毫无保留的开朗与健美魅力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "清晨的阳光露台，木质花架上摆放着几盆绿意盎然的吊兰与多肉。正在阳台上做晨间伸展，双手向上拉伸展示柔韧腰腹，回头看到你时绽开毫无防备的元气灿笑，绿缎带随风飘扬。 她微微抬眸轻语——“早上好上杉同学！今天天气超级棒哦！要不要和四叶一起做一套晨间伸展操呀，诶嘿嘿~”",
     "outfitId": "clover_athletic_camisole",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,25 +38,76 @@
       "rear_three_quarter_view"
     ],
     "promptTokens": [
-      "wide shot",
-      "low angle",
-      "rear three quarter view",
-      "balcony",
-      "railing",
-      "morning",
-      "sunlight",
-      "dim lighting",
-      "smile",
-      "white binding trim",
-      "racerback cut",
-      "side-slit runner shorts",
-      "energetic athletic sleep set",
-      "cheerful sunny homewear"
+      "1girl",
+      "solo",
+      "seated on bench",
+      "stretching arms up",
+      "bright smile",
+      "off-camera gaze",
+      "early morning",
+      "sunny balcony",
+      "wooden planter rack",
+      "spider plants",
+      "succulent pots",
+      "terracotta pots",
+      "morning breeze",
+      "crisp sunlight",
+      "blue sky",
+      "pale clouds",
+      "timber railing",
+      "vibrant greenery",
+      "dew highlights",
+      "fresh atmosphere",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "energetic mood",
+      "bright palette",
+      "summer dawn",
+      "airy composition",
+      "natural shadows",
+      "clear focus",
+      "cheerful warmth",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Nakano Yotsuba relaxes in stretching arms upward on sunny balcony, wearing a bright clover green breathable athletic cami. Stretching arms upward on sunny balcony, energetic radiant smile, green ribbon hair accessory amidst bright orange hair, toned supple waistline, potted lush green plants, dazzling clear blue morning sky.",
-    "animaCaption": "Nakano Yotsuba relaxes in stretching arms upward on sunny balcony, wearing a bright clover green breathable athletic cami.",
+    "promptProse": "Seated playfully atop a breezy balcony bench surrounded by potted greenery at six in the morning, she stretches both arms skyward in an energetic wake-up arch. Her cheerful smile opens warmly toward a wooden planter rack lined with trailing spider plants and plump clay pots of succulents. Crisp early-summer sunlight cuts diagonally across the timber railing, catching floating dew sparkles and vibrant lime leaves swaying in the gentle wind. Pale blue morning clouds drift beyond bright rooftop tiles framed neatly behind her lifted elbows. The lively, sun-drenched framing overflows with youthful energy, crisp air, and hopeful daylight.",
+    "animaCaption": "She sits on a sunlit wooden balcony bench early in the morning, lifting both arms overhead in a refreshing full stretch. Turning sideways off-camera with a radiant, carefree grin, she greets the crisp early-summer breeze blowing past potted plants. A rustic wooden rack brims with trailing spider plants and terracotta succulent pots glowing beneath crisp golden dawn light. Clean sky blue and pale rooftop silhouettes brighten the airy horizon beyond the balcony rail. This vibrant low-angle three-quarter shot radiates refreshing warmth and morning optimism.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden planter rack filled with spider plants and succulents",
+        "bbox": [
+          0.24,
+          0.68,
+          0.88,
+          0.98
+        ]
+      },
+      {
+        "caption": "sunlit balcony timber railing against morning sky",
+        "bbox": [
+          0.54,
+          0.02,
+          0.96,
+          0.66
+        ]
+      },
+      {
+        "caption": "terracotta potted plants along the breezy deck corner",
+        "bbox": [
+          0.64,
+          0.04,
+          0.96,
+          0.28
+        ]
+      }
+    ]
   }
 }

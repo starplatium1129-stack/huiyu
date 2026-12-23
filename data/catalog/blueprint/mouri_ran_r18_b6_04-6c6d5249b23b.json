@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_r18_b6_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1616,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "mouri_ran_r18_b6_04",
-    "title": "毛利兰 · 握着关机手机床单上的深情等待自持",
+    "title": "毛利兰 · 握着手机床畔的深夜思念",
     "category": "私密自持",
     "characterId": "mouri_ran",
     "description": "看着手机屏幕上毫无回音的未接来电。小兰完全赤裸地躺在粉色被褥上，将手机紧紧贴在心口。修长的美腿大开，手指在温热泥泞的下身深处急促抽送，身体泛起极度思念的粉色红晕，眼泪彻底崩溃涌出——「新一……大笨蛋……我到底还要等你多久啊……哈啊……」",
-    "location": "小兰闺房单人床·深夜",
-    "action": "仰卧床榻手机贴胸全裸自抚抽送，健美长腿大开，泪如雨下动情绝顶",
+    "location": "深夜寂静的整洁单人卧房床榻",
+    "action": "斜卧在床榻软枕上将暗屏手机轻贴胸前，眼眸微润地望向月色窗外",
     "timeOfDay": "night",
     "lighting": "silver_moonlight",
-    "camera": "high angle, from above, intimate medium shot",
+    "camera": "soft high-angle diagonal shot over the quiet bed, silvery moonlight slicing across the wrinkled quilt toward her resting silhouette",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "on_bed",
@@ -29,26 +29,41 @@
       "from_above",
       "medium_shot"
     ],
-    "promptProse": "Captured from a tender high angle bathed in silver bedroom moonlight, completely nude adult Ran lies back across rumpled sheets with spread legs. Pressing her powered-off flip phone against her bare chest with one hand, she touches herself quietly between her thighs with the other in longing solitude.",
+    "promptProse": "Inside a quiet Japanese bedroom late at night, she reclines gently across a neat single bed with soft pillows tucked behind her shoulders. Both hands cradle a dark, silent flip phone lightly over her heart while a quiet longing softens her expression. Her glistening eyes drift sideways toward the open curtain gap, following the faint path of silver moonlight across the pale wooden floor. A small desk clock glowing softly in the dim corner marks the late hour beside a neatly folded stack of notebooks. Velvet indigo shadows and delicate window light lend the solitary bedroom moment a poignant, tender stillness.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "bare breasts",
-      "masturbation",
-      "fingering",
-      "on back",
-      "spread legs",
-      "holding flip phone",
-      "phone against chest",
-      "bed",
-      "bed sheet",
-      "moonlight",
-      "high angle",
-      "from above",
-      "medium shot"
+      "quiet bedroom",
+      "midnight",
+      "reclining on bed",
+      "pale bedding",
+      "soft pillows",
+      "silent phone",
+      "hands at chest",
+      "sheer curtains",
+      "silver moonlight",
+      "window shadows",
+      "bedside table",
+      "glowing clock",
+      "small plant",
+      "wooden floor",
+      "wistful gaze",
+      "glistening eyes",
+      "off-camera gaze",
+      "tender longing",
+      "indigo shadows",
+      "soft contrast",
+      "high-angle",
+      "diagonal wide shot",
+      "poignant mood",
+      "solitary night",
+      "calm interior",
+      "minimalist room",
+      "delicate light",
+      "restless quiet",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -64,6 +79,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Viewed from a quiet high angle over moonlit bedsheets, completely nude adult Ran lies on her back with parted legs, clutching a darkened flip phone tight against her bare chest with one hand while her other hand touches gently between her thighs."
+    "animaCaption": "She rests reclined on her side across soft pale bedding in a hush-quiet bedroom illuminated only by midnight moonlight. Holding a silent dark phone close against her chest, she stares wistfully toward the sheer curtained window off-camera. A delicate sheen glistens in her lowered eyes, capturing quiet patience and deep late-night longing. Soft window bars cast pale silver bands over the bedside table, potted plant, and folded cotton blanket. The tranquil nocturnal atmosphere feels intimate, bittersweet, and gently restrained.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "mobile phone",
+        "bbox": [
+          0.44,
+          0.44,
+          0.56,
+          0.54
+        ]
+      },
+      {
+        "caption": "curtained window",
+        "bbox": [
+          0.06,
+          0.66,
+          0.6,
+          0.98
+        ]
+      },
+      {
+        "caption": "bedside table",
+        "bbox": [
+          0.48,
+          0.04,
+          0.84,
+          0.22
+        ]
+      }
+    ]
   }
 }

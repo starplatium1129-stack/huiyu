@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_park_grass_break",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1831,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yamada_ryo_park_grass_break",
     "characterId": "yamada_ryo",
@@ -12,26 +12,42 @@
     "category": "现代日常",
     "outfitId": "shuka_school_uniform",
     "description": "放学后的街心公园树荫下，凉穿着秀华校服懒洋洋地斜靠在木长椅上，掏出空空如也的零钱包叹了口气，随后若无其事地将一根草叶叼在嘴角——「为了买那把70年代的电贝斯……今天就靠光合作用活着好了。波奇什么时候来呢？」",
-    "action": "斜倚在木椅上翻开空钱包，嘴角叼着一根草叶",
-    "location": "下北泽绿荫公园木长椅",
+    "action": "慵懒地斜倚在木长椅靠背上，双手翻开干瘪的空钱包对着夕阳端详，嘴角惬意地叼着一根青绿草叶，目光淡然望向摇曳树影",
+    "location": "黄昏绿荫斑驳的下北泽公园木长椅",
     "timeOfDay": "黄昏",
     "mood": "幽默散漫",
     "lighting": "树叶缝隙漏下的金黄斑驳光影",
-    "camera": "lazily tilted dutch angle, slightly low three-quarter view along park bench, cowboy shot",
+    "camera": "laid-back golden horizontal framing beneath shaded leafy park trees",
     "promptTokens": [
+      "solo",
+      "1girl",
+      "slouching",
+      "seated",
       "park bench",
-      "leaning back",
+      "holding wallet",
       "empty wallet",
-      "holding blade of grass",
       "grass in mouth",
-      "dappled sunlight",
-      "trees",
-      "cowboy shot",
       "deadpan",
-      "slightly low angle",
-      "dutch angle",
-      "three-quarter view",
-      "depth of field"
+      "looking upward",
+      "cool expression",
+      "neighborhood park",
+      "wooden bench",
+      "leafy trees",
+      "clover grass",
+      "gravel path",
+      "park lamp",
+      "sunset",
+      "golden hour",
+      "dappled sunlight",
+      "amber shadows",
+      "evening breeze",
+      "relaxed posture",
+      "comedic calm",
+      "laid-back vibe",
+      "urban park",
+      "warm palette",
+      "depth of field",
+      "photo background"
     ],
     "sceneTags": [
       "park",
@@ -46,12 +62,47 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Shot from a lazily tilted, slightly low three-quarter angle along the dappled park bench, she slumps back peering into an open empty leather wallet with a dry deadpan stare and a blade of grass perched at her lips.",
+    "promptProse": "Slouched effortlessly sideways across a slatted wooden park bench beneath leafy Shimokitazawa trees at dusk, she crosses one leg loosely while resting her shoulders lazily against the backrest. Both hands hold open a completely flat, empty leather wallet angled toward the warm golden rays to verify its bleak emptiness with deadpan seriousness. A fresh slender blade of green grass rests casually between her lips as her cool, unbothered gaze drifts upward toward swaying treetop silhouettes. Dappled amber sunlight sprinkles softly across fallen clover leaves, shaded gravel paths, and quiet park lampposts turning warmly on in the distance. Breezy deadpan charm meets mellow evening radiance, turning frugal lounging into understated comedic cool.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Shot from a lazily tilted, slightly low three-quarter angle along the park bench, she glances into her empty open wallet with a blade of grass at her lips."
+    "animaCaption": "She slouches lazily across a slatted wooden bench in a shaded leafy neighborhood park during warm sunset hours. Holding a completely empty folded leather wallet open in both hands, she inspects it with cool deadpan calm. A fresh blade of green grass rests effortlessly at the corner of her lips as she gazes serenely upward into swaying branches. Golden dappled light paints soft speckles over clover lawns, gravel trails, and glowing distant park lamps. Relaxed twilight warmth shapes a wonderfully dry, laid-back comedic mood.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a flat empty folded leather wallet held open in warm golden sunlight",
+        "bbox": [
+          0.46,
+          0.36,
+          0.66,
+          0.58
+        ]
+      },
+      {
+        "caption": "a slatted wooden park bench shaded deeply beneath leafy branches",
+        "bbox": [
+          0.56,
+          0.04,
+          0.96,
+          0.9
+        ]
+      },
+      {
+        "caption": "glowing distant park lampposts beside sunlit clover and gravel paths",
+        "bbox": [
+          0.06,
+          0.62,
+          0.54,
+          0.98
+        ]
+      }
+    ]
   }
 }

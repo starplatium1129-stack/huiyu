@@ -1,39 +1,54 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_greenhouse_facility",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 717,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "蹲在苗圃边查看新芽",
-    "camera": "three quarter view, medium shot",
+    "action": "安静蹲在金属栽培槽旁，指尖小心翼翼触碰刚破土的翠绿嫩芽，眉眼专注带着欣慰浅笑",
+    "camera": "clean wide sci-fi greenhouse shot along gleaming hydroponic trays leading toward curved reinforced dome glass",
     "category": "塔罗斯科幻",
     "characterId": "perlica_arknights",
     "description": "在异星模拟生态种植舱的恒温苗圃旁，佩丽卡蹲下身子，极其专注地观察着第一株破土而出的绿色嫩芽。她转过脸向你露出极其罕见的温柔浅笑——「看，管理员。即便是在这片严酷的荒原上，只要给予足够的耐心与养分，生命也依然能够倔强地生根发芽。」",
     "id": "perlica_arknights_greenhouse_facility",
     "lighting": "warm grow-light",
-    "location": "终末地生态舱",
+    "location": "洁白明亮的科幻生态舱苗圃前，LED植物生长灯洒下柔和光线",
     "mood": "温柔耐心",
     "negativeTokens": [],
     "outfitId": "greenhouse_facility_uniform",
-    "promptProse": "Squatting beside a climate-controlled raised planter inside an Endfield botanical greenhouse, Perlica wears her cyan-piped white cropped work jacket and charcoal utility trousers. Reaching gently near a tiny green sprout pushing cleanly out of dark soil, she turns back over her shoulder to share a rare, quiet smile with the viewer. Warm overhead grow-lights bathe the glass canopy, metal beds, and tender green leaves.",
+    "promptProse": "Inside a spotless orbital botanical pod lined with gleaming white alloy framing and curved reinforced glass domes, soft spectrum grow-lights illuminate neat rows of hydroponic trays. Crouched lightly beside a waist-high cultivation rack, she steadies her balance gracefully while extending one slender fingertip delicately toward a fragile green sprout. Her focused expression softens with a quiet hopeful smile as crisp water droplets glisten across dark nutrient soil and brushed aluminum piping. Overhead misting nozzles release faint shimmering plumes catching cool teal and pale daylight reflections across clean grated walkways. The crisp wide framing balances sleek frontier engineering with fragile living wonder and serene scientific hope.",
     "promptTokens": [
-      "squatting",
-      "looking back",
-      "gentle smile",
-      "plant",
-      "sprout",
-      "soil",
-      "greenhouse",
-      "planter",
-      "glass",
-      "warm lighting",
-      "indoors",
-      "three quarter view",
-      "medium shot"
+      "sci-fi greenhouse pod",
+      "hydroponic tray rack",
+      "fragile green sprouts",
+      "led grow lights",
+      "curved glass dome",
+      "aluminum water piping",
+      "misting nozzles haze",
+      "dark nutrient soil",
+      "grated metal walkway",
+      "water droplets",
+      "crouched poised pose",
+      "fingertip near sprout",
+      "focused hopeful smile",
+      "in-scene gaze",
+      "scientific care",
+      "clean white alloy",
+      "cool teal daylight",
+      "pristine frontier tech",
+      "delicate organic contrast",
+      "bright even lighting",
+      "spacious dome interior",
+      "wide sci-fi framing",
+      "deep perspective",
+      "crisp reflections",
+      "detailed machinery",
+      "serene optimistic mood",
+      "painterly sci-fi",
+      "1girl"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "greenhouse",
       "plants",
@@ -45,7 +60,42 @@
     "title": "佩丽卡 · 生态舱",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Squatting beside the greenhouse planter bed in her cyan-piped white work jacket, Perlica turns from a tiny green sprout to offer the viewer a gentle, rare smile. Warm overhead grow-lights illuminate the glass module and fresh soil around her.",
-    "compositionIntent": "single"
+    "animaCaption": "She crouches gracefully beside a sleek hydroponic cultivation tray inside a bright futuristic greenhouse pod filled with young sprouts. Extending one careful fingertip softly toward a tiny vibrant green leaf, she watches with calm scientific focus and a faint hopeful smile. Cool spectrum LED grow bars glow cleanly above dark moist soil, aluminum water tubes, and misting nozzles releasing soft fine haze. Curved reinforced glass domes recede smoothly along spotless gridded walkways reflecting bright clean daylight. The crisp wide framing celebrates delicate emerging life surrounded by pristine frontier technology.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "hydroponic tray",
+        "bbox": [
+          0.48,
+          0.44,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "green sprout",
+        "bbox": [
+          0.42,
+          0.5,
+          0.6,
+          0.66
+        ]
+      },
+      {
+        "caption": "grow light bar",
+        "bbox": [
+          0.04,
+          0.06,
+          0.24,
+          0.94
+        ]
+      }
+    ]
   }
 }

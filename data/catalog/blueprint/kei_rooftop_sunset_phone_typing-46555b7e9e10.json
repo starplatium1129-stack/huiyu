@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "kei_rooftop_sunset_phone_typing",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2771,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kei_rooftop_sunset_phone_typing",
     "characterId": "karuizawa_kei",
     "outfitId": "advanced_nurturing_uniform",
-    "title": "轻井泽惠 · 天台黄昏紧握手机的指尖心事",
+    "title": "轻井泽惠 · 天台黄昏铁丝网旁的手机微光",
     "category": "Classroom of the Elite",
-    "description": "放学后的高度育成高中教学楼天台，惠身穿红色校服西装，背靠铁丝网紧握智能手机，看着专属联络人的屏幕，轻咬下唇神色复杂。",
-    "recommendedSize": "832x1216",
-    "location": "高度育成高中教学楼铁丝网天台",
-    "action": "背靠高耸铁丝网，双手捧着发光的智能手机屏幕，微风吹起马尾，神情带着依赖与悸动",
+    "description": "落日暮色漫过空旷的高中天台，她安静靠坐在高耸铁丝网栏边，低头双手捧着发光的手机屏幕，晚风轻拂发梢。",
+    "recommendedSize": "1536x960",
+    "location": "夕阳余晖洒满的校园教学楼铁丝网天台",
+    "action": "背靠高耸铁丝网席地斜坐，双手轻捧亮着微光的智能手机，垂眼专注编辑讯息。",
     "timeOfDay": "落日暮色",
-    "lighting": "金红交织的黄昏天光洒满天台，铁丝网投下交错斑驳网格阴影",
-    "camera": "slightly low three-quarter side angle along rooftop chain-link fence against blazing sunset sky, medium shot",
-    "mood": "心事重重，暗生情愫",
-    "promptProse": "Framed from a slightly low three-quarter side angle along the chain-link fence of the school rooftop against a blazing amber-and-violet sunset, Kei Karuizawa holds her glowing smartphone in both hands as evening wind tugs at her blonde ponytail.",
+    "lighting": "漫天橘粉晚霞从铁丝网外斜射而来，勾勒出柔和金边，屏幕在暮色中泛起微冷蓝光",
+    "camera": "天台斜低机位取景，利用铁丝网菱格透视拉出城市晚霞与青春孤寂感",
+    "mood": "温柔、悸动、带着黄昏依赖感与青春气息",
+    "promptProse": "Seated lightly against the base of a tall chain-link rooftop fence, she lowers her gaze away from the camera toward the softly glowing screen of a smartphone cupped carefully in both hands. Resting immediately beside her on the weathered concrete sit a chilled vending-machine drink can, a small pocket memo pad, and a stray key tag clipped to a fabric strap. Cracked paint flecks along the curb, scattered dry leaves caught in mesh corners, and faint footprints across the dusty surface add raw rooftop realism. Expansive chain-link fencing glows golden along the left perimeter, concrete stairwell housing anchors the right side, and shimmering city rooftops fade beneath stacked amber-violet clouds in the background. Warm sunset backlight balances faint screen cyan as evening breeze sways distant grass tufts in a low diagonal candid shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "red school blazer",
-      "pleated skirt",
-      "leaning against wire fence",
-      "holding glowing smartphone",
+      "seated",
+      "leaning on fence",
       "school rooftop",
-      "blazing amber violet sunset",
-      "windblown blonde ponytail",
-      "pensive expression",
-      "from side",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "photo background",
+      "looking down",
+      "off-camera gaze",
+      "smartphone glow",
+      "cupped hands",
+      "drink can",
+      "pocket memo pad",
+      "key tag",
+      "chain-link fence",
+      "concrete floor",
+      "dry leaves",
+      "stairwell housing",
+      "city rooftops",
+      "sunset clouds",
+      "golden hour",
+      "orange violet sky",
+      "cool screen light",
+      "evening breeze",
+      "youthful mood",
+      "quiet longing",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic dusk",
+      "nostalgic"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a slightly low three-quarter side angle along the rooftop wire fence against the blazing sunset, Kei clutches her glowing phone with windblown ponytail and quiet longing.",
+    "animaCaption": "Seated against the base of a tall rooftop fence, she looks down intently at the soft glowing screen of a smartphone held in both hands. A chilled drink can, pocket memo pad, and clipped key tag sit nearby on rough concrete. Dry leaves, paint flecks, and dusty footprints lend authentic rooftop detail. Golden chain-link fencing stretches left, a concrete stairwell rises right, and distant rooftops sit beneath violet-orange clouds behind. Warm sunset rim light meets cool screen glow in a low diagonal candid frame.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -55,6 +69,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall chain-link rooftop fence backlit by golden sunset",
+        "bbox": [
+          0.02,
+          0.02,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "a concrete rooftop stairwell painted in warm dusk light",
+        "bbox": [
+          0.08,
+          0.7,
+          0.84,
+          0.98
+        ]
+      },
+      {
+        "caption": "a chilled drink can and memo pad resting on concrete",
+        "bbox": [
+          0.68,
+          0.56,
+          0.9,
+          0.78
+        ]
+      }
     ]
   }
 }

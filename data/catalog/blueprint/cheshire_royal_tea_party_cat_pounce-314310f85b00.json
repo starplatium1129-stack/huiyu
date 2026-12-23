@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cheshire_royal_tea_party_cat_pounce",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1086,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "cheshire_royal_tea_party_cat_pounce",
-    "title": "柴郡 · 皇家红茶会的猫扑撒娇",
+    "title": "柴郡 · 皇家红茶会的俏皮撒娇",
     "category": "皇家茶会",
     "characterId": "cheshire_azur",
     "outfitId": "royal_maid",
@@ -15,11 +15,11 @@
       "iconic"
     ],
     "description": "盛开着白色蔷薇的皇家海军后花园遮阳伞下，三层甜点瓷盘摆满了刚出炉的草莓司康。柴郡戴着标志性的优雅的白色蕾丝女仆手套，整个人扑在铺着蕾丝桌布的圆桌边缘。黑色猫耳发箍欢快地扑棱着，翠绿色的大眼睛闪闪发亮，甜腻腻地向指挥官扑来——「亲爱的~！今天给柴郡准备了好多好多好吃的吗？快摸摸头，不然柴郡要抓你啦！」",
-    "location": "皇家海军玫瑰花园下午茶凉亭",
-    "action": "戴着蕾丝手套趴在茶桌上向前倾身扑抱，猫耳晃动，碧绿大眼满是撒娇笑意",
+    "location": "皇家花园玫瑰环绕的白色铸铁下午茶凉亭",
+    "action": "伏低身子趴在铺着洁白桌布的圆茶桌边，双手撑近三层甜点架向前俏皮探身，碧绿双眸亮晶晶地凝视茶杯热气",
     "timeOfDay": "午后",
     "lighting": "透过藤蔓蔷薇花架洒落的斑驳柔金暖光",
-    "camera": "cowboy shot, eye level",
+    "camera": "playful low tabletop angle across porcelain teaware and blooming rose trellises",
     "mood": "甜美治愈",
     "sceneTags": [
       "tea_party",
@@ -33,23 +33,73 @@
       "maid_dress",
       "happy"
     ],
-    "promptProse": "Bracing one gloved hand at the table edge, she reaches eagerly toward the Commander just beyond the frame. Light through the rose arbor touches the pastry stand and lace tablecloth.",
+    "promptProse": "She leans eagerly forward with both elbows resting atop a crisp round tablecloth inside a sunlit white wrought-iron garden gazebo. Resting her chin lightly near a floral porcelain teacup, she blinks bright emerald eyes playfully at delicate ribbons of rising bergamot steam and sweet pastries. A tiered silver serving tray stacked with pastel macarons, scones, and berry tarts sits beside her right elbow, bathed in warm dappled afternoon sunlight. Climbing pink and cream garden roses twine thickly up arched lattice columns behind her, framing manicured hedges and sunlit gravel paths. The low tabletop angle gives joyful closeness to the ornate teaware while keeping airy floral openness expanding smoothly into the blooming estate.",
     "promptTokens": [
-      "garden",
-      "tea table",
-      "scones",
-      "white roses",
+      "rose garden gazebo",
+      "white wrought iron",
+      "round tea table",
       "leaning forward",
-      "hand on table",
-      "reaching out",
-      "smile",
-      "pastry stand",
-      "lace tablecloth",
-      "dappled sunlight",
-      "cowboy shot"
+      "porcelain teacup",
+      "tiered pastry tray",
+      "pastel macarons",
+      "scones and tarts",
+      "climbing pink roses",
+      "lattice trellis",
+      "afternoon sunlight",
+      "dappled leaf shadows",
+      "playful expression",
+      "emerald eyes",
+      "rising tea steam",
+      "manicured hedges",
+      "white tablecloth",
+      "gravel garden path",
+      "silver teapot",
+      "low tabletop angle",
+      "floral abundance",
+      "warm sunlit air",
+      "estate lawn",
+      "cheerful mood",
+      "ornate filigree",
+      "soft bokeh background",
+      "inviting composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "One hand braces on the table edge as she reaches toward her companion just outside the frame."
+    "recommendedSize": "1536x960",
+    "animaCaption": "Inside a sunlit white wrought-iron rose gazebo, she leans cheerfully across a round tea table piled high with afternoon treats. Her arms brace lightly beside a delicate porcelain teacup as her sparkling green eyes follow curling wisps of warm aromatic steam. A glistening tiered tray loaded with scones and pastel pastries anchors the foreground under soft dappled leaf shadows. Dense clusters of blooming pink roses climb ornate trellises around her, opening outward toward sunny manicured garden lawns. Playful tabletop framing blends refined floral luxury with cozy lighthearted afternoon energy.",
+    "mossCharacterBox": [
+      0.21,
+      0.28,
+      0.87,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered silver tray stacked with scones and macarons",
+        "bbox": [
+          0.42,
+          0.68,
+          0.84,
+          0.93
+        ]
+      },
+      {
+        "caption": "floral porcelain teacup and matching teapot",
+        "bbox": [
+          0.64,
+          0.28,
+          0.82,
+          0.56
+        ]
+      },
+      {
+        "caption": "white wrought-iron trellis overgrown with pink roses",
+        "bbox": [
+          0.04,
+          0.04,
+          0.62,
+          0.34
+        ]
+      }
+    ]
   }
 }

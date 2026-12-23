@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vivy_sfw_b9_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1699,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "vivy_sfw_b9_05",
     "title": "Vivy · 海边录下第一首潮声",
@@ -12,11 +12,11 @@
     "characterId": "vivy",
     "outfitId": "sfw_beach",
     "description": "Vivy穿着白蓝泳装坐在海边舞台台阶，手持防水录音设备采集潮声；她听完回放后把耳机递向镜头，蓝发在海风里飘动，精确姿态里出现像人类一样的好奇。",
-    "location": "closed seaside amusement theater",
-    "action": "海边舞台阶梯上录潮声，回放后把防水耳机递给镜头分享",
+    "location": "静谧的露天海滨废弃小剧场阶梯",
+    "action": "坐在面朝大海的露天舞台阶梯上，双手轻扶小型便携录音机与音频线，仰头迎着海风望向蔚蓝潮汐。",
     "timeOfDay": "日间",
     "lighting": "sunlit afternoon with cool ocean reflections",
-    "camera": "three quarter view, medium shot",
+    "camera": "broad horizontal framing along weathered concrete theater steps overlooking the bright sparkling ocean",
     "mood": "把潮声写进新的幸福记录",
     "sceneTags": [
       "swimsuit",
@@ -30,26 +30,37 @@
       "sea_breeze",
       "afternoon_light"
     ],
-    "promptProse": "Seated on the weathered concrete steps of a closed seaside amusement theater in her white-and-blue one-piece swimsuit and cropped white stage jacket, Vivy holds a compact waterproof audio recorder in one hand after capturing the tide. She extends the tethered earpiece toward the viewer with her other hand, her composed posture softened by a curious, genuine smile as the coastal breeze stirs her hair. Bright afternoon sunlight reflects off the sparkling ocean beyond the empty stage steps.",
+    "promptProse": "She sits quietly upon the sun-warmed concrete steps of an abandoned open-air seaside theater overlooking an endless sparkling ocean during mid-day. Her fingertips rest gently on a compact portable field recorder sitting beside coiled waterproof audio cables on the worn step. With luminous serene wonder, her gaze reaches far off-camera across rolling sapphire waves breaking gently against weathered seawalls. Chipped wooden stage planks, fluttering salt-air grasses, and distant empty seating arcs frame the quiet forgotten venue. Crisp bright coastal sunlight pours cleanly over concrete and sea foam alike, capturing the hopeful birth of a brand-new melody.",
     "promptTokens": [
-      "sitting",
-      "stairs",
-      "holding",
-      "audio recorder",
-      "earphones",
-      "outstretched hand",
-      "curious",
-      "gentle smile",
-      "wind",
-      "ocean",
-      "stage",
-      "afternoon",
-      "sunlight",
-      "three quarter view",
-      "medium shot"
+      "abandoned seaside amphitheater",
+      "sparkling blue ocean",
+      "bright coastal daylight",
+      "seated on concrete steps",
+      "resting hand near recorder",
+      "compact field audio recorder",
+      "coiled audio cable",
+      "luminous serene gaze",
+      "off-camera gaze",
+      "gazing at ocean waves",
+      "weathered stone stage",
+      "chipped wooden planks",
+      "wild coastal grasses",
+      "empty curved seating arcs",
+      "rolling sapphire waves",
+      "white sea foam",
+      "crisp salt breeze",
+      "airy pale blue sky",
+      "hopeful poetic mood",
+      "broad horizontal framing",
+      "shallow depth of field",
+      "tactile weathered concrete",
+      "sparkling sunlit horizon",
+      "quiet musical inspiration",
+      "clean bright natural light",
+      "serene solitary pause"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,7 +70,33 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "Seated on the seaside theater steps in her cropped white jacket over her blue-and-white swimsuit, Vivy holds a waterproof recorder in one hand and offers an earpiece toward the viewer with a curious smile. Crisp afternoon sunlight glints across the ocean behind her.",
-    "compositionIntent": "single"
+    "animaCaption": "She perches gently on sunlit weathered concrete steps of a quiet seaside amphitheater overlooking sparkling blue waters. One hand rests softly beside a small handheld sound recorder and neat audio wire resting on the step ledge. Her clear blue eyes gaze wistfully off-camera across gentle rhythmic ocean waves rolling past the seawall. Faded stage boards, wild coastal weeds, and curving stone steps recede softly into bright airy sea breeze. Crisp midday daylight floods the open theater, filling the solitary musical moment with calm hope and wonder.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "portable audio recorder",
+        "bbox": [
+          0.56,
+          0.62,
+          0.74,
+          0.78
+        ]
+      },
+      {
+        "caption": "sparkling blue ocean horizon",
+        "bbox": [
+          0.04,
+          0.04,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

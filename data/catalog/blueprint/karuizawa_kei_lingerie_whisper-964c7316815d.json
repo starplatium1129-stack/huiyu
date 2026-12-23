@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "karuizawa_kei_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3465,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-20T09:56:49.046962+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "karuizawa_kei_lingerie_whisper",
     "characterId": "karuizawa_kei",
-    "title": "轻井泽惠 · 吹完头发涂指甲油的娇羞撒娇",
+    "title": "轻井泽惠 · 晚间公寓的指尖彩绘",
     "category": "私密内衣",
-    "action": "侧坐在床角拿着小毛刷给脚趾涂抹粉色指甲油，金发披散，抬头看向清隆，眼神充满完全交付的信赖",
-    "location": "高度育成高中轻井泽个人公寓床沿地毯前",
+    "action": "侧坐在床沿软垫上低头手持小毛刷轻涂指甲油，金发披散肩头，唇角扬起温柔信赖的浅笑",
+    "location": "柔光映照的现代公寓床沿与绒地毯旁",
     "timeOfDay": "晚间",
     "lighting": "梳妆台暖黄射灯照亮刚洗完吹干的金色长卷发，在香槟米色丝缎蕾丝细带吊带短裙上泛起温柔的光泽",
-    "camera": "high angle, three-quarter view, full body, depth of field",
+    "camera": "Cozy elevated bedroom framing across soft bedside carpet and bed edge",
     "mood": "纯真娇羞、完全信赖、初恋少女的深情交付",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "高级公寓单人房内散发着沐浴露花香的夜晚。轻井泽惠刚刚吹干那头漂亮的金色长发，换上一袭香槟米色的丝缎细带吊带短裙，裙摆带有细密的蕾丝荷叶边。她侧坐在床沿，双脚踩在软垫上，纤细的手指正拿着粉色指甲油细细刷着脚趾甲。看见清隆坐在旁边看书，她悄悄抬起眼眸，心跳加速地把涂好的脚趾轻轻朝他那边伸了伸，语气带着少女独有的娇憨与试探——「清隆……你看这个颜色好看吗？……真是的，别只顾着看书不看我嘛。今晚……能帮我把另一只脚也涂好吗？」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -44,27 +44,84 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "sitting",
-      "champagne silk slip dress",
-      "painting toenails",
-      "blonde wavy hair",
-      "sweet blush",
-      "bed corner",
-      "cozy",
-      "vanity light",
-      "warm lighting",
-      "soft lighting",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "looking up",
-      "full body",
-      "depth of field"
+      "1girl",
+      "solo",
+      "seated",
+      "bed edge",
+      "leaning forward",
+      "holding brush",
+      "gentle smile",
+      "looking down",
+      "golden hair",
+      "modern bedroom",
+      "cream rug",
+      "white bedding",
+      "wooden nightstand",
+      "linen lamp",
+      "hair dryer",
+      "cosmetic tray",
+      "nail polish bottle",
+      "sheer curtains",
+      "evening",
+      "warm peach light",
+      "twilight",
+      "cozy interior",
+      "soft shadows",
+      "shallow depth of field",
+      "horizontal framing",
+      "photo background",
+      "relaxed mood",
+      "domestic warmth",
+      "intimate light"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a high-angle three-quarter full-body perspective beside her dorm bed late at night, Kei Karuizawa sits along the mattress edge in a champagne-beige eyelash-lace silk slip, carefully applying pink polish to her toenails while peeking upward with blow-dried honey-blonde curls and tender, devoted trust.",
-    "animaCaption": "Seated on the mattress edge under golden vanity sconce light, Kei bends forward carefully painting her toenails and peeks up at the viewer with flushed cheeks.",
+    "promptProse": "In a tidy modern apartment bedroom during evening hours, she sits sideways along the soft corner of the bed right above a plush cream floor rug. Leaning forward with golden hair spilling smoothly across her shoulder, she holds a tiny polish brush delicately and keeps her bright smile turned softly toward the warm nightstand lamp. A sleek hair dryer, small tray of clear bottles, and neatly folded pastel cloth rest arranged nearby across the quiet tabletop. Soft peach light pools generously over the wooden floor planks while muted blue city glow lingers just beyond the drawn curtains. Calm evening stillness fills the intimate space, framing a light, comfortable moment of unhurried domestic warmth.",
+    "animaCaption": "She sits sideways along the edge of a soft bed above a plush cream rug inside a warm modern apartment bedroom. Holding a slender nail polish brush in one hand, she smiles gently downward as long golden locks cascade softly across her shoulder. Nearby on the wooden nightstand sit a compact hair dryer, pastel cosmetic tray, and glowing linen-shaded lamp. Evening twilight brushes softly against the drawn window curtains opposite the cozy pool of amber light. Quiet shadows and airy textures give the relaxed late-night routine a tender, lived-in sense of comfort.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "linen-shaded nightstand lamp glowing warmly",
+        "bbox": [
+          0.12,
+          0.72,
+          0.54,
+          0.94
+        ]
+      },
+      {
+        "caption": "plush cream floor rug beneath bed edge",
+        "bbox": [
+          0.74,
+          0.04,
+          0.98,
+          0.92
+        ]
+      },
+      {
+        "caption": "cosmetic tray and compact dryer on wooden table",
+        "bbox": [
+          0.46,
+          0.66,
+          0.7,
+          0.92
+        ]
+      },
+      {
+        "caption": "soft white bed edge with layered pillows",
+        "bbox": [
+          0.36,
+          0.04,
+          0.78,
+          0.52
+        ]
+      }
+    ]
   }
 }

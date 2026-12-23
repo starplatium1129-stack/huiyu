@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_seedling_box",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3067,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "mon3tr_arknights_seedling_box",
     "characterId": "mon3tr_arknights",
@@ -12,11 +12,11 @@
     "title": "Mon3tr · 新发的芽",
     "category": "泰拉日常",
     "description": "幼苗长出第二片叶子，她记录下高度，又把培养盒推回适合照光的位置。",
-    "location": "温室",
-    "action": "观察培育盒里的幼苗",
+    "location": "晨光通透的恒温玻璃温室",
+    "action": "坐在温室木凳上微微俯身，双手轻托培育盒两侧透明边框，目光专注安静观察泥土中刚冒头的一抹嫩绿幼苗。",
     "timeOfDay": "上午",
     "lighting": "温室日光",
-    "camera": "中景，幼苗与玻璃窗同框",
+    "camera": "bright botanical side framing surrounded by misted glass panels and hanging fern baskets",
     "mood": "好奇",
     "sceneTags": [
       "standing",
@@ -26,32 +26,77 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Inside a humid, lush hydroponics bay, Mon3tr crouches beside a tiered seedling tray, gently inspecting a fragile emerald sprout pushing through nutrient sponge cubes. Soft automated grow-lights cast violet and white illumination across leafy hydroponic tubes, water reservoirs, and her dark hair and cat ears.",
-    "animaCaption": "Crouching beside a tiered seedling box in the sunlit greenhouse, she leans close to inspect a fragile green sprout with two fresh leaves. Morning daylight through the glass panes shimmers over the trays and water tubes.",
+    "promptProse": "She sits thoughtfully forward on a narrow wooden bench inside a radiant glass greenhouse humming with soft morning warmth. Both hands gently steady the clear acrylic rim of a dark soil seedling tray filled with tiny emerald sprouts. Her quiet gaze stays locked intently downward on the fragile new leaves beaded with microscopic mist droplets. Crisp sunlight pours through arched overhead glass panes, warming hanging fern baskets, copper watering cans, and damp cedar shelving receding into soft airy greenery. Fresh botanical greens, luminous mist, and clean morning daylight evoke calm scientific wonder.",
+    "animaCaption": "She sits forward on a timber bench inside a sunlit glass greenhouse, steadying a clear seedling tray with both hands. Her calm gaze focuses intently downward on tender green sprouts rising freshly from dark soil. Overhead glass arches fill the humid air with bright daylight, illuminating hanging ferns and a polished copper watering can. Damp wooden shelves and potted succulents soften peacefully into lush emerald blur. Crisp greens and pearly highlights reflect gentle botanical curiosity.",
     "promptTokens": [
-      "crouching",
-      "looking down",
-      "curious",
-      "greenhouse",
-      "plant",
-      "sprout",
+      "glass greenhouse",
       "seedling tray",
-      "glass window",
-      "cat ears",
-      "crystal tail",
-      "morning",
-      "sunlight",
-      "window light",
-      "three-quarter view",
-      "medium shot"
+      "wooden bench",
+      "seated pose",
+      "leaning forward",
+      "tiny sprouts",
+      "steadying box",
+      "lowered gaze",
+      "focused wonder",
+      "hanging ferns",
+      "copper watering can",
+      "cedar shelves",
+      "potted succulents",
+      "arched glass",
+      "morning sunlight",
+      "mist droplets",
+      "emerald greens",
+      "pearly highlights",
+      "botanical mood",
+      "side framing",
+      "airy brightness",
+      "clean daylight",
+      "shallow depth",
+      "calm curiosity",
+      "fantasy greenhouse"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "seedling tray",
+        "bbox": [
+          0.56,
+          0.42,
+          0.78,
+          0.68
+        ]
+      },
+      {
+        "caption": "watering can",
+        "bbox": [
+          0.42,
+          0.72,
+          0.68,
+          0.9
+        ]
+      },
+      {
+        "caption": "hanging ferns",
+        "bbox": [
+          0.08,
+          0.08,
+          0.42,
+          0.34
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_intimate_campfire_fur_blanket",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2044,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "characterId": "faln_touden",
     "outfitId": "camp_tunic",
@@ -12,34 +12,47 @@
     "title": "法琳 · 迷宫深层火堆旁的毛皮相偎",
     "category": "私密温存",
     "description": "幽暗寒冷的迷宫深层营地里，篝火在石壁上投下温暖的光晕。法琳卸下法杖与厚重斗篷，与少年同裹在一张巨大的厚实兽皮毯下。金色短发轻轻贴着脸颊，法琳微微眯起金色的眼眸，将温暖的脸颊贴在对方肩窝，流露出只有最信任之人才能见到的安详与依赖。",
-    "recommendedSize": "832x1216",
-    "location": "stone dungeon cavern campsite",
-    "action": "卸下法杖与厚重斗篷，与少年同裹在一张巨大的厚实兽皮毯下，金色短发轻轻贴着脸颊",
+    "recommendedSize": "1536x960",
+    "location": "深夜岩石洞窟营地温暖噼啪的篝火旁",
+    "action": "安静裹着厚实毛皮毯坐在石壁边的篝火旁，双手捧着温热石杯，微笑凝视跳跃的暖橙火苗",
     "timeOfDay": "night",
     "lighting": "crackling orange campfire casting long shadows on cavern walls",
-    "camera": "over-the-shoulder angle, close-up medium shot",
+    "camera": "wide cavern-camp composition balancing crackling campfire embers in the foreground with towering shadowed stone arches",
     "mood": "静谧庇护",
-    "promptProse": "Sheltered deep inside a stone cavern, Falin is framed from an intimate over-the-shoulder angle beneath a thick shared fur blanket beside the crackling campfire. Golden firelight illuminates her short ash-blonde hair and serene expression as she rests her cheek softly against the viewer's shoulder, with only the edge of the shoulder entering the frame.",
+    "promptProse": "Nestled beside a crackling campfire inside a vast subterranean cavern, she sits relaxed against a smooth limestone boulder with a thick layered fur blanket draped warmly across her shoulders. Both palms cradle a rustic ceramic mug warmed by the hearth while her gentle, peaceful gaze watches glowing orange sparks drift upward into vaulted cave shadows. Vibrant amber firelight washes richly across the coarse fur texture, coiled rope packs, and stacked iron cookware arranged neatly near the stone ring. Deep indigo mist recedes down rugged stalactite passages far behind the flickering sanctuary of light. Warm embers contrasting against cool subterranean stone cultivate deep safety, restfulness, and quiet adventure warmth.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "robe",
-      "blanket",
+      "seated",
       "fur blanket",
-      "head on shoulder",
+      "wrapped in blanket",
+      "holding mug",
+      "warm expression",
+      "looking at fire",
       "campfire",
-      "dungeon",
-      "cavern",
-      "fire glow",
-      "warm lighting",
-      "peaceful",
-      "serene",
-      "stone walls",
-      "over-the-shoulder",
-      "medium shot"
+      "glowing embers",
+      "stone ring",
+      "iron cookware",
+      "coiled rope",
+      "leather pack",
+      "cavern campsite",
+      "limestone boulder",
+      "stalactite passage",
+      "vaulted shadows",
+      "orange firelight",
+      "indigo darkness",
+      "nighttime",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "fantasy dungeon",
+      "warm-cool contrast",
+      "coarse texture",
+      "restful comfort",
+      "crackling sparks",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a close over-the-shoulder angle beside a dungeon campfire, Falin snuggles beneath a shared thick fur blanket and rests her cheek peacefully against the viewer's shoulder in warm firelight.",
+    "animaCaption": "Seated comfortably beside a glowing ring of campfire stones inside a deep cavern campsite, she wraps a heavy layered fur blanket closely around her shoulders. Holding a warm rustic mug softly in both hands, she gazes serenely into the dancing orange flames and drifting embers. Rich golden firelight carves crisp highlights across rough cave walls, leather packs, and scattered cookware resting nearby. Far beyond the bright campsite halo, jagged rock arches fade into tranquil indigo darkness. Vivid warm-cool contrast evokes deep restful comfort after a long subterranean journey.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -51,6 +64,41 @@
       "head_on_shoulder",
       "over_the_shoulder",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "campfire",
+        "bbox": [
+          0.54,
+          0.52,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "fur blanket",
+        "bbox": [
+          0.34,
+          0.18,
+          0.88,
+          0.58
+        ]
+      },
+      {
+        "caption": "iron pot",
+        "bbox": [
+          0.48,
+          0.64,
+          0.7,
+          0.8
+        ]
+      }
     ]
   }
 }

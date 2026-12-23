@@ -1,42 +1,58 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_event",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2431,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_event",
     "characterId": "mitsukasa_ayase",
     "outfitId": "yellow_blazer",
-    "title": "三司绫濑 · 笑容收起来以后",
+    "title": "三司绫濑 · 笑容收起来以后的安静走廊",
     "category": "活动间隙",
     "description": "走廊终于安静下来，绫濑靠在墙边松了一口气。她把名牌握在手里，等脚步声走远才慢慢直起身。",
-    "location": "quiet corridor",
-    "action": "她把名牌握在手里，等脚步声走远才慢慢直起身",
+    "location": "散场后灯影柔和的空旷室内长廊",
+    "action": "斜倚走廊墙面坐于长凳一端，指尖轻握垂落名牌静待远处脚步声渐消",
     "timeOfDay": "evening",
     "lighting": "overhead light",
-    "camera": "low three-quarter side angle down empty polished corridor emphasizing long perspective shadows, cowboy shot",
+    "camera": "quiet eye-level three-quarter shot stretching down the hushed evening corridor",
     "mood": "疲惫",
-    "promptProse": "Framed from a quiet low three-quarter side angle looking down a long modern corridor after the event, Ayase leans her back against the sleek wall with eyes closed in soft exhaustion, loosely gripping her event badge as fluorescent ceiling lamps stretch dramatic shadows down the polished floor.",
+    "promptProse": "In a deserted building corridor lit by warm recessed ceiling fixtures after an event wraps up, she rests sideways on a minimalist bench against the matte wall. Her fingers lightly cradle a blank plastic name badge resting near her lap while the polished linoleum hallway stretches away into soft dusk shadow. With her public smile gently faded, her calm, contemplative gaze lingers off-camera down the empty passage. Even overhead light mixes softly with cool twilight blue filtering through tall glass doors at the far landing. Deep perspective lines emphasize solitude, quiet honesty, and the soft exhale of an unguarded break.",
     "promptTokens": [
-      "quiet modern corridor",
-      "leaning back against sleek wall",
-      "eyes closed",
-      "loosely holding name badge",
-      "tired relieved expression",
-      "fluorescent ceiling lights",
-      "long perspective shadows",
+      "1girl",
+      "solo",
+      "seated on bench",
+      "leaning against wall",
+      "holding name badge",
+      "off-camera gaze",
+      "calm relief",
+      "empty corridor",
+      "evening light",
       "polished floor",
-      "evening solitude",
-      "from side",
-      "low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "recessed lights",
+      "glass doors",
+      "twilight blue",
+      "long perspective",
+      "matte wall",
+      "quiet solitude",
+      "minimalist bench",
+      "soft shadows",
+      "muted palette",
+      "candid pause",
+      "eye-level three-quarter shot",
+      "shallow depth of field",
+      "architectural lines",
+      "contemplative mood",
+      "indoor scene",
+      "after event",
+      "stillness",
+      "mixed lighting",
+      "subtle reflections",
+      "photo background"
     ],
-    "animaCaption": "Framed from a quiet low three-quarter side angle stretching down the empty corridor, she leans back against the cool wall with eyes closed in relief, name badge dangling from one hand.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She sits quietly along a simple hallway bench leaning her shoulder lightly against the clean plaster wall of a deserted evening corridor. Holding a small lanyard name badge loosely between her fingers, she lets her polite smile fade into serene relief. Her contemplative eyes gaze off-camera down the long gleaming floor stretching toward cool twilight glass doors. Warm recessed ceiling lights carve subtle golden pools along the symmetrical empty hallway behind her. An eye-level three-quarter view captures quiet decompression and cinematic architectural calm.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -53,6 +69,41 @@
       "from_side",
       "low_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "minimalist wooden corridor bench against matte wall",
+        "bbox": [
+          0.58,
+          0.04,
+          0.96,
+          0.68
+        ]
+      },
+      {
+        "caption": "small plastic lanyard name badge held gently in hand",
+        "bbox": [
+          0.52,
+          0.44,
+          0.68,
+          0.56
+        ]
+      },
+      {
+        "caption": "long empty evening hallway stretching toward twilight doors",
+        "bbox": [
+          0.06,
+          0.62,
+          0.86,
+          0.98
+        ]
+      }
     ]
   }
 }

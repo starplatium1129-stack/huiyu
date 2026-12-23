@@ -1,53 +1,63 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc02",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3302,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐于管风琴长凳轻抚琴键与乐谱，侧颜微笑",
+    "action": "坐在管风琴木质长凳上微倾身体，一手轻抚象牙琴键，一手轻翻泛金边的乐谱，侧颜柔和微笑。",
     "adult": false,
-    "animaCaption": "Seated at the wooden console of a grand pipe organ with open sheet music before her, she rests her fingers lightly on the keys and smiles softly in warm afternoon window light.",
-    "camera": "中景，四分之三侧面构图",
+    "animaCaption": "She sits gracefully on a carved pipe-organ bench, gliding one hand over ivory keys while smiling softly at a gold-leaf hymnal. A glowing brass candlestick, velvet bookmark, and polished organ stop knobs line the ornate wooden console. Golden dust sparkles inside tall sunbeams, aged gilt glints along trim, and handwritten notes fill curled parchment pages. Towering rows of brass organ pipes soar left while a tall stained-glass window casts amber and blue rays right. Bright sacred shafts contrast richly with deep oak shadows, shot from a candid low upward oblique angle.",
+    "camera": "略低斜侧构图，沿着金色管风琴垂直阵列抬头营造宏大纵深",
     "category": "索拉里斯日常",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "修会大管风琴前的木质圣咏台上，菲比身着天青金丝斗篷长裙，轻按琴键并低头翻看古籍赞美诗乐谱，午后阳光温暖。",
+    "description": "午后的隐海修会圣咏台庄严明亮，她坐在雕花管风琴长凳上轻抚琴键与金色乐谱，侧颜挂着宁静温和的微笑。",
     "id": "wuwa_phoebe_sc02",
-    "lighting": "侧窗洒入的金色午后暖光",
-    "location": "隐海修会管风琴圣咏台",
+    "lighting": "彩绘玫瑰窗洒下五彩与暖金光束，在黄铜音管与古老木雕间泛出神圣光晕",
+    "location": "阳光穿透彩窗的隐海修会管风琴圣咏台",
     "mature": false,
-    "mood": "宁静虔诚",
+    "mood": "圣洁明朗、温婉欢欣、典雅庄严",
     "negativeTokens": [
       "electric guitar"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "stained_glass_choir_robe",
-    "promptProse": "At the carved wooden bench of an ornate pipe organ, Phoebe wears a sky-blue gold-embroidered choir mantle over her ivory pleated gown, her fingers poised gently over the ivory keys.",
+    "promptProse": "She sits serenely upright on a carved pipe-organ bench beneath soaring gilded pipes, letting one hand glide across smooth ivory keys while her joyful downcast gaze studies an illuminated gold-leaf hymnal resting open on the angled music stand. A brass candlestick glows beside the wooden console beside a velvet-lined bookmark and numbered brass organ stop knobs. Fine golden dust motes shimmer through high sunbeams, flecks of aged gilt catch warm bounce light along curved molding, and scurled parchment edges frame handwritten notes. Massive ascending rows of burnished brass organ pipes dominate the upper left and rear sanctuary wall, while a towering stained-glass lancet window on the right floods the lofty choir loft with glowing shafts of amber and sapphire daylight. Radiant sacred light contrasts gently against deep shadowed oak woodwork as dust floats slowly, captured from a candid low angled upward perspective.",
     "promptTokens": [
-      "long hair",
-      "ivory dress",
-      "long dress",
-      "blue capelet",
-      "gold embroidery",
-      "pleated skirt",
-      "sitting",
-      "pipe organ",
-      "sheet music",
-      "hands on keys",
-      "gentle smile",
-      "church interior",
-      "afternoon",
-      "window light",
-      "warm lighting",
-      "medium shot"
+      "sitting on organ bench",
+      "off-camera gaze",
+      "looking at gold hymnal",
+      "ornate pipe organ",
+      "soaring gilded pipes",
+      "smooth ivory keys",
+      "gold-leaf hymnal",
+      "angled wooden stand",
+      "brass candlestick glow",
+      "organ stop knobs",
+      "velvet bookmark",
+      "floating golden dust",
+      "carved oak sanctuary",
+      "stained-glass lancet window",
+      "amber sapphire rays",
+      "deep oak shadows",
+      "sacred serene mood",
+      "gentle joyful calm",
+      "vertical loft scale",
+      "low upward oblique angle",
+      "candid side framing",
+      "shallow depth of field",
+      "volumetric light beams",
+      "cinematic baroque light",
+      "burnished brass reflections",
+      "historic cathedral atmosphere"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1024x1536",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -61,6 +71,41 @@
       "medium shot"
     ],
     "timeOfDay": "下午",
-    "title": "菲比 · 管风琴圣咏台翻阅金色乐谱"
+    "title": "菲比 · 管风琴圣咏台翻阅金色乐谱",
+    "mossCharacterBox": [
+      0.42,
+      0.28,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive towering rows of burnished brass pipe-organ pipes overhead",
+        "bbox": [
+          0.02,
+          0.04,
+          0.48,
+          0.68
+        ]
+      },
+      {
+        "caption": "illuminated gold-leaf hymnal open on the angled wooden music stand",
+        "bbox": [
+          0.46,
+          0.56,
+          0.68,
+          0.82
+        ]
+      },
+      {
+        "caption": "tall stained-glass lancet window glowing with amber and sapphire daylight",
+        "bbox": [
+          0.04,
+          0.72,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

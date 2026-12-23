@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "rapi_r18_commander_shirt_desk_intimacy",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1917,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rapi_r18_commander_shirt_desk_intimacy",
     "characterId": "rapi_nikke",
-    "title": "拉毗 · 指挥官衬衫半解办公桌边的微汗相随",
+    "title": "拉毗 · 深夜办公桌边的暖光守候",
     "description": "深夜静谧的指挥官私人套房内，拉毗仅身穿指挥官宽大的白衬衫坐在厚重红木办公桌边缘。衬衫领扣散开数枚，修长雪白的双腿悬空轻晃，饱满的锁骨在灯下泛着微光。她双手撑在桌沿身体微倾，向来冷静的双瞳中尽是柔和而热切的忠诚情意。",
     "category": "成人",
-    "location": "指挥官私人套房红木办公桌前",
-    "action": "坐在办公桌边缘，宽大白衬衫领口敞开，双手撑桌深情凝望",
+    "location": "琥珀台灯微亮的私人书房红木办公桌前",
+    "action": "坐在宽大红木办公桌边缘双手轻撑桌面，微偏头凝望暖黄台灯与窗外静谧夜色，神情温柔沉静",
     "mood": "深情忠诚",
     "lighting": "桌角绿色复古银行台灯散发的温暖暖绿光芒",
     "timeOfDay": "深夜",
-    "camera": "cowboy shot, slightly low-angle three-quarter desk view under the green banker's lamp",
+    "camera": "Dignified horizontal study composition across warm mahogany desk",
     "outfitId": "commander_private_office_shirt",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "office",
       "desk",
@@ -34,26 +34,38 @@
       "low_angle"
     ],
     "promptTokens": [
-      "commander office",
-      "wooden desk",
-      "commander private office shirt",
-      "oversized white shirt",
-      "unbuttoned collar",
-      "bare shoulders",
-      "collarbone",
-      "sitting on desk",
-      "bare thighs",
-      "hands resting on edge",
-      "scarlet eyes soft",
-      "warm blush on cheeks",
-      "parted lips",
-      "cowboy shot",
-      "green banker desk lamp",
-      "three-quarter view",
-      "slightly low angle"
+      "1girl",
+      "solo",
+      "seated",
+      "desk edge",
+      "hands on desk",
+      "looking aside",
+      "off-camera gaze",
+      "gentle expression",
+      "mahogany desk",
+      "green banker lamp",
+      "amber light",
+      "private study",
+      "leather books",
+      "document folders",
+      "ceramic cup",
+      "fountain pen",
+      "bookshelves",
+      "curtained window",
+      "city lights",
+      "midnight sky",
+      "night",
+      "warm wood tones",
+      "cool blue shadows",
+      "intimate stillness",
+      "horizontal framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "refined interior",
+      "loyal warmth"
     ],
-    "promptProse": "Captured from a quiet slightly low three-quarter perspective beside the mahogany desk in the command office, Rapi sits on the edge in an unbuttoned white dress shirt with bare thighs and shoulders warmed by the green banker's lamp, meeting the viewer with flushed, unguarded devotion.",
-    "animaCaption": "Viewed from an intimate slightly low three-quarter angle beside the dark mahogany command desk, Rapi perches on the tabletop in an unbuttoned oversized white uniform shirt exposing her bare shoulders, collarbone, and bare thighs. Warm green banker-lamp light softens her parted lips and devoted scarlet gaze.",
+    "promptProse": "Inside a hushed private study late at night, she sits poised along the polished edge of a broad mahogany desk with both palms resting lightly beside neat paper folders. Leaning subtly forward in the calm glow, she turns her steady, tender gaze sideways toward a warm banker lamp casting crisp amber light over the smooth wood grain. Leather-bound volumes, a brushed metal fountain pen, and a cooling ceramic coffee cup sit unhurriedly within the golden pool nearby. Beyond tall curtained windows behind the bookshelf wall, distant outpost lights glimmer softly beneath an indigo midnight sky. Rich walnut shadows and quiet focus linger evenly across the room, framing steadfast devotion in a moment of late-night peace.",
+    "animaCaption": "She sits composed on the polished corner of a wide mahogany desk inside a quiet private office late at night. Resting both hands smoothly on the desktop beside neat document folders, she turns a gentle, loyal gaze toward the green-shaded amber lamp glowing beside her. Leather-bound books, a cooling coffee cup, and a sleek pen stand inside the warm light pool across the rich timber surface. Tall paneled bookshelves and dark window drapes frame faint blue city lights shimmering far beyond the glass. Deep evening shadows settle gracefully around the desk, capturing tranquil trust and quiet nocturnal warmth.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -61,6 +73,50 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@yoneyama_mai",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "broad polished mahogany desk with neat folders",
+        "bbox": [
+          0.6,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "glowing green-shaded brass banker lamp",
+        "bbox": [
+          0.22,
+          0.68,
+          0.6,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall wooden bookshelf lined with leather volumes",
+        "bbox": [
+          0.04,
+          0.04,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "curtained window showing distant night lights",
+        "bbox": [
+          0.04,
+          0.64,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

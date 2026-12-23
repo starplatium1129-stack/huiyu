@@ -1,45 +1,56 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_intimate_office_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2110,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rikuhachima_aru_intimate_office_whisper",
     "characterId": "rikuhachima_aru",
     "outfitId": "problem_solver_outlaw_suit",
-    "title": "陆八魔阿露 · 深夜事务所的脆弱倾诉",
+    "title": "陆八魔阿露 · 深夜事务所的暖灯独白",
     "category": "私密温存",
     "description": "社员们都已离去的深夜事务所，唯有一盏暖黄台灯安静亮着。阿露被老师轻柔地拉到身边，双手无处安放地下意识攥紧了老师的衣襟。酒红色的发丝贴在通红发烫的面颊旁，金眸轻颤，平日里要强的大恶党，在极近距离的呼吸中彻底融化成心跳失控的娇羞少女。",
-    "recommendedSize": "832x1216",
-    "location": "warmly lit private office beside leather sofa",
-    "action": "酒红色的发丝贴在通红发烫的面颊旁，金眸轻颤，平日里要强的大恶党",
+    "recommendedSize": "1536x960",
+    "location": "暖光点亮的私人事务所真皮沙发旁",
+    "action": "微蜷坐在柔软真皮沙发角，一手轻掩微红的脸颊，金眸微微轻颤地望向桌上摇曳的台灯暖光",
     "timeOfDay": "night",
     "lighting": "warm amber desk lamp with soft ambient room glow and city window bokeh",
-    "camera": "intimate slightly high three-quarter close-up beside midnight office desk lamp, warm bokeh",
+    "camera": "wide intimate office framing centered on the plush leather sofa and glowing banker lamp",
     "mood": "动情与神圣",
-    "promptProse": "Seen from an intimate, slightly elevated three-quarter close-up beside the glowing midnight desk lamp, Rikuhachima Aru leans in clutching with trembling fingers and looks up through golden eyes burning with breathless affection against city window bokeh.",
+    "promptProse": "Inside a compact private office late at night, a brass banker lamp casts warm amber illumination beside a deep tufted leather sofa. She sits slightly tucked against the cushioned armrest, lifting one hesitant hand near her flushed cheek while her other rests lightly on the worn leather seat. Her eyes waver quietly toward the glowing green glass lampshade, catching vulnerable sincerity beneath her usually bold composure. Framed corkboards, scattered paper ledgers, and dark wood blinds fill the cozy cluttered workspace behind her. Soft pools of warm gold meet velvety mahogany shadows, giving the midnight room intimate cinematic warmth.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "office",
-      "night",
-      "desk lamp",
-      "warm ambient light",
-      "heavy blush",
-      "parted lips",
-      "trembling fingers",
-      "leaning close",
-      "slightly high angle",
-      "three-quarter view",
-      "looking up",
-      "close-up",
-      "bokeh",
-      "depth of field"
+      "private office",
+      "leather sofa",
+      "banker lamp",
+      "midnight warmth",
+      "seated pose",
+      "tucked posture",
+      "hand near cheek",
+      "flushed cheeks",
+      "vulnerable expression",
+      "off-camera gaze",
+      "tufted upholstery",
+      "wooden blinds",
+      "paper ledgers",
+      "corkboard",
+      "mahogany shadows",
+      "amber lamp glow",
+      "wide intimate framing",
+      "cozy clutter",
+      "shallow depth of field",
+      "cinematic lighting",
+      "warm gold palette",
+      "soft rim light",
+      "detailed leather",
+      "quiet sincerity",
+      "photo background",
+      "late night",
+      "atmospheric calm"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seen from an intimate slightly high three-quarter close-up in the lamplit midnight office, Aru leans close looking up with wide golden eyes and burning cheeks.",
+    "animaCaption": "A small cozy office glows softly from a vintage banker lamp late at night. She sits curled slightly into the corner of a deep tufted leather sofa, resting one hand gently beside her warmly flushed cheek. Looking sideways toward the glowing lamp shade, her expression reveals quiet vulnerability and tender sincerity. Dark wooden blinds, neatly stacked paper ledgers, and a corkboard decorate the softly blurred office wall behind her. Rich mahogany shadows and honeyed golden highlights compose a warm, intimate evening portrait.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -54,6 +65,41 @@
       "three_quarter_view",
       "looking_up",
       "bokeh"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep tufted brown leather sofa with soft cushions",
+        "bbox": [
+          0.44,
+          0.08,
+          0.96,
+          0.82
+        ]
+      },
+      {
+        "caption": "glowing brass banker lamp on dark wooden side table",
+        "bbox": [
+          0.26,
+          0.72,
+          0.66,
+          0.94
+        ]
+      },
+      {
+        "caption": "dark wooden venetian blinds behind stacked office ledgers",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.38
+        ]
+      }
     ]
   }
 }

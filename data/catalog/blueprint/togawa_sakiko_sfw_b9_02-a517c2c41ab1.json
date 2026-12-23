@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_sfw_b9_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1749,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "togawa_sakiko_sfw_b9_02",
-    "title": "丰川祥子 · 唱片店试听的午后",
+    "title": "丰川祥子 · 唱片店试听角的午后和声",
     "category": "日常生活",
     "characterId": "togawa_sakiko",
     "outfitId": "sfw_refined_daily",
-    "description": "唱片店试听角，祥子穿浅灰开衫和藏蓝长裙，用一只手扶住耳机，另一只手在膝上轻轻打拍。听到喜欢的和声时，她停止数拍，金黄色眼睛抬起来，嘴角终于有了很淡的笑。",
-    "location": "唱片店试听角",
-    "action": "扶住耳机在膝上打拍，听到和声后停手浅笑。",
+    "description": "午后安静复古的唱片店试听角内，她安坐在皮面高脚凳上扶着试听耳机，随着乐曲节奏轻轻打拍露出浅笑。",
+    "location": "木质温润的复古唱片店试听角",
+    "action": "微倾坐在木架旁的黑色皮面高脚凳上，一手轻按复古监听耳机，另一手轻搭膝侧随着节拍停顿浅笑",
     "timeOfDay": "afternoon",
-    "lighting": "soft frontal shop light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "柔和午后日光透过高耸玻璃橱窗洒落在整齐排列的黑胶封套上",
+    "camera": "越过黑胶唱片货架一角的斜侧构图，凸显典雅音乐氛围",
+    "mood": "沉浸愉悦、优雅怀旧",
     "sceneTags": [
       "record_store",
       "vinyl_records",
@@ -32,18 +32,36 @@
       "shop_light",
       "medium_shot"
     ],
-    "promptProse": "Sakiko holds one headphone cup, other hand paused on her knee as a harmony draws a faint smile; soft shop light falls on her face at the listening station.",
+    "promptProse": "She perches on a round padded stool tucked into a wooden listening corner inside a record shop, lightly pressing wired headphones while resting her other hand on the shelf edge, gazing off-camera with a gentle smile. A sleek turntable console, a glossy black vinyl cover leaning upright, and a coiled audio cable define the foreground. Shop clutter includes handwritten genre divider cards, tiny price stickers on plastic wraps, and a brass desk bell beside a wooden rack. To the left tower shelves crammed with classical records, to the right stretches a sunlit window revealing street trees, and behind her hang monochrome concert posters. Warm afternoon sunlight cuts deep walnut shadows as dust motes float above the spinning platter, framed from a candid over-the-shelf diagonal angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "headphones",
-      "turntable",
-      "record shop",
-      "medium shot",
-      "sitting",
-      "hand on headphones",
-      "faint smile",
-      "shop light"
+      "perching on stool",
+      "holding headphones",
+      "off-camera gaze",
+      "gentle smile",
+      "vintage record shop",
+      "listening corner",
+      "turntable console",
+      "spinning vinyl record",
+      "glossy vinyl cover",
+      "coiled audio cable",
+      "genre divider cards",
+      "brass desk bell",
+      "walnut wood shelves",
+      "classical records",
+      "sunlit shop window",
+      "leafy street trees",
+      "monochrome posters",
+      "afternoon sunlight",
+      "deep wood shadows",
+      "floating dust motes",
+      "immersed serene mood",
+      "nostalgic music vibe",
+      "over-the-shelf angle",
+      "diagonal framing",
+      "candid composition",
+      "depth of field",
+      "warm interior",
+      "photo background"
     ],
     "negativeTokens": [
       "piano",
@@ -53,7 +71,7 @@
       "2girls",
       "1boy"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,7 +79,42 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seated alone at the record shop listening booth, Sakiko touches one earcup with one hand while the other rests quietly on her knee.",
-    "compositionIntent": "single"
+    "animaCaption": "She perches on a padded stool in a wooden record shop listening corner, pressing studio headphones lightly while smiling off-camera at the music. A turntable console, vinyl cover, and coiled cable anchor the foreground. Handwritten divider cards, tiny price stickers, and a brass bell add shop clutter. Classical vinyl shelves tower left, a sunlit window showing trees opens right, and monochrome posters hang behind. Afternoon sun cuts deep walnut shadows as dust drifts above the platter, shot from an over-the-shelf angle.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "turntable console with spinning vinyl record",
+        "bbox": [
+          0.58,
+          0.56,
+          0.92,
+          0.9
+        ]
+      },
+      {
+        "caption": "walnut shelves packed with vintage vinyl records",
+        "bbox": [
+          0.06,
+          0.03,
+          0.8,
+          0.26
+        ]
+      },
+      {
+        "caption": "sunlit shop window overlooking street trees",
+        "bbox": [
+          0.08,
+          0.72,
+          0.6,
+          0.96
+        ]
+      }
+    ]
   }
 }

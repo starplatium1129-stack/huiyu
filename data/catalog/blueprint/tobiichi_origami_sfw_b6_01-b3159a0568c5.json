@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 90,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "tobiichi_origami_sfw_b6_01",
     "title": "鸢一折纸 · 教室窗边的完美侧脸",
@@ -13,10 +13,10 @@
     "outfitId": "sfw_school",
     "description": "教室靠窗，她坐姿笔直地看书，白发在午后光里近乎透明；周围同学的窃窃私语全部被她无视，翻页的节奏都像设定好的程序——直到手机震动，她的视线瞬间离开书本。",
     "location": "教室靠窗座位",
-    "action": "教室靠窗，她坐姿笔直地看书，白发在午后光里近乎透明",
+    "action": "端坐在靠窗课桌前脊背笔直地翻阅书本，清透午后阳光勾勒出安静利落的侧影",
     "timeOfDay": "日间",
     "lighting": "afternoon_light",
-    "camera": "crisp three-quarter medium shot beside sunlit afternoon classroom window",
+    "camera": "clean side-profile framing along the sunlit window row, crisp geometric desk shadows stretching inward across the classroom，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "classroom",
@@ -31,26 +31,38 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a crisp three-quarter medium shot beside a sunlit classroom window in the afternoon, Origami sits with immaculate upright posture holding an open book, her gaze shifting sharply toward a vibrating phone on her desk with calm precision. Bright afternoon window light makes her short white hair glow almost translucent against the quiet classroom.",
+    "promptProse": "Crisp afternoon sunlight pours unobstructed through tall sliding classroom windows, turning pale curtains faintly translucent along the frame edges. Seated with immaculate posture at a light wood school desk, she holds an open paperback volume flat against her palms while keeping her spine effortlessly straight. Her profile stays turned quietly toward the pages, serene and composed as bright daylight catches the soft contour of her cheek and collarbone. Adjacent rows of empty wooden desks and stacked notebooks recede into orderly diagonal perspective beneath a sunlit chalkboard wall. Outside the glass, fluttering tree canopies dapples the pale windowsill with tranquil silver-green reflections.",
     "promptTokens": [
-      "classroom",
-      "window seat",
-      "wooden desk",
-      "sitting upright",
-      "open book in hands",
-      "phone on desk",
-      "glancing at phone",
-      "calm composed expression",
-      "afternoon",
-      "bright afternoon window light",
-      "translucent sunlit hair",
-      "soft classroom shadows",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "classroom window seat",
+      "seated upright",
+      "open paperback book",
+      "wooden school desk",
+      "sheer white curtains",
+      "afternoon sunlight",
+      "side profile",
+      "downward gaze",
+      "serene expression",
+      "empty desk rows",
+      "chalkboard background",
+      "green tree foliage outside",
+      "translucent light",
+      "geometric shadows",
+      "waxed wood floor",
+      "quiet recess",
+      "clean composition",
+      "crisp daylight",
+      "cool silver highlights",
+      "minimalist atmosphere",
+      "gentle breeze",
+      "depth of field",
+      "high school interior",
+      "anime illustration",
+      "fine linework",
+      "calm mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +71,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "In a crisp three-quarter medium shot by a sunlit classroom window, she sits upright holding an open book while glancing sharply toward a phone on her desk as bright afternoon light rims her white hair."
+    "animaCaption": "She sits with upright poise at a sunlit window seat inside a quiet empty classroom during afternoon recess. Both hands rest steadily against the open edges of a slim paperback book lying near the window frame. Her gaze travels calmly across the printed lines in clean side profile, untouched by distraction. Pale sheer curtains drift slightly in a gentle breeze beside rows of orderly empty desks and soft chalkboard dust. Bright daylight wraps softly around her silhouette, leaving crisp linear shadows stretching diagonally across the waxed timber floor.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden school desk",
+        "bbox": [
+          0.56,
+          0.22,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "open paperback book",
+        "bbox": [
+          0.52,
+          0.44,
+          0.64,
+          0.62
+        ]
+      },
+      {
+        "caption": "classroom window",
+        "bbox": [
+          0.06,
+          0.04,
+          0.72,
+          0.28
+        ]
+      }
+    ]
   }
 }

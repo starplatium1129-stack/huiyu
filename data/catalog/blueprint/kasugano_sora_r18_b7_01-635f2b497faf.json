@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_r18_b7_01",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1623,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kasugano_sora_r18_b7_01",
-    "title": "春日野穹 · 老家木质廊桥黑色吊带袜主控跨坐",
+    "title": "春日野穹 · 夏夜缘侧的黑兔与风铃",
     "category": "主控骑乘",
     "characterId": "kasugano_sora",
-    "description": "风铃叮咚回响的夏夜。病弱的银发双马尾成年女性只穿着纯白洛丽塔吊带背心与黑色蕾丝长筒袜，跨坐在你的腰间。她一手紧紧抱着黑兔子玩偶，另一手搂住你的脖子，苍白纤细的身体因为剧烈的主动起伏而泛起病态的潮红——「悠只要有穹就够了……我们是一体的……谁也分不开我们……」",
-    "location": "奥木染老宅缘侧走廊·夏夜",
-    "action": "跨坐腰间抱黑兔玩偶黑丝吊带半褪，银白双马尾垂落，病娇深情起伏",
+    "description": "安静的夏夜木质缘侧走廊上，她屈膝抱紧黑色毛绒兔玩偶坐于廊边，侧耳倾听夜风中轻晃的玻璃风铃与蝉鸣。",
+    "location": "老宅木质缘侧走廊与夏夜庭院",
+    "action": "屈膝坐于缘侧木廊边缘，怀抱黑色毛绒兔玩偶，偏头望向庭院夜色与蚊香轻烟",
     "timeOfDay": "night",
-    "lighting": "silver_moonlight",
-    "camera": "intimate vertical medium shot",
-    "mood": "主动亲密与失神",
+    "lighting": "屋内昏黄拉门透光与院落清冷月光交汇",
+    "camera": "斜侧角低机位构图，前景木柱与风铃玻璃微微虚化",
+    "mood": "寂静依恋、夏夜微凉",
     "sceneTags": [
       "cowgirl",
       "adult",
@@ -29,22 +29,41 @@
       "black_thighhighs",
       "garter_straps"
     ],
-    "promptProse": "Adult Sora rocks astride her companion on the engawa, holding her black plush rabbit against her chest with one arm and wrapping the other around her companion's neck as moonlight crosses her sheer camisole.",
+    "promptProse": "Sitting sideways along the worn wooden edge of the quiet veranda, she cradles a plush dark rabbit figure close while directing her soft gaze outward into the shadowed garden. Beside her knees sit a small ceramic mosquito-coil dish trailing silver smoke and a pale glass teacup half filled with cooled barley tea. A bamboo handheld fan, a coiled glass wind-chime paper slip, and a wooden tray rest casually along the weathered planks. To the left, warm yellow room light filters through translucent sliding paper doors, while dark cedar foliage and firefly-soft moonlight deepen across the right yard. Cool midnight blue collides with warm indoor amber as the suspended wind chime sways gently in a candid angled shot.",
     "promptTokens": [
-      "white camisole",
-      "see-through",
-      "black lace thighhighs",
-      "garter straps",
-      "stuffed rabbit",
-      "cowgirl position",
-      "porch",
-      "moonlight",
-      "adult",
-      "hugging plushie",
-      "arm around neck"
+      "summer night veranda",
+      "photo background",
+      "sitting on wooden edge",
+      "off-camera gaze",
+      "looking into garden",
+      "dark plush rabbit",
+      "ceramic mosquito-coil dish",
+      "thin silver smoke",
+      "glass teacup",
+      "cooled barley tea",
+      "bamboo handheld fan",
+      "glass wind chime",
+      "swaying paper slip",
+      "worn wooden planks",
+      "sliding paper doors",
+      "warm indoor glow",
+      "shadowy cedar garden",
+      "cool moonlight",
+      "summer night breeze",
+      "midnight blue shadows",
+      "warm amber contrast",
+      "candid angled framing",
+      "low camera angle",
+      "shallow depth of field",
+      "nostalgic quiet mood",
+      "intimate solitude",
+      "weathered wood texture",
+      "tranquil atmosphere",
+      "soft rim lighting",
+      "night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -57,6 +76,41 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "One arm holds the plush rabbit; the other rests around her companion's neck."
+    "animaCaption": "She sits sideways on the worn timber veranda, hugging a dark plush rabbit figure while gazing quietly into the summer garden. A ceramic mosquito-coil dish with curling smoke and a pale glass teacup rest on the floorboards beside her. A bamboo fan, glass wind chime, and small wooden tray scatter nearby across the weathered wood grain. Warm indoor light glows behind sliding paper doors on the left while shadowy garden leaves stretch across the right background. Cool moonlight contrasts with amber room glow as night breeze sways the wind chime in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic mosquito-coil dish emitting a slender trail of silver smoke",
+        "bbox": [
+          0.64,
+          0.62,
+          0.84,
+          0.8
+        ]
+      },
+      {
+        "caption": "hanging glass wind chime with a paper slip swaying in night breeze",
+        "bbox": [
+          0.06,
+          0.72,
+          0.4,
+          0.86
+        ]
+      },
+      {
+        "caption": "warmly lit translucent sliding paper doors behind the veranda",
+        "bbox": [
+          0.08,
+          0.04,
+          0.76,
+          0.25
+        ]
+      }
+    ]
   }
 }

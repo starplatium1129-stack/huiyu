@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3344,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-07T07:35:00.000000000+00:00",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "kasugano_sora_lingerie_whisper",
     "characterId": "kasugano_sora",
-    "title": "春日野穹 · 抱黑色兔子布偶坐在玄关台阶的凝望",
+    "title": "春日野穹 · 玄关木阶的怀兔静候",
     "category": "私密内衣",
-    "action": "独自抱着洗得有些发旧的黑色长耳兔布偶坐在玄关木台阶上，银白双马尾垂到膝前，静静等着悠回来",
-    "location": "奥木染祖父旧宅日式玄关木台阶上",
+    "action": "抱膝坐在玄关木台阶上怀抱黑色长耳兔布偶，静静望向半掩的木门",
+    "location": "旧宅日式玄关木台阶上",
     "timeOfDay": "深夜",
     "lighting": "玄关旧木顶灯投下清冷泛黄的微光，与门外乡间田野的沉寂夜色交织，衬出少女单薄如纸的身影",
-    "camera": "充满昭和乡愁与极致怜爱感的对称中景，完美展现穹妹脆弱易碎又执着至深的依恋",
+    "camera": "quiet low entryway perspective capturing wood steps and paper screen，宽画幅",
     "mood": "脆弱孤寂、深情依恋、只属于一个人的永恒守候",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "奥木染乡下老宅静得只能听见夏夜虫鸣。春日野穹穿着一件经典的黑白双色哥特荷叶边纯棉吊带睡裙，赤着单薄的双脚坐在玄关冰凉的木台阶边缘。她两只小手死死抱着那只破损缝补过的黑兔子布偶，银白色的高双马尾垂落在膝间。听到院子外自行车的刹车声，她缓缓抬起苍白精致的面庞，黑褐色的眼眸里浮现出一丝浅浅的委屈与依恋——「悠……好慢。一个人在黑漆漆的房间里，好冷……快过来抱抱我，不要再离开穹的视线了。」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,27 +37,74 @@
       "pure_attachment"
     ],
     "promptTokens": [
-      "medium shot",
-      "eye level",
-      "black and white slip dress",
-      "ruffled hem",
-      "bare shoulders",
-      "bare legs",
-      "barefoot",
-      "sitting",
-      "wooden step",
-      "hugging black bunny plush",
-      "looking up",
-      "longing expression",
-      "japanese entryway",
-      "ceiling light",
-      "dim lighting",
-      "night"
+      "old japanese entryway",
+      "late night interior",
+      "polished cedar step",
+      "seated knees drawn",
+      "black plush rabbit",
+      "cradling stuffed toy",
+      "off-camera quiet gaze",
+      "frosted glass sliding door",
+      "cool stone floor tile",
+      "warm hallway sconce",
+      "amber interior glow",
+      "midnight blue rim light",
+      "aged wood grain",
+      "ceramic side vase",
+      "silent waiting mood",
+      "low entryway perspective",
+      "nostalgic solitude",
+      "soft diffused shadows",
+      "tranquil rural home",
+      "subtle dust motes",
+      "delicate quiet atmosphere",
+      "minimalist props",
+      "mixed warm cool light",
+      "crisp wood texture",
+      "calm emotional stillness",
+      "detailed hallway depth",
+      "solo composition",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Sora Kasugano waiting faithfully upon the wooden entrance step of her ancestral countryside home deep into the night. Clothed in her iconic gothic monochrome ruffled slip dress, she hugs her worn black bunny plushie tightly against her small frame. Her floor-brushing silver pigtails frame a fragile, porcelain countenance as her dark eyes look up with heartbreaking, devoted longing.",
-    "animaCaption": "Sitting barefoot on the wooden entryway step in a ruffled monochrome slip dress, she hugs her worn black bunny plushie and looks up with quiet longing. Pale ceiling lamplight shines against the silent night.",
+    "promptProse": "Inside the hushed wooden entryway of an old country residence late at night, she sits quietly on the polished cedar step with her knees drawn close, cradling a softly worn black plush rabbit. Her chin rests lightly near the plush ears while her calm gaze drifts toward the frosted glass panel of the closed sliding entrance door. Dim amber light from a wall sconce inside the corridor illuminates fine wood grain, woven rush floor mats, and a single ceramic vase perched along the side alcove. Cool midnight blue seeps faintly through the door glass, painting gentle rim highlights across her hair and quiet shoulders. Still dust hangs in the hushed air, balancing nostalgic solitude with delicate tender anticipation.",
+    "animaCaption": "Late at night in an old house entryway, she sits quietly on a polished wooden step hugging a soft black long-eared plush rabbit. Her serene gaze lingers on the pale frosted glass of the closed sliding front door rather than the lens. A warm hallway wall lamp washes gentle amber light across aged cedar boards and cool stone entrance tiles. Faint midnight blue filters through the exterior pane, carving crisp quiet shadows in the corners. The tranquil composition conveys patient solitude and fragile late-night tenderness.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "black plush rabbit",
+        "bbox": [
+          0.48,
+          0.36,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "caption": "sliding entrance door",
+        "bbox": [
+          0.08,
+          0.64,
+          0.82,
+          0.96
+        ]
+      },
+      {
+        "caption": "wooden step",
+        "bbox": [
+          0.68,
+          0.14,
+          0.94,
+          0.74
+        ]
+      }
+    ]
   }
 }

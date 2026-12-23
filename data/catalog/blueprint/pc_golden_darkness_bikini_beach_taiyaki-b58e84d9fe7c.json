@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_golden_darkness_bikini_beach_taiyaki",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19026,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_golden_darkness_bikini_beach_taiyaki",
     "characterId": "golden_darkness",
@@ -12,16 +12,16 @@
     "title": "金色暗影 · 遮阳伞下的海风鲷鱼烧",
     "description": "海滨木棚的遮阳阴影下，金色暗影端正地坐在沙滩折叠椅上，双手小心捧着一只热腾腾的鲷鱼烧细口咬下。哑光黑系带泳装衬得金发与雪肤愈发耀眼，发现你在偷看时她微微鼓起脸颊，低声抛出一句「我讨厌色情」，手里的点心却没舍得放下。",
     "location": "海滨木质遮阳棚下的清凉沙滩椅",
-    "action": "端坐折叠椅双手捧着鲷鱼烧轻咬，微嗔斜睨镜头",
+    "action": "端坐折叠沙滩椅上双手捧着温热鲷鱼烧轻咬，微嗔着把视线移向海面方向",
     "timeOfDay": "晴朗午后",
     "lighting": "棚下柔和散射光与背后明亮海滩日光形成清爽层次",
-    "camera": "平视中景，展现海面蓝天与俏皮反差神情",
+    "camera": "wide breezy coastal shot under the striped wooden beach canopy, sparkling turquoise ocean waves rolling brightly in sunny background",
     "mood": "呆萌、娇嗔、夏日悠闲",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach_shade",
       "eating_taiyaki",
@@ -33,24 +33,79 @@
       "barefoot"
     ],
     "promptTokens": [
-      "beach cabana",
-      "sitting on beach chair",
-      "eating taiyaki",
-      "holding taiyaki",
-      "slight pout",
-      "barefoot",
-      "bright ocean background",
-      "summer",
+      "sandy beach",
+      "sunny afternoon",
+      "wooden shade canopy",
+      "canvas folding chair",
+      "seated",
+      "taiyaki pastry",
+      "eating snack",
+      "turquoise ocean",
+      "white surf",
       "dappled shade",
-      "medium shot"
+      "woven cooler bag",
+      "wooden drink crate",
+      "glass soda bottle",
+      "timber post",
+      "pouting blush",
+      "sideways gaze",
+      "off-camera gaze",
+      "prim posture",
+      "bright daylight",
+      "coastal breeze",
+      "wide shot",
+      "color contrast",
+      "summer sky",
+      "soft shadows",
+      "refreshing mood",
+      "depth of field",
+      "natural sunlight",
+      "seaside charm",
+      "photo background",
+      "anime illustration"
     ],
-    "promptProse": "Seated neatly in a folding chair beneath a shaded seaside cabana, Golden Darkness holds a warm taiyaki with both hands and takes a careful bite. Her matte-black string bikini contrasts vividly with her golden hair and pale skin as she shoots a mildly guarded side glance at the viewer.",
-    "animaCaption": "Sitting in the cabana shade with bright ocean behind her, she nibbles a taiyaki while glancing sideways with a slight pout.",
+    "promptProse": "Beneath a breezy wooden shade canopy overlooking a bright sandy beach at midday, she sits neatly perched on a low canvas folding chair. Both hands hold a freshly griddled fish-shaped taiyaki pastry politely near her lips as she takes a careful, satisfied bite. With a faint dignified pout masking quiet enjoyment, she turns her gaze briskly sideways toward the sparkling turquoise sea horizon instead of looking straight ahead. Cool dappled shade falls over pale beach sand, a small woven cooler bag, and a wooden drink crate beside her chair. Crisp ocean breezes and sunlit white surf fill the bright coastal afternoon with refreshing summer charm.",
+    "animaCaption": "Seated primly in a folding canvas chair beneath a beachside wooden shade pavilion, she holds a warm crispy taiyaki pastry carefully with both hands. Taking a tiny nibbling bite, she turns her cool slightly pouting expression out toward the shimmering sunny ocean horizon. Soft dappled shade covers the pale sand around her chair legs, contrasting against dazzling golden sunlight along the foaming tide line. A small beach cooler and glass soda bottle rest calmly near the sturdy timber post behind her. The bright summer afternoon feels breezy, crisp, and effortlessly charming.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "taiyaki pastry",
+        "bbox": [
+          0.42,
+          0.42,
+          0.54,
+          0.54
+        ]
+      },
+      {
+        "caption": "canvas folding chair",
+        "bbox": [
+          0.36,
+          0.16,
+          0.9,
+          0.62
+        ]
+      },
+      {
+        "caption": "turquoise ocean",
+        "bbox": [
+          0.12,
+          0.58,
+          0.56,
+          0.98
+        ]
+      }
     ]
   }
 }

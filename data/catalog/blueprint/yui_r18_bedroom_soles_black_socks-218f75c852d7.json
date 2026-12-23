@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yui_r18_bedroom_soles_black_socks",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 352,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yui_r18_bedroom_soles_black_socks",
     "characterId": "yuigahama_yui",
-    "title": "由比滨结衣 · 午后卧室的狗爪小憩",
-    "description": "二十岁以上成年后的结衣独自横卧在卧室床上，毛茸茸的奶油色幼犬绒睡衣上衣拉开并压在丰满胸线下，只留下黑色短袜。她一腿折在身侧，一腿伸向前景，把烤歪的曲奇盒压在脚边；一手扶住变形纸盒，另一手擦去落在大腿内侧的碎屑。她红着耳朵嘟囔——「还是烤多了……但这次不许只看曲奇，连失败的我也要一起看完。」",
+    "title": "由比滨结衣 · 午后卧室的曲奇小憩",
+    "description": "阳光明媚的卧室窗边床上，她惬意地横卧在松软床单上，双手捧着打开的金属曲奇盒，低眼挑选黄油小饼干并轻微笑着。",
     "outfitId": "puppy_pajama_top",
     "sceneTags": [
       "bed",
@@ -21,22 +21,38 @@
       "pajamas",
       "window"
     ],
-    "promptProse": "Yui steadies the cookie carton near her foot with one hand and brushes crumbs from her inner thigh with the other; one leg is folded beside her and the other extends into the foreground.",
+    "promptProse": "Reclining comfortably across the sunlit bed beside the wide window, she props herself lightly against plump cushions while holding an open tin of butter cookies and looking down playfully inside. Crumbly golden biscuits nestle in crinkled paper cups inside the painted metal tin beside a tall frosted glass of iced tea. Nearby clutter includes a pastel throw blanket corner, a half-read paperback face down, and a small charging cable coiled near the bedpost. To the left, bright afternoon light beams past sheer white drapes onto pale wooden floorboards, while a framed wall poster and tidy study desk fill the right background. Airy sunlit highlights balance soft bedroom shadows as fine crumbs glint faintly on the tin lid in a candid angled shot.",
     "promptTokens": [
-      "adult",
-      "open cream fleece pajama top",
-      "topless",
-      "black socks",
-      "reclining",
-      "bent leg",
-      "cookie box",
-      "bed",
-      "puppy motif",
-      "coral piping",
-      "extended leg",
-      "hand on box",
-      "brushing crumbs",
-      "sunlight"
+      "sunny modern bedroom",
+      "photo background",
+      "reclining on bed",
+      "off-camera gaze",
+      "looking down at cookie tin",
+      "open metal cookie tin",
+      "golden butter biscuits",
+      "crinkled paper liners",
+      "frosted glass iced tea",
+      "plump bed cushions",
+      "face-down paperback",
+      "coiled charging cable",
+      "wide bedroom window",
+      "sheer white drapes",
+      "pale wooden floor",
+      "framed wall poster",
+      "tidy study desk",
+      "bright afternoon sunlight",
+      "soft indoor shadows",
+      "airy daylight glow",
+      "warm cozy mood",
+      "relaxed lazy energy",
+      "candid angled framing",
+      "shallow depth of field",
+      "authentic teen room clutter",
+      "natural pastel palette",
+      "subtle crisp highlights",
+      "soft fabric bedding",
+      "peaceful home life",
+      "afternoon"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -45,19 +61,54 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "由比滨家卧室窗边",
-    "action": "横卧床面，一腿折叠一腿伸向前景，奶油色幼犬绒睡衣上衣敞开，以双手扶曲奇盒并擦去大腿碎屑",
+    "location": "午后阳光洒满窗边的温馨现代女生卧室",
+    "action": "横卧在靠窗床褥上微屈双膝，双手扶住打开的金属曲奇盒低头轻笑看着剩余的黄油饼干",
     "timeOfDay": "午后",
-    "lighting": "warm golden afternoon sunlight, soft dust motes, gentle window light",
-    "camera": "medium shot",
-    "mood": "明媚娇憨",
-    "recommendedSize": "1152x1536",
+    "lighting": "明媚温暖的午后窗光洒满床单与金属饼干盒，产生柔和漫反射",
+    "camera": "斜侧角近景抓拍，前景圆润抱枕与半开书本微微虚化",
+    "mood": "慵懒甜美、午后惬意",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "One hand steadies the carton near her foot while the other brushes crumbs from her thigh beside the folded leg."
+    "animaCaption": "She reclines lazily across the sunlit bed near the window, resting against soft cushions while looking down inside an open tin of butter cookies. Golden biscuits sit in crinkled paper liners beside a frosted glass of iced tea on the nearby tray. A face-down paperback book, folded blanket edge, and coiled charging cable scatter casually across the bed corner. Bright afternoon sun streams through sheer curtains on the left while a wall poster and tidy desk anchor the right background. Warm daylight fills the airy room against gentle corner shadows in a candid angled frame.",
+    "mossCharacterBox": [
+      0.22,
+      0.22,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "open painted metal tin filled with golden butter cookies on bed corner",
+        "bbox": [
+          0.54,
+          0.48,
+          0.78,
+          0.72
+        ]
+      },
+      {
+        "caption": "frosted glass of iced tea and face-down paperback book on small tray",
+        "bbox": [
+          0.56,
+          0.74,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "sheer sunlit window drapes brightening pale bedroom floorboards",
+        "bbox": [
+          0.06,
+          0.03,
+          0.7,
+          0.24
+        ]
+      }
+    ]
   }
 }

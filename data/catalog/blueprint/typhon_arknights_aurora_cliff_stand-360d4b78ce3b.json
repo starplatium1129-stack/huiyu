@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_aurora_cliff_stand",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 699,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "typhon_arknights_aurora_cliff_stand",
     "characterId": "typhon_arknights",
@@ -12,13 +12,13 @@
     "description": "晚饭后上屋顶透气，提丰穿原作猎装靠着矮栏杆。她抬手指向刚出现的星，随后回头确认你有没有看到；栏边两杯热可可并排放着，城市的暖窗光从下面亮起来。",
     "category": "相伴日常",
     "location": "住宅屋顶观景处",
-    "action": "一手指向夜空初星，回头看同行的你",
+    "action": "坐在屋顶矮墙边沿，单手轻指向夜空初现的星辰，偏头带着柔和笑意望向远方极光",
     "mood": "难得放松的惊喜与默契",
     "lighting": "蓝调天光和屋顶暖灯",
     "timeOfDay": "蓝调时刻",
-    "camera": "cowboy shot, low-angle three-quarter rooftop view looking back against the blue-hour sky",
+    "camera": "expansive blue-hour rooftop panorama capturing low tile roofs, luminous first stars, and faint shimmering aurora ribbons",
     "outfitId": "standard",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "railing",
@@ -33,29 +33,77 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "leaning on railing",
-      "pointing up",
-      "looking back",
-      "bright smile",
-      "two cups",
-      "hot cocoa",
-      "rooftop",
-      "railing",
-      "outdoors",
+      "1girl",
+      "solo",
+      "rooftop terrace",
+      "stone parapet",
+      "seated on ledge",
+      "pointing at sky",
+      "first evening star",
+      "aurora ribbons",
+      "soft smile",
+      "looking sideways",
       "blue hour",
-      "twilight",
-      "city lights",
-      "warm lighting",
-      "cowboy shot",
-      "low angle",
-      "three-quarter view"
+      "twilight sky",
+      "tiled roofs",
+      "warm attic windows",
+      "mountain ridge",
+      "northern horizon",
+      "emerald shimmer",
+      "cool evening air",
+      "clear stars",
+      "wide panorama",
+      "expansive sky",
+      "fantasy town",
+      "serene wonder",
+      "peaceful height",
+      "warm cool contrast",
+      "crisp detail",
+      "gentle breeze",
+      "quiet dusk",
+      "uplifting mood"
     ],
-    "promptProse": "Captured from a breezy slightly low three-quarter perspective along the rooftop railing at blue hour, Typhon raises one finger toward the first emerging star and turns back to make sure the viewer sees it, two warm cups of cocoa waiting on the rail.",
+    "promptProse": "She sits balanced comfortably atop the wide stone parapet wall of a quiet rooftop terrace just as dusk deepens into crisp northern twilight. Raising one arm high into the clear evening breeze, her finger points gently upward toward the very first bright star blinking awake above the ridge. A soft joyful smile curves her lips while her eyes linger sideways across pale green aurora ribbons faintly shimmering over misty rooftops. Slanted tiled eaves, metal vent pipes, and warm amber windows twinkling far below anchor the sweeping altitude of the quiet town. The expansive wide composition captures serene cosmic wonder, cool blue-hour clarity, and unhurried peaceful camaraderie under open skies.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "By the rooftop railing beside two warm cocoa cups, she points up toward the first star and glances back with a bright, relaxed smile. Deepening twilight sky frames her above warm city window lights."
+    "animaCaption": "She perches easily along a weathered rooftop stone ledge beneath an immense clearing twilight sky beginning to glitter with early stars. One slender hand extends upward pointing happily toward a bright evening star while her calm smile follows pale emerald aurora arcs drifting past. Below the terrace edge, sloped village rooftops, warm glowing chimney puffs, and tiny amber attic windows recede into soft dusky shadow. Cool crisp blue-hour air sharpens every distant mountain ridge along the tranquil northern horizon. Framed widely against the expansive heavens, the uplifting fantasy moment blends quiet height with shimmering starlight wonder.",
+    "mossCharacterBox": [
+      0.3,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "immense twilight sky streaked with pale emerald aurora and bright first star",
+        "bbox": [
+          0.02,
+          0.02,
+          0.48,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered stone rooftop parapet ledge overlooking quiet glowing roofs",
+        "bbox": [
+          0.58,
+          0.02,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "distant village roofs dotted with tiny warm amber attic window lights",
+        "bbox": [
+          0.46,
+          0.66,
+          0.72,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_convenience",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 5,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "raiden_shogun_convenience",
     "title": "雷电将军 · 团子甜点与紫电私语",
@@ -12,10 +12,10 @@
     "characterId": "raiden_shogun",
     "description": "午后温暖的金色阳光洒进鸣神私室，影斜坐在铺着丝绒软垫的窗台边。修身的高领黑色毛衣勾勒出曼妙起伏的曲线，一腿微屈自然支起，一手轻持三彩团子送到唇边，紫眸微弯带着难得的孩子气好奇。几缕细小的紫色电弧随呼吸在指尖与茶点盒旁跳跃，窗外稻妻城的微风卷起她垂落的发丝。",
     "location": "稻妻天守阁鸣神私室窗边",
-    "action": "斜坐于窗台软垫，一腿微屈，一手轻举三彩团子欲尝，目光专注而带一丝好奇看向观众",
+    "action": "斜坐于窗台软垫，一腿微屈，一手轻举三彩团子细看，目光专注柔和地落在甜点上",
     "timeOfDay": "午后",
     "lighting": "午后金色窗光与微弱紫色电弧",
-    "camera": "warm slightly high three-quarter window-seat angle capturing sunlit dango, open-side black sweater, and dancing purple sparks, cowboy shot",
+    "camera": "wide three-quarter interior framing beside the elevated shoji window looking out to drifting purple-tinted afternoon clouds",
     "mood": "神明探索人间甜味的反差温情",
     "sceneTags": [
       "tenshukaku",
@@ -29,35 +29,44 @@
       "slightly_high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Framed from a warm slightly high three-quarter perspective beside the sunlit chamber window seat, Ei perches with one knee drawn up in her black open-side virgin killer sweater revealing collarbone, bare shoulders, and sideboob while holding sweet dango amidst gentle purple sparks.",
+    "promptProse": "She sits obliquely atop a thick cushioned bench tucked beneath an open latticed window inside a tranquil castle chamber, one knee bent gracefully inward. With delicate composure, she raises a bamboo skewer of glossy tri-color dango between her fingertips, studying the sweet rice dumplings with quiet curiosity. Her other palm rests lightly against the lacquered windowsill beside a small ceramic tray and a dark porcelain teapot still breathing thin steam. Slanted afternoon sunlight streams past fluttering violet blossoms outside, painting intricate geometric lattice shadows across tatami mats and polished cedar beams. The serene wide composition pairs refined architectural symmetry with a rare moment of peaceful afternoon indulgence.",
     "promptTokens": [
-      "black virgin killer sweater",
-      "open-side sweater",
-      "sideboob",
-      "bare shoulders",
-      "collarbone",
-      "bare arms",
-      "high leg cut",
-      "bare thighs",
-      "absolute territory",
-      "holding sweet dango",
-      "sitting on window seat",
+      "1girl",
+      "solo",
+      "castle chamber",
+      "window seat",
+      "seated sideways",
       "bent knee",
-      "purple electro sparks",
+      "holding dango skewer",
+      "tri-color dango",
+      "curious expression",
+      "looking at food",
+      "lacquered tray",
+      "porcelain teapot",
+      "rising steam",
+      "open shoji window",
+      "lattice shadows",
+      "tatami mats",
+      "cedar beams",
+      "violet blossoms",
       "afternoon sunlight",
-      "soft purple glow",
-      "from above",
-      "slightly high angle",
+      "sunbeams",
+      "warm interior",
       "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "wide frame",
+      "serene atmosphere",
+      "east asian architecture",
+      "fantasy interior",
+      "soft depth",
+      "polished wood",
+      "peaceful moment"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "shogun_virgin_killer",
     "coverageTags": [
       "iconic"
@@ -68,6 +77,41 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a warm slightly high three-quarter angle beside the sunlit window seat, Ei sits with one knee bent holding sweet dango as her black open-side virgin killer sweater displays her sideboob, collarbone, and bare thighs amid soft purple sparks."
+    "animaCaption": "She sits comfortably sideways on a cushioned seat by an open latticed castle window, one leg softly drawn up near the sill. She lifts a skewer of pastel tri-color dango slightly toward her gaze, inspecting the glossy confection with calm, focused curiosity. Beside her resting hand sit a black lacquered tray, a porcelain teapot, and faint curls of warm steam drifting upward. Soft afternoon sunbeams filter past flowering branches outside, casting crisp lattice shadows over woven tatami and dark cedar trim. Framed widely in three-quarter view, the peaceful chamber blends noble stillness with warm sunlit texture.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo skewer holding three glossy pastel tri-color dango dumplings",
+        "bbox": [
+          0.34,
+          0.48,
+          0.5,
+          0.58
+        ]
+      },
+      {
+        "caption": "black lacquered tea tray with steaming dark porcelain teapot on the sill",
+        "bbox": [
+          0.56,
+          0.58,
+          0.72,
+          0.78
+        ]
+      },
+      {
+        "caption": "open latticed castle window overlooking violet blossoms and warm clouds",
+        "bbox": [
+          0.06,
+          0.56,
+          0.68,
+          0.98
+        ]
+      }
+    ]
   }
 }

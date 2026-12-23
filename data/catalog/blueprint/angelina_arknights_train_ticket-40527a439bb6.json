@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_train_ticket",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3080,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "angelina_arknights_train_ticket",
     "characterId": "angelina_arknights",
@@ -12,11 +12,11 @@
     "title": "安洁莉娜 · 车票夹页",
     "category": "泰拉日常",
     "description": "她确认好站台，把车票夹进笔记本，随后又摸了摸口袋，确保钱包也带着。",
-    "location": "车站候车厅",
-    "action": "把车票夹进笔记本",
+    "location": "上午光线清透的车站候车厅",
+    "action": "坐在候车厅木质长椅上，低头将一张小巧纸质车票仔细夹进翻开的笔记本页间",
     "timeOfDay": "上午",
     "lighting": "高窗自然光",
-    "camera": "中近景，车票与本子清晰",
+    "camera": "wide station concourse shot capturing high arched windows, slatted wooden benches, and bright morning travel atmosphere",
     "mood": "细心",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,81 @@
       "daylight",
       "medium close-up"
     ],
-    "promptProse": "Seated on a polished wooden bench in a bustling railway concourse, Angelina tucks a newly stamped train ticket between the pages of her travel notebook. A canvas weekend bag rests by her boots as morning sunbeams stream through the station's high vaulted windows.",
-    "animaCaption": "Seated on a wooden concourse bench, she carefully slips a stamped train ticket between the pages of her travel notebook. Clear morning daylight pours through high arched station windows across her eager smile.",
+    "promptProse": "She sits comfortably along a polished slatted wooden bench inside a bright high-ceilinged train station waiting hall on a crisp morning. Balanced gently across her lap rests an open leather-bound travel notebook, where her fingers carefully tuck a printed paper rail ticket cleanly between the cream pages. She smiles softly down at the keepsake, quiet anticipation softening her posture while her canvas carry bag leans upright against the bench leg beside her. Tall arched windows behind her cast clean parallel rectangles of morning sunlight across pale terrazzo floors and distant departure boards. The generous horizontal view pairs crisp architectural daylight with nostalgic journey stillness and delicate everyday anticipation.",
+    "animaCaption": "She perches comfortably on a slatted oak bench inside an airy morning train station concourse, resting an open travel notebook across her lap. With gentle precision, she slides a compact paper ticket cleanly inside the cream pages, wearing a quiet contented smile. Beside her sits a small canvas daypack propped softly against the bench slats while distant luggage carts cross the far hall. Morning light pours through tall arched steel windows, stretching clean bright geometric patterns over polished terrazzo tiles. Shot widely across the hall, the crisp travel moment blends uplifting daylight with serene architectural depth.",
     "promptTokens": [
-      "sitting",
-      "station bench",
-      "train ticket",
-      "holding ticket",
-      "open notebook",
-      "fountain pen",
-      "duffel bag",
+      "1girl",
+      "solo",
       "train station",
-      "arched windows",
-      "morning",
-      "daylight",
-      "window light",
+      "waiting hall",
+      "wooden bench",
+      "seated",
+      "open notebook",
+      "tucking rail ticket",
+      "paper ticket",
       "gentle smile",
-      "medium close-up",
-      "three-quarter view"
+      "looking down",
+      "canvas bag",
+      "high arched windows",
+      "morning sunlight",
+      "geometric light beams",
+      "terrazzo floor",
+      "departure board",
+      "airy concourse",
+      "bright daylight",
+      "slatted oak",
+      "wide shot",
+      "nostalgic travel",
+      "clean architecture",
+      "calm anticipation",
+      "soft depth",
+      "crisp morning",
+      "slice of life",
+      "peaceful moment",
+      "light reflections"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open cream-paged travel notebook holding a small printed paper ticket",
+        "bbox": [
+          0.54,
+          0.4,
+          0.68,
+          0.56
+        ]
+      },
+      {
+        "caption": "long slatted oak station waiting bench anchored over bright terrazzo tile",
+        "bbox": [
+          0.56,
+          0.08,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall arched steel station window spilling crisp morning sunbeams inside",
+        "bbox": [
+          0.02,
+          0.14,
+          0.48,
+          0.86
+        ]
+      }
+    ]
   }
 }

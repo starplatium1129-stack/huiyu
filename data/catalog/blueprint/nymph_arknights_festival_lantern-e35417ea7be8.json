@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_festival_lantern",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2895,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "nymph_arknights_festival_lantern",
     "characterId": "nymph_arknights",
@@ -12,11 +12,11 @@
     "title": "妮芙 · 节日灯笼",
     "category": "泰拉日常",
     "description": "广场上的灯笼一盏接一盏亮起来。妮芙仰头找自己帮忙挂的那一盏，认出来后高兴地指给你看。",
-    "location": "街区广场",
-    "action": "抬头看挂好的灯笼",
+    "location": "傍晚张灯结彩的街区广场",
+    "action": "坐在石砌花坛边沿轻轻仰起头，满眼欣喜地欣赏高处挂好的节日灯笼",
     "timeOfDay": "傍晚",
     "lighting": "灯笼暖光与暮色",
-    "camera": "全身，灯笼和广场入画",
+    "camera": "low-angle wide upward sweep framing glowing rows of warm festive lanterns stretching overhead against a twilight violet sky",
     "mood": "惊喜",
     "sceneTags": [
       "standing",
@@ -27,26 +27,81 @@
       "warm light",
       "full body"
     ],
-    "promptProse": "In a lively festival square at twilight, Nymph points excitedly at a brightly illuminated animal-shaped paper lantern hanging from overhead festoon lines. Warm red and gold lantern glows reflect in her wide pink eyes and glossy horns, while celebratory banners and brightly lit festival stalls fill the colorful night.",
-    "animaCaption": "In the lively twilight square, she tilts her head up and points excitedly at an illuminated animal-shaped paper lantern overhead. Warm red and gold lantern glow shines across her wide eyes and festive banners.",
+    "promptProse": "Along a charming town square draped with festive evening decorations, she perches comfortably on the low curved stone edge of a brick planter. Tilting her face brightly upward, she gazes with sparkling wonder at rows of newly lit glowing paper lanterns strung overhead between wooden eaves. One hand rests casually on the cool stone ledge beside her while the other lifts slightly in delighted appreciation of the rising dusk glow. Warm golden and vermilion reflections pool gently across cobblestone pavers and potted market herbs below the deep twilight violet sky. The magical evening square hums with gentle anticipation, warm light, and playful holiday charm.",
+    "animaCaption": "Perched on the low stone border of a plaza planter at dusk, she looks eagerly upward toward newly hung glowing paper lanterns swaying overhead. A cheerful amazed smile lights her upturned profile as golden lantern reflections twinkle across her eyes. Festive strings of warm amber and coral lamps crisscross the cozy square beneath a rich twilight indigo sky. Cobblestone walkways, timber stall fronts, and potted shrubs fill the inviting evening scene behind her seat. The glowing holiday twilight feels magical, buoyant, and heartwarming.",
     "promptTokens": [
-      "walking",
-      "twilight festival square",
-      "pointing at paper lantern",
-      "animal-shaped lantern",
-      "festoon string lights",
-      "warm lantern light",
-      "celebratory banners",
-      "festival stalls",
-      "medium shot"
+      "town square",
+      "twilight",
+      "perched on planter",
+      "stone ledge",
+      "festival lanterns",
+      "glowing paper lamps",
+      "overhead strings",
+      "cobblestone pavers",
+      "wooden eaves",
+      "potted herbs",
+      "violet twilight sky",
+      "amber reflections",
+      "vermilion glow",
+      "upturned gaze",
+      "amazed smile",
+      "delighted wonder",
+      "low-angle",
+      "wide upward shot",
+      "festive charm",
+      "warm contrast",
+      "evening breeze",
+      "holiday mood",
+      "soft bokeh",
+      "charming plaza",
+      "depth of field",
+      "natural dusk",
+      "buoyant energy",
+      "magical night",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.3,
+      0.28,
+      0.92,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing festival lanterns",
+        "bbox": [
+          0.04,
+          0.04,
+          0.36,
+          0.96
+        ]
+      },
+      {
+        "caption": "stone planter ledge",
+        "bbox": [
+          0.68,
+          0.06,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "cobblestone square",
+        "bbox": [
+          0.5,
+          0.62,
+          0.88,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "artoria_laundromat",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 142,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "artoria_laundromat",
-    "title": "阿尔托莉雅 · 午后洗衣房的整齐衣角",
+    "title": "阿尔托莉雅 · 午后洗衣房的折布时光",
     "category": "现代日常",
     "characterId": "artoria_pendragon",
-    "description": "午后的自助洗衣房里，阿尔托莉雅穿深蓝开衫、白衬衫和裙装，坐在折衣台旁的矮凳上。膝前的竹篮盛着刚洗好的衣物，她双手捏住一条白毛巾的两角，在台面上把毛巾对折，碧绿眼睛认真检查边缘是否齐整。背后的滚筒洗衣机排成一列，窗外日光映亮她的金色盘发与蓝丝带，神情专注而放松。",
-    "location": "午后自助洗衣房折衣台旁",
-    "action": "坐在矮凳上，双手捏住白毛巾两角，在台面上对折并对齐边缘。",
+    "description": "午后斜阳落在自助洗衣房的折衣台面，她坐在矮凳上仔细对齐刚烘干的白色棉布边缘。",
+    "location": "午后现代自助洗衣房折衣台旁",
+    "action": "坐在折衣台前的矮凳上，低头专注地用双手抚平并对齐台面上的白色棉布方巾。",
     "timeOfDay": "afternoon",
-    "lighting": "diffused daylight through front windows",
-    "camera": "quiet slightly high three-quarter side angle across laundromat folding counter showing aligned towel corners and humming washers behind, medium shot",
-    "mood": "认真新奇",
+    "lighting": "明亮午后阳光透过临街玻璃窗斜切进来，在白色台面与金属滚筒门上投下利落光影。",
+    "camera": "略带俯角的斜侧生活感构图，清晰带出折衣台面、滚筒洗衣机列阵与窗外街景。",
+    "mood": "平和、整洁、松弛、日常午后",
     "sceneTags": [
       "laundromat",
       "folding_towel",
@@ -35,31 +35,76 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Viewed from a quiet slightly high three-quarter side perspective beside the laundromat folding counter, Artoria sits on a low stool neatly aligning white towel edges in afternoon daylight with her wicker basket nearby and washers behind.",
+    "promptProse": "She sits upright on a compact wooden stool beside a wide folding counter, looking down with steady focus as her hands align the corners of a neatly folded white cotton cloth. A wire laundry basket, a small stack of pale linens, and a rounded plastic scoop sit nearby in the foreground. Everyday details include a forgotten receipt strip, a half-empty detergent bottle, and faint chalk marks near the edge of the laminate counter. On the left stretches a row of front-loading metal washing machines, on the right stands a tall glass storefront window, and potted plants line the bright wall in the background. Crisp afternoon sunlight slices diagonally across the glossy counter while dust motes drift slowly, captured from a candid elevated side angle.",
     "promptTokens": [
-      "laundromat",
-      "holding towel",
-      "basket",
-      "folding clothes",
-      "afternoon",
-      "medium shot",
-      "sitting",
-      "stool",
-      "both hands",
-      "looking down",
-      "washing machine",
-      "window light",
-      "from side",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "sitting on stool",
+      "leaning over counter",
+      "off-camera gaze",
+      "looking down at hands",
+      "modern laundromat",
+      "afternoon sunlight",
+      "folding counter",
+      "white cotton cloth",
+      "wire laundry basket",
+      "stacked linens",
+      "detergent bottle",
+      "paper receipt",
+      "front-loading washers",
+      "stainless steel drums",
+      "tall glass window",
+      "potted plants",
+      "laminate countertop",
+      "floating dust motes",
+      "diagonal sunbeams",
+      "crisp shadows",
+      "clean interior",
+      "candid elevated angle",
+      "side framing",
+      "natural daylight",
+      "calm mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "emiya_home_knit",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Viewed from a quiet slightly high three-quarter side angle beside the sunlit laundromat folding table, she sits on a low stool aligning white towel corners carefully with washing machines receding behind."
+    "animaCaption": "She sits on a low stool beside a wide folding counter, gazing down while aligning a folded white cotton cloth. A wire basket, stacked linens, and a small plastic scoop sit close in the foreground. A stray receipt, a detergent bottle, and faint scuffs mark the laminate surface. Rowed washing machines sit on the left, tall glass windows glow on the right, and a bright wall with plants anchors the rear. Diagonal afternoon sun cuts through drifting dust in a candid angled shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.36,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "white folded cotton cloths and wire basket on the laminate counter",
+        "bbox": [
+          0.54,
+          0.16,
+          0.9,
+          0.64
+        ]
+      },
+      {
+        "caption": "row of front-loading washing machines along the left wall",
+        "bbox": [
+          0.2,
+          0.04,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "tall sunlit glass storefront window on the right",
+        "bbox": [
+          0.1,
+          0.72,
+          0.7,
+          0.96
+        ]
+      }
+    ]
   }
 }

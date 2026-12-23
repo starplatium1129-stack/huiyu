@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_shiiba_tsumugi_swimwear_shallow_beach_wave",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19066,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "pc_shiiba_tsumugi_swimwear_shallow_beach_wave",
     "characterId": "shiiba_tsumugi",
     "outfitId": "azure_summer_bikini",
-    "title": "椎叶紬 · 浅滩微浪的涉水回眸",
+    "title": "椎叶紬 · 浅滩微浪的轻盈笑颜",
     "description": "午后退潮的海滩铺开一层透亮浅水，椎叶紬赤脚踩进没过脚踝的清凉海水里，下意识微微张开双臂保持平衡，却被一阵俏皮的小浪花打湿了裤脚。她先是惊呼一声，紧接着回头望向岸上的你笑出声来，率真又明媚。",
     "location": "清澈透明的盛夏海湾浅水沙滩",
-    "action": "赤脚涉入浅浪微张双臂平衡身形，回头展露率真笑颜",
+    "action": "蹲在晶莹微浪轻拍的浅水白沙上，微张双臂轻拂浪尖偏头展露率真明朗的笑颜",
     "timeOfDay": "晴朗午后",
     "lighting": "清透晴空下的明亮海滨阳光与细碎水花高光",
-    "camera": "dynamic slightly low three-quarter full-body surf angle catching splashing spray and joyous over-the-shoulder turn",
+    "camera": "low coastal eye-level framing, dazzling clear turquoise sun，宽画幅",
     "mood": "活泼、爽朗、卸下拘谨后的开怀",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "shallow_water",
@@ -38,30 +38,75 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "clear shallow water",
-      "wading barefoot",
-      "arms out balancing",
-      "sea splash",
-      "turning back",
-      "bright joyful laugh",
-      "blue sky",
-      "turquoise sea",
+      "photo background",
+      "crystal clear bay",
+      "shallow turquoise water",
+      "white sandy beach",
+      "crouching pose",
+      "outstretched arms",
+      "radiant sideways smile",
       "summer sunlight",
-      "full body",
-      "outdoors",
-      "slightly low angle",
-      "three-quarter view",
-      "looking back",
-      "dutch angle",
-      "depth of field"
+      "submerged sand ripples",
+      "white foam lines",
+      "sparkling crests",
+      "azure sky",
+      "cumulus clouds",
+      "distant coastal peaks",
+      "breezy coastal warmth",
+      "transparent surf",
+      "golden water glare",
+      "open joyful mood",
+      "low eye level framing",
+      "wide bay view",
+      "fresh natural light",
+      "delicate water web",
+      "luminous clarity",
+      "soft horizon haze",
+      "shallow depth",
+      "sunny wonder"
     ],
-    "promptProse": "Shot from a breezy slightly low, gently tilted three-quarter full-body perspective across ankle-deep turquoise surf, Tsumugi holds her arms out for balance amidst splashing droplets and looks back laughing in bright summer sunlight.",
-    "animaCaption": "Shot from a breezy slightly low tilted three-quarter full-body surf angle as sunlit spray splashes around her calves, she balances barefoot in shallow waves looking back with a bright laugh.",
+    "promptProse": "Crouching gracefully amid crystal-clear knee-high ripples lapping gently over a bright summer bay shoreline, she leans slightly sideways with both arms outstretched just above the shimmering surface for balance. Her open fingertips skim bright silver crests of tiny waves drifting slowly past her resting legs. Turning her head joyfully sideways toward the glowing bay horizon, she beams with an effortless, sunlit smile full of summer wonder. Dazzling golden reflections dance over submerged pale sand ripples and delicate white foam lines curving naturally inland. Towering bright cumulus clouds hover lazily above distant hazy coastal peaks across a vivid azure sky.",
+    "animaCaption": "She crouches lightly in crystal-clear shallow waves lapping across a sunlit white sandy bay. Extending both arms gently above the sparkling water for balance, she turns sideways with an open, radiant summer smile. Bright sunbeams penetrate the transparent turquoise surf, casting shimmering ripple webs over smooth pale sand below. Delicate white foam curves cleanly around her legs toward the bright sunlit beach behind her. The low coastal framing glows with openness, natural clarity, and breezy summer warmth.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal clear shallow bay ripples over pale sand",
+        "bbox": [
+          0.54,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "caption": "distant hazy coastal peaks across bright bay",
+        "bbox": [
+          0.22,
+          0.56,
+          0.42,
+          1
+        ]
+      },
+      {
+        "caption": "vivid azure summer sky with drifting cumulus clouds",
+        "bbox": [
+          0,
+          0,
+          0.28,
+          1
+        ]
+      }
     ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_backstage_cosplay",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 496,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "对着随身镜调整假发与饰品，回眸比出角色招牌姿势，元气满满",
-    "camera": "medium shot, three-quarter over-mirror angle in the sunlit backstage dressing area",
+    "action": "坐在化妆镜前的高凳上对着镜面整理妆容，侧颜露着元气满满的自信笑容",
+    "camera": "wide over-desk backstage angle reflecting warm bulb-lit mirror highlights, colorful makeup cases and convention signage softly blurred behind",
     "category": "现代日常",
     "characterId": "kitagawa_marin",
     "coverageTags": [
@@ -16,28 +16,46 @@
     "description": "开幕前十分钟的后台更衣区，化妆镜的环形灯亮得晃眼。穿着泛用 cosplay 服的海梦对着随身镜最后调整假发角度，忽然回眸冲你比出角色的招牌姿势——「怎么样怎么样！这个还原度！等会儿走场的时候，眼睛只准看我一个人哦！」",
     "id": "kitagawa_marin_backstage_cosplay",
     "lighting": "后台化妆镜环形灯与帘缝漏进的日光交错，碎金般落在肩头",
-    "location": "漫展后台更衣区",
+    "location": "灯光温暖的漫展后台准备区",
     "mood": "元气闪耀",
     "negativeTokens": [
       "extra person in mirror"
     ],
     "outfitId": "cosplay",
-    "promptProse": "Viewed from a crisp three-quarter angle in the convention backstage area, Marin holds a portable mirror in her left hand and fine-tunes her wig with her right, turning toward the viewer with a bright, excited smile as the ring light illuminates her face and curtain-filtered daylight grazes her shoulder.",
+    "promptProse": "Inside a bustling brightly lit convention backstage preparation area before opening hour, she sits perched on a folding stool before a bulb-framed vanity mirror. One hand balances delicately near her cheek adjusting final touches while she flashes an energetic, triumphant smile straight into her own reflection. Across the tidy laminate countertop lie open eyeshadow palettes, makeup brushes, small safety pins, a bottled drink, and a printed venue schedule. Warm round tungsten vanity bulbs wrap her animated profile in crisp glowing highlights against dark draped backdrop curtains. Excitement buzzes softly throughout the lively backstage room, capturing bright anticipation just moments before stepping out.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "mirror",
-      "backstage",
-      "ring light",
-      "medium shot",
-      "holding mirror",
-      "adjusting wig",
-      "smile",
-      "window light",
-      "three-quarter view",
-      "angled composition"
+      "backstage area",
+      "morning",
+      "seated on stool",
+      "vanity mirror",
+      "round light bulbs",
+      "mirror reflection",
+      "makeup palettes",
+      "cosmetic brushes",
+      "event schedule",
+      "plastic drink bottle",
+      "draped curtains",
+      "storage racks",
+      "warm tungsten light",
+      "energetic smile",
+      "confident grin",
+      "gazing in mirror",
+      "off-camera gaze",
+      "playful gesture",
+      "wide shot",
+      "over-desk angle",
+      "lively clutter",
+      "glowing highlights",
+      "soft bokeh",
+      "exciting mood",
+      "indoor lighting",
+      "depth of field",
+      "bright atmosphere",
+      "preparation room",
+      "photo background",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "convention_backstage",
       "dressing_mirror",
@@ -51,6 +69,41 @@
     "timeOfDay": "上午",
     "title": "喜多川海梦 · 漫展后台·开幕前的最后调整",
     "allowRepeatedSubject": true,
-    "animaCaption": "Framed from a three-quarter angle beside the backstage ring light, Marin holds a portable mirror in her left hand while adjusting her cosplay wig with her right. Turning her face toward the viewer with an upbeat smile, she catches both bright ring light and daylight along her shoulder."
+    "animaCaption": "Perched energetically on a stool in front of a glowing bulb-rimmed vanity mirror backstage, she turns excitedly toward her own reflection with a bright confident grin. One hand lifts near her temple in a cheerful playful gesture while the other rests beside neatly arranged cosmetic trays and a printed event map. Warm golden light radiates cleanly from the round mirror lamps, illuminating sleek brushes, hair combs, and small spray bottles along the table. Softly blurred venue curtains and rolling storage racks fill the lively preparation room behind her. The vibrant morning scene bursts with enthusiasm, sparkle, and youthful charm.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "bulb vanity mirror",
+        "bbox": [
+          0.06,
+          0.56,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "makeup palettes",
+        "bbox": [
+          0.64,
+          0.42,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "event schedule",
+        "bbox": [
+          0.62,
+          0.08,
+          0.84,
+          0.28
+        ]
+      }
+    ]
   }
 }

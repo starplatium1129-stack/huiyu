@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3489,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ogiso_setsuna_lingerie_whisper",
     "characterId": "ogiso_setsuna",
     "title": "小木曾雪菜 · 琴键凝止的雪色恋曲",
     "category": "私密内衣",
-    "action": "怀抱木吉他坐在琴凳上，微低下头拨弄着琴弦，柔顺长发滑落遮住侧颊，眼神带着深切的依恋与患得患失的柔情。",
-    "location": "峰城大附属音乐教室角落，钢琴旁整齐叠放着未完成的五线谱",
+    "action": "怀抱温润木吉他安静坐在琴凳上，微低下头轻拨琴弦，柔顺长发滑落颊边眼神饱含温柔依恋",
+    "location": "冬夜初雪敲窗的音乐教室角落，钢琴旁整齐叠放着未完成的五线谱",
     "timeOfDay": "冬夜初雪敲窗时",
     "lighting": "窗外白雪反射的清冷微光与室内走廊投进的微暖泛光交织，形成透明冷艳的空气感",
-    "camera": "side view, eye level, medium shot",
+    "camera": "gentle wintry twilight shot framing the acoustic guitar beside the glossy grand piano and snow-dusted glass",
     "mood": "经典白学冬日恋曲的深情与哀愁，纯粹至极的依恋",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "峰城大附属音乐教室角落，钢琴旁整齐叠放着未完成的五线谱。怀抱木吉他坐在琴凳上，微低下头拨弄着琴弦，柔顺长发滑落遮住侧颊，眼神带着深切的依恋与患得患失的柔情。 她微微抬眸轻语——“春希君……明明约定好了不再贪心的，可是每当我换上这件睡衣看着你，就又想把整颗心都交给你了。”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,25 +36,38 @@
       "eye_level"
     ],
     "promptTokens": [
-      "sitting",
-      "piano bench",
-      "holding guitar",
+      "winter music room",
       "acoustic guitar",
-      "looking down",
-      "gentle smile",
-      "music room",
-      "grand piano",
-      "sheet music",
-      "snowy window",
-      "cool snow light",
-      "night",
-      "side view",
-      "eye level",
-      "medium shot"
+      "closed grand piano",
+      "wooden piano stool",
+      "unfinished sheet music",
+      "frosted tall windows",
+      "falling snow outside",
+      "warm desk lamp",
+      "deep blue twilight",
+      "soft indoor shadows",
+      "seated hugging guitar",
+      "plucking strings",
+      "head lowered softly",
+      "tender yearning gaze",
+      "in-scene focus",
+      "quiet nostalgia",
+      "warm spruce wood",
+      "cool snow contrast",
+      "hushed acoustics",
+      "emotional stillness",
+      "gentle rim light",
+      "intimate wide framing",
+      "shallow depth of field",
+      "tactile wood sheen",
+      "detailed interior",
+      "romantic mood",
+      "photo background",
+      "1girl"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated on a wooden piano bench in a quiet music room on a snowy winter night, Setsuna Ogiso wears a pure snow-white fine-knit ankle-length slip dress accented with a soft pom-pom ribbon bow at the chest. Cradling an acoustic guitar in her lap with tender, wistful eyes as snow drifts past the tall windows, she softly plucks the strings beside stacked sheet music.",
-    "animaCaption": "Seated on the piano bench cradling an acoustic guitar in a snow-white fine-knit slip dress tied with a tiny pom-pom bow, she looks down gently as her fingers rest across the strings. Cool light reflected off falling snow outside blends with faint warm hall glow beside the grand piano.",
+    "promptProse": "Inside a silent music room during winter's first snowfall, pale blue evening drifts beyond tall frosty windowpanes as tiny flakes settle quietly outside. Seated gently on a cushioned wooden stool beside a closed glossy grand piano, she cradles a warm spruce acoustic guitar close against herself. Lowering her face softly over the curved soundboard, her slender fingers pluck delicate chords while soft hair slips gracefully beside her cheek. Neatly stacked sheets of handwritten musical scores rest quietly beside a dim golden desk lamp glowing warmly against the chilly blue room. The tender wide composition captures fragile wintry nostalgia, quiet yearning melody, and heartfelt intimate stillness.",
+    "animaCaption": "She sits gently on a wooden piano stool cradling an acoustic guitar inside a quiet wintry music room during soft evening snowfall. Lowering her head thoughtfully, her slender fingertips touch the warm guitar strings as quiet longing softens her tender expression. A glossy closed grand piano and neat stacks of unfinished sheet music rest softly beside her beneath one warm golden lamp. Outside the tall frosted windows, gentle snowflakes drift quietly through deep blue twilight shadows. The intimate wide framing blends chilly winter serenity, warm acoustic wood tone, and poignant romantic stillness.",
     "nsfwTokens": [
       "white knit slip dress",
       "long nightgown",
@@ -64,6 +77,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a pure snow-white fine-knit ankle-length slip dress tied with a soft white pom-pom ribbon bow at the neckline.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "acoustic guitar",
+        "bbox": [
+          0.42,
+          0.34,
+          0.82,
+          0.62
+        ]
+      },
+      {
+        "caption": "grand piano",
+        "bbox": [
+          0.14,
+          0.6,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "snowy window",
+        "bbox": [
+          0.04,
+          0.04,
+          0.56,
+          0.36
+        ]
+      }
+    ]
   }
 }

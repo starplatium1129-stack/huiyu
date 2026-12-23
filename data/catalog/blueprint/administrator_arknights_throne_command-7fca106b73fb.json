@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_throne_command",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 749,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "administrator_arknights_throne_command",
     "characterId": "administrator_arknights",
-    "title": "管理员 · 早餐前先等你坐下",
-    "description": "出门前在家吃早餐，女性管理员穿原作黑白黄机能服坐在小餐桌旁。她把烤面包盘推向你的座位，头微微转来，嘴角浮起浅笑；自己的咖啡仍没喝，像是特意等你一起开始。",
+    "title": "管理员 · 晨光餐桌前的安静早点",
+    "description": "早晨清爽阳光洒满靠窗餐桌，她端坐在木椅上轻轻将烤吐司盘推向桌对面，垂眸确认热饮与餐具摆放。",
     "category": "相伴日常",
-    "location": "家中窗边早餐桌",
-    "action": "把吐司盘推向镜头的座位，转头等你",
-    "mood": "克制的体贴与默契",
-    "lighting": "早餐桌清晨窗光",
+    "location": "早晨阳光明媚的家中靠窗早餐桌",
+    "action": "安静坐在家中靠窗早餐桌前，一手轻轻推动装有金黄吐司的瓷盘，神情柔和地望向桌面温热晨光。",
+    "mood": "安心、日常、温暖、晨间陪伴",
+    "lighting": "清亮温暖的晨光透过浅色窗纱斜照桌面，玻璃杯与烤吐司表面泛出柔和暖金光泽。",
     "timeOfDay": "早晨",
-    "camera": "first-person slightly high three-quarter angle across breakfast table, blurred foreground, medium shot",
+    "camera": "斜侧贴近桌面的自然生活感构图，同时带出窗外绿意与整洁餐桌。",
     "outfitId": "standard",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "toast",
       "plate",
@@ -36,29 +36,74 @@
       "blurred_foreground"
     ],
     "promptTokens": [
-      "breakfast",
-      "toast",
-      "coffee",
-      "sitting",
-      "smile",
-      "plate",
-      "offering food",
-      "head tilt",
-      "window light",
-      "morning",
-      "medium shot",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field",
-      "blurred foreground"
+      "sitting at breakfast table",
+      "pushing toast plate",
+      "off-camera gaze",
+      "looking at breakfast",
+      "sunlit morning dining",
+      "minimalist wooden chair",
+      "buttered golden toast",
+      "ceramic plate",
+      "glass of orange juice",
+      "white porcelain teapot",
+      "fresh berries",
+      "woven placemat",
+      "butter knife",
+      "toast crumbs",
+      "condensation droplets",
+      "casement window",
+      "leafy morning light",
+      "kitchen mug shelves",
+      "warm wooden floor",
+      "diagonal sunbeams",
+      "rising steam",
+      "gentle cozy mood",
+      "domestic serenity",
+      "candid side angle",
+      "shallow depth of field",
+      "photo background"
     ],
-    "promptProse": "Viewed from a warm, slightly elevated first-person three-quarter angle across the breakfast table, she leans gently forward to slide a toast plate toward the viewer’s place as morning window light illuminates her reaching hand and coffee cup.",
+    "promptProse": "She sits calmly in a minimalist wooden chair beside a sunlit breakfast table, gently sliding a ceramic plate of golden buttered toast across the smooth surface while keeping her gaze softly lowered on the warm morning spread. A small glass of orange juice, a white porcelain teapot, and a dish of fresh berries rest neatly in the foreground. Authentic morning clutter includes tiny toast crumbs on a woven placemat, a butter knife resting across a saucer, and glistening water droplets clinging to the juice glass. To the left wide casement windows let in lush leafy light, to the right tidy kitchen shelving holds ceramic mugs and canisters, and warm wooden floorboards glow softly in the background. Crisp morning sunbeams cut diagonally across pale tabletop shadows as delicate steam drifts from the teapot spout, captured from a candid side angle.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "Viewed from a slightly elevated first-person three-quarter angle across the breakfast table, she tilts her head with a soft smile while sliding the toast plate toward your seat."
+    "animaCaption": "She sits at a sunlit breakfast table, sliding a plate of buttered toast across the surface while gazing softly at the spread. Orange juice, a white teapot, and fresh berries sit in the foreground. Tiny crumbs, a butter knife, and glass droplets add lived-in warmth. Leafy casement windows shine on the left, mug shelves line the right, and glowing wood floors recede behind. Diagonal morning rays meet curling teapot steam in a candid side angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden breakfast table with buttered toast, teapot, and berries",
+        "bbox": [
+          0.56,
+          0.14,
+          0.92,
+          0.72
+        ]
+      },
+      {
+        "caption": "wide casement window letting in bright leafy morning light on left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "tidy kitchen shelving holding ceramic mugs and canisters on right",
+        "bbox": [
+          0.14,
+          0.72,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

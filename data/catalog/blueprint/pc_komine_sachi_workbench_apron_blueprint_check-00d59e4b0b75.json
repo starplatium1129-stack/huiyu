@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_komine_sachi_workbench_apron_blueprint_check",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19043,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_komine_sachi_workbench_apron_blueprint_check",
     "characterId": "komine_sachi",
@@ -12,16 +12,16 @@
     "title": "小岭幸 · 工作台前的零件检校",
     "description": "地下工坊的金属工作灯稳稳打在橡木台面上，小岭幸戴着厚实皮手套、系着深蓝帆布工装围裙，手握精密游标卡尺核对一枚铜制定时构件。架子上码放着按尺寸排好的工具与图纸，她专注的侧脸里满是对工艺与安全的执着。",
     "location": "井然有序的地下工坊橡木工作台前",
-    "action": "立于工作台前手持游标卡尺核对金属构件与图纸",
+    "action": "坐于高脚木凳上俯身手持游标卡尺，仔细核对金属构件与图纸尺寸",
     "timeOfDay": "夜晚",
     "lighting": "悬臂金属台灯聚光照亮工作台与深蓝帆布围裙纹理",
-    "camera": "侧前方中景，工具墙与蓝图纸铺展作背景",
+    "camera": "wide workshop angle skimming across the neatly organized oak bench, warm overhead task lamp highlighting crisp technical blueprints and steel tools",
     "mood": "硬核、专注、反差十足的可靠感",
     "category": "工坊日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "workshop",
       "workbench",
@@ -34,23 +34,78 @@
     ],
     "promptTokens": [
       "basement workshop",
-      "wooden workbench",
-      "metal task lamp",
-      "holding brass caliper",
-      "technical schematics on table",
-      "pegged tool wall",
-      "focused expression",
-      "warm task lighting",
-      "medium shot",
-      "indoors"
+      "nighttime",
+      "seated on stool",
+      "oak workbench",
+      "vernier caliper",
+      "machined metal part",
+      "technical blueprints",
+      "drafting pencil",
+      "pegboard tools",
+      "hanging wrenches",
+      "labeled screw jars",
+      "articulated desk lamp",
+      "warm task light",
+      "steel highlights",
+      "downward gaze",
+      "meticulous focus",
+      "steady hands",
+      "orderly clutter",
+      "wide shot",
+      "workshop angle",
+      "crisp detail",
+      "wood grain",
+      "deep shadows",
+      "craftsmanship mood",
+      "quiet evening",
+      "depth of field",
+      "golden lamp glow",
+      "tidy interior",
+      "photo background",
+      "anime illustration"
     ],
-    "promptProse": "Beneath a focused metal task lamp in her tidy basement workshop, Sachi Komine checks the tolerances of a small brass mechanism with calipers over an unrolled schematic. Her heavy navy canvas work apron and thick leather gloves look thoroughly practical against the neatly organized wall of tools behind her.",
-    "animaCaption": "Under the workshop task lamp, she measures a small brass component with calipers over a technical schematic.",
+    "promptProse": "Inside a spotless basement workshop at night, she sits perched attentively on a sturdy high wooden stool beside a wide oak workbench. Both steady hands raise a gleaming stainless-steel vernier caliper around a small machined brass bracket resting squarely beside unfolded technical blueprints. Her focused downward gaze checks the fine engraved scale markings with dutiful precision and quiet pride. Hanging pegboard wrenches, labeled screw jars, and a crisp drafting pencil cup align in immaculate order along the warm timber wall behind her. Focused golden light from an articulated metal desk lamp gives the meticulous craft scene crisp clarity and cozy depth.",
+    "animaCaption": "Seated carefully on a wooden workshop stool beneath a bright overhead task lamp, she measures a finely machined metal part with steel calipers. Unrolled blue-and-white engineering drawings lie flat directly beneath her hands alongside a small brass gauge and sharp drafting pencil. Her calm, meticulous eyes remain locked firmly on the measurement reading with unwavering concentration. Neat pegboard tool racks and tidy labeled glass parts jars line the warm dimly lit workshop wall behind her. The tranquil evening workspace celebrates quiet craftsmanship, order, and comforting focus.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "technical blueprints",
+        "bbox": [
+          0.62,
+          0.36,
+          0.94,
+          0.86
+        ]
+      },
+      {
+        "caption": "pegboard tool rack",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.54
+        ]
+      },
+      {
+        "caption": "articulated desk lamp",
+        "bbox": [
+          0.08,
+          0.66,
+          0.42,
+          0.94
+        ]
+      }
     ]
   }
 }

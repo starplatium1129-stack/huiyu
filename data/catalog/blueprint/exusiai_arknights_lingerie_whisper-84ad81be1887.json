@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3233,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "exusiai_arknights_lingerie_whisper",
     "characterId": "exusiai_arknights",
-    "title": "能天使 · 咬着苹果派晃荡光环",
+    "title": "能天使 · 吧台高脚凳的苹果派时光",
     "category": "私密内衣",
-    "action": "盘腿坐在高脚吧凳上，嘴里叼着最后一口热乎苹果派，头顶光环随节奏一闪一闪，一手朝你比出经典的德州摇滚手势",
+    "action": "盘腿坐在高脚吧凳上，手里举着最后一口热腾腾的苹果派，元气满满地侧眸望向休息室霓虹窗外",
     "location": "企鹅物流龙门分部休息室吧台高脚凳上",
     "timeOfDay": "深夜",
     "lighting": "吧台吊灯温馨明朗的暖橙光芒与身后龙门不夜城的繁华霓虹交相辉映",
-    "camera": "lively slightly low tilted barstool three-quarter close-up catching apple pie bite, rock-on hand sign, and neon loft glow",
+    "camera": "dynamic wide lounge framing across the polished wooden bar counter with glowing neon signage reflecting through rainy glass",
     "mood": "欢快元气、朝气蓬勃、永远带来好运的乐天信使",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "企鹅物流安全屋深夜的吧台角。刚刚完成跨城紧急押运的能天使，换上一套亮白配明橙拉链的短款连帽运动卫衣睡衣。她毫无顾忌地盘腿坐在旋转吧凳上，嘴里叼着刚微波热好的苹果派，头顶的萨科塔光环随着嘴巴嚼动的节拍调皮地闪烁着。看见你推开休息室的大门，她空着的单手立刻比出一个酷炫的摇滚手势，橘红短发在灯下神采奕奕——「Yo！老板！辛苦啦！吃宵夜的时间到～德克萨斯烤的苹果派还有最后两块，再不抢可就要进阿能我的肚子里咯！」",
     "outfitId": "orange_zip_lounge_hoodie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,28 +41,75 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "halo",
-      "angel wings",
-      "white orange hoodie",
-      "sitting cross-legged",
-      "eating apple pie",
+      "1girl",
+      "solo",
+      "night lounge",
+      "bar counter",
       "barstool",
-      "rock sign",
-      "auburn hair",
-      "winking",
-      "chandelier",
-      "neon lights",
-      "glow",
-      "slightly low angle",
-      "dutch angle",
-      "three-quarter view",
-      "medium close-up",
-      "depth of field"
+      "cross-legged",
+      "holding apple pie",
+      "bakery box",
+      "ceramic mug",
+      "cheerful grin",
+      "looking sideways",
+      "neon city lights",
+      "rain-spotted window",
+      "pendant bulbs",
+      "glossy wood counter",
+      "warm amber glow",
+      "crimson neon",
+      "indigo shadows",
+      "cozy cafe",
+      "bottle shelves",
+      "wide shot",
+      "urban night",
+      "upbeat mood",
+      "soft bokeh",
+      "rich reflections",
+      "playful energy",
+      "lounge interior",
+      "depth perspective",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a lively slightly low, gently tilted three-quarter perspective beside the Penguin Logistics loft barstool at night, Exusiai sits cross-legged in her cropped white-and-orange zip lounge hoodie biting an apple pie slice while throwing a playful rock-on sign with a bright wink.",
-    "animaCaption": "Captured from a lively slightly low tilted three-quarter barstool angle under warm neon loft lights, Exusiai perches cross-legged in her cropped white-and-orange zip lounge hoodie biting a slice of apple pie while throwing a winking rock-on sign beneath her glowing halo.",
+    "promptProse": "She perches cross-legged atop a swiveling high wooden barstool inside a lively dim-lit logistics lounge late at night. One hand raises a crisp flaky wedge of warm apple pie toward her mouth with bright cheerful energy, while her other elbow rests casually on the glossy counter. A buoyant smile lights her profile as she looks sideways across the lounge toward rain-streaked windows glowing with vibrant amber and crimson city neon. Along the smooth bar top rest a speckled ceramic coffee mug, folded cardboard pastry box, and warm pendant bulbs glowing low overhead. The lively wide composition marries warm neighborhood cafe comfort with crisp urban neon glow and effortless playful charm.",
+    "animaCaption": "She sits cross-legged on a tall wooden barstool in a cozy night lounge, holding a warm wedge of golden apple pie playfully in one hand. Her free arm props lazily on the dark counter as she grins sideways toward colorful neon city lights shimmering outside the rain-spotted window. Warm low pendant bulbs glow above a ceramic mug, crumpled pastry paper, and an open cardboard bakery box sitting nearby. Sleek bottle shelves and cushioned booths recede softly into rich indigo shadows behind the polished bar. Composed widely along the counter line, the upbeat urban scene balances snug indoor warmth with vibrant midnight city color.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "flaky golden apple pie wedge resting near an open cardboard bakery box",
+        "bbox": [
+          0.54,
+          0.56,
+          0.72,
+          0.8
+        ]
+      },
+      {
+        "caption": "polished dark wooden bar counter lit by warm overhead pendant lamps",
+        "bbox": [
+          0.58,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "rain-speckled lounge window glowing with vivid amber and crimson neon",
+        "bbox": [
+          0.06,
+          0.68,
+          0.52,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "makima_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3175,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "makima_swimsuit_allure",
     "characterId": "makima",
-    "title": "玛奇玛 · 私人海滨露台微风中的从容相邀",
+    "title": "玛奇玛 · 海滨露台暮风中的远眺",
     "category": "夏日海滩",
-    "action": "倚靠在铺设白色大理石栏杆的私人别墅临海露台上，修长手指轻按被海风吹散的浅红发辫，含笑凝望",
-    "location": "依山傍海的绝密私人临海高级观景别墅",
+    "action": "优雅地斜倚在白色大理石海景露台栏杆上，指尖轻按被晚风拂起的发辫，微侧身子安静远眺染成橘紫色的海天交界线。",
+    "location": "私人临海别墅的白色大理石观景露台",
     "timeOfDay": "黄昏余晖",
-    "lighting": "熔金落日将天际与大理石地面染成温暖绯红，侧逆光精巧勾勒出优美身段与半透披风轮廓",
-    "camera": "medium shot, eye level, soft golden sunset flare, cinematic suspense and allure",
-    "mood": "高雅神秘、无形威慑与难以捉摸的温和诱惑",
+    "lighting": "黄昏低角度金色斜阳与渐变紫蓝海面冷光交相辉映。",
+    "camera": "略偏侧方的宽幅电影感斜构图，展现开阔海景与露台纵深。",
+    "mood": "从容、高远、带着一丝静谧而神秘的距离感。",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海潮在下方悬崖礁石间有节奏地撞击粉碎。玛奇玛倚在白大理石栏杆边，一袭沉黑露背泳衣与柔滑黑纱在海风中轻轻翻卷，金色的圈圈眼中流动着看不透的情绪。她偏过头，嘴角噙着无懈可击的温和浅笑——「夕阳很漂亮对吧？听说海浪能洗去很多多余的杂念……今天没有工作，乖孩子，到我身边来坐下吧。」",
+    "description": "依山傍海的白色大理石露台边，她从容倚靠着栏杆轻按被海风吹动的发丝，目光越过露台望向泛金的远海。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,27 +39,75 @@
       "mysterious"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "red hair",
-      "single braid",
-      "ringed eyes",
-      "black high-neck swimsuit",
-      "backless",
-      "sheer cape",
-      "leaning on marble railing",
-      "ocean sunset",
-      "golden hour",
-      "warm lighting",
-      "calm smile",
-      "intense gaze",
-      "depth of field",
-      "cinematic lighting"
+      "coastal villa terrace",
+      "sunset",
+      "photo background",
+      "marble balustrade",
+      "leaning pose",
+      "off-camera gaze",
+      "looking at ocean",
+      "fingers near hair",
+      "sea breeze",
+      "stemmed glass",
+      "ceramic dish",
+      "glass lantern",
+      "bougainvillea petals",
+      "olive branches",
+      "stucco arches",
+      "dark pines",
+      "stone tiles",
+      "open ocean",
+      "mauve horizon",
+      "golden sunset light",
+      "twilight blue shadows",
+      "composed aura",
+      "candid angled framing",
+      "wide environmental view",
+      "luxury calm",
+      "warm rim light",
+      "distant waves",
+      "subtle clutter",
+      "evening air"
     ],
     "negativeTokens": [],
-    "promptProse": "Makima leans serenely against a pristine marble terrace railing at sunset in her high-neck backless black swimsuit, her golden ringed eyes gleaming under the warm amber glow of the dying sun.",
-    "animaCaption": "Amber twilight casts long shadows across the balcony as she gestures forward with an enchanting, inscrutable smile.",
+    "promptProse": "She leans against the white marble balustrade of a private coastal villa terrace at dusk, pressing two fingertips against wind-swept hair near her temple while gazing off-camera across the glowing expanse of open sea. Resting on the wide flat rail are a stemmed glass of amber juice, a ceramic ashtray dish, and a folded linen napkin weighted by a pebble. terrace details scatter around, including salt haze on the dark stone tiles, wind-tossed bougainvillea petals along the drain groove, a sleek glass lantern flickering softly, and warm brass rail brackets. Left, sunlit stucco arches frame potted olive branches, right, carved stone steps descend toward dark pines, and behind, the vast ocean blends into mauve horizon clouds. sunset gold cuts across twilight blues as the sea breeze sweeps across the balcony, in a candid angled perspective.",
+    "animaCaption": "She leans against a white marble terrace balustrade at dusk, pressing fingers lightly to wind-swept hair while gazing off-camera over the open sea. A stemmed glass, ceramic dish, and pebble-weighted napkin rest on the flat rail. Bougainvillea petals, a flickering glass lantern, and faint salt haze dot the tiles. Stucco arches and olive branches frame the left, pines drop down the right, and mauve clouds stretch behind her. Golden sunset light contrasts with twilight blues in a candid angled view.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender stemmed glass resting on wide marble balustrade",
+        "bbox": [
+          0.56,
+          0.68,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "flickering brass and glass lantern on stone terrace tile",
+        "bbox": [
+          0.68,
+          0.08,
+          0.92,
+          0.24
+        ]
+      },
+      {
+        "caption": "stucco villa arch framing sunlit potted olive branches",
+        "bbox": [
+          0.09,
+          0.04,
+          0.56,
+          0.26
+        ]
+      }
+    ]
   }
 }

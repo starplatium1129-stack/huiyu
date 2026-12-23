@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1374,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:30:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "asada_shino_sfw_b6_02",
-    "title": "朝田诗乃 · 眼镜店的调整",
+    "title": "朝田诗乃 · 光学工坊的精密调整",
     "category": "日常生活",
     "characterId": "asada_shino",
     "outfitId": "sfw_casual",
     "description": "眼镜店调整台前，诗乃拿起刚整理好的黑框眼镜，检查松紧合适的铰链。小螺丝刀与擦镜布放在手边，摘下眼镜后她仍看得很清楚，表情带着一点淡淡的无奈。",
-    "location": "眼镜店调整台",
-    "action": "眼镜店调整台前，诗乃拿起刚整理好的黑框眼镜，检查松紧合适的铰链",
+    "location": "日间光线明亮的光学调整台前",
+    "action": "坐在调整台高凳上轻捏金属小螺丝刀，低头仔细检查精细金属铰链的松紧程度",
     "timeOfDay": "日间",
     "lighting": "store_light",
-    "camera": "three-quarter medium shot across optical shop adjustment counter",
+    "camera": "wide crisp workshop-counter framing highlighting the velvet work mat, precision tweezers, and bright daylight window，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "optician",
@@ -30,30 +30,44 @@
       "store_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a clean three-quarter medium shot across the optical shop adjustment counter, Shino sits holding her freshly tightened black-framed glasses slightly away from her face to inspect the hinge, a faint wry smile on her lips. Crisp indoor shop lighting reflects off the lenses, small screwdriver, and folded cleaning cloth resting beside her.",
+    "promptProse": "Seated calmly at a spotless optical adjustment counter illuminated by bright midday windows, she leans slightly forward holding a delicate brushed-metal hinge between careful fingertips. On the pale gray velvet mat before her rest miniature brass screwdrivers, a folded microfiber cloth, and neatly spaced tray compartments. Her cool, focused gaze inspects the tiny joint alignment under soft diffuse daylight glancing cleanly off stainless steel surfaces. Glass display shelves, potted succulents, and minimalist pale timber cabinetry line the quiet shop interior behind her seat. Precision geometry, crisp highlights, and unhurried concentration lend the serene daytime scene cool, refined clarity.",
     "promptTokens": [
-      "optical shop",
-      "wooden counter",
-      "sitting",
-      "holding glasses",
-      "looking at glasses",
-      "slight wry smile",
-      "black-framed glasses",
-      "small screwdriver",
-      "cleaning cloth",
+      "1girl",
+      "seated",
+      "leaning forward",
+      "metal hinge",
+      "precision screwdriver",
+      "focused expression",
+      "looking down",
+      "velvet mat",
+      "microfiber cloth",
+      "optical workshop",
       "display shelves",
-      "bright indoor lighting",
-      "soft reflections",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "potted succulents",
+      "timber cabinetry",
+      "bright daylight",
+      "diffuse window light",
+      "stainless steel",
+      "brass tools",
+      "clean counter",
+      "neutral palette",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "meticulous craft",
+      "soft shadows",
+      "crisp highlights",
+      "photo background",
+      "minimalist interior",
+      "calm mood",
+      "daytime"
     ],
     "negativeTokens": [
       "glasses worn",
       "cyan hair",
       "animal ears"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +75,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a three-quarter medium shot at the optical shop counter, she sits holding her black-framed glasses out to inspect the hinge with a faint wry smile, screwdriver and cloth beside her in bright shop light."
+    "animaCaption": "Sitting composed at a bright adjustment counter inside a tidy optical workshop, she holds a fine metal hinge gently up toward the clean daylight. Her focused eyes check the snug balance of the tiny joint while precision screwdrivers and a soft cloth rest neatly on a gray velvet mat below. Crisp window light glides across polished glass shelves, pale wood counters, and small potted greenery along the tranquil storefront. Clean silver accents and soft neutral shadows emphasize meticulous craftsmanship. Calm atmosphere and sharp tabletop textures create a refined, quiet daytime moment.",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "velvet mat",
+        "bbox": [
+          0.58,
+          0.3,
+          0.9,
+          0.78
+        ]
+      },
+      {
+        "caption": "screwdriver set",
+        "bbox": [
+          0.56,
+          0.56,
+          0.72,
+          0.76
+        ]
+      },
+      {
+        "caption": "display shelves",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

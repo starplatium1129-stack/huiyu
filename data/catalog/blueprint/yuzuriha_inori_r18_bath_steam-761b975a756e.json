@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_r18_bath_steam",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 335,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yuzuriha_inori_r18_bath_steam",
-    "title": "楪祈 · 虚空花瓣的蒸汽浴",
+    "title": "楪祈 · 浮光花瓣的蒸汽浴",
     "category": "成人",
     "characterId": "yuzuriha_inori",
     "description": "弥漫着细腻水雾的私人浴室中，椭圆浴缸盛满了恒温清泉，水面漂浮着若隐若现的粉色结晶花瓣。祈轻倚在温热的浴缸边缘，身上轻拢着一袭半透的深绯色薄纱浴巾，被温水浸润的薄纱紧贴着白皙优雅的身姿。粉色渐变的长发打湿后柔顺地贴在纤细锁骨间，她抬起澄澈明亮的红色双眸，轻声哼唱着《群花》，眼神温柔而专注地注视着走近的你。",
-    "location": "末世东京避难公寓浴室",
-    "action": "轻倚于温润浴缸边缘，绯红薄纱裹身，微湿长发贴于锁骨，红眸含情直视观众，唇角带温柔浅笑",
+    "location": "静谧避难公寓雾气缭绕的温润浴缸边",
+    "action": "轻倚在白瓷浴缸边缘，微湿长发贴落肩头，指尖轻拨漂浮水面的绯红花瓣，目光温柔低垂",
     "timeOfDay": "夜晚",
     "lighting": "浴室柔和暖灯与水波折射的晶莹微光",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, upper body, eye level",
+    "camera": "Dreamy horizontal bathroom composition angled across mist and water surface",
     "mood": "空灵歌姬的温润宁静与依恋",
     "sceneTags": [
       "bathroom",
@@ -26,37 +26,44 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "Inori leans against the marble bathtub edge facing the viewer, wrapped in a sheer wet crimson gauze wrap that clings to her skin, revealing her delicate collarbone, cleavage, and shoulders kissed by water droplets; warm steam and floating flower petals surround her peaceful gaze.",
+    "promptProse": "Inside a quiet sheltered apartment bathroom at night, she reclines delicately against the smooth curved rim of a warm porcelain soaking tub veiled in rising mist. Damp strands of hair curl softly beside her collarbone as one fingertip ripples lazily across scattered crimson petals floating over the shimmering bathwater. Her tender gaze stays gently lowered to the drifting blossoms rather than outward, framed by a faint, serene curve at the corners of her lips. Soft amber wall sconces gleam dimly through foggy glass tiles while cool pale blue moonlight filters down from a narrow frosted vent window above. Thick layered steam softens every ceramic edge, turning the humble sanctuary into an ethereal refuge of stillness and quiet warmth.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "gradient hair",
-      "red gauze wrap",
-      "wet translucent wrap",
-      "see-through",
-      "sheer fabric",
-      "wet skin",
-      "water droplets",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
-      "leaning on bathtub edge",
-      "steam",
-      "floating petals",
-      "warm bathroom lighting",
-      "upper body",
-      "gentle smile"
+      "1girl",
+      "solo",
+      "reclining",
+      "leaning on rim",
+      "touching water",
+      "looking down",
+      "gentle smile",
+      "serene expression",
+      "porcelain bathtub",
+      "rising steam",
+      "crimson petals",
+      "rippling water",
+      "wet hair",
+      "ceramic tiles",
+      "wall sconce",
+      "frosted window",
+      "night",
+      "warm amber glow",
+      "cool moonlight",
+      "misty atmosphere",
+      "dreamlike",
+      "soft focus",
+      "intimate lighting",
+      "quiet sanctuary",
+      "horizontal framing",
+      "pastel shadows",
+      "ethereal mood",
+      "water reflections",
+      "calm solitude"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -65,9 +72,53 @@
     "adultArtistHint": "@anmi",
     "outfitId": "red_gauze_wrap",
     "sampleRating": "R15",
-    "animaCaption": "Facing the viewer against the tub, her wet translucent red gauze wrap reveals her delicate collarbone, cleavage, and water-kissed skin.",
+    "animaCaption": "She leans serenely against the smooth rim of a warm porcelain bathtub inside a steamy quiet bathroom at night. One hand grazes the drifting water where delicate crimson petals float gently across rippling amber reflections, her soft gaze lowered in quiet wonder. Billowing translucent steam curls around damp wall tiles, frosted glass partitions, and faint golden sconces glowing behind her. Cool moonlight from a high narrow window balances the hushed warm tint across her peaceful face and softened silhouette. The intimate hazy light turns the still bath space into a gentle, dreamlike pause away from the night outside.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "smooth curved porcelain bathtub filled with mist",
+        "bbox": [
+          0.46,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "scattered crimson petals floating on water",
+        "bbox": [
+          0.64,
+          0.2,
+          0.9,
+          0.66
+        ]
+      },
+      {
+        "caption": "warm glowing wall sconce on misty tile wall",
+        "bbox": [
+          0.1,
+          0.72,
+          0.4,
+          0.88
+        ]
+      },
+      {
+        "caption": "high frosted vent window admitting moonlight",
+        "bbox": [
+          0.02,
+          0.08,
+          0.3,
+          0.34
+        ]
+      }
     ]
   }
 }

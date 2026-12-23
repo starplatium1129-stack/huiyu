@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_grand_piano_moonlight",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2479,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "epsilon_grand_piano_moonlight",
     "characterId": "epsilon_shadow",
@@ -12,32 +12,82 @@
     "title": "厄普西隆 · 空旷音乐厅的月光独奏",
     "category": "高雅琴韵",
     "description": "巨型花窗透入皎洁月华的演奏大厅内，厄普西隆端坐于三角钢琴前。修长的指尖流转于黑白琴键之上，神情高贵圣洁，侧首回眸的眼神充满柔情。",
-    "recommendedSize": "832x1216",
-    "location": "grand gothic concert hall with giant rose window casting moonlight on polished ebony stage",
-    "action": "端坐于三角钢琴前，修长指尖飞扬黑白琴键，侧首回眸柔情脉脉",
+    "recommendedSize": "1536x960",
+    "location": "巨型玫瑰花窗洒下银白月光的哥特式空旷音乐厅黑檀木舞台",
+    "action": "端坐于黑色三角钢琴前的琴凳上，修长指尖轻盈滑过黑白琴键，侧首望向月光洒下的窗棂流露柔情",
     "timeOfDay": "night",
     "lighting": "空旷音乐厅高耸拱窗倾泻的皎洁月光与舞台地灯",
-    "camera": "medium_shot",
+    "camera": "sweeping wide side angle highlighting the grand piano curves, glossy ebony stage, and towering stained-glass rose window",
     "mood": "温存与神圣",
-    "promptProse": "At a grand piano in the concert hall, blue-haired elf Epsilon in a velvet gown plays with graceful elegance. A soft beam of moonlight through the stained-glass window illuminates her face, hands, and piano.",
+    "promptProse": "She sits gracefully on a cushioned bench before an open concert grand piano resting at the center of an empty gothic auditorium. Her slender fingers glide effortlessly across the illuminated ivory and ebony keys, while her body leans slightly into the lingering resonance of the melody. Turning her head calmly off-camera toward the towering stained-glass rose window, she holds a tender, wistful expression illuminated by silver moonlight. Wide shafts of pale blue lunar beams cut diagonally through hushed air, pooling brightly across the mirror-black polished stage floor. Rows of shadowed velvet seating recede quietly behind vaulted stone arches and delicate golden dust motes.",
     "promptTokens": [
-      "playing grand piano",
-      "concert hall",
-      "tall arched windows",
-      "bright moonlight",
-      "moonbeams",
-      "stage floor",
-      "blue dress",
-      "flowing hair",
-      "volumetric lighting",
-      "soft ambient light",
-      "reflective floor"
+      "gothic concert hall",
+      "giant rose window",
+      "silver moonlight beams",
+      "seated at piano",
+      "concert grand piano",
+      "ivory and ebony keys",
+      "raised piano lid",
+      "fingers on keyboard",
+      "off-camera side gaze",
+      "tender wistful smile",
+      "polished ebony stage",
+      "mirror floor reflection",
+      "vaulted stone arches",
+      "empty auditorium seating",
+      "diagonal light shafts",
+      "cool indigo shadows",
+      "floating dust motes",
+      "nocturnal classical mood",
+      "wide side composition",
+      "stained glass tracery",
+      "poetic solitude",
+      "grand architectural scale",
+      "soft lunar rimlight",
+      "cushioned piano bench",
+      "quiet musical resonance",
+      "serene night atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Pure silver moonbeams stream through the cathedral-height windows, spotlighting her elegant hands upon the grand piano keys.",
+    "animaCaption": "Inside a cavernous gothic concert hall at night, she sits composed at a gleaming grand piano positioned on a polished dark stage. Both hands rest lightly across the keyboard mid-performance, framed by the raised curved lid reflecting pale window light. Her gaze turns softly toward the high rose window off-frame with a quiet, tender smile. Cool silver-blue moonlight pours diagonally through intricate stained glass, casting crisp geometric shadows over the ebony floorboards. Vaulted stone columns, faint floating dust motes, and rows of empty shadowed seats deepen the poetic silence.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.28,
+      0.3,
+      0.9,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "open black concert grand piano with curved raised lid",
+        "bbox": [
+          0.34,
+          0.42,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "towering gothic stained-glass rose window pouring silver moonlight",
+        "bbox": [
+          0.02,
+          0.14,
+          0.44,
+          0.62
+        ]
+      },
+      {
+        "caption": "polished ebony stage floor reflecting pale lunar shafts",
+        "bbox": [
+          0.76,
+          0.04,
+          0.99,
+          0.98
+        ]
+      }
+    ]
   }
 }

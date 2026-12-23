@@ -1,36 +1,50 @@
 {
   "kind": "blueprint",
   "id": "firefly_sweet_oak_cake_share",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1866,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "firefly_sweet_oak_cake_share",
     "characterId": "firefly_hsr",
-    "title": "流萤 · 梦境街角的橡木蛋糕卷",
+    "title": "流萤 · 黄金时刻的橡木蛋糕卷",
     "category": "现代日常",
     "outfitId": "dreamscape_casual_cardigan",
-    "description": "充满梦幻霓虹光芒的街边长椅前，穿上开衫私服的流萤双手捧着包装精美的橡木蛋糕卷，小心翼翼地递到你嘴边。少女脸颊带着微微的红晕，眼神期待又满足——「这个蛋糕卷真的超级好吃！来，咬一口尝尝看嘛♪」",
-    "action": "双手捧着切块蛋糕卷凑到近前轻柔喂食，眼神甜蜜害羞",
-    "location": "匹诺康尼黄金时刻街边长椅",
+    "description": "绚烂午后的梦幻街角长椅上，她轻轻捧着切好的橡木蛋糕卷微微歪头，眼神明亮温柔地落在点心盘上。",
+    "action": "坐在雕花街头长椅上微微侧身，双手轻捧盛着橡木蛋糕卷的小瓷盘，另一只手拿着小银叉轻点松软的蛋糕边缘。",
+    "location": "梦幻城邦黄金时刻的繁华街边长椅",
     "timeOfDay": "午后",
-    "mood": "甜蜜依恋",
-    "lighting": "柔和明亮日光与梦境街景流光",
-    "camera": "slightly high angle, three-quarter view, medium shot",
+    "mood": "甜蜜明媚、梦幻轻盈、午后漫步的幸福感",
+    "lighting": "璀璨金黄的午后阳光透过欧式玻璃廊顶洒下，霓虹牌匾与暖阳交织出梦幻光晕",
+    "camera": "斜侧微俯近景构图，以长椅扶手与盛开盆栽作前景框景",
     "promptTokens": [
-      "holding pastry",
-      "cake roll",
-      "feeding",
-      "blush",
-      "sweet smile",
-      "street",
-      "daylight",
-      "both hands",
-      "leaning forward",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "sitting on street bench",
+      "holding dessert plate",
+      "looking down at cake",
+      "off-camera gaze",
+      "oak cake roll",
+      "silver dessert fork",
+      "sparkling berry soda",
+      "condensation droplets",
+      "ornate brass lamppost",
+      "crinkled napkin",
+      "pastel receipt",
+      "fallen golden petals",
+      "blooming flower boxes",
+      "gilded railings",
+      "cobblestone promenade",
+      "glowing storefronts",
+      "dreamlike golden city",
+      "radiant afternoon light",
+      "soft lavender shadows",
+      "warm golden glow",
+      "candid angled shot",
+      "three-quarter side view",
+      "shallow depth of field",
+      "sweet joyful mood",
+      "whimsical afternoon vibe",
+      "soft bokeh lights"
     ],
     "sceneTags": [
       "street",
@@ -43,12 +57,47 @@
       "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Framed from a gentle slightly high three-quarter angle beside a sunny dreamscape street bench, Firefly leans in close wearing her casual cardigan and offers a fresh slice of rolled cake with both hands, blushing sweetly in bright golden daylight.",
+    "promptProse": "She sits angled gracefully on a sculpted cream street bench, cradling a small porcelain plate holding a sliced oak cake roll while her gaze drifts happily down toward the sweet pastry. Core foreground and midground props include a tiny silver dessert fork held carefully in her fingers, a tall glass of sparkling berry soda beaded with condensation, and a decorative brass lamppost rising beside the bench arm. Everyday clutter adds charm with a crinkled bakery napkin, a pastel paper receipt, and fallen golden petals resting across the slatted wood seat. To the left, overflowing flower boxes bloom beneath ornate gilded railings; to the right, curved cobblestone promenade walkways and glowing vintage storefronts sparkle into the dreamlike background. Warm radiant afternoon gold contrasts soft lavender shadows as sparkling bubbles rise in the glass, framed in a candid angled side view.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Viewed from a warm slightly high three-quarter angle along a sunlit street bench, Firefly leans forward offering a slice of rolled oak cake with both hands and a shy, blushing smile."
+    "animaCaption": "She sits angled on a sculpted cream street bench, holding a porcelain plate with a sliced oak cake roll and looking happily down at the dessert. A small silver fork, a beaded glass of sparkling berry soda, and an ornate brass lamppost stand nearby. A crinkled napkin, a pastel receipt, and fallen golden petals scatter across the wood slats. Blooming flower boxes line gilded railings on the left, while cobblestone walkways and vintage storefronts glow into the right background. Radiant afternoon gold contrasts soft lavender shadows in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall glass of sparkling berry soda resting on the bench beside her",
+        "bbox": [
+          0.58,
+          0.66,
+          0.84,
+          0.82
+        ]
+      },
+      {
+        "caption": "ornate brass lamppost and blooming flower box on the left",
+        "bbox": [
+          0.08,
+          0.04,
+          0.64,
+          0.26
+        ]
+      },
+      {
+        "caption": "porcelain plate holding the sliced oak cake roll in her hands",
+        "bbox": [
+          0.52,
+          0.38,
+          0.72,
+          0.58
+        ]
+      }
+    ]
   }
 }

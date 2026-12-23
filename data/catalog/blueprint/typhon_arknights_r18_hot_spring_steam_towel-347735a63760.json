@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_r18_hot_spring_steam_towel",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 702,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "typhon_arknights_r18_hot_spring_steam_towel",
     "characterId": "typhon_arknights",
-    "title": "提丰 · 萨米暖泉浴巾半滑春色",
-    "description": "极北隐秘地热暖泉中，湿透的白浴巾松散滑脱至腰腹，露出饱满挺拔的猎手玉乳与害羞粉晕，温润泉水滑过雪白腰肢。",
+    "title": "提丰 · 萨米暖泉的黄昏水汽",
+    "description": "黄昏暮色笼罩冰雪边缘的隐秘地热暖泉，乳白水汽缭绕在青灰火山岩之间，她安静坐在温热泉畔的扁平岩石上微偏着头倾听水声。",
     "category": "成人",
-    "location": "萨米隐秘火山地热暖泉",
-    "action": "湿透的白浴巾松散滑脱至腰腹，露出饱满挺拔的猎手玉乳与害羞粉晕",
-    "mood": "羞怯野性",
-    "lighting": "雪地地热泉雾霭中的微弱提灯光",
+    "location": "黄昏水汽氤氲的极北隐秘火山地热暖泉",
+    "action": "安静侧坐在地热暖泉边缘光滑的火山岩上，一手轻浸在微微晃动的温热泉水中拨起涟漪，目光悠然望向远方雪峰上渐沉的暮霞。",
+    "mood": "静谧辽阔、雪国地热温泉的悠远暖意",
+    "lighting": "黄昏绯紫余晖穿透乳白热雾洒在水面，深色火山岩与暖泉蒸汽交织出冷暖鲜明对比",
     "timeOfDay": "黄昏",
-    "camera": "medium shot, slightly high-angle three-quarter view across the steaming snow-rimmed hot spring",
+    "camera": "斜侧低视角广角抓拍，以木桶与缭绕水汽营造空间纵深",
     "outfitId": "hot_spring_towel",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "onsen",
       "steam",
@@ -31,22 +31,35 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "wet",
-      "blush",
-      "towel around waist",
-      "hot spring",
-      "snow",
-      "steam",
-      "lantern",
-      "water reflection",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view"
+      "sitting on volcanic rock",
+      "hand dipping in water",
+      "looking at distant peaks",
+      "off-camera gaze",
+      "secluded hot spring",
+      "geothermal steam",
+      "rising white mist",
+      "cypress wooden bucket",
+      "bamboo ladle",
+      "mossy basalt stones",
+      "pine needles",
+      "frosted pebbles",
+      "snowy mountain peaks",
+      "evergreen pine trees",
+      "volcanic cliffs",
+      "twilight fog",
+      "dusk winter sky",
+      "rose-gold reflections",
+      "cool slate shadows",
+      "warm cool contrast",
+      "gentle water ripples",
+      "candid angled shot",
+      "low angle perspective",
+      "shallow depth of field",
+      "serene vast mood",
+      "fantasy northern wilderness",
+      "steaming calm atmosphere"
     ],
-    "promptProse": "Framed from an intimate slightly high three-quarter perspective above the lantern-lit geothermal spring, adult Typhon rests waist-deep in shimmering warm water with her damp towel lowered around her waist, steam curling softly past her bare chest and snow-dusted rocks.",
+    "promptProse": "She sits peacefully upon a smooth dark volcanic boulder along the rim of a secluded geothermal hot spring, dipping one relaxed hand gently into the steaming pool while gazing off toward distant snow-dusted peaks beneath dusk clouds. Nearby rest a weathered cypress wooden water bucket resting beside a bamboo ladle, mossy jagged basalt stones encircling the pool, and curling ribbons of dense white steam rising across the glassy water. Small details include stray pine needles clinging to damp stones, a small cluster of frost-tipped pebbles, and fallen dry twigs gathered in rock crevices. To the left, snow-laden evergreen pines crowd along steep ridges; to the right, jagged volcanic cliffs fade into glowing twilight fog in the background. Cool slate winter dusk contrasts warm rose-gold horizon light reflecting in gentle ripples as steam billows upward, in a candid angled low perspective.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -58,6 +71,41 @@
     "adultArtistHint": "@anmi",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Seen from a steam-veiled slightly high three-quarter angle over the snowy Sami geothermal spring, adult Typhon stands waist-deep with her wet white towel slipped down around her waist, baring her wet breasts and flushed shoulders above lantern-lit ripples. Rising vapor softens the snowbanks behind her shy blush."
+    "animaCaption": "She sits calmly on a smooth volcanic boulder beside a secluded hot spring, trailing one hand in the steaming water while gazing toward distant snowy peaks at dusk. A cypress wooden bucket, a bamboo ladle, and mossy basalt stones encircle the pool beneath drifting ribbons of white steam. Stray pine needles, frosted pebbles, and dry twigs scatter across damp rocks. Snow-laden evergreens line the left ridge, while dark volcanic cliffs recede into twilight mist rightward. Cool winter dusk contrasts warm rose-gold reflections in a candid angled low view.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered cypress wooden bucket and bamboo ladle on damp rock",
+        "bbox": [
+          0.6,
+          0.64,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "snow-laden evergreen pine trees rising along the left slope",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "dense white geothermal steam drifting across glassy dark water",
+        "bbox": [
+          0.54,
+          0.08,
+          0.82,
+          0.34
+        ]
+      }
+    ]
   }
 }

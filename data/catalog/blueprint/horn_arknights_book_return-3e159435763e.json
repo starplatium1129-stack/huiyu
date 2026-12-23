@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_book_return",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2998,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "horn_arknights_book_return",
     "characterId": "horn_arknights",
@@ -12,11 +12,11 @@
     "title": "号角 · 归还的书",
     "category": "泰拉日常",
     "description": "她按书脊上的编号找到空位，将借来的书放回去。临走前，她又替旁边歪倒的两本书扶正。",
-    "location": "图书馆",
-    "action": "把书放回书架",
+    "location": "晨光微斜的安静图书馆高耸书架旁",
+    "action": "坐靠在移动木梯矮阶上微微仰身，双手稳稳将厚重典籍推进木质书架空位",
     "timeOfDay": "上午",
     "lighting": "书架间柔光",
-    "camera": "中景，书架与书脊同框",
+    "camera": "wide three-quarter environmental shot looking down the quiet aisle of towering oak bookshelves",
     "mood": "认真",
     "sceneTags": [
       "standing",
@@ -26,27 +26,80 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "In a grand high-ceilinged military academy library, Horn stands before towering oak bookshelves, sliding a heavy leather-bound volume on Victorian campaign tactics into its designated slot. Tall arched windows cast dramatic geometric light beams across the polished parquet floor, illuminating floating dust motes, brass shelf plaques, and her composed expression.",
-    "animaCaption": "Pausing before towering oak shelves in an academy library, she slides a heavy leather-bound volume neatly back into place. Tall arched windows cast crisp beams of light across floating dust motes and her calm profile.",
+    "promptProse": "She perches steadily on the lower wooden step of a rolling library ladder inside a tall, sunlit archive aisle in the morning. Extending both hands carefully upward, she slides a clothbound hardcover volume neatly into an open slot between neatly ordered spines. Crisp slanted rays of daylight enter through arched upper windows, tracing faint dust motes across polished oak shelving and parquet floors. A small rolling cart holding two remaining reference volumes rests silently beside the ladder rail. Her eyes remain focused intently on the neat alignment of book edges, capturing disciplined, tranquil order.",
+    "animaCaption": "Perched neatly on the bottom steps of a wooden rolling ladder inside a quiet morning library, she leans upward toward the tall shelves. Both hands carefully slot a thick hardcover book smoothly back into its proper place among rows of leather spines. Slanted daylight streams across polished oak bookcases, revealing tiny suspended dust motes in the calm air. A wooden book cart waits beside the aisle floor with a couple of remaining volumes. Her calm focused gaze stays on the shelf row, emphasizing quiet diligence and airy depth.",
     "promptTokens": [
-      "walking",
-      "academy library",
-      "towering oak bookshelves",
-      "returning leather book",
-      "brass shelf plaques",
-      "tall arched windows",
-      "geometric light beams",
+      "quiet library",
+      "morning daylight",
+      "tall oak bookshelves",
+      "rolling wooden ladder",
+      "perched pose",
+      "hardcover book",
+      "returning book",
+      "leather book spines",
+      "arched upper windows",
+      "slanted sunbeams",
+      "floating dust motes",
       "parquet floor",
-      "dust motes",
-      "medium shot"
+      "wooden book cart",
+      "focused gaze",
+      "upward reach",
+      "neat alignment",
+      "serene order",
+      "disciplined mood",
+      "wide aisle perspective",
+      "three-quarter view",
+      "warm wood tones",
+      "cool window light",
+      "shallow depth of field",
+      "airy archive",
+      "peaceful atmosphere",
+      "crisp shadows",
+      "classic interior",
+      "quiet stillness"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "oak bookshelves",
+        "bbox": [
+          0.06,
+          0.04,
+          0.88,
+          0.44
+        ]
+      },
+      {
+        "caption": "hardcover book",
+        "bbox": [
+          0.3,
+          0.4,
+          0.46,
+          0.56
+        ]
+      },
+      {
+        "caption": "wooden book cart",
+        "bbox": [
+          0.56,
+          0.68,
+          0.92,
+          0.94
+        ]
+      }
+    ]
   }
 }

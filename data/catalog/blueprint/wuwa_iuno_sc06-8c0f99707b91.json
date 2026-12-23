@@ -1,54 +1,66 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc06",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3706,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐于雕花竖琴旁双手轻拨琴弦，神情宁静专注",
+    "action": "坐于雕花竖琴旁的石凳上，双手轻拨银弦，垂眸注视琴弦与琴身。",
     "adult": false,
-    "animaCaption": "Seated beside an ornate silver harp in a moonlit marble colonnade, she plucks the strings delicately as faint starlight motes drift through the night air.",
-    "camera": "中景，四分之三侧面构图",
+    "animaCaption": "She sits on a carved marble bench beside a silver-stringed harp, looking down calmly at her fingers resting across the strings. The ornate harp leans near the stone balustrade while a music folio and brass tuning key sit beside her on the ledge. Wax droplets gather under a floor lantern, curled score notes rest nearby, and stray petals scatter across the cold tiles. Fluted pillars fill the left in shadow while the right opens onto a moonlit courtyard and distant terraces beneath night stars. Silver moonlight contrasts with warm lantern glow as breeze moves distant vines, framed from a candid low side angle.",
+    "camera": "低角度斜侧构图，透过前景石柱边缘自然取景，景深柔和",
     "category": "索拉里斯日常",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "月光倾泻的白色大理石神殿回廊中，尤诺身着银丝露背晚礼服，坐于雕花竖琴旁修长指尖轻拨银色琴弦，星尘光点随音符飘散。",
+    "description": "夜晚的七丘月神殿大理石回廊浸在银白月华里，她安静坐在雕花石凳与竖琴旁，指尖轻拨银弦，神情沉静而专注。",
     "id": "wuwa_iuno_sc06",
-    "lighting": "月光倾泻的银白光柱与琴弦微光",
-    "location": "七丘月神殿大理石回廊",
+    "lighting": "清冷月光斜穿石柱在地面拉出长影，与廊下微暖石灯形成冷暖对比",
+    "location": "七丘月神殿大理石回廊，柱影延伸向夜空",
     "mature": false,
-    "mood": "空灵诗意",
+    "mood": "静谧神圣、清冷悠远、专注沉思",
     "negativeTokens": [
       "electric guitar"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "celestial_harpist_gown",
-    "promptProse": "In a moonlit marble colonnade overlooking the valley, Iuno sits beside a carved silver harp in a Grecian-draped silver-blue silk gown, her fingers coaxing gentle notes from the strings.",
+    "promptProse": "She sits gracefully on a carved marble bench beside a towering silver-stringed harp, tilting her head downward as her gaze rests quietly on her poised fingers touching the taut strings. The ornate harp frame rests securely against the balustrade while an open parchment music folio and a brass tuning key lie on the low ledge beside her. Scattered wax droplets collect beneath an iron floor lantern, a folded sheet of annotated scales curls at one corner, and pale night-blooming petals drift across the tiled steps. Thick fluted marble columns line the left corridor in deep blue shadow, while the open colonnade on the right reveals a silver-lit stone courtyard and distant hillside terraces beneath a clear nocturnal sky. Cool moonlight cuts sharply against the lantern's amber glow as soft breeze ripples distant ivy, captured from a candid low three-quarter angle.",
     "promptTokens": [
-      "twin tails",
-      "long hair",
-      "crescent hair ornament",
-      "blue dress",
-      "grecian dress",
-      "backless dress",
-      "silver jewelry",
-      "armlet",
-      "chiffon",
-      "sitting",
-      "playing harp",
-      "gentle smile",
-      "marble colonnade",
-      "glowing starlight particles",
-      "night",
-      "moonlight",
-      "medium shot"
+      "sitting on marble bench",
+      "off-camera gaze",
+      "looking at harp strings",
+      "silver-stringed harp",
+      "ancient marble colonnade",
+      "fluted stone pillars",
+      "moonlit temple corridor",
+      "parchment music folio",
+      "brass tuning key",
+      "iron floor lantern",
+      "wax droplets",
+      "drifting night petals",
+      "carved stone balustrade",
+      "distant stone courtyard",
+      "starry night sky",
+      "cool moonlight",
+      "warm lantern glow",
+      "chiaroscuro shadows",
+      "gentle night breeze",
+      "swaying ivy leaves",
+      "low three-quarter angle",
+      "candid oblique framing",
+      "shallow depth of field",
+      "cinematic composition",
+      "serene atmosphere",
+      "sacred stillness",
+      "high detailed background",
+      "volumetric moonbeams",
+      "textured marble floor"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -62,6 +74,41 @@
       "medium shot"
     ],
     "timeOfDay": "夜晚",
-    "title": "尤诺 · 月光柱廊拨动银弦竖琴"
+    "title": "尤诺 · 月光柱廊拨动银弦竖琴",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall ornate silver-stringed harp leaning beside the stone balustrade",
+        "bbox": [
+          0.16,
+          0.56,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "carved marble column casting long shadows along the left corridor",
+        "bbox": [
+          0.04,
+          0.04,
+          0.96,
+          0.26
+        ]
+      },
+      {
+        "caption": "iron floor lantern glowing warmly with melted wax droplets on the tiles",
+        "bbox": [
+          0.68,
+          0.08,
+          0.95,
+          0.25
+        ]
+      }
+    ]
   }
 }

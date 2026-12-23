@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "power_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3421,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "power_lingerie_whisper",
     "characterId": "power",
-    "title": "帕瓦 · 喵子怀抱中的恶魔狂言",
+    "title": "帕瓦 · 橘猫怀抱中的慵懒狂言",
     "category": "私密内衣",
-    "action": "毫无防备地大字型躺在被褥上，红角在乱糟糟的金发里高高翘起，怀里搂着喵子，一边打哈欠一边得意洋洋地冲你咧嘴大笑。",
-    "location": "早川家狭小的榻榻米卧室，地板上散落着漫画书、可乐空罐与猫粮碗",
+    "action": "大字型仰躺于蓬松被褥间，怀抱温顺橘猫打着哈欠得意洋洋地咧嘴大笑，视线投向天花板",
+    "location": "晨光微洒的狭小榻榻米卧室，散落着漫画书、空易拉罐与猫粮碗",
     "timeOfDay": "周日早晨赖床时刻",
     "lighting": "晨光透过微开的窗帘直直切入室内，照亮空气中漂浮的细微尘粒与金灿灿的乱发",
-    "camera": "high angle, medium shot",
+    "camera": "slightly elevated wide overhead-angled shot framing the cluttered futon and lazy Sunday morning light",
     "mood": "魔人的混沌野性与毫无戒备的憨态，搞笑又极度吸睛",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "早川家狭小的榻榻米卧室，地板上散落着漫画书、可乐空罐与猫粮碗。毫无防备地大字型躺在被褥上，红角在乱糟糟的金发里高高翘起，怀里搂着喵子，一边打哈欠一边得意洋洋地冲你咧嘴大笑。 她微微抬眸轻语——“哇哈哈哈哈！本大爷无论穿什么都是世界上最华丽最伟大的！人类，快去给本大爷拿肉来！”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,38 @@
       "high_angle"
     ],
     "promptTokens": [
-      "lying",
-      "on back",
-      "sprawled",
-      "smug grin",
-      "fang",
-      "messy hair",
-      "futon",
-      "tatami",
-      "manga",
-      "empty cans",
-      "cat bowl",
+      "tatami bedroom",
+      "sunday morning",
+      "rumpled futon",
+      "sprawled pose",
+      "reclining on back",
+      "sleeping cat",
+      "hugging cat",
+      "small red horns",
+      "tousled hair",
+      "triumphant grin",
+      "upward gaze",
+      "scattered comic books",
+      "empty soda cans",
+      "ceramic pet bowl",
+      "sliding paper screen",
       "morning sunbeams",
-      "high angle",
-      "medium shot"
+      "dust motes",
+      "cluttered floor",
+      "cozy cramped room",
+      "elevated wide shot",
+      "warm daylight",
+      "playful energy",
+      "carefree mood",
+      "layered bedding",
+      "soft shadows",
+      "bright highlights",
+      "domestic humor",
+      "relaxed weekend"
     ],
     "negativeTokens": [],
-    "promptProse": "Sprawled freely across a messy futon on the tatami floor on Sunday morning, Power wears a bold crimson stretch-cotton athletic tube top and relaxed claw-print boyshorts. Surrounded by scattered manga, empty soda cans, and a cat dish, she flashes a proud, bratty fanged grin under bright shafts of morning sun.",
-    "animaCaption": "Sprawled unabashedly across a rumpled tatami futon in a crimson cotton tube top and matching boyshorts, she flashes a smug, fanged grin amid scattered manga, empty soda cans, and a cat food dish. Bright Sunday morning sunbeams stream through parted curtains.",
+    "promptProse": "She sprawls cheerfully across a rumpled futon laid over worn tatami mats inside a cramped sunlit bedroom on a lazy Sunday morning. Cradling a plump sleeping cat loosely against her shoulder, she stretches lazily upward into warm morning light filtering through thin paper screens. Stacked comic volumes, crushed soda cans, and a chipped ceramic pet bowl scatter casually around the wooden floor border. With small crimson horns gleaming amidst tousled golden strands, she breaks into a wide, triumphant grin aimed toward the ceiling beams. The playful wide-angle frame bursts with carefree messy energy, cozy domestic warmth, and bright weekend humor.",
+    "animaCaption": "Sprawled comfortably on a thick messy futon across tatami mats on a sunny Sunday morning, she hugs a drowsy cat loosely in her arms. Warm daylight pours through sliding paper screens across scattered comic books, empty soda cans, and a tiny feeding bowl. Tiny red horns peek from her messy bright hair as she yawns lazily and grins triumphantly upward. Dusty sunbeams drift gently across the cramped cheerful bedroom floor. The elevated wide composition celebrates carefree weekend laziness, cluttered charm, and warm playful humor.",
     "nsfwTokens": [
       "red tube top",
       "strapless crop top",
@@ -69,6 +83,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a vibrant crimson stretch-cotton athletic tube top and matching relaxed boyshorts patterned with playful claw marks.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "sleeping cat",
+        "bbox": [
+          0.36,
+          0.44,
+          0.62,
+          0.68
+        ]
+      },
+      {
+        "caption": "scattered comics",
+        "bbox": [
+          0.64,
+          0.06,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "pet food bowl",
+        "bbox": [
+          0.66,
+          0.76,
+          0.86,
+          0.92
+        ]
+      }
+    ]
   }
 }

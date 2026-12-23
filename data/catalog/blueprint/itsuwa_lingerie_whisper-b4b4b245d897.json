@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3474,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "itsuwa_lingerie_whisper",
     "characterId": "itsuwa",
-    "title": "五和 · 刚出浴端着热毛巾的慌乱侍奉",
+    "title": "五和 · 走廊门前的温热奉茶",
     "category": "私密内衣",
-    "action": "刚洗完澡裹着吸水白毛巾，手里端着刚拧好的热毛巾，一看到当麻立刻整个人烧成蒸汽机手忙脚乱",
-    "location": "天草式十字凄教伦敦秘密宿舍走廊门前",
+    "action": "跪坐在门前矮凳旁端着热气腾腾的木托盘茶盏，害羞地泛起红晕不敢抬头",
+    "location": "安静宿舍的木质走廊门前",
     "timeOfDay": "晚间",
     "lighting": "走廊暖白吸顶灯映照在蒸腾的热水雾气上，衬出少女刚出浴粉嫩通红的白皙肌肤",
-    "camera": "slightly high tilted hallway angle from opened doorway catching flustered towel-tray service, medium shot",
+    "camera": "wide hallway angle leading softly down the warm-lit wooden corridor, gentle steam rising from the tray near the foreground",
     "mood": "极度羞涩、慌乱笨拙、暗恋至深的纯情侍奉少女",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "天草式宿舍浴室外的走廊。被同伴们怂恿执行‘用温热毛巾让上条当麻产生家庭好感’大作战的五和，刚洗完澡仅裹着一条纯白吸水大浴巾，头上包着干发毛巾。她战战兢兢地端着盛有热毛巾的木盘，还没走到房前，一抬头正好看见当麻光着膀子走出来。五和瞬间整张脸像开了高压锅一样狂冒蒸汽，双手一抖差点把木盘扣在地上，语无伦次地红透了脖子——「上、上条先生？！不、不是的！这是天草式代代相传的……擦汗毛巾！绝对不是什么居心叵测的诱惑！哇啊啊不要看着我啦！」",
     "outfitId": "amakusa_terrycloth_bath_wrap",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,26 +42,76 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "white towel wrap",
-      "hair towel",
-      "holding tray with hot towel",
-      "violent red blush",
-      "steam",
-      "dark hair",
-      "flustered",
-      "warm lighting",
-      "soft lighting",
-      "from above",
-      "slightly high angle",
-      "dutch angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "dormitory hallway",
+      "evening",
+      "kneeling",
+      "wooden doorway",
+      "lacquer tray",
+      "ceramic teapot",
+      "steaming teacup",
+      "rising steam",
+      "wall sconces",
+      "amber light",
+      "wood plank floor",
+      "brass doorknob",
+      "woven mat",
+      "blushing cheeks",
+      "shy expression",
+      "downward gaze",
+      "earnest posture",
+      "warm shadows",
+      "quiet corridor",
+      "wide perspective",
+      "depth of field",
+      "domestic warmth",
+      "intimate mood",
+      "muted palette",
+      "soft glow",
+      "wooden paneling",
+      "tranquil evening",
+      "natural lighting",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "promptProse": "Caught from a slightly elevated, gently tilted doorway perspective outside Kamijou Touma’s room, Itsuwa freezes in pure mortification wearing only a tucked white terrycloth bath towel and hair wrap, balancing a wooden lacquer tray with trembling hands as hallway light catches rising steam and her blazing scarlet blush.",
-    "animaCaption": "Caught from a slightly elevated tilted doorway angle in the steamy hallway, Itsuwa balances a wooden hot-towel tray in only a tucked white terrycloth bath wrap and hair towel, flushing bright scarlet in mortified devotion.",
+    "promptProse": "Outside a softly illuminated wooden doorway in a quiet dormitory hallway, she kneels attentively on a small woven mat while balancing a polished lacquer tray. Steam curls upward from a freshly brewed ceramic teapot and a small cup resting carefully between her steady hands. Her cheeks flush deeply with flustered bashfulness, and her eyes drop shyly toward the rim of the wooden tray instead of glancing ahead. Warm amber wall sconces glow along the wallpapered corridor, casting elongated shadows across the plank flooring and brass door handle. The hushed evening air carries the faint comforting scent of roasted tea and quiet, earnest devotion.",
+    "animaCaption": "She kneels neatly near a wooden bedroom door in a dim evening corridor, holding out a wooden tray with a steaming ceramic teapot and cup. A warm rosy blush colors her cheeks as she bows her head slightly, gazing shyly downward at the delicate teacup. Soft light from mounted hallway lamps touches the grained wood panels and warm beige plaster walls leading into the quiet background. Curving wisps of white steam rise smoothly into the gentle amber glow around her hands. The intimate domestic scene radiates earnest warmth, gentle shyness, and evening calm.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden tea tray",
+        "bbox": [
+          0.52,
+          0.42,
+          0.72,
+          0.68
+        ]
+      },
+      {
+        "caption": "wooden doorway",
+        "bbox": [
+          0.06,
+          0.06,
+          0.9,
+          0.34
+        ]
+      },
+      {
+        "caption": "wall sconce",
+        "bbox": [
+          0.14,
+          0.74,
+          0.34,
+          0.86
+        ]
+      }
+    ]
   }
 }

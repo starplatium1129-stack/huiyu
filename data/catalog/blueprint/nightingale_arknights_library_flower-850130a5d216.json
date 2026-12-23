@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_library_flower",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3041,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "nightingale_arknights_library_flower",
     "characterId": "nightingale_arknights",
@@ -12,11 +12,11 @@
     "title": "夜莺 · 花的图鉴",
     "category": "泰拉日常",
     "description": "图鉴上有她在花园见过的花。她把书页翻回来，将花名认真记在纸上。",
-    "location": "图书馆",
-    "action": "翻看花卉图鉴",
+    "location": "晨光轻洒的安静图书馆木桌旁",
+    "action": "静坐于长桌前微微低首，指尖轻柔翻开摊在桌面的植物花卉图鉴彩页",
     "timeOfDay": "上午",
     "lighting": "书架柔光",
-    "camera": "中景，图鉴和桌面同框",
+    "camera": "wide overhead-angled three-quarter shot framing the sunlit reading table and illustrated botanical book",
     "mood": "好奇",
     "sceneTags": [
       "sitting",
@@ -26,27 +26,80 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "In the hushed reading alcove of an ancient botanical library, Nightingale gently turns the vellum page of an illustrated floral herbarium. A green glass banker's lamp casts a focused emerald and amber circle of light over watercolor wild lilies, while towering dark walnut bookshelves create a haven of quiet contemplation.",
-    "animaCaption": "Seated in a hushed walnut-shelved botanical alcove, she gently turns a vellum page of illustrated wild lilies. A green glass banker's lamp casts a warm focused circle of light across the herbarium and her quiet gaze.",
+    "promptProse": "She sits quietly at a long oak reading table inside a serene sunlit library during the calm mid-morning hours. Her slender fingers gently curl at the corner of an open illustrated botanical atlas, turning a crisp cream page dense with delicate watercolor blossoms. Soft daylight drifts down through tall arched windows behind her, illuminating a pale glass vase holding a single dried sprig beside the book. Rows of timber shelves and quiet reading chairs recede softly into hazy shadow across the hushed chamber. With head bowed peacefully toward the painted petals, she lingers in gentle, restorative curiosity.",
+    "animaCaption": "Seated gently at a wide reading table in a sunlit morning library, she leans slightly forward over a thick botanical reference book. Her fingertips carefully turn a cream page filled with delicate hand-painted illustrations of wildflowers and leaves. Nearby rests a slender glass vase with a dried stem catching crisp beams of window light. Tall bookshelves dissolve softly into warm quiet depth behind her calm posture. Her eyes rest peacefully downward on the drawings under serene natural daylight.",
     "promptTokens": [
-      "sitting",
-      "botanical library alcove",
-      "turning vellum page",
-      "illustrated floral herbarium",
-      "green bankers lamp",
-      "focused warm light circle",
-      "towering walnut bookshelves",
-      "hushed contemplation",
-      "gentle studious grace",
-      "medium shot"
+      "quiet library",
+      "morning sunlight",
+      "oak reading table",
+      "seated pose",
+      "open botanical atlas",
+      "watercolor flower illustrations",
+      "turning page",
+      "cream paper",
+      "slender glass vase",
+      "dried sprig",
+      "tall arched windows",
+      "soft daylight",
+      "bookshelves background",
+      "reading chairs",
+      "downward gaze",
+      "serene expression",
+      "gentle curiosity",
+      "wide angled shot",
+      "three-quarter view",
+      "warm wood grain",
+      "pale neutral palette",
+      "shallow depth of field",
+      "floating dust motes",
+      "peaceful stillness",
+      "soft shadows",
+      "restorative mood",
+      "classical archive",
+      "delicate textures"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "open botanical book",
+        "bbox": [
+          0.62,
+          0.3,
+          0.9,
+          0.68
+        ]
+      },
+      {
+        "caption": "glass vase",
+        "bbox": [
+          0.44,
+          0.72,
+          0.72,
+          0.84
+        ]
+      },
+      {
+        "caption": "arched window",
+        "bbox": [
+          0.08,
+          0.04,
+          0.58,
+          0.28
+        ]
+      }
+    ]
   }
 }

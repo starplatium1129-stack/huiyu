@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_apartment_bed_surrender",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1881,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "chizuru_r18_apartment_bed_surrender",
     "characterId": "mizuhara_chizuru",
-    "title": "水原千鹤 · 隔壁单间的真情沦陷",
+    "title": "水原千鹤 · 隔壁单间的深夜轻语",
     "category": "私密情欲",
     "outfitId": "apartment_cozy_sweatshirt",
     "adult": true,
@@ -16,30 +16,39 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "深夜合租公寓私密卧室内，宽松的卫衣被推至胸上，露出雪白饱满的柔软双峰与粉嫩乳尖。千鹤侧躺在柔软的床垫上，修长笔直的黑丝长腿微曲分开，眼眶泛红噙着动情泪水——「别用租借女友的眼神看着我……现在的我……只是属于你的千鹤……」",
-    "action": "侧卧在公寓床上，卫衣掀起露出胸部，修长美腿微曲分开，含泪娇喘求欢",
-    "location": "千鹤私人单人公寓卧室内",
+    "action": "侧卧在柔软白色床单间，单手轻拥抱枕另一手抚开鬓发，望向窗帘微缝轻叹浅笑",
+    "location": "月色轻渗的私人单人公寓卧室床榻上",
     "timeOfDay": "深夜",
     "mood": "真情沦陷",
     "lighting": "昏黄床头台灯洒在肌肤上的温软侧光",
-    "camera": "cowboy shot, high angle from above, three-quarter intimate framing",
+    "camera": "Tender horizontal bedside shot with shallow depth of field, soft moonlight rippling across rumpled linen.",
     "promptTokens": [
-      "adult",
-      "sweatshirt lift",
-      "bare breasts",
-      "pink nipples",
-      "lying on bed",
-      "spread legs",
-      "blush",
-      "tears",
-      "bedroom",
-      "intimate",
-      "cowboy shot",
-      "high angle",
-      "from above",
-      "three-quarter view",
-      "reclining",
-      "desk lamp",
-      "warm lighting"
+      "1girl",
+      "solo",
+      "lying on side",
+      "bed",
+      "white linen",
+      "hugging pillow",
+      "tucking hair",
+      "gentle expression",
+      "looking at window",
+      "apartment bedroom",
+      "sheer curtains",
+      "balcony window",
+      "moonlight",
+      "wooden nightstand",
+      "glass of water",
+      "closed notebook",
+      "digital clock",
+      "midnight",
+      "indoor",
+      "quiet atmosphere",
+      "intimate mood",
+      "soft shadows",
+      "muted blue palette",
+      "shallow depth of field",
+      "peaceful",
+      "photo background"
     ],
     "sceneTags": [
       "bedroom",
@@ -55,12 +64,47 @@
       "from_above",
       "three_quarter_view"
     ],
-    "promptProse": "Framed from a softly elevated high angle looking down across her private apartment bed, Chizuru reclines with her loose sweatshirt gathered above her bare breasts and rosy nipples, parting her slender thighs in tearful, deeply flushed surrender beneath warm desk-lamp lighting.",
+    "promptProse": "She lies peacefully on her side atop rumpled pale linen in a quiet single apartment bedroom lit only by cool silver moonlight slipping past sheer curtains. One arm curls softly around a plump cotton pillow while her free hand brushes a stray lock of dark hair gently behind her ear. Looking quietly toward the faint blue glow of the balcony window, she holds a soft, unguarded expression touched with gentle relief. A small wooden nightstand holds a closed hardcover script, a glass of water, and a silent digital clock glowing softly in the gloom. Intimate nocturnal stillness envelopes the cozy room in hushed, delicate warmth.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Seen from an intimate high angle looking down over her apartment bed, Chizuru reclines with her loose pullover lifted above her bare breasts and pink nipples while parting her slender thighs. Tears shimmer in her eyes alongside a deep blush under the warm desk lamp glow."
+    "animaCaption": "Inside a tranquil single apartment bedroom at midnight, she reclines on her side resting lightly against a soft cotton pillow. Her fingers gently tuck loose strands of hair away from her cheek as she gazes serenely toward pale moonlight filtering through thin curtains. Faint silver-blue glow ripples across rumpled white bedding and highlights a small glass of water resting on the wooden nightstand. A closed script notebook lies quietly beside a dim clock, echoing the peaceful end of a long evening. Soft cinematic shadows, tender private mood, muted cool palette, delicate shallow focus.",
+    "mossCharacterBox": [
+      0.26,
+      0.2,
+      0.84,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden nightstand holding a water glass and notebook",
+        "bbox": [
+          0.46,
+          0.04,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "balcony window draped with sheer curtains glowing in moonlight",
+        "bbox": [
+          0.06,
+          0.68,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "rumpled white bedding across the single mattress",
+        "bbox": [
+          0.58,
+          0.16,
+          0.98,
+          0.92
+        ]
+      }
+    ]
   }
 }

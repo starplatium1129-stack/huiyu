@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "izayoi_miku_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3461,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:33:33.025688300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "izayoi_miku_lingerie_whisper",
     "characterId": "izayoi_miku",
-    "title": "诱宵美九 · 试听全新混音带的自恋陶醉",
+    "title": "诱宵美九 · 顶层录音室的深夜试听",
     "category": "私密内衣",
-    "action": "侧卧在华丽金丝软榻上，戴着镶钻监听耳机闭目轻哼，修长美腿从深紫开叉睡袍中自然垂落",
-    "location": "天宫市超豪华独栋别墅顶层私人录音室软榻上",
+    "action": "侧卧在宽大软榻靠垫间闭目轻哼，纤指轻扶监听耳机侧壳，修长双腿顺榻沿自然舒展",
+    "location": "豪华顶层私人录音室金丝软榻上",
     "timeOfDay": "深夜",
     "lighting": "混音调音台数千枚LED光柱跳跃出的炫彩流光，与落地窗外暗蓝夜景在深紫真丝长袍上交织出奢华乐章",
-    "camera": "from above, wide shot",
+    "camera": "Low sweeping horizontal framing across plush studio lounge sofa",
     "mood": "自恋沉醉、华丽优雅、只有女孩子能靠近的傲然歌姬",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@tsunako",
     "description": "天宫市私人录音室的午夜。第六精灵‘破军歌姬’诱宵美九，换上一袭带有暗纹织锦的深紫真丝高叉吊带长睡袍，裙摆肆意开叉露出修长无瑕的玉腿。她惬意地侧卧在铺满软垫的卧榻上，戴着镶嵌紫水晶的高级专业监听耳机，闭着双眼伴随耳机里的新曲轻声哼唱，指尖在虚空中优雅地打着拍子。听到门锁转动，她懒洋洋地睁开一只紫眸，声音甜腻中带着歌姬的娇蛮——「达令……或者不管是谁，在美九大人陶醉于自己天籁嗓音的时刻打扰，可是要被罚当一整天女仆的哦～」",
     "outfitId": "violet_damask_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,22 +37,39 @@
       "diva_starlet"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "reclining",
-      "chaise lounge",
-      "headphones",
+      "lying on side",
       "closed eyes",
-      "smirk",
+      "peaceful smile",
+      "humming",
+      "studio headphones",
+      "plush sofa",
+      "velvet pillows",
       "recording studio",
+      "acoustic panels",
       "mixing console",
+      "condenser microphone",
+      "penthouse window",
       "city lights",
-      "neon lights",
-      "night",
-      "from above",
-      "wide shot"
+      "night sky",
+      "amber lighting",
+      "violet reflections",
+      "cove lighting",
+      "intimate mood",
+      "quiet night",
+      "luxury interior",
+      "soft bokeh",
+      "depth of field",
+      "cinematic framing",
+      "warm shadows",
+      "atmospheric",
+      "relaxed posture"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from a slightly elevated wide angle inside her darkened penthouse recording studio overlooking the night city, Miku stretches across cushioned gold brocade wearing crystal-studded headphones and keeping time in the air. Colored LED meters from the mixing console flicker across her smiling face.",
-    "animaCaption": "Reclining sideways across the gold-brocade chaise lounge in her midnight penthouse studio wearing jeweled monitor headphones, she hums blissfully with a diva smirk as her deep-violet damask silk gown parts high along her bare legs under console LED glow.",
+    "promptProse": "Late at night inside a luxurious penthouse recording studio, she reclines sideways across a deep cushioned lounge sofa surrounded by velvet bolster pillows. One hand rests lightly against the side of her sleek studio headphones while her eyes stay closed in peaceful immersion, lips parted softly around a quiet hum. Behind her, dark acoustic wood slats, a glowing analog mixing console, and a suspended condenser microphone catch subtle violet and champagne reflections. Floor-to-ceiling windows beyond the vocal booth reveal blurred ribbons of distant city lights shimmering against the midnight sky. Warm low cove lighting outlines her relaxed silhouette, turning the soundproof sanctuary into an intimate haven of music and stillness.",
+    "animaCaption": "She reclines sideways along a plush studio sofa late at night, resting against layered velvet pillows inside a quiet penthouse recording room. With her eyes gently closed and one hand touching her metallic studio headphones, she listens softly to an unreleased mix in peaceful absorption. Acoustic wooden wall panels, a glowing analog mixing board, and a suspended microphone stand frame the softly dimmed space behind her. Wide glass windows overlook blurred golden city lights stretching beneath the dark midnight sky. Muted violet and warm amber cove lights bathe the upholstered lounge, crafting an intimate, melodic nocturnal mood.",
     "nsfwTokens": [
       "purple dress",
       "silk nightgown",
@@ -62,6 +79,50 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a sumptuous deep-violet damask silk lounging gown with an empire halter bustier, amethyst clasps, trailing hem, and a dramatic high side slit exposing her bare legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.18,
+      0.84,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "plush lounge sofa with deep velvet cushions",
+        "bbox": [
+          0.44,
+          0.08,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "glowing analog mixing console in studio corner",
+        "bbox": [
+          0.28,
+          0.66,
+          0.56,
+          0.95
+        ]
+      },
+      {
+        "caption": "tall window overlooking blurred night city lights",
+        "bbox": [
+          0.04,
+          0.06,
+          0.42,
+          0.56
+        ]
+      },
+      {
+        "caption": "suspended studio microphone on boom arm",
+        "bbox": [
+          0.06,
+          0.72,
+          0.36,
+          0.86
+        ]
+      }
+    ]
   }
 }

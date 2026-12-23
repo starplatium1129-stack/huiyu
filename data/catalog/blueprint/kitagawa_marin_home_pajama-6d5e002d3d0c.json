@@ -1,44 +1,57 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_home_pajama",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 500,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "抱着玩偶趴在床上",
-    "camera": "medium shot, slightly high-angle diagonal three-quarter view across the bed",
+    "action": "放松地趴卧在松软床上，双手抱着一只柔软毛绒玩偶垫在下巴下，偏眼看向床头正在亮起的暖色小台灯。",
+    "camera": "贴近床面的斜侧低角度，前景玩偶绒毛与软枕轻虚，海报墙与书架温暖虚化。",
     "category": "温馨日常",
     "characterId": "kitagawa_marin",
     "coverageTags": [
       "daily"
     ],
-    "description": "周末温馨的卧室大床上，换上宽松丝绸睡衣的海梦整个人趴在松软的抱枕堆里，一边摇晃着修长的大腿一边对着手机上的动漫番剧兴奋傻笑——「今天我要在床上躺平一整天！薯片和快乐水都准备好了，快过来和我一起看最新一集！」",
+    "description": "夜间卧室暖黄温馨，宽大软床上堆着松软抱枕与可爱毛绒玩偶，墙边串灯闪烁柔和光晕。",
     "id": "kitagawa_marin_home_pajama",
-    "lighting": "暖色床头灯",
-    "location": "家中卧室",
-    "mood": "放松可爱",
+    "lighting": "床头台灯与墙角细小暖光串灯交错，给被面与墙纸洒上奶油般的柔和光泽。",
+    "location": "温馨放松的夜晚个人卧室。",
+    "mood": "俏皮、暖心、轻松",
     "negativeTokens": [],
     "outfitId": "silk_pajamas",
-    "promptProse": "Framed from a cozy slightly high diagonal three-quarter perspective over the bed at night, Marin sprawls on her stomach among soft pillows hugging a plush toy under one arm while holding up her smartphone with the other, laughing warmly in golden bedside lamplight.",
+    "promptProse": "She rests comfortably on her stomach across a soft rumpled bed, hugging a plush stuffed bear beneath her chin while gazing off-camera toward warm glowing string lights. A sleek wooden nightstand holds a framed snapshot, a pastel bedside lamp, and a small glass tumbler. Scattered fashion magazines, colorful hair clips, and a tucked pillow add lively cozy bedroom clutter. A wall decorated with neat small posters and fairy lights fills the left background, while drawn soft drapes on the right hold back dim midnight skies. Warm buttery lamp tones blend effortlessly into gentle lavender shadows as the soft bedroom stays calm and bright, captured from a candid low angle.",
     "promptTokens": [
-      "medium shot",
-      "high angle",
-      "three-quarter view",
       "lying on stomach",
-      "on bed",
-      "hugging plush toy",
-      "holding smartphone",
-      "laughing",
-      "pillows",
-      "bedroom",
-      "bedside lamp",
-      "warm lighting",
-      "soft shadows",
-      "night",
-      "diagonal composition"
+      "hugging plush bear",
+      "off-camera gaze",
+      "looking at string lights",
+      "cozy bedroom",
+      "nighttime relaxation",
+      "rumpled bedsheets",
+      "plush stuffed bear",
+      "wooden nightstand",
+      "pastel bedside lamp",
+      "photo frame",
+      "glass tumbler",
+      "open magazines",
+      "hair clips",
+      "extra pillows",
+      "wall posters",
+      "fairy string lights",
+      "soft window drapes",
+      "warm buttery glow",
+      "lavender shadows",
+      "gentle contrast",
+      "cheerful mood",
+      "comfortable stillness",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -52,7 +65,42 @@
       "diagonal_composition"
     ],
     "timeOfDay": "夜晚",
-    "title": "喜多川海梦 · 居家睡衣趴",
-    "animaCaption": "Sprawled on her stomach across the pillow-strewn bed in pink silk pajamas, she tucks a plush toy under one arm while holding up her phone and laughing at anime. Warm bedside lamplight fills the cozy midnight room."
+    "title": "喜多川海梦 · 夜晚卧室抱偶小憩",
+    "animaCaption": "She lounges happily on her stomach across a soft bed, cuddling a plush bear while glancing off-camera toward delicate wall lights. A wooden nightstand carries a photo frame, a pastel lamp, and a water cup. Open magazines, stray clips, and bunched pillows add authentic teenage-room clutter. Tiny posters and fairy lights glow on the left wall, while soft curtains on the right hide cool night air. Warm golden lamplight blends smoothly into soft muted shadows with cozy evening ease, framed from a candid low angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.26,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden nightstand with pastel lamp and small photo frame",
+        "bbox": [
+          0.44,
+          0.74,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "wall posters glowing beneath delicate warm fairy lights",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "caption": "open magazines and hair clips scattered near bed corner",
+        "bbox": [
+          0.68,
+          0.12,
+          0.94,
+          0.44
+        ]
+      }
+    ]
   }
 }

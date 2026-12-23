@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_intimate_villa_hot_spring",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2034,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "weekend_apron",
@@ -12,33 +12,46 @@
     "title": "英梨梨 · 那须高原私家温泉的水汽微醺",
     "category": "私密温存",
     "description": "在泽村家那须高原的度假别墅内，私人露天风吕水汽蒸腾。英梨梨将标志性的长金发盘在脑后，浸泡在温热的泉水中。当听到屏风后传来的呼唤时，她整个人像熟透的红苹果般沉进水里只露出眼睛，水珠顺着白皙滑腻的肩头滑落，羞愤地娇叱对方不许转过身来。",
-    "recommendedSize": "832x1216",
-    "location": "private mountain villa outdoor onsen",
-    "action": "家那须高原的度假别墅内，私人露天风吕水汽蒸腾，英梨梨将标志性的长金发盘在脑后",
+    "recommendedSize": "1536x960",
+    "location": "暮色苍茫、水汽蒸腾的高原私家露天温泉",
+    "action": "坐靠在温热平滑的石砌泉池边缘，双臂轻搭青苔岩边，湿润长发高高盘起并侧眸静望暮色山林",
     "timeOfDay": "dusk",
     "lighting": "steamy dusk light with pine trees silhouetted",
-    "camera": "slightly high angle, three-quarter view, medium shot",
+    "camera": "wide twilight outdoor onsen shot across steaming turquoise-slate water toward misty cedar mountains",
     "mood": "动情与水光",
-    "promptProse": "Captured from a slightly high three-quarter angle beside a private highland outdoor hot spring at sunset, Eriri pins her damp blonde hair into a bun and sinks hastily up to her collarbone in the steaming ripples. Warm dusk light glows through rising mist as she glares up in flustered, blushing protest.",
+    "promptProse": "She rests relaxed and partially immersed up to her shoulders along the smooth boulder rim of a secluded outdoor hot spring at dusk. Her arms fold casually across a flat warm stone beside the gently steaming mineral water while her long golden hair stays neatly gathered high above her neck. Glowing bamboo lanterns nested along the mossy rock border spill flickering amber reflections across swirling curls of pale vapor. Beyond the dark cedar privacy fence, misty forested hills fade slowly into violet twilight skies speckled with faint early stars. Her flushed side-profile gaze drifts peacefully over the quiet valley, steeped in warm mountain serenity.",
     "promptTokens": [
-      "hot spring",
-      "onsen",
-      "steam",
-      "soaking",
-      "hair bun",
-      "wet hair",
-      "wet skin",
-      "fang",
-      "heavy blush",
-      "embarrassed",
-      "looking up",
-      "sunset",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "private outdoor onsen",
+      "dusk twilight",
+      "steaming mineral water",
+      "smooth stone rim",
+      "partially immersed pose",
+      "folded arms on rock",
+      "gathered hair updo",
+      "swirling pale vapor",
+      "bamboo lanterns",
+      "amber water reflection",
+      "mossy boulders",
+      "cedar fence",
+      "misty mountain valley",
+      "violet twilight sky",
+      "early faint stars",
+      "rosy flushed cheeks",
+      "side profile gaze",
+      "warm mountain serenity",
+      "wide cinematic shot",
+      "shallow depth of field",
+      "warm cool contrast",
+      "peaceful luxury",
+      "soft rim light",
+      "natural thermal spring",
+      "tranquil dusk",
+      "steam mist glow",
+      "forest backdrop",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a warm slightly high three-quarter angle in a steaming highland villa hot spring at dusk, Eriri soaks nude up to her collarbone with her blonde hair pinned in a damp bun, sinking low and glaring upward with a crimson blush and tiny fang.",
+    "animaCaption": "Partially submerged in steaming natural water inside a private mountain villa hot spring at dusk, she rests her folded arms along a smooth stone edge. Soft curling vapor rises around her gathered golden hair, catching warm flickering glow from low bamboo lanterns. Mossy rocks and weathered cedar privacy screens frame the calm mineral pool overlooking misty forested ridges. With rosy cheeks warmed by the bath, she gazes sideways across the quiet twilight mountain air. The wide atmospheric shot contrasts cool indigo dusk hills with glowing amber steam and tranquil warmth.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -64,6 +77,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.8,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo lantern",
+        "bbox": [
+          0.42,
+          0.08,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "steaming rock rim",
+        "bbox": [
+          0.66,
+          0.14,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "misty cedar hills",
+        "bbox": [
+          0.08,
+          0.56,
+          0.46,
+          0.96
+        ]
+      }
     ]
   }
 }

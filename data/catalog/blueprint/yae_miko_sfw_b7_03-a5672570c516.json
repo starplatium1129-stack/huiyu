@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_sfw_b7_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 34,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "yae_miko_sfw_b7_03",
     "title": "八重神子 · 廊下的油豆腐茶歇",
@@ -12,11 +12,11 @@
     "characterId": "yae_miko",
     "outfitId": "sfw_refined_daily",
     "description": "茶歇时换下巫女服，神子穿藤紫小纹跪坐在廊下小桌旁，夹起一块油豆腐停在碟子上方。狐耳轻轻垂着，她先吹了吹热气，再眯眼笑起来，紫眸中的调侃暂时变成纯粹满足。",
-    "location": "神社廊下茶桌",
-    "action": "夹起油豆腐轻吹热气，眯眼露出满足笑容。",
+    "location": "樱花飘落的古朴神社木质回廊，矮茶桌沐浴着柔和午后阳光",
+    "action": "优雅端坐在回廊边沿的矮茶桌前，用木筷夹起一块温热油豆腐轻吹热气，眯眼露出惬意又狡黠的满足笑容",
     "timeOfDay": "afternoon",
     "lighting": "gentle garden-reflected light",
-    "camera": "medium shot, environmental portrait",
+    "camera": "serene wide veranda framing looking diagonally past falling sakura petals toward vermilion shrine pillars，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "seiza",
@@ -29,31 +29,42 @@
       "satisfied_smile",
       "medium_shot"
     ],
-    "promptProse": "Framed in a relaxed three-quarter medium shot along the shaded wooden veranda of the shrine in the afternoon, Yae Miko kneels neatly in seiza beside a low tea table lifting a steaming piece of fried tofu with chopsticks just above her plate, puffing gently to cool it as her eyes curve into unguarded, pure satisfaction. Soft garden-reflected daylight warms the veranda.",
+    "promptProse": "Along a peaceful wooden shrine veranda framed by weathered timber columns and bright vermilion railings, pale pink cherry petals drift lazily on the afternoon breeze. Seated gracefully on a woven cushion before a low lacquered tea tray, she holds a piece of warm glazed fried tofu delicately with bamboo chopsticks. Pursing her lips softly to blow away rising wisps of fragrant steam, she narrows her eyes in an amused satisfied smile. A dark stoneware teapot, glazed teacup, and small cedar dish gleam gently beneath dappled sunlight filtering through overhanging blossoms. The diagonal veranda framing balances timeless sacred tranquility with charming unhurried indulgence.",
     "promptTokens": [
       "shrine wooden veranda",
-      "low wooden tea table",
-      "seiza",
-      "kneeling",
-      "holding chopsticks",
-      "fried tofu piece",
-      "blowing gently on hot food",
-      "rising steam",
-      "relaxed fox ears",
-      "half-closed eyes",
-      "pure satisfied smile",
-      "afternoon",
-      "soft garden-reflected light",
-      "warm wood tones",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "vermilion pillars",
+      "cherry blossom petals",
+      "low lacquered tray",
+      "fried tofu dish",
+      "bamboo chopsticks",
+      "rising steam wisps",
+      "ceramic teapot",
+      "glazed teacup",
+      "woven cushion",
+      "dappled afternoon sun",
+      "courtyard foliage",
+      "seated gracefully",
+      "blowing warm steam",
+      "squinting happy smile",
+      "in-scene gaze",
+      "playful indulgence",
+      "serene traditional mood",
+      "drifting sakura",
+      "warm wood grain",
+      "soft ambient breeze",
+      "diagonal veranda angle",
+      "shallow depth of field",
+      "golden highlights",
+      "detailed timber",
+      "tranquil atmosphere",
+      "painterly lighting",
+      "1girl"
     ],
     "negativeTokens": [
       "permanent tail",
       "extra people"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a relaxed three-quarter medium shot on a shrine veranda, she kneels in seiza holding steaming fried tofu with chopsticks and blowing gently to cool it with a pure satisfied smile in soft garden light."
+    "animaCaption": "She sits gracefully on a cushion along a sunlit wooden shrine veranda overlooking pale drifting cherry blossom petals. Lifting a warm piece of glazed fried tofu gently with bamboo chopsticks, she blows lightly on the rising steam with eyes curved in satisfied delight. A dark ceramic teapot and shallow dish rest neatly on a low lacquered tray bathed in dappled golden afternoon light. Vermilion wooden pillars and lush courtyard maple foliage stretch calmly behind the open corridor eaves. The serene angled shot captures peaceful traditional atmosphere, delicate steam glow, and graceful playful warmth.",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tea tray table",
+        "bbox": [
+          0.58,
+          0.36,
+          0.9,
+          0.82
+        ]
+      },
+      {
+        "caption": "ceramic teapot",
+        "bbox": [
+          0.44,
+          0.62,
+          0.66,
+          0.78
+        ]
+      },
+      {
+        "caption": "vermilion pillar",
+        "bbox": [
+          0.04,
+          0.74,
+          0.76,
+          0.94
+        ]
+      }
+    ]
   }
 }

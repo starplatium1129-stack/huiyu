@@ -1,41 +1,52 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_bakery_afternoon_tea",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1856,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "nakano_nino_bakery_afternoon_tea",
     "characterId": "nakano_nino",
-    "title": "中野二乃 · REVIVAL甜点屋的午后特供",
+    "title": "中野二乃 · 法式甜点屋的午后特供",
     "category": "现代日常",
     "outfitId": "short_hair_revival_bakery",
-    "description": "精致典雅的法式西点店内，身着糕点师围裙的二乃双手端着盛有特制草莓千层蛋糕的瓷盘，优雅地走到桌旁。她嘴角挑起一抹略带骄傲与挑逗的弧度——「这可是本小姐亲手改良的独家配方，快尝尝看。敢说不好吃的话，今晚就别想睡觉了哦。」",
-    "action": "双手托着精致蛋糕瓷盘递来，嘴角勾起自信迷人的微笑",
-    "location": "REVIVAL法式糕点店窗边座",
+    "description": "香气四溢的法式糕点店窗边卡座里，她自信又温柔地将一块点缀鲜莓的奶油蛋糕放到瓷盘中央，咖啡热气在斜阳里缓缓散开。",
+    "action": "坐在明亮糕点店的圆木桌旁微微前倾，双手稳稳托着描金白瓷蛋糕盘轻放在桌面中央，微偏头满眼自信笑意地端详刚裱好的糖粉装饰。",
+    "location": "法式糕点店窗边圆桌座",
     "timeOfDay": "午后",
-    "mood": "自信骄傲",
-    "lighting": "法式拱窗洒下的透亮白昼日光与水晶吊灯暖光",
-    "camera": "stylish slightly high three-quarter cafe-table angle framing flawless strawberry shortcake plate and confident smug smile, medium shot",
+    "mood": "明快甜香、自信温柔、法式午后、精致日常",
+    "lighting": "通透温暖的午后斜阳穿透法式格子橱窗，在甜点釉面与描金杯沿上折射出晶莹高光。",
+    "camera": "略高斜侧角度，聚焦精致甜点质感、暖光烘焙背景与她的自信神采。",
     "promptTokens": [
-      "cafe",
-      "bakery",
-      "holding plate",
-      "strawberry cake",
-      "shortcake",
-      "short hair",
-      "smug",
-      "confident smile",
-      "daylight",
-      "medium shot",
-      "both hands",
-      "leaning forward",
-      "warm lighting",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "cozy french bakery",
+      "sitting at round table",
+      "leaning forward gracefully",
+      "off-camera gaze",
+      "admiring berry shortcake",
+      "gold-rimmed porcelain plate",
+      "fresh berry cake",
+      "powdered sugar dusting",
+      "glass fruit teapot",
+      "silver pastry fork",
+      "folded linen napkin",
+      "croissants glass dome",
+      "chalkboard menu tent",
+      "ceramic sugar pot",
+      "embroidered table runner",
+      "cream bay windows",
+      "sunlit cobblestone street",
+      "bakery display counter",
+      "golden fruit tarts",
+      "wooden bread shelves",
+      "golden afternoon sunlight",
+      "cozy interior shadows",
+      "rising tea steam",
+      "proud cheerful mood",
+      "candid elevated angle",
+      "shallow depth of field",
+      "photo background",
+      "cinematic warm lighting"
     ],
     "sceneTags": [
       "bakery",
@@ -51,12 +62,47 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Framed from a bright slightly high three-quarter perspective at the sunlit Revival patisserie table, short-haired Nino supports a porcelain plate of strawberry shortcake with both hands leaning forward with a confident smug smile.",
+    "promptProse": "She leans forward at a round wooden table beside the window of a cozy French bakery, setting down a gold-rimmed porcelain plate holding a layered berry shortcake with both steady hands, her proud bright gaze admiring the swirl of and powdered sugar. The embroidered runner tabletop features a steaming glass teapot of fruit tea, a pastry fork laid across a folded linen napkin, and a dome covering butter croissants. Clutter fills the corners, including a chalkboard table tent listing daily specials, scattered berry stems in a saucer, and a sugar pot beside a tray. On the left cream-painted bay windows look out onto sunlit cobblestones, while on the right curved glass bakery display counters showcase rows of tarts, and bread shelves gbehind her. Golden afternoon sunlight gleams across glossy pastries against cozy café shadows as fragrant tea steam drifts upward, from a candid elevated angle.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from a bright slightly high three-quarter angle across the patisserie table, Nino leans in setting down a porcelain plate of strawberry shortcake with an alluring, confident smile."
+    "animaCaption": "She leans forward at a round wooden table in a cozy French bakery, setting down a porcelain plate of berry shortcake with both hands while proudly admiring the cream and powdered sugar. The table holds a glass fruit teapot, a silver pastry fork, and croissants under a glass dome. Clutter includes a chalkboard specials sign, berry stems, and a ceramic sugar pot. Sunlit bay windows stand left, pastry display counters gleam right, and bread shelves glow behind her. Golden daylight contrasts cozy interior shadows with rising tea steam in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "berry shortcake and glass teapot on round table",
+        "bbox": [
+          0.54,
+          0.22,
+          0.92,
+          0.72
+        ]
+      },
+      {
+        "caption": "sunlit cream-painted bay window",
+        "bbox": [
+          0.06,
+          0.02,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "curved glass pastry display counter",
+        "bbox": [
+          0.18,
+          0.7,
+          0.78,
+          0.97
+        ]
+      }
+    ]
   }
 }

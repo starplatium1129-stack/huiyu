@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "maomao_r18_b9_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1718,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:56:58.339361800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "maomao_r18_b9_04",
-    "title": "猫猫 · 药草堆床褥上试毒发情的理性崩塌独奏",
+    "title": "猫猫 · 深夜草席间的药香静卧",
     "category": "私密自持",
     "characterId": "maomao",
     "description": "为了测试新型烈性媚毒以身试药。猫猫完全赤裸地仰躺在铺满晒干药草的草席床上，双腿大开折向腹部。两根手指疯狂在暴涨的爱液深处抽弄，原本理智克制的大脑彻底被药物与情欲攻陷，眼泪失禁般溢出，嘴里发出猫咪般的娇啼——「啊啊……这就是壬氏大人平时的感受吗……好烫……要融化了……」",
-    "location": "花街绿青馆老家寝室·深夜",
-    "action": "仰卧药草草席全裸手指插穴自抚，双腿大开剧烈抽送，理性崩塌失神猫啼",
+    "location": "花街旧宅深夜灯影下的草席卧房",
+    "action": "侧倚在铺满晒干药草的竹席边闭目轻嗅瓷钵草药，发丝散落枕畔，四周笼罩着昏黄烛影",
     "timeOfDay": "night",
     "lighting": "warm_cinematic_lighting",
-    "camera": "three-quarter view, cowboy shot",
+    "camera": "Low atmospheric tatami-level angle framing lantern light and herbs",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
@@ -30,21 +30,37 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "On a soft linen futon in her dim apothecary room lined with shelves of ceramic herb jars, Maomao lies on her back under warm amber lantern light, flushed and breathing hard with one hand near her collarbone and the other resting between her thighs.",
+    "promptProse": "Deep at night inside an old wooden apothecary bedroom, she reclines calmly across a woven rush mat bordered by neat bundles of dried medicinal herbs. Resting one cheek lightly near her raised hand, she lifts a small dark ceramic pestle bowl to catch the sharp herbal scent with half-closed, thoughtful eyes. Tied stalks of mugwort, parchment scrolls, and stoppered clay jars line the weathered timber shelves rising behind her sleeping mat. A single flickering oil lamp seated on a low stool throws warm amber highlights over the coarse woven straw and carved wooden lattice screens. Cool midnight shadows linger in the rafters above, filling the quiet historical chamber with subtle fragrance, dust, and solitary contemplation.",
     "promptTokens": [
       "1girl",
       "solo",
-      "nude",
-      "lying",
-      "on back",
-      "spread legs",
-      "masturbation",
-      "futon",
-      "wooden shelf",
-      "medicine jars",
-      "warm lantern light",
-      "three-quarter view",
-      "cowboy shot"
+      "reclining",
+      "lying on side",
+      "half-closed eyes",
+      "thoughtful expression",
+      "holding ceramic bowl",
+      "mortar and pestle",
+      "woven rush mat",
+      "dried herbs",
+      "herb bundles",
+      "apothecary room",
+      "clay jars",
+      "parchment scrolls",
+      "wooden shelves",
+      "lattice screen",
+      "oil lamp",
+      "candlelight",
+      "warm amber glow",
+      "deep shadows",
+      "night",
+      "historical interior",
+      "dust motes",
+      "tranquil mood",
+      "low angle",
+      "soft focus background",
+      "earthy palette",
+      "intimate atmosphere",
+      "quiet solitude"
     ],
     "negativeTokens": [
       "herbs on body",
@@ -52,7 +68,7 @@
       "red monochrome",
       "flat shading"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -70,7 +86,51 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back on the linen futon beside shelves of medicine jars in warm lantern light, Maomao parts her legs slightly with one hand resting on her chest and the other between her thighs.",
-    "compositionIntent": "single"
+    "animaCaption": "She reclines sideways across a woven rush mat late at night inside a quiet traditional apothecary room. With her eyes half-closed in calm concentration, she rests one hand beside a dark ceramic mortar filled with fragrant dried leaves. Hanging bundles of cured herbs, rolled parchment notes, and small clay jars cover the rustic wooden shelves behind her. A lone oil lamp on a low stool casts warm golden light over the coarse straw mat and wooden latticework. Deep nocturnal shadows soften the upper ceiling beams, creating an evocative historical mood steeped in quiet curiosity.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.22,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "flickering oil lamp on low wooden stool",
+        "bbox": [
+          0.4,
+          0.74,
+          0.78,
+          0.92
+        ]
+      },
+      {
+        "caption": "woven rush mat lined with dried herb bundles",
+        "bbox": [
+          0.56,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark ceramic mortar bowl holding crushed leaves",
+        "bbox": [
+          0.52,
+          0.42,
+          0.68,
+          0.56
+        ]
+      },
+      {
+        "caption": "rustic timber shelf with clay jars and scrolls",
+        "bbox": [
+          0.06,
+          0.06,
+          0.48,
+          0.46
+        ]
+      }
+    ]
   }
 }

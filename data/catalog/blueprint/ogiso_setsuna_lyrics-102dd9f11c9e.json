@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_lyrics",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2370,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ogiso_setsuna_lyrics",
     "characterId": "ogiso_setsuna",
@@ -12,30 +12,84 @@
     "title": "小木曾雪菜 · 歌词本上的记号",
     "category": "音乐练习",
     "description": "排练室里，雪菜用铅笔在歌词旁做了个记号，又低声把那一句唱了一遍。",
-    "location": "rehearsal room",
-    "action": "排练室里，雪菜用铅笔在歌词旁做了个记号，又低声把那一句唱了一遍",
+    "location": "排练室长桌旁",
+    "action": "坐在长桌前俯身用铅笔在歌词本页边轻划记号，神情温和地低声默念乐句",
     "timeOfDay": "afternoon",
     "lighting": "soft window light",
-    "camera": "medium shot",
+    "camera": "over-the-shoulder three-quarter framing angled down toward the open lyric notebook and sunlit desk edge",
     "mood": "专注",
-    "promptProse": "Curled up on a folding chair in an empty school music club room, Setsuna uses a wooden pencil to underline poignant lyric lines in an open notebook, softly mouthing the words to herself. Golden late-afternoon sunlight pours through dusty classroom windows, illuminating chalk dust, acoustic guitar cases, and the gentle focus in her brown eyes.",
+    "promptProse": "Soft late-afternoon sunbeams slant across a tidy music club room lined with framed posters and upright wooden cabinets. Seated comfortably at a laminated folding table, she bends slightly forward with a sharpened wooden pencil poised over an open ruled notebook filled with handwritten lyrics. Her attention rests completely on the penciled tempo marks and penciled phrasing brackets along the margin, her lips slightly parted as if humming under her breath. Beside the notebook sit a ceramic mug, a translucent plastic bottle, and a pair of coiled wired earphones catching warm window reflections. Muted shadows drape across the far chalkboard wall, preserving an unhurried, quiet creative rhythm.",
     "promptTokens": [
-      "sitting",
-      "school music club room",
-      "underlining lyric notebook",
-      "mouthing song lyrics",
-      "folding chair",
-      "golden afternoon sunlight",
-      "chalk dust in air",
-      "school uniform",
-      "medium shot"
+      "music club room",
+      "folding table",
+      "seated at desk",
+      "spiral notebook",
+      "handwritten lyrics",
+      "wooden pencil",
+      "downward gaze",
+      "soft humming expression",
+      "ceramic mug",
+      "pencil eraser",
+      "chalkboard wall",
+      "afternoon sunbeam",
+      "warm bounce light",
+      "coiled earphones",
+      "sheet music stand",
+      "window reflections",
+      "shallow depth of field",
+      "natural shadows",
+      "quiet atmosphere",
+      "over the shoulder angle",
+      "lived-in classroom",
+      "muted warm palette",
+      "anime illustration",
+      "fine linework",
+      "gentle rim light",
+      "dust motes",
+      "cozy studio",
+      "photo background"
     ],
-    "animaCaption": "Curled on a folding chair in the empty music club room, she underlines a lyric in her open notebook with a pencil while softly mouthing the line. Golden afternoon window light illuminates floating chalk dust and her quiet focus.",
+    "animaCaption": "She sits at a wooden folding table inside a softly lit rehearsal room during late afternoon. Her right hand holds a graphite pencil hovering beside a fresh annotation in an open spiral lyric notebook. She looks downward at the handwritten verses with a gentle, absorbed expression. A ceramic mug, an eraser, and a small binder clip rest cleanly along the pale tabletop near the edge of a windowbeam. Dust motes float in the golden slant light while distant chairs and music stands soften into quiet background blur.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.89,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "open lyric notebook",
+        "bbox": [
+          0.56,
+          0.34,
+          0.86,
+          0.68
+        ]
+      },
+      {
+        "caption": "ceramic mug",
+        "bbox": [
+          0.44,
+          0.72,
+          0.68,
+          0.86
+        ]
+      },
+      {
+        "caption": "wooden pencil",
+        "bbox": [
+          0.5,
+          0.42,
+          0.62,
+          0.56
+        ]
+      }
+    ]
   }
 }

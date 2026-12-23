@@ -1,42 +1,53 @@
 {
   "kind": "blueprint",
   "id": "pc_eta_shadow_bench_pressure_reading",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3918,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_eta_shadow_bench_pressure_reading",
     "characterId": "eta_shadow",
     "outfitId": "experiment_apron",
-    "title": "埃塔 · 第三次读数正好",
+    "title": "埃塔 · 地下工坊的精准读数",
     "category": "实验工坊",
     "description": "夜深后工坊安静下来，埃塔趴近测量台，隔着黄铜护目镜盯住摆针。棕色皮围裙和厚手套挡住台面溅来的冷凝水，她正把铜阀拧到第三格。装药剂的小玻璃瓶在腰带上轻轻碰响。",
-    "location": "地下工坊测量台",
-    "action": "一手用厚手套稳住仪器，另一手旋紧铜阀并观察刻度盘。",
+    "location": "深夜微光倾泻、摆放精密铜管仪器的地下实验工坊测量台",
+    "action": "安静跪坐在高脚凳边缘微倾上身，一手稳稳扶住黄铜仪器底座，另一手细心旋紧铜阀并全神贯注观察压力刻度盘",
     "timeOfDay": "深夜",
     "lighting": "focused task lighting",
-    "camera": "cowboy shot, from side",
+    "camera": "crisp close three-quarter workbench perspective highlighting glowing brass dial gauges, glass coils, and deep cellar shadows",
     "mood": "专注",
     "promptTokens": [
-      "leaning forward",
-      "pressure gauge",
-      "brass valve",
-      "workshop",
-      "workbench",
-      "indoors",
-      "goggles",
-      "gloves",
-      "apron",
-      "looking down",
-      "night",
-      "dim lighting",
-      "spotlight",
-      "cowboy shot",
-      "from side"
+      "subterranean workshop bench",
+      "late night cellar",
+      "perched on drafting stool",
+      "brass pressure manifold",
+      "turning copper valve",
+      "circular pressure dial",
+      "focused off-camera gaze",
+      "calm concentrated mood",
+      "curved glass tubing",
+      "glowing amber vials",
+      "scribbled parchment notes",
+      "suspended overhead lantern",
+      "deep vaulted shadows",
+      "stone cellar walls",
+      "three-quarter bench angle",
+      "warm metallic highlights",
+      "intricate brass machinery",
+      "handcrafted alchemy gear",
+      "crisp gauge reflections",
+      "quiet solitary experiment",
+      "shallow depth of field",
+      "rich warm-dark contrast",
+      "weathered timber benchtop",
+      "precise careful fingertips",
+      "cozy secretive laboratory",
+      "subtle glowing needle"
     ],
-    "promptProse": "She watches a pressure gauge while bracing the instrument with one hand and turning a brass valve with the other. A task lamp throws a circle of light across the needle and its etched scale.",
-    "animaCaption": "Leaning over the workbench in her leather apron and brass goggles, she braces the pressure gauge with one gloved hand while twisting a brass valve. A focused task lamp pools over the dial in the dark night workshop.",
+    "promptProse": "She sits perched lightly on a high wooden drafting stool beside a cluttered timber workbench inside a dim subterranean alchemy workshop late at night. Steadying a complex brass pressure manifold firmly with one palm, she turns a small knurled copper valve delicately with her opposite fingertips. Her sleepy yet intensely focused gaze locks strictly off-camera onto a softly illuminated circular pressure dial as the tiny needle settles precisely on mark. Curved glass tubing, small glowing vials, and scribbled parchment notes crowd the warm circle beneath an overhead suspended lantern. Deep stone-vaulted cellar shadows swallow the distant racks, crafting rich atmospheric precision.",
+    "animaCaption": "Inside a shadowed underground workshop late at night, she perches comfortably on a tall stool leaning forward over a brass measurement bench. One hand steadies the heavy cylindrical instrument casing while her other fingertips adjust a gleaming copper valve smoothly. Her intensely concentrated, calm eyes stay fixed sharply off-frame on the backlit glass pressure dial ticking into alignment. Coiled copper pipes, amber reagent bottles, and dense handwritten chalk notes cluster neatly around the warm lantern pool. Crisp metallic highlights gleam against deep vaulted stone darkness for an authentic craft atmosphere.",
     "sceneTags": [
       "workshop",
       "indoors",
@@ -57,6 +68,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "intricate brass pressure manifold with glowing circular dial gauge",
+        "bbox": [
+          0.36,
+          0.5,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "coiled glass tubing and amber reagent vials on timber bench",
+        "bbox": [
+          0.58,
+          0.04,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "suspended overhead workshop lantern casting warm focused light",
+        "bbox": [
+          0.02,
+          0.46,
+          0.26,
+          0.76
+        ]
+      }
+    ]
   }
 }

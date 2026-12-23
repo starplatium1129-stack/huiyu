@@ -1,41 +1,95 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_beach_splash_bikini",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1961,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_yotsuba_beach_splash_bikini",
-    "title": "中野四叶 · 碧海晴空的踏浪水仗",
+    "title": "中野四叶 · 碧海晴空的踏浪水花",
     "outfitId": "sporty_wave_bikini",
     "category": "海滩假日",
     "description": "盛夏海滨碧波荡漾，四叶赤足在蔚蓝浅滩中欢快踏浪。双手捧起晶莹的水花朝镜头泼来，天真无邪的欢笑声洒满整片海滩。",
-    "recommendedSize": "832x1216",
-    "location": "sunny turquoise beach",
-    "action": "双手捧起晶莹的水花朝镜头泼来，天真无邪的欢笑声洒满整片海滩",
+    "recommendedSize": "1536x960",
+    "location": "阳光明媚的碧蓝浅海晴朗海滩",
+    "action": "欢快地蹲坐在清澈浅浪中，双手捧起晶莹剔透的海水向上扬洒，侧着脸颊绽放出毫无保留的灿烂笑颜",
     "timeOfDay": "day",
     "lighting": "dazzling midday sun, shimmering water reflections",
-    "camera": "full_body",
+    "camera": "bright dynamic low-angle seaside framing catching suspended water droplets",
     "mood": "神圣纯洁",
-    "promptProse": "Splashing sparkling ocean water toward the viewer on a sunny tropical beach, Nakano Yotsuba beams with pure joy. She wears a mint-green sporty bikini with white piping, her green rabbit ribbon catching the sea breeze amid crystal droplets.",
+    "promptProse": "Crouched playfully in ankle-deep crystal-clear surf along a bright turquoise beach, she scoops both hands joyfully upward to toss a sparkling arc of seawater into the crisp summer air. Hundreds of backlit water droplets freeze momentarily around her shoulders, casting glittering tiny rainbow highlights over the shallow foam. Her bright, carefree face tilts happily sideways in exuberant laughter, watching the glistening curtain splash neatly back onto the sunlit sandy bottom. Rolling emerald waves, dazzling white sandbars, and expansive blue skies filled with puffy cotton clouds stretch endlessly behind her. Pure energetic daylight saturates every ripple and spray, radiating joyful, uninhibited summer vitality.",
     "promptTokens": [
-      "beach",
-      "ocean",
+      "solo",
+      "1girl",
+      "crouching",
       "shallow water",
       "splashing water",
-      "water droplets",
+      "dynamic pose",
+      "looking aside",
+      "bright smile",
       "laughing",
-      "playful",
-      "bright sunlight",
-      "lens flare",
-      "full body"
+      "joyful expression",
+      "sunny beach",
+      "turquoise sea",
+      "clear water",
+      "water droplets",
+      "sea spray",
+      "white foam",
+      "sandy shore",
+      "azure sky",
+      "puffy clouds",
+      "horizon",
+      "daylight",
+      "summer sun",
+      "sparkling highlights",
+      "crisp reflections",
+      "energetic mood",
+      "bright palette",
+      "coastal scene",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Playfully splashing clear seawater in the bright midday sun, she laughs with untamed summer joy.",
+    "animaCaption": "She crouches joyfully in shallow sparkling turquoise surf along a sunny tropical beach under clear blue skies. Scooping crystal seawater cleanly upward with both hands, she flings a brilliant spray of droplets across the air. Her exuberant side-angled grin radiates bright carefree laughter as she watches shimmering splashes tumble downward. Crisp sunlight sparkles vividly through flying droplets, lacy white foam, and smooth rippled sand underwater. Rolling azure waves and tall cotton clouds fill the lively bright horizon with pure summer joy.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_yotsuba"
+    "characterId": "nakano_yotsuba",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a sparkling arc of suspended seawater droplets glistening in bright sun",
+        "bbox": [
+          0.08,
+          0.34,
+          0.48,
+          0.86
+        ]
+      },
+      {
+        "caption": "clear turquoise shallow surf rippling over sunlit golden sand",
+        "bbox": [
+          0.6,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "expansive azure horizon crowned with bright puffy summer clouds",
+        "bbox": [
+          0.04,
+          0.04,
+          0.34,
+          0.44
+        ]
+      }
+    ]
   }
 }

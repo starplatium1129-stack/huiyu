@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_r18_medical_bath",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 533,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:41:25.094970500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "靠在浴池水下长凳，一手撑住瓷砖，另一手沿大腿内侧检查治疗线。",
+    "action": "半靠在温热的池内石阶长凳上，一手轻搭微湿的瓷砖池沿，侧过头静静望向漂浮在蒸汽里的玻璃监测灯。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from side, medium shot",
+    "camera": "Elevated diagonal wide shot looking across the pale tiled thermal basin, soft indirect ceiling strip lighting reflecting cleanly through swirling evening mist.",
     "category": "成人",
     "characterId": "kaltsit_arknights",
     "description": "成年凯尔希穿着湿白内衫靠在浴池的水下长凳，一手撑住瓷砖，另一手沿大腿内侧检查治疗线；蓝光映着水汽。",
     "id": "kaltsit_arknights_r18_medical_bath",
     "kreaStyleHint": "",
     "lighting": "侧窗冷蓝光穿过水汽，在水下长凳和瓷砖接缝留下折射条纹",
-    "location": "罗德岛医疗部浴间",
+    "location": "夜间水汽微漫的罗德岛医疗部白色瓷砖浴池",
     "mood": "疲惫而放松",
     "negativeTokens": [
       "nude"
@@ -33,24 +33,38 @@
       "wet skin"
     ],
     "outfitId": "white_bath_undershirt",
-    "promptProse": "In the Rhodes Island medical bath, Kal'tsit reclines along the built-in underwater bench in a wet white cotton undershirt. Set the view slightly above the waterline, looking along the bench through the clear water. One palm bears her weight on the broad tiled ledge, and she uses the tips of her other hand to trace the narrow blue treatment strip on the inside of her thigh above the knee. Blue light through frosted glass ripples over the tile joints at the front of the pool. Steam gathers along the farther wall around a metal handrail, with a small patch of warm light above the water.",
+    "promptProse": "Reclining quietly against the smooth submerged ledge of a private medical recovery bath, she lets one hand rest steadily along the glossy white ceramic coping at her side. Her other arm curves lightly downward through clear, gently rippling warm water tinted pale seafoam under recessed wall illumination. Wisps of quiet steam rise smoothly from the tiled basin, softening the crisp geometry of brushed-steel handrails and neatly arranged frosted glass bottles on an adjacent shelf. She turns her profile slightly away toward the muted amber glow of a recessed humidity gauge embedded in the tiled wall. The hushed clinical sanctuary holds a calm, contemplative stillness untouched by the noise of late-night corridors beyond the frosted door.",
     "promptTokens": [
-      "reclining",
-      "knee up",
-      "hand on wall",
-      "hand on own thigh",
-      "bath",
-      "partially submerged",
-      "tiles",
-      "water",
-      "ripples",
-      "steam",
-      "blue light",
-      "night",
-      "from side",
-      "medium shot"
+      "medical bath room",
+      "nighttime",
+      "white ceramic tiles",
+      "reclining pose",
+      "submerged ledge",
+      "hand on tile rim",
+      "feline ears",
+      "silver-green hair",
+      "side gaze",
+      "off-camera gaze",
+      "calm expression",
+      "seafoam water",
+      "gentle ripples",
+      "rising steam",
+      "indirect strip lighting",
+      "steel handrails",
+      "frosted glass bottles",
+      "amber wall indicator",
+      "minimalist interior",
+      "quiet sanctuary",
+      "elevated diagonal shot",
+      "water reflections",
+      "cool soft palette",
+      "misty air",
+      "shallow depth of field",
+      "intimate serenity",
+      "clean geometry",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -63,8 +77,43 @@
       "night"
     ],
     "timeOfDay": "夜晚",
-    "title": "凯尔希 · 医疗部浴间",
-    "animaCaption": "Reclining along the submerged stone bench in her clinging see-through wet white shirt, Kal'tsit braces one palm on the tiled ledge and traces a narrow blue treatment mark along her raised inner thigh. Cool blue light through the steam ripples over the clear water and ceramic tiles.",
-    "compositionIntent": "single"
+    "title": "凯尔希 · 医疗部静水间",
+    "animaCaption": "Reclining quietly against the submerged ceramic ledge of a private medical recovery bath at night, she rests one hand along the smooth tiled rim. Clear seafoam-tinted water ripples gently around her submerged shoulder as fine ribbons of steam curl upward through cool indirect lighting. Brushed-steel handrails and frosted glass bottles line the minimalist white tile wall beside the basin. Her gaze drifts sideways toward a muted amber wall indicator recessed near the frosted doorway. Elevated diagonal framing captures hushed nocturnal serenity and glassy reflections.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.26,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "steel handrail",
+        "bbox": [
+          0.26,
+          0.08,
+          0.64,
+          0.26
+        ]
+      },
+      {
+        "caption": "frosted glass bottles",
+        "bbox": [
+          0.34,
+          0.76,
+          0.6,
+          0.92
+        ]
+      },
+      {
+        "caption": "water ripples",
+        "bbox": [
+          0.66,
+          0.16,
+          0.9,
+          0.84
+        ]
+      }
+    ]
   }
 }

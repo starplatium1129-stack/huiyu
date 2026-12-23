@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3366,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "administrator_arknights_lingerie_whisper",
     "characterId": "administrator_arknights",
     "title": "管理员 · 实验室行军床前的解压片刻",
     "category": "私密内衣",
-    "action": "坐在临时行军床沿，单手将散落的银发挽至耳后，低头轻揉太阳穴缓解神经负荷，眼底透着专注思考后的松弛",
-    "location": "地底基站核心监控室旁的起居隔间",
+    "action": "端坐在临时行军床沿，单手将散落发丝挽至耳后，低头轻揉太阳穴缓解疲惫",
+    "location": "凌晨微光的地底基站核心监控室起居隔间",
     "timeOfDay": "凌晨",
     "lighting": "全息屏幕柔和的浅蓝微光与床头暖黄应急灯在墙角交汇",
-    "camera": "slightly high three-quarter side angle beside blue terminal glow, intimate medium shot",
+    "camera": "low-key diagonal framing from the doorway showing the folding cot, faint console glow, and shadowed concrete walls",
     "mood": "理智内敛、卸下重担的松弛与无声信任",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "终末地基站的换气系统发出沉稳低鸣。管理员脱下厚重的防辐射制服，换上一件特供的极简碳灰无缝吊带睡裙。她坐在窄小的行军床沿，伸手轻揉眉心，长长的银灰发丝滑落在雪白臂弯间。看到你递来的热咖啡，她清冷的唇角浮现出一抹极淡的温和——「数据演算已经归档……接下来的两小时，允许我们保持绝对的安静。」",
     "outfitId": "silk_nightgown",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,22 +41,72 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "charcoal slip dress",
-      "silver hair",
-      "sitting",
-      "rubbing temple",
-      "cot bed",
-      "terminal glow",
-      "quiet night",
-      "from side",
-      "three-quarter view",
-      "slightly high angle",
-      "depth of field"
+      "underground base alcove",
+      "seated on folding cot",
+      "massaging temple gently",
+      "tucking hair behind ear",
+      "distant wall monitor glow",
+      "cool cyan ambient light",
+      "concrete bulkhead walls",
+      "brushed steel frame",
+      "folded dark blanket",
+      "metal crate side table",
+      "small steel flask",
+      "lowered weary gaze",
+      "before dawn stillness",
+      "low-key industrial lighting",
+      "shallow depth of field",
+      "quiet decompression moment",
+      "tiled bunker floor",
+      "soft teal rim light",
+      "relaxed slumped posture",
+      "minimalist living quarters",
+      "muted charcoal palette",
+      "subtle shadow contrast",
+      "diagonal doorway framing",
+      "calm solitary pause",
+      "crisp metal textures",
+      "tranquil late shift"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a quiet, slightly elevated three-quarter side angle beside a softly glowing blue terminal in the underground base, the Administrator sits along the edge of her field cot in a charcoal modal slip dress, brushing back silver hair and rubbing her temple with weary trust.",
-    "animaCaption": "Captured from a quiet, slightly elevated three-quarter side angle past the glowing blue terminal, the Administrator sits on the field cot gently rubbing her temple.",
+    "promptProse": "Before dawn inside a quiet underground living alcove beside the central monitoring deck, she sits thoughtfully along the firm edge of a simple folding cot. Leaning her elbows lightly near her knees, one hand sweeps loose strands behind her ear while the other gently massages her temple in quiet decompression. Soft teal glow from a distant wall terminal washes faintly across the brushed steel bunk frame, folded blanket, and small metal flask on a crate. Her eyes remain lowered toward the tiled floor, conveying serene exhaustion after long hours of quiet focus. Clean architectural geometry and subdued console light soften the solitude of a quiet late-night pause.",
+    "animaCaption": "She sits perched on the edge of a folding cot inside a hushed underground rest compartment before sunrise. One hand tucks loose hair behind her ear while the other lightly eases tension at her temple. Cool cyan light spills softly from a distant status monitor across the concrete walls, metal crate, and folded dark blanket beside her. Her downward gaze reflects deep calm and quiet relief. Crisp architectural shadows and subdued industrial lighting frame the intimate nocturnal break.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "folding cot frame",
+        "bbox": [
+          0.54,
+          0.12,
+          0.94,
+          0.84
+        ]
+      },
+      {
+        "caption": "distant wall monitor",
+        "bbox": [
+          0.14,
+          0.72,
+          0.48,
+          0.94
+        ]
+      },
+      {
+        "caption": "metal crate table",
+        "bbox": [
+          0.56,
+          0.08,
+          0.84,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1533,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_01",
     "title": "和泉纱雾 · 截稿前的画面讨论",
     "category": "创作日常",
     "characterId": "izumi_sagiri",
     "description": "夜里的绘图房间，纱雾穿粉色薄荷滚边连帽衫与灰色家居长裤，坐在画桌前把数位屏稍稍转向你。一只手握笔停在尚未完成的构图线上，另一只手扶稳屏幕，认真等你指出需要调整的地方。屏幕光照亮双手，房间其余部分安静地隐入暗处。",
-    "location": "卧室绘图桌前",
-    "action": "一手握笔停在构图线上，另一手扶稳转向同行者的数位屏，认真听取意见。",
+    "location": "昏暖安静的卧室绘图桌前",
+    "action": "蜷坐在转椅上微侧上身，一手握着数位笔停在草图线上，另一手扶稳微斜的数位屏，目光专注落在屏幕画面细节上。",
     "timeOfDay": "夜晚",
     "lighting": "drawing-tablet glow across the hands and face, a dim room behind the desk",
-    "camera": "over-the-shoulder angle, slightly high angle, medium shot",
+    "camera": "cozy desk-side diagonal view lit primarily by the glowing drawing tablet screen",
     "mood": "认真投入、信任交流",
     "sceneTags": [
       "drawing",
@@ -27,23 +27,36 @@
       "slightly_high_angle",
       "medium_shot"
     ],
-    "promptProse": "Viewed from an intimate slightly high over-the-shoulder angle next to her desk, Sagiri holds her stylus poised above an unfinished illustration and turns the luminous drawing tablet toward the viewer. Cool screen light picks out her fingers and focused gaze against the dim bedroom.",
+    "promptProse": "She sits tucked into a cushioned swivel chair before a cluttered creative desk at night, torso angled attentively toward her angled drawing monitor. One hand steadies the side bezel of the bright screen while the other rests a stylus lightly across delicate sketch lines. Her eyes stay locked earnestly on the glowing canvas rather than the lens, soft concentration warming her quiet expression. Cool cyan-white display light bathes her face and the wooden desk surface, contrasting warmly with a small amber desk lamp glowing near plush cushions behind her. Reference books, ceramic brush cups, and fairy lights softly blur across the cozy room.",
     "promptTokens": [
-      "drawing",
-      "stylus",
-      "drawing tablet",
-      "desk",
-      "sitting",
-      "screen light",
-      "turning tablet",
-      "attentive",
-      "dark room",
-      "over-the-shoulder",
-      "slightly high angle",
-      "medium shot"
+      "bedroom desk",
+      "drawing monitor",
+      "swivel chair",
+      "seated pose",
+      "stylus pen",
+      "steadying screen",
+      "focused gaze",
+      "off-camera gaze",
+      "nighttime studio",
+      "screen glow",
+      "cool key light",
+      "amber lamp",
+      "brush cups",
+      "reference books",
+      "fairy lights",
+      "cluttered desk",
+      "cozy darkness",
+      "diagonal framing",
+      "shallow depth",
+      "creative mood",
+      "soft shadows",
+      "warm contrast",
+      "quiet focus",
+      "intimate room",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "kreaStyleHint": "anime_slice_of_life",
     "animaStyleHint": "anime_slice_of_life",
@@ -56,6 +69,41 @@
       "drawing"
     ],
     "compositionIntent": "single",
-    "animaCaption": "Framed from a slightly high over-the-shoulder angle beside her dark-room desk, Sagiri pauses with her stylus and angles her glowing drawing tablet toward the viewer to discuss the draft."
+    "animaCaption": "She sits on a swivel chair at a cluttered night desk, leaning gently toward an angled drawing display. One hand steadies the screen edge while the other pauses a stylus over glowing linework. Her earnest gaze stays fixed on the canvas details in quiet concentration. Bright screen illumination casts cool soft light across her face against a dim amber bedroom backdrop. Stacked reference books, brush holders, and warm wall lights soften into cozy background bokeh.",
+    "mossCharacterBox": [
+      0.22,
+      0.32,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "drawing monitor",
+        "bbox": [
+          0.42,
+          0.44,
+          0.78,
+          0.78
+        ]
+      },
+      {
+        "caption": "desk lamp",
+        "bbox": [
+          0.18,
+          0.1,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "brush cups",
+        "bbox": [
+          0.52,
+          0.76,
+          0.76,
+          0.9
+        ]
+      }
+    ]
   }
 }

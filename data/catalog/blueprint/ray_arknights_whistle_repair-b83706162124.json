@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_whistle_repair",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2908,
   "createdAt": "2026-11-04T04:21:58.632181200+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "ray_arknights_whistle_repair",
     "characterId": "ray_arknights",
@@ -12,11 +12,11 @@
     "title": "莱伊 · 哨子上的系绳",
     "category": "泰拉日常",
     "description": "哨子的旧绳快磨断了。她把新绳穿过去，打好结后轻吹了一声，听见熟悉的回应才收起来。",
-    "location": "手作桌旁",
-    "action": "为小哨子换一根系绳",
+    "location": "午后阳光柔和的手作木桌旁",
+    "action": "安静坐在手作桌旁俯身编织细麻绳，仔细穿入铜质小哨子环扣，目光专注温柔",
     "timeOfDay": "午后",
     "lighting": "室内柔光",
-    "camera": "近景，哨子与系绳同框",
+    "camera": "Detailed warm workshop horizontal framing across cluttered wooden table",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,90 @@
       "soft light",
       "close-up"
     ],
-    "promptProse": "At a tidy wooden worktable strewn with leather lanyards and miniature brass split-rings, Ray threads a sturdy braided cord through a vintage silver tracking whistle. Daylight from an adjacent casement window illuminates fine tool scratches, polishing cloths, and the focused, capable dexterity of her hands.",
-    "animaCaption": "Bent intently over a tidy wooden craft table, she threads a sturdy braided cord through a small silver whistle with deft fingers. Soft afternoon window light catches scattered brass rings and polishing cloths.",
+    "promptProse": "On a tranquil afternoon inside a sunlit timber workshop, she sits hunched comfortably beside a scratched wooden workbench scattered with hand tools and braided twine. Holding a small weathered brass whistle delicately between her fingertips, she threads a fresh pale cord neatly through its worn metal loop with steady, patient care. Her calm gaze remains lowered over the intricate knot while golden rays stream sideways across coiled leather scraps, tiny pliers, and shallow wooden trays. Dusty glass jars holding buttons, beads, and spare brass clasps line the narrow windowsill glowing softly in clear outdoor light. The quiet rustle of simple craftsmanship fills the cozy corner, celebrating patient mending in an unhurried sunlit hour.",
+    "animaCaption": "She sits peacefully at a scarred wooden craft bench during a bright afternoon, carefully repairing a small brass whistle. With lowered eyes full of calm focus, her fingertips thread a clean pale cord smoothly through the tiny metal ring. Spools of braided twine, small pliers, leather trimmings, and wooden trays of tiny clasps scatter organically across the warm work surface. Sunlight pours through a nearby dusty window filled with glass jars glowing faintly with amber reflections. Soft workshop shadows and tactile natural textures frame an endearing, quiet moment of careful handiwork.",
     "promptTokens": [
-      "sitting",
-      "wooden table",
-      "holding whistle",
-      "whistle",
-      "cord",
-      "tying",
-      "tools",
+      "1girl",
+      "solo",
+      "seated",
+      "leaning forward",
       "looking down",
-      "focused",
-      "indoors",
-      "afternoon",
-      "window light",
-      "soft lighting",
-      "upper body",
-      "from above"
+      "focused expression",
+      "brass whistle",
+      "braided cord",
+      "threading rope",
+      "wooden workbench",
+      "craft tools",
+      "small pliers",
+      "spools of twine",
+      "wooden tray",
+      "glass jars",
+      "windowsill",
+      "afternoon sunlight",
+      "light beams",
+      "dust motes",
+      "warm wood",
+      "workshop",
+      "fantasy craft",
+      "tactile textures",
+      "horizontal framing",
+      "shallow depth of field",
+      "quiet mood",
+      "patient craft",
+      "natural lighting",
+      "cozy corner"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "small brass whistle and fresh cord in hands",
+        "bbox": [
+          0.46,
+          0.44,
+          0.62,
+          0.58
+        ]
+      },
+      {
+        "caption": "scarred wooden craft bench with twine spools",
+        "bbox": [
+          0.62,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "small pliers and tray of metal clasps",
+        "bbox": [
+          0.62,
+          0.66,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "sunlit window lined with dusty glass jars",
+        "bbox": [
+          0.04,
+          0.04,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

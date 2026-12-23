@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_pond_reflection",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2877,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "muelsyse_arknights_pond_reflection",
     "characterId": "muelsyse_arknights",
@@ -12,11 +12,11 @@
     "title": "缪尔赛思 · 水面上的叶子",
     "category": "泰拉日常",
     "description": "一片叶子顺水漂过来，她把手伸到水面上方，等叶子自己靠近。看清叶脉后，她又轻轻把它放回去。",
-    "location": "池塘边",
-    "action": "伸手接住漂来的落叶",
+    "location": "午后微风轻拂的庭院荷池石畔",
+    "action": "跪蹲在池畔扁平青石上微俯身子，轻伸指尖触碰水面漂来的落叶与粼粼涟漪",
     "timeOfDay": "午后",
     "lighting": "树荫下的斑驳日光",
-    "camera": "中景，手与水面同框",
+    "camera": "wide serene garden-pond angle positioned low over glassy water reflections, framing floating leaves and dappled shade",
     "mood": "好奇",
     "sceneTags": [
       "kneeling",
@@ -26,28 +26,81 @@
       "dappled sunlight",
       "medium shot"
     ],
-    "promptProse": "Kneeling on the mossy stone edge of a secluded woodland pond under dappled canopy shade, Muelsyse reaches out a hand over the glassy water, willing a drifting autumn leaf toward her fingers with subtle ripples. Shimmering reflections of willow boughs and floating water lily pads frame her calm, mystical connection to the living water.",
-    "animaCaption": "Kneeling on the mossy stone bank, she reaches one hand just above the glassy pond as subtle ripples coax a drifting leaf toward her fingers. Dappled canopy daylight illuminates lily pads and willow reflections around her.",
+    "promptProse": "Kneeling gently upon a smooth mossy stone beside a tranquil afternoon garden pond, she leans forward delicately to extend one hand just above the mirror-like water surface. Her fingertips hover softly as a drifting golden leaf glides closer across concentric ripples sparkling brightly beneath overhanging willow branches. Her serene, fascinated gaze follows the shimmering dance of reflected clouds, blue sky, and emerald foliage pooled across the clear shallow water. Rounded river pebbles, pale lotus pads, and wooden garden footbridges recede softly into luminous sunlit haze beyond the banks. Cool aquatic clarity paired with warm afternoon highlights creates an ethereal, peaceful pause rich with crisp natural texture.",
+    "animaCaption": "Kneeling along a flat mossy stone at the edge of a quiet garden pond, she leans gently over the clear surface reaching playfully toward a floating autumn leaf. Her fingertips graze the cool glassy water, sending delicate circular ripples gliding across shimmering reflections of willow branches and drifting sky. Her tranquil gaze tracks the quiet motion with soft wonder, framed by smooth pebbles and broad green water-lily pads. A curved timber bridge rests quietly inside the sunlit green foliage across the far bank. Luminous reflections and dappled afternoon light weave a serene, graceful outdoor vignette.",
     "promptTokens": [
-      "kneeling beside woodland pond",
-      "mossy stone bank",
-      "reaching toward water surface",
-      "floating drifting leaf",
-      "subtle ripples",
-      "water lily pads",
-      "willow reflections",
-      "dappled canopy shade",
-      "mystical water affinity",
-      "soft daylight",
-      "medium shot"
+      "1girl",
+      "kneeling",
+      "leaning forward",
+      "touching water",
+      "floating leaf",
+      "water ripples",
+      "calm expression",
+      "looking down",
+      "garden pond",
+      "mossy stone",
+      "willow branches",
+      "water-lily pads",
+      "river pebbles",
+      "mirror reflection",
+      "reflected clouds",
+      "wooden bridge",
+      "emerald foliage",
+      "dappled sunlight",
+      "afternoon haze",
+      "clear shallow water",
+      "wide angle",
+      "low angle",
+      "depth of field",
+      "high detail",
+      "ethereal mood",
+      "cool-warm balance",
+      "natural texture",
+      "serene atmosphere",
+      "peaceful garden"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.84,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating leaf",
+        "bbox": [
+          0.68,
+          0.56,
+          0.8,
+          0.7
+        ]
+      },
+      {
+        "caption": "water ripples",
+        "bbox": [
+          0.62,
+          0.42,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "mossy stone",
+        "bbox": [
+          0.66,
+          0.08,
+          0.96,
+          0.44
+        ]
+      }
+    ]
   }
 }

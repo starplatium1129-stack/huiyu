@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3230,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "eunectes_arknights_swimsuit_allure",
     "characterId": "eunectes_arknights",
     "title": "森蚺 · 海水淡化机组旁的扳手调试",
     "category": "夏日海滩",
-    "action": "半蹲在海边柴油水泵机组旁，单手用厚重扳手紧固铜质水管阀门，黑褐色的巨蟒长尾在潮湿沙石上盘绕支撑",
+    "action": "半蹲在海边柴油水泵机组旁，单手握紧厚重钢制扳手紧固铜质水管阀门，深褐色长尾在潮湿金属格栅上盘绕支撑",
     "location": "临海雨林哨所旁的简易机械维修平台",
     "timeOfDay": "盛夏午后",
     "lighting": "强烈的雨林沿海阳光直射在机油与金属外壳上，泛起灼热的反光，古铜色皮肤上汗珠晶亮",
-    "camera": "cowboy shot, slightly low angle, rugged industrial-meets-tropical composition",
+    "camera": "grounded low-angle industrial coastal shot capturing pipes, wrench, and bright surf",
     "mood": "硬核干练、沉迷机械与野性纯粹的工匠力量感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "临海柴油发电机喷吐着突突的热气。祖玛玛半蹲在散热机旁，深绿色的战术泳装勾勒出紧实有力的深色腰线，巨大的蛇尾稳稳盘在沙滩上维持平衡。她抹了一把脸上的机油汗水，将扳手重重卡进阀槽，抬头看向走过来的你——「海盐腐蚀了冷凝管的密封垫，我已经换上了雨林特产的耐酸橡胶。再等两分钟试车……如果成功，今晚全营地都能用上冰水冲澡。」",
     "outfitId": "rainforest_tactical_boyleg_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,26 +37,73 @@
       "focused"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long dark hair",
-      "snake tail",
-      "dark skin",
-      "olive green bikini",
-      "tactical straps",
-      "holding heavy wrench",
-      "crouching beside machine",
-      "beach engine station",
-      "bright afternoon sun",
-      "sweaty toned abs",
-      "serious focused eyes",
-      "depth of field",
-      "cinematic lighting"
+      "coastal maintenance deck",
+      "water pump unit",
+      "crouching posture",
+      "heavy steel wrench",
+      "copper pipe valve",
+      "dark serpentine tail",
+      "wet metal grating",
+      "tropical palms",
+      "ocean horizon",
+      "summer afternoon",
+      "focused expression",
+      "downward gaze",
+      "corrugated shelter roof",
+      "rubber hoses",
+      "brass fittings",
+      "salt spray sheen",
+      "sparkling blue surf",
+      "rainforest outpost",
+      "industrial workshop",
+      "weathered steel",
+      "crisp sunlight",
+      "practical realism",
+      "strong shadows",
+      "open sea breeze",
+      "textured rust patina",
+      "low-angle framing",
+      "bright coastal sky"
     ],
     "negativeTokens": [],
-    "promptProse": "Eunectes kneels beside a rumbling seaside desalination generator in her rugged olive-and-black tactical swimsuit, tightening a bronze valve with a heavy wrench as her massive snake tail anchors her firmly.",
-    "animaCaption": "Hot coastal sunlight gleams across her oil-smudged, tanned skin as she masters the mechanical pumping station.",
+    "promptProse": "She crouches steadily on one knee beside a humming coastal desalination pump unit mounted onto a damp slatted metal platform overlooking sunlit surf. Her strong grip turns a heavy forged steel wrench firmly against a weathered copper pipe flange, cool ocean spray clinging softly to brass fittings and dark rubber hoses. Her long dark-brown serpentine tail coils firmly along the gritty wet grating behind her for steady balance as her sharp gaze focuses intently on the valve alignment. Lush tropical rainforest palms rise steeply behind rusted corrugated shelter sheets, contrasting vibrant green foliage against dazzling summer ocean horizons. Crisp overhead afternoon glare catches metallic edges, sweat sheen, and salty condensation with practical workshop authenticity.",
+    "animaCaption": "On an open coastal maintenance deck under bright summer heat, she crouches beside an industrial diesel water pump refining seawater. One hand locks a heavy steel wrench tightly around a bronze valve nut while her thick dark scaled tail coils solidly across wet steel grating for leverage. Her focused eyes monitor the copper junction pipes closely, calm and absorbed in mechanical precision. Tropical palm fronds crowd behind weathered metal awning panels overlooking sparkling blue sea swells and distant misty headlands. Grounded horizontal framing emphasizes sturdy textures, glistening salt spray, and practical seaside engineering.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.23,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "industrial diesel water pump with copper pipes and valves",
+        "bbox": [
+          0.34,
+          0.56,
+          0.88,
+          0.95
+        ]
+      },
+      {
+        "caption": "heavy forged steel wrench gripped on bronze pipe flange",
+        "bbox": [
+          0.53,
+          0.45,
+          0.68,
+          0.61
+        ]
+      },
+      {
+        "caption": "coastal rainforest palms and corrugated metal awning",
+        "bbox": [
+          0.04,
+          0.04,
+          0.54,
+          0.38
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_inn_night_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1984,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "aozaki_aoko_inn_night_whisper",
     "characterId": "aozaki_aoko",
@@ -12,31 +12,46 @@
     "outfitId": "cozy_knit_loungewear",
     "category": "私密温存",
     "description": "静谧日式旅馆的榻榻米房间内，刚泡过温汤的青子脸颊泛着动人酡红。两人盘腿促膝而坐，微暗纸行灯光下，大姐姐平日的凌厉尽数褪去，眼神温柔得能滴出水来。",
-    "recommendedSize": "832x1216",
-    "location": "traditional ryokan tatami room",
-    "action": "两人盘腿促膝而坐，微暗纸行灯光下，大姐姐平日的凌厉尽数褪去，眼神温柔得能滴出水来",
+    "recommendedSize": "1536x960",
+    "location": "铺着柔暖榻榻米的传统日式旅馆和室",
+    "action": "盘腿坐于矮木茶桌旁轻托温热瓷杯，纸行灯微光下眉眼柔和望向窗外庭院",
     "timeOfDay": "night",
     "lighting": "intimate golden lantern light casting gentle shadows",
-    "camera": "medium close-up, slightly high-angle three-quarter view across the lantern-lit tatami",
+    "camera": "serene low-angle three-quarter shot across the glowing shoji tatami room",
     "mood": "温存与宁静",
-    "promptProse": "Seen from a close slightly high three-quarter angle inside a quiet traditional inn room bathed in warm lantern light, Aozaki Aoko relaxes on a tatami cushion in her cozy knit top holding a warm cup, her softly flushed cheeks framed by loose hair as she smiles tenderly.",
+    "promptProse": "Seated cross-legged atop woven tatami mats in a traditional ryokan room after an evening soak, she leans forward gently beside a low timber table. Her fingers cup a small ceramic teacup steaming faintly over a dark wooden coaster as a square paper floor lantern casts amber light across her knees. She softens her normally brisk expression into a warm, affectionate half-smile directed sideways toward the half-open sliding shoji screen. Outside, faint garden mist wraps dark stone lanterns and swaying bamboo shadows illuminated by cool night air. The gentle blend of paper-filtered gold and tranquil garden twilight radiates quiet trust and evening comfort.",
     "promptTokens": [
-      "tatami room",
-      "ryokan",
-      "sitting on floor",
-      "cushion",
-      "holding cup",
-      "flushed cheeks",
-      "heavy blush",
-      "eye contact",
-      "tender smile",
-      "lantern light",
-      "warm lighting",
-      "three-quarter view",
-      "slightly high angle",
-      "medium close-up"
+      "1girl",
+      "solo",
+      "sitting cross-legged",
+      "holding teacup",
+      "ceramic cup",
+      "off-camera gaze",
+      "gentle smile",
+      "ryokan interior",
+      "tatami mats",
+      "low wooden table",
+      "paper floor lantern",
+      "amber glow",
+      "shoji screen",
+      "garden bamboo",
+      "night mist",
+      "steaming tea",
+      "cedar wall",
+      "warm vs cool",
+      "soft shadows",
+      "tranquil evening",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "cozy atmosphere",
+      "traditional architecture",
+      "calm mood",
+      "soft highlights",
+      "intimate warmth",
+      "peaceful night",
+      "photo background"
     ],
-    "animaCaption": "Captured from an intimate slightly high three-quarter angle across the quiet ryokan tatami under warm amber lantern glow, Aoko sits close on a floor cushion holding a warm cup. Her tipsy, softly flushed cheeks and tender gaze linger on the viewer.",
+    "animaCaption": "She sits cross-legged beside a low wooden table inside a quiet traditional ryokan tatami room at night. Holding a small steaming ceramic cup between relaxed palms, she turns off-camera with a remarkably gentle, unguarded smile. A warm paper floor lantern fills the woven mats and smooth cedar walls with soft amber light. Through the half-open shoji screen, cool twilight blue softens silhouettes of garden bamboo and moss stones outside. A serene low-angle three-quarter view captures post-bath relaxation and quiet warmth.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -51,6 +66,41 @@
       "three_quarter_view",
       "high_angle",
       "medium_close_up"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.26,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing square paper floor lantern on tatami mats",
+        "bbox": [
+          0.46,
+          0.08,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "low wooden ryokan table with small steaming teacup",
+        "bbox": [
+          0.6,
+          0.44,
+          0.94,
+          0.84
+        ]
+      },
+      {
+        "caption": "half-open shoji screen revealing misty bamboo garden",
+        "bbox": [
+          0.02,
+          0.68,
+          0.72,
+          0.98
+        ]
+      }
     ]
   }
 }

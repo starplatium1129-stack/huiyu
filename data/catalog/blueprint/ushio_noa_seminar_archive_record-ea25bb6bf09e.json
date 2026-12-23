@@ -1,44 +1,95 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_seminar_archive_record",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2088,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "ushio_noa_seminar_archive_record",
     "characterId": "ushio_noa",
     "outfitId": "millennium_seminar_suit",
-    "title": "生盐诺亚 · 研讨会档案库的无声默契",
+    "title": "生盐诺亚 · 档案库的深夜微光",
     "category": "办公日常",
-    "description": "千禧年研讨会极具科幻感的服务器机房内，蓝白色冷光在金属地面与玻璃柜间流淌。诺亚身穿笔挺合身的研讨会白大衣，单手端着泛着微光的平板电脑，倚靠在控制台前。她微微侧过头，紫罗兰眼眸带着看透一切的深邃与温柔，静静守候在加班的老师身边。",
-    "recommendedSize": "1216x832",
-    "location": "futuristic seminar server room archive",
-    "action": "她微微侧过头，紫罗兰眼眸带着看透一切的深邃与温柔，静静守候在加班的老师身边",
+    "description": "静谧宽阔的未来感档案服务器库里，指示灯闪烁如星辰，她坐在滚动木梯中段低头记录，侧颜在淡蓝屏光中显得格外温柔。",
+    "recommendedSize": "1536x960",
+    "location": "未来感研讨会档案服务器库",
+    "action": "安静坐在档案室带滑轮的轻便高脚椅旁，一手轻搭在光滑白色控制台边缘，另一手执笔在摊开的硬壳档案册上记下最后一行备注，微偏头望着闪烁的指示灯。",
     "timeOfDay": "night",
-    "lighting": "cool blue ambient server rack glow with warm overhead task lights",
-    "camera": "medium_shot",
-    "mood": "温存与宁静",
-    "promptProse": "In a quiet futuristic seminar server archive at midnight, Ushio Noa leans gracefully against a console in her tailored white coat, holding a glowing tablet and looking forward with a gentle, knowing smile.",
+    "lighting": "服务器机柜均匀的冰蓝与柔白微光勾勒整洁纵深线条，与台灯暖白纸面光晕交相映衬。",
+    "camera": "略低斜侧透视构图，借两排高耸档案机柜形成对称而深邃的科技感空间。",
+    "mood": "静谧理性、深夜守候、温柔洞察、未来秩序",
+    "promptProse": "She sits poised on a swivel stool beside an archive console in a quiet futuristic server library at night, resting one hand on the white desktop while holding a silver pen above an open record log, her serene gaze angled toward pulsing racks. Beside her sit a glowing translucent tablet, a covered porcelain tea mug, and stacked labeled storage cartridges. Clutter stays precise, including a clipped pen cap, pastel sticky flags marking pages, and a braided connector cable tucked below the rail. Glass server towers shimmer with white and violet LEDs on the left, catalogued shelves recede on the right, and a vaulted corridor stretches far behind her. Cool violet luminescence contrasts warm task-lamp glow across glossy floor reflections, from a candid low angle.",
     "promptTokens": [
-      "holding tablet",
-      "leaning against console",
-      "control panel",
-      "server racks",
-      "server room",
-      "night",
-      "overhead light",
-      "warm lighting",
-      "soft shadows",
-      "medium shot"
+      "futuristic server archive",
+      "quiet night library",
+      "sitting on swivel stool",
+      "leaning on white console",
+      "off-camera gaze",
+      "silver pen over log",
+      "open hardcover record",
+      "glowing archive tablet",
+      "covered porcelain mug",
+      "labeled storage cartridges",
+      "pastel sticky flags",
+      "pen cap",
+      "braided connector cable",
+      "glass server towers",
+      "pulsing indicator LEDs",
+      "catalogued archive shelves",
+      "vaulted corridor background",
+      "glossy floor reflections",
+      "cool violet luminescence",
+      "warm task lamp glow",
+      "warm cool contrast",
+      "calm intelligent mood",
+      "candid low angle",
+      "deep corridor perspective",
+      "shallow depth of field",
+      "cinematic sci-fi lighting"
     ],
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "animaCaption": "She leans against the console holding her tablet; the warm overhead task light illuminates her face against the cool server racks.",
+    "animaCaption": "She sits on a sleek stool beside an archive console in a quiet futuristic server library at night, resting one hand on the white desk while holding a pen above an open record log and glancing toward pulsing data racks. Nearby sit a glowing tablet, a covered tea mug, and stacked storage cartridges. Clutter includes sticky flags, a pen cap, and a braided cable. Glass server towers glow left, catalogued shelves recede right, and a vaulted corridor stretches behind her. Cool violet luminescence contrasts warm task light over glossy floor reflections in a candid low angle.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "white archive console with tablet and record log",
+        "bbox": [
+          0.54,
+          0.26,
+          0.9,
+          0.74
+        ]
+      },
+      {
+        "caption": "glass server towers with violet indicator LEDs",
+        "bbox": [
+          0.06,
+          0.02,
+          0.76,
+          0.3
+        ]
+      },
+      {
+        "caption": "receding catalogued archive shelves",
+        "bbox": [
+          0.08,
+          0.7,
+          0.76,
+          0.97
+        ]
+      }
+    ]
   }
 }

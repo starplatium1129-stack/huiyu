@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3400,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "hiuchidani_mei_lingerie_whisper",
     "characterId": "hiuchidani_mei",
-    "title": "火打谷爱衣 · 压腿拉伸后的元气比耶",
+    "title": "火打谷爱衣 · 阁楼软垫的拉伸休憩",
     "category": "私密内衣",
-    "action": "坐在地板垫上双腿大劈叉正在做柔韧拉伸，汗水微光，看见你进来单手比出活力V字手势",
-    "location": "咖啡馆阁楼卧室地板瑜伽软垫上",
+    "action": "盘坐在木地板瑜伽软垫上伸展手臂舒气，侧头向窗边露出元气V字手势",
+    "location": "咖啡馆阁楼卧室瑜伽软垫",
     "timeOfDay": "睡前",
     "lighting": "卧室内明亮活泼的白炽暖光，照亮健康的古铜透亮肌肤与丁香紫运动抹胸",
-    "camera": "high angle, from above, diagonal composition, medium shot",
+    "camera": "slightly wide floor-level angle framing sloped attic ceiling and skylight",
     "mood": "元气爽朗、活泼健康、青梅竹马般的无拘无束",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "咖啡馆阁楼二楼的夜晚。作为田径部王牌选手的火打谷爱衣，睡前必定要完成一套高难度柔韧拉伸。她穿着一套丁香紫无缝运动抹胸和宽松平角短裤，双腿在瑜伽垫上轻松做出一字马劈叉。额前细小的汗珠在灯光下闪闪发亮，看见推门进来的你，她毫无淑女矜持地仰起头，笑嘻嘻地比出一个大大的V字手势——「哟！今天店里的招待辛苦啦！看我这个劈叉，韧带是不是超厉害？等我拉伸完这组，我们一起吃冰箱里留的那块巧克力芭菲吧！」",
     "outfitId": "violet_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,25 +39,75 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "lilac bandeau top",
-      "boxer shorts",
-      "doing splits on mat",
-      "peace sign",
-      "sweat glisten",
-      "short lavender hair",
-      "green eyes",
-      "tanned skin",
-      "energetic smile",
-      "warm lighting",
-      "high angle",
-      "from above",
-      "diagonal composition",
-      "medium shot"
+      "sloped attic bedroom",
+      "honey wood floorboards",
+      "cushioned yoga mat",
+      "seated stretch pose",
+      "playful v-sign hand",
+      "off-camera smile",
+      "energetic calm mood",
+      "cork yoga block",
+      "water bottle",
+      "folded blanket",
+      "exposed timber rafters",
+      "warm fairy lights",
+      "dormer skylight window",
+      "deep indigo evening",
+      "evening breeze",
+      "soft wood reflections",
+      "cozy compact loft",
+      "bedtime wind-down",
+      "floor-level wide angle",
+      "gentle warm lighting",
+      "cool blue window rim",
+      "clean uncluttered space",
+      "minimalist decor",
+      "relaxed posture",
+      "soft shadows",
+      "quiet evening sanctuary",
+      "natural grain texture",
+      "solo composition",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from an energetic high-angle diagonal perspective above her bedroom yoga mat late in the evening, Hiuchidani Mei cools down in a flawless split wearing a seamless lilac bandeau crop top and athletic boxer shorts over her sun-tanned skin. Flashing an exuberant peace sign with light sweat glistening on her brow, she beams up under warm attic lamplight.",
-    "animaCaption": "Framed from an upbeat high-angle diagonal medium shot over her bedroom yoga mat at night, Mei holds a clean full split in a sporty lilac bandeau crop top and breathable boxer shorts, flashing a sweaty, high-spirited peace sign.",
+    "promptProse": "Inside a cozy sloped-ceiling attic room before bedtime, she sits relaxed on a cushioned yoga mat across warm honey-toned floorboards, stretching one arm upward after evening mobility exercises. With a playful burst of energy, she raises a bright V-sign gesture toward the skylight breeze while turning her smiling face slightly off-camera. A small water bottle, rolled cork exercise block, and neatly folded knit blanket rest beside the mat edge. Warm bedside fairy lights trace the timber rafters overhead, blending softly with cool evening indigo visible through the dormer pane. Gentle highlights glint across the polished hardwood planks, turning the quiet loft into an inviting evening sanctuary.",
+    "animaCaption": "Under the sloped timber ceiling of a cozy attic bedroom, she sits on a soft floor mat after gentle stretching, tossing a cheerful V-sign off to the side. Her smile stays bright and energetic as cool breeze drifts in from the open dormer skylight. A reusable water bottle, cork yoga block, and folded blanket rest cleanly along the mat border. Strands of warm fairy lights illuminate wooden rafters against the deepening blue sky outside. Soft amber floor reflections give the compact loft an airy, peaceful bedtime mood.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "cushioned yoga mat",
+        "bbox": [
+          0.7,
+          0.14,
+          0.96,
+          0.86
+        ]
+      },
+      {
+        "caption": "dormer skylight",
+        "bbox": [
+          0.08,
+          0.62,
+          0.44,
+          0.92
+        ]
+      },
+      {
+        "caption": "water bottle",
+        "bbox": [
+          0.62,
+          0.7,
+          0.8,
+          0.8
+        ]
+      }
+    ]
   }
 }

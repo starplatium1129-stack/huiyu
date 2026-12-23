@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_combat_gear_night_alley_briefing",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19068,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_sorasaki_hina_combat_gear_night_alley_briefing",
     "characterId": "sorasaki_hina",
@@ -12,16 +12,16 @@
     "title": "空崎日奈 · 夜间突击前的无线电确认",
     "description": "格黑娜外围街区的路灯在微湿柏油路上拉出冷光，日奈身着黑紫短夹克战术装半倚在砖墙掩体边缘，一手轻按耳际无线电听筒低声确认小队站位，另一手稳稳垂在腿侧枪套旁。虽身形娇小，冷静凌厉的决断气息却令整条夜巷瞬间沉寂。",
     "location": "路灯微亮的格黑娜外围夜间砖墙街巷",
-    "action": "背倚砖墙掩体轻按耳麦联络，目光冷峻地扫视前方",
+    "action": "屈膝靠墙蹲坐于砖巷暗角，轻按无线电耳麦冷静望向前方昏暗街口",
     "timeOfDay": "深夜",
     "lighting": "冷白路灯顶光与远处暗紫街景霓虹勾出硬朗轮廓",
-    "camera": "略低四分之三中景，展现战术织带、护具与沉稳威慑感",
+    "camera": "tense low-angle three-quarter shot slicing through the dimly lit brick alley",
     "mood": "冷峻、果决、可靠的风纪核心",
     "category": "巡游战影",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "night_alley",
       "brick_wall",
@@ -33,23 +33,78 @@
       "outdoors"
     ],
     "promptTokens": [
-      "dim night street corner",
-      "leaning near brick cover",
-      "touching radio earpiece",
-      "focused calm expression",
-      "cold streetlight",
-      "wet asphalt reflection",
-      "tactical readiness",
-      "three-quarter view",
-      "outdoors"
+      "1girl",
+      "solo",
+      "crouching",
+      "leaning against brick",
+      "touching earpiece",
+      "off-camera gaze",
+      "focused expression",
+      "night alley",
+      "brick wall",
+      "amber streetlamp",
+      "damp asphalt",
+      "stone curb",
+      "metal shutters",
+      "drainpipe",
+      "utility wires",
+      "steel-blue shadows",
+      "hazy glow",
+      "midnight atmosphere",
+      "tense stillness",
+      "cool palette",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "cinematic contrast",
+      "sharp rim light",
+      "urban backstreet",
+      "disciplined mood",
+      "crisp texture",
+      "quiet alert",
+      "night watch"
     ],
-    "promptProse": "Paused beside a brick corner along a damp night street in Gehenna, Hina presses two fingers to her radio earpiece to confirm squad positions while her other hand rests near her thigh holster. Cold streetlight catches the harness webbing and cropped silhouette of her black-and-violet tactical jacket.",
-    "animaCaption": "Positioned by a brick street corner at night, she touches her radio earpiece with calm tactical focus.",
+    "promptProse": "Crouched smoothly against the shadowed corner of a narrow brick alleyway at midnight, she keeps one shoulder braced close to the rough mortar wall. Two poised fingers press lightly against her compact earpiece communicator while her free hand rests grounded on a low stone curb beside her. Her sharp, vigilant gaze sweeps off-camera toward the hazy intersection where a single amber streetlamp flickers over damp cobblestones. Deep steel-blue shadows carve crisp angles across metal drainpipes, corrugated shutters, and distant utility wires etched against the night sky. Tight atmospheric tension transforms the quiet backstreet into a disciplined prelude to action.",
+    "animaCaption": "She crouches attentively against a rough brick corner inside a quiet, dimly lit urban alley late at night. One hand presses calmly to a compact radio earpiece while the other steadies herself against the damp stone curb. Her sharp, composed gaze watches off-camera down the empty lane glowing faintly beneath an amber streetlamp. Cool midnight shadows cut cleanly across corrugated shutters, metal pipes, and wet asphalt stretching toward the corner. A tense low-angle three-quarter view emphasizes tactical stillness and crisp nocturnal focus.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "action"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "rough weathered brick alley corner wall",
+        "bbox": [
+          0.02,
+          0,
+          0.94,
+          0.36
+        ]
+      },
+      {
+        "caption": "flickering amber streetlamp over damp night pavement",
+        "bbox": [
+          0.08,
+          0.66,
+          0.42,
+          0.88
+        ]
+      },
+      {
+        "caption": "low wet stone curb lining the narrow street",
+        "bbox": [
+          0.68,
+          0.04,
+          0.99,
+          0.98
+        ]
+      }
     ]
   }
 }

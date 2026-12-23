@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_music_annotation",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3096,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "virtuosa_arknights_music_annotation",
     "characterId": "virtuosa_arknights",
@@ -12,11 +12,11 @@
     "title": "塑心 · 谱上的批注",
     "category": "泰拉日常",
     "description": "她把一处旋律圈出来，在旁边补了几个记号，随后轻轻哼出另一种演奏方式。",
-    "location": "音乐室",
-    "action": "在乐谱上写批注",
+    "location": "晨光静谧的木质音乐室桌旁",
+    "action": "微俯身坐在谱架与长桌旁，手持细杆墨笔在泛黄乐谱页边细致批注，神情沉静专注",
     "timeOfDay": "上午",
     "lighting": "高窗自然光",
-    "camera": "中近景，乐谱与铅笔清晰",
+    "camera": "Clean horizontal music-room view across grand piano edge and desk",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,33 +26,90 @@
       "daylight",
       "medium close-up"
     ],
-    "promptProse": "Virtuosa sits poised before a carved wooden music stand, using a fine pencil to circle complex notations on a fresh score. A classic green-shaded banker's lamp casts an intimate cone of warm golden light over the scattered manuscripts and eraser dust on the desk.",
-    "animaCaption": "Before a wooden music stand, she holds a fine pencil to circle notes on handwritten sheet music while humming softly. Crisp morning window light blends with warm desk lamplight over the pages.",
+    "promptProse": "During a quiet sunlit morning inside a resonant wooden music room, she sits poised beside a polished walnut table next to the curved rim of a dark cello case. With her fine-tipped fountain pen hovering neatly above a wide printed score, she writes delicate pencil notes in the wide margins while keeping her gaze calmly lowered. Tall arched windows admit bright morning rays that catch drifting dust motes and throw crisp diagonal slats across stacked sheet music and varnished floorboards. A metronome, coiled rosin cloth, and porcelain teacup rest unhurriedly near the far edge of the tabletop. Soft timber acoustics seem to echo through the spacious stillness, framing careful artistic preparation with timeless elegance.",
+    "animaCaption": "She sits composed beside a polished walnut desk inside a sunlit wooden music room during a quiet morning. Holding a slender fountain pen, she bows gently over an open printed sheet score to jot thoughtful annotations along the margin. A wooden metronome, stacked manuscripts, and the curved dark surface of a resting instrument case frame her work area. Tall arched windows pour bright pale sunlight across varnished floorboards and swirling dust motes. Clean shadows and warm amber wood grain give the classical chamber a refined, contemplative atmosphere.",
     "promptTokens": [
-      "sitting",
-      "holding pencil",
+      "1girl",
+      "solo",
+      "seated",
+      "leaning forward",
       "writing",
-      "sheet music",
-      "music stand",
+      "holding pen",
       "looking down",
-      "focused",
-      "desk",
+      "calm focus",
+      "sheet music",
+      "musical score",
+      "fountain pen",
+      "walnut desk",
+      "wooden metronome",
+      "instrument case",
       "music room",
-      "indoors",
-      "morning",
-      "window light",
-      "desk lamp",
-      "warm lighting",
-      "medium close-up",
-      "three-quarter view"
+      "arched windows",
+      "morning sunlight",
+      "light beams",
+      "dust motes",
+      "varnished wood",
+      "porcelain teacup",
+      "stacked manuscripts",
+      "classical interior",
+      "horizontal framing",
+      "shallow depth of field",
+      "warm timber",
+      "crisp shadows",
+      "serene mood",
+      "quiet elegance"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open printed musical score on walnut desk",
+        "bbox": [
+          0.6,
+          0.36,
+          0.88,
+          0.7
+        ]
+      },
+      {
+        "caption": "wooden metronome resting near stacked papers",
+        "bbox": [
+          0.46,
+          0.72,
+          0.72,
+          0.86
+        ]
+      },
+      {
+        "caption": "tall arched window with bright morning sun",
+        "bbox": [
+          0.02,
+          0.04,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark curved instrument case along back wall",
+        "bbox": [
+          0.22,
+          0.76,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

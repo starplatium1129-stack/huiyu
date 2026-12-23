@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3373,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "si_arknights_swimsuit_allure",
     "characterId": "si_arknights",
     "title": "祀 · 孤屿石亭的演算片刻",
     "category": "夏日海滩",
-    "action": "盘腿端坐在冰凉的石阶边缘，膝头平摊着防水便携数据板，青绿长发任晨风吹拂，略带思索地用指尖点着唇瓣，神情专注而清冷",
-    "location": "荒野人工环礁石阶上的石砌凉亭",
+    "action": "盘腿端坐在冰凉的石阶边缘，膝头平摊防水便携数据板，青风拂面时指尖轻点唇瓣沉静演算",
+    "location": "荒野人工环礁石阶上的石砌凉亭，清晨海风拂过浪花",
     "timeOfDay": "清晨",
     "lighting": "晨曦初破的冷灰色微光，海平线泛着一抹淡金",
-    "camera": "极简侧面平视，几何石亭柱子与地平线构成严整构图",
+    "camera": "airy coastal architectural framing looking through the stone pavilion pillars toward calm silver morning sea",
     "mood": "清冷理性、学术沉静",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "人工环礁石亭破晓的寂静时分。祀身穿丹青泼墨挂脖分体泳装、臂间轻搭半透明素白薄纱披帛，端坐石阶记录潮汐数据。清冷晨风拂乱青绿长发，她指尖轻抚唇角陷入沉思，古雅学者风范在极简建筑感剪裁的泳衣衬托下格外清丽脱俗。",
     "outfitId": "ink_wash_halter_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,27 +37,75 @@
       "intellectual"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "halter bikini",
-      "sheer white shawl",
-      "waist chain",
-      "bare shoulders",
-      "barefoot",
-      "cross-legged",
-      "stone pavilion",
-      "holding tablet",
-      "finger to lips",
-      "serene expression",
-      "dawn",
-      "dawn light",
-      "medium shot",
-      "from side"
+      "stone sea pavilion",
+      "isolated rocky atoll",
+      "cool stone steps",
+      "waterproof data slate",
+      "glowing tablet screen",
+      "carved stone pillars",
+      "silver blue ocean",
+      "gentle morning waves",
+      "rocky breakwaters",
+      "pastel dawn sky",
+      "cross-legged seated",
+      "finger touching lip",
+      "thoughtful expression",
+      "in-scene gaze",
+      "analytical calm",
+      "fresh ocean breeze",
+      "shaded pavilion floor",
+      "soft early sunlight",
+      "crisp shadows",
+      "coastal horizon",
+      "airy minimalist architecture",
+      "serene maritime mood",
+      "cool blue pale palette",
+      "wide architectural framing",
+      "deep perspective",
+      "tactile stone texture",
+      "detailed scenery",
+      "painterly lighting",
+      "1girl"
     ],
     "negativeTokens": [],
-    "promptProse": "Si seated cross-legged on the cool stone steps of a secluded coastal pavilion at first light. She is clothed in an ink-wash gradient white and charcoal-grey structural halter two-piece with clean geometric drapes. Resting an advanced portable data slate on her knees, she muses pensively with a finger to her lip while the brisk sea breeze carries the quiet hush of dawn.",
-    "animaCaption": "On the cool stone pavilion steps in her ink-wash halter bikini and sheer shawl, she rests a data tablet on her knees with one finger to her lips. Pale dawn light outlines the quiet sea horizon.",
+    "promptProse": "Perched atop a weathered artificial stone atoll surrounded by serene silver-blue morning waters, an open masonry pavilion shields cool stone steps from bright rising sun. Seated calmly cross-legged along the smooth step edge, she balances a slim waterproof data slate flat across her hands. One fingertip touches her lips thoughtfully as crisp ocean breeze drifts freely across the shaded stone floor and luminous slate screen. Far beyond the pale concrete pillars, gentle morning waves shimmer softly across distant rocky breakwaters and pale pastel clouds. The airy architectural framing celebrates cool analytical poise, open maritime stillness, and luminous coastal clarity.",
+    "animaCaption": "She sits cross-legged on cool pale stone steps inside an open sea pavilion perched atop an isolated atoll at dawn. With a glowing waterproof data slate resting flat before her, she touches her fingertip pensively to her lip while studying shifting figures. Fresh morning ocean breeze drifts between carved stone pillars overlooking calm silver-blue water and distant rocky breakwaters. Soft early sunlight gilds the weathered concrete edges and casts crisp quiet shadows across the shaded pavilion floor. The wide coastal composition captures calm analytical grace and expansive serene morning air.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "data slate",
+        "bbox": [
+          0.56,
+          0.38,
+          0.72,
+          0.58
+        ]
+      },
+      {
+        "caption": "stone steps",
+        "bbox": [
+          0.64,
+          0.08,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "pavilion pillar",
+        "bbox": [
+          0.04,
+          0.7,
+          0.78,
+          0.92
+        ]
+      }
+    ]
   }
 }

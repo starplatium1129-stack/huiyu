@@ -1,36 +1,53 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_live_shine",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1824,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kita_ikuyo_live_shine",
     "characterId": "kita_ikuyo",
-    "title": "喜多郁代 · 舞台中央的喜多华光",
+    "title": "喜多郁代 · 舞台中央的璀璨吉他声",
     "category": "舞台演出",
     "outfitId": "kessoku_band_live_casual",
-    "description": "在STARRY充满热气的舞台上，红发少女站在主唱麦克风前，抱紧蓝绿色的电吉他，展露出如太阳般灿烂夺目的笑容。汗珠在绚丽的聚光灯下闪闪发亮，饱含生命力的歌声回荡在整个Livehouse——「无论前方有什么，只要有大家在，就能把笑容传递给所有人！」",
-    "action": "面对支架上的麦克风演唱，左手按住吉他指板、右手扫弦，露出元气耀眼的笑容",
-    "location": "Livehouse STARRY 演出舞台",
+    "description": "地下Livehouse灯火璀璨的演出舞台上，她半靠在音箱支架边缘全情拨动电吉他琴弦，光斑在微尘里耀眼跳跃。",
+    "action": "在演出舞台上微微前倾并轻靠着返听音箱与支架，左手紧按电吉他指板、右手利落扫弦，抬眸望向舞台侧方灯光处灿烂微笑。",
+    "location": "小型地下 Livehouse 演出舞台",
     "timeOfDay": "夜晚",
-    "mood": "热情耀眼",
-    "lighting": "绚丽舞台光与正面暖金色主射灯",
-    "camera": "medium shot, low angle, dynamic framing",
+    "mood": "耀眼、热烈、充满青春乐队演出的悸动与生命力。",
+    "lighting": "暖金聚光灯与青紫背光交错切割薄雾，金属琴弦与麦架泛着星芒。",
+    "camera": "略低角度斜侧动态构图，前景麦克风架与光晕增强现场临场感。",
     "promptTokens": [
-      "singing",
+      "livehouse stage",
+      "night concert",
+      "photo background",
       "electric guitar",
-      "playing guitar",
-      "smile",
-      "beaming",
-      "stage",
-      "spotlight",
-      "sweat",
-      "medium shot",
-      "from below",
-      "microphone stand",
-      "golden lighting"
+      "leaning on monitor",
+      "strumming guitar",
+      "off-camera gaze",
+      "bright smile",
+      "microphone pole",
+      "effects pedalboard",
+      "coiled cables",
+      "taped setlist",
+      "guitar picks",
+      "speaker stacks",
+      "drum hardware",
+      "brick wall",
+      "truss spotlights",
+      "amber spotlight",
+      "cyan rim light",
+      "stage haze",
+      "glittering dust",
+      "dynamic energy",
+      "candid low angle",
+      "angled framing",
+      "lens flare",
+      "music venue",
+      "vibrant mood",
+      "natural clutter",
+      "depth of field"
     ],
     "sceneTags": [
       "stage",
@@ -42,12 +59,47 @@
       "sweat",
       "wristband"
     ],
-    "promptProse": "Singing into a microphone on its stand under golden stage spotlights, she frets the neck of her blue-green electric guitar with her left hand and strums with her right, smiling radiantly.",
+    "promptProse": "She leans against the corner of a tilted stage monitor during an evening livehouse set, pressing her left fingers along the guitar fretboard while strumming rapidly with her right hand and smiling brightly off-camera toward the warm stage lights. Immediately beside her gleam a tall boom microphone pole, a dark coiled instrument cable, and a scuffed effects pedalboard glowing with indicator lights. stage clutter fills the floor, including taped setlist notes, stray guitar picks, an aluminum drink can tucked behind the amp, and curling haze near the riser edge. Left, towering speaker stacks hum in blue rim light, right, drum hardware catches bright golden flares, and behind, dark brick walls disappear beneath crisscrossing truss spotlights. Crisp amber highlights collide with deep cyan stage shadows as floating dust glitters in motion, in a candid low angled viewpoint.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She frets with her left hand and strums with her right beneath the microphone."
+    "animaCaption": "She leans against a tilted stage monitor in a lively music venue, fretting an electric guitar while strumming energetically and smiling off-camera toward the stage lights. Nearby rack a boom microphone, coiled cables, and a glowing effects pedalboard. Taped setlist sheets, stray picks, and a hidden drink can clutter the stage floor. Speaker stacks glow blue on the left, drum hardware glints gold on the right, and brick walls fade beneath truss spotlights behind her. Warm amber beams meet cool cyan haze in a candid low angled frame.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing effects pedalboard and coiled dark guitar cable",
+        "bbox": [
+          0.72,
+          0.56,
+          0.94,
+          0.86
+        ]
+      },
+      {
+        "caption": "tall boom microphone pole catching warm amber spotlight",
+        "bbox": [
+          0.12,
+          0.14,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "blue-lit stage speaker stack and drum hardware edge",
+        "bbox": [
+          0.22,
+          0.72,
+          0.7,
+          0.95
+        ]
+      }
+    ]
   }
 }

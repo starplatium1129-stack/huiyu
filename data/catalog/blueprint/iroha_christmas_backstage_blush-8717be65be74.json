@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "iroha_christmas_backstage_blush",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 364,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "iroha_christmas_backstage_blush",
-    "title": "一色彩羽 · 圣诞晚会后台的微醺红晕",
+    "title": "一色彩羽 · 圣诞晚会后台的微暖灯光",
     "category": "节日相伴",
     "characterId": "isshiki_iroha",
     "outfitId": "student_council_blazer",
-    "description": "大获成功的圣诞活动幕后。彩羽头戴小红帽发箍，身上披着红色天鹅绒小斗篷，怀里抱着给你的特制礼物盒。在彩灯与幕布之间，她难得收起了小恶魔面具，眼中泛起真诚温润的水光，通红着脸将礼物递到你的怀里。",
-    "location": "礼堂后台幕布与彩灯旁",
-    "action": "手抱礼品盒微仰，红帽发箍披红色斗篷，真情告白泛红眼眸",
+    "description": "圣诞雪夜的礼堂后台静谧温馨，她倚靠在厚重幕布与串灯旁轻抱礼盒，垂眸端详着盒面精致的缎带与光晕。",
+    "location": "圣诞雪夜礼堂后台幕布与彩灯旁",
+    "action": "倚靠在礼堂后台木箱与丝绒幕布旁双手轻抱礼品盒，微微垂眼注视盒面微光。",
     "timeOfDay": "圣诞雪夜",
-    "lighting": "后台彩灯串五彩斑斓光芒与雪夜窗外幽蓝",
-    "camera": "medium shot, christmas cape, holding gift box, backstage lights, sincere blush",
-    "mood": "褪去伪装、圣诞真心",
+    "lighting": "暖金色节日串灯沿幕布边缘柔和亮起，与窗外清冷雪光形成温馨对比",
+    "camera": "平视微斜侧角，借前景虚化的彩灯散景营造浪漫柔和质感",
+    "mood": "心跳微醺、温柔憧憬、圣诞暖意",
     "sceneTags": [
       "christmas",
       "cape",
@@ -29,21 +29,38 @@
       "sincere_smile",
       "romantic"
     ],
-    "promptProse": "Holding the wrapped gift with both hands, Iroha offers it toward the viewer from the auditorium wings. Colored backstage lights warm her shy smile against the cold blue night outside.",
+    "promptProse": "She leans against a draped backstage velvet curtain beside a stacked wooden prop crate, cradling a square gift box wrapped in textured kraft paper as her softened gaze lingers on the neat paper tag resting atop it. A coiled string of warm fairy lights glows along the curtain edge beside a holly sprig and a ceramic mug resting on the crate lid. Snipped scraps of gold twine scatter across the dark floorboards, a folded printed cue sheet peeks from beneath the crate, and faint snow melt glistens near a narrow side door. Heavy pleated auditorium curtains fill the left recess in deep burgundy shadow, while a tall frost-rimmed window on the right reveals gentle snowflakes falling beneath distant streetlamp glow. Golden fairy-light bokeh melts smoothly into cool snowy twilight shadows as falling flakes drift outside, captured from a candid angled side perspective.",
     "promptTokens": [
-      "backstage",
-      "christmas tree",
-      "gift box",
-      "holding present",
-      "offering gift",
-      "shy smile",
-      "heavy blush",
-      "fairy lights",
-      "warm lighting",
-      "medium shot"
+      "leaning against curtain",
+      "off-camera gaze",
+      "looking at gift box",
+      "kraft paper gift box",
+      "handwritten gift tag",
+      "stacked wooden crate",
+      "burgundy velvet curtain",
+      "warm fairy lights",
+      "small holly sprig",
+      "ceramic mug on crate",
+      "snipped gold twine",
+      "folded stage cue sheet",
+      "dark timber floorboards",
+      "frost-rimmed side window",
+      "falling night snowflakes",
+      "distant streetlamp glow",
+      "golden light bokeh",
+      "cool snowy shadows",
+      "intimate festive mood",
+      "christmas backstage calm",
+      "gentle shy warmth",
+      "candid oblique angle",
+      "soft foreground lights",
+      "shallow depth of field",
+      "photo background",
+      "cinematic holiday palette",
+      "rich velvet texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +70,41 @@
       "romance",
       "iconic"
     ],
-    "animaCaption": "Holding out a wrapped Christmas gift backstage, she looks up with an adorable, flustered blush under fairy lights."
+    "animaCaption": "She leans against a velvet backstage curtain beside a prop crate, gazing down softly at a wrapped gift box held carefully. Warm glowing fairy lights drape the curtain edge beside a small holly sprig and a ceramic mug on the crate. Gold twine scraps dot the dark floor, a folded cue sheet peeks nearby, and faint damp marks trace the doorway. Deep burgundy curtains shadow the left while a frosty window shows gentle night snowfall on the right. Golden string-light glow blends into cool winter twilight shadows as snow drifts slowly, framed from a candid side angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "draped burgundy velvet curtain lit by warm golden fairy lights",
+        "bbox": [
+          0.06,
+          0.02,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden backstage prop crate holding a holly sprig and ceramic mug",
+        "bbox": [
+          0.58,
+          0.56,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "frost-rimmed tall window showing soft night snowfall outside",
+        "bbox": [
+          0.1,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

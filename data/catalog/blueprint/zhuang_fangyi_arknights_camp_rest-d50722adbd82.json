@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_camp_rest",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 748,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_camp_rest",
     "characterId": "zhuang_fangyi_arknights",
-    "title": "庄方宜 · 晚饭前为你留一碗热汤",
-    "description": "家里的晚饭刚做好，庄方宜穿米白棉衫与豆绿围裙，从料理台前转身，托着一碗热汤放到靠近你的餐垫上。她看向你轻轻一笑，另一份晚饭和并排摆好的筷子已在桌上。",
+    "title": "庄方宜 · 晚饭前的温热清汤",
+    "description": "晚饭时分温暖的家中餐桌旁，她安稳坐着将盛满热汤的瓷碗轻放在编织餐垫上，垂眸看着热气轻笑。",
     "category": "相伴日常",
-    "location": "家中厨房与餐桌交界",
-    "action": "将热汤放到镜头前的餐垫，抬眼轻笑",
-    "mood": "熟悉而踏实的照顾",
-    "lighting": "餐桌上方暖色吊灯",
+    "location": "散发暖意与汤香的家中厨房餐桌交界处",
+    "action": "坐在厨房与餐桌交界处的木椅上微微倾身，双手稳稳将热气腾腾的白瓷汤碗放在餐垫中央，垂眼浅笑。",
+    "mood": "温润、踏实、充满烟火气的温暖晚饭前奏",
+    "lighting": "低垂暖黄吊灯照亮桌布与热汤表面，厨房远处台面泛起温柔木质暗影",
     "timeOfDay": "晚饭时",
-    "camera": "medium shot, slightly high-angle three-quarter dinner-table view under the warm pendant lamp",
+    "camera": "斜侧平视近景，借前景筷架与汤勺构筑居家治愈纵深",
     "outfitId": "ivory_home_apron",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kitchen",
       "placemat",
@@ -35,30 +35,77 @@
       "looking_up"
     ],
     "promptTokens": [
-      "soup",
-      "bowl",
-      "placemat",
-      "chopsticks",
-      "dinner table",
-      "kitchen",
-      "evening",
-      "setting bowl",
-      "both hands",
-      "looking up",
-      "smile",
-      "pendant lamp",
-      "steam",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view"
+      "sitting at dining table",
+      "placing soup bowl",
+      "looking at soup",
+      "off-camera gaze",
+      "gentle warm smile",
+      "home kitchen dining",
+      "wooden dining table",
+      "steaming soup bowl",
+      "woven placemat",
+      "porcelain soup spoon",
+      "wooden chopsticks",
+      "covered stoneware pot",
+      "folded paper napkin",
+      "chili flakes jar",
+      "wooden coaster",
+      "recessed cabinet lights",
+      "tidy kitchen counter",
+      "framed wall prints",
+      "wooden sideboard",
+      "evening dinner prep",
+      "warm amber pendant",
+      "cool twilight shadows",
+      "curling fragrant steam",
+      "comforting homey mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
-    "promptProse": "Framed from a homely slightly high three-quarter perspective beside the kitchen dining table at dusk, Zhuang Fangyi lowers a steaming soup bowl onto the front placemat with both hands and gazes up smiling under the warm glow of the pendant lamp.",
+    "promptProse": "She sits gracefully forward beside a warm wooden dining table bordering the home kitchen, setting a steaming white ceramic soup bowl carefully onto a woven placemat while keeping her gentle gaze lowered toward the fragrant broth. A porcelain soup spoon resting on a tiny dish, a pair of polished wooden chopsticks, and a small covered stoneware pot sit neatly arranged along the table edge. Faint rising moisture rings, a folded paper napkin, a small jar of chili flakes, and a stray wooden coaster add inviting everyday detail. On the left a tidy kitchen counter glows softly under recessed cabinet strips, on the right simple framed prints hang beside a quiet sideboard, and behind a dim hallway doorway melts into evening dusk. Warm amber pendant glow contrasts harmoniously with cool slate twilight shadows as fragrant steam curls upward slowly, shot from a candid angled perspective.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from a warm slightly high three-quarter angle beside the evening dinner table, Zhuang Fangyi gently sets a steaming bowl of hot soup onto the placemat nearest the viewer with both hands and looks up smiling. Overhead pendant lamplight illuminates the drifting steam and a second waiting place setting."
+    "animaCaption": "She sits gently forward at a wooden dining table by the kitchen, placing a steaming soup bowl onto a woven placemat with a warm downward smile. A porcelain soup spoon, wooden chopsticks, and covered stoneware pot rest neatly beside her. Moisture rings, a folded napkin, chili jar, and wooden coaster add homey texture. A lit kitchen counter glows left, framed prints hang above a sideboard right, and a dim hallway recedes behind. Warm pendant light meets cool evening shadows and curling steam from a candid angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming white ceramic soup bowl and covered stoneware pot on the woven placemat",
+        "bbox": [
+          0.58,
+          0.3,
+          0.9,
+          0.68
+        ]
+      },
+      {
+        "caption": "tidy kitchen counter illuminated by recessed amber cabinet lights on the left",
+        "bbox": [
+          0.12,
+          0.02,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden sideboard beneath framed prints along the quiet wall on the right",
+        "bbox": [
+          0.14,
+          0.7,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_stage",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 328,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "yuzuriha_inori_stage",
-    "title": "楪祈 · 歌姬舞台",
+    "title": "楪祈 · 废墟舞台的星光清唱",
     "category": "末世演出",
     "characterId": "yuzuriha_inori",
     "description": "璀璨夺目的巨大舞台中央，无数聚光灯如利剑般汇聚在金红色的歌姬礼服之上。楪祈闭上双眸轻启朱唇，如天籁般空灵凄美的歌声瞬间穿透全场，音符化作抚慰灵魂的实体光粒在空气中浮动——「即使世界被绝望彻底撕裂……只要我的歌声还能传达到你的耳畔，希望就永远不会熄灭。」",
-    "location": "废墟中的演唱会",
-    "action": "穿红色层叠长袖舞台礼裙闭眼歌唱，金色灯光与光粒围绕",
+    "location": "废弃剧场露天演唱会舞台",
+    "action": "微跪坐在发光阶梯中央闭眼轻吟，金色光粒与聚光灯环绕周身",
     "timeOfDay": "夜晚",
     "lighting": "废墟演唱会冲天全息星芒聚光灯与虚空结晶七彩折射",
-    "camera": "ethereal slightly low medium shot center-stage amid soaring golden spotlights and glowing particles",
+    "camera": "dramatic low wide stage view rising toward shattered glass dome，宽画幅",
     "mood": "空灵决绝",
     "sceneTags": [
       "concert_stage",
@@ -28,33 +28,80 @@
       "gradient_hair",
       "medium_shot"
     ],
-    "promptProse": "Captured in an ethereal slightly low medium shot at the center of a vast ruined concert stage at night, Inori stands singing with her eyes gently closed and hands relaxed in quiet emotion as glowing void crystal flowers and golden particles drift upward around her. Soaring prismatic spotlights wrap her layered red stage dress in a radiant halo.",
+    "promptProse": "At the center of a crumbling open-air concert stage at night, she kneels gracefully atop cracked concrete steps glowing softly under swirling golden spotlights. Her eyes stay peacefully closed while her fingers curl lightly near her collarbone as if breathing melody into the vast ruined auditorium. Luminous golden light particles and drifting embers lift upward through hazy night air toward shattered curved steel trusses and open stars overhead. Collapsed seating tiers and overgrown ivy silhouettes recede into deep indigo darkness beyond the luminous stage rim. Radiant backlight carves warm crisp halos through misty haze, uniting fragile vocal stillness with sweeping post-apocalyptic grandeur.",
     "promptTokens": [
-      "ruins concert stage",
-      "soaring volumetric spotlights",
-      "glowing void crystal flowers",
-      "standing center stage",
-      "singing",
-      "eyes closed",
-      "parted lips",
-      "relaxed expressive hands",
-      "floating luminous light particles",
-      "prismatic rainbow refraction",
-      "night",
-      "golden and crimson stage light",
-      "ethereal halo backlighting",
-      "medium shot",
-      "slightly low angle",
-      "depth of field"
+      "ruined concert stage",
+      "night open-air arena",
+      "cracked concrete steps",
+      "kneeling graceful pose",
+      "eyes peacefully closed",
+      "fingers near chest",
+      "off-camera serene face",
+      "golden spotlight beams",
+      "swirling light particles",
+      "drifting warm embers",
+      "shattered steel trusses",
+      "starry night sky",
+      "overgrown ivy rubble",
+      "deep indigo darkness",
+      "hazy radiant backlight",
+      "dramatic low wide view",
+      "post-apocalyptic grandeur",
+      "intimate vocal stillness",
+      "volumetric light haze",
+      "glowing stage rim",
+      "high contrast illumination",
+      "warm gold cool blue",
+      "sweeping cinematic scale",
+      "detailed ruin texture",
+      "emotional music mood",
+      "delicate rim halo",
+      "atmospheric depth",
+      "solo composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "red_dress",
     "coverageTags": [
       "iconic"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In an ethereal slightly low medium shot on a ruined night concert stage, she sings with closed eyes and relaxed hands wrapped in golden prismatic spotlights, void crystal flowers, and rising light particles."
+    "animaCaption": "In the heart of a ruined night concert stage, she kneels calmly on cracked glowing steps while closing her eyes to sing softly. Her hands rest lightly near her chest as warm golden spotlight beams encircle her tranquil silhouette. Countless luminous golden light particles swirl upward into misty air beneath broken steel trusses and a starry sky. Overgrown theater rubble fades into deep blue darkness behind the radiant stage floor. Dramatic hazy backlight turns the desolate arena into a breathtaking, intimate musical stage.",
+    "mossCharacterBox": [
+      0.24,
+      0.32,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing concrete steps",
+        "bbox": [
+          0.72,
+          0.14,
+          0.96,
+          0.86
+        ]
+      },
+      {
+        "caption": "shattered steel truss",
+        "bbox": [
+          0.04,
+          0.08,
+          0.34,
+          0.92
+        ]
+      },
+      {
+        "caption": "golden spotlight beam",
+        "bbox": [
+          0.08,
+          0.36,
+          0.62,
+          0.64
+        ]
+      }
+    ]
   }
 }

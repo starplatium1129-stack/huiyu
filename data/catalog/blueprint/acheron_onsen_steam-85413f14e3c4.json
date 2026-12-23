@@ -1,62 +1,95 @@
 {
   "kind": "blueprint",
   "id": "acheron_onsen_steam",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2064,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "acheron_onsen_steam",
     "title": "黄泉 · 山间温泉",
     "category": "私密时光",
     "outfitId": "soft_loungewear",
     "description": "山间浴室的窗半开着，黄泉穿着宽松长衫坐在木凳上，捧起热茶听外面的水声。",
-    "location": "山间浴室休息区",
-    "action": "坐着捧茶听水声",
+    "location": "山间露天浴室石阶休息区",
+    "action": "安静坐在温润木凳上双手捧着温茶，微垂双眸静听山涧水流声",
     "timeOfDay": "夜晚",
     "lighting": "暖灯与窗外暗色山影",
-    "camera": "tranquil three-quarter medium shot inside wooden mountain bathhouse beside half-open window",
+    "camera": "tranquil wide steam-filled view framing wooden deck, mist, and rocks，宽画幅",
     "mood": "静谧",
-    "promptProse": "Framed in a tranquil three-quarter medium shot inside a wooden mountain bathhouse lounge at night, Acheron sits on a smooth cypress stool beside a half-open slatted window, cradling a warm stoneware teacup as delicate steam curls upward while she gazes quietly toward the dark bamboo grove outside. Warm interior lantern light contrasts softly with cool night air beyond the window.",
+    "promptProse": "Inside a secluded mountain bathhouse lounge at night, she sits serenely on a smooth cypress bench holding a warm stoneware teacup gently between both hands. Her lowered eyes stay peaceful and distant as she listens quietly to the soft rush of hot spring water pouring into stone basins nearby. Wisps of fragrant pale steam curl slowly across dark wet flagstones, mossy garden boulders, and towering pine silhouettes visible past open timber pillars. Amber paper lanterns tucked under overhanging eaves cast soft shimmering trails through the rising mist. Muted crimson maple leaves rest delicately along damp wood planks, wrapping the nocturnal mountain retreat in calm meditative stillness.",
     "promptTokens": [
-      "mountain bathhouse",
-      "wooden interior",
-      "cypress stool",
-      "sitting",
-      "holding teacup",
-      "stoneware teacup",
-      "rising steam",
-      "half-open window",
-      "bamboo grove",
-      "looking out window",
-      "calm serene expression",
-      "night",
-      "warm lantern light",
-      "cool moonlight outside",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "mountain bathhouse lounge",
+      "secluded night retreat",
+      "smooth cypress bench",
+      "seated serene pose",
+      "holding stoneware teacup",
+      "both hands cradling",
+      "calm lowered eyes",
+      "off-camera downward gaze",
+      "rising pale steam",
+      "dark wet flagstones",
+      "mossy garden boulders",
+      "bamboo fencing",
+      "pine tree silhouettes",
+      "open timber pillars",
+      "warm paper lanterns",
+      "amber fog halos",
+      "damp wooden deck",
+      "floating maple leaves",
+      "tranquil wide angle",
+      "meditative stillness",
+      "cool night mountain air",
+      "soft misty glow",
+      "rippling spring water",
+      "subtle wood reflections",
+      "restorative quiet mood",
+      "detailed nature texture",
+      "balanced warm cool tones",
+      "solo composition"
     ],
-    "animaCaption": "In a quiet three-quarter medium shot inside a wooden mountain bathhouse, she sits on a cypress stool cradling a steaming teacup and gazing calmly toward a half-open window in warm lantern light.",
+    "animaCaption": "In a quiet mountain hot spring rest area at night, she sits peacefully on a smooth cypress bench cradling a warm stoneware teacup. Her calm eyes remain lowered toward rising mist as gentle water splashes nearby against dark wet stones. Soft white steam swirls lazily across mossy boulders, bamboo fencing, and slender pine silhouettes beyond the deck. Warm paper lanterns hanging along timber eaves paint amber halos through drifting cool night fog. Serene steam, wet stone textures, and hushed stillness evoke deep restorative calm.",
     "characterId": "acheron",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "sceneTags": [
-      "bathhouse",
-      "onsen",
-      "wooden_interior",
-      "sitting",
-      "holding_teacup",
-      "steam",
-      "half_open_window",
-      "bamboo_grove",
-      "night",
-      "warm_lantern_light",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "stoneware teacup",
+        "bbox": [
+          0.48,
+          0.42,
+          0.6,
+          0.54
+        ]
+      },
+      {
+        "caption": "smooth cypress bench",
+        "bbox": [
+          0.62,
+          0.14,
+          0.92,
+          0.78
+        ]
+      },
+      {
+        "caption": "hanging paper lantern",
+        "bbox": [
+          0.08,
+          0.7,
+          0.34,
+          0.88
+        ]
+      }
     ]
   }
 }

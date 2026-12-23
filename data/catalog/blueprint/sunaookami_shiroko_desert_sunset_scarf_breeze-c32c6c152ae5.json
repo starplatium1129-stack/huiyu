@@ -1,43 +1,57 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_desert_sunset_scarf_breeze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2677,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sunaookami_shiroko_desert_sunset_scarf_breeze",
     "characterId": "sunaookami_shiroko",
     "outfitId": "abydos_foreclosure_uniform",
-    "title": "砂狼白子 · 阿拜多斯黄昏的围巾与暮风",
+    "title": "砂狼白子 · 阿拜多斯黄昏的天台暮风",
     "category": "都市风景",
     "description": "夕阳沉入广袤阿拜多斯沙海的壮美时刻，金色晚霞染红了废弃校舍的屋顶。白子身穿制服站在风中，青色围巾随强劲的暮风烈烈飞舞。微风撩起银白短发，狼耳敏锐地辨别着远方的风声。她单手按住被风吹拂的制服裙摆，转头注视着身旁的老师，眼神如荒漠泉水般澄澈见底。",
-    "recommendedSize": "832x1216",
-    "location": "rooftop of abandoned desert school building looking out at endless sand dunes",
-    "action": "她单手按住被风吹拂的制服裙摆，转头注视着身旁的老师，眼神如荒漠泉水般澄澈见底",
+    "recommendedSize": "1536x960",
+    "location": "荒废沙漠学园高处天台边缘，远方是连绵不绝的夕阳沙丘",
+    "action": "坐在天台边缘矮墙上迎着温暖暮风，一手轻撑混凝土台面，侧望远方绵延的金色沙丘，眼神澄澈安静",
     "timeOfDay": "sunset",
     "lighting": "dramatic fiery desert sunset backlighting figure with glowing golden rim light",
-    "camera": "low wide three-quarter rooftop angle looking back over glowing red desert dunes, cowboy shot",
+    "camera": "expansive wide rooftop horizon shot placing her offset along the concrete parapet against vast glowing desert dunes",
     "mood": "温存与神圣",
-    "promptProse": "Shot from a sweeping low three-quarter angle along the Abydos school rooftop edge at golden sunset, Sunaookami Shiroko glances back with deep unspoken loyalty as her signature blue scarf streams in the warm dusk wind over glowing red dunes.",
+    "promptProse": "She sits quietly along the weathered concrete parapet of a deserted school rooftop overlooking endless desert dunes at sunset. One hand rests flat on the sun-warmed ledge beside her while the dry evening wind sweeps soft strands of hair across her profile. Her clear, tranquil gaze drifts far outward across rolling golden ridges fading into the hazy desert horizon. Cracked stucco walls, rusted fence posts, windblown drifts of sand along the rooftop floor, and distant sun-bleached rooftops convey quiet solitude. Deep amber and dusty rose sunset light paints long crisp shadows across the concrete and sets the blowing dust gently aglow.",
     "promptTokens": [
       "1girl",
       "solo",
-      "school uniform",
-      "billowing blue scarf",
-      "rooftop edge",
-      "desert sand dunes",
-      "golden sunset",
-      "warm wind",
-      "from below",
-      "low angle",
-      "three-quarter view",
-      "looking back",
-      "cowboy shot",
-      "depth of field"
+      "seated on parapet",
+      "hand on ledge",
+      "wind-blown hair",
+      "profile view",
+      "looking at horizon",
+      "clear eyes",
+      "calm expression",
+      "desert school",
+      "abandoned rooftop",
+      "concrete ledge",
+      "sand dunes",
+      "windblown sand",
+      "rusted fence post",
+      "cracked stucco",
+      "distant skyline",
+      "sunset",
+      "golden hour",
+      "amber sky",
+      "dusty rose clouds",
+      "long shadows",
+      "atmospheric haze",
+      "wide shot",
+      "vast landscape",
+      "quiet solitude",
+      "warm palette",
+      "breezy atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a sweeping low three-quarter angle on the desert school rooftop at sunset, Shiroko turns back with quiet loyalty as her blue scarf billows against glowing dunes.",
+    "animaCaption": "At sunset atop an abandoned desert school building, she sits calmly on the concrete ledge facing endless golden sand dunes. One hand braces lightly on the dusty parapet as warm evening gusts sweep through her hair. She gazes far outward across the tranquil desert horizon with clear, peaceful eyes. Sun-bleached concrete, leaning fence posts, and windblown sand patches mark the quiet rooftop edge. Rich amber and soft rose twilight colors the wide sky and throws long cool shadows behind her.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -55,6 +69,41 @@
       "low_angle",
       "looking_back",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.84,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered concrete rooftop parapet",
+        "bbox": [
+          0.58,
+          0,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "endless rolling desert sand dunes at sunset",
+        "bbox": [
+          0.16,
+          0,
+          0.6,
+          0.98
+        ]
+      },
+      {
+        "caption": "rusted rooftop fence post",
+        "bbox": [
+          0.06,
+          0.72,
+          0.64,
+          0.92
+        ]
+      }
     ]
   }
 }

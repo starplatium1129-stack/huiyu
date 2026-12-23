@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "michiru_beach_lemon_bikini_surf_splash",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1911,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "michiru_beach_lemon_bikini_surf_splash",
     "characterId": "matsushima_michiru",
-    "title": "松岛满 · 海滩柠檬比基尼夏日水花与傲娇大笑",
+    "title": "松岛满 · 夏日浅滩的水花与欢笑",
     "description": "美浜学园初夏的海滨沙滩上，满换上亮柠檬黄荷叶边挂脖比基尼。她赤足踩在温热浅滩中踢起飞溅浪花，单手叉腰，另一手比出标志性胜利手势，灿烂金发双马尾在海风中扬起，洋溢着傲娇元气的夏日活力。",
     "category": "假日漫游",
-    "location": "美浜海岸夏日浅滩浪花边",
-    "action": "赤足踩水比出V字手势，金发双马尾飞扬灿烂大笑",
+    "location": "阳光明媚的海岸浅滩浪花边",
+    "action": "半蹲在清澈浅浪间拍打起晶莹飞溅的水花，比出欢快手势并偏头露出灿烂大笑",
     "mood": "元气傲娇",
     "lighting": "烈日碧海下的金亮热带阳光与浪花反光",
     "timeOfDay": "午后",
-    "camera": "cowboy shot, slightly low-angle three-quarter shoreline view in glittering summer surf",
+    "camera": "low dynamic coastal framing, vivid midday summer sun",
     "outfitId": "beach_lemon_bikini",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "bikini",
@@ -33,28 +33,73 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "tropical beach",
-      "beach lemon bikini",
-      "yellow ruffled bikini",
-      "halterneck",
-      "bare midriff",
-      "peace sign",
-      "splashing sea water",
-      "barefoot in surf",
-      "blonde twin tails fluttering",
-      "tsundere confident smile",
-      "cowboy shot",
-      "glittering ocean waves",
-      "bright summer sun",
-      "sunlight",
-      "slightly low angle",
-      "three-quarter view"
+      "photo background",
+      "sunny summer beach",
+      "sparkling shallow surf",
+      "splashing water droplets",
+      "crouching pose",
+      "cheerful gesture",
+      "bright laugh",
+      "sideways gaze",
+      "cerulean ocean",
+      "golden beach sand",
+      "white sea foam",
+      "suspended spray",
+      "rainbow glare",
+      "puffy cumulus clouds",
+      "distant green hills",
+      "midday sunlight",
+      "vivid summer palette",
+      "playful energy",
+      "low dynamic framing",
+      "coastal joy",
+      "crisp highlights",
+      "wet sand sheen",
+      "breezy atmosphere",
+      "high shutter clarity",
+      "airy sky",
+      "unstoppable joy"
     ],
-    "promptProse": "Framed from a lively slightly low three-quarter shoreline vantage, Michiru kicks up glittering summer spray barefoot in her yellow ruffled bikini, flashing a confident peace sign with fluttering twintails and a triumphant laugh.",
-    "animaCaption": "Shot from a bright slightly low three-quarter angle along the sunlit tropical shallows, Michiru splashes barefoot through sparkling waves in her ruffled lemon-yellow halter bikini flashing a triumphant peace sign. Sea breeze lifts her blonde twintails around her proud, playful tsundere grin.",
+    "promptProse": "Crouched playfully inside sparkling ankle-deep surf along a bright summer shoreline, she leans forward energetically while splashing clear droplets upward with one open hand. Her other hand lifts briskly in a lively peace gesture angled playfully off to the side. Turning her face slightly away toward the dancing sunlight on the waves, she bursts into a bright, exuberant laugh. Suspended ribbons of crystal sea spray catch rainbow glare against vivid cerulean ocean swells and smooth golden sand. Towering white summer clouds float over distant green coastal hills, sealing the frame with unstoppable sunny joy.",
+    "animaCaption": "She crouches playfully in sparkling shallow waves on a bright sunny beach, splashing glistening arcs of water upward with one hand. Raising her other hand in a cheerful gesture, she laughs brightly sideways toward the sunlit waves. Frozen droplets of crystal spray twinkle boldly against deep blue summer water, white foam ribbons, and warm golden shoreline sand. Puffy white clouds drift across a brilliant cerulean sky above soft green distant hills. The low dynamic framing bursts with buoyant summer motion and crisp coastal color.",
     "negativeTokens": [],
     "coverageTags": [
       "vacation"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "sparkling arcs of splashing ocean water droplets",
+        "bbox": [
+          0.22,
+          0.5,
+          0.58,
+          0.86
+        ]
+      },
+      {
+        "caption": "clear shallow surf foaming across golden beach sand",
+        "bbox": [
+          0.6,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "caption": "brilliant blue summer sky with puffy white clouds",
+        "bbox": [
+          0,
+          0,
+          0.32,
+          1
+        ]
+      }
     ]
   }
 }

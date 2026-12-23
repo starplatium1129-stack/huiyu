@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3454,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "charlotte_dunois_lingerie_whisper",
     "characterId": "charlotte_dunois",
-    "title": "夏洛特 · 换装被撞见时的羞涩手足无措",
+    "title": "夏洛特 · 寝室夜灯下的害羞回眸",
     "category": "私密内衣",
-    "action": "刚穿好吊带睡衣双手慌忙遮挡在胸前，整张脸红透，发带松散，娇嗔却又舍不得真正生气的纯情模样",
-    "location": "IS学园一夏与夏洛特的宿舍寝室",
+    "action": "安静坐在宿舍木床沿边，微微惊觉侧身抱紧怀里叠好的软枕，整张脸泛起羞涩红晕偏头望向房门方向",
+    "location": "温馨静谧的校园宿舍寝室，书桌小灯映照柔和暖光",
     "timeOfDay": "睡前",
     "lighting": "书桌小台灯粉嫩的暖色光晕，将少女雪白的肌肤与蜜桃粉色丝绸映照得宛如熟透的水蜜桃",
-    "camera": "slightly low angle, dutch angle, medium shot",
+    "camera": "soft warm bedroom wide framing looking diagonally past the wooden study desk toward the cozy bed edge",
     "mood": "极度羞涩、纯情悸动、温柔甜美中带着小撒娇",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "IS学园宿舍熄灯前的私密更衣时间。褪去男生伪装身份的夏洛特·德诺阿，正小心地换上一件法式甜心蜜桃粉蕾丝束腰真丝吊带裙。突然被推开房门的动静惊醒，她双手慌忙护在胸前，柔顺的浅金发丝散落锁骨，整张精致的鹅蛋脸烧得通红。她咬着下唇，带着又羞又急的软糯鼻音嗔怪道——「一、一夏？！进房间前一定要先敲门啊！……虽然、虽然我们现在是室友，但女孩子的换衣时间……也是要回避的啦！」",
     "outfitId": "silk_peach_camisole",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,23 +38,74 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "peach silk camisole",
-      "valenciennes lace",
-      "ruffled tap shorts",
-      "hands covering chest",
-      "heavy blush",
-      "dorm room",
-      "desk lamp",
-      "warm lighting",
-      "soft lighting",
-      "slightly low angle",
-      "dutch angle",
-      "medium shot"
+      "cozy dormitory bedroom",
+      "neatly made bed",
+      "soft folded pillow",
+      "warm bedside lamp",
+      "wooden study desk",
+      "stacked notebooks",
+      "pastel drawn curtains",
+      "pale plastered walls",
+      "framed corkboard",
+      "clean wood floorboards",
+      "seated on bed edge",
+      "holding pillow close",
+      "shy flushed cheeks",
+      "off-camera gaze",
+      "sweet startled charm",
+      "endearing modesty",
+      "golden evening glow",
+      "soft bedroom shadows",
+      "cream bedding folds",
+      "quiet comfort",
+      "warm cozy palette",
+      "diagonal wide framing",
+      "shallow depth of field",
+      "tactile linen fabric",
+      "detailed dorm decor",
+      "gentle tender mood",
+      "photo background",
+      "1girl"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed in a slightly low, gently tilted medium shot inside her shared IS academy dorm room, Charlotte Dunois is startled mid-change wearing her endearing peach silk camisole with white French lace trim and matching ruffled tap shorts. Bringing both hands across her chest in modest panic with wide orange eyes and crimson cheeks, she glows under the warm rosy light of a small desk lamp.",
-    "animaCaption": "Caught in a candid slightly tilted low-angle medium shot inside her shared dorm room, Charlotte freezes in her white-lace peach silk camisole and ruffled tap shorts, raising both hands over her chest in sweet flustered panic. Rosy amber desk-lamp light softens her porcelain skin and vivid crimson blush.",
+    "promptProse": "Inside a cozy tidy dormitory bedroom softly lit by one warm bedside lamp during a quiet evening, neat twin study desks and framed corkboards line pale plastered walls. Seated modestly on the crisp edge of a neatly made bed, she holds a plump folded cushion loosely close with startled innocent charm. A vivid shy blush spreads warmly across her cheeks as she turns her head gently sideways toward the shadowed doorway with soft flustered eyes. Evening shadows gather calmly across stacked textbooks, wooden floorboards, and softly drawn pastel window curtains behind her. The gentle warm framing captures sweet endearing modesty, quiet dormitory comfort, and delicate late-evening tenderness.",
+    "animaCaption": "She sits shyly on the edge of a neatly made bed inside a warm quiet dormitory bedroom glowing softly under a small bedside lamp. Holding a soft folded pillow gently close to herself, she turns her flushed face slightly sideways with sweet flustered embarrassment. Tidy wooden study desks, stacked notebooks, and drawn pale curtains fill the peaceful bedroom shadows surrounding her. Warm golden lamp reflections glide smoothly across soft cream bedding and clean floorboards. The intimate wide composition evokes innocent tender charm, cozy evening quietude, and delicate emotional warmth.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded pillow",
+        "bbox": [
+          0.42,
+          0.36,
+          0.62,
+          0.56
+        ]
+      },
+      {
+        "caption": "bedside lamp",
+        "bbox": [
+          0.24,
+          0.68,
+          0.52,
+          0.86
+        ]
+      },
+      {
+        "caption": "dorm bed",
+        "bbox": [
+          0.56,
+          0.14,
+          0.94,
+          0.9
+        ]
+      }
+    ]
   }
 }

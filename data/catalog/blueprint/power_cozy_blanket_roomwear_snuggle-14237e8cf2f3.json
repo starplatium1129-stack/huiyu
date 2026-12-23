@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_cozy_blanket_roomwear_snuggle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1996,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "power_cozy_blanket_roomwear_snuggle",
     "characterId": "power",
@@ -12,34 +12,81 @@
     "outfitId": "fleece_cat_hoodie_pajamas",
     "category": "私密温存",
     "description": "暖炉旁的木地板上，穿着猫耳毛绒居家服的帕瓦将自己裹在厚毛毯里，伸手拽着身边人的衣角，嘴里嘟囔着嫌冷却不肯松手。",
-    "recommendedSize": "832x1216",
-    "location": "cozy heated apartment room",
-    "action": "将自己裹在厚毛毯里，伸手拽着身边人的衣角，嘴里嘟囔着嫌冷却不肯松手",
+    "recommendedSize": "1536x960",
+    "location": "温暖明亮的冬日公寓客厅",
+    "action": "缩在厚实绒面毛毯里窝在沙发角落，轻拽毯边嘟着嘴偏头望向窗外冬景",
     "timeOfDay": "night",
     "lighting": "warm glowing heater lamps creating rich amber atmosphere",
-    "camera": "close-up",
+    "camera": "cozy side three-quarter framing, warm amber heater glow",
     "mood": "雪景与治愈",
-    "promptProse": "Snuggled on the living room rug wrapped in a plush blanket and comfy fleece hoodie, Power peers up with rosy cheeks and a slight pout, tugging gently on the viewer's sleeve for warmth.",
+    "promptProse": "Burrowed deeply into a soft corner of a plush sofa inside a warmly heated winter apartment, she wraps herself snugly beneath a thick fluffy checkered fleece blanket. Only her chin and curled fingertips peek neatly over the folded edge as she tugs the heavy weave closer in playful defiance against the chill. Turning her gaze stubbornly sideways toward frosted balcony glass glowing with winter twilight, she pouts softly with endearing stubborn warmth. A glowing compact space heater pools rich orange light across wooden floorboards, a ceramic cocoa mug on the low table, and stacked magazines. Soft blue snowlight outside contrasts invitingly with the cozy indoor cocoon.",
     "promptTokens": [
-      "sitting",
-      "wrapped in blanket",
-      "blanket",
-      "grabbing sleeve",
-      "pout",
-      "blush",
-      "looking up",
-      "living room",
-      "wooden floor",
-      "indoors",
-      "night",
-      "warm lighting",
-      "close-up",
-      "from above"
+      "photo background",
+      "heated winter apartment",
+      "plush living room sofa",
+      "thick checkered blanket",
+      "curled cocoon pose",
+      "peeking fingers",
+      "playful pout",
+      "sideways glance",
+      "frosted balcony glass",
+      "winter twilight blue",
+      "compact space heater",
+      "orange warm glow",
+      "steaming cocoa mug",
+      "wooden floorboards",
+      "stacked magazines",
+      "cozy indoor contrast",
+      "soft shadows",
+      "snug comfort",
+      "amber palette",
+      "low coffee table",
+      "side framing",
+      "three quarter composition",
+      "tactile fleece",
+      "endearing mood",
+      "shallow depth",
+      "warm shelter"
     ],
-    "animaCaption": "Bundled inside a thick fleece blanket on the heated apartment floor, she tugs stubbornly at the viewer's sleeve and peers up with a rosy pout. Rich amber heater light wraps the cozy room in late-night warmth.",
+    "animaCaption": "She curls tightly inside a thick checkered fleece blanket on a plush sofa inside a cozy heated apartment. Peeking comfortably above the soft fabric edge with a stubborn little pout, she glances sideways toward frost-rimmed window glass. Warm orange glow from a small floor heater lights up wooden boards, a steaming cocoa mug, and neatly piled magazines beside the couch. Cool pale twilight blue outside the damp glass sharpens the inviting warmth of the sheltered corner. The side three-quarter framing celebrates snug winter comfort and playful domestic charm.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.2,
+      0.22,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "plush sofa draped in thick checkered fleece blanket",
+        "bbox": [
+          0.34,
+          0.04,
+          0.96,
+          0.78
+        ]
+      },
+      {
+        "caption": "steaming ceramic cocoa mug on wooden coffee table",
+        "bbox": [
+          0.68,
+          0.62,
+          0.92,
+          0.84
+        ]
+      },
+      {
+        "caption": "frosted apartment balcony window glowing with cold twilight",
+        "bbox": [
+          0,
+          0.56,
+          0.54,
+          1
+        ]
+      }
+    ]
   }
 }

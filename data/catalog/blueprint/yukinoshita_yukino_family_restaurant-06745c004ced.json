@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_family_restaurant",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 342,
   "createdAt": null,
-  "updatedAt": "2026-10-28T04:03:33.409Z",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "yukinoshita_yukino_family_restaurant",
     "title": "雪之下雪乃 · 家庭餐厅",
@@ -12,10 +12,10 @@
     "characterId": "yukinoshita_yukino",
     "description": "傍晚家庭餐厅的卡座里，雪乃换上青灰色开衫、白棉上衣和深灰百褶中裙，双手的刀叉暂时停在切开的汉堡肉上方，抬眼听对面的人说话。近处餐盘、水杯与折好的餐巾各有位置，卡座背后的矮隔板接向过道与更远的靠窗餐桌，窗外街灯映在玻璃上。吊灯从左上照亮她的侧脸、餐具和酱汁，盘沿、水杯在桌面留下分开的柔影，靠背下部保持较暗——「偶尔来这种充满平民烟火气的地方倒也别有风味。今天就破例听你聊聊那些无聊的话题吧。」",
     "location": "家庭餐厅靠窗卡座，低隔板后为过道与相邻餐桌",
-    "action": "双手刀叉停在切开的汉堡肉上方，抬眼望向画面外坐在对面的人。",
+    "action": "坐于靠窗卡座，双手握持刀叉停在切开的汉堡肉上方，目光垂落在冒着热气的铁盘上",
     "timeOfDay": "夜晚",
     "lighting": "warm pendant from the upper left on face, utensils and sauce; subdued evening window reflections",
-    "camera": "medium shot, eye level, meal, hands and restaurant aisle visible",
+    "camera": "slightly angled tabletop wide shot looking across the booth toward the rain-free night window",
     "mood": "沉静自适",
     "sceneTags": [
       "family_restaurant",
@@ -31,20 +31,40 @@
       "warm_pendant_light",
       "medium_shot"
     ],
-    "promptProse": "Yukino pauses with a knife and fork above the partly cut hamburger steak, listening to the unseen diner opposite. The upper-left pendant lamp warms her cheek and the sauce while evening streetlights reflect faintly in the window; beyond the booth's low partition, an aisle leads between the neighboring tables.",
+    "promptProse": "She sits upright in a cushioned window booth inside a brightly lit suburban family restaurant after dark. Both hands pause gently with a stainless fork and knife poised above a freshly sliced hamburger steak resting on a sizzling dark skillet plate. Thin ribbons of savory steam drift upward past a water tumbler, paper napkin holder, and small condiment caddy arranged along the laminated table. Low padded partitions frame the quiet aisle and softly blurred neighboring booths behind her shoulder, while dark glass panes reflect overhead ceiling lamps. Her composed gaze lingers downward on the warm meal in quiet, thoughtful evening stillness.",
     "promptTokens": [
-      "knife",
-      "fork",
+      "family restaurant",
+      "window booth",
+      "night interior",
+      "seated upright",
       "hamburger steak",
-      "restaurant booth",
-      "evening",
-      "medium shot",
-      "listening",
-      "pendant light",
-      "window reflections"
+      "sizzling iron platter",
+      "rising steam",
+      "fork and knife",
+      "glass of water",
+      "napkin holder",
+      "condiment caddy",
+      "laminated tabletop",
+      "low booth divider",
+      "blurred aisle",
+      "neighboring tables",
+      "night window reflection",
+      "overhead diner lighting",
+      "downward gaze",
+      "composed expression",
+      "clean modern interior",
+      "warm food tones",
+      "cool glass reflections",
+      "tabletop wide shot",
+      "shallow depth of field",
+      "quiet evening",
+      "crisp shadows",
+      "urban suburbia",
+      "calm atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "moody_night_scene",
     "animaStyleHint": "moody_night_scene",
     "outfitId": "sfw_evening_dining_cardigan",
@@ -53,6 +73,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She pauses above the partly cut steak to listen to the unseen diner opposite."
+    "animaCaption": "Seated inside a quiet booth by the window of a modern family restaurant at night, she pauses over her dinner plate. A fork and knife rest suspended in her hands above a steaming hamburger steak on a dark iron platter. Across the clean tabletop sit a chilled glass of water, small sauce pitcher, and tidy napkin stand. Low booth dividers separate her table from the dimly blurred aisle and adjacent seats reflected in the night glass. Her eyes rest calmly downward on the meal under crisp overhead diner lighting.",
+    "mossCharacterBox": [
+      0.13,
+      0.28,
+      0.8,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "hamburger steak skillet",
+        "bbox": [
+          0.66,
+          0.34,
+          0.9,
+          0.66
+        ]
+      },
+      {
+        "caption": "water glass",
+        "bbox": [
+          0.58,
+          0.72,
+          0.78,
+          0.82
+        ]
+      },
+      {
+        "caption": "night window",
+        "bbox": [
+          0.1,
+          0.04,
+          0.66,
+          0.28
+        ]
+      }
+    ]
   }
 }

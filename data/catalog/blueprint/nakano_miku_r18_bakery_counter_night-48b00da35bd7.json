@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_r18_bakery_counter_night",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1852,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "nakano_miku_r18_bakery_counter_night",
     "characterId": "nakano_miku",
-    "title": "中野三玖 · 打烊烘焙坊案板上的深夜贪欢",
+    "title": "中野三玖 · 打烊烘焙坊的深夜微光",
     "category": "私密情欲",
     "outfitId": "matcha_bakery_apron",
     "adult": true,
@@ -16,29 +16,40 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "闭店打烊后面包工坊昏暗的操作间里，三玖工作衬衫的前襟全被解开，抹茶绿围裙松松垮垮地堆在平坦小腹下。饱满柔软的乳房上粉嫩的乳尖挺立轻颤，少女仰躺在洒有少量面粉的面案板上，双腿微蜷大开，泛着水光的手指在泥泞腿心深处自抚，眼眸含春娇吟连连——「打烊了……今晚这里只有我们……想要你……更多的夸奖我……」",
-    "action": "仰躺在面包案板上，衬衫敞开露出胸部，双腿大开自抚娇喘",
+    "action": "半倚在洒着薄粉的温润木质烘焙台边缘，指尖轻抚温热陶杯，偏头望着窗外寂静夜色浅浅呼吸",
     "location": "打烊后的面包工坊操作间",
     "timeOfDay": "深夜",
     "mood": "浓烈诱惑",
     "lighting": "操作间侧方微弱暖黄壁灯与操作台反光",
-    "camera": "cowboy shot, from above, intimate framing",
+    "camera": "intimate side-angle framing, soft warm practical lighting，宽画幅",
     "promptTokens": [
-      "adult",
-      "open shirt",
-      "bare breasts",
-      "pink nipples",
-      "apron around waist",
-      "lying on counter",
-      "spread legs",
-      "female masturbation",
-      "flour on skin",
-      "blush",
-      "night",
-      "cowboy shot",
-      "on back",
-      "wall lamp",
-      "warm lighting",
-      "from above"
+      "photo background",
+      "closed bakery kitchen",
+      "wooden pastry workbench",
+      "dusted flour",
+      "ceramic mug",
+      "reclining lean",
+      "sideways gaze",
+      "soft expression",
+      "midnight stillness",
+      "under shelf lamp",
+      "amber lighting",
+      "stainless cooling rack",
+      "baking tins",
+      "proofing basket",
+      "dark window glass",
+      "rain droplets",
+      "streetlamp glow",
+      "tiled backsplash",
+      "deep shadows",
+      "warm intimacy",
+      "quiet atmosphere",
+      "side angle framing",
+      "shallow depth",
+      "tactile wood grain",
+      "late night warmth",
+      "soft bokeh",
+      "domestic bakery"
     ],
     "sceneTags": [
       "bakery",
@@ -52,12 +63,47 @@
       "heavy_blush",
       "flushed"
     ],
-    "promptProse": "Lying back across the smooth wooden bakery table beneath moody ambient lamplight, her work shirt pushed open to bare supple rosy breasts while she strokes her wet thighs in tender breathless abandon.",
+    "promptProse": "In the quiet stillness of a closed bakery kitchen after midnight, she reclines lightly on one elbow along the edge of a broad wooden pastry workbench dusted with fine white flour. One hand curves around a warm ceramic mug resting near a linen-lined proofing basket, while her other hand lingers softly against the grain of the timber counter. Her gaze drifts sideways toward rain-speckled glass panes where pale streetlamp glow filters inside, her lips parted in a quiet, relaxed sigh. Soft amber light from an under-shelf lamp warms brushed stainless racks, cooling trays, and stacked baguette tins. Deep shadows gather in the far corners, wrapping the intimate nocturnal workspace in hush and gentle warmth.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She lies back across the wooden worktable with her legs parted and her apron gathered at her waist."
+    "animaCaption": "She leans back softly against a flour-dusted wooden pastry workbench inside a quiet closed bakery late at night. One hand rests around a warm ceramic mug while her gaze drifts sideways toward faint streetlamp glow on the dark window glass. A single under-shelf lamp casts intimate amber light across stainless cooling racks, stacked baking tins, and scattered wisps of flour. Rich shadows settle along the tiled wall and recessed ovens behind her, keeping the focus calm and atmospheric. The side-angle framing balances intimate closeness with authentic late-night bakery textures.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "flour-dusted wooden pastry workbench",
+        "bbox": [
+          0.58,
+          0.04,
+          0.98,
+          0.94
+        ]
+      },
+      {
+        "caption": "warm ceramic mug resting beside proofing basket",
+        "bbox": [
+          0.46,
+          0.62,
+          0.66,
+          0.78
+        ]
+      },
+      {
+        "caption": "stainless steel rack holding stacked baking tins",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.28
+        ]
+      }
+    ]
   }
 }

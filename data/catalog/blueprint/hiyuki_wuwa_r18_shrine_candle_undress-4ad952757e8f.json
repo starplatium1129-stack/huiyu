@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_r18_shrine_candle_undress",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19159,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "hiyuki_wuwa_r18_shrine_candle_undress",
     "characterId": "hiyuki_wuwa",
-    "title": "绯雪 · 烛火内殿半褪巫女襟的微颤吐息",
+    "title": "绯雪 · 烛火内殿的静谧微颤",
     "category": "成人",
-    "action": "在摇曳烛火的私密神社内殿榻上解开黑色腰带，雪白巫女上衣顺双肩滑落肘弯，羞红仰眸望向你",
+    "action": "跪坐于内殿温暖榻席之上，指尖轻抚矮几旁摇曳的烛盏边缘，侧眸望向跳动火光",
     "location": "朱柱微映、摇曳暖烛光影交织的寂静古社私密内殿",
     "timeOfDay": "深夜",
     "lighting": "成排暖金烛光温柔映亮半褪红白巫女装、白皙胸口弧度与冰蓝宝石吊坠的柔润光泽",
-    "camera": "medium shot, kneeling tatami perspective, rich warm candlelight chiaroscuro",
+    "camera": "vertical-friendly low-angle wide interior shot framing vermilion pillars, tatami mats, and glowing taper candles",
     "mood": "神圣巫女礼服半解时的禁忌反差与温柔交付的动人悸动",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_sensual_cg",
     "description": "深夜的苇原古社内殿静谧无声，数十盏暖金烛火在木质榻榻米上铺出如梦似幻的微光。绯雪跪坐于深红垫褥之上，纤指缓缓抽松腰间黑带，那件素日威严洁净的雪白巫女上衣随之顺着圆润肩头滑落至臂弯，唯余颈间冰蓝水滴吊坠贴着泛红起伏的雪白胸口轻晃，下方绯红百褶袴裙仍半掩腰际。清冷巫女微微屏息、眸光水润羞红地望向你——「此处再无旁人……连同这份宿命与体温，全都交给你了。」",
     "outfitId": "disheveled_miko_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,19 +36,34 @@
       "r18"
     ],
     "promptTokens": [
-      "quiet private wooden japanese shrine sanctuary at midnight",
-      "warm glowing tall wax candles",
-      "vermilion lacquered pillars in soft bokeh",
-      "kneeling on tatami mat",
-      "untying loose black obi sash",
-      "white miko kimono slipped off both shoulders to elbows",
-      "flushed cheeks",
-      "parted lips",
-      "shy devoted crimson eyes",
-      "looking up at viewer",
-      "warm golden candlelight glow on fair skin",
-      "medium shot",
-      "intimate shallow depth of field"
+      "ancient shrine interior",
+      "vermilion pillars",
+      "tatami mats",
+      "kneeling pose",
+      "tall taper candles",
+      "flickering candlelight",
+      "brass candle stands",
+      "incense smoke",
+      "lacquered tray",
+      "carved wooden screens",
+      "shoji paper panels",
+      "dark timber ceiling",
+      "vertical architecture",
+      "low-angle framing",
+      "side profile gaze",
+      "serene stillness",
+      "intimate atmosphere",
+      "warm amber glow",
+      "deep crimson shadows",
+      "sacred solitude",
+      "midnight silence",
+      "soft rim lighting",
+      "quiet reverence",
+      "layered depth",
+      "warm smoke wisps",
+      "traditional sanctuary",
+      "refined shadows",
+      "atmospheric haze"
     ],
     "negativeTokens": [
       "katana",
@@ -56,8 +71,8 @@
       "daylight",
       "crowd"
     ],
-    "promptProse": "Composed as an evocative candlelit medium shot inside a secluded midnight shrine sanctuary, Hiyuki kneels gracefully on the tatami mat loosening her black obi sash so her white miko kimono slips softly down to her elbows, gazing up at the viewer with deeply flushed cheeks and shyly devoted crimson eyes.",
-    "animaCaption": "In a warm candlelit shrine sanctuary medium shot kneeling on tatami, she loosens her black obi as her white miko kimono slips off her shoulders down to her elbows, exposing her bare breasts above her red pleated hakama with a shy flushed gaze.",
+    "promptProse": "She kneels peacefully on woven tatami mats deep inside a secluded wooden shrine sanctuary after midnight. Tall vermilion pillars rise gracefully into darkened timber eaves above her, faintly catching the trembling amber glow of tall brass candle stands. One hand rests softly near the edge of a low lacquered tray while her fingertips linger beside a drifting curl of incense smoke. Her head turns slightly sideways toward the flickering taper flames, keeping her eyes serene and averted in quiet reverence. Heavy shadows gather between carved wooden screens, holding the hushed chamber in timeless, intimate warmth.",
+    "animaCaption": "Kneeling gracefully on tatami mats inside a quiet ancient shrine chamber at night, she stays framed between towering vermilion pillars. Flickering tall candles set on wooden stands wash the dark beams and sliding paper screens in trembling golden light. Her fingertips rest gently beside a low lacquered tray where pale incense smoke curls softly upward. Turning her head in delicate profile, she watches the dancing candlelight with calm, wistful stillness. The tall vertical composition accentuates sacred architecture, deep shadows, and serene midnight atmosphere.",
     "nsfwTokens": [
       "disheveled miko",
       "kimono slipped off shoulders",
@@ -69,6 +84,41 @@
       "nsfw"
     ],
     "nsfwProse": "With her black obi loosened and her wide-sleeved white miko kimono slipped completely off both shoulders down to her elbows, her bare breasts and slender blue gem pendant are fully exposed above her crimson pleated hakama in warm golden candlelight.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.34,
+      0.24,
+      0.9,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "vermilion pillar",
+        "bbox": [
+          0.06,
+          0.04,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "candle stand",
+        "bbox": [
+          0.42,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "incense tray",
+        "bbox": [
+          0.76,
+          0.36,
+          0.94,
+          0.64
+        ]
+      }
+    ]
   }
 }

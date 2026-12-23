@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_tundra_stalking_white",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 698,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "typhon_arknights_tundra_stalking_white",
     "characterId": "typhon_arknights",
-    "title": "提丰 · 咖啡店给你留了靠窗位",
+    "title": "提丰 · 街角咖啡馆的靠窗双人位",
     "description": "街角咖啡店里，提丰穿松绿绞花针织与黑色连裤袜的完整便装，坐在窗边双人桌的一侧。她把对面椅子轻轻拉开，抬头看向刚到的你；桌上两杯热饮还冒着气，围巾收在椅背上。",
     "category": "相伴日常",
-    "location": "街角咖啡店窗边双人桌",
-    "action": "坐着拉开对面的空椅子，抬头迎接镜头",
+    "location": "午后阳光透入玻璃窗的街角复古咖啡店木质双人桌",
+    "action": "安静坐在靠窗木椅上，一手轻轻拉开对面空着的木椅靠背，微抬眼眸望向窗外洒满阳光的街景",
     "mood": "有点腼腆的期待",
     "lighting": "咖啡店柔和窗光",
     "timeOfDay": "下午",
-    "camera": "cowboy shot, slightly high-angle three-quarter cafe-table view as she pulls out the opposite chair",
+    "camera": "cozy candid three-quarter table perspective balancing the bright sunlit windowpane and warm cafe wood interior",
     "outfitId": "rhodes_casual_knit",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cafe",
       "window",
@@ -36,24 +36,73 @@
       "looking_up"
     ],
     "promptTokens": [
-      "cafe",
-      "chair",
-      "drinks",
-      "cowboy shot",
-      "sitting",
-      "pulling chair",
-      "looking up",
-      "smile",
-      "steam",
-      "window light",
-      "slightly high angle",
-      "three-quarter view"
+      "cozy corner cafe",
+      "sunlit window table",
+      "seated on wooden chair",
+      "pulling empty chair",
+      "steaming ceramic latte",
+      "small flower vase",
+      "calm gentle smile",
+      "off-camera window gaze",
+      "tall framed glasspane",
+      "afternoon sunlight glow",
+      "warm brick interior",
+      "bentwood cafe chairs",
+      "round wooden tabletop",
+      "soft street bokeh",
+      "golden rim highlights",
+      "quiet welcoming mood",
+      "three-quarter perspective",
+      "floating dust motes",
+      "cozy coffee nook",
+      "natural window light",
+      "tranquil afternoon pause",
+      "warm timber textures",
+      "soft shadow contrast",
+      "relaxed open gesture",
+      "peaceful daytime calm",
+      "muted outdoor trees"
     ],
-    "promptProse": "Framed from a welcoming slightly high three-quarter perspective approaching the window-side cafe table, Typhon reaches across to pull out the empty seat and looks up warmly beside two steaming cups in soft afternoon daylight.",
+    "promptProse": "She sits comfortably at a small round wooden corner table right beside a tall sunlit window inside a quiet neighborhood cafe. With one arm resting casually across the table edge near a steaming ceramic latte cup, she reaches across to pull the opposite empty wooden chair slightly open in silent invitation. Her serene, approachable gaze turns gently off-camera toward the passing afternoon street shadows beyond the glass. Soft window glare illuminates delicate dust motes, small dried flower vases, and warm brick wall textures across the cozy nook. Muted street trees and soft afternoon bokeh flicker calmly outside, deepening the welcoming quiet of the table.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Viewed from an approaching slightly high three-quarter angle beside the sunlit window cafe table, Typhon draws the empty opposite chair outward for the viewer while looking up with a soft welcoming smile. Two hot drinks curl thin wisps of steam in clear window light."
+    "animaCaption": "Seated at a cozy window table inside a quiet afternoon coffee shop, she rests lightly beside a warm ceramic cup and tiny glass flower vase. One hand reaches gently across to draw the opposite empty wooden chair outward in an understated welcoming gesture. Her calm, gentle smile directs softly toward the bright street view off-frame rather than directly forward. Clear afternoon sunlight pours through tall framed glass panes, catching golden rim highlights along curved bentwood chairs. Warm timber textures and soft outdoor foliage bokeh frame the peaceful resting corner.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "small round wooden cafe table with steaming ceramic latte cup",
+        "bbox": [
+          0.56,
+          0.3,
+          0.96,
+          0.84
+        ]
+      },
+      {
+        "caption": "opposite empty bentwood wooden chair drawn slightly outward",
+        "bbox": [
+          0.46,
+          0.58,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall sunlit cafe window framing soft afternoon street trees",
+        "bbox": [
+          0.02,
+          0.02,
+          0.68,
+          0.32
+        ]
+      }
+    ]
   }
 }

@@ -1,45 +1,95 @@
 {
   "kind": "blueprint",
   "id": "shiroha_seawall_watermelon_summer_clouds",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2334,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "shiroha_seawall_watermelon_summer_clouds",
     "characterId": "naruse_shiroha",
     "outfitId": "torishiro_school_uniform",
-    "title": "鸣濑白羽 · 防波堤上的西瓜清甜",
+    "title": "鸣濑白羽 · 防波堤上的夏日西瓜",
     "category": "校园日常",
-    "description": "蔚蓝的海浪一下下拍打着消波块。白羽盘腿坐在防波堤边缘，小口啃着冰镇过的红壤西瓜。看见有人走近，她警惕地鼓起腮帮，却还是递出了一片切好的瓜。",
-    "recommendedSize": "832x1216",
-    "location": "concrete ocean breakwater embankment against sparkling turquoise sea and puffy cumulus clouds",
-    "action": "看见有人走近，她警惕地鼓起腮帮，却还是递出了一片切好的瓜",
+    "description": "正午晴空下的混凝土防波堤上，她坐着轻晃双腿，鼓起腮帮把一块切好的冰凉西瓜递向一旁，周围是翻涌白浪与积雨云。",
+    "recommendedSize": "1536x960",
+    "location": "面向碧蓝大海与积雨云的混凝土防波堤",
+    "action": "坐在晒暖的防波堤石沿上，一手轻撑身侧水泥，另一手托着红瓤西瓜片稍微递出，目光略带别扭望向海平线。",
     "timeOfDay": "noon",
-    "lighting": "dazzling seaside summer sun illuminating pure white hair and ocean foam",
-    "camera": "medium_shot",
-    "mood": "傲娇与幽微",
-    "promptProse": "Perched on a seaside seawall under summer clouds, white-haired Shiroha eats watermelon, casting a shy tsundere glance with crimson eyes. Clear, intense island sunlight beats down on the concrete seawall, reflecting brilliant white light off breaking waves under billowing cumulus clouds.",
+    "lighting": "明澈炽烈的正午夏阳洒满防波堤与白浪，阴影干净利落呈爽朗靛蓝",
+    "camera": "略低斜侧中近景，沿防波堤斜线引向辽阔海面与巨型白云",
+    "mood": "清爽、傲娇、纯粹明亮的夏日海岛记忆",
+    "promptProse": "She sits casually along the warm concrete ledge of an ocean breakwater with one palm braced beside her, extending a chilled slice of red watermelon sideways while gazing shyly out over the sparkling sea. A small plastic cooler box resting beside her hip, a paper sheet wrapping extra watermelon wedges, and a dark glass bottle of chilled ramune anchor the sunlit perch. Watermelon seeds, dried salt crusts, and weathered moss add coastal detail. On the left clear turquoise swells foam gently against stacked concrete tetrapods, on the right a narrow seaside road winds past distant tiled rooftops, and behind towering cumulus clouds fill an azure horizon. Brilliantly crisp noon sunlight contrasts starkly with clean cobalt shadows as warm ocean gusts ripple distant grasses, framed from a candid angled perspective.",
     "promptTokens": [
-      "seawall",
-      "ocean",
-      "blue sky",
-      "cumulus clouds",
-      "holding watermelon",
-      "eating",
-      "sitting",
-      "wind blown hair",
-      "slight blush",
-      "medium shot",
-      "sunlight",
-      "direct sunlight",
-      "water reflection"
+      "sitting on breakwater",
+      "holding watermelon slice",
+      "puffed shy cheeks",
+      "looking across sea",
+      "off-camera gaze",
+      "concrete ocean seawall",
+      "chilled red watermelon",
+      "small plastic cooler",
+      "glass ramune bottle",
+      "paper melon wrap",
+      "watermelon seeds",
+      "dried salt crust",
+      "weathered sea moss",
+      "concrete tetrapods",
+      "turquoise ocean swells",
+      "narrow seaside road",
+      "distant tiled roofs",
+      "towering cumulus clouds",
+      "endless azure horizon",
+      "bright summer noon",
+      "crisp cobalt shadows",
+      "warm sea breeze",
+      "fresh nostalgic mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "summer daylight",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shiroha Naruse eating fresh watermelon on a coastal breakwater under sunny skies. Clear, intense island sunlight beats down on the concrete seawall, reflecting brilliant white light off breaking waves under billowing cumulus clouds.",
+    "animaCaption": "She sits on a warm concrete ocean breakwater, bracing one hand while offering a bright slice of red watermelon sideways and glancing shyly toward the sea. A small cooler box, paper-wrapped melon wedges, and glass ramune bottle sit nearby. Tiny melon seeds, dried salt crusts, and mossy seams enrich the sunlit edge. Turquoise waves meet tetrapods on the left, a coastal road curves right, and towering summer cumulus clouds fill the bright horizon behind. Crisp noon sun contrasts with clean cobalt shadows from a candid angled view.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "small plastic cooler box and chilled glass bottle resting along the breakwater edge",
+        "bbox": [
+          0.54,
+          0.64,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "turquoise ocean swells foaming against concrete tetrapods on the left",
+        "bbox": [
+          0.34,
+          0.02,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "towering puffy white summer cumulus clouds rising above the azure sea horizon",
+        "bbox": [
+          0.04,
+          0.22,
+          0.32,
+          0.88
+        ]
+      }
+    ]
   }
 }

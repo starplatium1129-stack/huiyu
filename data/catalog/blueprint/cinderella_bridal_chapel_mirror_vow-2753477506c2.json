@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "cinderella_bridal_chapel_mirror_vow",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1903,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "cinderella_bridal_chapel_mirror_vow",
     "characterId": "cinderella_nikke",
-    "title": "灰姑娘 · 纯白花嫁圣堂镜前誓约",
+    "title": "灰姑娘 · 水晶镜廊的纯白誓约",
     "description": "静谧巍峨的纯白水晶大圣堂内，灰姑娘身披层叠纯白花嫁婚纱与透明长头纱。她驻足在巨型镜面圣坛前，白皙的手指抚上胸前的蓝宝石胸针，侧过如雕塑般完美的容颜，深红双瞳流露出交付一生的庄重与柔情。",
     "category": "相伴日常",
     "location": "水晶镜廊纯白穹顶誓约圣堂",
-    "action": "手抚胸针侧身伫立镜前，目光庄重深情",
+    "action": "端坐于雕花长凳上微微侧身面对高大水晶镜，双手轻拢于胸前，目光庄重安静地落向镜面微光",
     "mood": "圣洁庄严",
     "lighting": "彩绘天窗洒下的神圣银白色光柱",
     "timeOfDay": "正午",
-    "camera": "full body, eye level",
+    "camera": "symmetrical tall architectural framing highlighting the white dome, mirrors, and chandeliers",
     "outfitId": "pure_white_bridal_veil",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "chapel",
       "wedding_dress",
@@ -31,25 +31,74 @@
       "divine_light"
     ],
     "promptTokens": [
-      "grand cathedral",
-      "pure white bridal veil",
-      "white wedding gown",
-      "flowing lace veil",
-      "standing by mirror",
-      "hand on chest",
-      "sapphire brooch",
-      "solemn gentle gaze",
-      "stained glass window",
-      "shafts of light",
-      "full body",
-      "crystal reflections",
-      "majestic architecture"
+      "white marble chapel",
+      "crystal dome",
+      "arched gilded mirror",
+      "carved ivory bench",
+      "seated pose",
+      "folded hands",
+      "mirror reflection",
+      "solemn expression",
+      "off-camera gaze",
+      "crystal chandelier",
+      "white lilies",
+      "symmetrical colonnade",
+      "midday sunlight",
+      "prismatic light",
+      "vertical composition",
+      "tall architecture",
+      "silver highlights",
+      "warm ivory tones",
+      "serene atmosphere",
+      "ornate moldings",
+      "polished floor",
+      "elegant framing",
+      "soft bloom",
+      "glass reflections",
+      "clean detail",
+      "ethereal mood",
+      "depth of field"
     ],
-    "promptProse": "Standing before the towering mirrored altar of the white crystal cathedral, her layered bridal gown and veil cascade like fresh snow. Beams of sunlight pierce the vaulted ceiling, reflecting in her crimson gaze and silver hair.",
-    "animaCaption": "She stands before the cathedral mirror in a flowing white bridal gown, gazing back softly.",
+    "promptProse": "Within a luminous chapel of pure white marble and towering arched mirrors, midday sunlight cascades down from a crystalline glass dome. She sits poised on a carved ivory bench angled beside a tall gilded mirror, folding her hands softly near her chest with calm dignity. Her gaze settles quietly on her own soft reflection across the polished glass rather than outward, framed by gentle prismatic flare. Suspended crystal chandeliers, delicate white floral arrangements, and symmetrical colonnades multiply endlessly inside the mirrored gallery. Cool silver highlights mingle with warm ivory stone, evoking timeless grace and hushed reverence.",
+    "animaCaption": "A soaring white marble chapel sparkles with midday light filtering through a high glass dome. She sits gracefully on a pale carved bench turned sideways toward a towering gilded wall mirror. With hands lightly gathered near her chest, she studies her reflection in solemn, tender silence. Crystal chandeliers, alabaster arches, and vases of white lilies reflect deeply down the long gallery corridor. Prismatic highlights, vertical architectural lines, and soft luminous ambiance create an ethereal pure mood.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.46,
+      0.36,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched gilded mirror reflecting chapel light",
+        "bbox": [
+          0.24,
+          0.08,
+          0.82,
+          0.42
+        ]
+      },
+      {
+        "caption": "suspended sparkling crystal chandelier beneath white dome",
+        "bbox": [
+          0.02,
+          0.28,
+          0.32,
+          0.72
+        ]
+      },
+      {
+        "caption": "vase of blooming white lilies beside the bench",
+        "bbox": [
+          0.62,
+          0.7,
+          0.9,
+          0.92
+        ]
+      }
     ]
   }
 }

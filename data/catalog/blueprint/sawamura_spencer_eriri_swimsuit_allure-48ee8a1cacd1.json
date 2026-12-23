@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3408,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_swimsuit_allure",
     "characterId": "sawamura_spencer_eriri",
-    "title": "泽村·斯宾塞·英梨梨 · 遮阳伞下抱速写本咬铅笔的傲娇炸毛",
+    "title": "泽村·斯宾塞·英梨梨 · 遮阳伞下抱速写本咬铅笔的傲娇",
     "category": "夏日海滩",
-    "action": "盘腿坐在沙滩折叠椅上，怀里紧紧抱着一本厚厚的画画速写本，嘴里叼着铅笔头，双马尾在气恼中甩向两侧",
-    "location": "同人社团夏日合宿的海滨木屋私人沙滩遮阳伞下",
+    "action": "盘腿坐在折叠沙滩椅上紧抱厚速写本，轻咬木质铅笔头并气鼓鼓地侧望向湛蓝海面",
+    "location": "海滨木屋私人沙滩遮阳伞下",
     "timeOfDay": "盛夏午后",
     "lighting": "条纹遮阳伞下的几何阴影与伞外炽烈白光形成鲜明反差，金发双马尾在光影交界处闪烁着耀眼金芒",
-    "camera": "slightly low angle, dutch angle, medium shot",
+    "camera": "sunny low-angle three-quarter framing beneath the striped beach parasol, crisp ocean turquoise gleaming beyond soft sand",
     "mood": "恼羞成怒、傲娇气结与暗自想被夸奖的真实少女心",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "速写本上画满了某人各种角度的速写草图。英梨梨英伦绿格纹比基尼将娇小匀称的身材勾勒得分外惹人怜爱，叼着铅笔被你突然从背后探头看画的动作吓得直接跳了起来，双马尾像炸毛的小猫一样猛地甩动，小虎牙磨得咯咯作响——「伦、伦也！你这个跟踪狂大色狼！什么时候走到我后面的？！才没有在画你的夏日参考图呢！这、这只是新刊同人志的背景研究！赶紧给我闭上眼睛后退三步啦！」",
     "outfitId": "tartan_sailor_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -38,29 +38,73 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long twintails",
-      "green hair ribbons",
-      "single fang",
-      "green tartan bikini",
-      "sitting on beach chair with sketchbook",
-      "pencil in mouth",
-      "flustered angry blush",
-      "tsundere yell",
-      "striped sun umbrella",
-      "summer afternoon",
-      "sunlight",
-      "dappled sunlight",
-      "slightly low angle",
-      "dutch angle",
-      "medium shot",
-      "depth of field"
+      "private sandy beach",
+      "striped beach parasol",
+      "folding beach chair",
+      "seated cross legged",
+      "thick spiral sketchbook",
+      "wooden pencil",
+      "flustered pout",
+      "off-camera gaze",
+      "turquoise ocean surf",
+      "midsummer sunlight",
+      "cool canopy shadow",
+      "colored pencil tin",
+      "scattered sketch pages",
+      "woven beach mat",
+      "chilled bottle",
+      "cedar boardwalk steps",
+      "coastal breeze",
+      "low angle framing",
+      "breezy contrast",
+      "playful energy",
+      "bright summer palette",
+      "sharp sunlight",
+      "clean reflections",
+      "anime illustration",
+      "crisp linework",
+      "lively mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed in a playful slightly low, gently tilted medium shot beneath a striped summer parasol, Sawamura Spencer Eriri flusters furiously on her beach chair in a green tartan sailor bikini. Hugging her secret sketchbook to her chest with a pencil in her mouth and blonde twintails whipping in the breeze, she glows under dappled afternoon sunlight.",
-    "animaCaption": "Shot from a dynamic slightly low dutch-angle medium shot under a striped beach parasol, Eriri clutches her sketchbook on a lounge chair in her green tartan sailor bikini with a pencil between her lips and flying blonde twintails in fiery tsundere indignation. Warm afternoon sun filters past the umbrella edge.",
+    "promptProse": "Bright midsummer sunlight sparkles across a calm turquoise cove bordered by pale soft sand and weathered cedar boardwalk steps. Seated cross-legged on a low wooden folding beach chair tucked cleanly inside the cool oval shadow of a wide striped parasol, she clutches a thick spiral-bound sketchbook close against her ribs. One wooden pencil rests lightly between her teeth as she puffs her cheeks slightly and glances sideways across the bright surf in mock irritation. An open tin of colored pencils, a half-full chilled beverage bottle, and stray sketch sheets weigh down the edge of a woven beach mat beside her chair. Warm reflected sunlight dances beneath the canvas canopy, balancing playful energy with breezy coastal clarity.",
+    "animaCaption": "She sits cross-legged on a low folding chair shaded beneath a wide striped beach parasol during bright afternoon sun. Hugging a thick hardcover sketchbook snugly against her chest, she chews thoughtfully on the end of a wooden pencil. Her eyes dart sideways across sparkling ocean waves with a crisp, comically flustered pout. A colorful pencil tin, scattered draft pages, and a chilled bottle rest cleanly along the woven mat right beside her. Turquoise surf and bright sandy dunes glow softly beyond the crisp umbrella shadow, evoking lively summer camp energy.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "striped beach parasol",
+        "bbox": [
+          0.02,
+          0.08,
+          0.28,
+          0.92
+        ]
+      },
+      {
+        "caption": "thick sketchbook",
+        "bbox": [
+          0.46,
+          0.4,
+          0.72,
+          0.64
+        ]
+      },
+      {
+        "caption": "colored pencil tin",
+        "bbox": [
+          0.68,
+          0.7,
+          0.84,
+          0.88
+        ]
+      }
+    ]
   }
 }

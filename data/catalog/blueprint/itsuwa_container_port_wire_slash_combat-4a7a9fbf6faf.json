@@ -1,44 +1,55 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_container_port_wire_slash_combat",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2607,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "itsuwa_container_port_wire_slash_combat",
     "title": "五和 · 集装箱港口的钢丝暗器疾舞",
     "category": "现代日常",
     "outfitId": "amakusa_combat_casual_attire",
     "description": "学园都市深夜码头高耸的集装箱阵列间，月色清寒。五和双手舞动海军用枪与天草式术式钢丝，数十道寒芒在夜空编织成致命罗网，身手矫健凌厉，目光专注果断。",
-    "location": "industrial shipping container port under clear moonlight with sea cranes in background",
-    "action": "双手舞动海军用枪与天草式术式钢丝，数十道寒芒在夜空编织成致命罗网，身手矫健凌厉",
+    "location": "明月高悬、塔吊林立的工业集装箱港口开阔货场",
+    "action": "压低身形在潮湿水泥地面疾速回旋，双手舞动海军用枪与无数银亮术式钢丝，寒芒在夜空交织出凌厉罗网。",
     "timeOfDay": "夜晚",
     "lighting": "高空月光寒辉与钢丝折射白芒",
-    "camera": "dramatic low dutch-angle wide action shot between towering moonlit shipping containers, foreshortening",
+    "camera": "Dynamic wide low-angle action shot freezing glistening wire arcs slashing dramatically across towering stacked shipping containers under crisp moonlight.",
     "mood": "飒爽战意",
-    "promptProse": "Shot from a dramatic low dutch-angle wide perspective between towering moonlit shipping containers, Itsuwa leaps through glinting razor-wire threads wielding her naval lance in a fierce foreshortened combat silhouette.",
+    "promptProse": "Twisting agilely mid-stride across damp concrete dockyards surrounded by towering colorful steel shipping containers under crisp full moonlight, she swings a gleaming polearm fluidly through a wide kinetic sweep. Dozens of razor-thin silver combat wires burst outward from her free hand, weaving intersecting luminous arcs across the cool midnight sky like deadly spider silk. Sparks scatter briefly where taut steel lines graze nearby rusty container edges while her determined focused eyes track sharply across the shadowed corridor ahead. Enormous silhouetted harbor cranes rise starkly against pale drifting clouds and glittering dark ocean water beyond the breakwater. Razor-sharp motion trails radiate relentless martial precision.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "cargo port",
-      "towering shipping containers",
-      "full moon",
-      "night sky",
-      "wielding naval lance",
-      "glinting steel magic wires",
-      "leaping dynamic combat pose",
-      "moonlight",
-      "from below",
-      "low angle",
-      "dutch angle",
-      "foreshortening",
-      "wide action shot",
-      "depth of field"
+      "industrial container port",
+      "moonlit night",
+      "mid-stride spin",
+      "dynamic combat",
+      "steel polearm",
+      "silver combat wires",
+      "crisscrossing wire web",
+      "flying sparks",
+      "brown hair",
+      "focused gaze",
+      "off-camera gaze",
+      "stacked shipping containers",
+      "wet concrete dock",
+      "harbor gantry cranes",
+      "full moonlight",
+      "cool silver clouds",
+      "dark ocean water",
+      "motion arcs",
+      "low-angle wide shot",
+      "kinetic energy",
+      "razor-sharp focus",
+      "midnight shadows",
+      "martial precision",
+      "dramatic rim light",
+      "steel reflections",
+      "photo background",
+      "anime illustration"
     ],
-    "animaCaption": "Shot from a dramatic low dutch-angle wide perspective between towering shipping containers, moonlight glints off her woven steel threads as she lands with lance braced.",
+    "animaCaption": "Moving explosively mid-stride across a moonlit industrial container port, she swings a gleaming steel polearm dynamically through a crisp defensive arc. Dozens of fine silver wires erupt cleanly into luminous crisscrossing webs glowing starkly across dark nocturnal air. Sparks glint briefly near towering stacked shipping containers while her alert fierce gaze tracks sharply down the shadowed lane. Massive harbor gantry cranes silhouette dramatically against cool silver clouds and dark sea water beyond. Dynamic wide low-angle framing vibrates with lethal kinetic grace.",
     "characterId": "itsuwa",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -56,6 +67,41 @@
       "low_angle",
       "dutch_angle",
       "wide_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver wire web",
+        "bbox": [
+          0.08,
+          0.06,
+          0.64,
+          0.94
+        ]
+      },
+      {
+        "caption": "shipping containers",
+        "bbox": [
+          0.24,
+          0.04,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "harbor gantry crane",
+        "bbox": [
+          0.04,
+          0.64,
+          0.44,
+          0.96
+        ]
+      }
     ]
   }
 }

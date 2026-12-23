@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_rain_window",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 599,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "趴在窗台上看雨滴滑落",
-    "camera": "medium close-up",
+    "action": "伏靠在铺着软垫的宽阔窗台上，下巴轻枕交叠的手腕，微微偏头静静凝望玻璃外不断汇合滑落的晶莹雨滴。",
+    "camera": "Quiet side-profile waist-up framing inside the softly shadowed room, cool silver raindrops glistening cleanly against distant overcast skyline bokeh.",
     "category": "泰拉日常",
     "characterId": "goldenglow_arknights",
     "coverageTags": [
@@ -16,27 +16,41 @@
     "description": "雨声淅沥的午后，苏茜双手托腮趴在理发店的玻璃窗台前，出神地看着雨滴顺着明亮的玻璃滑落。她头顶的小猫耳随着雨声轻轻转动——「下雨天的时候店里总是很安静呢……博士，要不要我帮你做一次免费的头部精油按摩放松一下？」",
     "id": "goldenglow_arknights_rain_window",
     "lighting": "soft grey light",
-    "location": "罗德岛生活区窗边",
+    "location": "阴雨连绵、玻璃滑落雨痕的罗德岛生活区窗台",
     "mood": "安静悠远",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "She rests her chin in both hands on the broad salon windowsill, following a raindrop down the glass; soft grey daylight falls across her face as her tail sways.",
+    "promptProse": "Resting peacefully with both forearms folded smoothly across a padded wooden window seat inside a quiet residential lounge, she nests her chin lightly against her wrists. Her soft pink-tinted feline ears droop gently in restful daydream as large warm amber eyes track clear wandering raindrops sliding slowly down the cold exterior glass. Tiny glowing spark wisps float barely above a nearby ceramic mug radiating thin curls of hot chamomile tea steam. Outside the wide picture window, cool steel-gray clouds loom softly above blurred rain-washed deck railings and glistening distant lamps. Cozy muted shadows wrap the quiet interior in gentle rainy-day comfort.",
     "promptTokens": [
-      "leaning on windowsill",
-      "chin in hands",
-      "hair salon",
-      "window",
-      "rain",
-      "raindrops on glass",
-      "daydreaming",
-      "cat ears",
-      "swaying tail",
-      "soft grey light",
-      "overcast light",
-      "three-quarter view",
-      "eye level"
+      "rainy window sill",
+      "overcast day",
+      "padded window seat",
+      "resting on forearms",
+      "chin on wrists",
+      "feline ears",
+      "soft pink hair",
+      "watching raindrops",
+      "off-camera gaze",
+      "daydreaming expression",
+      "glass raindrops",
+      "sliding water trails",
+      "ceramic tea mug",
+      "rising steam",
+      "cool gray daylight",
+      "blurred distant lights",
+      "rain-washed window",
+      "quiet residential room",
+      "cozy shadows",
+      "gentle calm",
+      "side-profile waist-up",
+      "shallow depth of field",
+      "warm cool balance",
+      "tranquil mood",
+      "soft bokeh",
+      "rainy day comfort",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "window",
       "rain",
@@ -47,6 +61,41 @@
     ],
     "timeOfDay": "雨天",
     "title": "澄闪 · 雨窗",
-    "animaCaption": "Resting her chin in both hands along the quiet hair-salon windowsill, she watches raindrops trace down the glass with gently tilted cat ears. Soft overcast grey light settles across her dreamy profile as her tail sways."
+    "animaCaption": "Resting softly with folded forearms across a padded window sill on a quiet rainy day, she cushions her chin gently along her wrists. Her drooping feline ears frame peaceful daydreaming eyes watching clear raindrops trace slow curving paths down cold window glass. Delicate curls of herbal steam rise beside a warm ceramic mug perched nearby on the ledge. Soft overcast gray skies and blurred rain-dampened distant deck lights cool the glass outside. Side-profile waist-up framing evokes tranquil rainy-afternoon stillness.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "rain-streaked window",
+        "bbox": [
+          0.04,
+          0.04,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "ceramic tea mug",
+        "bbox": [
+          0.56,
+          0.72,
+          0.82,
+          0.88
+        ]
+      },
+      {
+        "caption": "padded window sill",
+        "bbox": [
+          0.68,
+          0.04,
+          0.94,
+          0.96
+        ]
+      }
+    ]
   }
 }

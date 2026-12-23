@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "viviana_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3290,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "viviana_arknights_lingerie_whisper",
     "characterId": "viviana_arknights",
-    "title": "薇薇安娜 · 烛光诗篇里的烛骑士",
+    "title": "薇薇安娜 · 壁炉烛光诗篇时刻",
     "category": "私密内衣",
-    "action": "赤足坐在复古壁炉前的白羊毛地毯上，双手在胸前展开一本卡西米尔抒情诗集，金黄晶莹的鹿角在烛火中散发温润光辉，金发垂落，眼眸纯净而饱含骑士的温存。",
-    "location": "大骑士领高雅私人沙龙，壁炉与数支高脚金烛台静静燃烧，窗外是骑士之城的霓虹",
+    "action": "屈膝端坐在壁炉前的厚实羊毛地毯上，双手在身前轻展摊开的硬壳抒情诗集，目光安静落在泛黄纸页上。",
+    "location": "燃着壁炉与金烛台的私人沙龙。",
     "timeOfDay": "深夜独处读诗时刻",
-    "lighting": "壁炉金红炭火与高脚白烛的纯正暖光，在金黄发丝与白皙肌肤上泛起如蜂蜜般的柔光",
-    "camera": "medium shot, slightly high-angle three-quarter salon fireside view on the white sheepskin rug",
-    "mood": "高洁烛骑士的诗意风华与柔情似水，明亮温暖中带着骑士的浪漫信仰",
+    "lighting": "跳动的橙金壁炉火焰与高脚烛台暖光相互映照，落地窗外冷蓝夜色沉稳收底。",
+    "camera": "低角度斜侧抓拍，前景烛光与地毯绒毛微虚，书架与高窗在景深后方化开。",
+    "mood": "典雅、沉静、温润",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "大骑士领高雅私人沙龙，壁炉与数支高脚金烛台静静燃烧，窗外是骑士之城的霓虹。赤足坐在复古壁炉前的白羊毛地毯上，双手在胸前展开一本卡西米尔抒情诗集，金黄晶莹的鹿角在烛火中散发温润光辉，金发垂落，眼眸纯净而饱含骑士的温存。 她微微抬眸轻语——“即使在最喧嚣浮华的骑士之城……只要点亮这支烛火，我便依然是那个能为你吟诵诗句的微风。”",
+    "description": "深夜高雅私人沙龙静谧温暖，壁炉柴火与高脚金烛台静静跳动，窗外映着远处微亮的城光。",
     "outfitId": "golden_chiffon_fleur_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -43,25 +43,36 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "sitting",
-      "on floor",
-      "barefoot",
-      "white fur rug",
-      "holding book",
-      "reading",
-      "gentle smile",
-      "fireplace",
-      "candlesticks",
-      "candlelight",
-      "city lights",
-      "night",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view"
+      "sitting on wool rug",
+      "holding open book",
+      "off-camera gaze",
+      "reading poetry",
+      "private salon",
+      "crackling fireplace",
+      "cream wool rug",
+      "poetry volume",
+      "brass candelabra",
+      "carved stone hearth",
+      "porcelain saucer",
+      "bookmark ribbon",
+      "wax droplets",
+      "firewood stack",
+      "oak paneling",
+      "tall arched window",
+      "distant city lights",
+      "golden firelight",
+      "sapphire night light",
+      "warm and cool contrast",
+      "elegant mood",
+      "quiet contemplation",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from a graceful slightly high three-quarter perspective inside her hearth-warmed Kazimierz private salon, Viviana sits barefoot upon a soft white sheepskin rug in a pale-golden double-layer chiffon slip gown, holding open a poetry book amidst candlelight and distant night skyline glow.",
-    "animaCaption": "Seen from a warm slightly high three-quarter angle inside her Kazimierz salon before a crackling fireplace and tall brass candlesticks, Viviana sits barefoot on a white fur rug wearing a sheer pale-golden double-layer chiffon slip gown. Holding open a volume of poetry, she smiles serenely against distant night city lights.",
+    "promptProse": "She sits gracefully on a thick cream wool rug before a crackling stone fireplace, holding an open cloth-bound poetry volume gently between both hands while reading off-camera across warm cream pages. Tall gilded brass candelabras, a carved stone hearth ledge, and a porcelain tea saucer rest nearby. Fallen bookmark ribbons, faint wax droplets, and scattered dry firewood add quiet salon clutter. Warm glowing hearth embers illuminate dark oak paneling on the left, while tall arched windows on the right reveal cool distant city lights fading behind rain-misted glass. Rich golden firelight collides softly with cool sapphire midnight reflections as delicate embers crackle upward, shot from a candid low angled camera.",
+    "animaCaption": "She sits peacefully on a plush wool rug beside a warm stone fireplace, cradling an open poetry book while reading intently off-camera. Tall brass candelabras, a carved mantel, and a porcelain saucer stand nearby. Stray ribbons, melted wax, and stacked firewood enrich the quiet room. Glowing hearth flames brighten dark oak panels on the left, while tall arched windows on the right frame cool distant city lights. Warm amber firelight balances deep midnight blue as sparks flutter gently in the hearth, captured from a candid low angle.",
     "nsfwTokens": [
       "gold dress",
       "yellow nightgown",
@@ -71,6 +82,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a floor-length pale-golden double-layer chiffon slip gown embroidered with a delicate fleur-de-lis crest and suspended by slender gold cord straps.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling stone fireplace with glowing embers and stacked firewood",
+        "bbox": [
+          0.16,
+          0.04,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall gilded brass candelabra gleaming with steady warm flames",
+        "bbox": [
+          0.2,
+          0.72,
+          0.74,
+          0.9
+        ]
+      },
+      {
+        "caption": "open cloth-bound poetry volume resting above wool rug",
+        "bbox": [
+          0.58,
+          0.38,
+          0.84,
+          0.66
+        ]
+      }
+    ]
   }
 }

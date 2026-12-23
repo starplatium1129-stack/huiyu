@@ -1,49 +1,59 @@
 {
   "kind": "blueprint",
   "id": "viper_morning_bed_clingy_affection",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2171,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "viper_morning_bed_clingy_affection",
     "characterId": "viper_nikke",
     "outfitId": "cozy_bedroom_lace_camisole",
-    "title": "毒蛇 · 晨曦床榻的蕾丝吊带小憩",
+    "title": "毒蛇 · 晨曦床榻的慵懒小憩",
     "category": "私密温存",
     "description": "晨光透过百叶窗在洁白被单上拉出斑驳的光栅。毒蛇身穿粉色蕾丝吊带丝绸睡裙抱着大号羽绒枕，波浪长发蓬松铺展。她睡眼惺忪地微微仰起脸颊，泛着淡淡红晕，向镜头伸出一只纤白的手掌，软糯的唇角噙着清晨醒来时最毫无防备的黏人甜意。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit morning bedroom with ruffled white sheets",
-    "action": "身穿粉色蕾丝吊带丝绸睡裙抱着大号羽绒枕，波浪长发蓬松铺展，睡眼惺忪地微微仰起脸颊",
+    "recommendedSize": "1536x960",
+    "location": "洒满晨光与褶皱白床单的卧室床榻",
+    "action": "抱着大号羽绒枕窝在松软床单里，睡眼惺忪地微微仰起脸望向窗光",
     "timeOfDay": "morning",
     "lighting": "bright morning sunlight filtering softly through wooden window blinds",
-    "camera": "high angle, from above, intimate medium shot",
+    "camera": "soft low-angle wide shot skimming across the sunlit ruffled bedsheets, glowing morning haze softening the bedroom walls behind",
     "mood": "浪漫温存",
-    "promptProse": "Captured from an intimate high angle looking down onto a sun-washed white bed, Viper nestles against a soft pillow in her delicate pink lace silk camisole. Wavy pink locks spill over the bedding as she reaches a gentle hand up toward the viewer with sleepy, devoted emerald eyes.",
+    "promptProse": "Waking slowly in a sunlit morning bedroom filled with rumpled white sheets, she lies nestled snugly sideways while hugging a plump feather pillow close. Her soft cheek sinks into the cool cotton casing as drowsy, half-lidded eyes tilt languidly toward the bright morning window off to the side. Pale golden sunlight cascades through fluttering sheer curtains, catching soft creases across the fluffy duvet and warm headboard. A small glass carafe, a ceramic trinket dish, and a blooming morning stem rest neatly along the uncluttered nightstand beside her. The hazy golden-hour glow fills the quiet bedroom with dreamy softness, lingering warmth, and playful laziness.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "wavy pink hair",
-      "camisole",
-      "nightgown",
-      "lace trim",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "lying on bed",
-      "pillow",
-      "reaching out",
-      "morning light",
-      "blush",
-      "sweet smile",
-      "looking up",
-      "high angle",
-      "from above",
-      "medium shot"
+      "morning bedroom",
+      "sunlit bed",
+      "reclining sideways",
+      "hugging pillow",
+      "oversized pillow",
+      "rumpled sheets",
+      "white duvet",
+      "sheer curtains",
+      "golden morning light",
+      "floating dust",
+      "wooden nightstand",
+      "glass carafe",
+      "bud vase",
+      "trinket dish",
+      "sleepy gaze",
+      "half-lidded eyes",
+      "off-camera gaze",
+      "soft smile",
+      "languid posture",
+      "low-angle",
+      "wide shot",
+      "morning haze",
+      "soft focus",
+      "warm cream tones",
+      "dreamy mood",
+      "gentle shadows",
+      "cozy stillness",
+      "natural light",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a tender high angle over sunlit white sheets, Viper curls against a soft pillow in her pink lace camisole nightdress and reaches upward with flushed cheeks and a sleepy, devoted smile.",
+    "animaCaption": "She rests curled lazily among rumpled white bedsheets on a bright sunlit morning, wrapping both arms snugly around an oversized feather pillow. Half-awake and smiling softly, she tilts her face slightly toward the warm sunlit window off-camera with sleepy charm. Soft waves of translucent morning light illuminate floating dust motes, deep quilt folds, and the pale wooden nightstand beside the bed. A slender bud vase and small glass water tumbler catch crisp highlights in the quiet, dreamy room. The entire morning scene feels tender, languid, and bathed in soft radiance.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -58,6 +68,41 @@
       "high_angle",
       "from_above",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.22,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "feather pillow",
+        "bbox": [
+          0.44,
+          0.36,
+          0.76,
+          0.62
+        ]
+      },
+      {
+        "caption": "sunlit curtains",
+        "bbox": [
+          0.04,
+          0.68,
+          0.56,
+          0.98
+        ]
+      },
+      {
+        "caption": "wooden nightstand",
+        "bbox": [
+          0.42,
+          0.04,
+          0.78,
+          0.22
+        ]
+      }
     ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_garden_photo",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3085,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-06T14:56:43.021Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "angelina_arknights_garden_photo",
     "characterId": "angelina_arknights",
     "outfitId": "garden_linen",
-    "title": "安洁莉娜 · 花园合影",
+    "title": "安洁莉娜 · 上午花园的取景时光",
     "category": "泰拉日常",
-    "description": "她调整好相机，招呼朋友站到花丛旁。按下快门前，她还记得提醒大家看镜头。",
-    "location": "花园",
-    "action": "举起相机准备拍照",
+    "description": "上午清朗日光洒满鲜花盛开的花园，她安静跪坐在鹅卵石花径旁，双手举起小巧相机侧身对准迎风盛开的花丛。",
+    "location": "上午鲜花盛开的庭院花园石径边",
+    "action": "屈膝蹲坐在花园石径边沿，双手稳稳托住复古相机，微侧身将取景器对准一旁阳光下的绣球花丛。",
     "timeOfDay": "上午",
-    "lighting": "花园日光",
-    "camera": "中景，花丛与相机同框",
-    "mood": "活泼",
+    "lighting": "清爽上午阳光穿透树冠洒下斑驳光点，蓝紫绣球与嫩绿叶片泛着晶莹露珠光芒。",
+    "camera": "斜侧低位自然抓拍，前景虚化花枝带来充满呼吸感的户外视野。",
+    "mood": "明快、好奇、悠闲、春日庭院",
     "sceneTags": [
       "standing",
       "holding camera",
@@ -25,27 +25,78 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "In a lush botanical garden framed by blooming rose trellises, Angelina raises a retro instant camera to her eye with an excited, bright smile. Terraced flowerbeds, stone garden balustrades, and vivid morning sunshine surround her cheerful pose.",
-    "animaCaption": "Peering through the camera viewfinder with a bright wink, she prepares to click the shutter for a vibrant garden snapshot.",
+    "promptProse": "She crouches lightly along a curved cobblestone garden path, holding a compact vintage camera steady near her cheek while aiming off-camera toward sunlit clusters of blooming blue hydrangeas. Lush leafy ferns, rounded mossy boulders, and a small wicker picnic basket sit close by in the foreground grass. Cheerful outdoor details include sparkling morning dew on broad petals, a stray paper lens tissue resting on the basket lid, and tiny white butterflies hovering near the blossoms. To the left wooden trellises climb with white garden roses, to the right sunny terraced lawns slope gently downward, and a soft pergola draped in wisteria anchors the bright background. Crisp morning light sparkles across dew-kissed foliage as breeze ripples through the flowers, captured from a candid low side angle.",
+    "animaCaption": "She crouches lightly on a cobblestone garden path, holding a compact vintage camera while aiming off-camera at blooming blue hydrangeas. Lush leafy ferns, mossy boulders, and a wicker basket sit in the foreground grass. Morning dew, a lens tissue, and small white butterflies add playful outdoor detail. Rose-covered wooden trellises rise on the left, sunlit terraced lawns slope right, and a wisteria pergola anchors the rear. Bright morning sun glints off dewy leaves in a candid low angle.",
     "promptTokens": [
-      "standing in botanical garden",
-      "holding instant camera",
-      "aiming camera",
-      "blooming flowerbeds",
-      "rose bushes",
-      "stone balustrade",
-      "park pavilion",
-      "sunny daylight",
-      "cheerful expression",
-      "medium shot"
+      "crouching on garden path",
+      "holding vintage camera",
+      "off-camera gaze",
+      "aiming at flowers",
+      "blooming garden",
+      "cobblestone pathway",
+      "blue hydrangeas",
+      "leafy ferns",
+      "mossy boulders",
+      "wicker picnic basket",
+      "morning dew",
+      "white butterflies",
+      "wooden rose trellis",
+      "white garden roses",
+      "terraced green lawn",
+      "wisteria pergola",
+      "crisp morning sunlight",
+      "dappled leaf shadows",
+      "gentle breeze",
+      "sparkling foliage",
+      "cheerful curious mood",
+      "candid low angle",
+      "foreground flower bokeh",
+      "shallow depth of field",
+      "vibrant pastel colors",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "blooming blue hydrangea bushes catching morning sun on the left",
+        "bbox": [
+          0.22,
+          0.04,
+          0.82,
+          0.32
+        ]
+      },
+      {
+        "caption": "wicker picnic basket resting beside mossy boulders on foreground grass",
+        "bbox": [
+          0.64,
+          0.64,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "wooden pergola draped in wisteria across the bright background",
+        "bbox": [
+          0.08,
+          0.6,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

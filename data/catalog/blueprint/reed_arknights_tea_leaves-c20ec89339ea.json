@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_tea_leaves",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3090,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.114Z",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "reed_arknights_tea_leaves",
     "characterId": "reed_arknights",
@@ -12,11 +12,11 @@
     "title": "焰影苇草 · 茶叶的香气",
     "category": "泰拉日常",
     "description": "她先温好茶壶，再放入茶叶。热水倒进去时，淡淡的香气慢慢散开。",
-    "location": "茶室",
-    "action": "把茶叶放进茶壶",
+    "location": "午后暖阳洒落的木质茶室",
+    "action": "端坐在矮木茶桌前，指尖轻捏干茶叶缓缓放入温热的陶土茶壶中",
     "timeOfDay": "下午",
     "lighting": "柔和窗光",
-    "camera": "中景，茶具与手部清晰",
+    "camera": "three-quarter table-level framing looking across the steaming tea tray toward the sunlit paper screen",
     "mood": "放松",
     "sceneTags": [
       "sitting",
@@ -27,28 +27,78 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Seated at a low wooden table in a sunroom, Reed uses a carved bamboo scoop to measure dried herbal tea leaves into an ivory porcelain pot. An open ceramic caddy and a gently steaming kettle scent the air with sweet herb and roasted leaf aromas.",
-    "animaCaption": "As boiling water meets the dried leaves in the teapot, she leans close to inhale the rising fragrant steam with a soft, peaceful expression.",
+    "promptProse": "Warm afternoon sunlight pours through translucent lattice screens into a serene wooden tea room where she kneels gracefully beside a low timber table. Leaning slightly forward, she uses a small carved bamboo scoop to drop curled dark tea leaves into an open earthenware teapot resting on a woven tray. Faint steam curls upward from an adjacent kettle, catching golden sunbeams while her focused gaze stays lowered on the teapot mouth. A small ceramic caddy, folded linen coaster, and ceramic teacups sit arranged neatly across the dark grain tabletop. Dust motes drift gently through the peaceful golden air.",
+    "animaCaption": "She kneels beside a low wooden table inside a sunlit tea room, tipping dried tea leaves from a bamboo scoop into an open clay teapot. Her head bows slightly with quiet focus toward the rim of the pot rather than outward. Golden afternoon light filters across latticed screens, illuminating delicate wisps of kettle steam and dust motes. Around the tray sit ceramic cups, a lidded tea caddy, and warm wood grain surfaces. The scene radiates tranquil warmth and gentle aromatic calm.",
     "promptTokens": [
-      "sitting",
-      "preparing tea",
-      "ceramic tea canister",
-      "loose tea leaves",
-      "wooden scoop",
-      "porcelain teapot",
-      "delicate teacup",
-      "steam rising",
-      "wooden table",
-      "soft window light",
-      "medium shot"
+      "sunlit wooden tea room",
+      "kneeling at low table",
+      "dried tea leaves",
+      "bamboo tea scoop",
+      "earthenware clay teapot",
+      "rising kettle steam",
+      "woven bamboo tray",
+      "ceramic teacups",
+      "lidded tea caddy",
+      "translucent lattice screen",
+      "golden afternoon sunbeams",
+      "floating dust motes",
+      "dark wood grain",
+      "lowered focused gaze",
+      "calm domestic ritual",
+      "warm amber lighting",
+      "shallow depth of field",
+      "peaceful interior atmosphere",
+      "soft natural shadows",
+      "folded table cloth",
+      "earthy natural palette",
+      "rustic ceramic texture",
+      "delicate hand gesture",
+      "quiet afternoon stillness",
+      "three-quarter table framing",
+      "cozy herbal sanctuary"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.13,
+      0.24,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "earthenware teapot",
+        "bbox": [
+          0.56,
+          0.45,
+          0.78,
+          0.62
+        ]
+      },
+      {
+        "caption": "bamboo tea scoop",
+        "bbox": [
+          0.46,
+          0.36,
+          0.56,
+          0.52
+        ]
+      },
+      {
+        "caption": "steaming kettle",
+        "bbox": [
+          0.44,
+          0.68,
+          0.74,
+          0.86
+        ]
+      }
+    ]
   }
 }

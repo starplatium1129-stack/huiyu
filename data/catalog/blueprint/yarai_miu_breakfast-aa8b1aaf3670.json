@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_breakfast",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2398,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
   "data": {
     "id": "yarai_miu_breakfast",
     "characterId": "yarai_miu",
     "outfitId": "green_loungewear",
-    "title": "矢来美羽 · 厨房里的早饭",
+    "title": "矢来美羽 · 厨房台边的晨间早饭",
     "category": "居家日常",
-    "description": "早上起得有些晚，她靠在厨房台边喝水，面包还放在盘子里等着。",
-    "location": "home kitchen",
-    "action": "早上起得有些晚，她靠在厨房台边喝水，面包还放在盘子里等着",
+    "description": "阳光柔和的居家厨房早晨，她慵懒地倚靠在原木餐台边缘双手捧着玻璃水杯轻抿一口，白瓷盘里烤好的吐司冒着淡淡暖意。",
+    "location": "窗明几净、充满日常气息的清晨居家厨房",
+    "action": "轻靠原木厨房台面边缘，微低眸捧着清水玻璃杯慢悠悠饮水，视线落在盘中烤面包上",
     "timeOfDay": "morning",
-    "lighting": "morning daylight",
-    "camera": "bright slightly high three-quarter kitchen-table angle framing buttered toast, coffee mug, and sunlit morning ease, medium shot",
-    "mood": "困倦",
-    "promptProse": "Viewed from a bright slightly elevated three-quarter perspective across a small sunlit kitchenette table, Miu spreads butter over warm toast with a content morning smile beside a ceramic coffee mug and glass jar of marmalade.",
+    "lighting": "清朗早晨阳光从窗台斜照进来，在玻璃水杯与烤吐司表面洒下暖光",
+    "camera": "斜侧角平视抓拍，前景果酱瓶与餐刀边缘自然虚化，宽画幅",
+    "mood": "慵懒随性、生活惬意",
+    "promptProse": "Leaning lazily back against the smooth pale kitchen counter, she holds a clear glass of cool morning water near her chin and gazes sleepily down at a slice of golden toast waiting on her ceramic plate. On the sunny wooden countertop sit a small glass jar of berry jam, a blunt stainless butter knife, and a bright ceramic salt pinch bowl. Authentic morning clutter includes a slightly open bread bag clipped shut, a folded paper napkin, and a compact white toaster reflecting bright window highlights. To the left, fresh morning sunlight pours past simple sheer blinds onto potted herbs, while clean tiled backsplash walls and hanging coffee mugs frame the right background. Crisp bright daylight contrasts gently with soft pale cabinet shadows in a candid angled shot.",
     "promptTokens": [
-      "sunlit kitchenette",
-      "wooden dining table",
-      "sitting",
-      "buttering warm toast",
-      "butter knife",
-      "ceramic coffee mug",
-      "marmalade jar",
-      "warm morning sunlight",
-      "relaxed content smile",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "cozy morning home kitchen",
+      "photo background",
+      "leaning on kitchen counter",
+      "off-camera gaze",
+      "looking down at toast",
+      "clear water glass",
+      "golden toast slice",
+      "white ceramic plate",
+      "berry jam glass jar",
+      "stainless butter knife",
+      "clipped bread bag",
+      "compact white toaster",
+      "folded paper napkin",
+      "potted windowsill herbs",
+      "sheer window blinds",
+      "clean white backsplash tiles",
+      "hanging coffee mugs",
+      "pale kitchen cabinets",
+      "fresh morning sunlight",
+      "soft pale shadows",
+      "lazy relaxed mood",
+      "quiet everyday breakfast",
+      "candid angled framing",
+      "shallow depth of field",
+      "authentic kitchen clutter",
+      "crisp natural lighting",
+      "warm bright morning",
+      "gentle domestic calm",
+      "indoors",
+      "morning"
     ],
-    "animaCaption": "Viewed from a bright slightly elevated three-quarter angle across the sunlit kitchenette table, she spreads butter over warm toast beside her coffee mug and marmalade jar with a relaxed morning smile.",
+    "animaCaption": "She leans lazily against the smooth kitchen counter, cradling a clear glass of water while gazing sleepily down at a golden slice of toast on her white plate. A small berry jam jar, butter knife, and ceramic salt bowl rest neatly beside the dish. A clipped bread bag, folded napkin, and compact white toaster add lived-in breakfast clutter. Bright morning sun shines over potted herbs on the left while tiled walls and hanging mugs line the right background. Warm sunlit highlights balance soft pale shadows in a candid angled frame.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -52,6 +69,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.9,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "golden toast slice on white ceramic plate beside berry jam jar and knife",
+        "bbox": [
+          0.56,
+          0.5,
+          0.84,
+          0.8
+        ]
+      },
+      {
+        "caption": "compact white toaster and clipped bread bag resting on wooden counter",
+        "bbox": [
+          0.46,
+          0.72,
+          0.76,
+          0.94
+        ]
+      },
+      {
+        "caption": "potted windowsill herbs glowing in bright morning light through sheer blinds",
+        "bbox": [
+          0.06,
+          0.03,
+          0.56,
+          0.24
+        ]
+      }
     ]
   }
 }

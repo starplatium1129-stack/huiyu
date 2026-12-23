@@ -1,43 +1,105 @@
 {
   "kind": "blueprint",
   "id": "nymph_night_festival_fireworks_clinging",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2270,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nymph_night_festival_fireworks_clinging",
     "characterId": "nymph",
     "outfitId": "junior_high_navy_sailor_suit",
-    "title": "妮姆芙 · 夏夜祭典烟花下的紧抱手臂",
+    "title": "妮姆芙 · 夏夜祭典烟花下的仰望",
     "category": "假日出行",
     "description": "人声鼎沸的夏夜祭典上，第一记巨响的烟花在夜空炸开。被吓了一跳的妮姆芙整个人扑过来死死抱住你的手臂，小脸埋在你的臂弯里，眼眶微红又忍不住抬头看满天金辉。",
-    "recommendedSize": "832x1216",
-    "location": "bustling summer shrine festival terrace overlooking river fireworks",
-    "action": "整个人扑过来死死抱住你的手臂，小脸埋在你的臂弯里，眼眶微红又忍不住抬头看满天金辉",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰河面烟花的夏夜神社祭典露台",
+    "action": "微倚在木质露台栏杆旁轻捂胸口，仰头凝望满天绽开的金色烟火，眼角泛着微润感动光彩",
     "timeOfDay": "night",
     "lighting": "colorful bursts of red and gold fireworks illuminating the night sky",
-    "camera": "cowboy_shot",
+    "camera": "Sweeping night-terrace framing angled upward toward river fireworks",
     "mood": "浪漫温存",
-    "promptProse": "Clinging tightly to partner arm in a festival crowd, startled Nymph buries her face in his bicep with trembling wings beneath exploding fireworks. Exploding festival fireworks illuminate the summer night sky in vibrant bursts of color, casting warm crimson light from nearby hanging paper lanterns.",
+    "promptProse": "Out along a wooden shrine terrace overlooking the dark festival river at night, she leans softly into the weathered cedar railing with both elbows tucked close. Lifting her face upward toward the booming night sky, she holds one hand gently near her heart as shining bursts of gold fireworks reflect vividly in her moist, wide eyes. Warm paper lanterns string neatly along the terrace eaves behind her, casting soft vermilion glows across bustling distant stalls below. Silver river ripples mirror the falling willow sparks beneath dark silhouetted trees framing the opposite shoreline. The quiet emotional stillness between roaring blooms turns the vibrant summer festival into a luminous, unforgettable evening memory.",
     "promptTokens": [
-      "festival",
-      "night",
-      "fireworks",
-      "clinging to arm",
+      "1girl",
+      "solo",
+      "leaning on railing",
       "looking up",
-      "blushing",
-      "wings",
-      "tears in eyes",
-      "cowboy shot",
-      "lantern",
-      "night sky"
+      "off-camera gaze",
+      "emotional smile",
+      "golden fireworks",
+      "night sky",
+      "summer festival",
+      "shrine terrace",
+      "wooden railing",
+      "paper lanterns",
+      "vermilion glow",
+      "dark river",
+      "water reflections",
+      "falling sparks",
+      "silhouetted trees",
+      "warm rim light",
+      "night",
+      "festive atmosphere",
+      "nostalgic mood",
+      "cinematic lighting",
+      "horizontal framing",
+      "shallow depth of field",
+      "fantasy town",
+      "crisp bokeh",
+      "vibrant sky",
+      "heartwarming",
+      "distant stalls"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nymph clinging tightly to partner arm under festival fireworks. Exploding festival fireworks illuminate the summer night sky in vibrant bursts of color, casting warm crimson light from nearby hanging paper lanterns.",
+    "animaCaption": "She leans softly against a cedar terrace railing overlooking a dark river during a lively summer shrine festival at night. With her head tilted warmly upward, she gazes in quiet wonder at huge golden fireworks blossoming brightly across the midnight sky. Glowing paper lanterns sway gently along wooden eaves behind her, throwing warm vermilion light over the terrace edge. Shining river ripples below mirror the falling sparks while dark silhouetted pines line the far bank. Emotional awe sparkles gently in her expression, balancing dazzling sky bursts with hushed summer nostalgia.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered cedar terrace railing in foreground",
+        "bbox": [
+          0.64,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "blooming golden fireworks across midnight sky",
+        "bbox": [
+          0.02,
+          0.08,
+          0.44,
+          0.92
+        ]
+      },
+      {
+        "caption": "string of warm glowing vermilion paper lanterns",
+        "bbox": [
+          0.08,
+          0.68,
+          0.36,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark shimmering river reflecting falling sparks",
+        "bbox": [
+          0.46,
+          0.02,
+          0.72,
+          0.66
+        ]
+      }
+    ]
   }
 }

@@ -1,39 +1,54 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_meadow_book",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 598,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐在草地上，手捧家信与设计手记",
-    "camera": "medium wide shot",
+    "action": "安静坐在柔软开花的草地上，双手轻捧着展开的家信与设计手记，微风翻动纸角，神情温柔愉快地凝视字里行间",
+    "camera": "bright wide pastoral framing amidst sweeping sunlit meadow wildflowers",
     "category": "泰拉自然",
     "characterId": "goldenglow_arknights",
     "description": "维多利亚郊外微风和煦的青青草地上，苏茜盘腿坐在花丛中，怀里抱着家人的来信与自己精心绘制的发型设计手记。她转过身拉住你的衣角，眼神里满是憧憬与感激——「能在这里重新拿起剪刀、和大家一起平静地生活……对我来说真的就像奇迹一样幸福。」",
     "id": "goldenglow_arknights_meadow_book",
     "lighting": "bright meadow light",
-    "location": "泰拉原野",
+    "location": "午后微风轻拂的辽阔泰拉青草花原",
     "mood": "宁静美好",
     "negativeTokens": [],
     "outfitId": "cozy_afternoon_knit_casual",
-    "promptProse": "With the family letter and hairstyle sketches held against her lap, she catches the viewer's hem with her free hand and turns toward them; bright meadow light warms her pink hair as the grass bends in the breeze.",
+    "promptProse": "Sitting comfortably amidst a rolling sunlit meadow dotted with tiny white and yellow wildflowers, she leans slightly forward with her knees tucked gently into the soft green grass. Both hands cradle an open handmade sketchbook layered with neatly folded cream letters whose corners flutter playfully in the warm afternoon breeze. Her soft gentle smile beams calmly downward toward the sketched lines and heartfelt handwriting, her posture relaxed and completely at ease. Breezy hilltops dotted with solitary windblown trees rise beneath towering bright cumulus clouds stretching cleanly across an expansive azure sky. Fresh golden daylight filters across translucent grass blades and drifting dandelion seeds, radiating peaceful rural warmth and comforting hope.",
     "promptTokens": [
-      "1girl",
       "solo",
-      "sitting",
-      "crossed legs",
-      "letter",
+      "1girl",
+      "seated",
+      "grass",
+      "knees tucked",
+      "holding notebook",
+      "open letter",
+      "looking down",
+      "gentle smile",
+      "warm mood",
+      "sunlit meadow",
+      "wildflowers",
+      "rolling hills",
+      "tall grass",
+      "dandelion seeds",
+      "distant trees",
+      "cumulus clouds",
+      "azure sky",
+      "afternoon breeze",
       "sketchbook",
-      "meadow",
-      "afternoon",
-      "wide shot",
-      "holding hem",
-      "looking back",
-      "wind",
-      "sunlight"
+      "daylight",
+      "golden sunlight",
+      "bright palette",
+      "pastoral scenery",
+      "soft highlights",
+      "fantasy countryside",
+      "peaceful atmosphere",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "meadow",
       "grass",
@@ -44,6 +59,41 @@
     ],
     "timeOfDay": "午后",
     "title": "澄闪 · 原野手记",
-    "animaCaption": "She holds the letter and sketches against her lap while her free hand catches the viewer's hem."
+    "animaCaption": "She sits happily on a soft sunlit meadow blanketed with delicate white and golden wildflowers. Holding an open design notebook layered with cream letters in both hands, she smiles tenderly down at the heartfelt pages. Warm afternoon gusts bend the tall green grass gently and send a few bright dandelion seeds drifting past her shoulder. Rolling pastel green hills and distant leafy trees rest beneath sweeping puffy clouds in a wide blue sky. Clean golden sunlight fills the pastoral landscape with uplifting warmth and tranquil serenity.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "an open design sketchbook layered with fluttering cream letters",
+        "bbox": [
+          0.54,
+          0.34,
+          0.78,
+          0.62
+        ]
+      },
+      {
+        "caption": "clusters of tiny white and golden wildflowers in the swaying meadow grass",
+        "bbox": [
+          0.64,
+          0.04,
+          0.96,
+          0.4
+        ]
+      },
+      {
+        "caption": "sweeping sunlit green hills beneath towering summer cumulus clouds",
+        "bbox": [
+          0.04,
+          0.56,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

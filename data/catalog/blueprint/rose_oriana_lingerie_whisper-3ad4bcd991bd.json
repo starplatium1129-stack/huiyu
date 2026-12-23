@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3509,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:28:58.740024100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "rose_oriana_lingerie_whisper",
     "characterId": "rose_oriana",
     "title": "萝丝·奥利安娜 · 暗夜残月下的剑姬起誓",
     "category": "私密内衣",
-    "action": "伫立在月华石阶前，一手按在胸口，金发在夜风中披散如锦缎，眼神坚定而饱含深情地注视着阴影中的暗影大人。",
-    "location": "暗影庭园古代遗迹神殿露台，月光如银河倒泻在清澈的水池中，长剑立于一侧",
+    "action": "单膝跪坐在月华照耀的神殿石阶上，一手轻按心口，金发在夜风中如锦缎般披散，眼神坚定深情地望向远方暗影。",
+    "location": "古代遗迹神殿露台，月光倒泻在清澈水池中，长剑斜倚在石柱一侧",
     "timeOfDay": "午夜神圣受洗后",
     "lighting": "满月无暇的银白冷光如聚光灯般笼罩全身，在白金长发与透光衣裙上形成圣洁光晕",
-    "camera": "side view, medium shot",
+    "camera": "majestic horizontal framing across the moonlit reflection pool toward broken marble columns and starlit sky",
     "mood": "高洁剑姬褪去王冠后的纯粹忠诚与圣洁献身精神",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "暗影庭园古代遗迹神殿露台，月光如银河倒泻在清澈的水池中，长剑立于一侧。伫立在月华石阶前，一手按在胸口，金发在夜风中披散如锦缎，眼神坚定而饱含深情地注视着阴影中的暗影大人。 她微微抬眸轻语——“暗影大人……我所做的一切，皆是为了追随您的背影。即便褪去这身战袍，我的身心也永属于您。”",
     "outfitId": "grecian_wing_chiffon_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,25 +39,36 @@
       "side_view"
     ],
     "promptTokens": [
-      "kneeling",
-      "hand on chest",
-      "sword",
-      "rapier",
-      "ruins",
-      "pillar",
-      "pool",
-      "water",
-      "reflection",
-      "serious",
-      "looking away",
-      "moonlight",
-      "night",
-      "side view",
-      "medium shot"
+      "ancient temple terrace",
+      "moonlit reflecting pool",
+      "ruined marble columns",
+      "kneeling on stone steps",
+      "hand pressed over heart",
+      "long flowing golden hair",
+      "resolute tender gaze",
+      "off-camera gaze",
+      "gazing into temple shadows",
+      "slender sword resting nearby",
+      "carved pale stone steps",
+      "glassy silver water",
+      "rippling moon reflection",
+      "cool night breeze",
+      "deep indigo starlit sky",
+      "luminous silver rim light",
+      "weathered stone pedestals",
+      "solemn nocturnal vow",
+      "timeless heroic grace",
+      "majestic horizontal framing",
+      "shallow depth of field",
+      "silky hair highlights",
+      "crisp stone texture",
+      "poetic sacred stillness",
+      "dramatic lunar contrast",
+      "elevated calm poise"
     ],
     "negativeTokens": [],
-    "promptProse": "Kneeling beside a mirror-calm pool on the stone terrace of an ancient Shadow Garden sanctuary ruin with her rapier planted nearby, Rose wears a semi-sheer white one-shoulder chiffon slip fastened by a gold wing clasp. Pressing one hand over her heart in solemn devotion, she gazes steadily into the shadows with unwavering resolve. Pure silver moonlight pours across the weathered stone columns, shimmering water ripples, and the draped sheer folds of her gown.",
-    "animaCaption": "Kneeling beside the moonlit ruin pool with her rapier planted in the stone, Rose wears a sheer white one-shoulder chiffon slip and presses one hand to her chest in solemn devotion. Bright silver moonlight illuminates the ancient pillars and water ripples.",
+    "promptProse": "She kneels solemnly upon pale carved stone steps beside a still moonlit temple terrace pool deep at midnight. One graceful hand presses softly over her heart in quiet devotion while her other palm steadies lightly beside her knee. Long golden hair ripples gently like silk in the cool night breeze as her resolute eyes look off-camera toward shadowed marble pillars. An elegant slender sword leans silently against a fractured stone pedestal along the edge of the glassy reflecting pool. Silver moonlight cascades cleanly across shimmering water and weathered ruins, giving her silent vow an awe-inspiring, timeless grace.",
+    "animaCaption": "She kneels poised on ancient stone steps overlooking a calm reflecting pool on a ruined temple terrace at night. Pressing one hand earnestly against her chest, she holds a solemn vow while golden hair billows gently in the breeze. Her resolute tender gaze reaches off-camera across cool moonlit shadows between tall broken marble pillars. A sleek slender sword stands resting quietly against a carved stone edge beside the mirror-clear water. Brilliant silver moonlight pours over stone and ripples alike, bathing the nocturnal oath in serene majesty.",
     "nsfwTokens": [
       "white nightgown",
       "slip dress",
@@ -68,6 +79,41 @@
       "collarbone"
     ],
     "nsfwProse": "She wears a semi-sheer pure white Grecian one-shoulder chiffon slip nightgown fastened at the right shoulder with an antique gold wing clasp.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "moonlit reflecting pool",
+        "bbox": [
+          0.62,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "slender sword against pedestal",
+        "bbox": [
+          0.28,
+          0.72,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "broken marble temple pillars",
+        "bbox": [
+          0.04,
+          0.06,
+          0.64,
+          0.32
+        ]
+      }
+    ]
   }
 }

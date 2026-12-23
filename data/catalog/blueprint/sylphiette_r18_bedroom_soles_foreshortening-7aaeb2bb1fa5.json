@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_r18_bedroom_soles_foreshortening",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 467,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
-    "action": "仰卧床褥，双膝屈起，双手紧抓枕头，足底朝向镜头",
+    "action": "安静仰卧在松软的亚麻床褥与羽毛枕间，双手轻拢抱住枕角，微偏头望向床头暖灯，脸颊染着羞怯温柔的绯红",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "lying_on_bed, bent_knees, barefoot, 5_toes, detailed_toes, elf_ears, blushing, soft lighting",
-    "camera": "full body, view from the foot of the bed, foreshortened feet and face visible",
+    "camera": "soft high-angle intimate framing across sunlit-toned linen bedding and glowing bedside lamp，宽画幅",
     "category": "私密写真",
     "characterId": "sylphiette",
     "coverageTags": [
@@ -21,7 +21,7 @@
     "id": "sylphiette_r18_bedroom_soles_foreshortening",
     "kreaStyleHint": "",
     "lighting": "soft morning window light across the bedding",
-    "location": "格雷拉特宅邸温馨主卧",
+    "location": "烛光摇曳的温馨木质宅邸主卧大床",
     "mood": "温柔依恋与私密",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -30,24 +30,39 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Viewed from the foot of the bed, Sylphiette lies back with bent knees and both hands gripping the pillow, her feet closer to the camera than her flushed ears and face; morning window light crosses the sheets.",
+    "promptProse": "Resting across a wide canopy bed heaped with rumpled cream linen sheets and plump down pillows, she reclines sideways in the hush of a warm timber bedroom. Both hands gather lightly around the soft corner of a pillow beside her cheek, while her knees tuck comfortably into the folded layers of the quilted blanket. Her pale pointed ears flush gently pink as her shy gaze drifts sideways toward the flickering amber glow of a bedside lantern rather than the open doorway. Carved oak headboard posts, sheer white curtains drifting slightly in the night breeze, and a wooden nightstand bearing a ceramic carafe frame the peaceful alcove. Velvety candlelit warmth envelopes the quiet room, evoking tender intimacy and restful serenity.",
     "promptTokens": [
-      "adult",
-      "on back",
-      "knees up",
-      "sole",
-      "foreshortening",
-      "bed",
-      "nude",
-      "spread legs",
-      "full body",
-      "high angle",
+      "solo",
+      "1girl",
+      "reclining",
+      "lying down",
+      "bedding",
       "holding pillow",
-      "lying on back",
-      "bent knees",
-      "morning light"
+      "looking aside",
+      "gentle blush",
+      "shy smile",
+      "relaxed pose",
+      "wooden bedroom",
+      "canopy bed",
+      "linen sheets",
+      "fluffy pillows",
+      "folded quilt",
+      "oak headboard",
+      "bedside lamp",
+      "wooden nightstand",
+      "ceramic carafe",
+      "sheer curtains",
+      "night",
+      "amber glow",
+      "candlelight",
+      "warm shadows",
+      "soft lighting",
+      "intimate atmosphere",
+      "cozy mood",
+      "fantasy home",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -62,7 +77,42 @@
       "blushing"
     ],
     "timeOfDay": "夜晚",
-    "title": "希露菲叶特 · 新婚私密·希露菲的透视足底与绯红尖耳",
-    "animaCaption": "Lying on her back with her knees raised, her feet stay nearer the camera than her flushed ears and face."
+    "title": "希露菲叶特 · 新婚卧室的温柔夜色",
+    "animaCaption": "She reclines softly on a wide timber bed layered with rumpled cream linen sheets and fluffy pillows. Her fingers curl gently into the pillow edge beside her flushed cheek while her head angles peacefully toward the bedside lamp. Shy affection lingers in her softened expression, pointed ears faintly rosy in the amber candlelight. Sheer pale curtains flutter lightly near an oak headboard and a small wooden nightstand holding a ceramic pitcher. Deep warm shadows and soft glowing highlights fill the intimate bedroom with tender calm.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a softly glowing bedside lantern atop a carved oak nightstand",
+        "bbox": [
+          0.14,
+          0.04,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "rumpled cream linen bedding and plush down pillows",
+        "bbox": [
+          0.46,
+          0.14,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "sheer pale window curtains stirring gently against the timber wall",
+        "bbox": [
+          0.06,
+          0.72,
+          0.6,
+          0.98
+        ]
+      }
+    ]
   }
 }

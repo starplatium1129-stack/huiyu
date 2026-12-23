@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_late_night_bedroom_window_sigh",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2515,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "alexia_late_night_bedroom_window_sigh",
     "characterId": "alexia_midgar",
@@ -12,36 +12,45 @@
     "title": "阿蕾克希亚 · 深夜露台的独处微澜",
     "category": "深夜心声",
     "description": "寂静的王女寝宫露台上寒风微拂。阿蕾克希亚赤足倚着大理石围栏，手抚上曾被硬币弹中的额头，凝视着沉睡的王都夜景，卸去剑士的骄傲与王女的防备，眼眸中流淌着难得的迷茫与柔和。",
-    "recommendedSize": "832x1216",
-    "location": "palace balcony with ornate white marble balustrade overlooking silent moonlit city roofs",
-    "action": "赤足倚着大理石围栏，手抚上曾被硬币弹中的额头，凝视着沉睡的王都夜景",
+    "recommendedSize": "1536x960",
+    "location": "雕花白色大理石栏杆的宫廷深夜露台",
+    "action": "倚坐于白色大理石栏杆旁，一手轻抚额头，安静望向沉睡的月夜王都屋顶",
     "timeOfDay": "night",
     "lighting": "cool silver moonlight tracing silhouette and casting soft deep shadows",
-    "camera": "over-the-shoulder three-quarter side full-body angle along moonlit palace balcony, looking out over capital",
+    "camera": "wide three-quarter terrace perspective capturing the carved balustrade and moonlit rooftops",
     "mood": "宁静与端庄",
-    "promptProse": "Framed from a quiet three-quarter side angle along the palace marble balcony at night, barefoot Alexia in her crimson silk slip leans pensive against the balustrade as cool moonlight traces her profile above the distant capital.",
+    "promptProse": "Along a quiet palace balcony at midnight, ornate white marble balustrades glow faintly beneath a clear crescent moon. She leans sideways against the cool carved stone rail, resting lightly on one elbow while lifting her other fingertips thoughtfully to her forehead. Her gaze lingers downward across the silent expanse of slate rooftops, tall spires, and scattered amber courtyard lanterns below. Soft night air stirs potted white gardenias near the fluted stone columns framing the arched doorway behind her. Silver moonlight balances against warm golden spillover from the interior hall, evoking a contemplative royal evening.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "silk slip dress",
-      "barefoot",
       "palace balcony",
-      "marble railing",
-      "leaning on railing",
-      "touching head",
-      "pensive melancholy gaze",
-      "moonlit capital skyline",
-      "night",
-      "moonlight",
-      "reflected light",
-      "from side",
-      "three-quarter view",
-      "over-the-shoulder",
-      "full body",
-      "depth of field"
+      "white marble balustrade",
+      "midnight sky",
+      "crescent moon",
+      "leaning pose",
+      "hand to forehead",
+      "contemplative expression",
+      "off-camera gaze",
+      "slate rooftops",
+      "distant spires",
+      "fluted stone columns",
+      "arched doorway",
+      "warm interior glow",
+      "potted white flowers",
+      "courtyard lanterns",
+      "silver moonlight",
+      "deep blue night",
+      "cool shadows",
+      "wide terrace angle",
+      "royal architecture",
+      "quiet atmosphere",
+      "soft breeze",
+      "detailed stonework",
+      "balanced contrast",
+      "cinematic mood",
+      "depth of field",
+      "elegant composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a quiet three-quarter side angle along the moonlit marble balcony, barefoot Alexia leans over the railing gazing pensively across the sleeping capital.",
+    "animaCaption": "A moonlit palace balcony overlooks sleeping slate rooftops and distant spires at night. She leans thoughtfully against the carved white marble balustrade, one hand resting gently against her forehead in quiet reflection. Her eyes look out over the darkened city below, catching pale silver light along her profile. Fluted stone pillars, arched terrace doors, and potted white blooms softly frame the back of the balcony. Warm amber light from inside the chamber contrasts softly against the deep blue midnight sky.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -58,6 +67,41 @@
       "over_the_shoulder",
       "full_body",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.36,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate carved white marble balcony balustrade",
+        "bbox": [
+          0.54,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "fluted stone column beside an arched doorway",
+        "bbox": [
+          0.02,
+          0.02,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "distant moonlit slate rooftops and glowing lanterns",
+        "bbox": [
+          0.34,
+          0.6,
+          0.68,
+          0.98
+        ]
+      }
     ]
   }
 }

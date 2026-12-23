@@ -1,39 +1,52 @@
 {
   "kind": "blueprint",
   "id": "honami_dorm_room_study_snack",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1888,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "honami_dorm_room_study_snack",
     "characterId": "ichinose_honami",
-    "title": "一之濑帆波 · 宿舍自习时的暖心热可可",
+    "title": "一之濑帆波 · 宿舍自习的暖心可可",
     "category": "现代日常",
     "outfitId": "private_dorm_pink_camisole",
-    "description": "温馨私密的单人宿舍书桌前，穿着粉色吊带便服的帆波双手端着一杯冒着热气的浓郁热可可递到你面前。少女微微倾身，眼底带着满满的关怀——「学了这么久累了吧？喝点甜的暖暖身子，要我帮你揉揉肩膀吗？」",
-    "action": "在书桌前双手递上热可可马克杯，身体微倾展露关切笑容",
-    "location": "一之濑私人温馨宿舍书桌旁",
+    "description": "夜晚整洁温馨的宿舍书桌旁，暖黄台灯照亮摊开的课本与笔记，她坐在木椅上微笑着端起刚冲好的热可可马克杯轻轻吹散蒸汽。",
+    "action": "坐在书桌旁的转椅上微微前倾，双手拢住温热的奶油色陶瓷马克杯轻吹热气，眼神温柔垂落在杯口氤氲的白雾上。",
+    "location": "夜晚温暖宁静的私人宿舍书桌旁",
     "timeOfDay": "夜晚",
-    "mood": "体贴关爱",
-    "lighting": "书桌护眼台灯柔和暖光与室内温馨光芒",
-    "camera": "medium shot, slightly high-angle three-quarter across-desk view in warm dorm lamplight",
+    "mood": "体贴温暖、夜晚自习的惬意慰藉",
+    "lighting": "书桌鹅颈台灯散发柔和暖黄光芒，窗外静谧夜色与室内米白墙面相映衬",
+    "camera": "斜俯近景抓拍，以摊开的参考书与文具筒作前景层次",
     "promptTokens": [
-      "dormitory",
-      "desk",
-      "holding mug",
-      "hot chocolate",
-      "steam",
-      "leaning forward",
-      "gentle smile",
-      "camisole",
-      "medium shot",
-      "both hands",
-      "offering drink",
-      "warm lighting",
-      "desk lamp",
-      "slightly high angle",
-      "three-quarter view"
+      "sitting on desk chair",
+      "leaning slightly forward",
+      "cupping cocoa mug",
+      "looking down at drink",
+      "off-camera gaze",
+      "dormitory bedroom",
+      "wooden study desk",
+      "hot cocoa steam",
+      "open textbook",
+      "colorful highlights",
+      "gooseneck desk lamp",
+      "pastel markers",
+      "ceramic pen holder",
+      "butter biscuits",
+      "sticky notes",
+      "coiled charger",
+      "window blinds",
+      "shelved binders",
+      "small desk clock",
+      "warm golden lamplight",
+      "cool night blue",
+      "warm cool contrast",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "gentle cozy mood",
+      "night study comfort",
+      "photo background"
     ],
     "sceneTags": [
       "dorm",
@@ -47,12 +60,47 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Captured from a cozy slightly high three-quarter perspective across the dorm study desk under warm lamplight, Honami leans forward in her soft pink camisole offering a steaming ceramic mug of hot chocolate in both hands with tender, caring eyes.",
+    "promptProse": "She leans gently forward from a cushioned desk chair at her tidy dormitory table, cupping a steaming ceramic mug of hot cocoa in both hands while glancing down at the swirling surface. Nearby rest an open textbook layered with colorful highlighter marks, a warm gooseneck desk lamp casting a cozy pool, and a ceramic pen holder bristling with pastel markers. Small details include a small saucer of butter biscuits, sticky notes curling gently off the bookshelf edge, and a tiny coiled phone charger resting beside a notebook. To the left, a small window dressed with patterned blinds holds back the cool night; to the right, neatly shelved binders and a small desk clock recede into the bedroom background. Golden lamplight contrasts cool blue evening shadows outside as warm cocoa steam curls upward, in a candid angled side shot.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Viewed from an affectionate slightly high three-quarter angle across her warmly lit dorm study table, Honami leans forward in a soft pink camisole extending a steaming mug of hot cocoa with both hands. Soft desk lamplight warms her gentle smile and kind gaze."
+    "animaCaption": "She leans forward on a desk chair, cupping a steaming mug of hot cocoa in both hands and looking gently down at the swirl. An open highlighted textbook, a gooseneck desk lamp, and a pastel marker holder rest across the wood. A saucer of butter biscuits, curling sticky notes, and a coiled charger add quiet student clutter. A window with blinds holds back the night on the left, while binders and a small clock recede rightward. Warm golden lamplight contrasts cool blue shadows as steam rises in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open textbook with highlights and a warm gooseneck desk lamp",
+        "bbox": [
+          0.34,
+          0.04,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "saucer of butter biscuits beside a ceramic pen holder",
+        "bbox": [
+          0.58,
+          0.66,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "shelved binders and a small desk clock along the back wall",
+        "bbox": [
+          0.18,
+          0.7,
+          0.5,
+          0.94
+        ]
+      }
+    ]
   }
 }

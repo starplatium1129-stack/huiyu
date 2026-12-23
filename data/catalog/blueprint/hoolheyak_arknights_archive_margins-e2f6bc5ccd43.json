@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_archive_margins",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2896,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "hoolheyak_arknights_archive_margins",
     "characterId": "hoolheyak_arknights",
@@ -12,11 +12,11 @@
     "title": "霍尔海雅 · 页边的注记",
     "category": "泰拉日常",
     "description": "她把旧地图摊开，在旁边另放一张便笺。几处地名被她轻轻圈出来，旁边写着尚待核对的日期。",
-    "location": "档案室",
-    "action": "在旧地图旁写下便笺",
+    "location": "古老档案室阅览桌",
+    "action": "坐在高背木椅上俯身在摊开的旧地图旁写下精致便笺，眼神透出洞悉一切的优雅兴味",
     "timeOfDay": "下午",
     "lighting": "高窗侧光",
-    "camera": "中景，地图与便笺同框",
+    "camera": "cinematic three-quarter framing across the sprawling parchment map, warm green banker lamp casting scholarly pools",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,29 +26,79 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "In a quiet historical archive room filled with soft dust motes, Ho'olheyak leans over a weathered parchment map spread across a massive oak study table. Warm afternoon sunlight slants through leaded mullioned windows, illuminating delicate brass calipers, stacks of handwritten field reports, and the feathers at her head as she marks margins with a vintage ink quill.",
-    "animaCaption": "Leaning over a weathered parchment map on the oak archive table, she guides a vintage ink quill along the margin beside brass calipers. Slanted afternoon sunbeams from mullioned windows catch drifting dust motes.",
+    "promptProse": "Towering mahogany archive stacks swallow afternoon hush inside a dimly lit scholarly vault thick with aged paper scent. Seated smoothly on a cushioned high-backed chair beside a broad oak reading table, she leans gracefully forward to ink a crisp marginal annotation onto a small cream slip pinned next to a yellowed rolled map. Her knowing gaze tracks the fine nib glinting beneath a glowing emerald-glass banker lamp, one corner of her mouth lifted in effortless amusement. Brass calipers, weighted glass paperweights, and stacked leather ledgers anchor the corners of the parchment. Soft amber reflections glimmer across high brass rolling rails, weaving timeless intellectual intrigue into the quiet room.",
+    "animaCaption": "She sits gracefully beside a vast oak archive table overflowing with yellowed rolled maps and heavy ledgers. Leaning gently over the illuminated surface, her fingertips guide a slender dip pen across a neat margin note beside an ancient coastline chart. Her eyes glint softly beneath green-shaded banker lamplight, holding a cool, amused scholarly smile. Brass magnifying lenses, clear glass paperweights, and towering shelves packed with bound folios enclose the background in rich warm shadow. Quiet dust motes hang motionless through golden shafts of light, lending crisp historical depth to her private research.",
     "promptTokens": [
-      "sitting",
-      "archive",
-      "oak study table",
-      "map",
-      "parchment",
-      "calipers",
-      "writing notes with quill",
-      "head wings",
-      "mullioned windows",
+      "ancient archive vault",
+      "oak reading table",
+      "high back wooden chair",
+      "seated leaning forward",
+      "yellowed rolled map",
+      "margin annotation slip",
+      "slender dip pen",
+      "green banker lamp",
+      "emerald glow pool",
+      "brass magnifying lens",
+      "glass paperweight",
+      "leather bound ledgers",
+      "towering bookshelves",
+      "downward gaze",
+      "knowing amused smile",
+      "scholarly intrigue",
+      "three-quarter framing",
+      "rich sepia shadows",
+      "tactile parchment",
       "dust motes",
-      "afternoon sunlight",
-      "medium shot"
+      "warm brass accents",
+      "shallow depth of field",
+      "fantasy research library",
+      "anime illustration",
+      "crisp ink detail",
+      "painterly lighting",
+      "refined mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rolled ancient map",
+        "bbox": [
+          0.56,
+          0.36,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "green banker lamp",
+        "bbox": [
+          0.22,
+          0.72,
+          0.54,
+          0.92
+        ]
+      },
+      {
+        "caption": "glass paperweight",
+        "bbox": [
+          0.6,
+          0.14,
+          0.74,
+          0.26
+        ]
+      }
+    ]
   }
 }

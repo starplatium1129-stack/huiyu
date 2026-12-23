@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "jeanne_summer_beach_white_bikini",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 235,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "jeanne_summer_beach_white_bikini",
-    "title": "圣女贞德 · 夏海的白色圣光",
+    "title": "圣女贞德 · 诺曼底礁石滩的正午海光",
     "category": "海滨度假",
     "characterId": "jeanne_d_arc",
-    "description": "纯白比基尼被阳光晒得发亮，贞德坐在被浪花打湿的礁石上，薄纱帕瑞奥松松系在腰际。海水顺着白皙的小腿滑落，她抬手遮挡刺眼的阳光回头望你，湿透的发梢贴着锁骨——「托、托你的福，自己够不到的地方……那、那就拜托你了吧，只准涂在背后哦！」",
-    "location": "诺曼底海岸礁石滩",
-    "action": "稳坐礁石，一手遮阳看向同行者，另一手递出防晒霜瓶",
+    "description": "正午晴空下的诺曼底海岸礁石滩，她稳坐在被阳光晒暖的平坦礁石上，抬手遮阳望向波光粼粼的海面。",
+    "location": "阳光洒满的诺曼底海岸平坦礁石滩",
+    "action": "安静稳坐在海岸浅色礁石顶面，一手轻遮额前抵挡正午烈日，另一手把防晒霜瓶轻放在身旁石台上",
     "timeOfDay": "正午",
-    "lighting": "炽白正午阳光与海面镜面反光，肌肤泛着水光",
-    "camera": "medium shot",
-    "mood": "清凉明媚、圣女反差",
+    "lighting": "明澈正午阳光直照海面与白垩色峭壁，折射出耀眼的银蓝海波",
+    "camera": "微低斜向远景构图，展现开阔海岸线与壮美海天",
+    "mood": "明亮坦然、圣洁清新",
     "sceneTags": [
       "normandy_coast",
       "sitting_on_rock",
@@ -29,19 +29,39 @@
       "midday_sunlight",
       "medium_shot"
     ],
-    "promptProse": "Seated on the broad shore rock in bright midday sun, she shades her eyes with one hand and extends the closed sunscreen bottle toward the viewer with the other.",
+    "promptProse": "She sits poised atop a broad sunlit coastal boulder along a rocky Normandy shore, lifting one hand slightly to shade her eyes from bright glare while looking off-camera toward sparkling swells rolling in. A small white tube of sunscreen resting beside her palm, clusters of tidal barnacles, and smooth sea pebbles anchor the foreground. Coastal details include dried golden seaweed tangled near the base, shallow tide pools reflecting crisp sky, and white foam clinging along the lower ridge. To the left stretch pale chalk cliffs climbing toward emerald grass, to the right spreads the glittering cobalt sea, and behind her curves a quiet pebble beach dotted with distant seagulls. Brilliant midday sunlight contrasts cleanly with cool translucent tide-pool shadows as brisk salty breeze sweeps tiny droplets across the stone, framed from a candid low wide diagonal angle.",
     "promptTokens": [
-      "sitting",
-      "rock",
-      "sunscreen",
-      "shading eyes",
-      "beach",
-      "medium shot",
-      "offering sunscreen",
-      "sunlight"
+      "sitting on boulder",
+      "shielding eyes with hand",
+      "off-camera gaze",
+      "looking at ocean",
+      "normandy rocky beach",
+      "flat coastal boulder",
+      "sunscreen bottle",
+      "tidal barnacles",
+      "smooth sea pebbles",
+      "shallow tide pools",
+      "dried seaweed",
+      "white chalk cliffs",
+      "glittering cobalt sea",
+      "distant seagulls",
+      "foaming waves",
+      "brilliant midday sun",
+      "cool rocky shadows",
+      "sea spray breeze",
+      "clear blue sky",
+      "bright coastal light",
+      "serene poise",
+      "wholesome summer mood",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "natural textures",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -52,6 +72,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "One hand shades her eyes while the other offers the closed sunscreen bottle."
+    "animaCaption": "She sits poised on a sunlit coastal boulder along a rocky shore, shielding her eyes lightly while gazing off-camera across sparkling swells. A white sunscreen tube, tidal barnacles, and smooth pebbles anchor the foreground. Dried seaweed, shallow tide pools, and clinging foam enrich the rocky edge. Pale chalk cliffs rise left, cobalt sea spreads right, and distant seagulls wheel above the beach behind. Bright midday sun contrasts with cool tide-pool shadows as sea breeze sweeps spray, framed from a low wide angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale chalk cliffs lining the coast",
+        "bbox": [
+          0.06,
+          0.02,
+          0.58,
+          0.3
+        ]
+      },
+      {
+        "caption": "glittering cobalt sea and foaming swells",
+        "bbox": [
+          0.24,
+          0.64,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "sunscreen bottle and shallow tide pool",
+        "bbox": [
+          0.64,
+          0.58,
+          0.94,
+          0.88
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_note_tabs",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3052,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "ptilopsis_arknights_note_tabs",
     "characterId": "ptilopsis_arknights",
     "outfitId": "index_waistcoat",
-    "title": "白面鸮 · 彩色索引",
+    "title": "白面鸮 · 资料室的彩色索引",
     "category": "泰拉日常",
     "description": "她将不同颜色的标签贴到对应文件上，检查顺序后，把整摞资料移回书架。",
-    "location": "资料室",
-    "action": "给文件贴索引标签",
+    "location": "整洁安静的档案资料室阅览桌旁",
+    "action": "端坐于宽大资料桌前低头专注整理厚叠档案，指尖轻贴彩色索引标签",
     "timeOfDay": "白日",
     "lighting": "明亮室内光",
-    "camera": "中近景，文件与标签清晰",
+    "camera": "wide crisp library-style framing along the long archive table and tall shelving",
     "mood": "有条理",
     "sceneTags": [
       "sitting",
@@ -26,31 +26,79 @@
       "bright indoor light",
       "medium close-up"
     ],
-    "promptProse": "Seated at an orderly archive workstation, Ptilopsis meticulously attaches color-coded index tabs along the margins of thick research dossiers. Highlighters, document trays, and classified file binders are arranged in perfect geometric symmetry under bright overhead lighting.",
-    "animaCaption": "Focusing over an orderly archive desk, she presses colorful adhesive index tabs neatly along the edges of stacked research dossiers. Clear overhead daylight illuminates her precise hands, highlighters, and aligned folders.",
+    "promptProse": "Inside a pristine high-tech archive room, cool diffused skylight washes neatly over towering steel filing shelves and clean white desks. She sits straight and poised at a long worktable spread with crisp folders, carefully pressing a pastel-colored index tab onto the edge of a document stack. Her calm gaze remains focused downward on the neat rows of paperwork, completely absorbed in orderly precision. Small glass partitions, tidy tray organizers, and a soft desk lamp punctuate the rhythmic geometric corridor stretching into the background. Cool silver-white tones blend with tiny bursts of mint, coral, and amber tabs for a clean futuristic calm.",
+    "animaCaption": "Tall organized steel shelving lines a bright quiet archive room bathed in cool daylight. She sits composed at a long clean worktable, carefully placing tiny colorful index tabs onto neatly stacked document folders. Looking intently down at her precise arrangement, her expression stays calm and focused. Organized desk trays, small storage bins, and recessed overhead panels reinforce the sleek geometric perspective. Muted silver neutrals punctuated by vivid pastel tabs create a serene, crisp sci-fi workplace atmosphere.",
     "promptTokens": [
-      "sitting",
-      "office desk",
-      "documents",
-      "file folder",
-      "sticky notes",
-      "marker",
-      "looking down",
-      "focused",
       "archive room",
-      "indoors",
-      "day",
-      "bright lighting",
-      "upper body",
-      "from above"
+      "steel filing shelves",
+      "long worktable",
+      "seated pose",
+      "colorful index tabs",
+      "document folders",
+      "focused expression",
+      "downward gaze",
+      "precise hands",
+      "cool diffused light",
+      "tray organizers",
+      "desk lamp",
+      "geometric corridor",
+      "glass partition",
+      "pastel color accents",
+      "silver white palette",
+      "wide framing",
+      "sleek futuristic",
+      "tidy interior",
+      "clean linework",
+      "depth of field",
+      "quiet concentration",
+      "soft shadows",
+      "detailed paperwork",
+      "calm atmosphere",
+      "crisp perspective",
+      "subtle lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall steel archive filing shelves lining the corridor",
+        "bbox": [
+          0.02,
+          0.02,
+          0.68,
+          0.34
+        ]
+      },
+      {
+        "caption": "stack of neat folders with colorful index tabs",
+        "bbox": [
+          0.56,
+          0.36,
+          0.84,
+          0.72
+        ]
+      },
+      {
+        "caption": "minimalist white desk lamp glowing beside organizers",
+        "bbox": [
+          0.34,
+          0.72,
+          0.68,
+          0.92
+        ]
+      }
+    ]
   }
 }

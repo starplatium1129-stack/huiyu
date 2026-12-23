@@ -1,60 +1,95 @@
 {
   "kind": "blueprint",
   "id": "nymph_strawberry_swimsuit_float_ring",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2793,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "nymph_strawberry_swimsuit_float_ring",
     "characterId": "nymph",
     "outfitId": "strawberry_frilled_summer_swimsuit",
-    "title": "妮姆芙 · 阳光泳圈草莓分体泳衣的傲娇斜瞥",
+    "title": "妮姆芙 · 阳光泳圈水果雪糕的傲娇斜瞥",
     "category": "Sora no Otoshimono",
     "description": "盛夏泳池中，妮姆芙套在透明条纹泳圈里浮在水面，身着红白草莓图案荷叶边分体泳装，小嘴咬着冰棒，略带傲娇地斜瞥着呼唤她的人。",
-    "recommendedSize": "832x1216",
-    "location": "夏日清凉露天泳池",
-    "action": "坐在彩色充气泳圈中，一只手搭在泳圈上，另一只手拿着水果雪糕，鼓着腮帮偏过小脑袋",
+    "recommendedSize": "1536x960",
+    "location": "夏日清凉露天泳池，澄澈碧蓝池水在正午阳光下波光粼粼",
+    "action": "悠闲坐在彩色充气泳圈中飘荡，一手轻扶泳圈边缘，另一手举起水果雪糕鼓腮偏头流露可爱傲娇",
     "timeOfDay": "夏日午后",
     "lighting": "烈日映照下的粼粼池水，水珠在白皙娇嫩的肌肤上泛着晶亮光点",
-    "camera": "slightly high medium shot over sparkling summer pool framing float ring and tsundere pout",
+    "camera": "bright sunlit wide poolside shot hovering softly above sparkling turquoise ripples and poolside tiles，宽画幅",
     "mood": "傲娇可爱，夏日沁凉",
-    "promptProse": "Captured from a slightly high medium angle over the sparkling turquoise surface of an outdoor summer pool, Nymph floats inside a transparent candy-striped swim ring with one hand resting on the rim and the other holding a fruit popsicle, puffing her cheeks in a cute tsundere pout as she glances sidelong away. Bright afternoon sunlight glints off water droplets and shimmering pool caustics.",
+    "promptProse": "Floating lazily inside an open-air swimming pool beneath a brilliant summer sky, crystalline turquoise water dances constantly with dazzling white sun caustics. Settled comfortably across a bright translucent inflatable pool ring, she braces one hand casually on the glossy vinyl rim to keep balance. With her other hand holding a melting strawberry fruit popsicle nearby, she puffs her cheeks playfully while turning her face slightly away in stubborn charm. Clean sunlit pool tiles, folded parasols, and fluttering green trees line the far terrace glowing crisp against fluffy noon clouds. The bright floating wide shot celebrates sparkling aquatic refreshment, playful summertime innocence, and breezy holiday brightness.",
     "promptTokens": [
       "outdoor swimming pool",
-      "sparkling water",
-      "transparent swim ring",
-      "floating",
+      "turquoise pool water",
+      "inflatable float ring",
+      "strawberry popsicle",
+      "white sun caustics",
+      "poolside tiles",
+      "deck parasols",
+      "summer green trees",
+      "bright blue sky",
+      "fluffy noon clouds",
+      "floating bubbles",
+      "seated in float ring",
       "holding popsicle",
-      "eating popsicle",
       "puffed cheeks",
-      "tsundere pout",
-      "looking to the side",
-      "water droplets",
-      "summer afternoon",
-      "bright sunlight",
-      "caustic water reflections",
-      "slightly high angle",
-      "medium shot",
-      "depth of field"
+      "off-camera gaze",
+      "playful shy charm",
+      "sparkling water ripples",
+      "high noon sunlight",
+      "glossy vinyl reflections",
+      "crisp shadows",
+      "refreshing summer mood",
+      "vibrant daylight",
+      "wide hovering shot",
+      "shallow depth of field",
+      "detailed water clarity",
+      "clean aquatic palette",
+      "photo background",
+      "1girl"
     ],
     "negativeTokens": [],
-    "animaCaption": "From a slightly high medium angle over a sunlit outdoor pool, she floats in a striped swim ring holding a fruit popsicle with puffed cheeks and a sidelong tsundere pout amid sparkling water reflections.",
+    "animaCaption": "She rests playfully inside a colorful inflatable float ring drifting across a sparkling sunlit outdoor swimming pool. Holding a chilled fruit popsicle in one hand while steadying the glossy ring edge with the other, she puffs her cheeks shyly to the side. Brilliant blue water ripples shimmer with crisp white caustics beside distant white poolside tiles, deck umbrellas, and green trees. Clean high-noon sunshine paints vivid highlights across drifting pool bubbles and clear sky reflections. The bright wide aquatic framing radiates carefree summer refreshment, joyful lightness, and crisp sparkling energy.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "swimming_pool",
-      "swim_ring",
-      "floating",
-      "popsicle",
-      "puffed_cheeks",
-      "tsundere_pout",
-      "summer_afternoon",
-      "sparkling_water",
-      "slightly_high_angle",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "inflatable float ring",
+        "bbox": [
+          0.48,
+          0.2,
+          0.9,
+          0.76
+        ]
+      },
+      {
+        "caption": "fruit popsicle",
+        "bbox": [
+          0.34,
+          0.48,
+          0.52,
+          0.62
+        ]
+      },
+      {
+        "caption": "poolside umbrella",
+        "bbox": [
+          0.04,
+          0.68,
+          0.36,
+          0.96
+        ]
+      }
     ]
   }
 }

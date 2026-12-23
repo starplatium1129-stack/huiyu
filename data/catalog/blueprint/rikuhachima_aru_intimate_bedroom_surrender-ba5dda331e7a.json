@@ -1,46 +1,57 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_intimate_bedroom_surrender",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2111,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "rikuhachima_aru_intimate_bedroom_surrender",
     "characterId": "rikuhachima_aru",
     "outfitId": "silk_camisole_nightwear",
-    "title": "陆八魔阿露 · 私密居室的娇羞依赖温存",
+    "title": "陆八魔阿露 · 柔光居室的枕畔浅歇",
     "category": "深层欢愉",
-    "description": "只有床头微弱暖光映照的私密卧室，松软凌乱的床褥间，阿露身着轻薄修身的黑色蕾丝吊带。酒红色的大波浪长发铺散在枕上，雪白香肩与锁骨在暗光下诱人起伏。她侧卧在被褥上，将羞红发烫的面颊埋在老师掌心，展现出无与伦比的极尽顺从与深层依恋。",
-    "recommendedSize": "832x1216",
-    "location": "cozy private bedroom master bed",
-    "action": "她侧卧在被褥上，将羞红发烫的面颊埋在老师掌心，展现出无与伦比的极尽顺从与深层依恋",
+    "description": "暖灯轻柔的私密居室里，她慵懒侧卧在松软的枕畔，微红的双颊轻蹭着柔和布面，眉眼褪去平日强撑的威严，露出安静依赖的温柔神色。",
+    "recommendedSize": "1536x960",
+    "location": "暖光静谧、枕被柔和的居家主卧床畔",
+    "action": "放松地侧卧在松软的堆叠枕头上，微微垂眼轻靠枕沿，指尖轻拽身侧被角一端。",
     "timeOfDay": "night",
-    "lighting": "seductive warm golden bedside lamp with soft dim silhouettes",
-    "camera": "high-angle bedside perspective looking down at soft mattress, looking up, warm lamplight, medium shot",
-    "mood": "温存与柔媚",
-    "promptProse": "Captured from a tender high-angle perspective beside the lamplit bed, Rikuhachima Aru reclines across the soft sheets in a sheer black lace camisole, turning her flushed cheek into a warm caress while looking up with devoted golden eyes.",
+    "lighting": "床头小灯透出如蜜般温软的琥珀光，勾勒出柔软发丝与宁静的室内轮廓",
+    "camera": "床侧贴近低机位斜拍，前景虚化床单褶皱与床头花瓶，营造柔暖私密感",
+    "mood": "依恋、羞怯、卸下防备后的极尽温柔",
+    "promptProse": "Reclining peacefully on her side across layers of plush pale bedding, she tucks her slightly flushed cheek softly into the curve of a plump pillow while turning her quiet gaze away toward warm lamplight glowing across the bedside wall. Resting on the dark walnut nightstand immediately nearby sit a glowing pleated bedside lamp, a small ceramic water carafe with a matching tumbler, and a tiny folded paper bookmark. Slight creases across the rumpled duvet, a small wooden comb resting beside the tray, and soft shadows tucked between pillows heighten gentle domestic intimacy. Heavy draped curtains shield the left window against midnight darkness, framed minimalist wall sketches sit calmly on the right, and a dim hallway doorway fades softly into the background. Warm honey-colored lamp radiance softens deep violet room shadows as peaceful stillness fills a low bedside diagonal candid frame.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "black lace camisole",
-      "bare shoulders",
-      "collarbone",
-      "lying on bed",
-      "bedroom",
+      "reclining",
+      "side lying",
+      "plush pillows",
+      "cozy bedroom",
+      "photo background",
+      "looking away",
+      "off-camera gaze",
+      "soft blush",
       "bedside lamp",
-      "warm soft lighting",
-      "heavy blush",
-      "devoted gaze",
-      "from above",
-      "high angle",
-      "looking up",
-      "medium shot",
-      "depth of field"
+      "walnut nightstand",
+      "water carafe",
+      "glass tumbler",
+      "duvet creases",
+      "heavy drapes",
+      "wall sketches",
+      "dim doorway",
+      "honey amber light",
+      "violet shadows",
+      "warm intimacy",
+      "gentle mood",
+      "unguarded calm",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic softness",
+      "quiet night",
+      "tender"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a tender high-angle bedside perspective looking down across the soft sheets, Aru reclines in a sheer black lace camisole gazing up with melted golden eyes.",
+    "animaCaption": "Reclining softly on her side across lush pale pillows, she rests her faintly flushed cheek snugly against the soft fabric while gazing away toward warm bedside lamplight. A pleated lamp, ceramic water carafe, and tiny bookmark sit on the dark walnut nightstand. Soft duvet folds, a stray cord, and deep pillow shadows add quiet warmth. Heavy night drapes hang left, minimalist sketches rest right, and a dim doorway softens behind. Honey-amber light balances cool bedroom shadows in a low bedside diagonal candid view.",
     "isNsfw": false,
     "rating": "R15",
     "sampleRating": "R15",
@@ -57,6 +68,41 @@
       "high_angle",
       "looking_up",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing pleated bedside lamp on a walnut nightstand",
+        "bbox": [
+          0.16,
+          0.02,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "heavy draped curtains shielding a dark bedroom window",
+        "bbox": [
+          0.04,
+          0.72,
+          0.76,
+          0.98
+        ]
+      },
+      {
+        "caption": "a ceramic water carafe and tumbler beside the lamp",
+        "bbox": [
+          0.54,
+          0.2,
+          0.84,
+          0.36
+        ]
+      }
     ]
   }
 }

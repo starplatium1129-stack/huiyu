@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "utaha_old_library_manuscript",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1427,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "utaha_old_library_manuscript",
     "title": "霞之丘诗羽 · 旧书馆的稿纸晨光",
     "category": "校园日常",
     "characterId": "kasumigaoka_utaha",
-    "description": "晨光从高窗落下，诗羽坐在旧书架间的长桌前，稿纸铺满桌面。她咬着钢笔尾端思考的样子罕见地认真，白衬衫的袖口挽到手肘——「嗯？被看到了呢……灵感这种东西是偷懒者的借口。写作，靠的是纪律。……不过，你坐过来的话，效率确实会变高就是了。」",
-    "location": "旧书馆长桌",
-    "action": "咬笔杆思考写稿，挽袖白衬衫，红瞳认真",
+    "description": "清晨薄光穿过旧书馆高窗，她端坐在深色长桌前手执钢笔轻抵唇侧，凝神思考散落满桌的手写稿纸。",
+    "location": "清晨安静古朴的旧书馆木质长桌",
+    "action": "坐在旧书馆实木长桌前，一手按住摊开的方格稿纸，另一手将笔杆末端轻抵唇边陷入沉思，目光停留在未完的文稿上。",
     "timeOfDay": "清晨",
-    "lighting": "高窗落下的丁达尔晨光",
-    "camera": "medium shot, manuscript writing, dust motes, focused mood",
-    "mood": "作家纪律、罕见认真",
+    "lighting": "清晨斜阳穿过彩格玻璃窗照亮桌面稿纸，灰尘在光柱中缓缓飘浮，四周书架呈深褐冷影。",
+    "camera": "斜侧低位桌沿抓拍，透过墨水瓶与书堆前景凸显知性专注的创作氛围。",
+    "mood": "知性、认真、沉思、静谧清晨",
     "sceneTags": [
       "library",
       "writing",
@@ -27,20 +27,37 @@
       "focused",
       "daily"
     ],
-    "promptProse": "Seated at the library table, Utaha rests the pen end against her lips over the manuscript. A morning beam from the high window crosses the scattered pages and her writing hand, revealing dust in the air.",
+    "promptProse": "She sits upright at a long dark wooden desk inside an old campus library, pressing one palm flat beside stacked manuscript sheets while lightly touching the blunt end of a fountain pen to her lower lip in deep thought. A glass ink bottle, a small brass reading lamp, and a half-empty porcelain coffee cup anchor the foreground table. Creative study clutter includes crossed-out draft pages, crumpled paper balls near her elbow, and sticky flags sticking out of reference novels. To the left tall arched windows channel beams of pale morning light, to the right floor-to-ceiling antique bookcases tower upward, and quiet study aisles vanish into shadows in the background. Cool dawn beams slice across warm brass lamp highlights as dust sparkles in the stillness, framed from a candid low desk angle.",
     "promptTokens": [
-      "rolled sleeves",
-      "manuscript",
-      "pen",
-      "library",
-      "medium shot",
-      "sitting",
-      "pen to lips",
-      "focused",
-      "morning light"
+      "sitting at long desk",
+      "pen near lip",
+      "off-camera gaze",
+      "looking at manuscript",
+      "old campus library",
+      "dark wooden desk",
+      "handwritten manuscript sheets",
+      "fountain pen",
+      "glass ink bottle",
+      "brass reading lamp",
+      "porcelain coffee cup",
+      "crumpled draft papers",
+      "sticky page flags",
+      "reference novels",
+      "arched morning windows",
+      "antique bookcases",
+      "shadowed library aisles",
+      "morning sunbeams",
+      "floating dust particles",
+      "cool warm contrast",
+      "thoughtful expression",
+      "literary quiet mood",
+      "candid low angle",
+      "foreground ink bokeh",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -50,6 +67,41 @@
       "daily",
       "school"
     ],
-    "animaCaption": "The pen end rests against her lips above the manuscript beneath the high window."
+    "animaCaption": "She sits at a long dark desk in an old library, one hand on manuscript pages while resting a fountain pen end thoughtfully near her lip. A glass ink bottle, brass lamp, and porcelain coffee cup sit in the foreground. Crossed-out drafts, crumpled paper, and book flags scatter across the table. Arched morning windows shine on the left, tall antique bookcases rise on the right, and shadowed aisles recede behind. Crisp morning sunbeams meet warm lamp glow in a candid low angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "scattered manuscript pages, ink bottle, and coffee cup on dark wood",
+        "bbox": [
+          0.56,
+          0.16,
+          0.92,
+          0.72
+        ]
+      },
+      {
+        "caption": "tall arched library window glowing with morning sunbeams on the left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.6,
+          0.28
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling antique bookcases lining the right wall",
+        "bbox": [
+          0.08,
+          0.72,
+          0.82,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_cafe_pencil",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3100,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.156Z",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "virtuosa_arknights_cafe_pencil",
     "characterId": "virtuosa_arknights",
@@ -12,11 +12,11 @@
     "title": "塑心 · 咖啡馆里的旋律",
     "category": "泰拉日常",
     "description": "听见街头传来的短促旋律，她拿起笔把它记在纸巾背面，又轻轻敲了两下桌面。",
-    "location": "咖啡馆",
-    "action": "在纸上写下旋律",
+    "location": "午后斜阳洒落的街角木质咖啡馆",
+    "action": "安坐在靠窗圆桌前，手执细木铅笔在空白五线谱上轻声记录流动旋律",
     "timeOfDay": "午后",
     "lighting": "咖啡馆窗光",
-    "camera": "俯角中景，纸笔与咖啡同框",
+    "camera": "diagonal cafe-window framing across the marble tabletop with soft street bokeh outside",
     "mood": "若有所思",
     "sceneTags": [
       "sitting",
@@ -27,29 +27,78 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Seated at a small cafe table by a rain-streaked window, Virtuosa scribbles fleeting musical staves onto a paper napkin using a fine-tipped brass fountain pen. A steaming porcelain cup of espresso on a marble tabletop and blurred cobblestone streets outside complete the quiet afternoon mood.",
-    "animaCaption": "Her pen glides across the paper napkin as she notes down a sudden melody, a contemplative smile gracing her lips beside her warm coffee.",
+    "promptProse": "Afternoon sunlight slants through tall paned windows inside a refined quiet cafe where she sits comfortably on a bentwood chair at a small round table. Holding a slender wooden pencil delicately between her fingers, she inscribes neat musical notations across an open sheet of cream staff paper laid beside a white porcelain espresso cup. Her gaze tracks gracefully along the penciled notes, poised completely away from the lens. Behind her, dark espresso shelving, warm pendant bulbs, and soft reflections of passing street trees create cultured depth in gentle golden haze. Delicate natural grain and calm sunlit glass frame the unhurried rhythm of a serene musical afternoon.",
+    "animaCaption": "She sits beside a sunlit cafe window at a small round table, writing musical notes across cream staff paper with a wooden pencil. Her lowered gaze follows the tip of the pencil in quiet artistic immersion. A porcelain coffee cup, brass spoon, and small saucer sit nearby in diagonal window light. Warm pendant bulbs and blurred street foliage beyond the glass frame the cozy interior. Soft golden shadows give the scene a serene afternoon rhythm.",
     "promptTokens": [
-      "sitting",
+      "afternoon wooden cafe",
+      "seated at round table",
       "writing musical notes",
-      "fountain pen",
-      "paper napkin",
-      "coffee cup",
-      "porcelain saucer",
-      "silver teaspoon",
-      "cafe table",
-      "window light",
-      "blurred street view",
-      "indoor cafe",
-      "medium shot"
+      "wooden graphite pencil",
+      "open staff paper sheet",
+      "porcelain coffee cup",
+      "tall paned window",
+      "diagonal sunlight beams",
+      "bentwood cafe chair",
+      "warm pendant bulbs",
+      "blurred street foliage",
+      "lowered artistic gaze",
+      "brass coffee spoon",
+      "marble tabletop sheen",
+      "quiet cultured mood",
+      "shallow depth of field",
+      "golden amber highlights",
+      "rich cafe shadows",
+      "gentle poised posture",
+      "reflected window glass",
+      "peaceful solo afternoon",
+      "cream and espresso tones",
+      "diagonal window framing",
+      "fine paper texture",
+      "soft atmospheric haze",
+      "serene creative moment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "music staff paper",
+        "bbox": [
+          0.6,
+          0.36,
+          0.86,
+          0.64
+        ]
+      },
+      {
+        "caption": "wooden pencil",
+        "bbox": [
+          0.48,
+          0.44,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "porcelain coffee cup",
+        "bbox": [
+          0.56,
+          0.66,
+          0.74,
+          0.8
+        ]
+      }
+    ]
   }
 }

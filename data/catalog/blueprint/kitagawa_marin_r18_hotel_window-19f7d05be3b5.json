@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_r18_hotel_window",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 502,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "靠在酒店窗座，一条腿沿着玻璃伸展，一手撑稳坐垫。",
+    "action": "斜倚在宽大窗座软垫上，一条腿沿着落地玻璃自然舒展，一手轻撑坐垫安静凝望窗外夜景",
     "adult": true,
     "adultArtistHint": "@tiv",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot, low-angle three-quarter backlit side view along the hotel glass",
+    "camera": "wide cinematic high-rise hotel angle sweeping along the cushioned window ledge against sprawling bokeh city lights",
     "category": "成人",
     "characterId": "kitagawa_marin",
     "description": "成年海梦靠在酒店落地窗旁的窗座上，一条腿沿着玻璃伸展，颈间保留细项圈；窗外霓虹映进室内。",
     "id": "kitagawa_marin_r18_hotel_window",
     "kreaStyleHint": "",
     "lighting": "warm room light and glittering city view",
-    "location": "高层酒店房间",
+    "location": "夜晚璀璨城市灯火的高层酒店房间落地窗座",
     "mood": "大胆娇羞",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -26,26 +26,39 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Framed from a sensuous low three-quarter side perspective along the floor-to-ceiling hotel glass at night, Marin reclines completely nude wearing only a choker on the window seat, propping herself on one palm while extending a slender leg along the windowpane as neon city glow backlights her curves and warm room light softens her face.",
+    "promptProse": "Perched comfortably along the wide cushioned ledge of a high-rise hotel window deep at night, she leans sideways against the sleek glass mullion overlooking a glittering ocean of skyline lights. One knee stays drawn close while her other leg extends casually along the soft bench cushion, supported lightly by one palm pressed firmly into the fabric behind her. Her serene, admiring gaze drifts outward toward sweeping amber highway ribbons and sparkling skyscraper grids receding toward the dark horizon. Subtle interior reflection glows softly across the cool windowpane alongside the dim golden pool of a recessed hotel floor lamp. Sophisticated dark slate tones juxtaposed with dazzling city bokeh cultivate a hushed, cinematic luxury night mood.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "nude",
-      "choker",
-      "reclining",
-      "leg up",
-      "window seat",
-      "neon lights",
+      "reclining sideways",
+      "window ledge",
       "hand on cushion",
-      "warm lighting",
-      "cityscape",
-      "backlighting",
-      "medium shot",
-      "low angle",
-      "three-quarter view",
-      "side angle"
+      "relaxed posture",
+      "looking outside",
+      "calm expression",
+      "floor-to-ceiling window",
+      "city skyline",
+      "high-rise hotel",
+      "bokeh city lights",
+      "amber ribbons",
+      "glass reflections",
+      "plush cushion",
+      "dark drapes",
+      "recessed lamp",
+      "luxury suite",
+      "midnight",
+      "slate shadows",
+      "panoramic view",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "cinematic lighting",
+      "nocturnal mood",
+      "photo background",
+      "warm-cool contrast",
+      "sleek interior",
+      "quiet escape"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "hotel_room",
@@ -59,6 +72,41 @@
     ],
     "timeOfDay": "夜晚",
     "title": "喜多川海梦 · 夜景落地窗",
-    "animaCaption": "Shot from an intimate low three-quarter side angle against the neon-lit floor-to-ceiling hotel window, Marin reclines completely nude in only her choker on the window seat, steadying herself with one palm on the cushion as one long leg extends along the glass. City neon rims her silhouette while warm interior light models her breasts and face."
+    "animaCaption": "Relaxing along a wide upholstered window bench high above a sparkling metropolis at night, she leans smoothly against the dark window frame. One palm braces casually against the cushioned ledge as she stretches lazily beside the glass, her calm gaze absorbed by the panoramic skyline outside. Brilliant rivers of amber traffic and cool skyscraper bokeh shimmer across the horizon, casting faint colorful reflections across her poised silhouette. Soft dim lamplight from the sleek hotel suite warms the plush pillows and crisp dark drapes framing the view. Expansive scale and cinematic lighting capture a quiet, atmospheric nocturnal escape.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "window ledge",
+        "bbox": [
+          0.58,
+          0.08,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "city skyline",
+        "bbox": [
+          0.04,
+          0.04,
+          0.6,
+          0.96
+        ]
+      },
+      {
+        "caption": "throw pillow",
+        "bbox": [
+          0.42,
+          0.12,
+          0.66,
+          0.3
+        ]
+      }
+    ]
   }
 }

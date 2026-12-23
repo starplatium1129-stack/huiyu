@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1604,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_02",
-    "title": "毛利兰 · 侦探事务所的晚餐",
+    "title": "毛利兰 · 事务所厨房的暖意晚餐",
     "category": "日常生活",
     "characterId": "mouri_ran",
     "outfitId": "sfw_home_blue_apron",
-    "description": "毛利侦探事务所的厨房，她系着围裙把味噌汤端上桌，动作熟练；楼下传来父亲的声音，她习以为常地叹了口气——这个家没有她真不行。",
-    "location": "毛利侦探事务所厨房",
-    "action": "毛利侦探事务所的厨房，她系着围裙把味噌汤端上桌，动作熟练",
+    "description": "傍晚亮起暖灯的侦探事务所厨房里，她坐在餐桌旁微微弯身轻放冒着热气的味噌汤碗，神态娴熟而温柔。",
+    "location": "散发饭菜香气的事务所居家厨房与餐桌",
+    "action": "微弯身体坐在或轻倚餐桌边，双手稳稳将热气腾腾的漆器味噌汤碗放在木质餐垫上，垂眼检查摆盘细节。",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "evening_light",
-    "camera": "three-quarter side angle, slightly high angle, medium shot",
-    "mood": "自然日常",
+    "lighting": "头顶暖黄吊灯照亮温热木餐桌与食物光泽，窗外渐暗成静谧暮蓝色",
+    "camera": "斜侧平视近景，借前景筷托与小菜碟营造家常温度",
+    "mood": "踏实、温暖、熟悉如家般的烟火治愈感",
     "sceneTags": [
       "kitchen",
       "miso_soup",
@@ -29,24 +29,39 @@
       "slightly_high_angle",
       "medium_shot"
     ],
-    "promptProse": "Framed from a cozy slightly high three-quarter side angle between kitchen counter and dining table, Ran wears her blue home apron and steadies a tray of steaming miso-soup bowls with both hands as soft golden evening light drifts through the steam.",
+    "promptProse": "She leans forward over a wooden dining table from a chair, setting a steaming bowl of miso soup onto a placemat with her gaze lowered toward dinner. A porcelain plate of neatly arranged grilled fish, a small ceramic dish of pickled vegetables, and wooden chopsticks on porcelain holders fill the foreground. A stray rice grain beside a folded paper napkin, a soy sauce dispenser, a warm serving kettle, and subtle steam moisture along the table add lived-in realism. On the left a tidy compact kitchen counter sits beneath hanging utensils, on the right dark wood-framed windows look out onto dusk rooftops, and behind a glass doorway leads toward an office hall. Warm golden pendant lighting contrasts cleanly with cool twilight blue outside as gentle ribbons of soup steam rise into the air, captured from a candid angled view.",
     "promptTokens": [
-      "miso soup",
-      "tray",
-      "blue apron",
-      "kitchen",
-      "evening",
-      "holding tray",
-      "both hands",
-      "steam",
-      "gentle smile",
-      "evening light",
-      "three-quarter side view",
-      "slightly high angle",
-      "medium shot"
+      "leaning over table",
+      "setting down soup bowl",
+      "looking at dinner",
+      "off-camera gaze",
+      "warm gentle smile",
+      "cozy home dining",
+      "wooden dining table",
+      "lacquered miso soup bowl",
+      "woven placemat",
+      "grilled fish plate",
+      "pickled vegetables dish",
+      "wooden chopsticks",
+      "soy sauce dispenser",
+      "serving kettle",
+      "folded paper napkin",
+      "compact kitchen counter",
+      "hanging utensils",
+      "dusk window rooftops",
+      "glass hallway door",
+      "evening dinner time",
+      "warm pendant light",
+      "cool twilight contrast",
+      "rising soup steam",
+      "comforting homey mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Viewed from a warm slightly high three-quarter angle in the detective agency kitchen at dusk, Ran carries a wooden tray of steaming miso soup toward the dining table in her blue home apron with a gentle evening smile."
+    "animaCaption": "She leans forward gently over a wooden dining table, setting down a steaming bowl of miso soup onto a woven placemat with a calm downward gaze. A plate of grilled fish, pickled vegetables, and chopsticks on porcelain rests anchor the spread. A folded napkin, soy dispenser, serving kettle, and faint moisture rings add homey realism. A tidy kitchen counter sits left, dusk windows overlook rooftops right, and a glass doorway leads behind to the office hall. Warm pendant light meets cool twilight and rising steam from a candid angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "lacquered miso soup bowl beside grilled fish and chopsticks on the foreground table",
+        "bbox": [
+          0.58,
+          0.24,
+          0.92,
+          0.68
+        ]
+      },
+      {
+        "caption": "compact tidy kitchen counter and hanging utensils along the left background",
+        "bbox": [
+          0.12,
+          0.02,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark wood-framed window overlooking evening blue rooftops on the right",
+        "bbox": [
+          0.08,
+          0.68,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

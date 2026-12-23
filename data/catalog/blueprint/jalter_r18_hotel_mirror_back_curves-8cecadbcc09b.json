@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "jalter_r18_hotel_mirror_back_curves",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 174,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "jalter_r18_hotel_mirror_back_curves",
     "characterId": "jeanne_alter",
-    "title": "贞德[Alter] · 暗黑圣堂的告解镜前",
-    "description": "暗黑圣堂告解室的雾镜前，成年黑贞一手扶镜框，另一只戴手套的手指划过水雾；不透明的镜面只映烛光，没有第二张面孔。",
+    "title": "贞德[Alter] · 暗黑圣堂告解镜前的雾气",
+    "description": "幽暗寂静的古老圣堂告解室镜前，她斜倚在深色橡木雕花台沿，指尖轻划过覆着薄雾的玻璃镜面。",
     "outfitId": "black_lace_gloves",
     "sceneTags": [
       "mirror",
@@ -19,20 +19,36 @@
       "shadow",
       "confessional"
     ],
-    "promptProse": "Adult Jeanne Alter traces a line through the fogged mirror with one gloved finger, bracing her other hand on its frame. The opaque glass shows candlelight without another face.",
+    "promptProse": "She leans sideways against a dark carved oak console before a tall fogged antique mirror, resting one hand firmly on the ornate bronze frame while tracing a slow line across the misty glass, her gaze fixed off-camera on the reflection edge. Two flickering beeswax candles in iron holders, a silver dish of ash, and a heavy velvet drape frame the foreground. Small moody clutter includes melted wax tears pooling on the wood, a stray brass key lying beside the candle base, and dust settled deep in the carvings. To the left rise tall arched stone ribs receding into darkness, to the right stretches a lattice wooden screen, and behind her glimmers faint silver moonlight from a high lancet window. Warm amber candlelight cuts sharply against cold slate-blue shadows as thin trails of smoke curl from a guttering wick, framed from a candid over-the-shoulder diagonal angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "black lace gloves",
-      "mirror",
-      "condensation",
-      "looking back",
-      "candlelight",
-      "from behind",
-      "hand on frame",
-      "night",
-      "medium shot"
+      "leaning against console",
+      "tracing fogged mirror",
+      "off-camera gaze",
+      "looking at mirror edge",
+      "gothic stone chamber",
+      "antique bronze mirror",
+      "fogged glass surface",
+      "carved oak console",
+      "beeswax candles",
+      "iron candle holders",
+      "melted wax pools",
+      "silver ash dish",
+      "brass key",
+      "velvet drape",
+      "arched stone ribs",
+      "wooden lattice screen",
+      "high lancet window",
+      "amber candlelight",
+      "slate-blue shadows",
+      "rising wick smoke",
+      "deep dramatic mood",
+      "brooding elegance",
+      "over-the-shoulder angle",
+      "diagonal composition",
+      "candid framing",
+      "depth of field",
+      "textured stone",
+      "chiaroscuro lighting"
     ],
     "negativeTokens": [
       "reflected face"
@@ -43,16 +59,51 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "暗黑大圣堂告解室镜前",
-    "action": "一手扶镜框，一根戴手套的手指在雾镜上划线。",
+    "location": "幽暗古老的圣堂雕花镜台前",
+    "action": "微前倾倚靠深色木质台沿，一手扶住古铜雕花镜框，另一手食指缓缓在凝结水雾的镜面划出一道细线",
     "timeOfDay": "深夜",
-    "lighting": "single flickering candle, deep violet shadows, dim mirror reflections",
-    "camera": "medium shot, from behind",
-    "mood": "孤傲暗燃",
-    "recommendedSize": "1152x1536",
+    "lighting": "低矮烛台摇曳的暖橙火光与高窗冷灰月色交织，映亮镜面水雾轨迹",
+    "camera": "越过肩侧的斜向构图，突出镜面划痕与深邃哥特氛围",
+    "mood": "冷冽深沉、孤傲静谧",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
-    "animaCaption": "One gloved finger traces the opaque mirror, which shows candlelight without another face."
+    "animaCaption": "She leans against a dark oak console before a fogged antique mirror, resting one hand on the bronze frame while tracing a line across the mist, gazing off-camera. Flickering beeswax candles, a silver ash dish, and a velvet drape anchor the foreground. Melted wax pools, a brass key, and fine dust add gothic texture. Arched stone ribs rise left, a wooden lattice screen sits right, and faint moonlight enters behind. Warm candlelight cuts cold slate shadows as smoke curls, shot from an over-the-shoulder angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall fogged antique mirror with bronze frame",
+        "bbox": [
+          0.08,
+          0.56,
+          0.72,
+          0.94
+        ]
+      },
+      {
+        "caption": "flickering beeswax candles on oak console",
+        "bbox": [
+          0.58,
+          0.6,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "caption": "arched dark stone ribs on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.74,
+          0.26
+        ]
+      }
+    ]
   }
 }

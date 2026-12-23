@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_dim_sum",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3106,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.135Z",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "swire_arknights_dim_sum",
     "characterId": "swire_arknights",
@@ -12,11 +12,11 @@
     "title": "诗怀雅 · 点心推车",
     "category": "泰拉日常",
     "description": "她掀开蒸笼看了一眼，熟练地点了几样，又记得给你留出挑选的机会。",
-    "location": "茶楼",
-    "action": "查看点心蒸笼",
+    "location": "雕花木窗透入晨光的雅致茶楼",
+    "action": "坐在八仙桌旁的圆木凳上兴致勃勃微微前倾，一手轻揭热气腾腾的竹蒸笼盖，目光明亮期待落在精致点心上。",
     "timeOfDay": "上午",
     "lighting": "茶楼暖光",
-    "camera": "中景，蒸笼和茶杯同框",
+    "camera": "lively angled teahouse view looking across stacked bamboo steamers and morning sunbeams",
     "mood": "愉快",
     "sceneTags": [
       "sitting",
@@ -27,26 +27,77 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Sitting at a round marble-top table in an authentic Lungmen dim sum parlor, Swire lifts the woven lid of a steaming bamboo basket on a passing cart to inspect fresh shrimp dumplings. White porcelain teapots and condiments crowd the table amidst lively teahouse chatter.",
-    "animaCaption": "Lifting the bamboo steamer lid with a satisfied nod at the steaming dumplings, she signals the server to set down three baskets.",
+    "promptProse": "She sits energetically forward on a polished rosewood stool beside a bustling morning dim sum cart inside an ornate traditional teahouse. Lifting the woven lid of a bamboo steamer with one graceful hand, she leans in delightedly as curling white steam drifts upward across the tabletop. Her sparkling gaze remains playfully locked on the delicate steamed dumplings revealed inside rather than the camera. Morning sunlight pours through carved wooden lattice windows, illuminating red paper lanterns, porcelain teapots, and stacked steamer baskets receding into soft chatter-filled depth. Rich bamboo gold, warm lacquer reds, and sunlit steam evoke vibrant morning indulgence.",
+    "animaCaption": "She leans brightly forward on a wooden teahouse stool beside a rolling dim sum cart, lifting a bamboo steamer lid with one hand. Warm fragrant steam spirals upward while her smiling gaze admires the fresh dumplings inside. Morning rays stream through carved timber lattice windows, gleaming off porcelain teapots and red paper lanterns overhead. Stacked bamboo baskets and lacquered chairs recede softly into the sunlit dining hall. Golden wood tones and lively steam evoke cheerful traditional morning charm.",
     "promptTokens": [
-      "sitting at teahouse table",
-      "inspecting bamboo steamers",
-      "dim sum cart",
-      "steaming dumplings",
-      "porcelain teapot",
-      "teacups",
       "traditional teahouse",
-      "warm morning light",
-      "medium shot"
+      "dim sum cart",
+      "bamboo steamer",
+      "rosewood stool",
+      "seated pose",
+      "lifting lid",
+      "rising steam",
+      "leaning forward",
+      "off-camera gaze",
+      "bright smile",
+      "porcelain teapot",
+      "lattice window",
+      "paper lanterns",
+      "lacquered chairs",
+      "morning sunbeams",
+      "steamed dumplings",
+      "bamboo gold",
+      "warm red accents",
+      "angled framing",
+      "vibrant morning",
+      "shallow depth",
+      "rich wood grain",
+      "festive mood",
+      "cozy steam",
+      "fantasy teahouse"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo steamer",
+        "bbox": [
+          0.54,
+          0.44,
+          0.78,
+          0.68
+        ]
+      },
+      {
+        "caption": "dim sum cart",
+        "bbox": [
+          0.48,
+          0.62,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "paper lantern",
+        "bbox": [
+          0.1,
+          0.1,
+          0.34,
+          0.26
+        ]
+      }
+    ]
   }
 }

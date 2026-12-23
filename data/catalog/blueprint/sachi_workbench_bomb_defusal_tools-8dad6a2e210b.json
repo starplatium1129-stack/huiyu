@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "sachi_workbench_bomb_defusal_tools",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1190,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:31:57.687955200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "sachi_workbench_bomb_defusal_tools",
-    "title": "小岭幸 · 地下工坊的硬核防爆拆解",
+    "title": "小岭幸 · 地下工坊的精密拆解",
     "category": "硬核反差",
     "characterId": "komine_sachi",
     "outfitId": "workbench_utility_apron",
     "coverageTags": [
       "tactical"
     ],
-    "description": "堆满电子元件、示波器与机械零件的地下隐秘工坊内，工作台上一盏强光台灯低垂。幸依然身穿女仆装，但手上却熟练地戴着防静电绝缘手套，正用精密的螺丝刀与线钳全神贯注地调试着一枚防爆引信装置。女仆围裙与硬核军工仪器的极致反差，完美诠释了美浜学园第一全能者的深不可测。",
-    "location": "地下隐密车库机械工作台前",
-    "action": "手持螺丝刀与线钳俯身专注检修防爆引信，强光灯照射操作台，神情冷静专业",
+    "description": "夜间寂静的地下工坊中，强光台灯精准照亮操作台，她俯身坐在金属转凳上手持精密螺丝刀与线钳，神情冷静专注地检修复杂模块。",
+    "location": "夜间强光照明的地下隐密机械工坊工作台前",
+    "action": "微微俯身坐在机械工作台前的金属转凳上，双手稳稳握住细口螺丝刀与绝缘线钳，全神贯注低头调整台面上错综复杂的精密线路。",
     "timeOfDay": "夜间",
-    "lighting": "聚焦于工作台零件上的极高对比度冷白聚光灯与周围幽暗阴影",
-    "camera": "medium shot, high angle, hands and workbench visible",
-    "mood": "冷静硬核",
+    "lighting": "头顶工业强光悬臂灯洒下冷白聚焦光束，照亮金属零件与电路板，四周工坊角落深邃幽暗",
+    "camera": "斜俯近景抓拍，以散落工具与精密零件盒作前景层次",
+    "mood": "冷静精密、硬核专注、地下工坊的冷冽机械美感",
     "sceneTags": [
       "workshop",
       "workbench",
@@ -31,21 +31,75 @@
       "focused",
       "pink_hair"
     ],
-    "promptProse": "Sachi bends over the apparatus with a screwdriver in one gloved hand and wire cutters in the other, watching the small assembly on the workbench. The cold-white lamp isolates her hands and the metal parts against the dim workshop.",
+    "promptProse": "She leans intently forward from a swivel workshop stool over a scarred steel workbench, gripping a precision screwdriver and wire cutters steadily as her focused gaze stays locked onto an intricate metallic housing. Nearby rest a bright articulated overhead work lamp casting a crisp cone of light, an open magnetic tray sorted with tiny brass screws, and coiled spools of insulated colored wiring. Small details include a greasy cotton rag, smudged schematic blueprints pinned flat beneath a heavy hex wrench, and an empty tin coffee mug darkened with age. To the left, a perforated pegboard bristles with hanging pliers and calipers; to the right, heavy shelving stacked with battered toolboxes fades into the garage background. Stark cool white task lighting slices through deep warm workshop shadows as faint dust motes float inside the beam, in a candid angled high-side shot.",
     "promptTokens": [
-      "gloves",
-      "workbench",
-      "screwdriver",
-      "electronics",
-      "desk lamp",
-      "medium shot",
-      "leaning forward",
+      "sitting on workshop stool",
+      "leaning over workbench",
+      "holding precision tools",
+      "looking down at device",
+      "off-camera gaze",
+      "underground workshop",
+      "scarred steel bench",
+      "precision screwdriver",
       "wire cutters",
-      "focused",
-      "cold white lamp"
+      "intricate metallic housing",
+      "articulated work lamp",
+      "magnetic screw tray",
+      "brass screws",
+      "colored wire spools",
+      "greasy cotton rag",
+      "schematic blueprints",
+      "heavy hex wrench",
+      "old tin mug",
+      "hanging tool pegboard",
+      "garage storage shelves",
+      "battered toolboxes",
+      "stark cool white light",
+      "deep shadowy background",
+      "floating dust motes",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "focused calm mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
-    "animaCaption": "One gloved hand holds the screwdriver while the other holds the wire cutters."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She leans forward from a metal stool over a scarred steel workbench, holding a precision screwdriver and wire cutters while focused on a complex metallic mechanism. An articulated work lamp, a magnetic tray of brass screws, and spools of colored wire fill the midground. A greasy rag, schematic blueprints under a heavy wrench, and an old tin mug clutter the bench. A tool-covered pegboard hangs left, while heavy shelving and toolboxes vanish into darkness rightward. Stark cool task light cuts deep garage shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "intricate metallic mechanism and magnetic tray of brass screws",
+        "bbox": [
+          0.56,
+          0.5,
+          0.84,
+          0.8
+        ]
+      },
+      {
+        "caption": "articulated overhead work lamp casting bright cool light",
+        "bbox": [
+          0.06,
+          0.64,
+          0.38,
+          0.9
+        ]
+      },
+      {
+        "caption": "perforated wall pegboard holding hanging pliers and calipers",
+        "bbox": [
+          0.14,
+          0.03,
+          0.68,
+          0.26
+        ]
+      }
+    ]
   }
 }

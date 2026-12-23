@@ -1,45 +1,55 @@
 {
   "kind": "blueprint",
   "id": "ikaros_school_poolside_sukumizu_sit",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1212,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐在池边双腿浸水紧抱大西瓜，死库水贴身水珠滚落，眼神好奇注视水面波纹",
-    "camera": "bright slightly high three-quarter poolside angle looking down across rippling water as she tests watermelon buoyancy, medium shot",
+    "action": "安静坐在泳池浅水蓝砖台阶边，双手轻搂着浸在凉水里的大西瓜，垂眼好奇地注视水面荡开的波纹。",
+    "camera": "低角度斜侧近景，前景西瓜表面水珠与浅波清晰，池水与看台虚化在后。",
     "category": "夏日校园",
     "characterId": "ikaros",
     "coverageTags": [
       "summer"
     ],
-    "description": "夏日蝉鸣阵阵的空美中学露天游泳池畔，伊卡洛斯身穿深蓝色连体死库水，胸前白名牌端端正正写着她的名字。她双腿并拢坐在波光粼粼的瓷砖水边，微微前倾，用双手将大西瓜缓缓放低到浅水中，好奇地观察着西瓜的浮力。清凉的池水沾湿了她洁白的羽毛与粉色发丝，水珠在微翘的鼻尖晶莹闪烁。",
+    "description": "正午晴空万里，清澈碧蓝的露天泳池水面泛着粼粼碎光，浅水台阶边放着浑圆大西瓜。",
     "id": "ikaros_school_poolside_sukumizu_sit",
-    "lighting": "盛夏炽烈阳光与碧蓝池水反射的跳跃焦散光斑",
-    "location": "中学露天游泳池深蓝浅水台阶处",
-    "mood": "清凉童趣",
+    "lighting": "明亮通透的正午日光穿透清冽蓝水，在池壁瓷砖上投射出跃动的网状水光。",
+    "location": "正午晴朗的露天泳池浅水台阶处。",
+    "mood": "纯真、清凉、夏日",
     "negativeTokens": [],
     "outfitId": "school_swimsuit",
-    "promptProse": "Captured from a bright slightly high three-quarter angle along the tiled school poolside at noon, Ikaros leans forward in her dark school swimsuit carefully lowering a watermelon into the shimmering ripples with both hands while her white wings stay neatly folded behind her.",
+    "promptProse": "She sits quietly on the submerged blue-tiled step of a sunlit outdoor swimming pool, cradling a large striped watermelon resting in cool water while gazing off-camera at shimmering circular ripples. A small plastic water pail, a bright floating kickboard, and wet poolside tiles anchor the foreground edge. Sparkling splash droplets, faint lane-line reflections, and stray sunlit foam specks scatter cheerful midday clutter. Crisp lane dividers stretch straight toward distant shaded stands on the left, while bright sky reflections and chain-link fencing shimmer far across the right backdrop. Brilliant noon sunlight dances cleanly over cool cerulean water caustics as gentle ripples spread outward, photographed from a candid angled camera.",
     "promptTokens": [
-      "sitting",
-      "watermelon",
-      "folded wings",
-      "poolside",
-      "water",
-      "noon",
-      "leaning forward",
-      "both hands",
-      "water reflection",
-      "medium shot",
-      "sunlight",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "looking down",
-      "depth of field"
+      "sitting on pool step",
+      "holding watermelon",
+      "off-camera gaze",
+      "looking at ripples",
+      "outdoor swimming pool",
+      "midday summer sun",
+      "blue-tiled step",
+      "striped watermelon",
+      "plastic pail",
+      "floating kickboard",
+      "water droplets",
+      "lane dividers",
+      "shaded stands",
+      "chain-link fence",
+      "cerulean water",
+      "water caustics",
+      "sky reflections",
+      "bright daylight",
+      "cool water contrast",
+      "refreshing mood",
+      "quiet curiosity",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "swimming_pool",
       "poolside",
@@ -56,9 +66,44 @@
       "depth_of_field"
     ],
     "timeOfDay": "正午",
-    "title": "伊卡洛斯 · 校园泳池边的西瓜浮力实验",
+    "title": "伊卡洛斯 · 校园泳池边午后西瓜",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a bright slightly high three-quarter angle along the sunlit pool edge, she leans forward lowering a striped watermelon partway into shimmering water between her legs with wings neatly folded."
+    "animaCaption": "She sits calmly along the shallow blue step of an open-air pool, holding a round striped watermelon while watching water ripples off-camera. A plastic bucket, a colorful kickboard, and glistening tiles border the edge. Flying splash drops and dancing light reflections enrich the wet surface. Blue lane ropes pull deep toward shaded stands on the left, while bright sky glare and fences line the far right. Strong midday sun highlights crisp cerulean water caustics as rings ripple softly outward, shot from a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "large striped watermelon glistening inside cool shallow water",
+        "bbox": [
+          0.58,
+          0.24,
+          0.88,
+          0.56
+        ]
+      },
+      {
+        "caption": "bright floating kickboard and small plastic bucket on deck",
+        "bbox": [
+          0.6,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "blue pool lane dividers stretching toward shaded stands",
+        "bbox": [
+          0.12,
+          0.04,
+          0.52,
+          0.32
+        ]
+      }
+    ]
   }
 }

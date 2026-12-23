@@ -1,42 +1,95 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_beach_sunset_bikini",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1951,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_ichika_beach_sunset_bikini",
-    "title": "中野一花 · 落日金滩的微醺漫步",
+    "title": "中野一花 · 落日金滩的温柔晚霞",
     "outfitId": "summer_beach_bikini",
     "category": "海滩假日",
     "description": "夏日傍晚海浪轻拍浅滩，一花赤足踩在湿润的金色细沙上。海风拂动微蓬发丝，她回过身向身后的少年伸出手掌，晚霞为她镀上一层温柔金边。",
-    "recommendedSize": "832x1216",
-    "location": "tropical beach shoreline",
-    "action": "海风拂动微蓬发丝，她回过身向身后的少年伸出手掌，晚霞为她镀上一层温柔金边",
+    "recommendedSize": "1536x960",
+    "location": "晚霞染金的热带海滩轻浪水畔",
+    "action": "屈膝坐在退潮湿润的金色沙滩上，一手轻撑身侧细沙，另一手柔和地向海风方向伸展，回头露出带着晚霞金边的浅笑",
     "timeOfDay": "sunset",
     "lighting": "golden sunset glow, warm highlights",
-    "camera": "full_body",
+    "camera": "wide golden backlit coastal framing across sparkling low-tide surf reflections",
     "mood": "温存与宁静",
-    "promptProse": "Walking barefoot along the glistening shoreline at sunset, Nakano Ichika wears a stylish yellow criss-cross bikini and a fluttering sheer white capelet. The golden horizon reflects off the gentle ocean waves as she looks warmly at the viewer.",
+    "promptProse": "Seated relaxed upon the smooth wet sand of a tropical shoreline bathed in rich sunset gold, she braces her left palm comfortably behind her hip while drawing her knees lightly inward. Her right hand stretches gracefully outward toward the curling amber sea foam as cool evening gusts ruffle her wind-tousled hair across one cheek. Turning her face gently toward the glowing coastal horizon, she smiles with effortless warmth and quiet affection framed by brilliant golden rim light. Mirror-like sheets of receding tide reflect blazing coral and peach clouds above distant silhouettes of leaning palm trees. The tranquil ocean breeze and melting twilight palette capture an unhurried, deeply romantic seaside evening.",
     "promptTokens": [
-      "beach",
-      "ocean",
+      "solo",
+      "1girl",
+      "seated",
       "wet sand",
-      "reaching out",
-      "turning back",
-      "gentle smile",
-      "soft blush",
-      "golden hour",
+      "leaning back",
+      "outstretched hand",
+      "looking away",
+      "warm smile",
+      "wind-blown hair",
+      "relaxed pose",
+      "tropical beach",
+      "shoreline",
+      "low tide",
+      "sea foam",
+      "water reflection",
+      "distant palms",
       "sunset",
-      "warm lighting",
-      "full body"
+      "golden hour",
+      "coral clouds",
+      "peach sky",
+      "rim lighting",
+      "backlighting",
+      "sparkling waves",
+      "evening breeze",
+      "romantic mood",
+      "coastal scenery",
+      "warm palette",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Walking barefoot along the wet sunset sand, she reaches back with a tender golden-hour smile.",
+    "animaCaption": "She sits comfortably on smooth wet sand along a tropical shoreline glowing vividly with golden sunset light. Bracing one hand lightly against the sand, she extends her other palm playfully toward the lapping amber surf. Her warm, relaxed smile catches brilliant sunset rim lighting as she glances peacefully across the glittering water horizon. Receding sheets of foam mirror coral clouds and soft violet sky beneath distant dark palm silhouettes. Gentle evening ocean breeze and luminous dusk reflections seal the dreamy coastal scene.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_ichika"
+    "characterId": "nakano_ichika",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "sparkling low-tide surf reflecting blazing coral and amber dusk clouds",
+        "bbox": [
+          0.28,
+          0.56,
+          0.94,
+          0.98
+        ]
+      },
+      {
+        "caption": "smooth glistening wet sand washed lightly with receding sea foam",
+        "bbox": [
+          0.64,
+          0.04,
+          0.96,
+          0.64
+        ]
+      },
+      {
+        "caption": "distant silhouette palm trees swaying beneath glowing peach sky",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.34
+        ]
+      }
+    ]
   }
 }

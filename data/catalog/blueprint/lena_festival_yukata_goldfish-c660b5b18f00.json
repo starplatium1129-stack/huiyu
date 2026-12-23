@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_festival_yukata_goldfish",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1355,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "蹲在金鱼摊边，举起托着红金鱼的纸网，回头向画外同伴微笑",
+    "action": "蹲在金鱼摊浅水池边，轻轻举起托着红金鱼的纸网，偏头望向身侧的灯笼与水波微笑",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "medium close-up, warm lantern glow, festival bokeh, joyful energy",
+    "camera": "elevated three-quarter framing, warm shallow depth",
     "category": "和风祭典",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -25,24 +25,36 @@
     "mood": "反差萌爆击、心动夜祭",
     "negativeTokens": [],
     "outfitId": "festival_navy_yukata",
-    "promptProse": "Still crouching beside the stall, Lena turns toward the viewer with a red goldfish resting in the raised paper net. Lantern light warms her smile while distant fireworks glimmer beyond the booths.",
+    "promptProse": "Crouched low beside a shallow cedar goldfish scooping basin at a lively summer festival stall, she steadies her balance with one hand near the wet wooden rim. Her other hand lifts a delicate paper scoop holding a bright vermilion goldfish shimmering inside a drop of clear water. Turning her face slightly to the side, she smiles softly toward the rippling reflections and glowing lanterns across the booth. Strings of warm paper lanterns hang overhead, casting dappled golden light across wet cobblestones, wooden stall frames, and plastic water bowls. Distant blurred figures and amber lantern glow fill the narrow festival alley receding into the dark blue evening.",
     "promptTokens": [
-      "hair up",
-      "crouching",
-      "goldfish scooping",
-      "holding paper scoop",
-      "goldfish",
-      "looking back",
-      "bright smile",
-      "festival",
-      "red lanterns",
-      "fireworks",
-      "bokeh",
-      "night",
-      "warm lighting",
-      "high angle"
+      "summer festival",
+      "goldfish scooping stall",
+      "wooden water trough",
+      "vermilion goldfish",
+      "paper scoop",
+      "crouching pose",
+      "sideways smile",
+      "hanging paper lanterns",
+      "warm amber glow",
+      "wet cobblestones",
+      "rippling water",
+      "water reflections",
+      "cedar booth frame",
+      "shallow depth of field",
+      "festival alley",
+      "twilight sky",
+      "soft bokeh",
+      "clear water droplets",
+      "handheld scoop",
+      "nostalgic mood",
+      "lantern strings",
+      "elevated angle",
+      "three quarter framing",
+      "dappled light",
+      "river pebbles",
+      "evening haze"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "festival",
@@ -55,7 +67,42 @@
       "daily"
     ],
     "timeOfDay": "夜晚",
-    "title": "芙拉蒂蕾娜 · 夏祭浴衣与金鱼",
-    "animaCaption": "Crouched beside the festival booth with her silver hair pinned up, Lena turns back in her navy yukata and lifts a paper scoop cradling a bright red goldfish. Warm red lanterns glow across her delighted smile while distant fireworks burst overhead."
+    "title": "芙拉蒂蕾娜 · 夏祭摊畔的红金鱼",
+    "animaCaption": "She crouches beside a shallow wooden goldfish scooping basin along a narrow summer festival alley lit by hanging paper lanterns. Lifting a fragile paper scoop, she watches a vermilion goldfish shimmer against the warm evening light with a gentle sideways smile. Clear water ripples over dark river stones inside the trough, reflecting flickering lantern amber across her hands and the wet booth rim. Weathered timber stall posts, ceramic bowls, and glowing lantern rows frame the background alley. Warm shallow focus softens the distant festival crowd against a deep twilight sky.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.92,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "shallow wooden goldfish scooping trough filled with water",
+        "bbox": [
+          0.56,
+          0.14,
+          0.98,
+          0.86
+        ]
+      },
+      {
+        "caption": "hanging warm paper festival lanterns glowing overhead",
+        "bbox": [
+          0,
+          0.04,
+          0.28,
+          0.96
+        ]
+      },
+      {
+        "caption": "delicate paper scoop carrying a red goldfish",
+        "bbox": [
+          0.34,
+          0.56,
+          0.52,
+          0.72
+        ]
+      }
+    ]
   }
 }

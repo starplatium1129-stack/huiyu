@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3228,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "dusk_arknights_swimsuit_allure",
     "characterId": "dusk_arknights",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "sumi_bamboo_shoulder_swimsuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -22,11 +22,11 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "title": "夕 · 海角墨岩上的意境写生小憩",
-    "action": "横卧在突出于汹涌浪涛之上的黑色海角巨岩上，指尖蘸着清澈海水在岩面上凭空勾勒水墨浪花",
-    "location": "海浪激荡的险峻黑色海礁石崖与天然砚台岩台",
+    "action": "横卧在被暮色暖透的黑色平坦海角巨岩上，指尖轻蘸岩凹积存的海水凭空勾勒水墨浪花",
+    "location": "海浪激荡的黑色海礁石崖与天然岩台",
     "timeOfDay": "暮色傍晚",
     "lighting": "暮色四合时的深青蓝调天光，天边一线残阳余晖与翻滚的白色浪沫形成浓烈水墨留白感",
-    "camera": "poetic high-angle wide three-quarter cliffside shot looking down over crashing ink-like surf and twilight ocean beyond black sea crag",
+    "camera": "sweeping high diagonal framing, dramatic ink-blue twilight waves",
     "mood": "清冷孤绝、遗世独立与文人画仙般的奇幻雅趣",
     "description": "澎湃的巨浪拍打在嶙峋黑礁上，粉碎成漫天白雾。夕侧卧在形似天然墨砚的巨石高处，水墨渐变的单肩泳衣与飞扬的黑纱融进暮色里。她指尖划过虚空，飞溅的浪珠便在半空中凝成一幅转瞬即逝的翻滚墨龙。她半睁着怠倦的碧眸，声音带着诗意的疏离——「这片真海的风浪，画不出我心底的万分之一。不过……你站在风口替我挡浪的模样，倒勉强值得我在卷轴角落添上一笔。」",
     "sceneTags": [
@@ -45,26 +45,69 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long dark hair",
-      "dragon horns",
-      "dragon tail",
-      "gradient monokini",
-      "ink wash style",
-      "reclining on black sea cliff",
-      "rough sea waves",
-      "twilight dusk sky",
-      "artistic splash",
-      "aloof gaze",
-      "depth of field",
-      "cinematic lighting",
-      "from above",
-      "high angle",
-      "wide shot",
-      "three-quarter view"
+      "dark volcanic rock",
+      "coastal cliff ledge",
+      "flat basalt slab",
+      "shallow tide pocket",
+      "reclining side pose",
+      "elbow prop",
+      "fingertip tracing",
+      "sideways gaze",
+      "enigmatic half smile",
+      "crashing sea foam",
+      "jagged sea stacks",
+      "ocean mist",
+      "ink gray clouds",
+      "muted vermilion sky",
+      "emerald slate waves",
+      "wet rock sheen",
+      "evening twilight",
+      "painterly atmosphere",
+      "coastal drama",
+      "high diagonal framing",
+      "wide seascape",
+      "dramatic contrast",
+      "windswept spray",
+      "contemplative mood",
+      "natural ripples",
+      "poetic stillness"
     ],
-    "promptProse": "Captured from a poetic high-angle wide three-quarter perspective looking down over a dark rocky sea cliff at dusk, Dusk reclines in her sumi-ink gradient one-shoulder swimsuit flicking sea spray against moody twilight waves.",
-    "animaCaption": "Captured from a poetic high-angle wide three-quarter perspective overlooking crashing white breakers that mimic sumi brushstrokes, Dusk reclines along a jagged black sea crag in her ink-wash gradient monokini with aloof twilight grace."
+    "promptProse": "Reclining sideways across a broad flat slab of dark volcanic rock jutting out above churning sea foam, she props her chest gently on one elbow. Her other slender hand dips a fingertip into a clear shallow tide pocket like an inkstone, tracing effortless imaginary strokes across the glossy wet stone surface. Turning her gaze sideways along the foaming emerald-slate waves, she holds a cool, enigmatic half-smile softened by twilight glare. Swirling white spray crashes against jagged offshore sea stacks below a dramatic sky painted in slate blue, muted vermilion, and drifting ink-gray clouds. The painterly coastal vista turns wild ocean energy into tranquil contemplative art.",
+    "animaCaption": "She reclines across a flat dark volcanic sea rock projecting above crashing white surf at twilight. Propped on one elbow, she dips a fingertip into a shallow rainwater hollow on the rock face, calmly tracing curving lines across the wet basalt. Looking sideways toward turbulent emerald-gray waves, she keeps a serene, elusive expression bathed in twilight glow. Jagged black sea stacks rise out of misty spray against heavy ink-gray clouds tinged faintly with amber sunset light. The diagonal wide framing balances wild ocean motion with poetic stillness.",
+    "mossCharacterBox": [
+      0.24,
+      0.16,
+      0.8,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "flat dark volcanic rock slab wet with sea spray",
+        "bbox": [
+          0.46,
+          0.02,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "crashing white ocean surf around jagged sea stacks",
+        "bbox": [
+          0.18,
+          0.56,
+          0.64,
+          1
+        ]
+      },
+      {
+        "caption": "shallow tide pocket holding clear seawater",
+        "bbox": [
+          0.62,
+          0.52,
+          0.78,
+          0.74
+        ]
+      }
+    ]
   }
 }

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_r18_b6_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 103,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "tobiichi_origami_r18_b6_04",
-    "title": "鸢一折纸 · 监听士道心跳床褥深处的极致狂热独奏",
+    "title": "鸢一折纸 · 深夜监控台前的静谧聆听",
     "category": "私密自持",
     "characterId": "tobiichi_origami",
     "description": "戴着连接在士道房间窃听器的军用耳机。折纸浑身赤裸躺在冰冷的地板上，屏幕上跳动着士道的各项生理指标。她的三根手指深深没入泥泞不堪的密穴中狂暴地抽动，银发散乱，平日冰冷的眸子里泛起病态狂热的血丝——「士道刚才翻身了……呼吸加重了0.4秒……啊啊……士道……士道……」",
-    "location": "折纸房间全景监控台前·深夜",
-    "action": "全裸仰卧地板戴耳机监听，三指急速自抚抽送，银发散乱病娇绝顶高潮",
+    "location": "泛着冷蓝微光的全景数据终端台前·深夜",
+    "action": "蜷坐在转椅中轻扶耳机一侧，指尖轻敲控制台边缘，凝望屏幕起伏的声波曲线神色沉静",
     "timeOfDay": "night",
     "lighting": "监控台显示屏的绿色光照亮近处地板与人物侧面，房间其余区域较暗",
-    "camera": "cowboy shot, high angle",
+    "camera": "Low lateral profile framing across the curved monitor bank, cool cyan screen glow reflecting across the quiet room.",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
@@ -30,22 +30,37 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "Origami holds one headphone cup to her ear and touches herself with the other hand beneath the heartbeat monitors, green display light crossing the wooden floor. The display also lights her side while the rest of the room remains dark.",
+    "promptProse": "She curls thoughtfully inside a dark swivel chair before a wide semicircular console of glowing telemetry screens in a silent midnight room. One hand rests lightly against the curved shell of her studio headphones while her other fingertips tap softly along the brushed metal desk edge. She watches the rhythmic pale-cyan waveform drifting across the central display, her expression composed yet quietly absorbed. Crisp monitor luminescence rims her chin and hair while deep slate shadows swallow the bookshelf and concrete wall behind her. A thin strip of moonlight slips through tilted window blinds, blending cool serenity with hushed late-night concentration.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "on back",
-      "arched back",
+      "1girl",
+      "solo",
+      "seated",
+      "swivel chair",
       "headphones",
-      "masturbation",
-      "wooden floor",
-      "surveillance monitors",
-      "cowboy shot",
-      "holding headphones",
-      "green display light"
+      "listening",
+      "looking at monitor",
+      "profile view",
+      "curved monitors",
+      "waveform display",
+      "control desk",
+      "cyan glow",
+      "dark room",
+      "midnight",
+      "window blinds",
+      "silver moonlight",
+      "deep shadows",
+      "minimalist interior",
+      "quiet focus",
+      "cables",
+      "cool color palette",
+      "rim lighting",
+      "indoor",
+      "serene mood",
+      "late night",
+      "atmospheric"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -61,6 +76,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "One hand holds the headphone cup while green monitor light crosses the floor."
+    "animaCaption": "In a darkened room filled with faint electronic hum, she sits curled sideways in a swivel chair before a row of glowing monitors. One hand steadies the matte shell of her headphones while her gaze remains fixed on undulating blue audio waves across the main screen. Cool cyan display light sculpts the quiet contour of her face against deep midnight shadows along the back wall. Slender window blinds filter thin stripes of silver moonlight over neatly arranged cables and desk notes. Calm nocturnal focus, stark blue-and-slate palette, clean minimalist framing, atmospheric sci-fi interior mood.",
+    "mossCharacterBox": [
+      0.22,
+      0.36,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide bank of glowing cyan telemetry monitors on the desk",
+        "bbox": [
+          0.2,
+          0.04,
+          0.68,
+          0.42
+        ]
+      },
+      {
+        "caption": "dark padded swivel chair supporting her seated posture",
+        "bbox": [
+          0.42,
+          0.38,
+          0.94,
+          0.72
+        ]
+      },
+      {
+        "caption": "window blinds filtering thin stripes of moonlight",
+        "bbox": [
+          0.06,
+          0.7,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

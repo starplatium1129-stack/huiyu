@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jalter_r18_throne_spread_legs",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 172,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "jalter_r18_throne_spread_legs",
     "characterId": "jeanne_alter",
@@ -21,38 +21,37 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "Jeanne Alter sits arrogantly on the black iron throne facing the viewer, her open leather jacket displaying her cleavage, bare midriff, navel, and bare thighs framed by thighhigh boots; flickering torchlight and glowing embers highlight her defiant golden gaze and wicked smirk.",
+    "promptProse": "She reclines diagonally across the broad obsidian throne inside a shadowy gothic cathedral, one elbow resting firmly on the carved armrest with her chin propped thoughtfully against her knuckles. Her legs are crossed casually along the stone seat edge, posture unhurried and commanding as she gazes sideways across the dim vaulted hall away from the center. Tall lancet windows behind the throne spill pale silvery moonlight across dusty stone pillars, while flickering iron braziers cast amber reflections along polished floor tiles. Thin drifts of cold incense smoke curl upward around stepped marble plinths and carved relief arches towering into the darkness. The low upward angle exaggerates the monumental height of the sanctuary, framing her cool silhouette between stark chiaroscuro shadows and glowing embers.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "Jeanne Alter",
-      "short white hair",
-      "black leather jacket",
-      "open jacket",
-      "black strapless top",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "collarbone",
-      "bare midriff",
-      "navel",
-      "high leg cut",
-      "thighhigh leather boots",
-      "bare thighs",
-      "absolute territory",
-      "sitting on black iron throne",
+      "1girl",
+      "solo",
+      "gothic cathedral",
+      "obsidian throne",
+      "reclining",
+      "chin on hand",
       "crossed legs",
-      "holding black sword",
-      "arrogant smirk",
-      "dark castle hall",
-      "torchlight",
-      "embers",
-      "cowboy shot",
-      "moonlight",
-      "glow",
-      "dim lighting"
+      "sideways gaze",
+      "looking away",
+      "low angle",
+      "wide shot",
+      "vaulted ceiling",
+      "lancet window",
+      "moonlight beams",
+      "iron brazier",
+      "flickering embers",
+      "incense smoke",
+      "dust motes",
+      "marble dais",
+      "stone pillars",
+      "carved arches",
+      "slate flagstones",
+      "chiaroscuro lighting",
+      "cool shadows",
+      "amber highlights",
+      "dramatic atmosphere",
+      "dark fantasy",
+      "rich depth",
+      "quiet grandeur"
     ],
     "negativeTokens": [
       "from behind",
@@ -66,18 +65,53 @@
     "nsfwProse": "",
     "category": "单人成人",
     "location": "暗黑大圣堂漆黑王座",
-    "action": "斜倚于黑曜石王座，皮夹克半敞，大腿交叠搭于扶手，单手托腮，金眸冷傲俯瞰观众",
+    "action": "斜倚于黑曜石王座扶手，单手托腮，腿部放松交叠，侧目冷傲俯瞰昏暗殿堂深处",
     "timeOfDay": "深夜",
     "lighting": "两侧火盆幽红余烬与王座上方清冷月光",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, slightly low angle",
+    "camera": "low-angle wide-frame shot from down the marble dais looking up at the carved obsidian throne and soaring vaulted nave",
     "mood": "复仇魔女的极致傲慢与致命支配欲",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
     "sampleRating": "R15",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Sitting proudly on the iron throne facing the viewer, her open jacket highlights her cleavage, bare midriff, and bare thighs above leather boots."
+    "animaCaption": "She lounges diagonally on a massive obsidian throne inside a dark gothic cathedral, propping her chin on one hand against the carved armrest. Her legs rest crossed along the broad seat while her cool gaze drifts sideways across the shadowed nave. Pale moonlight pours through tall stained lancet windows behind her, catching swirling incense smoke and dust motes in the air. Flickering iron braziers flank the marble dais, painting warm amber highlights across cracked slate flagstones and carved arches. Composed from a low wide angle, the vertical frame contrasts her composed silhouette against soaring stone vaulting and deep cathedral gloom.",
+    "mossCharacterBox": [
+      0.34,
+      0.24,
+      0.86,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall carved obsidian throne with ornate gothic spires and wide stone armrests",
+        "bbox": [
+          0.22,
+          0.14,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "glowing iron brazier burning with warm amber embers beside the dais steps",
+        "bbox": [
+          0.58,
+          0.04,
+          0.92,
+          0.22
+        ]
+      },
+      {
+        "caption": "towering gothic lancet window letting silvery moonlight stream into the dark nave",
+        "bbox": [
+          0.02,
+          0.28,
+          0.44,
+          0.72
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_hologram_cyberspace_wings_glow",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2791,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "nymph_hologram_cyberspace_wings_glow",
     "characterId": "nymph",
@@ -12,47 +12,85 @@
     "title": "妮姆芙 · 全息数据流中透明光翼的电子咏唱",
     "category": "Sora no Otoshimono",
     "description": "在幽蓝的虚拟电子数据空间中，妮姆芙身为电子战用万能天使Type β，展开半透明七彩机械光翼 Paradise Song，无数全息屏在指尖跳跃。",
-    "recommendedSize": "832x1216",
-    "location": "全息数字网络虚空核心",
-    "action": "悬浮于数据空间中央，纤细双手在多层环形全息屏幕上飞速操作，七彩透明光翼璀璨闪耀",
+    "recommendedSize": "1024x1536",
+    "location": "层层交错的全息数字网络虚空核心，流光环带上下延伸",
+    "action": "屈膝轻浮在半透明的环形数据平台上，纤细指尖划过悬空多层全息界面，身后七彩透明光翼流转微光",
     "timeOfDay": "虚拟空间",
     "lighting": "全息数据流散发的幽蓝与浅绿荧光，光翼折射出绚丽彩虹虹彩",
-    "camera": "dynamic slightly high medium shot inside neon cyberspace core framing rainbow wings and holographic rings",
+    "camera": "soaring vertical wide angle inside the cylindrical data core, capturing concentric holographic rings rising overhead，宽画幅",
     "mood": "空灵神秘，超凡科技",
-    "promptProse": "Nymph hovers weightlessly inside the ethereal neon-blue void of a virtual cyberspace core, operating complex electronic warfare systems. Her delicate white Angeloid collar and armor pieces shine against glowing data streams, while her crystalline Paradise Song wings cast an iridescent rainbow luster across circular holographic monitors. Her small hands move with superhuman speed across glowing green glyphs with intense focus.",
+    "promptProse": "Inside a boundless digital void lined with cascading columns of luminous code, translucent geometric rings orbit slowly around a suspended hexagonal platform. She rests perched gracefully upon the glowing core edge with one knee tucked beneath her, slender fingertips sweeping across layered holographic control panes. Behind her shoulders, crystalline prismatic wings fan outward like spun glass, casting shifting rainbow refractions across nearby floating glyphs. Streams of pale azure light pulse upward through the vertical chamber like inverted rain dissolving into distant starry servers. The dramatic vertical composition frames her serene focus within an ethereal cathedral of pure electronic resonance.",
     "promptTokens": [
-      "virtual cyberspace core",
-      "neon blue void",
-      "floating in midair",
-      "rainbow holographic wings",
-      "operating holographic screens",
-      "circular data rings",
-      "glowing green glyphs",
-      "focused expression",
-      "looking ahead",
-      "cyan green code stream",
-      "iridescent wing glow",
-      "volumetric cyber light",
-      "slightly high angle",
-      "medium shot",
-      "depth of field"
+      "cyberspace core",
+      "holographic rings",
+      "floating interfaces",
+      "prismatic translucent wings",
+      "digital data streams",
+      "hexagonal platform",
+      "cyan waveforms",
+      "geometric glyphs",
+      "deep cobalt void",
+      "iridescent glow",
+      "perched pose",
+      "finger swiping screen",
+      "in-scene gaze",
+      "serene focus",
+      "floating particles",
+      "vertical chamber",
+      "rainbow refractions",
+      "sci-fi architecture",
+      "ethereal lighting",
+      "glowing edges",
+      "layered holograms",
+      "electronic atmosphere",
+      "weightless mood",
+      "dramatic perspective",
+      "wide vertical shot",
+      "crisp light trails",
+      "detailed digital grid",
+      "luminance bloom",
+      "1girl"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a dynamic slightly high medium shot inside a neon-blue cyberspace void, she floats operating circular holographic screens with intense focus as her rainbow translucent wings shimmer.",
+    "animaCaption": "She rests perched on a suspended hexagonal platform at the center of a soaring holographic cyberspace chamber. Her fingertips glide delicately through floating translucent rings filled with glowing cyan waveforms and shifting geometric glyphs. Wide crystalline wings radiate iridescent prismatic light behind her, reflecting off drifting particles and vertical data streams. Her gaze follows the swirling blue schematics intently, calm and weightless amid the hum of luminous circuitry. The vertical wide-angle view captures breathtaking depth across ascending digital arches fading into deep cobalt darkness.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "cyberspace",
-      "holograms",
-      "floating",
-      "rainbow_wings",
-      "data_rings",
-      "focused",
-      "neon_glow",
-      "slightly_high_angle",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.28,
+      0.24,
+      0.8,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "holographic ring",
+        "bbox": [
+          0.2,
+          0.08,
+          0.74,
+          0.92
+        ]
+      },
+      {
+        "caption": "prismatic wings",
+        "bbox": [
+          0.18,
+          0.12,
+          0.62,
+          0.88
+        ]
+      },
+      {
+        "caption": "data platform",
+        "bbox": [
+          0.68,
+          0.2,
+          0.92,
+          0.8
+        ]
+      }
     ]
   }
 }

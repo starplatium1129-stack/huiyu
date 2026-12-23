@@ -1,42 +1,56 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_summer_festival",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 396,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "蹲在捞金鱼摊前",
-    "camera": "medium shot, high-angle three-quarter view from above over the lantern-lit goldfish pool",
+    "action": "稳稳蹲在夏日祭典灯笼映照的木质水槽边，一手轻轻扶住膝侧，另一手捏紧纸网小心翼翼潜入水中，眼神炯炯紧盯着灵巧游动的红白金鱼。",
+    "camera": "极低角度斜俯近景抓拍，以晃动水纹与纸灯笼倒影作前景焦点",
     "category": "现代日常",
     "characterId": "misaka_mikoto",
     "coverageTags": [
       "daily"
     ],
-    "description": "夏日祭典热闹非凡的街道旁，换上清爽浴衣的美琴蹲在捞金鱼的水槽前，手里的纸网已经破了好几个。她咬紧牙关不服输地再次拿起一个新纸网——「可恶……这只红色的金鱼动作太敏捷了！我就不信我堂堂第三位超能力者连一条金鱼都捞不上来！」",
+    "description": "热闹璀璨的夏日祭典夜晚，成排暖黄灯笼映红水池，她充满兴致地蹲在捞金鱼摊前，屏息凝神稳握纸网轻轻探入波光粼粼的水面。",
     "id": "misaka_mikoto_summer_festival",
-    "lighting": "暖色灯笼光",
-    "location": "夏日祭典",
-    "mood": "元气雀跃",
+    "lighting": "摊位上方暖红与金黄纸灯笼倒映在晃动的水波上，与四周深蓝夜色交织出热烈夏夜感",
+    "location": "夜晚灯火璀璨、热闹喧嚣的夏日祭典捞金鱼摊位",
+    "mood": "鲜活热烈、夏夜祭典的童趣与专注期待",
     "negativeTokens": [],
     "outfitId": "summer_yukata",
-    "promptProse": "Framed from a high three-quarter angle looking down at the wooden goldfish-scooping stall, Mikoto crouches intently in her yukata hovering a crisp new paper scoop over swirling red goldfish while torn nets sit beside the rim in warm lantern glow.",
+    "promptProse": "She crouches low beside the wooden water trough of a bustling summer festival goldfish booth, leaning intently forward as she guides a delicate paper scoop gently beneath the shimmering surface with eyes locked on darting crimson fish. Nearby rest the bright shallow basin rippling with vibrant lanterns, a small plastic bowl filled halfway with clear water awaiting a catch, and a wooden rack holding spare fragile paper scoops. Small details include tiny stray droplets speckling the weathered plank rim, a crinkled paper ticket lying flat on the gravel, and glowing red lanterns swaying gently overhead. To the left, vibrant adjacent stall canopies burst with warm bunting and silhouettes; to the right, lively cobblestone festival paths stretch under dark summer trees. Fiery amber lantern reflections clash dazzlingly with deep indigo night tones across restless water ripples, in a candid angled low-side view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "crouching",
-      "paper net",
-      "goldfish",
-      "festival",
+      "crouching by water trough",
       "holding paper scoop",
-      "torn paper",
-      "lantern light",
-      "medium shot",
-      "high angle",
-      "from above",
-      "three-quarter view"
+      "watching darting goldfish",
+      "focused eager gaze",
+      "off-camera gaze",
+      "summer festival booth",
+      "goldfish scooping basin",
+      "plastic catch bowl",
+      "spare paper scoops",
+      "glowing red lanterns",
+      "rippling water reflections",
+      "water droplets",
+      "gravel festival path",
+      "paper festival ticket",
+      "adjacent stall canopies",
+      "festive warm bunting",
+      "dark summer trees",
+      "amber lantern light",
+      "deep indigo night",
+      "warm cool contrast",
+      "candid angled shot",
+      "low ground perspective",
+      "shallow depth of field",
+      "lively playful mood",
+      "nostalgic summer night",
+      "soft bokeh lights",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "summer_festival",
       "goldfish_scooping",
@@ -49,7 +63,42 @@
       "three_quarter_view"
     ],
     "timeOfDay": "夜晚",
-    "title": "御坂美琴 · 夏日祭摊位",
-    "animaCaption": "Viewed from a warm high three-quarter angle looking down over the festival stall pool, Mikoto crouches in her summer yukata holding a fresh paper scoop poised above darting red goldfish. Several torn paper nets rest along the wet wooden rim beneath glowing festival lanterns."
+    "title": "御坂美琴 · 夏日祭的捞金鱼摊位",
+    "animaCaption": "She crouches low beside a summer festival goldfish trough, guiding a delicate paper scoop gently beneath the rippling water while watching darting red fish intently. A lantern-lit shallow basin, a small plastic catch bowl, and spare scoops on a wooden rack anchor the scene. Stray water droplets, a crinkled ticket on gravel, and overhead glowing red lanterns build lively charm. Warm adjacent stall canopies appear left, while bustling festival paths recede beneath dark trees rightward. Amber reflections contrast indigo night shadows in a candid angled low shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "shallow festival trough rippling with lantern reflections and fish",
+        "bbox": [
+          0.58,
+          0.48,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "small plastic catch bowl and spare paper scoops beside basin",
+        "bbox": [
+          0.64,
+          0.1,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "glowing red festival paper lanterns swaying above the booth",
+        "bbox": [
+          0.06,
+          0.56,
+          0.28,
+          0.94
+        ]
+      }
+    ]
   }
 }

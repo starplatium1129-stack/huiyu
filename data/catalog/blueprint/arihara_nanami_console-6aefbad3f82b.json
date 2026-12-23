@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_console",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2440,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
   "data": {
     "id": "arihara_nanami_console",
     "characterId": "arihara_nanami",
     "outfitId": "support_uniform",
-    "title": "在原七海 · 屏幕上的路线",
+    "title": "在原七海 · 深夜作战室终端前的路线确认",
     "category": "任务支援",
-    "description": "七海坐在终端前核对路线，屏幕上的标记已经更新到最后一处。她按住耳机，等待对面确认。",
-    "location": "operations room",
-    "action": "她按住耳机，等待对面确认",
+    "description": "深夜微暗的作战指挥室里，她坐在宽大的控制台转椅上，一手轻按桌边通讯按键，凝神盯着屏幕上闪烁的蓝色路线图。",
+    "location": "多屏荧光闪烁的夜间任务支援作战室",
+    "action": "略微前倾坐在控制台座椅里，手指轻抵桌沿通讯模块，目光专注停留在发光的地形路线图上。",
     "timeOfDay": "night",
-    "lighting": "monitor light",
-    "camera": "slightly low over-the-shoulder three-quarter angle past glowing monitors in dark operations room, medium shot",
-    "mood": "专注",
-    "promptProse": "Shot from a slightly low over-the-shoulder three-quarter perspective inside a dark operations room at night, Nanami sits before glowing multi-monitor displays pressing her earpiece with focused resolve as blue and amber luminescence illuminates her face and scattered documents.",
+    "lighting": "冷蓝与青绿屏幕光映亮面庞与桌沿，四周金属墙壁隐没在深邃暗部中",
+    "camera": "侧后方斜向低机位构图，将多层全息与液晶屏幕作为景深层次，营造冷静支援氛围，宽画幅",
+    "mood": "专注、沉着、暗夜中的精密协作感",
+    "promptProse": "Seated forward in an ergonomic swivel chair before a curved operations console, she fixes her off-camera gaze on glowing topographic route lines sweeping across the wide monitor while resting one hand deliberately against an illuminated desk communications pad. On the brushed metal desk rest a translucent tactical slate, a half-full metal canteen, and a rugged plastic stylus lying beside printed coordinate sheets. Loose coiled cables, tiny adhesive reminder strips, and a faint smudge mark across the console glass add working realism. Stacked server racks blinking softly line the left wall, secondary status displays glow muted cyan on the right, and dark glass observation panes overlook an unlit hall in the background. Cool monitor cyan contrasts deep shadowed steel as blinking indicator LEDs pulse gently across a low over-the-shoulder diagonal candid shot.",
     "promptTokens": [
-      "dark operations room",
-      "multi-monitor workstation",
-      "scattered route documents",
-      "sitting",
-      "pressing earpiece",
-      "focused determined gaze",
-      "night",
-      "blue monitor glow",
-      "amber console lights",
-      "screen reflections",
-      "over-the-shoulder",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "seated",
+      "swivel chair",
+      "operations room",
+      "looking at screen",
+      "off-camera gaze",
+      "curved console",
+      "topographic map",
+      "illuminated desk pad",
+      "tactical slate",
+      "metal canteen",
+      "stylus",
+      "coordinate sheets",
+      "coiled cables",
+      "reminder strips",
+      "server racks",
+      "blinking LEDs",
+      "status monitors",
+      "observation glass",
+      "cyan screen glow",
+      "deep steel shadows",
+      "high contrast",
+      "night ops",
+      "focused mood",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "sci-fi interior",
+      "tense calm"
     ],
-    "animaCaption": "Shot from a slightly low over-the-shoulder three-quarter angle past glowing blue and amber monitors, she presses two fingers to her earpiece while tracking routes across the dim console.",
+    "animaCaption": "Seated in a swivel chair before a curved operations console, she looks intently at glowing route lines on a wide display while pressing an illuminated desk communications pad. A translucent slate, metal canteen, and stylus sit next to coordinate sheets. Coiled cables, reminder strips, and light console smudges lend authentic depth. Blinking server racks stand left, status monitors glow right, and dark observation glass stretches behind. Cool cyan screen light cuts through deep steel shadows as tiny LEDs blink in a low diagonal candid frame.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -54,6 +68,41 @@
       "over_the_shoulder",
       "slightly_low_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing curved monitor displaying topographic route lines",
+        "bbox": [
+          0.14,
+          0.04,
+          0.56,
+          0.38
+        ]
+      },
+      {
+        "caption": "blinking server racks rising along the left wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.8,
+          0.16
+        ]
+      },
+      {
+        "caption": "a brushed metal desk with coordinate sheets and canteen",
+        "bbox": [
+          0.6,
+          0.56,
+          0.92,
+          0.94
+        ]
+      }
     ]
   }
 }

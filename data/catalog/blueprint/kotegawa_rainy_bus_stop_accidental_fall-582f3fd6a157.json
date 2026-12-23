@@ -1,44 +1,54 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_rainy_bus_stop_accidental_fall",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1262,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "滑坐在长椅旁，双掌撑湿地面，制服保持整齐，看向画面外的同行者。",
-    "camera": "medium shot, eye-level side three-quarter view, bracing hands and bench legs visible",
+    "action": "略显狼狈地滑坐在避雨亭长椅旁，双掌急忙撑住微湿水泥地面稳住平衡，微抬起头望向画面外雨声淅沥的街道与闪烁街灯。",
+    "camera": "极低角度斜侧近景抓拍，以积水水洼与长椅木条作为前景层次",
     "category": "名场面跌倒",
     "characterId": "kotegawa_yui",
     "coverageTags": [
       "accident"
     ],
-    "description": "暴雨中的公交站避雨亭下，唯刚踩到一片积水，便滑坐在长椅旁，双手撑住湿水泥地面。水手制服领口与裙摆保持整齐，红色风纪袖章有几滴雨水。她看向画面外赶来帮忙的梨斗，又恼又窘——「结城梨斗！先别笑……这里的地面真的很滑！」长椅脚、排水槽和亭外雨帘交代落地点；檐下暖灯照脸与扶地的手，冷雨光和水洼反光延伸到街边。",
+    "description": "雨夜微凉的公交避雨亭里，细雨在亭外街边连成水幕，她略显惊慌地滑坐在长椅旁潮湿地面上，双掌撑地稳住身形，目光警觉望向亭外雨幕。",
     "id": "kotegawa_rainy_bus_stop_accidental_fall",
-    "lighting": "warm shelter lamp from above left on face and hands; cool rain light beyond the roof",
-    "location": "雨夜公交避雨亭长椅旁，排水槽接向亭外街边",
-    "mood": "雨夜意外后的恼羞与松口气",
+    "lighting": "避雨亭顶冷白日光灯管照亮湿润地面与水洼，远处橘红路灯与车灯在雨幕中拉出绚丽倒影",
+    "location": "雨夜细雨连绵的街边公交避雨亭长椅旁",
+    "mood": "微惊慌、雨夜湿凉中带着真实日常戏剧感",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "Yui braces both palms on the wet pavement after slipping beside the bench, looking toward her off-frame companion with her uniform neat. The shelter lamp from above left warms her face and hands against the cool rain beyond the roof.",
+    "promptProse": "She catches herself seated clumsily beside the painted bench of a small bus shelter on a rainy night, bracing both palms on the damp floor while glancing toward the pouring street beyond the shelter roof. Nearby rest a slatted wooden transit bench slick with stray mist, a metal drainage grate channeling rainwater along the curb, and a bright backlit bus timetable map mounted behind glass. Small details include a folded clear vinyl umbrella tipped near the bench leg, wet shoe prints fading across the pavement, and fallen dark leaves caught in shimmering puddles. To the left, thick sheets of falling rain blur passing amber headlights; to the right, dim storefronts and utility poles recede into cool midnight haze. Stark overhead white fluorescent light clashes with warm crimson traffic reflections on wet asphalt as rain splashes briskly outside, in a candid angled low ground shot.",
     "promptTokens": [
-      "medium shot",
-      "eye level",
-      "three-quarter view",
-      "sitting",
-      "hands on ground",
-      "looking at another",
-      "flustered",
-      "blush",
-      "bus stop",
-      "bench",
-      "wet pavement",
-      "rain",
-      "overhead lamp",
-      "warm lighting",
-      "night"
+      "sitting on damp floor",
+      "palms braced on concrete",
+      "startled off-camera gaze",
+      "rainy night bus stop",
+      "wooden transit bench",
+      "metal drainage grate",
+      "backlit route map",
+      "clear vinyl umbrella",
+      "shimmering puddles",
+      "fallen wet leaves",
+      "pouring rain sheets",
+      "blurred car headlights",
+      "dim street storefronts",
+      "utility poles",
+      "midnight rain haze",
+      "overhead fluorescent light",
+      "warm crimson reflections",
+      "wet asphalt sheen",
+      "splashing rain drops",
+      "candid angled shot",
+      "low ground perspective",
+      "shallow depth of field",
+      "surprised dramatic mood",
+      "crisp night realism",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rainy_bus_stop",
       "slipped_on_wet_ground",
@@ -53,7 +63,7 @@
       "medium_shot"
     ],
     "timeOfDay": "夜晚",
-    "title": "古手川唯 · 雨夜站台的滑步惊魂",
+    "title": "古手川唯 · 雨夜站台的湿滑长椅",
     "identityTokensOverride": [
       "kotegawa_yui",
       "1girl",
@@ -66,6 +76,41 @@
       "to_love-ru"
     ],
     "identityProseOverride": "Kotegawa Yui from To LOVE-Ru, with very long straight black hair, a thin white hairband and golden-brown eyes.",
-    "animaCaption": "Seated on the wet concrete beside the bus-stop bench after slipping, she braces both palms on the ground in her neat sailor uniform with a flustered glance. Warm shelter lamplight contrasts with the night rain."
+    "animaCaption": "She sits startled beside a wet bus shelter bench on a rainy night, bracing both palms on damp concrete while looking off toward the pouring street. A slatted wooden bench, a curb drainage grate, and a backlit route map stand in the midground. A tipped clear umbrella, glistening puddles, and fallen leaves add authentic rainy detail. Falling rain blurs amber car lights left, while dim storefronts recede rightward. Cold overhead fluorescent light contrasts warm wet street reflections in a candid angled low shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "slatted wooden bus shelter bench slick with rain mist",
+        "bbox": [
+          0.4,
+          0.04,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "backlit glass bus route map mounted on the shelter wall",
+        "bbox": [
+          0.12,
+          0.68,
+          0.56,
+          0.94
+        ]
+      },
+      {
+        "caption": "clear vinyl umbrella tipped near the wet concrete edge",
+        "bbox": [
+          0.68,
+          0.68,
+          0.9,
+          0.88
+        ]
+      }
+    ]
   }
 }

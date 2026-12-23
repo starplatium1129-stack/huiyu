@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sorakado_ao_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3482,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "sorakado_ao_swimsuit_allure",
     "characterId": "sorakado_ao",
     "title": "空门苍 · 堤坝树荫下的瞌睡时光",
     "category": "夏日海滩",
-    "action": "懒散地仰靠在防波堤的水泥斜坡上，一只手遮在额头挡着穿过树叶的光斑，另一只手把吃完的冰棍木棒随手转着，困倦地打着哈欠眯起双眼",
-    "location": "鸟白岛防波堤内侧的老榕树荫下",
+    "action": "懒散仰靠在树荫下的混凝土斜坡上，一手遮额挡住光斑轻打哈欠",
+    "location": "防波堤内侧老榕树荫石坡",
     "timeOfDay": "午后",
     "lighting": "树叶缝隙中透出的高反差金斑与凉爽树荫交织",
-    "camera": "倾斜中景俯角，阳光斑驳地洒在堤坝和少女身上",
+    "camera": "breezy wide coastal angle framing banyan canopy, levee slope, and sea",
     "mood": "慵懒夏日、惬意日常、青涩亲昵",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "小岛午后蝉鸣喧嚣的树荫堤坝。空门苍身着鸟白岛夏日海蓝分体平角泳衣，懒洋洋倚在斜坡水泥阶上。草帽随意甩在一旁，她打了个长长的哈欠，手遮着透光树影半眯着眼，语气带着毫无防备的困意与熟悉岛风的慵懒惬意。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,28 +37,75 @@
       "nostalgic"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sky blue tankini",
-      "boy shorts swimsuit",
-      "white trim",
-      "barefoot",
-      "reclining",
-      "seawall",
-      "hand over eyes",
-      "popsicle stick",
-      "yawning",
-      "sleepy",
-      "afternoon",
-      "dappled sunlight",
-      "tree shade",
-      "medium shot",
-      "high angle"
+      "seaside banyan tree",
+      "bright summer afternoon",
+      "concrete breakwater slope",
+      "reclining lazy pose",
+      "hand shielding forehead",
+      "sleepy squinting eyes",
+      "soft drowsy yawn",
+      "wooden popsicle stick",
+      "off-camera sea gaze",
+      "dappled leaf sun spots",
+      "emerald canopy shade",
+      "sparkling turquoise sea",
+      "cobalt ocean horizon",
+      "towering white clouds",
+      "harbor shoreline rocks",
+      "breezy wide coastal view",
+      "carefree island siesta",
+      "unhurried summer haze",
+      "pale sunlit concrete",
+      "crisp shade contrast",
+      "salty ocean breeze",
+      "relaxed effortless mood",
+      "bright bounced light",
+      "nostalgic island vibe",
+      "natural foliage detail",
+      "airy expansive sky",
+      "peaceful nap time",
+      "solo composition",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Ao Sorakado lounging comfortably against the warm concrete incline of a coastal sea wall shaded by a leafy summer tree. She wears a casual sky-blue boy-short tankini with clean white athletic trim. One hand shields her sleepy indigo eyes as she lazily yawns, an empty ice-pop stick twirling between her fingers in the nostalgic warmth of an island afternoon.",
-    "animaCaption": "Lounging back on the shaded seawall in her sky-blue tankini and boy shorts, she shields her sleepy eyes with one hand while twirling a popsicle stick mid-yawn. Dappled afternoon sunlight warms the concrete.",
+    "promptProse": "Beneath the sprawling leafy canopy of an old seaside banyan tree on a bright afternoon, she reclines lazily against the sun-warmed concrete slope of a quiet harbor breakwater. One hand rests casually across her forehead to shade her sleepy eyes from dancing sun spots while the other spins a plain wooden popsicle stick idly beside her knee. Her half-open mouth softens into a quiet drowsy yawn directed peacefully toward the shimmering sea breeze. Sparkling cobalt ocean waves, bobbing distant harbor buoys, and towering pure white summer clouds stretch smoothly across the bright horizon. Sharp emerald leaf shadows ripple over pale concrete, capturing the carefree haze of an unhurried island siesta.",
+    "animaCaption": "In cool leafy shade under an old coastal banyan tree, she reclines lazily back against a quiet concrete breakwater slope. One forearm shields her sleepy eyes from bright dappled sun spots while her other hand loosely twirls a wooden popsicle stick. A soft drowsy yawn meets the salty breeze drifting off sparkling turquoise harbor water. Brilliant summer clouds float high above distant sea waves and quiet shoreline rocks. Crisp tree shadows and pale sunlit stone wrap the seaside afternoon in blissful, drowsy freedom.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "banyan tree canopy",
+        "bbox": [
+          0.02,
+          0.04,
+          0.36,
+          0.72
+        ]
+      },
+      {
+        "caption": "concrete breakwater slope",
+        "bbox": [
+          0.56,
+          0.08,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "sparkling turquoise sea",
+        "bbox": [
+          0.26,
+          0.64,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

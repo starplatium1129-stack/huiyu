@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_r18_silk_morning",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1001,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "金黄草垛旁抱膝褪去白裙娇羞微笑",
+    "action": "屈膝侧坐在松软金黄干草垛旁，一手轻搭草束边缘，一手捻起一根饱满麦穗细细端详，侧颜宁静柔和",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot, side view",
+    "camera": "略低斜侧广角构图，烘托温暖朴实的田园诗意",
     "category": "成人",
     "characterId": "krista_lenz",
     "coverageTags": [
       "intimate"
     ],
-    "description": "墙内农场阳光洒落的金黄草棚内，希斯特里亚抱着双膝坐在松软的干草堆上，已褪去纯白连衣裙，明朗晨曦将她娇小可人的身躯、平坦小腹、纤细腰肢与柔嫩胸型映得晶莹剔透，纯欲天使的微笑治愈心灵。",
+    "description": "柔和晨光穿透旧木板缝隙洒满农场草棚，她抱膝安静坐在金黄干草垛旁，低头轻拂指尖落下的麦穗。",
     "id": "krista_lenz_r18_silk_morning",
     "kreaStyleHint": "",
-    "lighting": "木棚板缝倾泻的明媚暖金日光与漫射天光光束",
-    "location": "农场阳光草棚",
-    "mood": "天使纯欲",
+    "lighting": "金色清晨阳光自高处木窗斜射入内，照亮空中飞舞的细小草屑尘埃",
+    "location": "晨光穿透的农场旧木草棚干草垛旁",
+    "mood": "纯净柔和、田园温暖",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,25 +29,38 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Historia sits on the hay hugging her knees, her removed white dress beside her. Morning light through the boards illuminates foreground straw, leaving the hayloft behind her in shade.",
+    "promptProse": "She curls comfortably with knees tucked beside a tall mound of sunlit golden hay inside a rustic wooden barn loft, gently turning a single stalk of wheat between her fingers while looking down off-camera across the sunlit straw. A rough-hewn timber support beam, a woven wicker gathering basket, and a worn ceramic pitcher anchor the foreground. Small rural details include scattered dry oat stems, dusty cobwebs nestled near high rafters, and a stray wooden peg resting beside the floorboards. To the left yawn tall open barn shutters framing distant green meadows in morning mist, to the right stack weathered hay bales climbing into shadow, and behind her recede heavy oak beams under a sloping roof. Radiant golden sunbeams pierce cool dusty barn gloom as tiny chaff motes drift lazily across the light, framed from a candid low diagonal wide angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "sitting",
-      "hugging knees",
-      "barefoot",
-      "hay",
-      "barn",
-      "hayloft",
-      "removed dress",
-      "shy smile",
-      "morning light",
-      "sunbeam",
-      "medium shot",
-      "side view"
+      "curling by hay bale",
+      "holding wheat stalk",
+      "off-camera gaze",
+      "looking down at straw",
+      "rustic wooden barn",
+      "golden hay mound",
+      "timber support beam",
+      "wicker gathering basket",
+      "ceramic pitcher",
+      "scattered oat stems",
+      "open barn shutters",
+      "misty green meadows",
+      "stacked hay bales",
+      "heavy oak rafters",
+      "sloping barn roof",
+      "golden morning sunbeams",
+      "cool dusty shadows",
+      "floating chaff dust",
+      "serene rural mood",
+      "pastoral warmth",
+      "quiet solitude",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "textured raw wood",
+      "cinematic light",
+      "soft glow"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "barn",
@@ -62,7 +75,42 @@
       "daylight"
     ],
     "timeOfDay": "清晨",
-    "title": "希斯特里亚 · 农场阳光草垛纯欲",
-    "animaCaption": "Completely nude atop the golden hayloft straw beside her discarded white dress, Historia hugs her knees with a shy, gentle smile, her bare breasts and petite frame exposed. Warm morning sunbeams slant through the barn boards across her fair skin."
+    "title": "希斯特里亚 · 农场阳光草棚的清晨微暖",
+    "animaCaption": "She curls beside a mound of golden hay in a rustic barn loft, turning a stalk of wheat between her fingers while gazing down off-camera. A timber beam, wicker gathering basket, and worn ceramic pitcher anchor the foreground. Scattered oat stems, high cobwebs, and a wooden peg add authentic clutter. Open shutters overlook misty green meadows left, stacked hay bales rise right, and oak rafters recede behind. Golden sunbeams slice cool barn shadows as chaff drifts slowly, framed from a low diagonal wide angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open barn shutters framing misty meadow",
+        "bbox": [
+          0.06,
+          0.03,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "wicker basket and ceramic pitcher on hay",
+        "bbox": [
+          0.6,
+          0.64,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall stacked weathered hay bales right",
+        "bbox": [
+          0.16,
+          0.7,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

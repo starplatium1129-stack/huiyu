@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_sfw_b7_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 278,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "medusa_rider_sfw_b7_02",
-    "title": "美杜莎 Rider · 单车篮里的鲜面包",
+    "title": "美杜莎 · 单车篮里的鲜面包",
     "category": "日常生活",
     "characterId": "medusa_rider",
     "outfitId": "sfw_refined_daily",
-    "description": "美杜莎穿米色轻风衣站在街角单车旁，俯身用布带固定车篮里的面包纸袋。很长的紫发被她拢到肩前，确认袋口不会被风吹开后，才抬起眼向前方安静看去。",
-    "location": "面包店外街角",
-    "action": "一手扶住车篮里的面包袋，另一手收紧布带，长发拢在肩前避开车轮",
+    "description": "清晨阳光清透的面包店外街角，她轻倚着停好的自行车扶稳车篮里鼓鼓的面包纸袋，微风轻轻拂动发丝。",
+    "location": "清晨阳光明媚的面包店外转角街边",
+    "action": "微侧身子倚靠在停稳的复古单车旁，一手稳住前车篮里的牛皮纸鲜面包袋，一手理顺肩侧长发低头确认纸袋封口。",
     "timeOfDay": "morning",
-    "lighting": "soft morning light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "低垂晨光洒在暖色砖墙与法棍纸袋上，街角阴影清透干净。",
+    "camera": "略偏侧的街头斜角抓拍构图，借由单车线条与玻璃橱窗带出欧风日常感。",
+    "mood": "平静、踏实、充满刚出炉麦香与清晨空气的幸福感。",
     "sceneTags": [
       "bicycle",
       "basket",
@@ -30,21 +30,42 @@
       "morning",
       "medium_shot"
     ],
-    "promptProse": "Medusa holds the bread bag in the bicycle basket with one hand and tightens its strap with the other. Her hair rests over her shoulder, clear of the wheels in morning light.",
+    "promptProse": "She leans beside her parked vintage bicycle outside a sunlit corner bakery in the early morning, steadying a bulging brown paper bag of warm baguettes inside the woven front basket while smoothing her hair away from the spokes and gazing downward at the folded top. Beside the storefront curb rest a wooden chalkboard sign, a potted rosemary shrub, and a brass bicycle bell catching morning sparkle. street details enrich the peaceful sidewalk, including golden crumbs along the paper fold, morning dew droplets on parked handlebars, uneven paving stones, and long crisp bike shadows cutting across the brick. Left, wide bakery windows display trays of fresh croissants in amber warmth, right, quiet residential trees bend in breeze, and behind, an empty crosswalk stretches into sunlight. Crisp morning gold contrasts with slate street shadows, in a candid angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bread bag",
-      "bicycle basket",
-      "strap",
-      "tying strap",
-      "morning light",
-      "medium shot"
+      "bakery street corner",
+      "morning",
+      "photo background",
+      "vintage bicycle",
+      "leaning pose",
+      "off-camera gaze",
+      "looking at basket",
+      "woven bike basket",
+      "brown paper bag",
+      "warm baguettes",
+      "brass bike bell",
+      "chalkboard sign",
+      "potted rosemary",
+      "dew droplets",
+      "paving stones",
+      "bakery window",
+      "fresh croissants",
+      "brick wall",
+      "quiet trees",
+      "empty crosswalk",
+      "morning gold light",
+      "cool slate shadows",
+      "long shadows",
+      "fresh wheat warmth",
+      "candid angled framing",
+      "street perspective",
+      "natural clutter",
+      "peaceful morning",
+      "calm mood"
     ],
     "negativeTokens": [
       "hair in bicycle wheels"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +73,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand steadies the bread bag; the other tightens its strap, hair clear of the wheels."
+    "animaCaption": "She leans beside a parked vintage bicycle outside a corner bakery in the morning, steadying a paper bag of warm baguettes in the front basket while gazing softly downward. A wooden chalkboard sign, potted rosemary, and brass bell rest nearby. Golden crumbs, handle dew, and crisp shadows detail the sidewalk. Bakery windows glow with fresh croissants on the left, quiet trees line the right, and an empty crosswalk fades behind her. Morning gold meets cool slate shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven front bicycle basket holding warm baguettes in paper bag",
+        "bbox": [
+          0.46,
+          0.56,
+          0.72,
+          0.76
+        ]
+      },
+      {
+        "caption": "wooden sidewalk chalkboard sign beside potted rosemary shrub",
+        "bbox": [
+          0.58,
+          0.06,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "glowing bakery glass window filled with trays of croissants",
+        "bbox": [
+          0.1,
+          0.04,
+          0.52,
+          0.28
+        ]
+      }
+    ]
   }
 }

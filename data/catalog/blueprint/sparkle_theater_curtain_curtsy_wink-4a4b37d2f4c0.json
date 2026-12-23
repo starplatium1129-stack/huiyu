@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_theater_curtain_curtsy_wink",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1048,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sparkle_theater_curtain_curtsy_wink",
     "title": "花火 · 帷幕之后的绝妙谢幕",
@@ -12,10 +12,10 @@
     "characterId": "sparkle_hsr",
     "description": "金碧辉煌的大剧场落幕后，沉重的深红金穗大帷幕缓缓合拢。花火从帷幕的缝隙中探出娇俏的身姿，一只手优雅地捏起和风短裙的裙摆行了一个夸张的提裙礼，另一只手在唇边比了个俏皮的“嘘”手势，向你眨动着一只灵动的赤红眸子——「今晚的表演精彩吗？不过真正的压轴好戏，要在帷幕彻底拉上之后，才由我们两个人独家上演哦。」",
     "location": "金碧辉煌的大剧院舞台深红大帷幕缝隙",
-    "action": "从深红帷幕间侧身探出，单手提裙行礼，另一手竖起食指抵在唇边眨眼微笑",
+    "action": "屈膝坐于舞台侧缘深红天鹅绒帷幕边，竖起食指轻抵唇畔朝空旷剧场席位眨眼浅笑",
     "timeOfDay": "剧场散场",
     "lighting": "舞台聚光灯与帷幕天鹅绒的暗红深影",
-    "camera": "low angle, three-quarter view, full body",
+    "camera": "theatrical low-angle three-quarter shot framed by heavy crimson velvet stage curtains",
     "mood": "神秘魅惑",
     "sceneTags": [
       "stage",
@@ -28,27 +28,81 @@
       "three_quarter_view",
       "full_body"
     ],
-    "promptProse": "Framed from a grand low three-quarter stage angle beneath warm spotlight beams, Sparkle steps between closing red velvet curtains trimmed with gold fringe. Lifting her mini-kimono hem in a mocking curtsy while holding a finger to her smiling lips, she flashes a dazzling wink toward the viewer.",
+    "promptProse": "Perched gracefully atop a gilded riser box tucked beside heavy crimson velvet stage curtains after the house empties, she leans teasingly forward from the deep folds. One slender index finger presses lightly against her smiling lips in a playful gesture of secrecy while her sparkling gaze winks off-camera toward the glowing balcony tier. Warm golden footlights flare upward along polished dark floorboards, catching scattered paper confetti resting quietly across the stage front edge. Rich mahogany arches and ornate brass sconces shimmer softly out of focus beyond the cavernous auditorium shadows. Dramatic theatrical contrast turns the final quiet curtain break into a charming, unforgettable wink.",
     "promptTokens": [
-      "curtsy",
+      "1girl",
+      "solo",
+      "perched sideways",
+      "finger on lips",
       "wink",
-      "finger to mouth",
-      "red curtain",
-      "skirt hold",
-      "spotlight",
-      "gold fringe",
-      "low angle",
-      "three-quarter view",
-      "full body"
+      "playful smile",
+      "off-camera gaze",
+      "crimson curtain",
+      "velvet folds",
+      "grand theater",
+      "wooden stage",
+      "golden footlights",
+      "scattered confetti",
+      "gilded balcony",
+      "mahogany arches",
+      "brass sconce",
+      "dramatic contrast",
+      "warm spotlight",
+      "deep shadows",
+      "theatrical mood",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "empty auditorium",
+      "rich palette",
+      "curtain call",
+      "mischievous charm",
+      "crisp highlights",
+      "cinematic staging",
+      "ornate interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_kimono_dress",
     "coverageTags": [
       "theatrical",
       "flirty",
       "stage"
     ],
-    "animaCaption": "Shot from a theatrical low three-quarter full-body angle between parting crimson stage curtains, Sparkle performs a playful curtsy in her kimono dress, lifting her hem with one hand and pressing a finger to her lips with a conspiratorial wink."
+    "animaCaption": "She perches sideways beside billowing crimson velvet curtains at the edge of an ornate grand theater stage after the show. Pressing one index finger playfully against her lips, she leans outward with a sly wink directed off-camera across the empty seats. Warm amber footlights glow upward along gleaming wooden boards scattered lightly with stray golden confetti. Deep burgundy shadows and distant gilded balcony railings fade softly across the silent auditorium backdrop. A theatrical low-angle three-quarter shot sparkles with mischievous poise and dramatic warmth.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy billowing crimson velvet stage curtain folds",
+        "bbox": [
+          0,
+          0,
+          0.96,
+          0.34
+        ]
+      },
+      {
+        "caption": "gleaming dark wood stage floor with golden confetti",
+        "bbox": [
+          0.64,
+          0.02,
+          0.99,
+          0.98
+        ]
+      },
+      {
+        "caption": "glowing gilded theater balcony fading into warm shadow",
+        "bbox": [
+          0.04,
+          0.68,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

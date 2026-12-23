@@ -1,47 +1,58 @@
 {
   "kind": "blueprint",
   "id": "kei_balcony_night_breeze_cuddle",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2240,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kei_balcony_night_breeze_cuddle",
     "characterId": "karuizawa_kei",
     "outfitId": "oversized_boyfriend_hoodie_night",
-    "title": "轻井泽惠 · 深夜阳台的晚风依偎",
+    "title": "轻井泽惠 · 深夜阳台的晚风笑意",
     "category": "现代日常",
     "description": "宿舍高层阳台晚风习习，远方校园路灯如繁星闪耀。套着黑色大号卫衣的惠把脸颊贴在你的胸膛上，听着沉稳的心跳。无需多言的静谧中，少女嘴角扬起全心信赖的安心微笑。",
-    "recommendedSize": "832x1216",
-    "location": "private high-rise student dorm balcony overlooking illuminated night campus",
-    "action": "无需多言的静谧中，少女嘴角扬起全心信赖的安心微笑",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰校园夜景的高层宿舍阳台",
+    "action": "双肘轻搭在冰凉金属阳台栏杆上，偏头微眯双眸迎着微凉晚风，露出安心信赖的温柔微笑",
     "timeOfDay": "night",
     "lighting": "cool moonlight blended with warm ambient room spill",
-    "camera": "over-the-shoulder three-quarter side angle along moonlit dorm balcony rail overlooking glowing campus, cowboy shot",
+    "camera": "over-the-side environmental framing, glowing campus night bokeh",
     "mood": "宁静祥和",
-    "promptProse": "Framed from an intimate over-the-shoulder three-quarter angle along the cool night dorm balcony, Kei Karuizawa rests snugly with a smile of deep unshakeable trust while warm room light meets the moonlit campus skyline.",
+    "promptProse": "Leaning lightly with both elbows propped along the cool brushed-metal railing of a high-rise balcony, she tilts her face subtly into the passing night breeze. One relaxed hand curls loosely near a warm canned drink resting on the narrow ledge beside her. Turning sideways toward the sweeping carpet of softly twinkling campus lights below, she smiles with deep, unguarded reassurance and peaceful trust. Faint amber light spills outward from the half-open sliding glass door behind her, touching tiled balcony floors and a small potted herb box. Deep navy sky arches quietly overhead, framing an intimate slice of peaceful late-night calm.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dorm balcony",
-      "balcony railing",
-      "night sky",
-      "campus lights",
-      "leaning snugly close",
-      "peaceful trusting smile",
-      "moonlight",
-      "warm interior window light",
-      "over-the-shoulder",
-      "three-quarter view",
-      "cowboy shot",
-      "bokeh",
-      "depth of field"
+      "photo background",
+      "high rise balcony",
+      "metal balcony railing",
+      "leaning elbows",
+      "beverage can",
+      "sideways smile",
+      "trusting expression",
+      "night breeze",
+      "glowing campus lights",
+      "golden city bokeh",
+      "sliding glass door",
+      "warm interior spill",
+      "tiled balcony floor",
+      "potted herb planter",
+      "deep navy night sky",
+      "peaceful atmosphere",
+      "high altitude lookout",
+      "soft amber rim light",
+      "cool shadows",
+      "side framing",
+      "environmental depth",
+      "quiet evening",
+      "relaxed posture",
+      "distant buildings",
+      "shallow depth",
+      "tender calm"
     ],
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "animaCaption": "Framed from an intimate over-the-shoulder three-quarter angle along the moonlit dorm balcony, Kei leans close with deep peaceful trust as warm room light touches her face.",
+    "animaCaption": "She leans comfortably on her elbows along the metal railing of a high-rise balcony overlooking glowing night campus buildings. Resting one hand near a warm beverage can on the ledge, she turns sideways to enjoy the cool breeze with a trusting, gentle smile. Soft warm light escapes from the slightly open glass door behind her across tiled flooring and a small potted balcony planter. Distant dormitory windows and tree-lined paths scatter crisp golden bokeh across the dark valley below. The environmental side framing conveys quiet warmth and effortless late-night ease.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -57,6 +68,41 @@
       "over_the_shoulder",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "brushed metal balcony railing overlooking night lights",
+        "bbox": [
+          0.46,
+          0,
+          0.64,
+          1
+        ]
+      },
+      {
+        "caption": "blurred glowing campus buildings across dark valley",
+        "bbox": [
+          0.16,
+          0.48,
+          0.5,
+          1
+        ]
+      },
+      {
+        "caption": "partially open sliding glass door spilling warm light",
+        "bbox": [
+          0.02,
+          0,
+          0.88,
+          0.24
+        ]
+      }
     ]
   }
 }

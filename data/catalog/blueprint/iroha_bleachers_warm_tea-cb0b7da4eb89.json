@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "iroha_bleachers_warm_tea",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 359,
   "createdAt": null,
-  "updatedAt": "2026-10-30T11:23:01.492960200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "iroha_bleachers_warm_tea",
-    "title": "一色彩羽 · 看台上尚热的红茶",
+    "title": "一色彩羽 · 日落空看台的温热红茶",
     "category": "校园日常",
     "characterId": "isshiki_iroha",
     "outfitId": "sfw_refined_daily",
-    "description": "活动收尾后的足球场看台，彩羽穿珊瑚色防风外套和灰色运动长裤，坐着把一罐红茶推向身旁空位。另一罐握在自己手里；她抬起下巴装作随意，笑意却藏不住。夕阳与看台反光一起照亮脸部。",
-    "location": "足球场空看台",
-    "action": "把热红茶推向身旁空位，抬下巴掩饰笑意。",
+    "description": "日落暮色染红的足球场空看台上，她坐在水泥台阶边缘，把一罐温热的红茶轻轻推向身旁空位，侧头含笑望向远处球场。",
+    "location": "暮色金黄、寂静开阔的校园足球场空看台",
+    "action": "斜坐在铺着夕阳余晖的看台台阶上，一手轻推铝罐热茶，微扬下巴望向远方空荡绿茵场。",
     "timeOfDay": "sunset",
-    "lighting": "sunset with soft reflected fill",
-    "camera": "medium shot, environmental portrait",
-    "mood": "傲娇后辈、青涩关怀",
+    "lighting": "低角度夕阳将水泥看台与草坪边缘染成暖橘金色，阴影被拉得修长柔和",
+    "camera": "看台侧前方斜拍，利用阶梯几何线条引导视觉，远处球门与云层作为虚化背景",
+    "mood": "俏皮、舒朗、带着放学后余韵的温暖",
     "sceneTags": [
       "stadium",
       "bleachers",
@@ -30,24 +30,43 @@
       "empty_field",
       "medium_shot"
     ],
-    "promptProse": "Iroha slides one warm tea can toward the empty seat and holds the second against her lap, hiding a grin behind her lifted chin. Sunset and reflected stand light warm her face, with the distant goal behind her.",
+    "promptProse": "Seated casually along the sun-warmed edge of a concrete stadium bleacher step, she directs a sly off-camera gaze out toward the empty green pitch while gently sliding a warm canned tea slightly aside toward the vacant space beside her. Right next to her rest a second opened tea can, a small folded paper napkin, and a worn spiral notebook with its edges flipped in the breeze. Scattered dry grass blades, faint shoe scuff marks, and a lonely stray pebble dot the rough concrete risers. Slanted metal guardrails run sharply across the left foreground, steep rows of empty seats rise along the right, and the distant soccer goal glows amber against purple twilight clouds in the background. Golden sunset rays stretch dramatic long shadows across warm cement as evening breeze flutters loose notebook pages in a low diagonal candid frame.",
     "promptTokens": [
-      "sitting",
-      "bench",
-      "canned drink",
-      "stadium",
-      "sunset",
-      "medium shot",
-      "offering drink",
-      "smirk",
-      "head tilt",
-      "empty field"
+      "seated",
+      "concrete bleachers",
+      "photo background",
+      "looking away",
+      "off-camera gaze",
+      "canned tea",
+      "paper napkin",
+      "spiral notebook",
+      "empty soccer field",
+      "metal guardrail",
+      "stadium steps",
+      "dry grass blades",
+      "pebbles",
+      "soccer goal",
+      "sunset clouds",
+      "golden hour",
+      "long shadows",
+      "warm orange light",
+      "purple twilight",
+      "evening breeze",
+      "fluttering pages",
+      "playful smile",
+      "relaxed mood",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic dusk",
+      "nostalgic"
     ],
     "negativeTokens": [
       "second person",
       "readable labels"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +74,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She slides one tea can toward the empty seat and holds the second against her lap."
+    "animaCaption": "Seated along a sun-warmed concrete bleacher step, she looks out across an empty soccer pitch while sliding a warm canned tea lightly toward the vacant spot beside her. A second opened can, paper napkin, and fluttering spiral notebook sit nearby. Dry grass blades, scuffs, and small pebbles mark the weathered concrete. Metal guardrails anchor the left, empty bleacher rows climb right, and distant goalposts catch golden sunset light behind. Low amber rays cast long evening shadows as pages flutter in a low diagonal candid shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "two warm canned teas and a spiral notebook on concrete",
+        "bbox": [
+          0.6,
+          0.56,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "slanted metal stadium guardrails along the steps",
+        "bbox": [
+          0.1,
+          0.02,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "empty green soccer pitch and distant goal at sunset",
+        "bbox": [
+          0.06,
+          0.68,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

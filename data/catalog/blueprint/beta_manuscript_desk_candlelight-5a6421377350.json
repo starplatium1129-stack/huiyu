@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_manuscript_desk_candlelight",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2470,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "beta_manuscript_desk_candlelight",
     "characterId": "beta_shadow",
@@ -12,50 +12,83 @@
     "title": "贝塔 · 深夜案前的暗影记事录",
     "category": "文豪倾心",
     "description": "静谧书房内烛火微明，桌面堆满摊开的原稿纸。贝塔手握精致羽毛笔快速书写，银白短发微散，嘴角带着满溢的崇拜微笑，眼角泪痣更添妩媚。",
-    "recommendedSize": "832x1216",
-    "location": "cozy private study desk stacked with parchment manuscripts and inkpots",
-    "action": "手握精致羽毛笔快速书写，银白短发微散，嘴角带着满溢的崇拜微笑，眼角泪痣更添妩媚",
+    "recommendedSize": "1536x960",
+    "location": "摆放羊皮纸手稿与墨水瓶的温馨私人书桌",
+    "action": "坐在高背木椅上俯身握着羽毛笔疾书记录，眼角眉梢流露出藏不住的仰慕微笑",
     "timeOfDay": "night",
     "lighting": "warm flickering candlelight illuminating soft cleavage and silver hair curls",
-    "camera": "cozy three-quarter medium shot across candlelit study desk covered in parchment manuscripts",
+    "camera": "warm close three-quarter framing angled across stacks of curled parchment and flickering beeswax candles，宽画幅",
     "mood": "温存与神圣",
-    "promptProse": "Framed in a cozy three-quarter medium shot across a quiet study desk heaped with parchment manuscripts and glass inkpots late at night, Beta sits gliding an ornate quill swiftly across the page, her cheeks softly flushed and lips curved in an admiring, devoted smile. Warm flickering candlelight bathes the parchment, her hands, and the shadowed study.",
+    "promptProse": "Beeswax candles cast dancing golden pools across a cozy private study lined floor-to-ceiling with dark timber shelves and rolled maps. Seated eagerly at a wide mahogany desk buried beneath overlapping parchment sheets, she leans forward with poised energy, gliding a long feathered quill swiftly across fresh cream ink lines. Her bright gaze stays fixed downward on the evolving story, a fond, admiring smile warming her delicate features. Brass inkpots, wax seals, bound folios, and dried botanical bookmarks crowd the edges of her workspace in rich tactile clutter. Outside the narrow arched window, deep violet night lingers quietly behind fine swirling frost patterns.",
     "promptTokens": [
-      "private study",
-      "wooden desk",
+      "fantasy private study",
+      "mahogany desk",
+      "seated eagerly",
+      "feather quill pen",
       "parchment manuscripts",
-      "inkpot",
-      "sitting",
-      "holding quill",
-      "writing",
-      "slight blush",
-      "admiring warm smile",
-      "looking down",
-      "night",
-      "flickering candlelight",
-      "warm golden glow",
-      "soft shadows",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "glass inkpots",
+      "beeswax candles",
+      "brass candleholder",
+      "flickering golden light",
+      "admiring smile",
+      "downward gaze",
+      "rolled maps",
+      "leather bound folios",
+      "dark bookshelves",
+      "arched window night",
+      "rich tactile clutter",
+      "warm amber glow",
+      "deep sepia shadows",
+      "cozy atmosphere",
+      "three-quarter framing",
+      "shallow depth of field",
+      "magical academy aesthetic",
+      "painterly anime",
+      "crisp ink details",
+      "soft bloom",
+      "nostalgic study",
+      "intimate warmth"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a cozy three-quarter medium shot at a candlelit night desk, she sits writing swiftly on parchment manuscripts with a quill, wearing a warm admiring smile and soft blush in golden candlelight.",
+    "animaCaption": "She sits intently at a cluttered mahogany desk bathed in flickering candlelight inside a warm fantasy study. Holding a slender white feather quill poised between her fingers, she writes briskly across overlapping sheets of cream parchment. Her eyes shine with quiet admiration as she glances down at the story taking shape beneath her hand. Glass inkpots, brass candleholders, stacked leather ledgers, and rolled maps crowd the edges of the antique wooden desk. Deep warm shadows cuddle the surrounding bookshelves, emphasizing the intimate nocturnal charm of late-night writing.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "private_study",
-      "desk",
-      "parchment",
-      "quill",
-      "writing",
-      "sitting",
-      "candlelight",
-      "warm_smile",
-      "night",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "parchment manuscripts",
+        "bbox": [
+          0.56,
+          0.36,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "beeswax candle",
+        "bbox": [
+          0.22,
+          0.72,
+          0.54,
+          0.86
+        ]
+      },
+      {
+        "caption": "feather quill",
+        "bbox": [
+          0.38,
+          0.44,
+          0.6,
+          0.6
+        ]
+      }
     ]
   }
 }

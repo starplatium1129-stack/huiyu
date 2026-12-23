@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_music_sheet",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2970,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_music_sheet",
     "characterId": "wakaba_mutsumi_arknights",
@@ -12,11 +12,11 @@
     "title": "若叶睦 · 谱面上的记号",
     "category": "泰拉日常",
     "description": "练习暂时停下，她在乐谱旁画了几个小记号。等其他人回来时，她指着其中一处，轻声提出自己的想法。",
-    "location": "排练室",
-    "action": "用铅笔标记乐谱",
+    "location": "午后静谧的排练室",
+    "action": "坐在木质折叠椅上微俯身体，握着削尖铅笔专注地在乐谱上标注记号",
     "timeOfDay": "下午",
     "lighting": "窗侧自然光",
-    "camera": "side three-quarter view, medium close-up",
+    "camera": "quiet side-angle wide framing across the rehearsal studio showing music stands, acoustic panels, and sunlit floor streaks",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -29,27 +29,81 @@
       "three_quarter_view",
       "medium_close_up"
     ],
-    "promptProse": "Framed from a contemplative three-quarter side medium close-up in a window-lit rehearsal room, Mutsumi sits before a black metal music stand marking quiet rhythmic pauses onto guitar sheet music with a pencil, her guitar resting silently on its floor stand beside her.",
-    "animaCaption": "Captured from a still three-quarter side medium close-up beside a black music stand, Mutsumi poises a wooden pencil over handwritten guitar tablature with eraser shavings scattered on the tray.",
+    "promptProse": "She sits quietly on a wooden folding chair inside a sunlit acoustic rehearsal room, leaning slightly forward over a sturdy black music stand. Her right hand rests lightly near the paper edge, drawing crisp faint pencil annotations across stacked sheets of printed musical notation. Her composed face stays lowered in calm concentration, long shadows softly framing her brow as dust motes float through diagonal window light. Across the polished wood floor sit coiled audio cables, a wooden stool, and foam soundproofing panels lining the pale plaster walls. The tranquil side-angle composition balances clean studio geometry with hushed afternoon warmth and quiet artistic focus.",
+    "animaCaption": "She sits peacefully on a wooden chair in an empty rehearsal room, leaning slightly over a tall adjustable music stand. With a sharpened pencil held gently between her fingers, she marks delicate tempo notes across the open paper score. Her eyes stay lowered in quiet concentration, untouched by the silent room around her as warm afternoon sunbars slice the floorboards. Acoustic wall panels, coiled floor cables, and a neighboring empty stool recede smoothly into soft background shadow. Framed widely from the side, the minimal interior evokes gentle stillness, clean texture, and dedicated solitary practice.",
     "promptTokens": [
-      "sitting before music stand",
-      "annotating sheet music",
-      "pencil in hand",
-      "eraser shavings",
-      "manuscript score",
-      "guitar on stand",
-      "rehearsal studio",
-      "window light",
-      "side three-quarter view",
-      "medium close-up"
+      "1girl",
+      "solo",
+      "rehearsal room",
+      "folding chair",
+      "seated",
+      "leaning forward",
+      "music stand",
+      "sheet music",
+      "holding pencil",
+      "writing annotations",
+      "focused expression",
+      "looking down",
+      "acoustic panels",
+      "coiled cables",
+      "wood flooring",
+      "wooden stool",
+      "afternoon sunbeams",
+      "diagonal light",
+      "dust motes",
+      "pale plaster walls",
+      "side angle",
+      "wide framing",
+      "calm mood",
+      "solitary practice",
+      "minimalist interior",
+      "soft shadows",
+      "warm daylight",
+      "quiet atmosphere",
+      "clean composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall black adjustable music stand holding open annotated sheet music",
+        "bbox": [
+          0.34,
+          0.54,
+          0.9,
+          0.84
+        ]
+      },
+      {
+        "caption": "wooden rehearsal chair angled beside coiled dark studio cables",
+        "bbox": [
+          0.54,
+          0.16,
+          0.92,
+          0.52
+        ]
+      },
+      {
+        "caption": "textured acoustic wall panels catching warm slanted afternoon sunbeams",
+        "bbox": [
+          0.06,
+          0.04,
+          0.58,
+          0.96
+        ]
+      }
+    ]
   }
 }

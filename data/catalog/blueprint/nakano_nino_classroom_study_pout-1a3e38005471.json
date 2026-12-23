@@ -1,36 +1,50 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_classroom_study_pout",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1860,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "nakano_nino_classroom_study_pout",
     "characterId": "nakano_nino",
-    "title": "中野二乃 · 课后补习的恼火包子脸",
+    "title": "中野二乃 · 放学教室的恼火补习",
     "category": "校园日常",
     "outfitId": "asahi_high_school_uniform",
-    "description": "放学后空无一人的教室里，面对密密麻麻的考卷习题，二乃恼火地咬着自动铅笔头，双腮气鼓鼓地鼓起，长长的毛衣袖口揉成一团砸在课桌上，恶狠狠地瞪着你——「真是的！为什么这种题目会这么难啊！喂，风太郎，快点给我讲一遍啦！」",
-    "action": "双手趴在试卷课桌上，咬着铅笔头鼓起包子脸瞪视前方",
-    "location": "旭高校放学后的教室课桌",
+    "description": "傍晚夕阳拉长教室课桌的影子，她双手撑腮趴在摊开的试卷上，轻轻鼓起脸颊并瞪着写满红叉的习题。",
+    "action": "伏坐在放学后的木质课桌前，一手咬着铅笔末端，另一手压住满是标注的试卷，气鼓鼓地盯着摊开的难题。",
+    "location": "放学后空荡安静的高中教室靠窗课桌",
     "timeOfDay": "傍晚",
-    "mood": "娇蛮可爱",
-    "lighting": "窗外斜照入教室的温暖夕阳余晖",
-    "camera": "medium shot, slightly high angle",
+    "mood": "倔强、生动、略恼、青春黄昏",
+    "lighting": "傍晚金橙色夕阳透过一整排长窗斜洒入室，在桌面试卷与空中粉笔灰上镀上一层温暖琥珀色。",
+    "camera": "略带俯角的斜侧桌边抓拍，前景虚化文具盒与堆积参考书。",
     "promptTokens": [
-      "classroom",
-      "desk",
-      "exam paper",
-      "pencil in mouth",
-      "pout",
-      "puffed cheeks",
-      "annoyed",
-      "oversized sweater",
-      "sunset",
-      "medium shot",
-      "sleeves past fingers",
-      "high angle"
+      "slumping at desk",
+      "chewing pencil end",
+      "off-camera gaze",
+      "glaring at exam paper",
+      "after-school classroom",
+      "wooden school desk",
+      "red-marked worksheet",
+      "open workbooks",
+      "canvas pencil case",
+      "juice box",
+      "eraser shavings",
+      "highlighter markers",
+      "sticky notes",
+      "tall sliding windows",
+      "golden sunset glare",
+      "billowing curtains",
+      "empty desk rows",
+      "green chalkboard",
+      "floating chalk dust",
+      "warm amber lighting",
+      "long evening shadows",
+      "pouty expression",
+      "relatable student mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "photo background"
     ],
     "sceneTags": [
       "classroom",
@@ -42,12 +56,47 @@
       "sunset",
       "cute_glare"
     ],
-    "promptProse": "Slumped over an exam paper at the classroom desk with her long sweater cuffs covering her hands, she nibbles on a pencil eraser and puffs her cheeks in an annoyed pout under the orange sunset rays.",
+    "promptProse": "She slumps forward over a scratched wooden classroom desk after school, resting her chin near one hand while lightly chewing the wooden end of a pencil and glaring down at a red-marked exam sheet. Open study workbooks, a soft canvas pencil case, and a half-empty peach juice box crowd the foreground desk. Lively student clutter includes crumpled eraser shavings, colorful highlighter caps left uncapped, and curled sticky notes flagging tough pages. To the left tall sliding windows flood the rows with golden sunset glare, to the right empty steel-legged desks march neatly across the room, and a dusty green chalkboard spans the background. Rich amber dusk rays slice through drifting chalk dust as curtains billow softly near the frame, captured from a candid angled desk view.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her long cuffs cover both hands as she nibbles the pencil eraser above the exam paper."
+    "animaCaption": "She slumps over a scratched wooden classroom desk, chewing a pencil end while glaring down at a red-marked exam sheet. Open workbooks, a canvas pencil case, and a juice box fill the foreground. Eraser shavings, uncapped highlighters, and sticky notes scatter casually across the paper. Tall sunset windows glow on the left, empty desks line the right, and a green chalkboard spans behind. Amber dusk light hits floating chalk dust in a candid angled shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "open workbooks, pencil case, and marked exam paper on desk",
+        "bbox": [
+          0.56,
+          0.14,
+          0.92,
+          0.72
+        ]
+      },
+      {
+        "caption": "tall sunlit classroom windows with billowing curtains on the left",
+        "bbox": [
+          0.08,
+          0.03,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "dusty green chalkboard across the rear wall on the right",
+        "bbox": [
+          0.14,
+          0.7,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

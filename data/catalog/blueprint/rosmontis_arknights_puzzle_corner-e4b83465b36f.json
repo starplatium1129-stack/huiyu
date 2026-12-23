@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_puzzle_corner",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2963,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T19:35:46.290049700+00:00",
   "data": {
     "id": "rosmontis_arknights_puzzle_corner",
     "characterId": "rosmontis_arknights",
@@ -12,46 +12,95 @@
     "title": "迷迭香 · 拼图缺的一角",
     "category": "泰拉日常",
     "description": "桌上的拼图只缺一个角。她找遍盒底，最后发现那块拼图藏在自己的袖口旁。",
-    "location": "休息室",
-    "action": "寻找最后一块拼图",
+    "location": "傍晚柔和灯光的休息室矮桌旁",
+    "action": "跪坐在地垫边缘，低头在散落的拼图碎片间仔细寻找最后一块缺角",
     "timeOfDay": "傍晚",
     "lighting": "桌灯暖光",
-    "camera": "serene slightly high medium shot over lamplit coffee table framing final puzzle piece and sleeping cat",
+    "camera": "wide three-quarter angle across the low table, slight high tilt keeping the puzzle board and her posture clearly framed，横图构图",
     "mood": "投入",
     "sceneTags": [
-      "kneeling",
+      "sitting",
       "jigsaw puzzle",
       "holding puzzle piece",
       "table",
       "warm lamplight",
       "medium shot"
     ],
-    "promptProse": "Kneeling beside a low coffee table scattered with jigsaw puzzle pieces of a pastoral countryside, Rosmontis holds the final interlocking piece between her small fingers with a triumphant, quiet smile. A warm woven floor rug, a sleeping cat curled on a cushion, and soft lamp glow complete the serene, peaceful evening scene.",
-    "animaCaption": "Kneeling on a woven rug beside the low coffee table, she holds the final jigsaw piece above the countryside puzzle with a quiet, triumphant smile. Warm evening lamplight glows softly over a sleeping cat curled on a cushion nearby.",
+    "promptProse": "In a quiet lounge corner bathed in amber dusk light, she kneels beside a low timber table covered by a nearly finished cardboard jigsaw puzzle. Her fingers hover gently over a scattering of loose corner pieces while her gaze stays absorbed in the gap near the bottom right edge. Soft twilight filters through frosted panel windows behind a plush fabric couch, illuminating drifting dust motes and warm grain across the floor mat. Small wooden sorting trays, a ceramic mug, and a folded paper reference sheet frame the foreground with calm everyday clutter. Gentle overhead shadow gradients give the room a peaceful, unhurried evening mood with crisp texture detail across the puzzle board and tabletop.",
+    "animaCaption": "She kneels beside a low timber table in a quiet lounge at dusk, leaning slightly forward over a nearly finished jigsaw puzzle. Her hand brushes loose cardboard pieces while her attention remains fixed on a small missing corner along the puzzle border. Amber twilight enters through frosted windows, casting long soft shadows across the floor mat and nearby cushioned sofa. Sorting trays, a ceramic mug, and a reference sheet rest neatly near the tabletop edge. Warm rim highlights and crisp surface textures establish a calm, intimate atmosphere across the wide framing.",
     "promptTokens": [
-      "cozy lounge",
-      "woven floor rug",
-      "low coffee table",
+      "1girl",
       "kneeling",
-      "jigsaw puzzle",
-      "holding final puzzle piece",
-      "triumphant quiet smile",
+      "leaning forward",
       "looking down",
-      "sleeping cat on cushion",
-      "evening",
-      "warm table lamplight",
-      "soft domestic glow",
-      "slightly high angle",
-      "medium shot",
-      "depth of field"
+      "focused expression",
+      "jigsaw puzzle",
+      "puzzle pieces",
+      "low wooden table",
+      "floor mat",
+      "sorting tray",
+      "ceramic mug",
+      "reference sheet",
+      "plush sofa",
+      "frosted window",
+      "lounge interior",
+      "amber dusk light",
+      "twilight",
+      "soft shadows",
+      "dust motes",
+      "warm palette",
+      "wood grain",
+      "wide angle",
+      "three-quarter view",
+      "shallow depth of field",
+      "high detail",
+      "calm atmosphere",
+      "ambient lighting",
+      "subtle rim light",
+      "quiet corner"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "jigsaw puzzle",
+        "bbox": [
+          0.56,
+          0.38,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "low wooden table",
+        "bbox": [
+          0.52,
+          0.28,
+          0.94,
+          0.86
+        ]
+      },
+      {
+        "caption": "ceramic mug",
+        "bbox": [
+          0.44,
+          0.72,
+          0.58,
+          0.82
+        ]
+      }
+    ]
   }
 }

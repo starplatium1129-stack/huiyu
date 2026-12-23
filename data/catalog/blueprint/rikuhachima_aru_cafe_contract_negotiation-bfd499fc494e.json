@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_cafe_contract_negotiation",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2109,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rikuhachima_aru_cafe_contract_negotiation",
     "characterId": "rikuhachima_aru",
@@ -12,34 +12,47 @@
     "title": "陆八魔阿露 · 街角咖啡厅的虚张声势谈判",
     "category": "休闲时光",
     "description": "街角阳光明媚的露天咖啡座，阿露换上了一身利落的米白风衣与高领针织衫。她双手捧着微烫的卡布奇诺咖啡杯，强行摆出一副老谋深算的商业大亨谈判架势。但在老师含笑的温柔注视下，她的耳尖悄悄红透，假装咳嗽轻抿奶泡。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit outdoor cafe table on street corner",
-    "action": "双手捧着温热咖啡杯强作严肃谈判架势，在老师注视下耳尖通红偷抿奶泡",
+    "recommendedSize": "1536x960",
+    "location": "午后阳光明媚的街角露天咖啡厅木桌前",
+    "action": "端坐在露天藤椅上，双手捧着温热的拿铁杯强作严肃谈判架势，耳尖却悄然泛红，眼神微偏躲闪着偷抿杯沿绵密奶泡",
     "timeOfDay": "afternoon",
     "lighting": "warm dappled afternoon sunlight through terrace umbrella",
-    "camera": "slightly high three-quarter tabletop close-up across outdoor cafe table, blurred coffee foreground",
+    "camera": "bright sunlit street-corner cafe framing with crisp European patio shadows",
     "mood": "温存与俏皮",
-    "promptProse": "Captured from a slightly elevated three-quarter tabletop close-up across a sunlit outdoor cafe table, Rikuhachima Aru clutches a warm coffee cup in her trench coat, attempting a cool outlaw negotiation while her cheeks flush nervously under dappled leaves.",
+    "promptProse": "Seated upright in a woven patio chair outside a bustling sunlit street-corner cafe, she holds a thick ceramic latte cup aloft with both hands in an overly dignified negotiating posture. Despite her knit brows and serious facade, her ears glow bright embarrassed pink as her gaze darts awkwardly sideways while stealing a tiny sip of frothy milk foam. A crisp cream envelope and neatly aligned fountain pen rest conspicuously across the marble-topped bistro table beside a dainty saucer. Green striped café awnings, wrought-iron railings, potted boxwood shrubs, and soft pedestrians strolling down the sunlit cobblestone lane fill the lively background. Cheerful golden afternoon light animates every glass reflection, turning her proud bluff into endearing comedy.",
     "promptTokens": [
-      "1girl",
       "solo",
+      "1girl",
+      "seated",
+      "patio chair",
+      "holding cup",
+      "sipping latte",
+      "milk foam",
+      "looking aside",
+      "blushing ears",
+      "serious facade",
       "outdoor cafe",
-      "table",
-      "holding coffee cup",
-      "coffee",
-      "blush",
-      "nervous smile",
-      "day",
-      "dappled sunlight",
-      "warm lighting",
-      "slightly high angle",
-      "three-quarter view",
-      "blurred foreground",
-      "close-up",
-      "depth of field"
+      "bistro table",
+      "marble top",
+      "envelope",
+      "fountain pen",
+      "striped awning",
+      "wrought iron",
+      "potted shrub",
+      "cobblestone street",
+      "afternoon",
+      "bright sunlight",
+      "dappled shade",
+      "warm reflections",
+      "lively street",
+      "comedic mood",
+      "endearing vibe",
+      "soft bokeh",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a slightly elevated three-quarter tabletop close-up across the sunlit cafe table, Aru clutches her warm coffee cup trying to look imposing while blushing nervously.",
+    "animaCaption": "She sits upright in a sunlit patio chair at a street-corner bistro table, cupping a frothy latte solemnly in both hands. Trying hard to look serious, she slips a tiny sip of milk foam while blushing faintly across her ears and cheeks. Her eyes dart sheepishly sideways rather than across the table where a cream envelope and fountain pen wait neatly. Striped awnings, potted patio greenery, and warm cobblestone sunlight frame the lively outdoor European cafe. Crisp bright daylight catches soft shadows and highlights, capturing charming playful bravado.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -54,6 +67,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a marble bistro table bearing a cream envelope and resting fountain pen",
+        "bbox": [
+          0.62,
+          0.14,
+          0.96,
+          0.78
+        ]
+      },
+      {
+        "caption": "a frothy ceramic latte cup lifted earnestly between both hands",
+        "bbox": [
+          0.42,
+          0.4,
+          0.62,
+          0.58
+        ]
+      },
+      {
+        "caption": "striped cafe awnings shading potted shrubs along a sunny street",
+        "bbox": [
+          0.04,
+          0.6,
+          0.52,
+          0.98
+        ]
+      }
     ]
   }
 }

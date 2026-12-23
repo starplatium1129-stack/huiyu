@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3419,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "faln_touden_lingerie_whisper",
     "characterId": "faln_touden",
     "title": "法琳 · 捧着热浓汤的满足微醺",
     "category": "私密内衣",
-    "action": "双手端着厚陶汤碗大口喝完魔物蔬菜汤，双颊泛起心满意足的红晕，金发蓬松微乱，笑眼眯成两条弯弯的线",
-    "location": "迷宫深处安全营地石洞篝火旁铺设的睡袋上",
+    "action": "盘坐在营地软垫上双手捧着厚陶汤碗轻吹热气，眯眼露出安心微笑",
+    "location": "迷宫营地篝火旁石洞软垫上",
     "timeOfDay": "睡前",
     "lighting": "迷宫营地篝火跳跃的橙红火光与魔力防卫结界透出的淡金微芒交相辉映",
-    "camera": "slightly high angle, from above, three-quarter view, medium shot",
+    "camera": "low hearth-level wide shot framing campfire glow and cavern arch",
     "mood": "质朴温馨、心满意足、吃饱喝足后的幸福微醺",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "地下城深层的避难所石洞。魔法使法琳脱下沉重的法袍，换上一件暖麦黄色纯棉宽松蕾丝睡裙，光着脚丫盘坐在软蓬蓬的羊毛睡袋里。双手捧着刚刚炖好的巨型魔蝎炖菜汤陶碗，喝完最后一口热汤的她长舒了一口气，两颊染上醉人的红晕，金发凌乱却蓬松可爱。她满足地把脸埋在碗沿旁，眼睛眯成幸福的弯月——「哈啊……玛露西尔和莱欧斯煮的汤真的太好喝了！肚子暖洋洋的，感觉今晚能一口气睡上十个小时呢～」",
     "outfitId": "gold_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,26 +37,38 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "indian style",
-      "sleeping bag",
-      "holding bowl",
-      "soup",
-      "closed eyes",
-      "happy smile",
-      "blush",
-      "dungeon camp",
-      "stone cave",
-      "campfire",
-      "warm firelight",
-      "slightly high angle",
-      "from above",
-      "three-quarter view",
-      "medium shot"
+      "stone cavern camp",
+      "crackling campfire",
+      "thick woven mat",
+      "seated cross-legged",
+      "heavy clay soup bowl",
+      "holding bowl both hands",
+      "rising hot steam",
+      "relaxed closed smile",
+      "warm cheek flush",
+      "off-camera gaze",
+      "flat river stones",
+      "iron cooking pot",
+      "wooden tripod",
+      "glowing embers",
+      "dancing orange light",
+      "rough cavern walls",
+      "cool slate shadows",
+      "dark cave arch",
+      "floating sparks",
+      "low hearth angle",
+      "fantasy camp refuge",
+      "cozy nighttime shelter",
+      "warm firelight glow",
+      "soft contrast",
+      "intimate calm mood",
+      "textured rock surface",
+      "gentle steam curls",
+      "solo composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a cozy slightly high three-quarter angle beside a safe dungeon campfire, Falin Touden nestles cross-legged inside her sleeping bag in an unbleached wheat-yellow cotton nightdress with a scalloped lace collar and gathered cuffs. Cradling a thick earthenware soup bowl in both hands with rosy cheeks and a contented closed-eye smile, she basks in the flickering firelight.",
-    "animaCaption": "Viewed from a gentle slightly high three-quarter angle inside a quiet stone cave, Falin sits cross-legged in her sleeping bag wearing a roomy wheat-yellow scalloped-lace cotton nightdress, cradling a warm soup bowl with rosy cheeks and a blissed-out closed-eye smile. Flickering orange campfire light warms the dungeon camp.",
+    "promptProse": "Inside a sheltered stone cavern camp before rest, she sits comfortably on a thick woven camp mat beside a crackling campfire, cradling a heavy clay soup bowl with both hands. Rising steam warms her cheeks into a soft content flush as she gently squints with a relaxed smile aimed into the rising broth aroma. Flat river stones ring the glowing embers beneath a blackened iron pot suspended from wooden tripods. Coarse cavern walls flicker with dancing orange light while deep blue shadows gather near the dark tunnel mouth behind her. Sparks float lazily upward toward the rocky ceiling, filling the quiet subterranean refuge with cozy hearth warmth.",
+    "animaCaption": "In a quiet cavern camp by night, she sits relaxed on a thick woven mat beside a glowing ring of fire stones, holding a warm clay soup bowl. Wisps of fragrant steam drift upward past her softly flushed cheeks and peaceful squinting smile. A hanging iron pot simmers over crackling timber embers that wash orange light across rough rock walls. Cool slate shadows settle into the deeper cave archway behind the warm hearth circle. Floating embers and soft flickering highlights create a deeply comforting fantasy shelter.",
     "nsfwTokens": [
       "yellow nightgown",
       "cotton nightdress",
@@ -66,6 +78,41 @@
       "pajamas"
     ],
     "nsfwProse": "She wears a roomy unbleached wheat-yellow cotton campfire nightdress with a scalloped lace collar and soft gathered elastic cuffs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "clay soup bowl",
+        "bbox": [
+          0.56,
+          0.36,
+          0.74,
+          0.56
+        ]
+      },
+      {
+        "caption": "campfire and stones",
+        "bbox": [
+          0.6,
+          0.6,
+          0.94,
+          0.9
+        ]
+      },
+      {
+        "caption": "iron cooking pot",
+        "bbox": [
+          0.34,
+          0.66,
+          0.62,
+          0.86
+        ]
+      }
+    ]
   }
 }

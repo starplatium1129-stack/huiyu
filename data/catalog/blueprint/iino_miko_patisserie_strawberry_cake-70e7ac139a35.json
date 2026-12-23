@@ -1,45 +1,56 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_patisserie_strawberry_cake",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2006,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "iino_miko_patisserie_strawberry_cake",
     "characterId": "iino_miko",
     "title": "伊井野弥子 · 街角烘焙坊的草莓治愈",
     "outfitId": "patisserie_cream_cardigan",
     "category": "日常闲暇",
-    "description": "法式甜点店温暖明亮的木桌前，弥子正握着甜品叉准备品尝缀满红草莓的精致千层蛋糕，双眼放光，双颊因期待而微微泛红。",
-    "recommendedSize": "832x1216",
-    "location": "charming french patisserie",
-    "action": "法式甜点店温暖明亮的木桌前，弥子正握着甜品叉准备品尝缀满红草莓的精致千层蛋糕，双眼放光",
+    "description": "明亮温馨的法式甜点店木桌前，她坐在藤编餐椅上双眼发亮地握着小叉子，迫不及待准备品尝草莓千层蛋糕。",
+    "recommendedSize": "1536x960",
+    "location": "散发黄油香气的法式街角甜点烘焙坊",
+    "action": "坐在木桌旁微微前倾，右手握着小巧银叉悬在草莓蛋糕上方，目光闪亮而专注地盯着红艳草莓。",
     "timeOfDay": "day",
-    "lighting": "warm golden ambient bakery lighting reflecting off glazed berries",
-    "camera": "slightly high angle, three-quarter view, medium shot",
-    "mood": "神圣与明媚",
-    "promptProse": "Seen from a cozy slightly high three-quarter angle across a wooden patisserie table bathed in afternoon sun, Iino Miko wears her cream knit cardigan and poises a silver fork over a layered strawberry shortcake, her cheeks glowing pink with pure happiness.",
+    "lighting": "通透橱窗洒入温暖柔白日光，瓷盘与草莓表面折射出诱人晶亮高光",
+    "camera": "略高斜侧近景，借精致甜点前景与木桌纹理营造治愈感",
+    "mood": "甜蜜、雀跃、被精致甜点彻底治愈的午后",
+    "promptProse": "She sits eagerly at a small round wooden table inside a charming patisserie, leaning forward slightly with a dainty silver fork poised above a layered strawberry cake while her sparkling gaze stays fixed on the glossy berries. A delicate scalloped porcelain plate, a steaming teapot with a matching floral teacup, and a folded paper menu card anchor the bright tabletop. Tiny powdered sugar flecks, a crumpled paper doily, a brass sugar pot, and a small glass bud vase add inviting bakery detail. On the left sunlit storefront glass displays rows of golden pastries on ceramic stands, on the right paneled pastel walls hold framed vintage prints, and in the background a warm marble counter glows softly behind potted herbs. Soft natural window daylight contrasts gently with warm creamy indoor shadows as delicate steam drifts from the teapot spout, captured from a candid angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "low twintails",
-      "cream cardigan",
-      "cafe",
-      "table",
-      "cake",
-      "strawberry",
-      "fork",
-      "happy",
-      "blush",
-      "sunlight",
-      "warm lighting",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "sitting at cafe table",
+      "leaning forward",
+      "holding silver fork",
+      "looking at cake",
+      "off-camera gaze",
+      "sparkling excited eyes",
+      "french patisserie",
+      "round wooden table",
+      "strawberry millefeuille cake",
+      "scalloped porcelain plate",
+      "floral teapot",
+      "matching teacup",
+      "folded menu card",
+      "powdered sugar flecks",
+      "brass sugar pot",
+      "tiny bud vase",
+      "pastry display glass",
+      "pastel paneled wall",
+      "framed vintage prints",
+      "marble counter background",
+      "daylight window glow",
+      "soft creamy shadows",
+      "faint rising steam",
+      "sweet joyful mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
-    "animaCaption": "Framed from a warm slightly high three-quarter angle across a sunlit patisserie table, Miko holds a small silver fork above a fresh strawberry cake with rosy cheeks and undisguised delight.",
+    "animaCaption": "She sits eagerly at a round wooden patisserie table, holding a silver fork over a layered strawberry cake with her sparkling gaze fixed on the berries. A scalloped porcelain plate, floral teapot and teacup, and folded menu card sit on the bright tabletop. Sugar flecks, a paper doily, brass sugar pot, and tiny bud vase enrich the scene. Sunlit glass pastry displays line the left, framed prints adorn the pastel right wall, and a marble counter glows behind. Warm daylight contrasts with soft creamy shadows and faint teapot steam from a candid angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -53,6 +64,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "layered strawberry cake on a scalloped porcelain plate in the center foreground",
+        "bbox": [
+          0.62,
+          0.34,
+          0.88,
+          0.62
+        ]
+      },
+      {
+        "caption": "glass pastry display filled with golden baked goods along the sunlit left side",
+        "bbox": [
+          0.16,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "floral porcelain teapot and matching teacup resting on the right side of the table",
+        "bbox": [
+          0.56,
+          0.66,
+          0.86,
+          0.94
+        ]
+      }
     ]
   }
 }

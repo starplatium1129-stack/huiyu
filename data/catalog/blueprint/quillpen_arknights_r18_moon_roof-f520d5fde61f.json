@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_r18_moon_roof",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 625,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐在屋顶瓦檐边，双腿轻荡，白衬衫被风轻卷，手握柠檬气泡水，月光羽翼展露纯真笑颜",
+    "action": "坐在屋顶瓦檐边轻晃双腿，手托柠檬气泡水杯仰望月光洒落的港湾夜空",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot, slightly low-angle three-quarter view along the moonlit rooftop ledge",
+    "camera": "elevated wide-angle three-quarter shot overlooking the glowing coastal rooftop",
     "category": "成人",
     "characterId": "quillpen_arknights",
     "description": "深夜的酒吧天台上，微凉的晚风吹拂过瓦檐。羽毛笔悄悄溜到了屋顶边缘坐下，双腿悬在半空中轻晃。白衬衫与深色短裙在夜风中微微翻卷，羽翼如扇面般半展开来迎着清风。她手里拿着一杯带着柠檬片的气泡水，蓝紫色短发随风扬起。察觉到你走上屋顶的脚步声，她转过头展颜一笑，小巧的羽毛在月下轻颤，眼神满是天真烂漫的亲近。",
     "id": "quillpen_arknights_r18_moon_roof",
     "kreaStyleHint": "",
     "lighting": "静谧夜空明月清辉与屋顶小灯",
-    "location": "多索雷斯屋顶，随身挎包旁",
+    "location": "多索雷斯夜景屋顶瓦檐，身旁放着一只小布袋",
     "mood": "夏夜天台的清爽微风与少女无邪心动",
     "negativeTokens": [
       "from behind",
@@ -27,33 +27,39 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_blouse_dark_skirt",
-    "promptProse": "Captured from a dreamy slightly low three-quarter perspective beneath the bright full moon and starry sky, La Pluma perches along the rooftop ledge holding a drink bottle with her unbuttoned white blouse loosened over her collarbone and cleavage, dangling her legs with a relaxed, tipsy smile.",
+    "promptProse": "Perched at the curved clay edge of a Dossoles rooftop under a luminous full moon, she sits with her legs swinging freely above the breezy drop. One hand steadies a frosted glass of sparkling lemon water with a tiny citrus wedge resting along the rim, while the other presses lightly onto the warm tile beside a canvas satchel. Her face turns upward and off-camera toward the silver clouds drifting over the harbor lights twinkling far below. Cool moonbeams rim her silhouette and the terracotta ridge tiles, softened by hazy turquoise mist rising off the distant bay. The quiet rooftop elevation balances playful lightness against an expansive tropical night skyline.",
     "promptTokens": [
-      "eye contact",
-      "Quillpen Arknights",
-      "short blue hair",
-      "hair feather",
-      "unbuttoned white blouse",
-      "open collar",
-      "delicate collarbone",
-      "cleavage",
-      "bare shoulders",
-      "dark pleated skirt",
-      "bare thighs",
-      "sheer black knee socks",
-      "sitting on rooftop ledge",
-      "holding drink bottle",
-      "night breeze",
-      "starry sky",
+      "1girl",
+      "solo",
+      "sitting on roof",
+      "perched on edge",
+      "dangling legs",
+      "holding drink",
+      "lemon water",
+      "citrus slice",
+      "off-camera gaze",
+      "bright smile",
       "full moon",
-      "soft moonlight",
-      "tipsy blush",
-      "relaxed smile",
-      "cowboy shot",
-      "slightly low angle",
-      "three-quarter view"
+      "rooftop tiles",
+      "terracotta roof",
+      "canvas satchel",
+      "harbor lights",
+      "tropical night",
+      "night breeze",
+      "moonlight rim light",
+      "indigo sky",
+      "silver clouds",
+      "coastal mist",
+      "distant bay",
+      "elevated angle",
+      "wide three-quarter shot",
+      "relaxed pose",
+      "luminous highlights",
+      "soft bokeh",
+      "atmospheric perspective",
+      "serene night"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "rooftop",
@@ -68,9 +74,44 @@
     ],
     "timeOfDay": "深夜",
     "title": "羽毛笔 · 屋顶月夜的微醺微风",
-    "animaCaption": "Shot from a breezy slightly low three-quarter angle along the moonlit rooftop ledge against a starry sky and full moon, La Pluma sits swinging her legs in a dark pleated skirt and sheer black knee socks with a drink bottle in hand. Her unbuttoned white blouse parts in the night wind over bare shoulders, collarbone, and subtle cleavage as a tipsy blush warms her relaxed smile.",
+    "animaCaption": "She sits perched along the terracotta tile edge of a coastal rooftop at midnight, legs swinging lightly above the quiet street below. A frosted glass of sparkling lemon water rests in her hand beside a weathered canvas satchel sitting on the sloped tiles. Looking upward and away from the frame, she wears a bright, unguarded smile under the sweeping moonlight. Distant harbor lanterns glow softly beneath cool indigo sky gradients and drifting silver clouds. An elevated three-quarter composition highlights the breezy rooftop geometry and tranquil nocturnal charm.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "terracotta rooftop tile ledge and sloped eaves",
+        "bbox": [
+          0.58,
+          0.02,
+          0.99,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered canvas satchel resting on the roof tiles",
+        "bbox": [
+          0.6,
+          0.08,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "frosted glass of sparkling lemon water",
+        "bbox": [
+          0.44,
+          0.6,
+          0.62,
+          0.72
+        ]
+      }
     ]
   }
 }

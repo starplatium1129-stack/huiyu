@@ -1,43 +1,60 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_sfw_b5_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1407,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "扣下工作手机，挖起第一勺布丁，放松肩膀。",
+    "action": "坐在便利店门外微凉的浅木长椅上微微放松双肩，一手稳住塑料布丁杯，另一手用小勺挖起焦糖布丁，低头带着轻松满足的浅笑。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "略低斜侧平视构图，借玻璃橱窗反射带出深夜街头的静谧空旷。",
     "category": "日常生活",
     "characterId": "hayasaka_ai",
     "coverageTags": [
       "daily"
     ],
-    "description": "深夜便利店外，早坂爱穿藏蓝夹克和牛仔裤，靠在长椅上揭开布丁盖。她把工作手机扣在纸袋旁，慢慢挖起第一勺，肩膀随一口满足的叹息放松下来。",
+    "description": "深夜微凉的便利店外长椅上，她把工作手机屏幕朝下扣在身旁，放松肩膀舀起第一勺焦糖布丁，享受短暂只属于自己的安静。",
     "id": "hayasaka_ai_sfw_b5_03",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "soft frontal storefront light",
-    "location": "便利店外长椅",
-    "mood": "自然日常、细腻表情",
+    "lighting": "便利店橱窗洒出明亮略带青白的荧光灯影，与街角昏暖路灯及深夜蓝黑柏油路形成真实都市反差。",
+    "location": "深夜便利店外长椅",
+    "mood": "下班松弛、深夜甜品、微凉晚风、治愈日常",
     "negativeTokens": [],
     "outfitId": "sfw_casual",
-    "promptProse": "Seated on the bench, she cradles the open pudding cup in one hand and lifts the first spoonful with the other beneath the storefront light; her work phone lies face-down beside the bag.",
+    "promptProse": "She sits relaxed on a slatted wooden bench outside a convenience store late at night, her shoulders finally lowered as she holds a cup of caramel pudding in one hand and scoops the first glossy spoonful with the other, her relieved gaze focused on the sweet dessert. Beside her rests a sleek smartphone face down on the bench, next to a crinkled translucent plastic shopping bag and a chilled aluminum tea can. Clutter sits nearby, including a folded pudding lid set aside, a crumpled wet wipe packet, and fallen ginkgo leaves collected beside the concrete curb. On the left glowing storefront windows display stocked drink aisles, while on the right a crosswalk stretches beneath amber streetlamps, and residential buildings rise in the background. Cool fluorescent storefront spill mixes with streetlight halos as faint night breeze rustles the leaves, from a candid angled side view.",
     "promptTokens": [
-      "side ponytail",
-      "pudding",
-      "spoon",
-      "bench",
-      "convenience store",
-      "night",
-      "medium shot",
-      "sitting",
-      "holding cup",
-      "storefront light",
-      "phone face down"
+      "convenience store exterior",
+      "late night bench",
+      "sitting relaxed shoulders",
+      "off-camera gaze",
+      "looking at dessert",
+      "caramel pudding cup",
+      "small plastic spoon",
+      "face-down smartphone",
+      "plastic shopping bag",
+      "chilled aluminum tea can",
+      "folded pudding lid",
+      "wet wipe packet",
+      "fallen ginkgo leaves",
+      "concrete sidewalk curb",
+      "glowing storefront windows",
+      "stocked drink aisles",
+      "empty night crosswalk",
+      "amber streetlamps",
+      "dark residential buildings",
+      "cool fluorescent spill",
+      "warm streetlight halo",
+      "warm cool contrast",
+      "rustling leaves motion",
+      "after-work relief",
+      "candid angled framing",
+      "shallow depth of field",
+      "photo background",
+      "cinematic night realism"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "bench",
@@ -55,6 +72,41 @@
     "title": "早坂爱 · 下班后的最后一颗布丁",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her work phone lies face-down beside the bag on the bench."
+    "animaCaption": "She sits relaxed on a wooden bench outside a convenience store at night, holding a caramel pudding cup and scooping a spoonful while looking warmly at the dessert. Beside her sit a face-down smartphone, a plastic shopping bag, and a chilled tea can. Clutter includes a folded pudding lid, a wet wipe packet, and fallen ginkgo leaves. Glowing storefront windows stand left, an empty crosswalk lies right, and dark buildings fill the background. Cool fluorescent spill contrasts warm distant streetlights in a candid angled side view.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing convenience store window display",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.34
+        ]
+      },
+      {
+        "caption": "face-down phone and shopping bag on bench",
+        "bbox": [
+          0.58,
+          0.56,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "empty night crosswalk under amber lamp",
+        "bbox": [
+          0.18,
+          0.7,
+          0.76,
+          0.97
+        ]
+      }
+    ]
   }
 }

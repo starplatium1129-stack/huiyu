@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_pastry_choice",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2939,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "w_arknights_pastry_choice",
     "characterId": "w_arknights",
@@ -12,11 +12,11 @@
     "title": "W / 维什戴尔 · 最后一块点心",
     "category": "泰拉日常",
     "description": "盘子里还剩最后一块点心。她用叉子轻轻指了指，问你要不要；你刚伸手，她已经把盘子推到了你面前。",
-    "location": "甜品店",
-    "action": "用叉子指向盘里的点心",
+    "location": "暖光柔和的欧式街角甜品店靠窗卡座",
+    "action": "懒洋洋坐在绒面卡座里微前倾，右手举着银色甜点叉俏皮指向瓷盘里最后一块奶油蛋糕，嘴角噙着得意坏笑",
     "timeOfDay": "下午",
     "lighting": "甜品店窗光",
-    "camera": "中景，点心盘与人物同框",
+    "camera": "playful angled table-level shot across the dessert plate toward sunlit glass bakery displays",
     "mood": "顽皮",
     "sceneTags": [
       "sitting",
@@ -27,29 +27,81 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "At a sunlit corner table of a sweet shop, W playfully aims a silver dessert fork at the last powdered pastry on an ornate ceramic plate. Dappled afternoon light streams through a striped outdoor awning, illuminating delicate crumbs on the table, glass display cases filled with colorful cakes, and W's amused, daring expression as she dares the viewer to take it.",
-    "animaCaption": "At the sunlit sweet shop corner table, she playfully aims a silver dessert fork at the last powdered pastry on the plate and flashes the viewer a daring, amused look. Dappled afternoon light filters beneath the striped awning.",
+    "promptProse": "Inside a charming afternoon patisserie warmed by amber pendant lamps and sunlit street windows, glass display cases shimmer with neatly lined pastries. Seated comfortably in a tufted booth across a round marble cafe table, she leans forward playfully with a mischievous knowing grin. Raising a polished silver dessert fork gracefully in one hand, she points decisively toward the very last slice of frosted berry cake on a porcelain plate. Crumbled pastry edges, lacy napkins, and an iced tea glass catch crisp golden afternoon reflections across the dark tabletop. The angled table-level framing highlights teasing charisma, delicious dessert detail, and bright inviting cafe warmth.",
+    "animaCaption": "She sits back lazily in a tufted booth at a cozy sunlit pastry shop, leaning slightly forward with a teasing victorious smirk. Using a delicate silver fork, she points playfully at the last slice of berry cream cake resting on a small porcelain plate between drinks. Soft afternoon light filters through tall street windows onto the marble tabletop, iced glass, and crumpled linen napkin. Glowing glass pastry counters and warm pendant fixtures blur smoothly into rich amber depth behind her. The table-level angled framing captures lively charm, crisp appetizing highlights, and carefree cafe energy.",
     "promptTokens": [
-      "sitting",
-      "sweet shop cafe",
-      "corner table",
-      "holding silver fork",
-      "pastry",
-      "plate",
-      "crumbs on table",
-      "striped awning",
-      "afternoon daylight",
-      "cake display case",
-      "daring amused expression",
-      "medium shot"
+      "patisserie interior",
+      "marble cafe table",
+      "tufted booth seat",
+      "berry cream cake",
+      "porcelain dessert plate",
+      "silver dessert fork",
+      "iced tea glass",
+      "linen napkin",
+      "glass display counter",
+      "amber pendant lamps",
+      "sunlit street window",
+      "afternoon light",
+      "leaning forward",
+      "pointing with fork",
+      "mischievous smirk",
+      "in-scene gaze",
+      "playful charisma",
+      "warm inviting mood",
+      "rich pastry details",
+      "glossy highlights",
+      "table-level angle",
+      "shallow depth of field",
+      "cozy background bokeh",
+      "crisp reflections",
+      "tactile ceramics",
+      "inviting cafe energy",
+      "detailed interior",
+      "painterly lighting",
+      "1girl"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "berry cake slice",
+        "bbox": [
+          0.58,
+          0.5,
+          0.78,
+          0.72
+        ]
+      },
+      {
+        "caption": "silver fork",
+        "bbox": [
+          0.44,
+          0.42,
+          0.62,
+          0.56
+        ]
+      },
+      {
+        "caption": "pastry display case",
+        "bbox": [
+          0.1,
+          0.64,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

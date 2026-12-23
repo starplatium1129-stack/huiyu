@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "misaki_dorm_late_night_snack",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 405,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "系好长睡袍盘坐地毯，一手递出甜点叉，另一手扶矮桌边，含笑邀请分享蛋糕。",
+    "action": "舒适地盘坐在厚实浅色地毯上，一手轻扶雕花矮桌边缘，一手拿起银色小叉子指向桌中央草莓蛋糕，偏头含笑",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "medium shot, eye level",
+    "camera": "略低斜侧构图，凸显精致温馨的少女宿舍夜话感",
     "category": "专属羁绊",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
@@ -17,30 +17,48 @@
       "signature",
       "romance"
     ],
-    "description": "熄灯后的常盘台宿舍里，食蜂穿不透的浅蓝丝绸长睡袍，腰带系好，盘腿坐在地毯上。矮桌摆着一块草莓奶油蛋糕和两只小碟，她拿起一把干净的甜点叉向前递出，另一手轻扶桌沿。金色长发垂在肩侧，星形瞳孔映着台灯的暖光，她弯起眼睛，示意这份夜宵要悄悄分享。",
+    "description": "深夜温暖的常盘台宿舍地毯上，她盘坐于矮桌边轻扶瓷盘边缘，微笑递出一柄小巧闪亮的银质甜点叉。",
     "id": "misaki_dorm_late_night_snack",
     "kreaStyleHint": "anime_slice_of_life",
-    "lighting": "warm shaded desk light",
-    "location": "常盘台宿舍房间地毯",
-    "mood": "共犯甜蜜、深夜秘密",
+    "lighting": "暖黄台灯与远处落地灯烘托温馨柔软的室内光晕，窗外夜色沉静",
+    "location": "常盘台宿舍铺着厚地毯的深夜矮桌旁",
+    "mood": "甜蜜优雅、深夜陪伴",
     "negativeTokens": [
       "readable writing"
     ],
     "outfitId": "sfw_silk_dorm_robe",
-    "promptProse": "Sitting cross-legged on the rug, Misaki offers a dessert fork while steadying herself on the low table, inviting the viewer to share the cake in warm shaded desk-lamp light.",
+    "promptProse": "She sits comfortably tucked onto a plush pale woven rug beside a low white lacquer coffee table, steadying the rim with one hand while offering a gleaming silver dessert fork off-camera toward an empty cushion opposite. A layered strawberry shortcake on a scalloped porcelain plate, two matching teacups, and a small glass teapot define the foreground. Cozy late-night clutter includes a folded floral napkin, a stray berry crumb on the glossy wood, and a small decorative star-shaped coaster peeking under her cup. To the left rise heavy ruffled curtains framing soft city lights outside, to the right rests a neatly made canopy bed strewn with pastel plush pillows, and behind her gleams a polished wooden vanity desk. Warm golden bedside light balances soft cool lavender shadows as faint steam drifts from the teapot spout, captured from a candid low three-quarter angle.",
     "promptTokens": [
-      "cross-legged",
-      "dessert fork",
-      "strawberry cake",
-      "low table",
-      "offering fork",
-      "hand on table",
-      "night",
-      "small smile",
-      "warm lighting",
-      "medium shot"
+      "sitting on plush rug",
+      "offering dessert fork",
+      "off-camera gaze",
+      "looking across table",
+      "boarding school dorm",
+      "low white lacquer table",
+      "strawberry shortcake",
+      "scalloped porcelain plate",
+      "silver dessert fork",
+      "matching teacups",
+      "glass teapot",
+      "floral napkin",
+      "star-shaped coaster",
+      "ruffled curtains",
+      "city night lights",
+      "plush pillows",
+      "wooden vanity desk",
+      "golden bedside lamp",
+      "cool lavender shadows",
+      "rising teapot steam",
+      "sweet cozy mood",
+      "late night snack",
+      "intimate warmth",
+      "low three-quarter angle",
+      "candid framing",
+      "depth of field",
+      "soft bokeh",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "dormitory",
@@ -60,7 +78,42 @@
       "small_smile"
     ],
     "timeOfDay": "night",
-    "title": "食蜂操祈 · 深夜宿舍的甜品共犯",
-    "animaCaption": "She offers the dessert fork while her other hand steadies her on the low table."
+    "title": "食蜂操祈 · 深夜宿舍的甜品矮桌",
+    "animaCaption": "She sits tucked on a plush woven rug beside a low white coffee table, offering a silver dessert fork off-camera beside a cake plate. Strawberry shortcake, matching teacups, and a glass teapot anchor the foreground. A floral napkin, stray crumb, and star-shaped coaster add charming clutter. Ruffled curtains frame city lights left, a pillow-strewn bed rests right, and a vanity desk glows behind. Golden lamp light contrasts softly with cool lavender shadows as teapot steam curls upward, shot from a low three-quarter angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "strawberry shortcake and teacups on low table",
+        "bbox": [
+          0.58,
+          0.5,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "ruffled curtains framing city bokeh left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "pillow-strewn bed corner on the right",
+        "bbox": [
+          0.16,
+          0.7,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

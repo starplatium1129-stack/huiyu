@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3123,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "muelsyse_arknights_lingerie_whisper",
     "characterId": "muelsyse_arknights",
     "title": "缪尔赛思 · 水培花园的波光捉弄",
     "category": "私密内衣",
-    "action": "浸坐在浅水池边的白石台阶上，细白小腿踢起剔透水花，绿发在水汽中微卷，回眸眨着晶亮碧眸俏皮微笑。",
-    "location": "莱茵生命生态水培园区，温润的浅水池中漂浮着发光的转基因睡莲",
+    "action": "坐在水池边缘的白石台阶上，轻轻晃动水面激起剔透涟漪，偏过脸眨动晶亮双眸露出俏皮浅笑",
+    "location": "温室生态水培园区的浅水池边，发光睡莲浮于温润水面",
     "timeOfDay": "生态园闭园后的温存时光",
     "lighting": "水池底部的青碧色防水射灯向上投射，在少女肌肤与周围水生植物上泛起粼粼水纹",
-    "camera": "low angle, medium shot",
+    "camera": "ethereal low environmental shot skimming over the glowing water lilies toward the sunlit glass dome",
     "mood": "水灵剔透、狡黠俏皮的精灵魅力，充满湿润清新的浪漫感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "莱茵生命生态水培园区，温润的浅水池中漂浮着发光的转基因睡莲。浸坐在浅水池边的白石台阶上，细白小腿踢起剔透水花，绿发在水汽中微卷，回眸眨着晶亮碧眸俏皮微笑。 她微微抬眸轻语——“水可是会随容器改变形态的哦~那么现在的缪缪……是变成了你最喜欢的模样了吗？”",
     "outfitId": "hydroponic_aqua_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,39 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "marble stairs",
-      "feet in water",
-      "splashing",
-      "water drop",
-      "looking back",
-      "wink",
-      "playful",
-      "water lilies",
-      "greenhouse",
-      "glowing water",
-      "turquoise light",
-      "low angle",
-      "medium shot"
+      "botanical glasshouse",
+      "hydroponic pool",
+      "glowing water lilies",
+      "pale stone steps",
+      "water ripples",
+      "turquoise caustics",
+      "emerald ferns",
+      "humid mist wisps",
+      "arched glass dome",
+      "quiet evening",
+      "seated on steps",
+      "playful bright smile",
+      "off-camera gaze",
+      "head tilted slightly",
+      "sparkling eyes",
+      "luminous flora",
+      "liquid reflections",
+      "ethereal atmosphere",
+      "serene sanctuary",
+      "soft ambient light",
+      "translucent water",
+      "cool green palette",
+      "low skimming angle",
+      "shallow depth of field",
+      "magical realism",
+      "detailed foliage",
+      "delicate highlights",
+      "calm mood",
+      "1girl"
     ],
     "negativeTokens": [],
-    "promptProse": "Muelsyse sits on the white marble steps of Rhine Lab's quiet hydroponic greenhouse after hours, wearing a translucent aqua-gradient sheer chiffon halter slip dress that clings damply along her back. Dipping her bare feet into the shallow pool to kick up crystal droplets, she glances back with a teasing wink as glowing lilies and turquoise underwater lamps ripple across her skin.",
-    "animaCaption": "Seated on white marble steps dipping her bare feet into a shallow greenhouse pool, she kicks up bright droplets and winks over her shoulder in a clinging aqua sheer halter slip. Underwater turquoise lights cast luminous ripples across the lilies and wet chiffon.",
+    "promptProse": "Inside a tranquil botanical glasshouse after closing hours, warm humid light filters through arched glass panels onto a shallow mirror-still hydroponic pool. Seated gracefully on smooth pale stone steps bordering the water, she rests one palm casually beside her while dipping gentle ripples across the glowing surface. Luminous pale-green water lilies drift effortlessly between floating mist wisps, casting delicate turquoise caustics across curved ferns and limestone edges. Turning her head slightly with bright playful eyes and a mischievous gentle smile, she seems to enjoy the serene private sanctuary entirely. The low skimming framing highlights liquid glass clarity, soft botanical luminescence, and enchanting aquatic poise.",
+    "animaCaption": "She sits on pale stone steps edging a calm shallow pool inside a luminous botanical glasshouse after dusk. Trailing one hand lightly near the surface to stir tiny sparkling ripples, she turns her head slightly with a playful sparkling smile. Softly glowing water lilies float amid gentle drifting mist while emerald ferns arch delicately along the humid stone borders. Pale turquoise water caustics dance thinly across overhead glass ribs and smooth marble steps around her. The low wide angle blends magical aquatic shimmer with serene botanical elegance.",
     "nsfwTokens": [
       "sheer nightgown",
       "aqua slip dress",
@@ -68,6 +83,41 @@
       "bare back",
       "barefoot"
     ],
-    "nsfwProse": "She wears a translucent aqua-gradient sheer chiffon halter slip dress with an open back whose damp ruffled hem clings lightly and floats along the water."
+    "nsfwProse": "She wears a translucent aqua-gradient sheer chiffon halter slip dress with an open back whose damp ruffled hem clings lightly and floats along the water.",
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing water lily",
+        "bbox": [
+          0.66,
+          0.56,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "stone steps",
+        "bbox": [
+          0.52,
+          0.14,
+          0.94,
+          0.68
+        ]
+      },
+      {
+        "caption": "glasshouse dome",
+        "bbox": [
+          0.04,
+          0.04,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

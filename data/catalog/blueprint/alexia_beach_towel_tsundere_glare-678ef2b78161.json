@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_beach_towel_tsundere_glare",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2513,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "alexia_beach_towel_tsundere_glare",
     "characterId": "alexia_midgar",
@@ -12,35 +12,44 @@
     "title": "阿蕾克希亚 · 阳伞下的不悦侧目",
     "category": "盛夏侧影",
     "description": "王室避暑海滩的阳伞阴凉下。阿蕾克希亚坐在条纹沙滩巾上，双手环胸别扭地别过脸去，银色马尾随动作轻摆，余光却狠狠瞪着旁边那个装作若无其事的凡人仆从波奇。",
-    "recommendedSize": "832x1216",
-    "location": "shaded beach cabana with striped sun lounger and sunny ocean background",
-    "action": "坐在条纹沙滩巾上，双手环胸别扭地别过脸去，银色马尾随动作轻摆",
+    "recommendedSize": "1536x960",
+    "location": "遮阳海滨凉棚与条纹躺椅旁",
+    "action": "坐在木质躺椅边缘双手轻抱臂膀，刻意把脸偏转望向波光粼粼的海面露出别扭不悦的侧目",
     "timeOfDay": "afternoon",
     "lighting": "bright beach sunlight diffused softly beneath a canvas cabana canopy",
-    "camera": "high-angle three-quarter view beneath beach umbrella looking down at crossed arms and side glare, cowboy shot",
+    "camera": "three-quarter side framing, bright coastal daylight",
     "mood": "傲娇与动情",
-    "promptProse": "Seen from a bright high-angle three-quarter perspective beneath the seaside umbrella, Alexia sits on her beach towel in a crimson bikini with arms crossed, pouting and casting a charming blushing side glance upward.",
+    "promptProse": "Seated neatly along a striped canvas beach lounger tucked beneath the cool shade of a timber beach cabana, she folds her arms lightly across her chest with upright poise. Turning her head briskly to the side away from the open deck, she casts a stubborn, slightly pouty sideways glance toward the blinding ocean horizon. Sheer white cabana curtains billow gently in the salty breeze, casting soft shifting shadows over pale weathered floorboards and a woven side table holding an iced citrus glass. Beyond the shaded awning, vivid turquoise waves roll smoothly onto sunlit pale sand beneath drifting summer clouds. The crisp contrast between cool cabana shade and dazzling sea glare gives the scene breezy coastal charm.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "red bikini",
-      "sitting on beach towel",
-      "beach umbrella",
-      "sand",
-      "arms crossed",
-      "tsundere pout",
-      "side glance",
-      "soft blush",
-      "bright tropical sunlight",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "looking up",
-      "cowboy shot",
-      "depth of field"
+      "beach cabana",
+      "striped sun lounger",
+      "wooden deck",
+      "white canvas drapes",
+      "seated pose",
+      "folded arms",
+      "pouty expression",
+      "sideways glance",
+      "turquoise ocean",
+      "sunny shoreline",
+      "summer clouds",
+      "rattan side table",
+      "iced citrus glass",
+      "lime slice",
+      "sea breeze",
+      "cool shade",
+      "bright coastal light",
+      "weathered floorboards",
+      "billowing fabric",
+      "high contrast light",
+      "three quarter framing",
+      "clean horizon",
+      "vivid blue sea",
+      "airy shadow",
+      "resort atmosphere",
+      "shallow depth"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seen from a bright high-angle three-quarter view beneath the beach umbrella, she sits with arms crossed glancing sideways up at the camera with a pouting blush.",
+    "animaCaption": "She sits neatly on a striped canvas lounger inside the cool shade of a wooden beach cabana overlooking a sunny coastline. Folding her arms lightly, she turns her face sharply sideways toward the turquoise sea with a pouty, reluctant glance. Breeze-swept white canvas drapes frame bright ocean waves, pale sand, and clear summer sky beyond the shaded deck. A small rattan table holding a chilled citrus drink and slice of lime sits beside the lounger legs. The side framing balances crisp coastal sunlight with soft airy shadow.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -57,6 +66,41 @@
       "high_angle",
       "looking_up",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "striped canvas sun lounger under cabana shade",
+        "bbox": [
+          0.48,
+          0.08,
+          0.96,
+          0.82
+        ]
+      },
+      {
+        "caption": "rattan side table holding chilled citrus drink",
+        "bbox": [
+          0.54,
+          0.72,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "sunlit turquoise ocean waves visible beyond cabana drapes",
+        "bbox": [
+          0.1,
+          0.56,
+          0.48,
+          1
+        ]
+      }
     ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3191,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T17:40:57.147763+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "krista_lenz_lingerie_whisper",
     "characterId": "krista_lenz",
     "title": "希斯特里亚 · 晨露亚麻间的圣洁曦光",
     "category": "私密内衣",
-    "action": "跪坐在亚麻床单中央，双手轻抚散落的金色长发，晨光穿透薄纱在白皙肌肤上映出微光花纹，眼眸纯净温柔如初生天使。",
-    "location": "朴素而明亮的石砌寝室，木格窗外是葱茏草原与微风吹拂的晨雾",
+    "action": "安静跪坐在铺满微皱亚麻布的木床中央，双手轻轻理顺垂落肩前的金色长发，微微仰面静静迎着窗外洒落的纯净晨曦。",
+    "location": "破晓微风拂过、石砌朴素明亮的乡村寝室",
     "timeOfDay": "破晓晨露微明",
-    "lighting": "破晓最初的一抹淡金色漫射光，洗去一切阴霾，柔和照亮白皙无瑕的肌肤",
-    "camera": "medium shot, high angle, front view, 正面中景微俯拍，金发如瀑倾泻，两手抚发动作自然轻盈",
-    "mood": "质朴圣洁，如同油画般安宁纯净的治愈氛围",
+    "lighting": "清透温暖的破晓金光穿过木格窗洒满床单，石墙微冷阴影营造神圣而宁静的反差",
+    "camera": "斜侧微俯近景抓拍，以木格窗框与窗外草原雾气作景深引导",
+    "mood": "纯净圣洁、黎明草原微风般的轻柔安宁",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "朴素而明亮的石砌寝室，木格窗外是葱茏草原与微风吹拂的晨雾。跪坐在亚麻床单中央，双手轻抚散落的金色长发，晨光穿透薄纱在白皙肌肤上映出微光花纹，眼眸纯净温柔如初生天使。 她微微抬眸轻语——“不管未来要承担怎样的命运……至少在这个清晨，我只想做属于你的希斯特里亚。”",
+    "description": "破晓晨光柔和穿透石砌寝室的木格窗，窗外是葱茏草原与流动晨雾，她安静跪坐在干净亚麻床单中央，双手轻抚金色长发，神情温柔纯净。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,27 +40,72 @@
       "front_view"
     ],
     "promptTokens": [
-      "medium shot",
-      "high angle",
-      "front view",
-      "indoors",
-      "bedroom",
-      "window",
-      "bed",
-      "morning",
-      "sunlight",
-      "dim lighting",
-      "kneeling",
-      "ivory white linen corset-slip",
-      "gold thread floral embroidery",
-      "scalloped raw edges",
-      "delicate cotton ties",
-      "soft lighting"
+      "kneeling on linen bed",
+      "smoothing golden hair",
+      "looking toward dawn window",
+      "serene pure expression",
+      "off-camera gaze",
+      "stone cottage bedroom",
+      "unbleached linen sheets",
+      "wood-mullioned window",
+      "clay water pitcher",
+      "drinking cup",
+      "carved wooden stool",
+      "woven wool rug",
+      "dried wildflowers jar",
+      "whitewashed stone walls",
+      "oak cottage door",
+      "misty green meadows",
+      "drifting morning fog",
+      "radiant golden sunrise",
+      "cool slate shadows",
+      "floating dust motes",
+      "fresh morning breeze",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "pure peaceful mood",
+      "pastoral fantasy dawn"
     ],
     "negativeTokens": [],
-    "promptProse": "Historia Reiss kneels on rustic linen bedding, wearing a ivory white linen corset-slip. Hands gently brushing golden blonde hair, pure tender expression, large blue eyes amidst rustic stone room with wooden window open to misty meadows, ethereal morning dawn light.",
-    "animaCaption": "Historia Reiss kneels on rustic linen bedding, wearing a ivory white linen corset-slip.",
+    "promptProse": "She kneels serenely amid rumpled linen sheets inside a stone cottage bedroom, lifting both hands gently to smooth loose golden hair while gazing toward the warm dawn window. Nearby rest a rustic wood-mullioned casement window flung slightly open, a clay pitcher and cup on a stool, and a neat woven wool rug spread over cool stone tiles. Small details include a dried wildflowers in a jar, a folded linen cloth, and tiny dust motes dancing inside morning light. To the left, vast green rolling meadows fade into delicate drifting morning fog; to the right, whitewashed stone walls and a stout oak doorway fade into cool dawn shade. Radiant golden sunrise streams across pale textured linen against crisp slate-blue shadows as fresh meadow breeze stirs the hair, in a candid angled side shot.",
+    "animaCaption": "She kneels calmly on rumpled linen sheets inside a stone cottage bedroom, smoothing golden hair softly while gazing toward the open dawn window. A wood-mullioned casement, a clay pitcher with a cup on a stool, and a woven wool rug anchor the scene. Dried wildflowers in a glass jar, a folded cloth, and floating dust motes add gentle detail. Misty green meadows stretch beyond the left window, while stone walls and an oak door fade rightward. Golden sunrise contrasts cool slate shadows in a candid angled side view.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open wood-mullioned window overlooking misty green meadows",
+        "bbox": [
+          0.06,
+          0.03,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "clay water pitcher and drinking cup on a carved stool",
+        "bbox": [
+          0.54,
+          0.68,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "glass jar of dried wildflowers catching golden dawn light",
+        "bbox": [
+          0.42,
+          0.16,
+          0.6,
+          0.26
+        ]
+      }
+    ]
   }
 }

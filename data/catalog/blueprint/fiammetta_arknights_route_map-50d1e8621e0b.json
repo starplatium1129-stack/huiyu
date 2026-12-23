@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_route_map",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2980,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "fiammetta_arknights_route_map",
     "characterId": "fiammetta_arknights",
@@ -12,11 +12,11 @@
     "title": "菲亚梅塔 · 标好的路线",
     "category": "泰拉日常",
     "description": "她把目的地圈出来，又补上一条绕开施工路段的路线。地图折好后，她确认你也记住了集合时间。",
-    "location": "桌边",
-    "action": "在地图上标记路线",
+    "location": "上午光线明净的书房长木桌边",
+    "action": "坐在桌前俯身展开大张纸质地图，右手执红笔认真圈注行进路线",
     "timeOfDay": "上午",
     "lighting": "窗边日光",
-    "camera": "俯角中景，地图和手部清晰",
+    "camera": "wide slight-overhead study angle sweeping across the unrolled topographical map, brass compass, and sunlit wood desk",
     "mood": "认真",
     "sceneTags": [
       "sitting",
@@ -26,27 +26,81 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "At a spacious, light-filled planning table, Fiammetta leans forward, pencil in hand, to meticulously mark a strategic path across a large-scale paper map. Scattered reference charts, topographic diagrams, and a ruler lie beside her, with soft, natural window light illuminating the crisp paper textures and her sharp, professional focus on the tactical details.",
-    "animaCaption": "Leaning forward over a wide planning table, she holds a pencil steady to trace a tactical route across a large paper map. Crisp window daylight highlights the scattered charts, ruler, and her sharp, focused gaze.",
+    "promptProse": "In a crisp morning study brightened by wide diagonal sunbeams, she sits leaning intently over a large topographical paper map unrolled flat across a dark oak desk. Anchored by brass paperweights at the curling corners, the map shows delicate contour lines as her right hand draws a clean crimson route arc with a fine marker. Her sharp, composed gaze tracks the planned checkpoints closely while a subtle breeze nudges stray index cards beside a ceramic mug. Wooden shelving stacked with field journals, a brushed metal compass, and a warm wall clock anchor the orderly room behind her. Clear morning light and crisp ink markings bring purposeful momentum and quiet precision to the planning desk.",
+    "animaCaption": "Seated at a broad oak desk flooded with clean morning sunlight, she bends forward over an unrolled paper map weighted down by brass cylinders. Her right hand traces a crisp red route line between tiny topographical ridges while her focused gaze measures distances calmly. A metal compass, clipped index notes, and a sturdy ceramic mug rest orderly beside the curling paper edge. Tall timber bookshelves lined with bound journals frame the softly shadowed study wall behind her. Bright natural lighting and sharp cartographic textures establish an alert, disciplined planning scene.",
     "promptTokens": [
-      "sitting at planning table",
-      "marking paper map with pencil",
-      "strategic planning",
-      "scattered topographic diagrams",
-      "ruler and charts",
-      "crisp paper texture",
-      "soft natural window light",
-      "sharp focused gaze",
-      "professional tactical mood",
-      "medium shot"
+      "1girl",
+      "seated",
+      "leaning forward",
+      "looking down",
+      "focused expression",
+      "topographical map",
+      "unrolled map",
+      "drawing route",
+      "red marker",
+      "brass paperweights",
+      "metal compass",
+      "index cards",
+      "ceramic mug",
+      "dark oak desk",
+      "study interior",
+      "bookshelves",
+      "field journals",
+      "morning sunlight",
+      "diagonal rays",
+      "crisp shadows",
+      "paper texture",
+      "wide angle",
+      "slight high angle",
+      "depth of field",
+      "high detail",
+      "orderly mood",
+      "warm wood",
+      "bright natural light",
+      "precise framing"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "topographical map",
+        "bbox": [
+          0.52,
+          0.3,
+          0.9,
+          0.84
+        ]
+      },
+      {
+        "caption": "metal compass",
+        "bbox": [
+          0.44,
+          0.72,
+          0.56,
+          0.82
+        ]
+      },
+      {
+        "caption": "oak desk",
+        "bbox": [
+          0.5,
+          0.1,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

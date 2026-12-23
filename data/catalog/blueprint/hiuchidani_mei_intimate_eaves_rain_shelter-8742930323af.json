@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_intimate_eaves_rain_shelter",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2013,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "characterId": "hiuchidani_mei",
     "outfitId": "sailor_blue",
@@ -12,38 +12,46 @@
     "title": "火打谷爱衣 · 骤雨屋檐下的相依取暖",
     "category": "私密温存",
     "description": "突如其来的暴雨将两人逼停在狭窄的杂货店屋檐下。被雨水打湿的水手领上衣紧紧贴在肌肤上，爱衣冻得微微发抖。少年张开外套将她整个护在怀中取暖，爱衣微微一愣，随即红着脸将整个身体依偎进怀抱，双手紧紧环住了对方的后腰。",
-    "recommendedSize": "832x1216",
-    "location": "narrow rain shelter under shop eaves",
-    "action": "少年张开外套将她整个护在怀中取暖，爱衣微微一愣，随即红着脸将整个身体依偎进怀抱",
+    "recommendedSize": "1536x960",
+    "location": "傍晚骤雨如幕的狭窄商铺屋檐下",
+    "action": "坐靠在商铺窄小木凳边缘缩身避雨，双臂轻抱微暖身体，脸颊微红侧望屋檐外如帘雨幕",
     "timeOfDay": "dusk",
     "lighting": "cool rain atmosphere and warm shopfront glow",
-    "camera": "slightly high angle, three-quarter view, medium shot",
+    "camera": "wide dusk street-edge shot under narrow timber eaves looking out into heavy falling rain and warm puddles",
     "mood": "温存与治愈",
-    "promptProse": "Sheltering beneath a narrow shop awning during an evening downpour, Hiuchidani Mei is framed from a slightly high three-quarter angle tucked warmly inside the viewer's dry jacket over her damp sailor blouse. Warm glow from the shop window lights her flushed face, damp short lavender hair, and shimmering rain puddles behind her.",
+    "promptProse": "She perches snugly on a narrow weathered wooden stoop tucked tightly beneath low shopfront eaves during a sudden dusk downpour. Drawing her shoulders slightly inward against the cool splashing mist, she rests her hands softly together while watching silver rain curtains cascade from the corrugated awning. Warm amber light spills outward from the misty glass storefront behind her, illuminating damp brick walls and glistening reflections across flooded asphalt. Her cheeks hold a delicate soft flush as her eyes drift sideways into the bright golden puddles streaking the quiet lane. The cinematic shelter scene captures crisp rain energy, cozy refuge, and tender evening intimacy.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short lavender hair",
-      "green eyes",
-      "tanned skin",
-      "wet clothes",
-      "sailor collar",
-      "oversized jacket",
-      "embracing",
-      "rain",
-      "shelter",
-      "puddle",
-      "warming up",
-      "blushing",
-      "dusk",
-      "shop window",
-      "warm window light",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "shopfront eaves",
+      "rain shelter",
+      "dusk downpour",
+      "wooden stoop",
+      "perched side pose",
+      "falling rain curtain",
+      "corrugated awning",
+      "steamed glass storefront",
+      "warm amber glow",
+      "damp brick wall",
+      "wet asphalt puddles",
+      "splashing raindrops",
+      "soft rosy flush",
+      "sideways rain gaze",
+      "cool storm blues",
+      "warm cool contrast",
+      "wide cinematic shot",
+      "shallow depth of field",
+      "cozy refuge",
+      "intimate mood",
+      "glistening street reflection",
+      "twilight atmosphere",
+      "moody evening",
+      "heavy rain streaks",
+      "quiet shelter",
+      "soft rim light",
+      "sudden storm",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a gentle slightly high three-quarter angle under a rainy shop awning at dusk, Mei wraps herself inside an oversized dry jacket over her damp sailor uniform, hugging close with a deep blush in warm shop-window light.",
+    "animaCaption": "Seated tightly on a narrow stoop beneath overhanging shop eaves during a heavy twilight rainstorm, she shelters calmly from the downpour. Sheets of bright rain stream straight past the edge of the awning, splashing lightly against glistening wet pavement outside. Warm interior light glows softly behind her through steamed storefront glass, warming damp brick and subtle blush across her cheeks. Looking gently sideways toward the sparkling rain curtains, she lingers quietly in cozy refuge. The wide atmospheric shot contrasts cool twilight storm blue with warm golden shopfront glow.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -57,6 +65,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "rain curtain",
+        "bbox": [
+          0.08,
+          0.56,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "storefront glass",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.34
+        ]
+      },
+      {
+        "caption": "glowing street puddles",
+        "bbox": [
+          0.74,
+          0.52,
+          0.96,
+          0.96
+        ]
+      }
     ]
   }
 }

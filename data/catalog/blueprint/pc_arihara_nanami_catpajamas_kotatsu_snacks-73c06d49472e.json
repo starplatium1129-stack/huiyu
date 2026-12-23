@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_arihara_nanami_catpajamas_kotatsu_snacks",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19018,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_arihara_nanami_catpajamas_kotatsu_snacks",
     "characterId": "arihara_nanami",
@@ -12,16 +12,16 @@
     "title": "在原七海 · 被炉旁的橘子与夜谈",
     "description": "冬夜客厅里开着暖融融的被炉，七海把猫耳兜帽松松垂在背后，双肘支在矮桌边缘慢条斯理地剥着一只金黄蜜橘。珊瑚绒袖口软绵绵地裹到手腕，她递过半瓣橘子时眼角弯起，全然卸下了平日特工般的机警。",
     "location": "暖光点亮的冬夜起居室被炉桌旁",
-    "action": "趴在被炉桌边剥蜜橘，含笑递向对面",
+    "action": "伏在温暖的被炉桌边轻手剥开蜜橘，嘴角含笑望向桌对面腾起热气的茶杯",
     "timeOfDay": "冬夜",
     "lighting": "客厅暖黄吸顶灯与窗外静谧深蓝夜色呼应",
-    "camera": "warm first-person slightly high diagonal tabletop angle across kotatsu with tangerine basket and teacup, medium close-up",
+    "camera": "gentle elevated wide-angle shot across the low wooden kotatsu table capturing warm lamplight and snowy garden glass",
     "mood": "软糯、居家、充满兄妹般的依赖感",
     "category": "居家日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kotatsu",
       "peeling_orange",
@@ -38,29 +38,78 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "kotatsu",
+      "1girl",
+      "solo",
       "living room",
-      "peeling tangerine",
-      "offering fruit",
-      "leaning on table",
-      "gentle smile",
-      "warm indoor lighting",
-      "night",
-      "medium close-up",
-      "cozy",
-      "pov",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "kotatsu table",
+      "leaning forward",
+      "elbows on table",
+      "peeling mandarin",
+      "citrus fruit",
+      "ceramic plate",
+      "orange peels",
+      "wicker basket",
+      "steaming teacup",
+      "soft smile",
+      "looking across table",
+      "tatami mats",
+      "paper floor lamp",
+      "amber lamplight",
+      "frosted glass doors",
+      "snowy courtyard",
+      "blue night glow",
+      "winter evening",
+      "elevated angle",
+      "wide framing",
+      "cozy atmosphere",
+      "warm cool contrast",
+      "steam wisps",
+      "home interior",
+      "quiet night",
+      "photo background"
     ],
-    "promptProse": "Framed from a cozy first-person slightly high diagonal angle across the low kotatsu table at night, Nanami leans forward in plush pastel-pink fleece sleeves peeling a bright tangerine beside a fruit basket and teacup, offering a fresh slice with an affectionate smile.",
-    "animaCaption": "Framed from a cozy first-person slightly high diagonal angle across the lamplit kotatsu, she rests her elbows in plush pastel-pink fleece sleeves offering a freshly peeled tangerine segment with a warm smile.",
+    "promptProse": "She leans comfortably forward on her elbows at the edge of a low wooden kotatsu table inside a snug winter living room, resting her forearms against the warm tabletop. Her fingers carefully peel a bright mandarin orange over a small ceramic plate already piled with curled rinds and soft white pith. A gentle smile lifts her expression as she looks across the table toward a steaming stoneware teacup waiting beside a wicker fruit basket. Soft amber light from a paper floor lamp pools over woven tatami mats, while frost edges the sliding glass veranda doors opening onto a dark snowy courtyard. The cozy elevated angle balances warm household intimacy with crisp winter stillness glowing softly beyond the glass.",
+    "animaCaption": "She rests her forearms on the warm wooden surface of a low kotatsu table, leaning gently forward to peel a ripe mandarin orange. Smiling softly, she glances across the table toward a steaming ceramic teacup and a woven basket brimming with citrus fruit. A small dish holds curled orange peels while warm amber light from a paper floor lamp washes over the quiet winter living room. Woven tatami flooring meets frosted sliding glass doors, revealing blue snowlight lingering in the silent garden outside. Shot from a gentle elevated angle, the wide indoor composition radiates cozy warmth against the frosty blue night.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "low wooden kotatsu table holding citrus fruit and steaming ceramic tea",
+        "bbox": [
+          0.46,
+          0.08,
+          0.92,
+          0.84
+        ]
+      },
+      {
+        "caption": "wicker basket filled with bright mandarin oranges beside curled peels",
+        "bbox": [
+          0.54,
+          0.52,
+          0.74,
+          0.74
+        ]
+      },
+      {
+        "caption": "frosted sliding glass veranda door revealing snowy blue night outside",
+        "bbox": [
+          0.06,
+          0.66,
+          0.64,
+          0.98
+        ]
+      }
     ]
   }
 }

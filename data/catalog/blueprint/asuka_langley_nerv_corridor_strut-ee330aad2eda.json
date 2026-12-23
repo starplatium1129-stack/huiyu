@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_nerv_corridor_strut",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1026,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "身穿居家T恤系粉色围裙双手递出便当盒，脸颊泛红偏头傲娇娇嗔",
-    "camera": "three-quarter side angle, slightly high angle, medium shot",
+    "action": "倚靠在厨房木质料理台边缘的吧台凳上，双手将包好的漆木便当盒轻轻推向桌对面，脸颊微红偏头避开视线。",
+    "camera": "natural eye-level diagonal framing across the sunlit breakfast counter",
     "category": "居家女友",
     "characterId": "asuka_langley",
     "coverageTags": [
@@ -16,28 +16,39 @@
     "description": "公寓温馨整洁的厨房料理台前，晨光透过窗台照亮了冒着热气的煎蛋卷。明日香身穿简单的居家短袖T恤，外罩一件带着荷叶边的粉红色围裙。她微红着脸偏过头，双手将一个精心制作、摆放得整整齐齐的双层爱心便当盒递到你面前，长双马尾轻晃，傲娇又娇嗔地大声嘱咐——「看、看什么看！本小姐只是碰巧做多了而已！必须全部给我吃光，要是敢剩下一颗米粒就绝对不轻饶你！」",
     "id": "asuka_langley_nerv_corridor_strut",
     "lighting": "厨房窗户透进的明亮柔和晨曦光斑与料理台温润木色",
-    "location": "公寓明亮家庭厨房料理台前",
+    "location": "阳光明亮的公寓家庭厨房料理台前",
     "mood": "傲娇心动",
     "negativeTokens": [],
     "outfitId": "home_pink_apron",
-    "promptProse": "Framed from an endearing slightly high three-quarter angle across a bright morning kitchen counter, Asuka wears her pink home apron and holds out a neat two-tier bento with both hands while averting her flushed face in proud tsundere embarrassment as warm steam curls upward.",
+    "promptProse": "She sits slightly perched on a wooden counter stool inside a bright morning kitchen, leaning forward across the clean marble island with both hands nudging a lacquered lunchbox forward. Her face angles shyly off-camera toward the sunlit window, cheeks warmed with a faint blush and mouth pursed in spirited pride. Crisp early-morning sunlight pours through sheer kitchen panes, glistening off tiled backsplashes, stainless fixtures, and a steaming glass kettle. Potted fresh herbs, ceramic bowls, and folded linen napkins arrange neatly along the bright countertop behind her arm. Clean daylight shadows and airy warm colors capture a lively domestic morning.",
     "promptTokens": [
-      "kitchen",
-      "pink apron",
-      "bento",
-      "offering",
-      "blush",
-      "looking away",
-      "morning",
-      "holding bento",
-      "both hands",
-      "window light",
-      "steam",
-      "three-quarter side view",
-      "slightly high angle",
-      "medium shot"
+      "modern kitchen",
+      "morning sunlight",
+      "counter stool",
+      "perched pose",
+      "lunchbox",
+      "pushing forward",
+      "blushing cheeks",
+      "off-camera gaze",
+      "marble counter",
+      "tiled backsplash",
+      "glass kettle",
+      "steam wisps",
+      "potted herbs",
+      "ceramic bowls",
+      "wooden utensils",
+      "sheer window",
+      "airy daylight",
+      "warm neutrals",
+      "domestic morning",
+      "diagonal framing",
+      "natural light",
+      "crisp shadows",
+      "spirited mood",
+      "clean interior",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kitchen",
       "apron",
@@ -51,7 +62,42 @@
       "medium_shot"
     ],
     "timeOfDay": "清晨",
-    "title": "惣流·明日香 · 居家围裙做便当的傲娇早晨",
-    "animaCaption": "Captured from a warm slightly high three-quarter angle across a sunlit morning kitchen counter, Asuka thrusts out a freshly packed two-tier bento with both hands in her pink apron while turning her fiercely blushing face aside."
+    "title": "惣流·明日香 · 清晨厨房的傲娇便当",
+    "animaCaption": "She perches on a wooden stool beside a sunlit kitchen island, pushing a neat lacquered lunchbox across the counter with both hands. Turning her head slightly off-camera toward the window, she carries a faint proud blush across her cheeks. Bright morning sunlight streams over white wall tiles, stainless hardware, and a steaming glass kettle. Fresh potted herbs, stacked ceramic bowls, and wooden utensils rest along the clean counter edge. Crisp daylight and warm neutral tones frame a cheerful domestic morning.",
+    "mossCharacterBox": [
+      0.2,
+      0.32,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "lunchbox",
+        "bbox": [
+          0.6,
+          0.44,
+          0.78,
+          0.64
+        ]
+      },
+      {
+        "caption": "glass kettle",
+        "bbox": [
+          0.36,
+          0.74,
+          0.64,
+          0.9
+        ]
+      },
+      {
+        "caption": "potted herbs",
+        "bbox": [
+          0.28,
+          0.08,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

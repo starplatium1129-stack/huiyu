@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_albedo_overlord_bikini_cove_sunset",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19014,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_albedo_overlord_bikini_cove_sunset",
     "characterId": "albedo_overlord",
@@ -12,16 +12,16 @@
     "title": "雅儿贝德 · 礁湾晚潮的湿发回眸",
     "description": "落日将平静的海湾染成橘金与玫瑰紫，雅儿贝德刚从齐膝浅浪中涉水上岸，抬手将沾水的长发拢向一侧肩头。水珠顺着锁骨与腰际滑落，她听见身后脚步声便停在湿润沙滩上微微回首，眼中荡着比晚霞更浓的暖意。",
     "location": "暮色渐沉的静谧海湾浅滩与湿沙",
-    "action": "涉水回岸抬手拢起湿发，在浅浪边缘侧身回眸",
+    "action": "屈膝坐于退潮后的湿润礁石浅滩边，抬手轻拢湿润发梢侧眸望向橙红晚潮",
     "timeOfDay": "日落黄昏",
     "lighting": "低角度橘金夕照勾勒发丝与身姿的金色轮廓光",
-    "camera": "膝上中景，海平线与退潮水痕作背景",
+    "camera": "romantic low-angle three-quarter shot skimming across mirror-like sunset tidewater",
     "mood": "浪漫、微醺、柔和深情",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "sunset",
@@ -33,19 +33,38 @@
       "ocean"
     ],
     "promptTokens": [
-      "beach",
-      "shallow water",
-      "sunset",
-      "golden hour",
-      "wet hair",
-      "gathering hair",
-      "looking back",
-      "rim lighting",
-      "warm glow",
-      "three-quarter view"
+      "1girl",
+      "solo",
+      "seated on rock",
+      "sweeping back hair",
+      "off-camera gaze",
+      "gentle smile",
+      "sunset cove",
+      "wet sand",
+      "shallow ripples",
+      "mirror reflection",
+      "coral sky",
+      "indigo clouds",
+      "amber twilight",
+      "dark tide rock",
+      "coastal cliffs",
+      "sea mist",
+      "evening breeze",
+      "warm rim light",
+      "violet shadows",
+      "tranquil ocean",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "romantic atmosphere",
+      "rich palette",
+      "dusk tide",
+      "glossy water",
+      "serene poise",
+      "expansive horizon",
+      "cinematic twilight"
     ],
-    "promptProse": "Walking out of the knee-deep evening tide onto wet sand, Albedo gathers her damp black hair over one shoulder and turns back toward the viewer. Low golden sunset light rims her dark wings and glistens across her wet skin while rose-tinted waves curl quietly around her ankles.",
-    "animaCaption": "Standing at the edge of the sunset tide, she sweeps her wet hair over one shoulder and looks back.",
+    "promptProse": "Seated gracefully atop a smooth dark tide rock beside a tranquil cove at dusk, she lifts one slender hand softly to sweep damp strands away from her cheek. Gentle amber-pink ripples lap around the lower stone ledge, turning the wet sand into a seamless mirror reflecting the fading horizon. She glances sideways and off-camera across the glowing sea surface with a composed, enchanting smile softened by warm sunset air. Distant coastal cliffs sink into rich violet haze beneath sweeping streaks of coral and indigo evening clouds. Luminous dusk reflections and serene water geometry create an opulent, timeless maritime twilight.",
+    "animaCaption": "She sits poised on a dark smooth boulder resting inside a shallow cove swept by calm golden evening waves. Lifting one hand lazily to gather damp strands back from her brow, she turns off-camera with a serene, alluring smile. Glassy receding ripples mirror vivid coral, amber, and twilight violet streaked smoothly across the open ocean sky. Dark silhouetted sea cliffs frame the far cove horizon in hushed evening mist. A low-angle three-quarter perspective highlights shimmering water reflections and regal twilight calm.",
     "negativeTokens": [],
     "nsfwTokens": [
       "wet skin",
@@ -55,6 +74,41 @@
     "nsfwProse": "Water droplets trail down her damp collarbone and waist in the warm sunset rim light.",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "smooth dark tide rock surrounded by glassy evening ripples",
+        "bbox": [
+          0.56,
+          0.14,
+          0.98,
+          0.78
+        ]
+      },
+      {
+        "caption": "mirror-like wet sand reflecting coral sunset clouds",
+        "bbox": [
+          0.68,
+          0.02,
+          0.99,
+          0.98
+        ]
+      },
+      {
+        "caption": "distant silhouetted coastal cliffs fading into violet mist",
+        "bbox": [
+          0.22,
+          0.66,
+          0.46,
+          0.98
+        ]
+      }
     ]
   }
 }

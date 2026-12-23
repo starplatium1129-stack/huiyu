@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3371,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "shu_arknights_swimsuit_allure",
     "characterId": "shu_arknights",
     "title": "黍 · 碧波稻风间的夏日小憩",
     "category": "夏日海滩",
-    "action": "悠然坐在木栈桥边缘，双脚浸在潺潺水流中轻轻晃荡，单手托着洗净的带露野果，温婉笑着迎着带麦香的海风回看，发间翠绿禾苗发簪微颤",
-    "location": "临近入海口湿地的水生稻田边浅水木栈桥",
+    "action": "悠然坐在木栈桥边缘，双脚轻浸清澈水流，单手托着带露鲜果温婉望向随风翻涌的翠绿稻浪",
+    "location": "傍晚入海口湿地水生稻田边的浅水木栈桥",
     "timeOfDay": "傍晚",
     "lighting": "暖融融的金色晚霞与水波交辉，温润柔和",
-    "camera": "warm slightly high three-quarter side dock angle framing wooden pier, trailing bare feet in ripples, and sunlit rice fields, medium shot",
+    "camera": "wide breezy wetland framing stretching along the weathered wooden boardwalk into golden dusk paddy reflections",
     "mood": "温润母性、丰饶恬静、踏实从容",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "入海口湿地金光流淌的傍晚。黍身着青苗丰岁蔓草交织连体泳装，赤足浸在清凉的溪流中。她手捧清甜瓜果转头微笑，翠绿禾簪迎风微颤，举手投足间带着大地神明般的丰饶温厚与让人心安的夏日暖意。",
     "outfitId": "jade_vine_crossover_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -42,25 +42,72 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "dragon horns",
-      "jade monokini",
-      "sitting",
-      "wooden dock",
-      "dipping feet in water",
-      "holding fruit",
-      "sunset",
-      "smile",
-      "from side",
-      "slightly high angle",
-      "three-quarter view",
-      "looking back",
-      "medium shot",
-      "depth of field"
+      "wetland wooden boardwalk pier",
+      "seated on pier edge",
+      "holding dewy wild fruit",
+      "emerald coastal rice paddies",
+      "shallow clear estuary water",
+      "golden evening dusk sky",
+      "swaying green rice stalks",
+      "peach cloud reflections",
+      "weathered timber planks",
+      "gentle sea breeze ripples",
+      "off-camera serene gaze",
+      "lush green marsh reeds",
+      "drifting evening dragonflies",
+      "shallow depth of field",
+      "expansive scenic framing",
+      "warm golden hour glow",
+      "relaxed leisurely posture",
+      "natural coastal sanctuary",
+      "emerald and amber palette",
+      "peaceful summer twilight",
+      "fine wood grain texture",
+      "mirror-like shallow ripples",
+      "tranquil rural harmony",
+      "airy breezy horizon",
+      "soft warm backlighting",
+      "calm restorative beauty"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from a warm slightly high three-quarter side perspective along a weathered wooden boardwalk overlooking marsh water and lush green rice fields, Shu sits in her jade-and-gold vine-laced crossover monokini dipping bare feet into cool ripples and looking back with freshly washed fruit in golden sunset light.",
-    "animaCaption": "Framed from a warm slightly high three-quarter side angle along the weathered wooden dock at sunset, Shu sits in her jade-green and harvest-gold crossover monokini dipping bare feet into cool ripples while turning back with washed orchard fruit and a gentle smile.",
+    "promptProse": "Warm late-afternoon sea breezes ripple across expansive emerald rice paddies meeting calm estuary shallows beneath glowing amber clouds. Seated leisurely along the weathered timber edge of a low wooden boardwalk pier, she rests one relaxed palm behind her on the sun-warmed planks while her other hand cradles freshly rinsed dewy wild berries. Her gentle peaceful gaze sweeps outward across swaying green rice stalks and shimmering golden water mirrors, completely off-camera. Soft evening sunlight catches drifting dragonflies and lush marsh reeds receding toward a serene coastal horizon. Luminous estuary reflections and swaying emerald grain carry quiet summer warmth to the bright horizon.",
+    "animaCaption": "She sits relaxed along the weathered edge of a low wooden boardwalk stretching across sunlit coastal rice paddies at dusk. One hand rests casually on the warm planks while the other holds fresh dewy wild fruit glistening softly. Clear shallow water mirrors peach evening clouds and gently swaying emerald stalks around the pier posts. Her warm tranquil gaze looks peacefully out over the breezy golden marsh rather than outward. Crisp water ripples and expansive summer skies bring restorative coastal serenity.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden boardwalk pier",
+        "bbox": [
+          0.56,
+          0.08,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "dewy wild fruit",
+        "bbox": [
+          0.44,
+          0.34,
+          0.58,
+          0.48
+        ]
+      },
+      {
+        "caption": "emerald rice paddies",
+        "bbox": [
+          0.14,
+          0.54,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

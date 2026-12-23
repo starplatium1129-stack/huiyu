@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "jeanne_alter_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3255,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "jeanne_alter_lingerie_whisper",
     "characterId": "jeanne_alter",
-    "title": "贞德[Alter] · 偷看少女恋爱漫画被撞破的狂怒",
+    "title": "贞德[Alter] · 偷看少女漫画被发现的羞恼",
     "category": "私密内衣",
-    "action": "盘腿坐在被窝里，手里死死攥着一本撕了封皮的少女少女漫，金眸瞪大脸颊涨红，恼羞成怒地召唤黑焰",
-    "location": "迦勒底黑贞私人房间双人床深处被窝里",
+    "action": "盘腿蜷坐在蓬松柔软的被窝里，双手死死攥着一本撕去封皮的少女漫画，双颊涨红瞪大眼睛恼羞成怒召唤起微弱黑焰",
+    "location": "深夜灯光微暗、被窝蓬松的私人卧房双人床深处",
     "timeOfDay": "深夜",
     "lighting": "黑贞掌心因羞怒下意识燃起的暗黑狱火红光，将焦黑暗红紧身吊带与通红的面容映照得如同魔王降世",
-    "camera": "front view, medium close-up",
+    "camera": "playful slightly elevated diagonal shot over the ruffled duvet showing the hidden manga volume and flickering dark-violet sparks",
     "mood": "恼羞成怒、极度傲娇、嘴硬到底的少女心反差萌",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "迦勒底深夜的魔女巢穴。复仇阶的贞德[Alter]脱下重装铠甲，只穿着一套带有龙焰焦痕暗纹的纯黑紧身吊带与热裤。她本该在策划毁灭人类的计划，此刻却盘腿缩在被窝里，双手死死捧着一本从现代特异点带回来的高甜少女恋爱漫画，嘴角正泛着傻笑。被突然推门而入的御主撞个正着，她整张脸瞬间像炸药桶一样爆红，掌心轰地燃起黑红色的复仇烈焰，咬牙切齿地咆哮——「杂鱼御主——！！你从哪进来的？！谁准你不敲门进我的房间？！……你刚才什么都没看见对吧？！敢说出去半个字，我就用这黑焰把你烤成十成熟的黑炭啊啊啊！」",
     "outfitId": "obsidian_dragon_camisole_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,23 +41,36 @@
       "front_view"
     ],
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "holding book",
-      "manga",
-      "dark fire",
-      "magic",
-      "heavy blush",
-      "angry",
-      "embarrassed",
-      "bedroom",
-      "dim lighting",
-      "front view",
-      "medium close-up"
+      "cozy private bedroom",
+      "rumpled double bed",
+      "sitting cross-legged",
+      "fluffy cream blankets",
+      "clutching paperback manga",
+      "furious crimson blush",
+      "wide startled eyes",
+      "off-camera angry glare",
+      "crackling dark-violet flame",
+      "magical ember wisps",
+      "stacked soft pillows",
+      "warm bedside lamp",
+      "dark wooden headboard",
+      "nightstand book stack",
+      "elevated diagonal angle",
+      "playful comedic mood",
+      "shallow depth of field",
+      "warm amber shadows",
+      "vivid violet glow",
+      "flustered proud charm",
+      "late night cozy room",
+      "soft duvet folds",
+      "expressive dynamic pose",
+      "contrast rim lighting",
+      "crisp magical sparks",
+      "endearing secret moment"
     ],
     "negativeTokens": [],
-    "promptProse": "In her dimly lit personal Chaldea bedroom, Jeanne Alter sits upright among rumpled blankets clutching a romance manga tightly to her chest while angry dark-red flames crackle around her fist and her face burns crimson.",
-    "animaCaption": "Caught cross-legged in bed clutching a romance manga to her chest in a fitted black dragon-crest camisole and low-rise sleep shorts, she flares with scarlet embarrassment as black-crimson flames erupt from her clenched fist.",
+    "promptProse": "She sits cross-legged deep inside a fortress of rumpled dark pillows and fluffy cream blankets atop her private double bed late at night. Clutching a slightly crumpled romance comic with its paper cover nervously torn away tightly against her lap, she twists abruptly sideways with wide startled eyes. A furious crimson blush burns across both cheeks as tiny wisps of crackling dark-violet flame dance playfully around her clenched fist off-camera. Warm bedside lamp glow illuminates the messy stacked pillows, wooden headboard, and scattered hardcover volumes along the nightstand. Dramatic flickering indigo sparks contrast brightly against cozy bedroom shadows for a charmingly flustered comedic moment.",
+    "animaCaption": "Tucked deep within fluffy blankets on a dimly lit bedroom bed at night, she sits cross-legged while clutching a hidden paperback manga tightly with both hands. Startled mid-page, she turns sharply away with furiously flushed cheeks, wide embarrassed eyes, and a sputtering grimace of flustered pride. Small flickering tongues of violet-black flame crackle dramatically beside her shoulder in playful magical protest. Rumpled pillows, warm bedside lamp pools, and stacked books on a dark side table frame the cozy bedroom hideout. Sharp warm amber light and eerie glowing violet sparks balance comedic embarrassment with cozy intimacy.",
     "nsfwTokens": [
       "black camisole",
       "black shorts",
@@ -67,6 +80,41 @@
       "loungewear"
     ],
     "nsfwProse": "She wears a matte-black flame-resistant compression camisole accented with subtle crimson dragon-crest details and low-rise black athletic sleep shorts showing her bare shoulders and thighs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "crumpled romance paperback comic clutched tightly in both hands",
+        "bbox": [
+          0.48,
+          0.4,
+          0.68,
+          0.6
+        ]
+      },
+      {
+        "caption": "small crackling burst of dark-violet magical flame sparks",
+        "bbox": [
+          0.18,
+          0.64,
+          0.46,
+          0.84
+        ]
+      },
+      {
+        "caption": "fluffy rumpled bed blankets and dark stacked pillows",
+        "bbox": [
+          0.36,
+          0.04,
+          0.98,
+          0.94
+        ]
+      }
+    ]
   }
 }

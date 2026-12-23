@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "katou_megumi_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3312,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "katou_megumi_swimsuit_allure",
     "characterId": "katou_megumi",
-    "title": "加藤惠 · 阴凉长椅上递出草莓棒冰的静谧日常",
+    "title": "加藤惠 · 阴凉长椅上的草莓双棒冰",
     "category": "夏日海滩",
-    "action": "安静地坐在木制防风长椅的一侧，单手将拆开包装的草莓双棒冰折成两半递出一半，短发在微风中轻盈拂过耳际",
-    "location": "临海公园遮阳绿荫下的木质长椅与绣球花丛边",
+    "action": "安静地坐在绿荫遮蔽的防风木长椅一侧，双手将拆开包装的草莓双棒冰折成两半并微递向旁侧空位，目光平和地落在手中的棒冰上。",
+    "location": "临海公园绿荫木质长椅与绣球花丛边",
     "timeOfDay": "午后两点半",
-    "lighting": "树影斑驳的自然漫射柔光，在白衬衫与平滑肌肤上洒下细碎的光斑，透出平实温馨的生活美感",
-    "camera": "medium shot, eye level, peaceful domestic visual-novel framing, realistic soft lighting",
-    "mood": "安宁平实、如春风拂面般舒缓自然的终极陪伴感",
+    "lighting": "午后树冠将强光滤成柔软碎金，淡蓝绣球花与远海反光带来清爽气息。",
+    "camera": "略偏侧面的自然平视微斜构图，保留长椅另一侧的呼吸留白。",
+    "mood": "淡然、治愈、如海边午后一阵轻柔的凉风。",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海边的午后蝉鸣阵阵，树荫下的长椅隔绝了大部分热浪。惠身上的白衬衫被海风吹得轻轻贴着单侧肩膀，神情平静自然，双手将刚掰开的双生草莓棒冰递到了你的面前。她微微歪了歪头，语气一如既往的波澜不惊，却带着让人彻底安心的温度——「给，安艺同学。在太阳底下跑来跑去买饮料辛苦了。既然是难得的合宿取材，就坐下来安静吃完棒冰，不要总是脑子里只想着剧本和死线哦。」",
+    "description": "临海公园树荫下的木质长椅边，她安静地坐着把草莓双棒冰轻轻掰成两半，微风拂动绣球花丛与树影。",
     "outfitId": "sakura_linen_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,23 +37,75 @@
       "slice_of_life"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short brown hair",
-      "white minimalist bikini",
-      "open white linen shirt off-shoulder",
-      "sitting on shaded wooden bench",
-      "offering half of strawberry popsicle",
-      "calm gentle smile",
-      "dappled leaf shadows",
-      "cozy realistic atmosphere",
-      "depth of field",
-      "cinematic lighting"
+      "seaside park",
+      "summer afternoon",
+      "photo background",
+      "wooden bench",
+      "seated pose",
+      "off-camera gaze",
+      "looking at hands",
+      "strawberry popsicle",
+      "snapping popsicle",
+      "torn wrapper",
+      "woven basket",
+      "water bottle",
+      "blue hydrangeas",
+      "fallen petals",
+      "leafy shade",
+      "coastal railing",
+      "turquoise ocean",
+      "hazy clouds",
+      "dappled sunlight",
+      "cool shadow contrast",
+      "gentle breeze",
+      "peaceful expression",
+      "candid angled framing",
+      "side perspective",
+      "natural clutter",
+      "shallow depth of field",
+      "refreshing mood",
+      "soft colors",
+      "quiet moment"
     ],
     "negativeTokens": [],
-    "promptProse": "Katou Megumi sits quietly on a shaded seaside park bench in her minimalist white bikini and open linen shirt, calmly sharing half of a strawberry popsicle with a gentle, serene smile.",
-    "animaCaption": "Dappled leaf shadows dance across her white linen shirt as she offers a simple, peaceful moment of summer companionship.",
+    "promptProse": "She sits on one end of a shaded wooden park bench overlooking the sea, snapping a pale pink strawberry popsicle in half between her hands while gazing down at the frosty treat. Beside her on the slatted wood lie the torn foil wrapper, a small woven basket, and a cool bottle of sparkling water. park details scatter around the spot, including fallen flower petals along the edge, some sunlit pebbles beneath the bench legs, a damp condensation ring, and drifting pollen specks. Left, dense clusters of blue and lavender hydrangeas bloom in soft focus, right, distant coastal railings catch bright afternoon sparkle, and behind, calm turquoise water glimmers beneath hazy summer clouds. Cool leafy shade contrasts delicately with bright sunbeams on the sea as a breeze sways the petals, in a candid angled side perspective.",
+    "animaCaption": "She sits quietly on a shaded wooden park bench, gently snapping a strawberry popsicle in half while looking down at the frosty treat. Beside her rest a torn wrapper, a small woven basket, and a bottle of sparkling water. Fallen petals, sun-speckled pebbles, and a condensation ring dot the bench and path. Blue hydrangeas bloom on the left, coastal railings glint on the right, and turquoise water shimmers behind her. Cool leaf shade meets bright ocean glare in a candid angled frame.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "cluster of pale blue and lavender hydrangeas in soft light",
+        "bbox": [
+          0.28,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "small woven basket and sparkling water bottle on wooden slats",
+        "bbox": [
+          0.58,
+          0.69,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "distant sunlit coastal railing overlooking turquoise ocean",
+        "bbox": [
+          0.12,
+          0.7,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

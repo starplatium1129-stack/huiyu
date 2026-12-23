@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "nana_gym_locker_room_flat_chest_pout",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1271,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "左手压住长凳上备用制服的袖口，右手把软尺拉到肩缝，低头鼓腮检查袖长。",
-    "camera": "medium shot, eye level, closed sports outfit and measuring hands on the bench visible",
+    "action": "坐在木长凳上低头轻捏软尺两端，微鼓腮帮认真核对长凳上的尺寸记号",
+    "camera": "wide crisp locker-room perspective stretching past rows of half-open steel lockers toward the sunlit timber bench",
     "category": "反差萌动",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
@@ -16,25 +16,43 @@
     "description": "体育课后，娜娜穿扣好的藏蓝运动外套和长运动裤，坐在更衣室木长凳旁检查备用水手服的袖长。白衬衫平摊在长凳上，她左手压住袖口，右手把软尺拉到肩缝，看到偏大的尺寸便鼓起两腮。粉色双马尾在肩后摆动，黑色心形尾巴轻拍凳脚——「哼！明明选了正确尺码，袖子怎么还是这么长！我可不想上课时一直卷袖子！」半开的铁柜、挂好的毛巾与地面运动包形成背景，顶灯照尺面与白布，凳下留柔影。",
     "id": "nana_gym_locker_room_flat_chest_pout",
     "lighting": "warm ceiling light on the laid-out white sleeve and tape; soft shade beneath the bench",
-    "location": "女生体育更衣室木长凳旁，半开铁柜与挂毛巾在后方",
+    "location": "下午阳光微斜的体育馆更衣室木长凳旁",
     "mood": "尺码偏大后的气鼓鼓喜剧",
     "negativeTokens": [],
     "outfitId": "sfw_gym_track_set",
-    "promptProse": "Seated beside the bench in her fully zipped sports jacket, Nana pins the spare blouse laid flat on the bench at its cuff with her left hand, stretching the tape to its shoulder seam with her right. Warm ceiling light reaches the measuring marks, with soft shade beneath the bench, as she pouts.",
+    "promptProse": "Inside a quiet athletic locker room bathed in slanted afternoon light from high transom windows, she sits slightly hunched atop a smooth varnished timber bench. Both hands stretch a flexible yellow tailor's measuring tape cleanly along the bench grain beside a folded canvas gear bag, while she puffs her cheeks lightly in earnest concentration. Rows of slate-blue steel lockers—several ajar revealing tidy plastic hooks and spare sports bottles—march cleanly into soft perspective down the tiled aisle. Bright dusty sunbeams cut diagonally across the pale linoleum floor, highlighting subtle scuffs and clean chalk marks along the benches. Crisp everyday geometry and playful concentration lend the quiet afternoon room a charming slice-of-life warmth.",
     "promptTokens": [
+      "1girl",
+      "seated on bench",
+      "leaning forward",
       "measuring tape",
-      "shirt on bench",
-      "bench",
+      "yellow tape",
+      "puffed cheeks",
       "pout",
-      "locker room",
-      "medium shot",
-      "sitting",
       "looking down",
-      "measuring sleeve",
-      "hands on tape",
-      "warm lighting"
+      "wooden bench",
+      "metal lockers",
+      "locker room",
+      "canvas gear bag",
+      "water bottle",
+      "linoleum floor",
+      "high windows",
+      "slanted sunbeams",
+      "dust motes",
+      "afternoon light",
+      "slate-blue steel",
+      "wood grain",
+      "wide angle",
+      "perspective lines",
+      "depth of field",
+      "high detail",
+      "playful mood",
+      "photo background",
+      "natural light",
+      "tidy interior",
+      "slice of life"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "school_locker_room",
       "closed_sports_jacket",
@@ -50,7 +68,7 @@
       "medium_shot"
     ],
     "timeOfDay": "下午",
-    "title": "娜娜 · 更衣室里偏长的制服袖口",
+    "title": "娜娜 · 更衣室里木长凳的尺寸测量",
     "identityTokensOverride": [
       "nana_asta_deviluke",
       "1girl",
@@ -66,6 +84,41 @@
     "identityProseOverride": "Nana Asta Deviluke from To LOVE-Ru, with long pink twintails, purple-pink eyes and a black spade-heart tail.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her left hand pins the blouse cuff to the bench while her right stretches the tape to its shoulder seam."
+    "animaCaption": "Seated on a polished wooden bench inside a quiet afternoon locker room, she bends slightly forward holding a yellow measuring tape taut with both hands. Her cheeks puff into a mildly determined pout as her downward gaze carefully checks the printed markings against the timber surface. Tall rows of slate-blue metal lockers line the walls behind her, softly reflecting angled sunbeams from high ventilation windows. A canvas sports bag and a clean water bottle rest calmly at the far end of the bench. Clean architectural perspective and crisp daylight create an authentic, lighthearted school-day scene.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bench",
+        "bbox": [
+          0.56,
+          0.08,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "measuring tape",
+        "bbox": [
+          0.54,
+          0.4,
+          0.66,
+          0.66
+        ]
+      },
+      {
+        "caption": "metal lockers",
+        "bbox": [
+          0.06,
+          0.04,
+          0.58,
+          0.96
+        ]
+      }
+    ]
   }
 }

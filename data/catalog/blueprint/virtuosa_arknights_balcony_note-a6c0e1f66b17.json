@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_balcony_note",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3104,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "virtuosa_arknights_balcony_note",
     "characterId": "virtuosa_arknights",
     "outfitId": "night_tailcoat",
-    "title": "塑心 · 露台上的低语",
+    "title": "塑心 · 音乐厅露台上的低语",
     "category": "亲密时刻",
     "description": "她在露台回眸招手，等你走近才说起刚才那段旋律，声音像刻意留给你一个人。",
-    "location": "音乐厅露台",
-    "action": "倚栏回眸，招手邀请靠近",
+    "location": "华灯微明的古典音乐厅石雕露台",
+    "action": "斜倚大理石栏杆轻俯望向夜风，指尖轻抬仿佛拨动无形旋律侧首微笑",
     "timeOfDay": "夜晚",
     "lighting": "城市灯光",
-    "camera": "中近景，人物神态与互动清晰",
+    "camera": "elegant low-angle three-quarter shot framed along the classical stone terrace",
     "mood": "亲密",
     "sceneTags": [
       "leaning on railing",
@@ -28,31 +28,81 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Virtuosa leans against the carved stone balustrade of a high balcony at night, looking back over her shoulder and beckoning the viewer closer with a subtle wave. A crystal glass of red wine rests on the parapet beside her against a panoramic backdrop of glittering city lamps.",
-    "animaCaption": "Leaning against the carved stone balustrade beside a glass of red wine, she turns back over her shoulder and beckons you closer with a hushed, knowing smile. Cool night breeze lifts her hair above distant city lights.",
+    "promptProse": "Leaning effortlessly against a carved marble balustrade on a classical concert hall balcony at night, she settles her elbow lightly atop the cool stone ledge. Her free hand curves delicately in the evening breeze as though tracing an invisible melody drifting from warm chandelier doors behind her. She angles her serene, knowing gaze sideways off-camera into the deep indigo skyline studded with golden riverfront reflections. Tall fluted stone columns and glowing arched windows frame the quiet overlook with timeless architectural poise. Soft warm rim light blends gracefully into cool lunar air for a poised, enchanting nocturnal interlude.",
+    "animaCaption": "She leans gracefully along a carved marble balustrade outside a grand classical concert hall balcony under the night sky. One hand lifts softly into the cool evening air with elegant poise while her calm smile drifts sideways off-camera. Golden light spills warmly from tall arched hall windows behind her across fluted stone columns and polished terrace tiles. Distant city lamps shimmer gently along the river horizon wrapped in deep twilight indigo. A refined low-angle three-quarter framing captures melodic stillness and quiet aristocratic charm.",
     "promptTokens": [
-      "leaning",
-      "balcony",
-      "looking back",
-      "beckoning",
+      "1girl",
+      "solo",
+      "leaning on railing",
+      "graceful hand gesture",
+      "off-camera gaze",
       "knowing smile",
-      "wine glass",
-      "night sky",
-      "city lights",
-      "outdoors",
-      "night",
-      "ambient lighting",
-      "warm lighting",
-      "medium close-up",
-      "over-the-shoulder"
+      "concert hall",
+      "marble balustrade",
+      "stone column",
+      "arched window",
+      "warm hall light",
+      "night balcony",
+      "indigo skyline",
+      "river reflections",
+      "evening breeze",
+      "cool moonlight",
+      "mixed lighting",
+      "classical architecture",
+      "soft bokeh",
+      "serene poise",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "elegant atmosphere",
+      "balanced framing",
+      "melodic mood",
+      "golden rim light",
+      "quiet interlude",
+      "refined palette",
+      "timeless night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved marble balustrade overlooking riverfront city lights",
+        "bbox": [
+          0.56,
+          0.02,
+          0.99,
+          0.98
+        ]
+      },
+      {
+        "caption": "tall glowing arched concert hall window spilling gold light",
+        "bbox": [
+          0.02,
+          0.02,
+          0.56,
+          0.34
+        ]
+      },
+      {
+        "caption": "fluted classical limestone column catching warm rim light",
+        "bbox": [
+          0,
+          0.72,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,41 +1,55 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_mist_form_experiment",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2819,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "eta_shadow_mist_form_experiment",
     "characterId": "eta_shadow",
     "outfitId": "researcher_lab_coat",
-    "title": "埃塔 · 雾化实验的成功瞬间",
+    "title": "埃塔 · 雾化实验的璀璨瞬间",
     "category": "疯狂研究",
-    "description": "实验室中央的容器中，薄雾沿着法阵旋转，又在晶体光芒里重新凝聚。埃塔难得睁大了眼睛，俯身观察，并飞快记下雾化实验的参数。",
-    "recommendedSize": "832x1216",
-    "location": "laboratory center with a glass vessel of swirling mist, a formation circle and monitoring crystals",
-    "action": "难得睁大了眼睛，俯身观察，并飞快记下雾化实验的参数",
+    "description": "深夜幽暗的奇幻实验室中央，大型玻璃容器内旋转着发光的淡紫雾流，她俯身坐在实验凳上睁大双眼，飞快地在手边日志上记录下实验参数。",
+    "recommendedSize": "1536x960",
+    "location": "深夜魔法微光闪烁的奇幻实验室中央",
+    "action": "略微俯身坐在发光法阵旁的木凳上，一手稳握羽毛笔疾书于打开的皮面日志，眼睛难得明亮睁大，紧盯着面前玻璃容器内翻腾的银蓝雾气。",
     "timeOfDay": "night",
-    "lighting": "雾化法阵的幽紫光芒",
-    "camera": "medium shot, side three-quarter angle, slightly low angle through the glowing mist vessel",
-    "mood": "欣喜雀跃",
-    "promptProse": "Viewed from a slightly low side three-quarter angle past the bubbling glass apparatus, Eta leans closer to observe swirling purple mist condensing above a luminous magic circle, calmly logging readings in her notebook while crystal light illuminates her lab coat.",
+    "lighting": "玻璃容器内的发光雾气散发出冷冽青紫荧光，与周围黄铜灯具暖光形成戏剧性明暗反差",
+    "camera": "斜侧低视角广角抓拍，以发光阵纹与旋转雾气作视觉核心",
+    "mood": "震撼专注、科研突破瞬间的奇幻兴奋感",
+    "promptProse": "She leans eagerly forward from a low wooden lab stool beside a humming glass containment vessel, eyes wide with rare excitement as she scribbles rapid notes inside an open ledger while watching luminous mist swirl inside the dome. Nearby rest the tall brass-framed glass cylinder churning with pearlescent vapor, a glowing geometric formation etched across dark stone tiles, and three floating crystal prisms pulsing softly as monitoring gauges. Small details include scattered ink-smudged parchment sheets, an overturned glass vial rack, and chalk dust trailing across the workbench corner. To the left, tall wooden racks of amber reagent flasks catch cold eerie highlights; to the right, heavy shadowed stone arches and copper piping fade into the nocturnal cavern background. Vivid cyan-amethyst vessel glow clashes dramatically against distant warm brass lanterns as glowing vapor curls inside the glass, in a candid angled low perspective.",
     "promptTokens": [
-      "laboratory",
-      "glass vessel",
-      "swirling mist",
-      "magic circle",
-      "monitoring crystals",
-      "notebook",
-      "writing",
-      "purple light",
-      "medium shot",
-      "three-quarter view",
-      "slightly low angle",
-      "side angle"
+      "sitting on lab stool",
+      "leaning eagerly forward",
+      "writing rapid notes",
+      "watching swirling mist",
+      "wide excited eyes",
+      "off-camera gaze",
+      "fantasy alchemy lab",
+      "glass containment vessel",
+      "luminous swirling vapor",
+      "glowing floor circle",
+      "crystal monitoring prisms",
+      "open leather ledger",
+      "ink-smudged parchment",
+      "glass vial rack",
+      "chalk dust",
+      "amber reagent flasks",
+      "stone cavern arches",
+      "copper laboratory pipes",
+      "cyan-amethyst magic glow",
+      "warm brass lanterns",
+      "dramatic lighting contrast",
+      "candid angled shot",
+      "low angle perspective",
+      "shallow depth of field",
+      "awe focused mood",
+      "night discovery vibe"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a slightly low side three-quarter angle beside the glowing glass vessel, Eta leans forward jotting readings into her notebook as violet mist coils above a runic circle. Monitoring crystals cast cool purple light across her focused, sleepy face.",
+    "animaCaption": "She leans forward on a wooden stool beside a glass containment vessel, eyes wide as she scribbles notes while watching luminous mist swirl inside. The brass-framed cylinder of vapor, a glowing etched floor circle, and pulsing crystal prisms anchor the scene. Smudged parchment scraps, a vial rack, and chalk dust clutter the edge. Wooden reagent racks glow left, while stone arches and copper pipes fade into darkness rightward. Cool cyan-amethyst glow clashes with warm brass lanterns as vapor churns in a candid angled low shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -51,6 +65,41 @@
       "notebook",
       "three_quarter_view",
       "low_angle"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brass-framed glass vessel churning with glowing vapor",
+        "bbox": [
+          0.16,
+          0.58,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "three pulsing crystal prisms arranged beside parchment sheets",
+        "bbox": [
+          0.56,
+          0.04,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden racks of amber reagent flasks catching amethyst reflections",
+        "bbox": [
+          0.12,
+          0.02,
+          0.54,
+          0.26
+        ]
+      }
     ]
   }
 }

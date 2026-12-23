@@ -1,43 +1,53 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_daily_practice_pad",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2004,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "ijichi_nijika_daily_practice_pad",
     "title": "伊地知虹夏 · 先把这一拍敲稳",
     "description": "虹夏没有开整套架子鼓，只把练习垫搬到窗边。她握着鼓棒重复一小节，听见节拍器响起才轻轻点头。",
     "promptTokens": [
-      "1girl",
-      "solo",
       "rehearsal room",
-      "by window",
-      "drum stool",
-      "sitting",
-      "holding drumsticks",
-      "both hands",
-      "drum practice pad",
-      "metronome on stand",
-      "looking down",
-      "focused slight smile",
-      "daytime",
-      "bright window daylight",
-      "soft indoor shadows",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "window light",
+      "seated on stool",
+      "rubber practice pad",
+      "wooden drumsticks",
+      "metronome",
+      "guitar amplifier",
+      "acoustic foam wall",
+      "music stand",
+      "coiled cables",
+      "flight case",
+      "wood floor",
+      "afternoon daylight",
+      "off-camera gaze",
+      "focused expression",
+      "natural posture",
+      "tripod stand",
+      "soft shadows",
+      "dust motes",
+      "warm interior",
+      "clean composition",
+      "three-quarter angle",
+      "anime illustration",
+      "crisp linework",
+      "depth of field",
+      "lived-in studio",
+      "muted tones",
+      "photo background"
     ],
-    "promptProse": "Framed horizontally in a clean three-quarter medium shot by the bright window of a rehearsal room, Nijika sits on a drum stool holding a pair of drumsticks poised cleanly above a small practice pad with a ticking metronome beside it, wearing a focused, rhythmic smile. Crisp natural daylight highlights her wrists and the pad surface.",
-    "animaCaption": "In a crisp three-quarter medium shot by a rehearsal-room window, she sits on a drum stool holding drumsticks poised over a practice pad beside a metronome with a focused smile in clear daylight.",
-    "camera": "crisp three-quarter medium shot beside sunlit rehearsal-room window framing practice pad and drumsticks",
-    "recommendedSize": "1216x832",
+    "promptProse": "Bright afternoon light filters through tall aluminum-framed windows into a compact soundproofed rehearsal room lined with acoustic foam panels. Seated forward on a tubular metal stool, she leans over a round rubber practice pad mounted on a tripod stand, both wooden drumsticks poised cleanly above the dark surface. Her gaze stays fixed on the swinging brass arm of a compact metronome resting on a nearby amplifier cabinet. Coiled instrument cables, a scuffed music stand, and stacked flight cases ground the right side of the frame in lived-in warmth. Soft bounce light reflects off the pale wood floor, leaving crisp shadows under the tripod legs and subtle grain along the taped baseboard.",
+    "animaCaption": "She sits forward on a low stool beside the sunlit window of a small band rehearsal room. Both hands grip slender wooden drumsticks lightly as she taps a steady rhythm onto a black rubber practice pad. Her eyes track the ticking pendulum of a metronome perched on a dark guitar amplifier. Acoustic wall tiles, coiled cables, and a folded music stand fill the quiet background with authentic studio texture. Warm late-morning sunlight cuts softly across the polished wood floor, highlighting floating dust motes and crisp contact shadows.",
+    "camera": "three-quarter side framing from beside the rehearsal window, gentle daylight raking across the practice stool，宽画幅",
+    "recommendedSize": "1536x960",
     "lighting": "rehearsal room daylight",
     "location": "排练室窗边",
     "characterId": "ijichi_nijika",
     "outfitId": "rehearsal_sport",
-    "action": "跟着节拍器在练习垫上练一小节",
+    "action": "坐在折叠凳上俯身轻敲橡胶练习垫，目光专注地落在节拍器指针与鼓槌落点之间",
     "timeOfDay": "白天",
     "mood": "踏实专注",
     "category": "日常相处",
@@ -56,6 +66,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "rubber practice pad",
+        "bbox": [
+          0.46,
+          0.48,
+          0.78,
+          0.72
+        ]
+      },
+      {
+        "caption": "metronome",
+        "bbox": [
+          0.34,
+          0.72,
+          0.56,
+          0.84
+        ]
+      },
+      {
+        "caption": "rehearsal window",
+        "bbox": [
+          0.08,
+          0.04,
+          0.7,
+          0.3
+        ]
+      }
     ]
   }
 }

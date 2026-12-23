@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_ribbon_gift",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3084,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "angelina_arknights_ribbon_gift",
     "characterId": "angelina_arknights",
     "outfitId": "ribbon_cardigan",
-    "title": "安洁莉娜 · 礼物上的丝带",
+    "title": "安洁莉娜 · 礼物盒上的结",
     "category": "泰拉日常",
     "description": "她试着系出整齐的蝴蝶结，第二次终于成功，便把写好的小卡片塞进丝带下。",
-    "location": "书桌",
-    "action": "给礼物盒系蝴蝶结",
+    "location": "傍晚暖光洒满的木质书桌前",
+    "action": "坐在书桌木椅上微倾身躯，双手灵巧地将纸绳结系在方形礼盒顶部，唇角带笑专注低头",
     "timeOfDay": "傍晚",
     "lighting": "台灯暖光",
-    "camera": "中近景，礼物盒与丝带清晰",
+    "camera": "elevated wide desk-side angle framing the wrapped gift box, scattered craft paper, and warm golden sunset window",
     "mood": "开心",
     "sceneTags": [
       "sitting",
@@ -27,32 +27,81 @@
       "warm lamplight",
       "medium close-up"
     ],
-    "promptProse": "Sitting at an oak desk under the warm pool of a reading lamp, Angelina deftly ties a clean satin bow onto a neatly wrapped kraft gift box. Spools of colorful ribbon, craft scissors, and a hand-lettered greeting card lie arranged across the workspace.",
-    "animaCaption": "Pulling the satin ribbon loops into a neat bow on the kraft-wrapped gift box, she tucks a small handwritten card beneath the knot. Warm desk lamplight glows over her proud smile and craft tools.",
+    "promptProse": "She sits happily on a padded chair tucked beside a cluttered wooden study desk, leaning forward over a neatly wrapped square gift box. Her slender fingertips carefully tighten a decorative twine knot across the crisp kraft paper lid, eyes lowered with cheerful concentration and a gentle smile. Scattered across the warm tabletop lie small brass scissors, curled strips of wrapping paper, dried flower sprigs, and an ink pen waiting near a blank card. Outside the nearby window, golden dusk sunlight breaks across calm clouds, washing long rosy reflections over the wall shelves and notebooks. The cozy elevated framing celebrates tactile handmade warmth, dappled sunset glow, and heartfelt everyday care.",
+    "animaCaption": "She sits angled toward a warm wooden desk at sunset, bending slightly to tie a crisp twine knot atop a neatly wrapped parcel. Her fingers work carefully with playful precision as she smiles downward at the small handmade gift. Craft paper rolls, small brass scissors, dried flower stems, and a blank greeting card scatter naturally around the wooden desk surface. Rich golden evening sunlight enters through the adjacent window, illuminating floating dust motes and rows of stacked reference books. Captured from a slightly raised wide angle, the charming slice-of-life scene glows with soft amber warmth and inviting detail.",
     "promptTokens": [
-      "sitting",
-      "at desk",
-      "tying ribbon",
-      "gift box",
+      "1girl",
+      "solo",
+      "study desk",
+      "wooden chair",
+      "seated",
+      "leaning forward",
+      "wrapping gift box",
       "kraft paper",
-      "satin ribbon",
-      "craft scissors",
-      "gift tag",
-      "smile",
+      "twine knot",
+      "brass scissors",
+      "dried flowers",
+      "blank card",
+      "cheerful smile",
       "looking down",
-      "desk lamp",
-      "warm lighting",
-      "cozy room",
-      "medium close-up",
-      "high angle"
+      "sunset window",
+      "golden dusk",
+      "dust motes",
+      "stacked books",
+      "wall shelves",
+      "warm wood grain",
+      "elevated angle",
+      "wide framing",
+      "cozy atmosphere",
+      "handmade charm",
+      "slice of life",
+      "soft shadows",
+      "rosy sunlight",
+      "intimate desk scene",
+      "calm detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "neatly wrapped square kraft paper gift box tied with twine on the desk",
+        "bbox": [
+          0.54,
+          0.44,
+          0.78,
+          0.68
+        ]
+      },
+      {
+        "caption": "small brass craft scissors beside curled wrapping paper and dried flowers",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "sunset window pane pouring warm golden dusk light across bookshelves",
+        "bbox": [
+          0.02,
+          0.64,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

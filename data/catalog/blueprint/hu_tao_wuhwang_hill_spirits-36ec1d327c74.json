@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_wuhwang_hill_spirits",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 21,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "hu_tao_wuhwang_hill_spirits",
     "title": "胡桃 · 无妄坡幽火幻舞",
     "category": "奇幻夜景",
     "characterId": "hu_tao",
     "description": "夜幕笼罩下的无妄坡古树林间，幽蓝色的磷火在空中静静漂浮。胡桃身姿轻盈地侧立在盘虬卧龙的古木枝头，单手掐诀操控着身边可爱的火灵小幽灵（Boo Tao），嘴角挂着神秘莫测又调皮可爱的狡黠微笑——「阴阳有序，命运无常！往生堂第七十七代堂主胡桃，奉陪到底哦～」",
-    "location": "无妄坡幽静古树秘境",
-    "action": "侧身轻点枝头，单手结印操控悬浮火灵小幽灵（Boo Tao），嘴角带着狡黠神秘微笑",
+    "location": "无妄坡月色幽静的古树枯枝秘境",
+    "action": "轻巧栖坐于盘根错节的古树粗枝上，单手优雅结印操控漂浮身旁的发光幽灵火团，嘴角扬起狡黠神秘笑意望向幽火",
     "timeOfDay": "夜晚",
     "lighting": "无妄坡幽径夜空漫天飞舞的幽灵暖金磷光与残月",
-    "camera": "full-body shot, side view, branch and spirit in frame",
+    "camera": "atmospheric nocturnal forest shot drifting softly through glowing blue spirit wisps",
     "mood": "神秘灵动",
     "sceneTags": [
       "tree_branch",
@@ -30,29 +30,81 @@
       "spooky_forest",
       "smug_smile"
     ],
-    "promptProse": "Balanced on the broad branch, she steadies one hand against the trunk and guides Boo Tao with the other; its red glow lights her raised hand while blue wisps drift below.",
+    "promptProse": "She perches nimbly sideways atop a thick gnarled bough of an ancient crooked tree deep inside a mist-shrouded mountain grove at midnight. One hand rests casually on dark textured bark for balance while her other hand traces a playful graceful gesture guiding two glowing pale-blue spirit wisps orbiting softly through chill night air. A mischievous, knowingly playful smile curves her lips as her bright eyes follow the dancing spectral lanterns illuminating drifting plum petals and curling fog. Weathered stone trail markers, moss-covered boulders, and pale bamboo clusters recede calmly into cool indigo mountain darkness beneath silver crescent moonlight. Luminous teal firelight contrasts strikingly against deep charcoal forest shadows, delivering whimsical eerie charm.",
     "promptTokens": [
-      "wuwang hill",
-      "holding staff of homa",
-      "floating ghosts",
-      "spirit fire",
-      "glowing butterflies",
-      "bright full moon",
-      "twisted tree branches",
-      "playful wink",
-      "volumetric magical light",
-      "rim light"
+      "misty ancient grove",
+      "gnarled tree branch",
+      "perched sideways",
+      "glowing spirit flames",
+      "pale blue wisps",
+      "playful hand gesture",
+      "mischievous smile",
+      "moonlit night",
+      "drifting fog",
+      "stone trail markers",
+      "mossy boulders",
+      "distant bamboo stalks",
+      "crescent moonlight",
+      "indigo shadows",
+      "floating petals",
+      "teal firelight contrast",
+      "whimsical eerie mood",
+      "dark textured bark",
+      "folklore atmosphere",
+      "nocturnal rim light",
+      "floating sparks",
+      "wide forest framing",
+      "serene mystery",
+      "cool night palette",
+      "soft background haze",
+      "curved boughs",
+      "luminous spirit glow"
     ],
     "negativeTokens": [
       "cropped feet"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_funeral_director",
     "coverageTags": [
       "iconic"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Cheerful golden wisp spirits illuminate the ancient twisted trees of Wuwang Hill as Hu Tao winks playfully."
+    "animaCaption": "At midnight inside a misty ancient mountain grove, she sits perched effortlessly sideways along a dark gnarled tree branch. Guiding whimsical glowing cyan spirit flames with one raised playful hand, she smiles mischievously while watching soft spectral firelight ripple through hanging fog. Pale floating petals, crooked mossy branches, and flickering blue fire sparks drift smoothly around her dark silhouette. Moss-draped stone shrines and slender distant bamboo stalks vanish softly into cool indigo shadows bathed in faint crescent moonlight. Wide poetic framing balances spooky folklore charm with vivid glowing nocturnal color.",
+    "mossCharacterBox": [
+      0.21,
+      0.3,
+      0.87,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing pale-blue spectral spirit flames orbiting in mist",
+        "bbox": [
+          0.24,
+          0.64,
+          0.56,
+          0.86
+        ]
+      },
+      {
+        "caption": "thick gnarled ancient tree branch draped with moss",
+        "bbox": [
+          0.58,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "weathered stone lantern marker beneath crescent moonlight",
+        "bbox": [
+          0.12,
+          0.06,
+          0.54,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3334,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "ubel_frieren_lingerie_whisper",
     "characterId": "ubel_frieren",
-    "title": "尤贝尔 · 魔导古桥上的利刃回眸",
+    "title": "尤贝尔 · 古代遗迹石桥的午夜微风",
     "category": "私密内衣",
-    "action": "侧坐在残破的石桥断壁上，双腿悬空，手指漫不经心地抚摸着魔杖锋利的边缘，墨绿长发扎成歪马尾，微挑的深绿美眸带着看穿一切的危险笑意向你示意。",
-    "location": "帝国废弃古代魔法遗迹石桥，断桥下深渊升腾着夜雾与点点荧光菌丛",
+    "action": "斜坐在风化严重的石桥矮墙上，双脚轻晃悬于苔藓边缘，一手漫不经心地轻触魔杖边缘。",
+    "location": "夜雾升腾、菌光点点的古代魔法遗迹断桥",
     "timeOfDay": "一等魔法使考试过后的午夜",
-    "lighting": "遗迹废墟升起的冷蓝荧光与深绿魔法微光在白皙锁骨与纤细手臂间勾勒出危险轮廓",
-    "camera": "from side, medium shot",
-    "mood": "极度危险的同理心杀手，疯狂、随性而又不可思议地亲昵动人",
+    "lighting": "深渊底部浮起清冷青绿荧光，与高处清冽月光交织，在旧石砖上刻出锐利轮廓",
+    "camera": "桥侧低角度对角线仰拍，将断桥裂口与雾气深渊纳入景深，强化危险又冷静的美感",
+    "mood": "神秘、从容、暗藏锋芒的午夜气息",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "帝国废弃古代魔法遗迹石桥，断桥下深渊升腾着夜雾与点点荧光菌丛。侧坐在残破的石桥断壁上，双腿悬空，手指漫不经心地抚摸着魔杖锋利的边缘，墨绿长发扎成歪马尾，微挑的深绿美眸带着看穿一切的危险笑意向你示意。 她微微抬眸轻语——“哎呀……你露出了很害怕的表情呢。放轻松……只要能彻底理解你的心，我是绝对舍不得把你切开的哦。”",
+    "description": "午夜薄雾笼罩的古老遗迹断桥上，她悠然侧坐在残破石墙边沿，垂眼轻抚膝旁长杖的冷冽锋缘，目光斜望向桥下莹莹微光。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,24 +40,38 @@
       "side_view"
     ],
     "promptTokens": [
-      "sitting",
-      "dangling legs",
-      "holding weapon",
-      "polearm",
-      "smirk",
-      "looking over shoulder",
-      "stone bridge",
-      "ruins",
-      "mist",
-      "glowing mushrooms",
+      "perched",
+      "stone parapet",
+      "ancient stone bridge",
+      "looking away",
+      "off-camera gaze",
+      "long staff",
+      "rune shard",
+      "leather pouch",
+      "cracked masonry",
+      "moss tufts",
+      "lichen patterns",
+      "ivy arches",
+      "misty abyss",
+      "bioluminescent fungi",
+      "ruined towers",
+      "midnight sky",
       "moonlight",
-      "night",
-      "from side",
-      "medium shot"
+      "cyan luminescence",
+      "drifting fog",
+      "high contrast",
+      "mysterious mood",
+      "fantasy ruins",
+      "low angle",
+      "diagonal framing",
+      "candid shot",
+      "shallow depth of field",
+      "cinematic atmosphere",
+      "quiet tension"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from the side on a crumbling ruined stone bridge veiled in night mist above bioluminescent chasm fungi, Ubel rests her sharp spear blade across her thighs and casts a teasing, predatory glance back under the moonlight.",
-    "animaCaption": "Perched sideways on the broken parapet of a ruined ancient stone bridge above misty glowing chasm fungi with her bare legs dangling, she fingers the edge of her staff blade with a dangerous smirk in a sheer black plunging halter mini slip with asymmetrical waist cutouts.",
+    "promptProse": "Perched casually atop a weathered parapet wall of the ancient stone bridge, she turns her gaze downward away from the camera toward faint glowing mist rising from the chasm while lightly brushing her fingertips along the flat edge of a long staff resting across her lap. Beside her on the cracked masonry sit a chipped stone lantern housing, a leather-bound field pouch, and a weathered stone shard etched with faded runes. Drifting moss tufts, crumbling pebble debris, and damp lichen patterns texture the uneven ledge beneath her hands. Broken arches draped in ivy dominate the left side, a vast misty abyss flecked with bioluminescent fungi drops away on the right, and ruined tower silhouettes pierce a cloud-streaked midnight sky in the background. Pale moonlight collides with cyan chasm luminescence as fine night fog curls past a low diagonal candid angle.",
+    "animaCaption": "Perched along a weathered parapet of an ancient ruined bridge, she gazes off-camera down into luminous fog while lightly tracing the edge of a long staff across her lap. A chipped lantern housing, field pouch, and rune-etched stone shard sit on the cracked ledge. Moss tufts, crumbled pebbles, and lichen texture the damp stone. Ivy-draped arches stand left, a glowing abyss drops right, and ruined towers pierce the cloudy sky behind. Cool moonlight collides with cyan chasm glow as mist drifts across a low diagonal candid frame.",
     "nsfwTokens": [
       "black dress",
       "halterneck",
@@ -68,6 +82,41 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a body-hugging sheer inky-black halter mini slip with a deep plunging neckline, jagged raw hemline, and daring asymmetrical side cutouts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "ivy-draped ancient broken stone arches",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "a misty chasm glowing with tiny bioluminescent fungi",
+        "bbox": [
+          0.36,
+          0.68,
+          0.94,
+          0.98
+        ]
+      },
+      {
+        "caption": "a chipped stone lantern and rune shard on the wall",
+        "bbox": [
+          0.58,
+          0.08,
+          0.86,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,26 +1,27 @@
 {
   "kind": "blueprint",
   "id": "rias_late_night_study_lap_pillow",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1278,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "rias_late_night_study_lap_pillow",
-    "title": "莉雅丝 · 深夜书房的温软膝枕",
+    "title": "莉雅丝 · 深夜书房的壁炉暖意",
     "category": "温柔陪伴",
     "characterId": "rias_gremory",
     "description": "深夜壁炉暖火微跳的私人书房里，红茶的醇香在微凉的夜色中静静流淌。莉雅丝跪坐在柔软的厚地毯上，双手轻拍着自己穿着丝袜的丰满大腿，向疲惫的你张开温暖怀抱。火光勾勒出她柔和的侧颜，深红的长发如瀑布般披散在她膝头——「今天累坏了吧？不用逞强了，把头靠过来，今晚我是你一个人的莉雅丝。」",
-    "location": "铺着名贵波斯地毯的壁炉暖意私人书房",
-    "action": "跪坐在地毯上轻拍自己修长丰满的大腿提供膝枕，眼神极尽温柔与包容",
+    "location": "铺着波斯地毯的壁炉暖意私人书房",
+    "action": "跪坐在柔软的波斯地毯上，一手轻抚身旁蓬松的丝绒靠垫，微偏头望向跳动的壁炉火光，眼神沉静温柔充满包容",
     "timeOfDay": "深夜",
     "lighting": "壁炉柴火跳跃的暖橙微光与复古台灯",
-    "camera": "cowboy shot, eye level",
+    "camera": "warm low-angle interior framing beside the glowing marble hearth，宽画幅",
     "mood": "深情包容",
     "sceneTags": [
       "study",
       "fireplace",
       "carpet",
+      "sitting_on_floor",
       "kneeling",
       "patting_lap",
       "lap_pillow",
@@ -28,26 +29,81 @@
       "loving_gaze",
       "warm_glow"
     ],
-    "promptProse": "Kneeling on the rug beside the study fireplace, she pats her lap with both hands and looks warmly toward the offscreen viewer, offering a place to rest. Orange firelight outlines her profile beside the warm table lamp.",
+    "promptProse": "Inside a stately private study warmed by a crackling stone fireplace late at night, she kneels gracefully on an ornate crimson Persian rug woven with golden filigree. Her right hand rests gently against a plump velvet cushion placed beside her knee, while her left hand steadies her balanced posture near a low mahogany tea table. Warm amber firelight dances over her softly smiling face as she looks thoughtfully toward the dancing hearth embers rather than the shadowed doorway. Floor-to-ceiling bookshelves, brass candlesticks, and a half-filled porcelain cup recede into rich mahogany darkness behind her. Gentle crackling sparks and mellow pools of golden illumination wrap the quiet room in deeply comforting, unhurried elegance.",
     "promptTokens": [
+      "solo",
+      "1girl",
       "kneeling",
-      "fireplace",
-      "cowboy shot",
-      "rug",
-      "patting lap",
-      "both hands",
+      "seiza",
+      "graceful posture",
+      "hand on cushion",
+      "looking aside",
       "gentle smile",
+      "tender expression",
+      "warm gaze",
+      "private study",
+      "persian rug",
+      "marble fireplace",
+      "crackling fire",
+      "velvet cushion",
+      "wooden bookshelves",
+      "leather books",
+      "mahogany table",
+      "porcelain teacup",
+      "brass candlestick",
+      "candlelight",
       "firelight",
-      "table lamp"
+      "amber glow",
+      "warm palette",
+      "deep shadows",
+      "night",
+      "cozy atmosphere",
+      "soft focus background",
+      "refined interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "crimson_silk_lingerie",
     "coverageTags": [
       "healing",
       "comfort",
       "romantic"
     ],
-    "animaCaption": "Both hands pat her lap toward the offscreen viewer beside the study fireplace."
+    "animaCaption": "She kneels gently on an ornate patterned rug beside a crackling marble fireplace in a quiet midnight study. One hand pats softly atop a plush cushion next to her while the other rests lightly against the woven carpet. Her expression is calm and affectionate as she watches the flickering golden flames cast warm reflections across the room. Tall wooden bookshelves, flickering wax candles, and a low side table holding tea fill the cozy background. Soft amber hearth glow balances deep midnight shadows, creating a tender, serene sanctuary.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing marble fireplace filled with crackling amber flames and embers",
+        "bbox": [
+          0.16,
+          0.02,
+          0.72,
+          0.34
+        ]
+      },
+      {
+        "caption": "a plush dark cushion resting atop an ornate crimson Persian rug",
+        "bbox": [
+          0.64,
+          0.14,
+          0.96,
+          0.8
+        ]
+      },
+      {
+        "caption": "tall mahogany bookshelves and brass candlesticks fading into warm shadow",
+        "bbox": [
+          0.06,
+          0.66,
+          0.68,
+          0.98
+        ]
+      }
+    ]
   }
 }

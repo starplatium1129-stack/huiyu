@@ -1,48 +1,59 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_relaxed_hoodie_floor_cuddle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2695,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "iino_miko_relaxed_hoodie_floor_cuddle",
     "characterId": "iino_miko",
     "outfitId": "relaxed_hoodie_roomwear",
-    "title": "伊井野弥子 · 居室地毯的毛绒连帽衫小憩",
+    "title": "伊井野弥子 · 居室地毯的暖灯小憩",
     "category": "私密温存",
     "description": "私人公寓温馨的客厅内，地上铺着厚实的浅灰色羊毛地毯。弥子脱去严谨的风纪委员正装，只穿着一件极其宽大的毛绒连帽开衫与棉短裤，盘腿坐在茶几旁。过长的袖子完全遮住了小手，棕色低双马尾披在肩前。她怀里抱着大号的熊玩偶，双颊泛着淡淡红晕，嘴里含着草莓棒棒糖，眼神中透着平日极难见到的娇憨与全心依恋。",
-    "action": "她怀里抱着大号的熊玩偶，双颊泛着淡淡红晕，嘴里含着草莓棒棒糖",
-    "recommendedSize": "832x1216",
-    "location": "warm cozy modern apartment living room with fairy lights",
+    "action": "坐在柔软地毯上怀抱大号熊玩偶，双颊泛起淡淡红晕恬静放松",
+    "recommendedSize": "1536x960",
+    "location": "点缀着串灯的温暖现代公寓客厅地毯",
     "timeOfDay": "night",
     "lighting": "soft warm floor lamp and fairy lights casting gentle golden hues",
-    "camera": "high angle, from above, medium shot",
+    "camera": "cozy low-angle wide framing across the plush living room rug, twinkling warm fairy lights glowing softly in bokeh along the wall behind",
     "mood": "温存与治愈",
-    "promptProse": "Viewed from a soft high angle above a plush carpet in warm evening lamplight, Iino Miko sits cross-legged hugging a teddy bear while her oversized fuzzy hoodie slides loosely off one bare shoulder. Her low brown twintails rest along her chest as she gazes upward with warm, blushing affection.",
+    "promptProse": "Inside a snug modern apartment living room glowing warmly at night, she settles comfortably cross-legged on a thick fluffy cream carpet. Both arms wrap snugly around a large soft plush bear resting against her lap while her chin nestles gently above its fuzzy ear. A delicate pink blush softens her relaxed cheeks as her gaze drifts dreamily sideways toward warm twinkling string lights draping the bookshelf. Nearby on the low wooden table rest a small glass bowl of strawberries, a tiny ceramic plate, and a glowing scented candle. Soft amber fairy bokeh turns the quiet room into a tender, sheltered late-evening sanctuary.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twintails",
-      "low twintails",
-      "hoodie",
-      "oversized hoodie",
-      "bare shoulders",
-      "collarbone",
-      "plush toy",
-      "sitting on floor",
-      "rug",
-      "living room",
-      "warm lighting",
-      "blush",
-      "sweet smile",
-      "looking up",
-      "high angle",
-      "from above",
-      "medium shot"
+      "modern apartment",
+      "nighttime",
+      "seated on rug",
+      "fluffy carpet",
+      "large plush bear",
+      "hugging plush",
+      "fairy lights",
+      "warm bokeh",
+      "bookshelf",
+      "scented candle",
+      "low wooden table",
+      "strawberry bowl",
+      "throw cushions",
+      "rosy cheeks",
+      "dreamy gaze",
+      "off-camera gaze",
+      "relaxed posture",
+      "sweet mood",
+      "low-angle",
+      "wide shot",
+      "amber lighting",
+      "soft shadows",
+      "cozy sanctuary",
+      "intimate warmth",
+      "pastel palette",
+      "depth of field",
+      "quiet evening",
+      "homey clutter",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a tender high angle above a fluffy living room rug, Miko sits cross-legged hugging a teddy bear in an oversized hoodie slipping off one bare shoulder and looks up with an adorable rosy blush.",
+    "animaCaption": "She sits relaxed on a plush cream carpet in a cozy modern apartment illuminated softly by warm wall fairy lights. Hugging a giant fluffy bear toy close against her chest, she rests her cheek shyly near its head with faint rosy warmth on her cheeks. Her soft unfocused gaze lingers peacefully toward the side of the room away from the lens. Scattered decorative cushions, a small low table, and flickering candlelight add mellow golden depth to the dim living space. The tranquil evening atmosphere feels sweet, restful, and gently intimate.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -57,6 +68,41 @@
       "high_angle",
       "from_above",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "large plush bear",
+        "bbox": [
+          0.44,
+          0.36,
+          0.86,
+          0.62
+        ]
+      },
+      {
+        "caption": "fairy lights",
+        "bbox": [
+          0.06,
+          0.04,
+          0.32,
+          0.96
+        ]
+      },
+      {
+        "caption": "scented candle",
+        "bbox": [
+          0.62,
+          0.72,
+          0.8,
+          0.84
+        ]
+      }
     ]
   }
 }

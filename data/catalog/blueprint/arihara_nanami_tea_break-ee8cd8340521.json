@@ -1,41 +1,56 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_tea_break",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2449,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "arihara_nanami_tea_break",
     "characterId": "arihara_nanami",
     "outfitId": "home_apron",
-    "title": "在原七海 · 收拾后的茶",
+    "title": "在原七海 · 收拾后的傍晚茶歇",
     "category": "居家日常",
-    "description": "碗盘收好后，七海给自己倒了一杯茶。她坐在桌边等水凉一点，手边的抹布已经叠得方方正正。",
-    "location": "dining table",
-    "action": "她坐在桌边等水凉一点，手边的抹布已经叠得方方正正",
+    "description": "傍晚收拾完家务的餐桌清爽安静，她坐在木椅上托着腮静等热茶微凉，手边叠得方方正正的抹布散发着日常生活的妥帖感。",
+    "location": "傍晚暮色渐起的整洁居家餐桌旁",
+    "action": "安静坐在餐桌边的木椅上，单手轻轻托着下巴，另一手轻扣桌面，目光温柔停留在缓缓散去热气的茶杯上方。",
     "timeOfDay": "evening",
-    "lighting": "warm lamplight",
-    "camera": "serene slightly high three-quarter dining-table angle past steaming teacup and neatly folded cloth, medium shot",
-    "mood": "休息",
-    "promptProse": "Seen from a calm slightly elevated three-quarter perspective across the polished wooden dining table after chores, Nanami pauses peacefully beside a steaming teacup and squarely folded cloth while a warm pendant lamp softens the tidy evening kitchen behind her.",
+    "lighting": "窗外渐暗的暖橘色余晖与厨房暖白吊灯交织，室内显得平和松弛",
+    "camera": "微斜侧中近景视角，以叠好的抹布与茶壶构成安静平衡",
+    "mood": "平和舒缓、居家日常的治愈与安宁",
+    "promptProse": "She sits comfortably on a wooden dining chair with her cheek resting on one palm, watching faint wisps of steam thin out above a freshly poured teacup while waiting for it to cool. Nearby rest a neatly folded square cleaning cloth pressed flat beside her wrist, a ceramic kettle resting on a woven cork trivet, and a wooden tray holding two small saucers. Small details include a stray salt shaker, a folded grocery flyer tucked beneath a bowl, and a tiny potted herb thriving on the sunny windowsill. To the left, soft twilight washes through a clean window overlooking neighboring rooftops; to the right, tiled kitchen backsplash and hanging wooden utensils fade into the background. Gentle evening glow meets crisp ceiling light across the polished grain as tea steam drifts upward, in a candid angled side shot.",
     "promptTokens": [
-      "polished wooden dining table",
-      "sitting peacefully",
-      "steaming teacup in foreground",
-      "neatly folded clean cloth",
-      "warm hanging pendant lamp",
-      "blurred organized kitchen behind",
-      "serene rested expression",
-      "evening atmosphere",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "sitting on dining chair",
+      "cheek resting on palm",
+      "watching tea steam",
+      "off-camera gaze",
+      "home dining table",
+      "porcelain teacup",
+      "neatly folded cloth",
+      "ceramic kettle",
+      "cork trivet",
+      "wooden tray",
+      "salt shaker",
+      "folded paper flyer",
+      "potted herb",
+      "sunny windowsill",
+      "twilight rooftops",
+      "kitchen backsplash",
+      "hanging wooden utensils",
+      "warm evening light",
+      "soft interior shadows",
+      "gentle rising steam",
+      "polished wood grain",
+      "candid angled shot",
+      "three-quarter side view",
+      "shallow depth of field",
+      "peaceful domestic mood",
+      "calm evening atmosphere",
+      "photo background"
     ],
-    "animaCaption": "Seen from a calm slightly elevated three-quarter angle across the polished dining table, she rests beside a steaming teacup and folded cloth under soft evening pendant light.",
+    "animaCaption": "She sits on a wooden dining chair, resting her cheek against one palm as she watches steam rise gently from a teacup. A neatly folded square cloth, a ceramic kettle on a cork trivet, and a wooden tray with saucers sit in the foreground. A salt shaker, a folded flyer, and a potted windowsill herb add subtle everyday detail. Twilight rooftops appear through the left window, while kitchen tiles and hanging utensils recede into the right background. Soft evening glow blends with warm interior light in a candid angled side view.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -51,6 +66,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic kettle on a cork trivet beside a wooden tray",
+        "bbox": [
+          0.54,
+          0.58,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "neatly folded square cleaning cloth near the table edge",
+        "bbox": [
+          0.68,
+          0.16,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "small potted herb sitting on the twilight windowsill",
+        "bbox": [
+          0.22,
+          0.04,
+          0.48,
+          0.2
+        ]
+      }
     ]
   }
 }

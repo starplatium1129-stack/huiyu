@@ -1,41 +1,53 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_garden_bench",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 561,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "停驻在花丛树荫下的轮椅上，膝盖覆着薄毯翻看诗集",
-    "camera": "slightly high angle, three-quarter view, medium shot",
+    "action": "安然停驻在繁花盛开的树荫下轮椅中，双手轻搭在膝上摊开的厚诗集边页，微风拂动发梢，目光宁静望向飘落花瓣。",
+    "camera": "peaceful wide garden framing under blooming canopy branches and warm morning rays",
     "category": "泰拉都市",
     "characterId": "lemuen_arknights",
     "description": "开满纯白圣花的大教堂后花园树荫下，蕾缪安的轮椅静静停在长椅旁，膝上覆着一条格子羊绒毯，正优雅地翻看着一本拉特兰古典诗集。察觉到你的注视，她合上书页浅笑——「偶尔像这样什么也不做，只与你在这安静的花香中虚度时光，也是一种神圣的恩赐呢。」",
     "id": "lemuen_arknights_garden_bench",
     "lighting": "fresh morning light",
-    "location": "拉特兰花园",
+    "location": "晨光斑驳的拉特兰花园林荫",
     "mood": "静谧文雅",
     "negativeTokens": [
       "readable poetry"
     ],
     "outfitId": "rehab_cozy_knitwear",
-    "promptProse": "Framed from a tranquil slightly high three-quarter angle under flowering garden trees, Lemuen sits in her wheelchair with an open hardcover book resting on her lap blanket. Morning sunlight sifts through green leaves onto her pink hair as she looks up warmly toward the viewer.",
+    "promptProse": "She sits serenely in her sleek resting wheelchair parked quietly beneath a flowering canopy along a sunlit garden gravel path. Both hands rest gently against the open cream pages of a hardcover poetry volume nestled comfortably atop her lap. Her tranquil gaze drifts upward off-camera toward delicate white blossoms fluttering slowly through shafts of golden morning sun. Wrought-iron benches, low clipped hedges, carved stone fountains, and soft cypress trees stretch gracefully across the radiant courtyard. Crisp floral whites, pale emerald greens, and honeyed sunlight compose an uplifting, peaceful morning retreat.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "manicured garden",
       "wheelchair",
-      "lap blanket",
-      "open book",
-      "garden",
-      "morning",
-      "holding book",
-      "looking up",
-      "dappled sunlight",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "seated pose",
+      "poetry book",
+      "open pages",
+      "gentle hands",
+      "off-camera gaze",
+      "calm smile",
+      "blooming canopy",
+      "falling petals",
+      "gravel path",
+      "stone fountain",
+      "clipped hedges",
+      "cypress trees",
+      "morning sunbeams",
+      "dappled light",
+      "floral white",
+      "emerald green",
+      "honeyed rays",
+      "wide framing",
+      "peaceful retreat",
+      "airy mood",
+      "crisp shadows",
+      "serene morning",
+      "fantasy garden"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "garden",
       "wheelchair",
@@ -49,6 +61,41 @@
     ],
     "timeOfDay": "清晨",
     "title": "蕾缪安 · 花园小憩",
-    "animaCaption": "Viewed from a peaceful slightly high three-quarter angle beneath leafy morning garden boughs, Lemuen rests an open book atop her blanket-covered lap in her wheelchair and glances upward with serene warmth through dappled sunlight."
+    "animaCaption": "She sits calmly in her wheelchair beneath blooming garden branches along a smooth pale gravel path. Both hands rest peacefully across an open hardcover poetry book nestled gently over her lap. Her serene gaze turns softly off-camera to follow delicate drifting petals suspended in morning light. Clipped green hedges, a distant stone fountain, and sunlit cypress trees fill the airy manicured garden. Fresh whites, emerald foliage, and golden rays inspire quiet joy and restful poise.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wheelchair",
+        "bbox": [
+          0.44,
+          0.28,
+          0.92,
+          0.64
+        ]
+      },
+      {
+        "caption": "poetry book",
+        "bbox": [
+          0.56,
+          0.42,
+          0.7,
+          0.6
+        ]
+      },
+      {
+        "caption": "stone fountain",
+        "bbox": [
+          0.3,
+          0.68,
+          0.64,
+          0.92
+        ]
+      }
+    ]
   }
 }

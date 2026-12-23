@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "murasame_festival_goldfish_scooping_joy",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1123,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "蹲在水池前手握纸网小心捞金鱼，浴衣下摆微收，呆毛竖直，神情极度专注",
-    "camera": "medium close-up, water-level angle, face and paper scoop visible",
+    "action": "蹲在木质水池摊前双手稳握纸网小心追逐红金鱼，眉头微蹙满脸认真执着",
+    "camera": "elevated close-environmental framing, glowing crimson lantern light",
     "category": "夏夜祭典",
     "characterId": "murasame",
     "coverageTags": [
@@ -20,24 +20,36 @@
     "mood": "童真趣意",
     "negativeTokens": [],
     "outfitId": "summer_yukata",
-    "promptProse": "Seen at water level, Murasame holds the torn paper scoop above the basin, watching one red goldfish with her ahoge standing upright. Red lantern light reflects from the water onto her concentrated face.",
+    "promptProse": "Crouching intently right beside the wet cypress rim of a glowing festival goldfish tank, she steadies her balance lightly over the wooden step. Both hands carefully guide a thin paper scoop straight beneath a darting calico goldfish swimming across crisp turquoise water. Leaning close with slightly narrowed eyes and focused brows, she wears an adorable, deeply determined expression completely absorbed in the contest. Crimson paper lanterns suspended overhead flood the timber booth, clear bowls, and glossy water ripples with rich warm light. Traditional wooden stall awnings fade gently into bustling night-market bokeh behind her.",
     "promptTokens": [
-      "crouching",
-      "goldfish scooping",
-      "holding scoop",
-      "goldfish",
-      "ahoge",
-      "focused",
-      "looking down",
-      "festival",
-      "paper lantern",
-      "night",
-      "warm lighting",
-      "water reflections",
-      "low angle",
-      "close-up"
+      "traditional summer festival",
+      "cypress goldfish trough",
+      "paper scoop",
+      "calico goldfish",
+      "crouching pose",
+      "focused hands",
+      "determined expression",
+      "downward gaze",
+      "crimson paper lanterns",
+      "amber ruby glow",
+      "rippling trough water",
+      "glossy river pebbles",
+      "glass bowls",
+      "timber stall awning",
+      "night market bokeh",
+      "wet wooden rim",
+      "deep summer night",
+      "nostalgic mood",
+      "intense concentration",
+      "elevated framing",
+      "warm shadows",
+      "lantern reflections",
+      "tactile wood",
+      "festival street",
+      "shallow depth",
+      "festive charm"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "festival",
       "lanterns",
@@ -53,6 +65,41 @@
     "title": "丛雨 · 夏日祭捞金鱼的执着对决",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Crouched at water level by the festival basin, she steadies a torn paper scoop over a red goldfish with her ahoge standing straight up. Warm red lantern reflections shimmer across the water onto her focused face."
+    "animaCaption": "She crouches closely beside a traditional cypress goldfish scooping trough along a crimson lantern-lit festival street. Guiding a delicate paper scoop carefully beneath a darting red goldfish, she concentrates intensely with slightly furrowed brows and quiet determination. Overhead paper lanterns cast rich amber and ruby highlights across rippling water, glossy river pebbles, and rows of waiting glass bowls. Weathered timber stall curtains and blurred glowing market booths anchor the dark summer night behind her. The elevated framing captures playful intensity and nostalgic festival warmth.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "cypress goldfish scooping trough filled with darting fish",
+        "bbox": [
+          0.54,
+          0.12,
+          0.98,
+          0.88
+        ]
+      },
+      {
+        "caption": "overhead row of glowing crimson paper lanterns",
+        "bbox": [
+          0,
+          0,
+          0.28,
+          1
+        ]
+      },
+      {
+        "caption": "thin paper scoop hovering over rippling water",
+        "bbox": [
+          0.52,
+          0.44,
+          0.66,
+          0.6
+        ]
+      }
+    ]
   }
 }

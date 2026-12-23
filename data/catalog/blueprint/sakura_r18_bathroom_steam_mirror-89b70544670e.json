@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "sakura_r18_bathroom_steam_mirror",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 188,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "sakura_r18_bathroom_steam_mirror",
-    "title": "间桐樱 · 卫宫家晨间雾气",
+    "title": "间桐樱 · 清晨雾气镜面微光",
     "category": "私密写真",
     "characterId": "matou_sakura",
     "outfitId": "white_bath_towel",
     "adult": true,
-    "description": "清晨的卫宫家浴室还浮着一层薄薄的水汽。樱抬手在起雾的镜面上擦出一道清晰的印子，映出她湿润的紫色长发和温柔的眼睛。她对着镜子里的自己笑了笑，声音轻轻的——「……今天也要加油，做前辈爱吃的早餐。」",
-    "location": "卫宫家浴室",
-    "action": "晨雾中抬手擦亮镜面",
+    "description": "清晨的家庭浴室暖雾氤氲，柔亮晨光照进高窗，洗漱镜面上凝着一层细腻雾气与水珠。",
+    "location": "晨雾缭绕的温馨家庭浴室。",
+    "action": "轻倚在温凉瓷砖洗手台边缘，一手轻扶台面，另一手抬起轻拭开镜面水雾，静静凝望渐清晰的微光倒影。",
     "timeOfDay": "清晨",
-    "lighting": "soft diffused morning light through frosted window, gentle misty glow",
-    "camera": "medium shot, rear three-quarter view toward the mirror",
-    "mood": "温柔晨静",
+    "lighting": "清晨淡金色日光穿过高窗，在浓厚水汽与白瓷台面之间散发出通透柔光。",
+    "camera": "斜侧偏近抓拍，擦亮的镜面一角与滑落水珠形成细腻前景，背景雾气柔和散开。",
+    "mood": "柔净、清晨、静谧",
     "sceneTags": [
       "bathroom",
       "mirror",
@@ -28,22 +28,37 @@
       "purple_hair",
       "window"
     ],
-    "promptProse": "Viewed from behind at a three-quarter angle toward the mirror, Adult Sakura sits on the vanity with the towel at her waist, one hand clearing a mirror patch, the other squeezing her wet hair. Her face reflects in the patch amid morning-lit mist.",
+    "promptProse": "She leans gently against the rounded porcelain edge of a warm bathroom vanity, bracing one palm on the ledge while wiping a clear arc across a fogged mirror with her fingertips off-camera. A small ceramic toothbrush holder, a clear soap dispenser, and a frosted rinsing tumbler sit cleanly along the counter. Thick glistening condensation droplets, faint wipe streaks, and misted shelf edges add authentic morning detail. The steamed wall mirror anchors the left frame beside soft glowing bulbs, while high frosted glass panes on the right wash pale white tiles in crisp golden sunrise. Warm fresh morning beams diffuse gently through cool misty air as beads trickle slowly downward, shot from a candid angled camera.",
     "promptTokens": [
-      "bathroom",
-      "mirror",
-      "steam",
-      "white towel",
-      "wet hair",
-      "sitting",
+      "leaning on sink edge",
+      "wiping fogged mirror",
+      "off-camera gaze",
+      "looking at reflection",
+      "steamy bathroom",
       "morning light",
-      "wiping mirror",
-      "squeezing hair",
-      "mirror reflection",
-      "towel at waist"
+      "porcelain vanity",
+      "fogged wall mirror",
+      "ceramic toothbrush cup",
+      "soap dispenser",
+      "frosted rinsing tumbler",
+      "condensation droplets",
+      "wipe streaks",
+      "white wall tiles",
+      "high frosted window",
+      "warm vanity bulbs",
+      "sunrise beams",
+      "cool dense steam",
+      "soft diffusion",
+      "serene mood",
+      "quiet morning",
+      "side angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
@@ -52,6 +67,41 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@rella",
     "sampleRating": "R15",
-    "animaCaption": "One hand clears the mirror patch while the other squeezes her wet hair, her face reflected through the opening."
+    "animaCaption": "She leans softly on a porcelain bathroom sink, steadying one hand while wiping away mirror steam with her fingers off-camera. A ceramic cup, a soap dispenser, and a frosted tumbler rest neatly on the ledge. Glistening droplets and clear wiped arcs enrich the humid glass. The fogged mirror fills the left wall, while a high sunlit window bathes crisp white tiles on the right. Warm dawn rays soften gently inside cool dense steam as droplets slide down slowly, captured from a candid angled perspective.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "steamed wall mirror wiped clear with glistening water arcs",
+        "bbox": [
+          0.1,
+          0.04,
+          0.68,
+          0.32
+        ]
+      },
+      {
+        "caption": "ceramic cup and soap dispenser on porcelain vanity ledge",
+        "bbox": [
+          0.64,
+          0.14,
+          0.9,
+          0.48
+        ]
+      },
+      {
+        "caption": "high frosted window glowing with soft golden morning sunrise",
+        "bbox": [
+          0.06,
+          0.72,
+          0.38,
+          0.96
+        ]
+      }
+    ]
   }
 }

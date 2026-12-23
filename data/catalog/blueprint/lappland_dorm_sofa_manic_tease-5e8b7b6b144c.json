@@ -1,39 +1,56 @@
 {
   "kind": "blueprint",
   "id": "lappland_dorm_sofa_manic_tease",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 675,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "横躺倒挂在天鹅绒沙发上，长发垂地，单手抛接小刀，神情玩味危险",
-    "camera": "medium shot, dutch angle",
+    "action": "慵懒地斜卧在暗红天鹅绒沙发扶手间，单手轻托腮边，指尖漫不经心轻叩桌面金属杯盖，侧眼望向暗处光斑。",
+    "camera": "斜侧低角度抓拍，前景沙发绒面纹理微虚，百叶窗与挂画沉入深沉暗部。",
     "category": "基地日常",
     "characterId": "lappland_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "罗德岛医疗干员休息室内，拉普兰德整个人倒挂着横躺在天鹅绒沙发扶手上，银白长发如瀑布般垂落至地面。她指尖优雅地抛玩着一把锋利的精钢短匕，微微仰起脖颈注视着推门而入的博士，眼神中带着猫捉老鼠般的危险戏谑——「哎呀，博士，你迟到了整整三分二十秒哦。要怎么补偿我呢……？」",
+    "description": "深夜复古休息室灯光昏暗冷峻，深红天鹅绒沙发静静横陈，金属边桌折射着微弱霓虹光影。",
     "id": "lappland_dorm_sofa_manic_tease",
-    "lighting": "室内昏黄壁灯与落地窗外月光",
-    "location": "罗德岛生活区复古休息室",
-    "mood": "戏谑危险",
+    "lighting": "侧上方暖橘壁灯切出明暗对比，窗外幽蓝夜色与金属反光在暗处静静流动。",
+    "location": "深夜寂静的复古休息室。",
+    "mood": "慵懒、危险、孤寂",
     "negativeTokens": [],
     "outfitId": "casual_leather",
-    "promptProse": "With her head hanging over the sofa arm and hair falling toward the floor, she watches the viewer upside down; the small dagger turns just above her open palm. Warm wall lamps illuminate the velvet while cool moonlight enters through the tall window.",
+    "promptProse": "She lounges carelessly across a worn crimson velvet sofa in a dim retro lounge, propping one elbow along the tufted armrest while tapping a steel coin gently against a metal coaster, her gaze fixed off-camera toward flickering street shadows. A scarred round glass side table holds a heavy tumbler, a tarnished lighter, and an open pocket deck. Stray playing cards, faint dust specks, and scratched brass trim lend moody late-night clutter. Framed monochrome photos hang along shadowed paneled walls on the left, while half-open metal blinds on the right slice pale cyan nightlight across the rug behind her. Sharp amber sconce light clashes starkly against icy indigo shadows as faint smoke wisps drift quietly upward, framed from a candid low angle.",
     "promptTokens": [
-      "upside-down",
-      "sofa",
-      "dagger",
-      "lounge",
-      "night",
-      "dutch angle",
-      "head over armrest",
-      "hair hanging",
-      "warm lamps",
-      "moonlight"
+      "lounging on sofa",
+      "elbow on armrest",
+      "tapping steel coin",
+      "off-camera gaze",
+      "looking at shadows",
+      "retro lounge room",
+      "late night stillness",
+      "crimson velvet sofa",
+      "glass side table",
+      "heavy tumbler",
+      "tarnished lighter",
+      "playing cards",
+      "brass trim",
+      "monochrome photos",
+      "dark wood paneling",
+      "metal window blinds",
+      "cyan nightlight",
+      "amber wall sconce",
+      "icy indigo shadows",
+      "dramatic contrast",
+      "edgy mood",
+      "solitary atmosphere",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "lounge",
       "couch",
@@ -46,7 +63,42 @@
       "wolf_ears"
     ],
     "timeOfDay": "深夜",
-    "title": "拉普兰德 · 休息室沙发上的危险挑逗",
-    "animaCaption": "The dagger turns above her open palm while she watches the viewer upside down."
+    "title": "拉普兰德 · 深夜复古休息室沙发",
+    "animaCaption": "She sprawls lazily across a dark crimson velvet sofa, resting one arm on the backrest while spinning a metal coin off-camera. A glass side table holds a heavy tumbler, an old lighter, and a deck of cards. Stray cards and worn brass edges add edgy nocturnal lounge clutter. Monochrome framed prints anchor the dim left wall, while slotted blinds on the right cast cool cyan lines across the rug. Harsh warm wall light fights icy blue shadows as delicate air shifts across the dark room, shot from a candid angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.26,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "round glass side table with heavy tumbler and scattered cards",
+        "bbox": [
+          0.6,
+          0.1,
+          0.9,
+          0.42
+        ]
+      },
+      {
+        "caption": "monochrome framed prints mounted on dark paneled wall",
+        "bbox": [
+          0.1,
+          0.04,
+          0.54,
+          0.26
+        ]
+      },
+      {
+        "caption": "metal window blinds casting cool cyan stripes across room",
+        "bbox": [
+          0.08,
+          0.72,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

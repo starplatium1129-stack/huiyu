@@ -1,45 +1,56 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_office_outlaw_pose",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2106,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rikuhachima_aru_office_outlaw_pose",
     "characterId": "rikuhachima_aru",
     "outfitId": "problem_solver_outlaw_suit",
-    "title": "陆八魔阿露 · 便利屋事务所的硬派恶党摆拍",
+    "title": "陆八魔阿露 · 事务所办公桌前的从容摆拍",
     "category": "社团日常",
     "description": "便利屋68事务所内，百叶窗斜切进冷硬的阳光。阿露一手按在深色实木办公桌上，另一手霸气地单持重型狙击步枪，酒红大衣无风自动。她嘴角扬起胜券在握的狂傲冷笑，极力向眼前的老师展现出顶级恶党首领的从容魅力。",
-    "recommendedSize": "832x1216",
-    "location": "Problem Solver 68 executive office desk",
-    "action": "她嘴角扬起胜券在握的狂傲冷笑，极力向眼前的老师展现出顶级恶党首领的从容魅力",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒入百叶窗、整洁却略带随性的便利屋事务所办公桌旁",
+    "action": "得意洋洋地斜靠在宽大老板椅靠背上，双肘轻搭扶手，嘴角扬起自认为无懈可击的帅气冷笑望向侧方",
     "timeOfDay": "day",
     "lighting": "cool dramatic shadows slanting through window blinds",
-    "camera": "low three-quarter angle across outlaw office desk, dramatic blind shadows, cowboy shot",
+    "camera": "confident slightly low three-quarter angle across the cluttered executive desk and sunlit Venetian blind stripes",
     "mood": "意气昂扬",
-    "promptProse": "Shot from a bold low three-quarter angle beside her Problem Solver 68 office desk, Rikuhachima Aru poses with exaggerated hardboiled confidence holding her heavy sniper rifle as sunlit blind shadows slash across the room.",
+    "promptProse": "She leans back dramatically into a plush dark swivel chair behind a wide executive office desk bathed in crisp afternoon sunlight. Resting both elbows coolly along the padded armrests with one finger steepled thoughtfully near her chin, she tilts her head slightly away in an exaggeratedly suave pose. Her confident smirk turns off-camera toward the sunlit office blinds, radiating theatrical pride mixed with faint earnest charm. Neat stacks of file folders, a ceramic coffee mug, and a desk nameplate rest across the polished mahogany surface. Bright diagonal shafts through half-open Venetian blinds slice the quiet room into crisp warm stripes and deep cool shadows.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "holding gun",
-      "sniper rifle",
-      "office",
-      "wooden desk",
-      "venetian blinds",
-      "confident smirk",
-      "dramatic shadows",
-      "day",
-      "window light",
-      "from below",
-      "low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "photo background",
+      "modern executive office",
+      "wide mahogany desk",
+      "leaning in swivel chair",
+      "elbows on armrests",
+      "proud theatrical smirk",
+      "off-camera side gaze",
+      "venetian window blinds",
+      "diagonal sunlight stripes",
+      "stacked paper folders",
+      "ceramic coffee mug",
+      "desk nameplate sign",
+      "tiny potted succulent",
+      "shadowed filing cabinet",
+      "slightly low angle",
+      "three-quarter perspective",
+      "warm wood reflections",
+      "crisp afternoon light",
+      "playful confident mood",
+      "tidy cluttered desk",
+      "sharp shadow bands",
+      "shallow depth of field",
+      "bright daytime office",
+      "earnest stylish poise",
+      "polished tabletop grain",
+      "clean indoor backdrop",
+      "dramatic boss flair"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a bold low three-quarter angle beside her office desk, Aru smirks with hardboiled confidence while holding her sniper rifle under slanted blind shadows.",
+    "animaCaption": "Behind a broad mahogany desk in a sunlit modern office, she settles dramatically back into a tall leather swivel chair with crossed confidence. Elbows rest casually across the curved armrests while one hand lifts gracefully near her chin in a dramatic boss-like gesture. Her proud, theatrical smirk points slightly off-frame toward golden stripes streaming through Venetian window blinds. Stacked paper dossiers, a steaming desk mug, and a tiny potted succulent tidy the tabletop around her. Crisp afternoon shafts balance warm wood tones against cool shadowed filing cabinets for a playful cinematic mood.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -54,6 +65,41 @@
       "low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide polished mahogany desk with stacked folders and coffee mug",
+        "bbox": [
+          0.58,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "tall dark swivel office chair supporting her reclined posture",
+        "bbox": [
+          0.22,
+          0.24,
+          0.8,
+          0.68
+        ]
+      },
+      {
+        "caption": "sunlit Venetian blinds casting crisp diagonal light stripes",
+        "bbox": [
+          0.02,
+          0.62,
+          0.56,
+          0.98
+        ]
+      }
     ]
   }
 }

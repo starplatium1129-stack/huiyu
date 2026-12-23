@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3213,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "hatsune_miku_swimsuit_allure",
     "characterId": "hatsune_miku",
-    "title": "初音未来 · 水上DJ浮台上的夏日电子音浪",
+    "title": "初音未来 · 水上DJ浮台的夏夜音浪",
     "category": "夏日海滩",
-    "action": "站在浮于海面的圆形DJ透明浮台上，单手按着头顶的发光护目镜，另一手高高举起向沙滩人群发出欢快召集",
-    "location": "海滨大型夏日音乐节水上特设透明舞台",
+    "action": "半倚在发光的圆形DJ调音台边缘，一手轻扶桌面推子另一手高举致意，面朝海风欢快灿笑",
+    "location": "海滨夏日音乐节水上透明浮台",
     "timeOfDay": "黄昏入夜",
     "lighting": "紫红晚霞与舞台激光灯、霓虹苍蓝射灯交相辉映，海水被灯光染上梦幻迷离的赛博朋克电光色",
-    "camera": "medium full shot, low angle looking up, exhilarating concert dynamic perspective",
+    "camera": "low dynamic wide framing, neon teal and coral sunset stage",
     "mood": "全场狂欢、未来科技感与感染全场的终极夏日活力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海面特设舞台的低音炮激荡起一圈圈环形波纹。初音未来踩在透明的浮动舞台中央，标志性的苍绿超长双马尾在晚风与舞台干冰烟雾中肆意狂舞，荧光泳装上的电路纹路随节拍闪烁律动。她一只手按住耳机护目镜，握着麦克风向整片海滩的人群发出穿透力极强的清亮歌声——「大家——能听见海浪的节拍吗？！今晚的水上舞台才刚刚开场！跟着电子音浪一起跳进浪花里吧——Let's sing together！」",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,26 +37,72 @@
       "concert_atmosphere"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "very long turquoise twintails",
-      "blue eyes",
-      "turquoise cyber bikini",
-      "silver trim",
-      "audio goggles",
-      "standing on floating stage",
-      "one hand raised cheering",
-      "neon concert lighting",
-      "stage lasers",
-      "dusk ocean horizon",
-      "exuberant happy smile",
-      "depth of field",
-      "cinematic lighting"
+      "floating transparent stage",
+      "circular dj console",
+      "illuminated mixer faders",
+      "leaning pose",
+      "raised arm",
+      "radiant smile",
+      "sideways gaze",
+      "coastal music festival",
+      "cyan laser beams",
+      "coral twilight sky",
+      "violet stage lights",
+      "ocean bay reflections",
+      "rippling dark waves",
+      "distant beach crowd",
+      "floating confetti",
+      "summer twilight",
+      "vibrant neon palette",
+      "cobalt evening sky",
+      "light towers",
+      "festive energy",
+      "low wide framing",
+      "dynamic angle",
+      "glowing acrylic deck",
+      "sea breeze",
+      "stage haze",
+      "bokeh lights"
     ],
     "negativeTokens": [],
-    "promptProse": "Hatsune Miku energizes a roaring beach concert from a floating illuminated sea stage in her cyber-turquoise and silver bikini, one hand held high as her iconic long twintails whip through neon stage lights.",
-    "animaCaption": "Neon laser beams and violet twilight collide upon the singing sea waves as the digital diva ignites the summer festival.",
+    "promptProse": "Leaning energetically against the illuminated edge of a circular translucent DJ booth floating across calm bay water, she rests one hand briskly on the glowing mixer console. Her other arm lifts high into the twilight air in a joyful welcoming sweep toward blurred silhouettes lining the distant sandy shore. Looking slightly off-center toward the flashing light towers and rippling horizon, she flashes an exuberant, radiant smile. Brilliant cyan, coral, and violet laser beams arc across the darkening twilight sky, mirroring vibrantly across gentle waves encircling the floating stage deck. Confetti glints hang briefly in the warm sea breeze, completing the festive coastal concert mood.",
+    "animaCaption": "She leans happily against a glowing circular DJ console set on a translucent floating stage above gentle ocean waves. One hand adjusts the luminous mixer faders while her other arm raises joyfully toward blurred distant festival crowds along the beach. Turning slightly sideways toward rising cyan and coral beams, she radiates an ecstatic summer smile. Twilight sky shifts from magenta to deep cobalt above shimmering stage reflections rippling across the dark bay. The low wide framing captures sweeping stage energy and sparkling coastal lights.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing circular DJ console with illuminated mixer",
+        "bbox": [
+          0.44,
+          0.14,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "cyan and coral stage laser beams piercing twilight sky",
+        "bbox": [
+          0,
+          0.04,
+          0.44,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark bay water reflecting vibrant stage lights",
+        "bbox": [
+          0.68,
+          0,
+          1,
+          1
+        ]
+      }
+    ]
   }
 }

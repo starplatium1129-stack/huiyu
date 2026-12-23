@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_sfw_b7_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1155,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "咖啡馆开店前把咖啡豆与小白花放入捧花，闻到点心香后放松微笑",
+    "action": "坐在白色铁艺圆桌旁轻柔垂首，双手将烘培咖啡豆与细碎小白花细心插进捧花中，闻到点心香气舒心浅笑。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "full-body shot",
+    "camera": "Airy backlit waist-up framing across the dewy café terrace, soft morning rays tracing golden edges around tiny blossoms and freshly baked pastries.",
     "category": "圣洁花嫁",
     "characterId": "akizuki_kanna",
     "coverageTags": [
@@ -21,24 +21,42 @@
     "id": "akizuki_kanna_sfw_b7_04",
     "kreaStyleHint": "anime_portrait_sharp",
     "lighting": "soft morning light over the pastry window",
-    "location": "Stella Café terrace before opening",
+    "location": "清晨尚未营业、朝露微光的星光咖啡馆露天阳台",
     "mood": "把长年手艺写进花嫁日常",
     "negativeTokens": [],
     "outfitId": "sfw_bridal",
-    "promptProse": "Beside the cafe terrace, she tucks coffee beans and small white flowers into her bouquet with a relaxed smile. Morning light falls across the bridal dress and pastry window.",
+    "promptProse": "Seated calmly at a delicate white wrought-iron terrace table just before a quiet morning café opens, she bends gently over an unfinished hand-tied bouquet resting on pale brown craft paper. Slender fingers tuck sprigs of tiny white chamomile flowers and glossy dark roasted coffee beans gracefully between soft eucalyptus leaves. As warm vanilla steam drifts softly out from an adjacent doorway tray of fresh scones, her serene pale eyes crinkle with a quiet relaxed smile directed softly sideways. Pale morning sunlight spills over striped café awnings, potted climbing jasmine, and dewy cobblestone streets awakening quietly below. Crisp botanical freshness illuminates every petal and folded sheet of twine.",
     "promptTokens": [
-      "cafe",
-      "terrace",
-      "bouquet",
-      "white flower",
-      "coffee beans",
-      "morning",
-      "full body",
-      "smile",
-      "morning light",
-      "bakery"
+      "cafe terrace",
+      "early morning",
+      "wrought-iron table",
+      "seated pose",
+      "bending forward",
+      "arranging bouquet",
+      "white chamomile flowers",
+      "roasted coffee beans",
+      "eucalyptus leaves",
+      "craft paper",
+      "relaxed smile",
+      "side gaze",
+      "off-camera gaze",
+      "striped awning",
+      "climbing jasmine",
+      "dewy cobblestones",
+      "morning sunbeams",
+      "golden backlighting",
+      "fresh scones tray",
+      "ceramic plate",
+      "airy atmosphere",
+      "botanical freshness",
+      "waist-up framing",
+      "shallow depth of field",
+      "soft pastel tones",
+      "peaceful opening",
+      "photo background",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "wedding_dress",
@@ -52,7 +70,42 @@
       "morning_light"
     ],
     "timeOfDay": "清晨",
-    "title": "明月栞那 · 星光咖啡馆的白色花嫁",
-    "animaCaption": "She tucks coffee beans and small white flowers into her bouquet."
+    "title": "明月栞那 · 星光咖啡馆的清晨花束",
+    "animaCaption": "Seated at a white wrought-iron café terrace table in quiet early morning light, she arranges a delicate hand-tied bouquet on craft paper. Slender fingers weave tiny white blossoms and glossy dark coffee beans gently among pale green eucalyptus leaves. A soft relaxed smile lights her profile as warm baking aromas drift outward beside freshly set ceramic plates. Dewy morning sunbeams filter across striped awnings, climbing jasmine, and peaceful cobblestone lanes outside. Backlit waist-up framing evokes crisp botanical calm and gentle warmth.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "flower bouquet",
+        "bbox": [
+          0.56,
+          0.34,
+          0.86,
+          0.66
+        ]
+      },
+      {
+        "caption": "wrought-iron table",
+        "bbox": [
+          0.68,
+          0.1,
+          0.96,
+          0.9
+        ]
+      },
+      {
+        "caption": "climbing jasmine",
+        "bbox": [
+          0.08,
+          0.72,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

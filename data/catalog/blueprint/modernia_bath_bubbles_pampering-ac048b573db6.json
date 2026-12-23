@@ -1,42 +1,56 @@
 {
   "kind": "blueprint",
   "id": "modernia_bath_bubbles_pampering",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2135,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "modernia_bath_bubbles_pampering",
     "characterId": "modernia",
     "outfitId": "pilgrim_bodysuit",
-    "title": "神罚 · 玫瑰水汽的静谧私汤",
+    "title": "神罚 · 玫瑰烛影私汤",
     "category": "私密温存",
-    "description": "水汽氤氲的热石浴池中漂浮着绯红的玫瑰花瓣。神罚浸在清澈温热的泉水中，湿漉微卷的银白发丝贴在发烫微红的雪白肩头。她双手合拢捧起一掬温水，目光羞怯而含情脉脉地抬起视线，水珠顺着精致的锁骨滑落，呈现出毫无防备的动人风致。",
-    "recommendedSize": "832x1216",
-    "location": "luxury private bathroom with steam and warm candlelight",
-    "action": "浸在温热泉水中，双手合拢捧起一掬温水，羞怯又依恋地仰望",
+    "description": "静谧奢华的私人浴室内水汽缭绕，暖黄烛火映着漂浮的粉红花瓣与绵密白沫。",
+    "recommendedSize": "1536x960",
+    "location": "点满香薰蜡烛的奢华私人浴室。",
+    "action": "安静坐浸在温热浴池之中，双手合拢捧起一掬飘满花瓣的温水，垂眼望着水珠从指缝缓缓滴落。",
     "timeOfDay": "night",
-    "lighting": "warm flickering candlelight reflecting on steamy water ripples",
-    "camera": "from above, medium shot",
-    "mood": "柔媚与宁静",
-    "promptProse": "Viewed slightly from above in a warm stone bath strewn with floating crimson rose petals, Modernia holds a small scoop of water in her cupped hands and looks up shyly. Soft candlelight flickers across the steam and water droplets on her skin.",
+    "lighting": "池边高低错落的烛台散出金红暖光，与大理石墙壁反射的柔和微光交融。",
+    "camera": "低角度斜侧近景，飘浮的玫瑰花瓣与烛影在前景泛起金光。",
+    "mood": "柔和、治愈、安心",
+    "promptProse": "She rests calmly inside a deep marble soaking tub brimming with silky warm water, cupping both palms to lift a small pool of sparkling droplets while looking off-camera at falling splashes. Clustered ivory pillar candles, a small glass jar of bath salts, and a wooden tray sit securely on the broad stone ledge. Floating crimson rose petals, shimmering bubbles, and melted candle wax pool gently across the margins. Veined white marble panels climb up the left wall, while steamed arched mirrors and soft potted greenery recede softly behind her on the right. Rich golden candlelight dances delicately over pale misty steam as tiny droplets patter back into the surface, framed from a candid low angle.",
     "promptTokens": [
-      "bathtub",
-      "soaking",
-      "rose petals",
-      "steam",
-      "cupped hands",
-      "wet hair",
-      "wet skin",
-      "shy",
-      "blush",
-      "looking up",
-      "candlelight",
-      "from above",
-      "medium shot"
+      "sitting in soaking tub",
+      "cupping water in hands",
+      "off-camera gaze",
+      "looking at droplets",
+      "luxury private bathroom",
+      "marble bathtub",
+      "warm steam",
+      "pillar candles",
+      "bath salt jar",
+      "wooden bath tray",
+      "floating rose petals",
+      "soap bubbles",
+      "melted wax",
+      "veined marble wall",
+      "steamed mirror",
+      "potted greenery",
+      "golden candlelight",
+      "soft cool mist",
+      "warm glow",
+      "rippling water",
+      "tranquil atmosphere",
+      "comforting mood",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Soaking nude in a candlelit stone bath scattered with red rose petals, she cups warm water in both palms and gazes shyly upward through the steam with deeply flushed cheeks.",
+    "animaCaption": "She sits quietly in a warm marble soaking tub, lifting a handful of water while watching shimmering droplets fall off-camera. Ivory pillar candles, a jar of bath salts, and a narrow wooden tray rest on the ledge. Drifting rose petals, soft bubbles, and wax droplets add intimate texture. Veined marble walls rise on the left, while steamed mirrors and delicate greenery soften the right background. Warm amber candle flames reflect brightly across cool gentle vapor as ripples radiate outward, captured from a candid low angle.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -51,6 +65,41 @@
       "water",
       "submerged"
     ],
-    "nsfwProse": "Completely unclothed in the clear bathwater up to her chest, her bare shoulders, damp collarbones, and gentle cleavage gleam warmly among the drifting petals."
+    "nsfwProse": "Completely unclothed in the clear bathwater up to her chest, her bare shoulders, damp collarbones, and gentle cleavage gleam warmly among the drifting petals.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "cluster of glowing ivory pillar candles on marble ledge",
+        "bbox": [
+          0.34,
+          0.04,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "wooden bath tray with glass jar of bath salts",
+        "bbox": [
+          0.64,
+          0.68,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "veined marble archway and fogged bathroom mirror",
+        "bbox": [
+          0.08,
+          0.7,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

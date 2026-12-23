@@ -1,48 +1,57 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dormitory_sofa_lap_pillow_kiss",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2181,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "charlotte_dormitory_sofa_lap_pillow_kiss",
     "characterId": "charlotte_dunois",
     "outfitId": "silk_peach_camisole",
-    "title": "夏洛特 · 宿舍沙发的解扣娇羞",
+    "title": "夏洛特 · 宿舍沙发的暖夜娇羞",
     "category": "私密温存",
     "description": "学园宿舍温暖的客厅内，夏洛特侧坐在毛绒地毯与沙发旁。米白色的法式针织衫松垮落肩，浅金色的长马尾垂落在雪白锁骨间。平时温和体贴的法国少女此刻双颊泛起动人红晕，双手轻轻交叠在胸前，微低着头抬眸凝望，眼神中溢满了初恋般的青涩悸动与私密期待。",
-    "recommendedSize": "832x1216",
-    "location": "dim cozy student dormitory living room",
-    "action": "侧坐在毛绒地毯与沙发旁，米白色的法式针织衫松垮落肩",
+    "recommendedSize": "1536x960",
+    "location": "灯光柔和的温馨学生宿舍客厅",
+    "action": "侧坐在毛绒地毯与沙发边缘之间，轻倚蓬松坐垫，指尖微收泛起羞赧红晕，眼神柔柔避开",
     "timeOfDay": "night",
     "lighting": "warm interior chandelier glow creating cozy golden reflections",
-    "camera": "high angle, from above, intimate medium shot",
+    "camera": "wide warm low-angle dormitory shot across the plush rug, fabric sofa, and amber table lamp",
     "mood": "浪漫温存",
-    "promptProse": "Seated on the warm carpet leaning softly against the dormitory sofa, Charlotte Dunois is viewed from above in her delicate peach silk camisole with Valenciennes lace trim and matching ruffled tap shorts. Her golden side ponytail spills over her bare collarbone as she looks up with bashful affection in warm indoor light.",
+    "promptProse": "She sits tucked sideways against the cushioned corner between a plush cream rug and a cozy fabric sofa inside a dim student dormitory living room at night. Resting one forearm softly atop the quilted armrest, she bows her head slightly with rosy bashful blush blooming across both cheeks. Warm amber glow from a small shaded table lamp washes softly over paperback books, ceramic mugs, and knit cushions scattered around the low table. Soft window blinds behind the sofa hold faint cool city glow against the snug nocturnal haven. The gentle indoor composition radiates intimate domestic warmth, quiet affection, and tender youthful shyness.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "side ponytail",
-      "orange eyes",
-      "peach silk camisole",
-      "lace trim",
-      "ruffled tap shorts",
-      "bare shoulders",
-      "collarbone",
-      "sitting on floor",
-      "sofa",
-      "living room",
-      "warm lighting",
-      "heavy blush",
-      "shy smile",
-      "looking up",
-      "high angle",
-      "from above",
-      "medium shot"
+      "student dormitory",
+      "night living room",
+      "fabric sofa",
+      "plush cream rug",
+      "seated side pose",
+      "leaning on armrest",
+      "quilted cushions",
+      "shaded table lamp",
+      "amber lighting",
+      "paperback books",
+      "ceramic mug",
+      "low wooden table",
+      "window blinds",
+      "rosy blush",
+      "shy downward gaze",
+      "intimate warmth",
+      "cozy haven",
+      "soft throw blanket",
+      "wide low-angle shot",
+      "shallow depth of field",
+      "gentle shadows",
+      "warm cool contrast",
+      "youthful shyness",
+      "domestic calm",
+      "quiet evening",
+      "tactile fabrics",
+      "soft ambient glow",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a gentle high angle as she sits on the carpet leaning against the dorm sofa in her lace-trimmed peach silk camisole and ruffled tap shorts, Charlotte gazes up with bare shoulders and a bashful, rosy blush.",
+    "animaCaption": "Seated snugly along the edge of a soft fabric sofa resting on a plush cream carpet, she leans comfortably against thick cushions late at night. Warm golden light from a shaded bedside lamp softens scattered paperbacks, a quiet mug, and cozy room corners. With soft rosy blush warming her cheeks, she lowers her gaze shyly sideways toward the folded throw beside her. Muted dormitory details and closed window blinds fade smoothly into peaceful evening shadow behind her. The wide intimate framing celebrates cozy comfort, tender shyness, and gentle nighttime calm.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -58,6 +67,41 @@
       "from_above",
       "looking_up",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "fabric sofa",
+        "bbox": [
+          0.24,
+          0.08,
+          0.78,
+          0.72
+        ]
+      },
+      {
+        "caption": "shaded table lamp",
+        "bbox": [
+          0.22,
+          0.74,
+          0.58,
+          0.92
+        ]
+      },
+      {
+        "caption": "plush cream rug",
+        "bbox": [
+          0.68,
+          0.06,
+          0.96,
+          0.94
+        ]
+      }
     ]
   }
 }

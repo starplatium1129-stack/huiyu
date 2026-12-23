@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "jalter_flaming_ruins_flag",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 169,
   "createdAt": null,
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "jalter_flaming_ruins_flag",
     "characterId": "jeanne_alter",
-    "title": "贞德[Alter] · 邪龙黑旗·烈焰废墟上的傲慢冷笑",
+    "title": "贞德[Alter] · 烈焰废墟的邪龙黑旗",
     "description": "燃烧着无尽红莲业火的焦黑废墟之上，身披黑铁铠甲的复仇者高高立起漆黑的邪龙军旗。黑贞反手握着被火光灼热的诅咒之剑，嘴角勾起傲慢而狂暴的冷笑——「哈哈哈哈！愚蠢的杂碎们，在龙之魔女的业火中化作灰烬吧！御主，好好看着我为你烧尽一切阻碍的姿态！」",
     "outfitId": "avenger_black_armor",
     "sceneTags": [
@@ -23,21 +23,35 @@
       "firelight",
       "full_body"
     ],
-    "promptProse": "Jeanne Alter steadies the planted dragon banner with one hand and holds her sword low in a reverse grip with the other. Firelight catches her fierce smile and the edges of her figure above the broken masonry.",
+    "promptProse": "Amid the scorching rubble of a fallen medieval fortress at night, violent crimson flames roar upward behind shattered stone arches. She kneels boldly atop a jagged mound of charred granite slabs, bracing one firm hand around the towering pole of a ragged obsidian war banner planted beside her. A proud, defiant smirk curves her profile as her gaze slashes sideways across glowing horizons filled with drifting ash and thick smoke. Molten sparks stream wildly overhead against a choking sky streaked with bright orange glare and velvet midnight blackness. Intense backlit fire rim lighting carves razor-sharp silhouettes through the apocalyptic medieval battlefield.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "flag",
-      "sword",
-      "ruins",
-      "fire",
-      "full body",
-      "from below",
-      "holding flagpole",
-      "reverse grip",
-      "confident smile",
-      "fireplace",
-      "firelight"
+      "burning medieval ruins",
+      "roaring flames",
+      "dark dragon banner",
+      "jagged rubble",
+      "kneeling pose",
+      "gripping flagpole",
+      "defiant smirk",
+      "off-camera gaze",
+      "swirling embers",
+      "thick dark smoke",
+      "shattered stone arches",
+      "crimson backlight",
+      "velvet night sky",
+      "orange glare",
+      "drifting ash",
+      "low wide angle",
+      "apocalyptic scale",
+      "dramatic rim light",
+      "razor-sharp contrast",
+      "dynamic wind",
+      "detailed masonry",
+      "fierce mood",
+      "fantasy battlefield",
+      "epic composition",
+      "cinematic heat",
+      "intense glow",
+      "rich textures"
     ],
     "negativeTokens": [
       "cropped sword"
@@ -45,17 +59,52 @@
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "战斗高光",
-    "location": "法兰西百年战争燃烧废墟",
-    "action": "一手稳住已插入碎石地面的邪龙旗，另一手反握诅咒之剑低垂在身侧",
+    "location": "燃起熊熊火光的百年战争石砌废墟",
+    "action": "单膝跪伏于滚烫碎石高台上，一手紧握已深深插入石缝的漆黑旗杆，另一手垂于身侧，冷傲侧首望向火海夜空",
     "timeOfDay": "夜晚",
     "lighting": "冲天烈火与飞扬火星构筑的剧烈火光，将黑铠与苍白面庞映照得极具戏剧张力",
-    "camera": "full-body low-angle shot, planted banner and lowered sword visible",
+    "camera": "wide dramatic low-angle composition towering against burning arches and swirling ember sky",
     "mood": "狂傲霸道与史诗",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "One hand steadies the planted banner; the other holds her sword low in reverse grip."
+    "animaCaption": "Roaring orange flames engulf crumbling medieval stone ruins beneath a smoke-choked night sky. She kneels defiantly atop fractured stone rubble, gripping the tall pole of a tattered dark dragon banner firmly planted in the debris. Turning her sharp profile sideways toward the raging firestorm, she wears a fierce arrogant smirk lit by ember glow. Swirling ash, shattered gothic arches, and blazing wall remnants soar dramatically into the dark sky behind her. Intense crimson backlighting and billowing dark smoke craft overwhelming cinematic battle energy.",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall tattered obsidian dragon banner whipping in hot wind",
+        "bbox": [
+          0.02,
+          0.08,
+          0.72,
+          0.42
+        ]
+      },
+      {
+        "caption": "roaring crimson flames climbing shattered stone archway",
+        "bbox": [
+          0.06,
+          0.58,
+          0.58,
+          0.98
+        ]
+      },
+      {
+        "caption": "charred jagged granite rubble pile under ember glare",
+        "bbox": [
+          0.62,
+          0.04,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

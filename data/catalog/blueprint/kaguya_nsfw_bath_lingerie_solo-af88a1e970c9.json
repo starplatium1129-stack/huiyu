@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_bath_lingerie_solo",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1408,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "被窝中绯红内衣凌乱，手指颤动自抚，咬唇失神泛红",
+    "action": "斜倚在柔软床榻边沿，手指轻轻摩挲温热瓷杯的杯壁，垂眸望向被月色照亮的桌面一角",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, cozy bedding, sensual solo framing, warm dim light",
+    "camera": "四分之三低斜角远景构图，保留大面积夜色留白",
     "category": "单人成人",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -17,34 +17,48 @@
       "solo",
       "special_nsfw"
     ],
-    "description": "泡完澡的辉夜裹着绯红蕾丝内衣坐在化妆镜前吹头发，指尖无意间抚过自己的锁骨，冰封的理智忽然有了裂缝。她慢慢滑进卧室的被窝，绯红布料在昏暗里凌乱散开，一只手颤动着探进大腿根部——「哈啊……这种事、这种事我才不擅长……可是、可是脑子里全是你……」",
+    "description": "深夜沉静的日式宅邸卧室内，她倚坐在床沿与厚实抱枕之间，目光垂落于指尖轻触的温热茶杯。",
     "id": "kaguya_nsfw_bath_lingerie_solo",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "床头小灯暖光在凌乱被褥间勾出绯色",
-    "location": "四宫家卧室被窝",
-    "mood": "冰封裂缝、初恋自持",
+    "lighting": "床头暖红夜灯与窗外清冷月光交织，在木质家具与织物褶皱上形成冷暖反差",
+    "location": "沉静幽暗的私密卧房床沿",
+    "mood": "静谧克制、暗香浮动",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "sensual_lace_lingerie",
-    "promptProse": "Adult Kaguya lies beneath the covers with one lingerie strap slipped from her shoulder and one hand between her thighs. Warm bedside light falls over the rumpled sheets.",
+    "promptProse": "She reclines lightly against stacked pillows along the edge of a wide wooden bed, her gaze lowered off-camera toward the rim of a warm porcelain teacup cradled between her hands. A low lacquer nightstand, a shaded crimson bedside lamp, and a folded linen throw anchor the immediate foreground. Scattered nearby rest a bookmark tucked inside a closed hardcover volume, a faint condensation ring on a wood coaster, and an unlit scented candle jar. To the left stand tall shoji screens washed in pale moonlight, to the right stretches a dark lacquered headboard, and in the background a quiet corridor fades into shadow. Deep crimson lamp glow contrasts against cool blue window light while faint steam curls upward from the cup, framed from a candid low three-quarter angle.",
     "promptTokens": [
-      "adult",
-      "bedroom",
-      "crimson lingerie",
-      "lace",
-      "strap slip",
-      "topless",
-      "lying",
-      "under covers",
-      "masturbation",
-      "biting lip",
-      "night",
-      "lamplight",
-      "blush",
-      "warm lighting",
-      "medium shot"
+      "reclining against pillows",
+      "seated on bed edge",
+      "off-camera gaze",
+      "downcast eyes",
+      "holding porcelain teacup",
+      "quiet bedroom",
+      "late night",
+      "lacquer nightstand",
+      "crimson bedside lamp",
+      "linen throw",
+      "hardcover book",
+      "scented candle",
+      "wooden coaster",
+      "shoji screen",
+      "moonlight through window",
+      "dark wooden headboard",
+      "deep shadows",
+      "warm and cool contrast",
+      "rising steam",
+      "soft bokeh",
+      "low angle",
+      "three-quarter candid framing",
+      "intimate atmosphere",
+      "serene mood",
+      "restrained elegance",
+      "minimalist interior",
+      "wooden floor",
+      "ambient night lighting",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -57,8 +71,43 @@
       "warm_lighting"
     ],
     "timeOfDay": "深夜",
-    "title": "四宫辉夜 · 浴缸夜色的绯红独奏",
+    "title": "四宫辉夜 · 深夜静谧卧室的微红余韵",
     "nsfwTokens": [],
-    "animaCaption": "One lingerie strap slips from her shoulder beneath the rumpled covers."
+    "animaCaption": "She reclines against stacked pillows on a wide wooden bed edge, lowering her gaze off-camera toward a warm porcelain teacup in her hands. A lacquer nightstand, crimson bedside lamp, and folded linen throw anchor the foreground. A book with a bookmark, a damp wood coaster, and a scented candle jar clutter the surface. Moonlit shoji screens rise on the left, a dark headboard sits right, and a shadowed room deepens behind. Warm crimson light contrasts with cool moonlight as delicate steam rises, shot from a low three-quarter angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.91,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "crimson bedside lamp on lacquer nightstand",
+        "bbox": [
+          0.36,
+          0.68,
+          0.84,
+          0.95
+        ]
+      },
+      {
+        "caption": "moonlit shoji screen sliding doors",
+        "bbox": [
+          0.1,
+          0.03,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "steaming porcelain teacup on folded linen",
+        "bbox": [
+          0.58,
+          0.36,
+          0.76,
+          0.56
+        ]
+      }
+    ]
   }
 }

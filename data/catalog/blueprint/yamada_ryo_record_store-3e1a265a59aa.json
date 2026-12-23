@@ -1,38 +1,53 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_record_store",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1830,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yamada_ryo_record_store",
     "characterId": "yamada_ryo",
-    "title": "山田凉 · 下北泽黑胶寻宝",
+    "title": "山田凉 · 下北泽复古黑胶店的午后寻宝",
     "category": "现代日常",
     "outfitId": "shimokitazawa_vintage",
-    "description": "充斥着旧纸与树脂香气的下北泽二手唱片行里，凉穿着松垮的古着衬衫，一手翻阅着木箱里的罕见黑胶封套，嘴里咬着冰咖啡吸管。眼神在瞥见经典摇滚名盘的瞬间闪烁起难得的兴奋微光。",
-    "action": "俯身在木制黑胶唱片箱前翻找唱片，嘴里叼着吸管",
-    "location": "下北泽复古二手黑胶唱片店",
+    "description": "午后静谧的二手黑胶唱片店里，她微微俯身靠在木质唱片箱前，神情专注地拨动一张张彩色封套，仿佛沉浸在独立音乐的世界里。",
+    "action": "倾身倚靠在齐腰高的木制唱片箱边缘，双手指尖轻翻黑胶封套，低头审视曲目背面。",
+    "location": "堆满复古封套与海报的下北泽二手黑胶唱片店",
     "timeOfDay": "午后",
-    "mood": "惬意从容",
-    "lighting": "唱片店内暖色钨丝灯与窗边斜射光",
-    "camera": "candid three-quarter side view past blurred foreground vinyl crates, medium shot",
+    "mood": "冷静、惬意、略带文艺酷感的寻宝时光",
+    "lighting": "店门玻璃筛入斜射午后日光，与室内略带偏暖的旧日光灯交织出胶片质感",
+    "camera": "过道低位侧拍，用一排模糊的黑胶封套做前景引导，烘托街头小店的复古松弛感",
     "promptTokens": [
+      "leaning over crate",
       "record store",
-      "browsing records",
-      "vinyl record",
-      "album cover",
-      "drinking through straw",
-      "vintage shop",
-      "medium shot",
-      "holding record",
-      "iced coffee",
-      "warm lighting",
-      "three-quarter view",
-      "from side",
-      "blurred foreground",
-      "depth of field"
+      "photo background",
+      "looking down",
+      "off-camera gaze",
+      "vinyl records",
+      "album covers",
+      "paper drink cup",
+      "bent straw",
+      "genre divider",
+      "price stickers",
+      "cassette tapes",
+      "framed posters",
+      "brick wall",
+      "turntable counter",
+      "wooden crates",
+      "narrow aisle",
+      "afternoon daylight",
+      "fluorescent glow",
+      "floating dust",
+      "vintage atmosphere",
+      "indie vibe",
+      "calm mood",
+      "low angle",
+      "side framing",
+      "candid composition",
+      "shallow depth of field",
+      "film grain aesthetic",
+      "relaxed"
     ],
     "sceneTags": [
       "record_store",
@@ -47,12 +62,47 @@
       "blurred_foreground",
       "depth_of_field"
     ],
-    "promptProse": "Framed from a candid three-quarter side angle with stacked vinyl record crates softly blurred in the foreground, she browses a vintage Shimokitazawa shop holding an album sleeve in one hand while sipping iced coffee through a straw.",
+    "promptProse": "Leaning forward over a waist-high wooden crate packed with vinyl records, she tilts her head down away from the camera while flipping methodically through colorful album covers with both hands. Right beside her rest a half-empty paper drink cup with a bent straw, a worn canvas notepad, and a hand-lettered divider card labeled with musical genres. Scuffed shelf edges, curled price stickers, and loose cassette tapes tucked underneath clutter the narrow aisle authentically. Framed vintage band posters cover the left brick wall, rows of listening racks recede down the right, and a cluttered storefront counter with a turntable sits dimly in the background. Warm afternoon light entering from the street blends with dusty overhead fluorescent glow as motes float inside a low aisle-side diagonal candid shot.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from a candid three-quarter side angle past foreground vinyl crates, one hand holds an album sleeve while she sips iced coffee through its straw."
+    "animaCaption": "Leaning over a waist-high wooden crate of vinyl records, she looks down intently while flipping through worn album covers with both hands. A paper cup with a straw, a scuffed notepad, and a wooden genre divider rest right beside her elbow. Curled price stickers, cassette cases, and scuffed wood add authentic shop clutter. Framed posters cover the left wall, record racks line the right, and a dim turntable counter sits behind. Warm street daylight meets dusty shop lamps inside a low aisle-side diagonal candid frame.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a waist-high wooden crate filled with vinyl album covers",
+        "bbox": [
+          0.54,
+          0.14,
+          0.94,
+          0.64
+        ]
+      },
+      {
+        "caption": "vintage framed music posters lining a brick wall",
+        "bbox": [
+          0.04,
+          0.02,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "a cluttered wooden counter with a turntable in back",
+        "bbox": [
+          0.28,
+          0.7,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1526,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_06",
-    "title": "和泉纱雾 · 夏日祭的和服",
+    "title": "和泉纱雾 · 夏祭捞金鱼摊前",
     "category": "日常生活",
     "characterId": "izumi_sagiri",
     "outfitId": "sfw_festival",
-    "description": "特殊分支。她穿着不习惯的和服站在捞金鱼摊前，袖子总是滑下来露出整截手臂；捞破纸网后急得直跺脚，所有情绪都写在脸上。",
-    "location": "夏祭捞金鱼摊",
-    "action": "一手收住浴衣袖口，盯着破掉的纸网懊恼地轻轻跺脚。",
+    "description": "夏夜祭典灯笼高悬，木质摊位水池泛着碎亮红光，游动的金鱼在水面划出细浪。",
+    "location": "夜间夏祭热闹的捞金鱼摊位前。",
+    "action": "微蹲在矮木水槽边，双手捧着破了一角的薄纸捞网，低头盯着游远的小金鱼轻轻鼓起脸颊。",
     "timeOfDay": "夜晚",
-    "lighting": "warm lantern light reflected from the goldfish basin",
-    "camera": "high angle, looking down, three-quarter medium shot",
-    "mood": "自然日常、细腻表情",
+    "lighting": "摊棚上方红白提灯洒下暖亮光线，与周围深蓝夏夜街景构成鲜明对比。",
+    "camera": "斜侧俯低角度，前景水面金鱼与反光占据视觉焦点，成排灯笼在背景虚化。",
+    "mood": "俏皮、夏日、喧暖",
     "sceneTags": [
       "goldfish_scooping",
       "paper_scoop",
@@ -31,23 +31,39 @@
       "looking_down",
       "medium_shot"
     ],
-    "promptProse": "Framed from a warm high three-quarter angle above a summer festival goldfish stall, Sagiri gathers her loose yukata sleeve with one hand while staring down at a torn paper scoop. Warm evening lantern light ripples across the water basin beside her pout.",
+    "promptProse": "She crouches lightly beside a wooden festival goldfish trough, cradling a small round paper scoop with a torn center while gazing off-camera down at darting bright fish. Clear plastic carrying bowls, shallow turquoise water, and bobbing miniature rubber lanterns crowd the foreground basin. Tiny water droplets, spare circular scoop frames, and damp wooden rim marks add bustling stall clutter. Striped stall curtains hang down the left frame, while strings of glowing red and white paper lanterns stretch diagonally across the dark summer sky behind her. Warm incandescent stall lights shimmer over cool midnight water ripples as fish dart playfully beneath, captured from a candid low angled camera.",
     "promptTokens": [
-      "goldfish scooping",
-      "festival",
-      "yukata",
-      "frustrated",
-      "holding sleeve",
-      "torn paper scoop",
-      "lantern light",
-      "water reflection",
-      "high angle",
-      "looking down",
-      "three-quarter view",
-      "medium shot"
+      "crouching by water trough",
+      "holding paper scoop",
+      "off-camera gaze",
+      "looking at goldfish",
+      "summer festival",
+      "goldfish scooping stall",
+      "nighttime market",
+      "wooden basin",
+      "swimming goldfish",
+      "plastic bowls",
+      "turquoise water",
+      "water ripples",
+      "spare scoop frames",
+      "damp wood ledge",
+      "stall banners",
+      "red and white lanterns",
+      "paper lanterns",
+      "string lights",
+      "dark summer sky",
+      "bokeh crowd",
+      "warm lantern glow",
+      "cool water reflections",
+      "playful mood",
+      "nostalgic summer",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Viewed from a gentle high angle over a lantern-lit festival basin, Sagiri holds back her yukata sleeve with one hand and looks down in frustration at the torn paper goldfish scoop in her other hand."
+    "animaCaption": "She crouches beside a shallow festival water trough, holding a torn paper scoop while peering off-camera at swimming goldfish. Floating plastic bowls, clear teal water, and spare scoop hoops fill the front basin. Wet splashes and damp wood marks create authentic night-stall clutter. Fabric booth banners frame the left side, while rows of glowing red and white paper lanterns sweep across the dark right background. Warm lantern glow reflects brightly on cool dark water as ripples fan outward, shot from a candid low angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.9,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden festival water trough filled with darting goldfish",
+        "bbox": [
+          0.62,
+          0.12,
+          0.94,
+          0.66
+        ]
+      },
+      {
+        "caption": "glowing string of red and white paper lanterns",
+        "bbox": [
+          0.06,
+          0.62,
+          0.34,
+          0.96
+        ]
+      },
+      {
+        "caption": "striped fabric booth curtain beside hanging wooden sign",
+        "bbox": [
+          0.1,
+          0.04,
+          0.58,
+          0.24
+        ]
+      }
+    ]
   }
 }

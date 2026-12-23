@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3190,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "krista_lenz_swimsuit_allure",
     "characterId": "krista_lenz",
-    "title": "希斯特里亚 · 碧海初见时的浪花轻抚受惊",
+    "title": "希斯特里亚 · 碧海初见的浪花轻抚",
     "category": "夏日海滩",
-    "action": "站在清浅的白沙浪花里，第一次触碰冰凉海水时微微缩起脚踝，双手轻按草帽，展颜露出令人神往的圣洁笑靥",
-    "location": "墙外广袤无垠的纯净白沙海滩与延伸至天际的湛蓝海平线",
+    "action": "屈膝坐在清浅退去的白沙浪花边缘，初次触碰冰凉海水微微缩起脚尖，双手撑在洁白细沙上展颜露出灿烂温柔笑靥",
+    "location": "广袤纯净的白沙海滩与无边湛蓝海平线",
     "timeOfDay": "盛夏上午",
     "lighting": "广袤无际、纯净通透的高空艳阳，将初次见到的大海照耀得如同琉璃仙境，金色发丝在风中宛如圣光",
-    "camera": "medium full shot, eye level, grand epic emotional framing, heart-stirring purity",
+    "camera": "wide sunlit horizon shot low above foaming turquoise ripples and endless sky",
     "mood": "纯真圣洁、重获自由的震撼感动与天使般的治愈微光",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "那是墙内世界从未见过的广阔蔚蓝。希斯特里亚赤足踏在温凉的海浪边，初次被海浪没过脚背时像受惊的小鹿般轻轻缩了缩，随即被那真实的冰凉与辽阔震撼得无法呼吸。她双手按住被海风掀动的草帽，转过身来，金发在强烈的日光下如天使羽翼般流转，泪光与灿烂的笑容同时在蓝眸中绽放——「这就是……海吗？真的像尤弥尔说的那样，是一眼望不到边际的巨大盐湖啊！……我们，真的来到海边了呢！」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -38,22 +38,73 @@
       "boundless_freedom"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "white ruffled bikini",
-      "straw hat",
-      "stepping in shallow sea waves",
-      "holding hat with both hands",
-      "angelic emotional smile",
-      "boundless blue ocean horizon",
-      "bright pristine daylight",
-      "depth of field",
-      "cinematic lighting"
+      "pristine white beach",
+      "endless azure horizon",
+      "seated on wet sand",
+      "foamy sea ripples",
+      "summer morning light",
+      "delighted smile",
+      "distant horizon gaze",
+      "billowing cumulus clouds",
+      "bright blue sky",
+      "translucent shallows",
+      "retreating white foam",
+      "tiny seashells",
+      "damp sand texture",
+      "cool turquoise water",
+      "open shoreline",
+      "sunlight sparkles",
+      "radiant daylight",
+      "sense of freedom",
+      "low coastal angle",
+      "airy negative space",
+      "calm ocean swells",
+      "unspoiled coast",
+      "soft pastel reflection",
+      "luminous clarity",
+      "peaceful wonder",
+      "wide scenic framing",
+      "gentle sea breeze"
     ],
     "negativeTokens": [],
-    "promptProse": "Historia Reiss steps tenderly into the rolling coastal surf in her pure white ruffled bikini and straw hat, holding her hat against the wind with an angelic, tearfully joyful smile.",
-    "animaCaption": "Endless azure waters stretch to the horizon as she experiences the overwhelming wonder of the sea for the very first time.",
+    "promptProse": "She sits gently on smooth wet white sand right at the edge of sparkling turquoise shallows stretching toward an unbroken summer horizon. As a delicate sheet of cool frothy surf glides playfully around her toes, she curls her knees slightly inward in delighted surprise, both palms bracing lightly in the soft grains behind her. Her radiant gentle smile opens warmly toward the glittering distant ocean swells and billowing sunlit cumulus clouds high overhead. Pale shell fragments, lacy retreating seafoam, and translucent glassy ripples create crisp bright textures across the broad unspoiled shoreline. Generous open sky fills the upper frame, capturing pure freedom, luminous daylight, and quiet wonder beside an endless sea.",
+    "animaCaption": "At a wide pristine beach bathed in clear summer morning light, she sits on smooth damp sand where gentle glassy waves curl playfully across her ankles. Bracing lightly with both hands on pale grains behind her, she reacts with sparkling delighted laughter to the cool rushing foam. Her warm serene gaze stretches happily across boundless azure sea meeting towering sunlit clouds along a clean horizon. Crisp sunlight sparkles vividly across delicate white seafoam and tiny scattered shells dotting the undisturbed shoreline. Expansive horizontal framing preserves awe, airy lightness, and radiant seaside tranquility.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.35,
+      0.34,
+      0.88,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "curling white seafoam washing across wet beach sand",
+        "bbox": [
+          0.72,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "boundless sparkling azure sea stretching to the horizon",
+        "bbox": [
+          0.4,
+          0.03,
+          0.72,
+          0.97
+        ]
+      },
+      {
+        "caption": "towering sunlit cumulus clouds in crisp blue sky",
+        "bbox": [
+          0.03,
+          0.04,
+          0.39,
+          0.96
+        ]
+      }
+    ]
   }
 }

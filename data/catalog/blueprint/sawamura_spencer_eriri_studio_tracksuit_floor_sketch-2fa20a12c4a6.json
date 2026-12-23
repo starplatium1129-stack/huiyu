@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_studio_tracksuit_floor_sketch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2643,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_studio_tracksuit_floor_sketch",
     "characterId": "sawamura_spencer_eriri",
@@ -12,37 +12,47 @@
     "title": "英梨梨 · 画室地板上的散发草图",
     "category": "私密温存",
     "description": "深夜的工作室内满地散落着画稿与数位笔，英梨梨解开发带，平日高傲的双马尾金发如瀑布般散落在绿色运动服与榻榻米上。她趴在地板上托着下巴端详眼前的线稿，虎牙微露，白皙脸颊泛着专注微醺的红晕，完全卸下了傲娇大小姐的防线。",
-    "recommendedSize": "832x1216",
-    "location": "artist studio with drawings scattered across tatami and digital tablet",
-    "action": "她趴在地板上托着下巴端详眼前的线稿，虎牙微露，白皙脸颊泛着专注微醺的红晕",
+    "recommendedSize": "1536x960",
+    "location": "榻榻米地板散落着草图线稿与数位板的深夜画室",
+    "action": "趴伏在榻榻米地板上单手托腮，目光专注端详铺开的线稿草图，唇角微露得意小虎牙",
     "timeOfDay": "night",
     "lighting": "soft directional warm desk lamp casting dramatic shadows on sketches",
-    "camera": "high angle, from above, medium shot",
+    "camera": "wide low-angle diagonal floor shot across scattered line-art pages, stylus tablet, and warm desk lamp",
     "mood": "傲娇与温存",
-    "promptProse": "Captured from a gentle high angle looking down across scattered illustration drafts on the studio floor at night, Eriri lies relaxed on her stomach with her golden hair unbound over an open green tracksuit. Tapping a digital stylus thoughtfully against her lips, she gazes up with an unguarded, rosy blush.",
+    "promptProse": "She lies sprawled comfortably on her stomach across woven tatami flooring inside a cluttered artist studio deep at night. Resting her chin lightly in one palm, she studies a fresh sheet of crisp ink line-art surrounded by scattered sketch drafts and a glowing digital drawing tablet. Warm tungsten light spills sideways from a low swing-arm desk lamp, bathing wooden styluses, art markers, and half-empty teacup rims in soft golden glow. A tiny tooth peeks playfully from her satisfied smile while faint blush tinges her focused cheeks. Tall shadowed shelves loaded with reference binders anchor the cozy late-night creative sanctuary.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "fang",
-      "tracksuit",
-      "open jacket",
-      "bare shoulders",
-      "collarbone",
-      "lying on stomach",
-      "tatami",
-      "sketches",
-      "stylus",
-      "lamp",
-      "night",
-      "blush",
-      "looking up",
-      "high angle",
-      "from above",
-      "medium shot"
+      "artist studio",
+      "night interior",
+      "tatami floor",
+      "reclining on stomach",
+      "chin in hand",
+      "scattered sketch pages",
+      "ink line art",
+      "glowing drawing tablet",
+      "stylus pen",
+      "art markers",
+      "swing-arm desk lamp",
+      "warm tungsten glow",
+      "ceramic teacup",
+      "satisfied smile",
+      "downward gaze",
+      "faint blush",
+      "reference binders",
+      "bookshelves background",
+      "low-angle diagonal shot",
+      "wide framing",
+      "creative clutter",
+      "cozy studio mood",
+      "amber shadows",
+      "textured paper",
+      "shallow depth of field",
+      "focused passion",
+      "quiet late night",
+      "warm highlights",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from an intimate high angle above her lamp-lit studio tatami floor, Eriri lies on her stomach among scattered sketches with loose golden hair spilling over her open green tracksuit, tapping a stylus to her lips with a soft upward blush.",
+    "animaCaption": "Lying on her stomach across a cozy tatami studio floor late at night, she props her chin thoughtfully in one hand. Scattered pencil sketches, marker trays, and a softly glowing drawing tablet surround the fresh line-art page before her. A low swing-arm lamp casts rich amber light across the textured paper and her quiet creative workspace. A slight blush and happy little smirk cross her face as she examines every careful line downward. The wide low-angle framing celebrates passionate late-night artistry, warm clutter, and tactile studio charm.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -59,6 +69,41 @@
       "high_angle",
       "from_above",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.22,
+      0.84,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "drawing tablet",
+        "bbox": [
+          0.62,
+          0.1,
+          0.88,
+          0.36
+        ]
+      },
+      {
+        "caption": "scattered sketches",
+        "bbox": [
+          0.66,
+          0.38,
+          0.94,
+          0.78
+        ]
+      },
+      {
+        "caption": "desk lamp",
+        "bbox": [
+          0.14,
+          0.78,
+          0.56,
+          0.96
+        ]
+      }
     ]
   }
 }

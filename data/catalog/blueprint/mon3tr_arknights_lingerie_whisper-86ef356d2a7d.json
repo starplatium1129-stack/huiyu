@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3160,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "mon3tr_arknights_lingerie_whisper",
     "characterId": "mon3tr_arknights",
-    "title": "Mon3tr · 冷曜结晶的傲岸低伏",
+    "title": "Mon3tr · 冷曜结晶的静谧低伏",
     "category": "私密内衣",
-    "action": "优雅伏在金属长椅上，墨绿结晶在白皙脊背两侧若隐若现，冷傲红眸睨视博士，尖锐而充满危险魔性。",
-    "location": "罗德岛医疗下层隔离观测室，绿光监视器有节奏地闪烁着平稳波形",
+    "action": "优雅伏卧于冷峻金属观测长椅上，墨绿结晶在微光中若隐若现，冷傲微侧眼眸扫向跳动波形",
+    "location": "绿光监视器平稳闪烁的医疗下层隔离观测室",
     "timeOfDay": "午夜深层休眠周期",
     "lighting": "荧光绿控制台仪表投射出冷冽幽光，在漆黑地面上映出修长的几何投影",
-    "camera": "low angle, medium shot",
+    "camera": "wide sci-fi observation room shot framing the metallic bench, glowing emerald monitors, and crystalline glow",
     "mood": "非人存在的冰冷孤傲与被驯服边界处的危险吸引力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛医疗下层隔离观测室，绿光监视器有节奏地闪烁着平稳波形。优雅伏在金属长椅上，墨绿结晶在白皙脊背两侧若隐若现，冷傲红眸睨视博士，尖锐而充满危险魔性。 她微微抬眸轻语——“……嘶。别把我和那些软弱的干员相提并论，博士。但若你敢靠得更近，我倒不介意试探你的底线。”",
     "outfitId": "obsidian_emerald_mesh_bralette",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,24 +39,38 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "crouching",
-      "metal bench",
-      "looking back",
-      "sharp gaze",
-      "cold expression",
-      "laboratory",
-      "medical room",
-      "monitors",
-      "waveform display",
-      "green light",
-      "dark room",
-      "night",
-      "low angle",
-      "medium shot"
+      "medical observation bay",
+      "underground facility",
+      "midnight sleep cycle",
+      "metallic bench",
+      "reclining low pose",
+      "dark emerald crystals",
+      "faceted mineral shards",
+      "glowing waveform monitors",
+      "green telemetry screens",
+      "brushed steel surface",
+      "glass partition wall",
+      "clinical ceiling strips",
+      "cool dark blue shadows",
+      "sharp sideways gaze",
+      "calm vigilance",
+      "sci-fi atmosphere",
+      "dangerous elegance",
+      "wide moody framing",
+      "shallow depth of field",
+      "metallic reflections",
+      "emerald rim light",
+      "sterile precision",
+      "sleek minimalist lines",
+      "quiet hum",
+      "crystalline shimmer",
+      "high-contrast shadows",
+      "nocturnal stillness",
+      "futuristic interior"
     ],
     "negativeTokens": [],
-    "promptProse": "Mon3tr crouches with predatory stillness atop a stainless metal bench inside a sub-level medical observation room at midnight, wearing a structured obsidian-leather and emerald micro-mesh cutout bralette with an open back and matching briefs. Looking back with cool green eyes, she is rimmed by pulsing green monitor waveforms across the darkened floor.",
-    "animaCaption": "Crouching with feline poise atop a cold metal bench in an open-backed obsidian leather and green mesh cutout lingerie set, she glances back with sharp, aloof eyes. Pulsing green monitor displays cast crisp geometric light across the dark isolation lab.",
+    "promptProse": "She reclines gracefully forward along a sleek brushed-steel observation bench deep inside a quiet subterranean medical bay during the midnight sleep cycle. Sharp jagged formations of translucent dark-emerald crystal sprout elegantly beside her posture, catching sharp pale reflections from overhead diagnostic bars. Across curved glass walls behind her, dim green monitor screens pulse rhythmically with steady glowing waveform lines in cool dark blue shadow. Resting her chin lightly near one bent forearm, she turns calm sharp eyes sideways toward the flickering emerald data panels. The sterile sci-fi composition balances sleek metallic chill, dangerous mineral beauty, and hushed midnight vigilance.",
+    "animaCaption": "Resting low and poised along a cool metallic bench inside an underground medical observation bay at night, she stays surrounded by rhythmic emerald light. Faceted obsidian-green crystal shards shimmer sharply beside her form beneath dim clinical ceiling strips. Glow-lit waveform monitors pulse calmly along shadowed glass consoles behind the sleek platform. Her sharp, composed gaze angles sideways toward the steady green telemetry rather than outward. The wide sci-fi framing merges cold brushed steel, crystalline reflections, and quiet midnight intrigue.",
     "nsfwTokens": [
       "black lingerie",
       "leather bralette",
@@ -66,6 +80,41 @@
       "black panties",
       "bare back"
     ],
-    "nsfwProse": "She wears a structured obsidian leather-and-emerald micro-mesh cutout bralette with an open back clearing her spine crystals, paired with matching black briefs."
+    "nsfwProse": "She wears a structured obsidian leather-and-emerald micro-mesh cutout bralette with an open back clearing her spine crystals, paired with matching black briefs.",
+    "mossCharacterBox": [
+      0.24,
+      0.22,
+      0.82,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "waveform monitors",
+        "bbox": [
+          0.1,
+          0.06,
+          0.46,
+          0.42
+        ]
+      },
+      {
+        "caption": "metallic bench",
+        "bbox": [
+          0.6,
+          0.1,
+          0.92,
+          0.9
+        ]
+      },
+      {
+        "caption": "emerald crystal shards",
+        "bbox": [
+          0.18,
+          0.62,
+          0.56,
+          0.88
+        ]
+      }
+    ]
   }
 }

@@ -1,40 +1,51 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_summer_fireworks_handhold",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1849,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_miku_summer_fireworks_handhold",
     "characterId": "nakano_miku",
-    "title": "中野三玖 · 夏夜花火的牵手回眸",
+    "title": "中野三玖 · 夏夜花火的石阶回眸",
     "category": "假期出行",
     "outfitId": "yukata_summer_fireworks",
     "description": "神社石阶之上，漫天绚烂璀璨的花火将夏夜天幕染成金紫两色。身着天青色雏菊浴衣的三玖在人群微末处停下脚步，纤细白皙的手指鼓起全部勇气悄悄勾住你的手掌。少女回头望来，眼眸中倒映着漫天流光，嘴角浮起一抹罕见温柔的浅笑——「看……好漂亮的烟花。能和你一起来，真的太好了。」",
-    "action": "在神社台阶上侧身回眸牵住对方的手，身后夜空花火绽放",
-    "location": "神社山顶观景石阶",
+    "action": "安静坐在观景石阶边缘，微微侧身回眸望向绽放的夜空花火，一手轻撑身旁石面嘴角含着温柔浅笑",
+    "location": "夜间远方夜空绚烂花火绽放的神社山顶观景石阶",
     "timeOfDay": "夜晚",
     "mood": "浪漫心动",
     "lighting": "夜空巨幅花火炸开的五彩光斑与石灯笼火光",
-    "camera": "romantic low-angle three-quarter full-body shrine-step shot looking up past joined hands toward bursting fireworks as she turns back",
+    "camera": "enchanting wide night perspective linking the hillside stone steps, glowing lantern posts, and radiant exploding summer fireworks",
     "promptTokens": [
-      "fireworks",
-      "night sky",
-      "shrine stairs",
-      "holding hands",
-      "turning back",
-      "yukata",
-      "gentle smile",
-      "colorful light",
-      "full body",
-      "lantern light",
-      "from below",
-      "low angle",
-      "looking back",
-      "three-quarter view",
-      "pov",
-      "depth of field"
+      "photo background",
+      "summer fireworks festival",
+      "hilltop shrine stone steps",
+      "seated on mossy stair",
+      "turning over shoulder",
+      "tender shy smile",
+      "off-camera sky gaze",
+      "exploding golden fireworks",
+      "chrysanthemum spark bursts",
+      "coral teal light flashes",
+      "red festival lanterns",
+      "dark cedar silhouettes",
+      "deep indigo night sky",
+      "distant shimmering town",
+      "wide night perspective",
+      "warm firework rimlight",
+      "drifting festival smoke",
+      "breezy summer night",
+      "romantic nostalgic mood",
+      "crisp falling embers",
+      "weathered stone stairway",
+      "vivid night bokeh",
+      "magical twilight glow",
+      "balanced horizon depth",
+      "peaceful joyful stillness",
+      "rich colorful reflections",
+      "serene overlook view"
     ],
     "sceneTags": [
       "fireworks",
@@ -52,12 +63,47 @@
       "three_quarter_view",
       "pov"
     ],
-    "promptProse": "Shot from a romantic low-angle three-quarter full-body perspective along the stone shrine steps at night, Miku gently clasps the viewer’s hand and glances back over her shoulder with a tender smile beneath vibrant bursting fireworks.",
+    "promptProse": "She rests gently seated along the mossy edge of weathered stone steps atop a breezy hilltop shrine overlook during a summer night festival. With one palm braced quietly beside her on the warm stone stair, she twists gracefully back over her shoulder to watch radiant chrysanthemum fireworks burst high above the distant town. Soft colorful flashes illuminate her delicate profile and tender, shy smile turned off-camera into the glowing twilight air. Rows of glowing red festival lanterns curve warmly down the hillside stairway behind her, framing shadowed cedar silhouettes. Crisp gold, rose, and teal sparks cascade slowly across deep indigo skies above shimmering city horizon lights.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Shot from a romantic low-angle three-quarter full-body view climbing the lantern-lit shrine steps, she pauses hand-in-hand looking back over her shoulder against colorful bursting fireworks."
+    "animaCaption": "Perched peacefully on broad stone stairs overlooking a distant coastal town on a summer festival night, she turns gracefully sideways toward the glittering horizon. One hand rests softly against the warm mossy stone ledge beside her as vibrant golden and coral fireworks blossom brilliantly across the midnight sky. Her soft, tender smile stays turned off-frame toward the falling sparks reflecting gently across her cheek. Dark tree canopies, glowing paper lanterns lining the stairway rail, and faint drifting smoke clouds deepen the festive nocturnal vista. Rich warm burst flashes mingle seamlessly with cool indigo night shadows.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "radiant golden and coral fireworks bursting across midnight sky",
+        "bbox": [
+          0.02,
+          0.46,
+          0.44,
+          0.96
+        ]
+      },
+      {
+        "caption": "glowing red festival lanterns curving along the hillside steps",
+        "bbox": [
+          0.16,
+          0.04,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "caption": "broad weathered stone shrine overlook stairs under night glow",
+        "bbox": [
+          0.64,
+          0.04,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

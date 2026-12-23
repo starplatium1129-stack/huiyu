@@ -1,45 +1,97 @@
 {
   "kind": "blueprint",
   "id": "kamome_sea_cavern_campfire_pirate_tales",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2581,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "kamome_sea_cavern_campfire_pirate_tales",
     "title": "久岛鸥 · 海蚀洞窟的篝火夜话",
     "category": "日常陪伴",
     "outfitId": "seaside_sailor_onepiece",
     "description": "避风海蚀洞窟内，潮声回荡。中央生起一堆噼啪作响的篝火，鸥裹着薄毯盘腿坐在干草铺上，手握小树枝拨动火星，兴致勃勃地讲述古老航海传说。",
-    "location": "sheltered sea cave cavern with opening framing a moonlit night ocean tide",
-    "action": "中央生起一堆噼啪作响的篝火，鸥裹着薄毯盘腿坐在干草铺上，手握小树枝拨动火星",
+    "location": "洞口映出月夜海潮的避风海蚀洞窟",
+    "action": "盘腿坐在干草铺上俯身用小树枝拨动噼啪作响的篝火火星",
     "timeOfDay": "夜晚",
     "lighting": "篝火跳跃火光与洞口清冷月华",
-    "camera": "wide medium shot",
+    "camera": "wide cinematic cavern framing balancing the crackling orange campfire in front against the vast moonlit blue ocean mouth behind",
     "mood": "温馨奇趣",
-    "promptProse": "Wrapped in a thin blanket, Kamome sits cross-legged on dry straw inside the sheltered sea cave and stirs the campfire with a small branch as she tells a pirate story. Firelight flickers across the rough cave walls, and cool moonlight reaches the tide visible through the cave mouth.",
+    "promptProse": "Deep inside a sheltered coastal sea cave at night, she sits cross-legged on a dry woven straw mat near a crackling stone-ringed campfire. Leaning forward with lively curiosity, she uses a slender driftwood stick to nudge glowing embers so golden sparks drift lazily upward. Her warm face catches the dancing firelight while her attentive gaze remains fixed on the flickering orange flames. Behind her, the jagged stone cavern mouth opens dramatically onto a wide moonlit bay where silver waves lap softly against wet rocks. Rich contrast between cozy amber embers and cool midnight tide fills the secret coastal hideout with nostalgic adventure.",
     "promptTokens": [
-      "sea cave",
+      "sea cavern",
+      "nighttime",
+      "cross-legged seated",
       "campfire",
-      "fire sparks",
-      "cave walls",
-      "sitting cross-legged",
-      "fire glow",
-      "warm lighting",
-      "wide shot",
-      "holding stick",
-      "poking fire",
-      "blanket",
-      "moonlight",
-      "ocean"
+      "glowing embers",
+      "drifting sparks",
+      "driftwood stick",
+      "straw mat",
+      "jagged rock walls",
+      "cave opening",
+      "moonlit ocean",
+      "silver waves",
+      "crescent moon",
+      "canvas pack",
+      "warm firelight",
+      "cool blue moonlight",
+      "color contrast",
+      "focused smile",
+      "downward gaze",
+      "leaning forward",
+      "sandy floor",
+      "stone ring",
+      "wide cinematic",
+      "atmospheric depth",
+      "coastal night",
+      "adventurous mood",
+      "flickering shadows",
+      "natural cave",
+      "photo background",
+      "anime illustration"
     ],
-    "animaCaption": "Wrapped in a blanket, she stirs the campfire with a small branch while the cave mouth frames the moonlit sea.",
+    "animaCaption": "She sits cross-legged on a rustic straw pad inside a hidden sea cavern, stirring a glowing campfire with a thin piece of driftwood. Orange sparks float up toward the vaulted rocky ceiling while flickering firelight dances warmly over her focused smile. A small canvas pack and smooth tide-worn boulders rest beside her along the dry sandy floor. Through the wide arched cave opening behind her, a bright crescent moon silvers the rolling midnight ocean tide. The dramatic mix of warm hearth glow and cool sea air evokes quiet wonder.",
     "characterId": "kushima_kamome",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.26,
+      0.22,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling campfire",
+        "bbox": [
+          0.58,
+          0.44,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "canvas backpack",
+        "bbox": [
+          0.56,
+          0.08,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "moonlit ocean opening",
+        "bbox": [
+          0.08,
+          0.58,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

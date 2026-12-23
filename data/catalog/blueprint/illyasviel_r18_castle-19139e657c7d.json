@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_r18_castle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 161,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "illyasviel_r18_castle",
-    "title": "伊莉雅丝菲尔 · 城堡冬夜",
+    "title": "伊莉雅 · 古堡书房的冬夜壁炉",
     "category": "成人",
     "characterId": "illyasviel_von_einzbern",
-    "description": "二十岁以上成年后的伊莉雅独坐在城堡书房的熊皮地毯上，红色毛皮大衣从成熟肩颈滑落并敞开胸前。她屈起一条修长腿靠近壁炉，一手抓住厚实衣领，另一手探入大衣下摆，银发与红瞳被火光染暖——「已经不是需要别人哄睡的年纪了……今晚的温度，由我自己决定。」",
-    "location": "冬夜古堡书房",
-    "action": "红冬大衣半褪坐在壁炉前",
+    "description": "大雪纷飞的冬夜古堡书房里，她蜷坐在厚实绒毯与暖烘烘的石壁炉前，橙红火光静静映照着窗外飘雪。",
+    "location": "大雪纷飞的冬夜古堡石壁炉书房",
+    "action": "安静地抱膝蜷坐在壁炉前松软的毛绒地毯上，微微偏头望向跳跃的柴火火星与积雪覆盖的尖拱石窗。",
     "timeOfDay": "夜晚",
-    "lighting": "warm roaring fireplace and snowy window moonbeams",
-    "camera": "intimate medium shot, high angle",
-    "mood": "纯白无暇与梦幻温存",
+    "lighting": "炉膛橙红火光温暖包覆前景，与尖拱窗外冷冽蓝白雪夜形成童话般反差。",
+    "camera": "略低斜侧构图，借由壁炉石框与书架阴影增强包裹感与故事性。",
+    "mood": "静谧、温暖、宛如寒冬童话里安宁的炉边守夜。",
     "sceneTags": [
       "study",
       "fur_rug",
@@ -26,22 +26,40 @@
       "intimate",
       "night"
     ],
-    "promptProse": "Illyasviel warms one foot by the hearth while holding her slipped coat collar, her other hand beneath its hem. Warm firelight meets cold moonbeams from the snowy window on the fur rug.",
+    "promptProse": "She sits on a plush woven hearth rug before a crackling stone fireplace inside a gothic castle study on a snowy winter night, resting her hands loosely around drawn knees while gazing off-camera toward glowing orange embers. Nearby on a low carved stool sit a steaming ceramic mug of spiced cocoa, a brass poker resting in its holder, and a thick picture book left open to an illustrated page. winter details fill the shadowed room, including stacked birch firewood logs, dust dancing across bright firelight, frost patterns creeping along leaded glass, and stray pine needles near the stone hearth. Left, towering wooden bookcases fade into dark vaults, right, arched gothic windows frame falling cobalt snowflakes, and behind, a draped armchair rests in amber haze. Fiery hearth warmth contrasts strikingly with icy sapphire winter glow, in a candid low angled perspective.",
     "promptTokens": [
-      "open coat",
-      "red fur-trimmed winter coat",
-      "nude",
-      "sitting",
-      "knee up",
-      "hand between legs",
-      "fur rug",
-      "fireplace",
-      "holding collar",
-      "warming foot",
-      "moonlight"
+      "gothic castle study",
+      "winter night",
+      "stone fireplace",
+      "curled seated pose",
+      "off-camera gaze",
+      "looking at embers",
+      "plush hearth rug",
+      "spiced cocoa mug",
+      "steam rising",
+      "open illustrated book",
+      "brass fireplace poker",
+      "birch firewood",
+      "arched gothic window",
+      "falling snow",
+      "frosted glass",
+      "dark bookcases",
+      "draped armchair",
+      "dancing dust",
+      "fiery orange light",
+      "icy sapphire shadows",
+      "winter warmth",
+      "storybook mood",
+      "quiet solitude",
+      "candid low angle",
+      "angled framing",
+      "rich stone texture",
+      "natural clutter",
+      "cozy contrast",
+      "hearth glow"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -53,6 +71,41 @@
     "adultArtistHint": "@anmi",
     "outfitId": "red_fur_winter_coat",
     "sampleRating": "R15",
-    "animaCaption": "One hand holds the coat collar while the other stays beneath its hem."
+    "animaCaption": "She sits curled on a plush rug before a stone fireplace in a castle study on a snowy night, hands resting gently while gazing off-camera at glowing embers. A mug of spiced cocoa, brass poker, and open illustrated book sit nearby. Stacked birch logs, frosted windowpanes, and dancing dust add cozy detail. Dark bookcases tower on the left, arched windows show falling snow on the right, and a draped armchair fades behind her. Warm firelight meets icy sapphire snow glow in a candid angled frame.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling stone fireplace filled with glowing orange embers",
+        "bbox": [
+          0.24,
+          0.04,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "steaming mug of cocoa and open illustrated book on low stool",
+        "bbox": [
+          0.6,
+          0.68,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "arched gothic window with frost and falling winter snow",
+        "bbox": [
+          0.09,
+          0.7,
+          0.48,
+          0.95
+        ]
+      }
+    ]
   }
 }

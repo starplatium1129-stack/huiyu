@@ -1,39 +1,51 @@
 {
   "kind": "blueprint",
   "id": "chizuru_cafe_dessert_tease",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1880,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "chizuru_cafe_dessert_tease",
     "characterId": "mizuhara_chizuru",
-    "title": "水原千鹤 · 咖啡甜品前的俏皮小叉",
+    "title": "水原千鹤 · 法式咖啡厅的草莓小叉",
     "category": "现代日常",
     "outfitId": "rental_date_red_knit_skirt",
-    "description": "格调典雅的甜品店靠窗座，千鹤用小银叉切下一小块精致草莓挞举到你面前。少女眼眸中闪烁着罕见的促狭与俏皮——「张嘴～啊——骗你的，第一口当然是我的啦♪」",
-    "action": "坐在咖啡桌前举着装有草莓蛋糕的银叉往前递，俏皮轻笑眨眼",
-    "location": "精品法式咖啡厅窗边双人座",
+    "description": "午后阳光柔和洒入法式咖啡厅窗边双人座，她优雅坐在大理石圆桌前，指尖轻举着叉起草莓蛋糕的小银叉，眼角眉梢流露出俏皮笑意。",
+    "action": "坐在窗边藤编餐椅上微微前倾，右手举起叉着一小块草莓奶油蛋糕的精致银叉，低头带着俏皮浅笑审视叉尖的红润草莓。",
+    "location": "午后采光精致的法式咖啡厅窗边双人座",
     "timeOfDay": "午后",
-    "mood": "甜美俏皮",
-    "lighting": "窗外洒下的柔美暖色白昼日光",
-    "camera": "medium shot, angled across-table three-quarter perspective, slightly low angle",
+    "mood": "明媚优雅、俏皮轻松的午后甜品约会感",
+    "lighting": "柔和明亮的午后日光透过格栅玻璃洒在白色大理石桌面，高光清透而温暖",
+    "camera": "斜俯近景抓拍，以拉花咖啡与大理石桌沿作为前景引导",
     "promptTokens": [
-      "cafe",
-      "table",
-      "holding fork",
-      "strawberry tart",
-      "feeding",
-      "playful smile",
-      "winking",
-      "afternoon light",
-      "medium shot",
-      "sitting",
-      "cake on fork",
-      "laughing",
-      "three-quarter view",
-      "slightly low angle",
-      "angled perspective"
+      "sitting in bistro chair",
+      "leaning forward playfully",
+      "lifting silver fork",
+      "strawberry shortcake",
+      "smiling down at cake",
+      "off-camera gaze",
+      "french cafe window",
+      "marble tabletop",
+      "gold-rimmed plate",
+      "cafe au lait",
+      "rising coffee steam",
+      "glass bud vase",
+      "pale rose",
+      "creased linen napkin",
+      "silver teaspoon",
+      "pastry crumbs",
+      "mullioned window panes",
+      "sunlit street foliage",
+      "cream wainscoting",
+      "brass wall sconces",
+      "bright afternoon daylight",
+      "soft cool shadows",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "elegant playful mood",
+      "photo background"
     ],
     "sceneTags": [
       "cafe",
@@ -48,12 +60,47 @@
       "low_angle",
       "angled_composition"
     ],
-    "promptProse": "Seen from a slightly low angled three-quarter perspective across the cafe table, Chizuru leans playfully forward holding out a silver fork topped with fresh strawberry tart, teasing the viewer with a lively wink and cheerful laugh in warm afternoon light.",
+    "promptProse": "She sits playfully leaned forward in a woven bistro chair beside a sunlit French cafe window, lifting a slender silver fork tipped with a slice of strawberry shortcake while smiling down at the crimson berry. Nearby rest a pristine marble tabletop holding the remaining slice on a gold-rimmed porcelain plate, a warm cup of foamy cafe au lait, and a tiny glass bud vase sporting a single pale rose. Small details include a creased linen napkin, a silver teaspoon angled over the saucer, and a faint dusting of golden pastry crumbs. To the left, tall mullioned panes reveal sunlit European street foliage; to the right, warm cream wainscoting and brass wall sconces fade into the bustling cafe background. Crisp afternoon sunlight highlights delicate glassware against cool pale interior shadows as faint coffee steam curls upward, in a candid angled high-side shot.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from a slightly low angled three-quarter perspective across the sunlit cafe table, Chizuru leans forward extending a silver fork with a piece of strawberry tart. She winks playfully with a bright, teasing laugh in warm afternoon light."
+    "animaCaption": "She leans forward in a woven chair beside a French cafe window, raising a silver fork holding a bite of strawberry cake while smiling teasingly down at it. A marble table holds a gold-rimmed cake plate, a foamy cup of coffee, and a tiny glass vase with a pale rose. A linen napkin, a teaspoon, and faint crumbs add subtle charm. Mullioned panes show sunlit trees left, while cream wainscoting and brass sconces fade rightward. Crisp daylight highlights glass against soft shadows in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "marble table with strawberry cake plate and foamy coffee cup",
+        "bbox": [
+          0.58,
+          0.44,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "glass bud vase with a single pale rose near the window",
+        "bbox": [
+          0.36,
+          0.08,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall mullioned cafe window overlooking sunlit street foliage",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.26
+        ]
+      }
+    ]
   }
 }

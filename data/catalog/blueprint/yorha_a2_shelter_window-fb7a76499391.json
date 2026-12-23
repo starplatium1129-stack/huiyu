@@ -1,47 +1,92 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_shelter_window",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2085,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "yorha_a2_shelter_window",
     "title": "A2 · 避难所的雨",
     "category": "私密时光",
     "outfitId": "rest_shirt",
     "description": "夜雨落在避难所窗外。A2 穿着宽松衬衫倚坐窗台，膝上搭着毯子，望着被雨洗净的街道。",
-    "location": "避难所窗边",
-    "action": "倚坐在废弃工厂避难所破损窗框边缘，冷峻注视着酸雨流淌成河",
+    "location": "废弃工厂避难所破损窗边",
+    "action": "倚坐在布满裂痕的混凝土窗台边缘，单手轻抵冰凉窗框支撑侧身，目光冷峻远望窗外连绵倾泻的酸雨夜幕。",
     "timeOfDay": "雨夜",
     "lighting": "窗外冷光与室内微弱灯光",
-    "camera": "medium shot",
+    "camera": "moody wide silhouette view inside the concrete ruin framed by streaming rain glass",
     "mood": "短暂安宁",
-    "promptProse": "Sitting on the deep concrete windowsill of a ruined high-rise building with a dark blanket draped across her lap, A2 watches rain fall over the overgrown city ruins outside. Soft light from the storm-swept sky highlights the wet window frame and distant abandoned skyline.",
+    "promptProse": "She sits angled along the weathered ledge of a fractured concrete window inside an abandoned industrial shelter during a midnight storm. One hand braces solidly against the rusted metal frame while her knee draws gently up toward her resting torso. Her sharp gaze fixes outward off-camera into the relentless rain pouring down across skeletal factory towers in the blue-gray gloom. Cool lightning-tinted overcast light streams across streaming droplets, rusted beams, and dark puddles spreading along the cracked floor slab. Desaturated steel blues, damp charcoal shadows, and crisp rainwater highlights compose a stark, stoic nocturnal vigil.",
     "promptTokens": [
-      "sitting",
-      "windowsill",
-      "blanket",
-      "looking out window",
-      "calm expression",
-      "window",
-      "rain",
-      "ruined city",
-      "indoors",
-      "night",
-      "lamp",
-      "soft lighting",
-      "window light",
-      "medium shot",
-      "from side"
+      "abandoned factory",
+      "broken window",
+      "concrete ledge",
+      "seated pose",
+      "leaning frame",
+      "off-camera gaze",
+      "stoic expression",
+      "heavy rain",
+      "night storm",
+      "streaming droplets",
+      "wet puddles",
+      "rusted girders",
+      "cracked concrete",
+      "steel blues",
+      "charcoal shadows",
+      "stormlight",
+      "wide framing",
+      "solitary vigil",
+      "post-apocalyptic",
+      "damp atmosphere",
+      "moody contrast",
+      "industrial ruin",
+      "rainy night",
+      "sharp reflections",
+      "quiet resilience"
     ],
-    "animaCaption": "Resting on the deep concrete windowsill with a dark blanket folded across her lap, she gazes out at the rain-washed city ruins in rare calm. Faint indoor lamplight balances the cool night rain streaking the broken frame.",
+    "animaCaption": "She sits on the rough concrete ledge of a broken shelter window, leaning slightly against the rusted frame. Her stoic gaze remains turned outward toward heavy rain sweeping across shadowed factory ruins at night. Cool stormlight catches falling streaks of water and slick dark puddles pooling on the concrete floor inside. Exposed steel girders and damp brick debris frame the wide cavernous room behind her. Muted slate blues and charcoal shadows evoke stark, solitary resilience.",
     "characterId": "yorha_a2",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.36,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "broken window",
+        "bbox": [
+          0.1,
+          0.06,
+          0.72,
+          0.42
+        ]
+      },
+      {
+        "caption": "wet puddles",
+        "bbox": [
+          0.74,
+          0.12,
+          0.96,
+          0.86
+        ]
+      },
+      {
+        "caption": "rusted girders",
+        "bbox": [
+          0.12,
+          0.72,
+          0.56,
+          0.94
+        ]
+      }
+    ]
   }
 }

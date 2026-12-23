@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_lantern_street",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3109,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.140Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "swire_arknights_lantern_street",
     "characterId": "swire_arknights",
     "outfitId": "lantern_brocade",
-    "title": "诗怀雅 · 街上的灯笼",
+    "title": "诗怀雅 · 龙门灯笼夜市漫歇",
     "category": "泰拉日常",
-    "description": "灯笼挂满街道，她一边走一边挑最漂亮的，最后停在一家老店门口。",
-    "location": "龙门街道",
-    "action": "抬头看节日灯笼",
+    "description": "夜晚繁华街巷悬挂着成串赤红灯笼，青石路面映着暖橙光晕，街头烟火气温暖流动。",
+    "location": "张灯结彩的夜间古街石栏旁。",
+    "action": "微倚在街边木质石栏边沿，指尖轻搭栏面，微微仰头望向夜风中轻摇的节日灯笼。",
     "timeOfDay": "夜晚",
-    "lighting": "灯笼与街灯",
-    "camera": "中景，灯笼和街景同框",
-    "mood": "兴致高",
+    "lighting": "成串红金纸灯笼发出暖亮光辉，与暗蓝夜空及远处青色招牌霓虹形成丰富层次。",
+    "camera": "微仰斜侧抓拍视角，前景栏杆与灯笼流苏虚化，长街灯火层层延伸。",
+    "mood": "明朗、喜庆、繁华",
     "sceneTags": [
       "standing",
       "looking up",
@@ -27,28 +27,79 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Strolling through a bustling Lungmen night street, Swire pauses to look upward at rows of glowing scarlet and gold silk lanterns strung across the alley. Vibrant neon shop signs and drifting steam from food stalls paint rich chromatic reflections across the pavement.",
-    "animaCaption": "Pausing beneath the glowing festival lanterns, she tilts her head with an appreciative smirk at the lively street atmosphere.",
+    "promptProse": "She leans comfortably against a carved wooden street railing beside a lively lantern-lit lane, resting one forearm on the rail while gazing off-camera up toward swaying crimson festival lanterns. A small tea stall tray, a porcelain tasting cup, and a folded paper fan sit cleanly along the flat stone post. Scattered confetti flecks, dangling red tassels, and glistening pavement reflections add festive street clutter. Traditional tiled eaves stacked with illuminated banners line the left side, while rows of glowing overhead lanterns lead deep down the shadowed right corridor. Warm vermilion lantern light clashes richly against cool midnight teal sky as hanging tassels drift gently in evening breeze, shot from a candid low angle.",
+    "animaCaption": "She leans lightly on a wooden street railing beneath glowing festival lanterns, looking off-camera up toward swaying red paper globes. A flat stone post nearby holds a porcelain teacup and a folded paper fan. Hanging red tassels and bright pavement reflections add lively night-market clutter. Tiled shop eaves line the left side, while dense strings of glowing lanterns stretch down the deep right alley. Warm crimson lantern glow contrasts brightly against cool blue night air as tassels sway gently, captured from a candid low angle.",
     "promptTokens": [
-      "standing on city street",
-      "looking up",
-      "hanging red lanterns",
-      "festive lanterns",
-      "neon signs",
-      "glowing shop signs",
-      "street food steam",
-      "night market",
-      "Lungmen street",
-      "warm vibrant lighting",
-      "medium shot"
+      "leaning on railing",
+      "forearm on rail",
+      "off-camera gaze",
+      "looking up at lanterns",
+      "lantern street",
+      "nighttime festival",
+      "carved wooden railing",
+      "red paper lanterns",
+      "golden tassels",
+      "porcelain teacup",
+      "folded paper fan",
+      "confetti flecks",
+      "glistening pavement",
+      "tiled shop eaves",
+      "illuminated banners",
+      "deep alley perspective",
+      "crowd bokeh",
+      "warm vermilion glow",
+      "midnight teal sky",
+      "festive contrast",
+      "vibrant mood",
+      "breezy evening",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "dense overhead strings of glowing red paper lanterns",
+        "bbox": [
+          0.04,
+          0.08,
+          0.32,
+          0.94
+        ]
+      },
+      {
+        "caption": "carved wooden railing beside traditional tiled shopfront",
+        "bbox": [
+          0.58,
+          0.04,
+          0.92,
+          0.34
+        ]
+      },
+      {
+        "caption": "illuminated festival banners lining deep night alley",
+        "bbox": [
+          0.22,
+          0.74,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yui_fireworks_festival_glance",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 349,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yui_fireworks_festival_glance",
     "characterId": "yuigahama_yui",
-    "title": "由比滨结衣 · 夏夜祭典·花火下的浴衣回眸",
-    "description": "夏日祭典的河岸边人潮熙攘，璀璨的花火在盛夏夜空中连环炸开。穿着可爱樱花图案浴衣的结衣突然在人群前停下脚步回眸看你，眼眸在花火映照下晶莹闪烁——「要是这个夏天……永远都不会结束该多好啊。小企，不要松开我的手哦。」",
+    "title": "由比滨结衣 · 夏夜祭典的花火石阶",
+    "description": "夏夜祭典的石阶旁灯笼温暖摇曳，她轻坐在低矮石栏边沿，回首仰望夜空中绚烂绽放的金色烟花。",
     "outfitId": "summer_yukata",
     "sceneTags": [
       "festival",
@@ -20,35 +20,86 @@
       "looking_back",
       "night_sky"
     ],
-    "promptProse": "Yui holds her fan against her chest with her left hand and keeps her right hand clasped with the viewer’s as she looks back on the riverside steps. Fireworks catch the shy smile beneath her hairpin.",
+    "promptProse": "She sits gently along the weathered stone edge of a festival stairway, resting one hand lightly beside a wooden railing while turning her face upward toward blooming golden fireworks high across the summer night sky. Glowing red paper lanterns, a painted folding hand fan, and a small translucent cup of shaved ice rest along the nearby stone ledge. Festive evening clutter includes stray wooden fortune slips tied to thin ropes, tiny sparks drifting high overhead, and glowing reflections pooled across slightly worn flagstones. To the left lush hillside cedar trees glow orange from festival stalls below, to the right rows of hanging paper lanterns march downward, and dazzling fireworks burst over distant dark hills in the background. Warm lantern crimson contrasts vividly with deep midnight indigo as gentle night wind sways the lantern tassels, captured from a candid low side angle.",
     "promptTokens": [
-      "looking back",
-      "shy smile",
-      "holding hands",
-      "riverbank",
-      "fireworks",
-      "night",
-      "folding fan",
-      "fan against chest",
-      "colorful light",
-      "medium shot"
+      "sitting on stone steps",
+      "looking up at fireworks",
+      "off-camera gaze",
+      "summer festival night",
+      "golden fireworks burst",
+      "weathered stone stairs",
+      "red paper lanterns",
+      "folding hand fan",
+      "shaved ice cup",
+      "wooden fortune slips",
+      "lantern tassels",
+      "worn flagstones",
+      "hillside cedar trees",
+      "midnight indigo sky",
+      "drifting sparks",
+      "warm crimson glow",
+      "festive reflection",
+      "night breeze",
+      "joyful wonder",
+      "nostalgic summer mood",
+      "candid low angle",
+      "diagonal stair depth",
+      "foreground lantern bokeh",
+      "vivid contrast",
+      "cinematic night scene",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "夏夜祭典石阶",
-    "action": "浴衣回眸，烟花在夜空绽放",
+    "location": "夏夜祭典灯笼映照的神社石阶",
+    "action": "安静坐在祭典神社的石阶边缘，一手轻扶身旁石柱，微侧头仰望远处夜空盛放的夏夜花火。",
     "timeOfDay": "night",
-    "lighting": "fireworks_glow",
-    "camera": "medium_shot",
-    "mood": "活泼欢快",
-    "recommendedSize": "1152x1536",
+    "lighting": "夜空绽放的暖金烟花与沿途红灯笼共同洒下缤纷光晕，与深邃夏夜蓝形成梦幻对比。",
+    "camera": "略低的斜侧构图，借用前景纸灯笼虚影同时收拢石阶人物与夜空花火。",
+    "mood": "欣喜、绚烂、浪漫、夏夜羁绊",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her left hand holds the fan at her chest while her right stays clasped with the viewer's on the steps."
+    "animaCaption": "She sits on weathered stone festival steps, hand resting by a wooden railing while turning upward toward golden fireworks in the night sky. Red paper lanterns, a folding fan, and a shaved ice cup sit near the ledge. Wooden fortune slips, floating sparks, and lantern reflections dot the flagstones. Dark hillside cedars rise on the left, hanging lantern rows descend on the right, and bright bursts fill the sky behind. Warm crimson glow meets midnight indigo in a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing red paper lanterns strung along the right side of the stairs",
+        "bbox": [
+          0.12,
+          0.68,
+          0.66,
+          0.96
+        ]
+      },
+      {
+        "caption": "folding hand fan and shaved ice cup on the stone ledge",
+        "bbox": [
+          0.62,
+          0.14,
+          0.9,
+          0.42
+        ]
+      },
+      {
+        "caption": "blooming golden fireworks across the upper night sky background",
+        "bbox": [
+          0.04,
+          0.24,
+          0.34,
+          0.78
+        ]
+      }
+    ]
   }
 }

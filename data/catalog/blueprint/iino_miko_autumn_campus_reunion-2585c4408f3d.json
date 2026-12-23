@@ -1,44 +1,54 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_autumn_campus_reunion",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2007,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "iino_miko_autumn_campus_reunion",
     "characterId": "iino_miko",
-    "title": "伊井野弥子 · 银杏大道上的林荫漫步",
+    "title": "伊井野弥子 · 银杏大道的秋叶停步",
     "outfitId": "autumn_trench_casual",
     "category": "昔日回忆",
     "description": "深秋金黄落叶铺满的林荫大道上，弥子穿着双排扣卡其风衣，怀抱公文夹走在飘落的银杏雨中，露出端庄典雅的温和浅笑。",
-    "recommendedSize": "832x1216",
-    "location": "ginkgo tree campus avenue",
-    "action": "深秋金黄落叶铺满的林荫大道上，弥子穿着双排扣卡其风衣，怀抱公文夹走在飘落的银杏雨中",
+    "recommendedSize": "1536x960",
+    "location": "金色落叶铺满的大学银杏大道石阶旁",
+    "action": "端坐在铺满落叶的石阶边缘，怀抱整齐的皮质公文夹，侧首静赏随风飘落的银杏叶雨",
     "timeOfDay": "day",
     "lighting": "gentle autumn sunshine filtering through radiant yellow ginkgo canopy",
-    "camera": "three-quarter side angle, medium shot",
+    "camera": "wide scenic autumn perspective down the golden ginkgo avenue with dappled daylight filtering overhead",
     "mood": "宁静与幽微",
-    "promptProse": "Framed from a cinematic three-quarter side angle along a university avenue showered in yellow ginkgo leaves, Iino Miko walks gracefully in her chic autumn trench coat. Clutching a file folder close to her chest, she glances over with a gentle nostalgic smile in dappled afternoon light.",
+    "promptProse": "Golden autumn sunlight cascades through a soaring canopy of brilliant yellow ginkgo trees lining a classic university campus avenue. Seated neatly along a broad stone step dusted with crisp fan-shaped leaves, she cradles a tidy folder of papers firmly against her lap while leaning slightly forward to observe the swirling breeze. Her composed gaze lifts diagonally away toward drifting golden leaves gliding across the brick facade, never glancing at the lens. Classic red-brick campus halls, wrought-iron lampposts, and a deep carpet of amber foliage stretch far into gentle sunlit distance. Crisp seasonal clarity and sweeping golden leaves preserve the nostalgic quiet of an autumn campus stroll.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "low twintails",
-      "trench coat",
-      "holding folder",
-      "ginkgo",
-      "falling leaves",
-      "autumn",
-      "walking",
-      "smile",
-      "dappled sunlight",
-      "soft lighting",
-      "three-quarter view",
-      "side angle",
-      "medium shot"
+      "photo background",
+      "golden ginkgo tree avenue",
+      "seated on stone steps",
+      "holding document folder",
+      "falling yellow leaves",
+      "classic red-brick campus",
+      "carpet of autumn foliage",
+      "wrought-iron lamppost",
+      "dappled afternoon sunlight",
+      "upward side profile gaze",
+      "crisp fan-shaped leaves",
+      "swirling autumn breeze",
+      "clear bright daylight",
+      "shallow depth of field",
+      "nostalgic seasonal mood",
+      "vivid gold and sienna",
+      "realistic university setting",
+      "wide avenue perspective",
+      "neat poised posture",
+      "soft sunlit canopy",
+      "weathered stone edge",
+      "peaceful autumn pause",
+      "gentle bokeh background",
+      "airy crisp atmosphere",
+      "warm golden shadows",
+      "serene campus scene"
     ],
-    "animaCaption": "Captured from a gentle three-quarter side angle along a golden ginkgo promenade, Miko strolls in her autumn trench coat hugging a file folder with a warm, nostalgic smile as leaves drift down.",
+    "animaCaption": "She sits neatly on broad stone steps beside a campus avenue carpeted with bright yellow ginkgo leaves. Holding a crisp folder of documents across her lap, she tilts her head to watch golden leaves drift gently through the autumn air. Tall arched ginkgo canopies overhead filter crisp afternoon sunlight into mottled pools along the brick walkway. Historic red-brick buildings and iron lamps recede peacefully behind her. Vivid amber foliage and clear autumn air craft a nostalgic seasonal memory.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -53,6 +63,41 @@
       "three_quarter_view",
       "side_angle",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "document folder",
+        "bbox": [
+          0.48,
+          0.34,
+          0.68,
+          0.56
+        ]
+      },
+      {
+        "caption": "ginkgo leaf steps",
+        "bbox": [
+          0.64,
+          0.1,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "ginkgo tree canopy",
+        "bbox": [
+          0.04,
+          0.08,
+          0.38,
+          0.96
+        ]
+      }
     ]
   }
 }

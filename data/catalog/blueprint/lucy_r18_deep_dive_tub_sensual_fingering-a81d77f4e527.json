@@ -1,47 +1,65 @@
 {
   "kind": "blueprint",
   "id": "lucy_r18_deep_dive_tub_sensual_fingering",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1111,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "仰靠在浴缸边水下手指自抚私处，轻柔探索，双目含情泛红微喘，水波微澜",
+    "action": "安静地半躺仰靠在微温水池的边缘，双臂松弛地搭在冷却金属与瓷质边沿上，微微仰头望向天花板上摇曳的霓虹水纹。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, water surface angle, focus on flushed face and rippling water",
+    "camera": "微高斜侧俯拍构图，前景水波与薄雾营造抽离而安静的赛博氛围。",
     "category": "私密探索",
     "characterId": "lucy_cyberpunk",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "冷寂的安全屋内，深潜浴缸中的水温早已由冰冷转为微温。工装裤早已被脱在一旁，露西仰靠在浴缸边缘。她单手捂住发烫的娇艳面颊，另一只手指在温水下缓缓抚弄着自己湿热敏感的私密花径。在水流润滑下轻轻自我探索，激起一圈圈细密的水花波纹，嘴里吐出灼热而思念的低语——「哈啊……怎么会……突然想起他的气味……连数据流都无法压制心跳……」",
+    "description": "赛博安全屋静谧的深潜浴缸里，她轻仰靠在瓷质缸沿闭眼休息，水面折射着窗外幽蓝与洋红的都市霓虹。",
     "id": "lucy_r18_deep_dive_tub_sensual_fingering",
     "kreaStyleHint": "",
-    "lighting": "浴缸微光与室内泛青数据终端屏风冷暖交织的静谧光晕",
-    "location": "黑客安全室微温水深潜浴缸",
-    "mood": "极乐沉沦",
+    "lighting": "窗外冷青与霓虹品红光穿过水汽，在瓷砖墙面和池水上投射出流动性光斑。",
+    "location": "高层赛博安全屋的微温深潜浴缸",
+    "mood": "冷冽、迷离、带有深夜独自冷却思绪的静谧感。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Seen at water level, Lucy reclines against the dive-tub rim, one hand on her cheek and the other touching herself underwater. Tub light and the cyan terminal reflect in the ripples.",
+    "promptProse": "She reclines deeply against the rounded porcelain edge of a compact dark-tiled soaking tub inside a dim high-rise safehouse, resting both arms along the rim while tilting her gaze upward toward shimmering water reflections on the ceiling. Clustered along the adjacent chrome ledge sit a glowing holographic diagnostic pad, a half-empty chilled tumbler, and a sleek coiled interface cable. tech clutter occupies the dim space, including condensation droplets running down frosted glass, a small cooling fan humming quietly, stray translucent data chips, and faint water rings near the drain. Left, rain-streaked glass overlooks blurred neon towers in cyan and magenta, right, brushed-steel conduits snake across concrete panels, and in the background dim amber status LEDs blink steadily. Cool iridescent ripples clash with moody indigo shadows as faint steam rises slowly, in a candid angled selevated perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "reclining",
-      "hand on cheek",
-      "fingering",
-      "dive tub",
-      "cyan light",
+      "cyberpunk safehouse",
+      "night",
+      "soaking tub",
+      "reclining pose",
+      "off-camera gaze",
+      "looking up",
+      "arms on rim",
       "water ripples",
-      "heavy blush",
-      "medium shot"
+      "rising steam",
+      "dark tiles",
+      "neon reflections",
+      "cyan and magenta",
+      "rain-streaked window",
+      "city towers blur",
+      "holographic pad",
+      "coiled cable",
+      "chilled tumbler",
+      "data chips",
+      "steel conduits",
+      "concrete wall",
+      "amber LEDs",
+      "condensation droplets",
+      "quiet solitude",
+      "moody lighting",
+      "candid angled framing",
+      "slightly elevated angle",
+      "scifi interior",
+      "atmospheric haze",
+      "serene tension"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -54,7 +72,42 @@
       "heavy_blush"
     ],
     "timeOfDay": "夜间",
-    "title": "露西 · 冰水深潜舱中的私密抚穴自抚",
-    "animaCaption": "One hand rests on her cheek while the other remains underwater beside the dive-tub rim."
+    "title": "露西 · 霓虹夜色中的微温水雾",
+    "animaCaption": "She reclines against the rim of a dark-tiled soaking tub in a high-rise safehouse, resting her arms lazily while gazing upward at shimmering ceiling reflections. Nearby sit a glowing diagnostic pad, a chilled glass tumbler, and a coiled interface cable. Condensation droplets, a quiet cooling fan, and stray data chips add realistic clutter. Rain-streaked glass reveals neon towers on the left, steel conduits line concrete on the right, and amber LEDs blink in the background. Cyan and magenta ripples contrast with indigo shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing holographic diagnostic pad and coiled cable on ledge",
+        "bbox": [
+          0.54,
+          0.7,
+          0.76,
+          0.94
+        ]
+      },
+      {
+        "caption": "rain-streaked tall window overlooking blurred neon skyline",
+        "bbox": [
+          0.09,
+          0.04,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "chilled glass tumbler resting beside damp condensation rings",
+        "bbox": [
+          0.76,
+          0.74,
+          0.92,
+          0.88
+        ]
+      }
+    ]
   }
 }

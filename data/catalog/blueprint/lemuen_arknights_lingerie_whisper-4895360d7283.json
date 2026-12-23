@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3184,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "lemuen_arknights_lingerie_whisper",
     "characterId": "lemuen_arknights",
     "title": "蕾缪安 · 温室花窗下的圣音浅笑",
     "category": "私密内衣",
-    "action": "优雅靠在白色藤编轮椅靠背上，双腿覆着薄毯一角微露脚踝，单手支颌，温和眼眸弯成月牙，光环闪烁柔光，带着年长信使独有的从容促狭。",
-    "location": "拉特兰大教堂后侧的玻璃温室，盛开的白百合与悬挂藤萝环绕",
+    "action": "优雅靠坐在白色藤编轮椅里，单手轻支颌侧安静沐浴斑驳日光，眉眼弯弯露出温柔从容的浅笑",
+    "location": "明媚午后的教堂玻璃温室，盛开的白百合与悬挂藤萝环绕",
     "timeOfDay": "明媚阳光穿透温室的午后",
     "lighting": "阳光穿透彩色花格温室穹顶，在纯白衣裙与娇美脸容上洒落斑斓的光斑",
-    "camera": "slightly high angle, three-quarter view, medium shot",
+    "camera": "serene wide conservatory framing looking diagonally through lush white lilies toward vaulted glass arches",
     "mood": "圣洁宁静中透着成熟大姐姐的温柔戏谑",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "拉特兰大教堂后侧的玻璃温室，盛开的白百合与悬挂藤萝环绕。优雅靠在白色藤编轮椅靠背上，双腿覆着薄毯一角微露脚踝，单手支颌，温和眼眸弯成月牙，光环闪烁柔光，带着年长信使独有的从容促狭。 她微微抬眸轻语——“哎呀，偷看信使小姐的午后独处可是会被神罚的哦……开玩笑的，过来陪我坐坐吧。”",
     "outfitId": "white_wing_chiffon_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,28 +39,41 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "wheelchair",
-      "propping chin",
-      "gentle smile",
-      "looking up",
-      "blanket",
-      "greenhouse",
-      "white lily",
-      "vines",
-      "sunlight",
-      "dappled sunlight",
-      "afternoon",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "glass conservatory",
+      "white blooming lilies",
+      "trailing ivy vines",
+      "white wicker wheelchair",
+      "iron glass arches",
+      "pale stone tiles",
+      "terracotta planters",
+      "hanging flower baskets",
+      "watering can",
+      "afternoon sunlight",
+      "dappled leaf shadows",
+      "floating pollen motes",
+      "seated gracefully",
+      "chin resting on hand",
+      "gentle serene smile",
+      "off-camera gaze",
+      "calm poised warmth",
+      "floral sanctuary",
+      "airy luminous mood",
+      "clean white green palette",
+      "soft golden glow",
+      "wide diagonal framing",
+      "shallow depth of field",
+      "tactile wicker",
+      "detailed botanicals",
+      "peaceful elegance",
+      "painterly lighting",
+      "1girl"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Captured from a graceful slightly high three-quarter angle inside the glass conservatory behind Laterano Cathedral surrounded by lilies and trailing ivy, Lemuen leans comfortably in her white wicker wheelchair in a sheer white silver-embroidered chiffon slip with a light blanket over her knees. Propping her chin lightly on one palm, she gazes upward with a warm, teasing smile in dappled afternoon light.",
-    "animaCaption": "Viewed from a luminous slightly high three-quarter angle inside a sunlit cathedral conservatory among blooming white lilies and hanging vines, Lemuen sits in her white wicker wheelchair wearing a sheer silver-embroidered white chiffon slip with a light blanket across her lap, propping her chin on one hand with a serene teasing smile.",
+    "promptProse": "Inside a luminous glass conservatory tucked behind towering stone arches, crisp afternoon sunlight streams warmly through curved iron mullions onto blooming white lilies. Seated gracefully within an ornate white wicker wheelchair draped lightly with a folded linen corner, she rests her chin softly against one cupped hand. Her gentle eyes curve into warm crescents with a serene knowing smile as dappled botanical shadows dance faintly across her composed expression. Cascading ivy vines, terracotta planters, and a tiny misting watering can line the pale cobblestone pathway receding peacefully into sunlit glasswork. The airy wide framing evokes sacred garden stillness, quiet elegance, and timeless golden solace.",
+    "animaCaption": "She rests gracefully in a white wicker wheelchair inside a bright glass conservatory overflowing with white lilies and trailing vines. Propping her cheek softly against one hand, she wears a gentle serene smile while gazing calmly across the sunlit flower beds. Crisp afternoon rays pour through high arched iron glass panes, scattering lacy leaf shadows along pale stone tiles and terracotta pots. Soft drifting pollen motes shimmer quietly beneath hanging botanical baskets framing the airy sanctuary. The wide conservatory shot blends peaceful sacred light, delicate floral purity, and poised tender warmth.",
     "nsfwTokens": [
       "white nightgown",
       "chiffon",
@@ -72,6 +85,41 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a gossamer pure-white sheer chiffon double-strap slip dress embroidered with silver wing motifs over her bare shoulders, with a light blanket draped loosely over her lap.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wicker wheelchair",
+        "bbox": [
+          0.42,
+          0.22,
+          0.92,
+          0.68
+        ]
+      },
+      {
+        "caption": "white lilies",
+        "bbox": [
+          0.5,
+          0.64,
+          0.9,
+          0.96
+        ]
+      },
+      {
+        "caption": "glasshouse arches",
+        "bbox": [
+          0.02,
+          0.04,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_komine_sachi_mihama_uniform_courtyard_notes",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19040,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "pc_komine_sachi_mihama_uniform_courtyard_notes",
     "characterId": "komine_sachi",
     "outfitId": "mihama_uniform",
-    "title": "小岭幸 · 学院长廊的认真备忘录",
-    "description": "放学前的微风穿过美浜学园的欧式拱廊，小岭幸抱着一本贴满彩色索引签的记事本快步走来，又在红砖柱前礼貌地停步立正。她微微前倾递上刚整理好的值日与采购清单，眼神一如既往地清澈执着，只待一句「没问题」。",
-    "location": "阳光斜映的美浜学园红砖拱廊",
-    "action": "立正站姿双手递出贴满标签的记事本，眼神清澈专注",
+    "title": "小岭幸 · 红砖拱廊的认真备忘录",
+    "description": "放学前的红砖拱廊安静通透，午后斜阳把圆拱投影在干净的石板地上。",
+    "location": "阳光斜映的学院红砖拱廊。",
+    "action": "端坐在拱廊石质长凳上，双手稳稳托住贴满彩色标签的记事本，低头认真核对页边条目。",
     "timeOfDay": "放学前午后",
-    "lighting": "穿过拱廊的金色斜阳与长廊暖色砖影",
-    "camera": "平视中景，突出美浜制服整洁仪态与欧式校园氛围",
-    "mood": "认真、礼貌、一板一眼的可爱",
+    "lighting": "暖金色午后斜阳穿过连续红砖拱门，在阴影走廊切出节奏感明暗光带。",
+    "camera": "沿拱廊纵深斜侧抓拍，石柱近景轻虚，远处绿树与校舍层层后退。",
+    "mood": "认真、温厚、明朗",
     "category": "校园日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "school_corridor",
       "brick_archway",
@@ -33,22 +33,76 @@
       "school"
     ],
     "promptTokens": [
-      "academy brick colonnade",
+      "sitting on stone bench",
       "holding tabbed notebook",
-      "standing straight",
-      "earnest attentive expression",
-      "golden afternoon sunlight",
-      "school courtyard background",
-      "medium shot",
-      "outdoors"
+      "off-camera gaze",
+      "reading notes",
+      "red-brick arcade",
+      "afternoon colonnade",
+      "stone walkway",
+      "wooden clipboard",
+      "fountain pen",
+      "canvas tote",
+      "colorful page tabs",
+      "folded memos",
+      "paper clip",
+      "fallen leaves",
+      "repeating brick arches",
+      "courtyard hedges",
+      "slender trees",
+      "sunlit shadows",
+      "warm golden rays",
+      "cool blue shade",
+      "diligent mood",
+      "peaceful campus",
+      "diagonal depth",
+      "candid angle",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
-    "promptProse": "Stopping neatly beside a sunlit red-brick archway along the Mihama Academy colonnade, Sachi Komine holds out a tidy notebook bristling with color-coded tabs. Afternoon light touches her lavender school blouse and blue plaid tie as she awaits approval with wide, earnest eyes.",
-    "animaCaption": "Standing straight beneath the sunlit brick archway, she presents her color-tabbed notebook attentively.",
+    "promptProse": "She sits upright along a cool stone bench beneath a red-brick arcade, holding an open notebook bristling with colorful page tabs while focusing intently off-camera on handwritten entries. A wooden clipboard, a neatly capped fountain pen, and a canvas tote rest beside her on the bench. Loose folded memos, a tiny clip, and fallen ginkgo leaves scatter natural afternoon clutter across the flags. Repeating arched brickwork frames the long walkway on the left, while sunlit courtyard hedges and slender trees unfold brightly along the open right side. Warm slanted golden light collides sharply with crisp blue arch shadows as a light breeze lifts notebook tabs, captured from a candid angled camera.",
+    "animaCaption": "She sits neatly on a stone bench under a red-brick colonnade, cradling a tab-filled notebook while checking handwritten notes off-camera. A wooden clipboard, a fountain pen, and a canvas bag rest next to her. Folded memos, a metal clip, and stray autumn leaves dot the ground. Rhythmic brick arches recede down the left side, while sunny hedges and tall trees brighten the right courtyard. Golden slanted sunlight cuts through cool arch shadows as breeze rustles delicate page tabs, shot from a candid perspective.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "open notebook with colorful tabs and fountain pen",
+        "bbox": [
+          0.58,
+          0.42,
+          0.86,
+          0.72
+        ]
+      },
+      {
+        "caption": "repeating red-brick arches receding along stone walkway",
+        "bbox": [
+          0.06,
+          0.04,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit courtyard hedges and slender green trees",
+        "bbox": [
+          0.12,
+          0.74,
+          0.74,
+          0.96
+        ]
+      }
     ]
   }
 }

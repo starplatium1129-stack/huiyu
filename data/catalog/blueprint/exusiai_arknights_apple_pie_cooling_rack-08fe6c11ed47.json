@@ -1,43 +1,53 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_apple_pie_cooling_rack",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 694,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "characterId": "exusiai_arknights",
     "outfitId": "apple_pie_bakery_patissiere",
     "id": "exusiai_arknights_apple_pie_cooling_rack",
-    "title": "能天使 · 苹果派出炉之后",
+    "title": "能天使 · 烘焙间的新鲜苹果派",
     "category": "现代日常",
-    "location": "烘焙间",
+    "location": "上午香气四溢的现代明亮烘焙间",
     "timeOfDay": "上午",
-    "mood": "期待满足",
-    "description": "烘焙间飘着苹果和肉桂的香气，穿着奶油色毛衣、百褶裙与苹果图案围裙的能天使站在操作台前。她戴好隔热手套，用双手把一盘刚出炉的苹果派稳稳放上冷却架，忍不住露出期待的笑容——「先等它凉一点！这次边缘烤得刚刚好！」",
-    "action": "戴着隔热手套，双手把烤盘放在台面的冷却架上",
-    "promptProse": "Viewed from a warm slightly high three-quarter perspective over the bakery worktop, Exusiai lowers a freshly baked apple pie onto the wire cooling rack with both oven-mitted hands as morning window light meets warm amber oven glow.",
+    "mood": "兴奋、温暖、治愈、上午烘焙",
+    "description": "上午温暖的阳光洒满整洁烘焙间，她轻倚在木质岛台边缘，低头满眼欣喜地欣赏刚放在冷却架上的金黄苹果派。",
+    "action": "身体前倾轻倚在厨房岛台旁，双手稳稳扶住垫着隔热厚布的烤盘边缘，目光发亮地注视酥脆金黄的苹果派。",
+    "promptProse": "She leans forward eagerly against the edge of a pale wooden bakery island, holding the corners of a thick folded linen pot pad beside a metal baking sheet while gazing happily down at a freshly baked golden apple pie. A wire cooling rack, two glossy red apples, and a small glass cinnamon shaker crowd the sunlit foreground counter. Lively baking clutter includes scattered lattice dough crumbs, a wooden pastry brush, and tiny wisps of sugar clinging to the marble board. To the left a wide morning window overlooks leafy rooftop gardens, to the right stainless wall ovens glow faintly amber, and tidy ceramic spice shelves line the background wall. Bright morning sunlight strikes rising wisps of sweet steam above crisp browned pastry, captured from a candid elevated side angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "oven mitts",
-      "pie",
-      "bakery",
-      "morning",
-      "medium shot",
-      "holding tray",
-      "both hands",
-      "cooling rack",
-      "window light",
-      "oven glow",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "leaning at island counter",
+      "admiring apple pie",
+      "off-camera gaze",
+      "looking down at pie",
+      "bright baking kitchen",
+      "golden apple pie",
+      "lattice pastry crust",
+      "wire cooling rack",
+      "metal baking sheet",
+      "folded linen pad",
+      "fresh red apples",
+      "cinnamon shaker",
+      "pastry brush",
+      "dough crumbs",
+      "sugar dusting",
+      "wide morning window",
+      "rooftop greenery",
+      "stainless wall oven",
+      "ceramic spice shelves",
+      "morning sunlight",
+      "rising sweet steam",
+      "warm cozy glow",
+      "cheerful eager mood",
+      "candid elevated angle",
+      "shallow depth of field",
+      "photo background"
     ],
-    "camera": "warm slightly high three-quarter kitchen-counter angle framing steaming golden apple pie tray lowering onto cooling rack, medium shot",
-    "lighting": "清晨窗光与烤箱余光",
-    "recommendedSize": "1152x1536",
+    "camera": "略带俯角的斜侧岛台抓拍，前景虚化新鲜红苹果与香料罐，满溢烘焙乐趣。",
+    "lighting": "清朗的上午日光穿透宽窗洒在酥皮与肉桂糖粉上，微弱热气在逆光里显得生动诱人。",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -62,6 +72,41 @@
       "depth_of_field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a warm slightly high three-quarter angle over the sunlit bakery counter, she holds the tray level with both oven-mitted hands lowering a freshly baked apple pie onto the cooling rack."
+    "animaCaption": "She leans eagerly over a pale wooden island, hands resting beside a folded linen pot pad and baking sheet while admiring a golden apple pie. A cooling rack, red apples, and cinnamon shaker fill the foreground. Pastry crumbs, a wooden brush, and sugar dust scatter across the counter. A bright window opens left, wall ovens glow faintly right, and ceramic spice shelves line the rear. Crisp morning rays highlight rising steam above browned pastry in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "golden lattice apple pie cooling on wire rack with red apples",
+        "bbox": [
+          0.54,
+          0.16,
+          0.9,
+          0.62
+        ]
+      },
+      {
+        "caption": "wide sunlit morning window overlooking greenery on the left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "stainless wall oven and ceramic spice shelves on the right",
+        "bbox": [
+          0.14,
+          0.72,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

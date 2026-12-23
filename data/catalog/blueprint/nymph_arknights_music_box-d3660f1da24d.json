@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_music_box",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2892,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "nymph_arknights_music_box",
     "characterId": "nymph_arknights",
@@ -12,11 +12,11 @@
     "title": "妮芙 · 音乐盒的旋律",
     "category": "泰拉日常",
     "description": "音乐盒的发条转了几圈，她便安静地等着曲子开始。熟悉的旋律响起时，妮芙跟着轻轻哼了一小段。",
-    "location": "起居室",
-    "action": "坐在桌前打开音乐盒",
+    "location": "午后光线温润的安静起居室木桌前",
+    "action": "静坐于木桌前双手轻托下颌，微垂眼帘注视面前刚打开的雕花木质音乐盒",
     "timeOfDay": "下午",
     "lighting": "柔和室内光",
-    "camera": "中近景，音乐盒位于前景",
+    "camera": "wide warm afternoon room shot angled across the wooden table toward sheer sunlit curtains",
     "mood": "宁静",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,80 @@
       "soft light",
       "medium close-up"
     ],
-    "promptProse": "At a small parlor table covered in embroidered lace, Nymph gingerly winds the key of an ornate wooden music box, watching a spinning metal carousel with sparkling, fascinated eyes. Soft golden lamp light reflects off miniature brass gears, ribbons, and her curved horns, creating an enchanting fairy-tale moment of childhood wonder.",
-    "animaCaption": "Seated at the lace-draped parlor table, she turns the brass key of an ornate wooden music box in the foreground and listens with bright, fascinated eyes. Soft golden lamplight glints across the miniature gears.",
+    "promptProse": "She sits comfortably at a sunlit wooden table inside a cozy afternoon living room bathed in golden window light. With both palms propping her chin softly along the polished oak surface, she watches an open carved wooden music box resting squarely before her. Tiny brass teeth and a slowly turning metal cylinder shimmer softly beneath delicate velvet lining inside the hinged lid. Behind her, pale sheer curtains billow quietly beside potted indoor plants and warm framed sketches hanging on cream plaster walls. Her enchanted downward gaze holds pure childlike wonder, matching the delicate tinkling afternoon air.",
+    "animaCaption": "Seated gently at a sunlit wooden desk inside a peaceful afternoon room, she rests her chin comfortably in both hands. Right in front of her sits an open carved music box displaying shimmering brass gears and a turning cylinder. Warm golden light streams through sheer white curtains across polished tabletop grain and nearby potted greenery. With soft enchanted eyes resting quietly on the tiny mechanism, she smiles in calm wonder. The wide interior composition blends cozy domestic light, delicate mechanical sparkle, and serene afternoon stillness.",
     "promptTokens": [
-      "sitting",
-      "music box",
-      "lace tablecloth",
-      "table",
-      "curious",
+      "cozy living room",
+      "afternoon sunlight",
+      "wooden table",
+      "seated pose",
+      "chin in hands",
+      "carved wooden music box",
+      "brass cylinder gears",
+      "velvet lining",
+      "open hinged lid",
+      "sheer white curtains",
+      "potted indoor plant",
+      "cream plaster wall",
+      "framed sketches",
+      "enchanted downward gaze",
       "gentle smile",
-      "horns",
-      "indoors",
-      "afternoon",
-      "lamplight",
-      "warm lighting",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "golden window light",
+      "warm oak texture",
+      "wide room framing",
+      "shallow depth of field",
+      "peaceful stillness",
+      "childlike wonder",
+      "tiny brass shimmer",
+      "soft shadow falloff",
+      "nostalgic charm",
+      "airy interior",
+      "warm amber tones",
+      "calm atmosphere",
+      "quiet afternoon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden music box",
+        "bbox": [
+          0.62,
+          0.42,
+          0.86,
+          0.66
+        ]
+      },
+      {
+        "caption": "sheer curtains",
+        "bbox": [
+          0.08,
+          0.72,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "potted plant",
+        "bbox": [
+          0.34,
+          0.06,
+          0.68,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "iroha_commuter_train_shoulder_lean",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 360,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "iroha_commuter_train_shoulder_lean",
     "title": "一色彩羽 · 电车里的半张车票",
     "category": "校园日常",
     "characterId": "isshiki_iroha",
     "outfitId": "sfw_weekend_trench",
-    "description": "周末活动返程，彩羽穿浅蓝风衣和藏蓝长裤坐在电车窗边，低头把折成两半的车票压平。列车轻晃时她扶住座椅边缘，随后抬起眼笑了笑，像刚想到一个还没说出口的玩笑。",
-    "location": "周末返程电车",
-    "action": "压平折过的车票，扶稳座椅后抬眼轻笑。",
+    "description": "傍晚返程电车靠窗座位上，她轻倚着隔板低头抚平折过的纸质车票，窗外飞逝的橘红晚霞映亮车厢。",
+    "location": "周末傍晚返程通勤电车靠窗座位",
+    "action": "坐在靠窗长椅上，肩膀轻靠玻璃隔板，用手指仔细压平对折过的车票，眼神顺着票面斜落向窗外暮色。",
     "timeOfDay": "evening",
-    "lighting": "gentle carriage lamps",
-    "camera": "medium shot, environmental portrait",
-    "mood": "心动距离、小恶魔的依赖",
+    "lighting": "低垂夕阳斜穿车窗，在金属扶手与座椅表面拉出金红与冷灰交替的光带。",
+    "camera": "沿过道微斜构图，利用吊环与玻璃反光营造柔和的通勤电影感。",
+    "mood": "略带倦意却轻快、充满周末尾声的温柔余韵。",
     "sceneTags": [
       "train_interior",
       "window_seat",
@@ -28,25 +28,40 @@
       "carriage_light",
       "medium_shot"
     ],
-    "promptProse": "Iroha smooths the folded ticket against her knee with one hand, bracing the other on the swaying train seat. Gentle carriage lamps reach her small smile as the city passes outside.",
+    "promptProse": "She sits in the corner window seat of a nearly empty commuter train, leaning her shoulder against the side partition while smoothing out a creased paper ticket between her fingers and gazing toward the passing dusk. Next to her rest a compact canvas tote on the cushioned bench, a clear plastic bottle of chilled tea, and a coiled pair of wired earphones. Small everyday details scatter around the car, including scuffed floor scuffs, a fluttering hanging strap, a crumpled transit brochure tucked in her grip, and condensation beading on the bottle. Left, wide windows frame glowing amber rooftops, right, brushed-steel handrails lead down the center aisle, and behind, soft interior ceiling strips fade into the next carriage. Golden sunset streaks cut across cool slate-blue shadows as the city blurs outside, in a candid angled aisle perspective.",
     "promptTokens": [
-      "medium shot",
-      "eye level",
-      "three-quarter view",
-      "sitting",
-      "train interior",
-      "by window",
-      "holding train ticket",
-      "hand on seat",
-      "looking up",
-      "playful smile",
-      "carriage light",
-      "warm lighting",
+      "commuter train",
       "evening",
-      "depth of field"
+      "photo background",
+      "window seat",
+      "leaning shoulder",
+      "off-camera gaze",
+      "paper ticket",
+      "canvas tote",
+      "plastic tea bottle",
+      "wired earphones",
+      "condensation droplets",
+      "hanging straps",
+      "steel handrails",
+      "train aisle",
+      "sunset glow",
+      "motion blur outside",
+      "passing city rooftops",
+      "golden hour light",
+      "slate blue shadows",
+      "candid angled framing",
+      "window reflections",
+      "quiet commute",
+      "relaxed posture",
+      "warm contrast",
+      "empty carriage",
+      "ceiling strip lights",
+      "weekend evening",
+      "cinematic mood",
+      "natural clutter"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seated by the swaying train window, she flattens a folded ticket on her knee while bracing one hand on the seat and glancing up with a playful smile. Soft carriage lamps warm the evening cabin."
+    "animaCaption": "She sits by the corner window of an evening commuter train, leaning against the partition while smoothing a creased paper ticket and looking out at the passing dusk. Beside her rest a canvas tote, a chilled tea bottle, and wired earphones. Minor scuffs on the floor, swaying overhead straps, and condensation on the bottle add authentic detail. Wide windows on the left reveal glowing rooftops, steel handrails line the right aisle, and distant carriages soften in the background. Sunset gold meets cool cabin shadows in a candid angled view.",
+    "mossCharacterBox": [
+      0.17,
+      0.3,
+      0.92,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "small creased paper transit ticket held between fingers",
+        "bbox": [
+          0.54,
+          0.43,
+          0.65,
+          0.54
+        ]
+      },
+      {
+        "caption": "chilled plastic tea bottle with water droplets on bench",
+        "bbox": [
+          0.68,
+          0.66,
+          0.87,
+          0.77
+        ]
+      },
+      {
+        "caption": "wide train window framing sunset city skyline blur",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

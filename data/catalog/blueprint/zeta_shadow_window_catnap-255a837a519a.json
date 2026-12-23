@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_window_catnap",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2814,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "zeta_shadow_window_catnap",
     "characterId": "zeta_shadow",
@@ -12,36 +12,74 @@
     "title": "泽塔 · 窗边的猫式午睡",
     "category": "猫系日常",
     "description": "据点的窗边，午后阳光正好。泽塔抱着靠垫蜷成一团睡着了，耳朵偶尔轻轻抖一下——就算睡着，金豹的警觉也没有完全放下。",
-    "recommendedSize": "832x1216",
-    "location": "hideout window seat with cushions, afternoon sunlight and a view of rooftops",
-    "action": "抱着靠垫蜷成一团睡着了，耳朵偶尔轻轻抖一下——就算睡着，金豹的警觉也没有完全放下",
+    "recommendedSize": "1536x960",
+    "location": "铺着软垫的隐蔽阁楼窗台，午后阳光洒满并可远眺屋顶",
+    "action": "抱着软靠垫蜷成一团在阳光下打盹，耳朵微微轻颤，在温热午后微风里安静沉睡。",
     "timeOfDay": "afternoon",
     "lighting": "窗边午后的金色阳光",
-    "camera": "from side, medium shot",
+    "camera": "warm horizontal framing along the sunlit recessed window alcove overlooking blurred afternoon rooftops",
     "mood": "静谧温存",
-    "promptProse": "Curled loosely along a cushioned wooden window seat inside a quiet afternoon hideout, Zeta naps in her oversized grey cat-ear hoodie and shorts with her arms wrapped lightly around a soft throw pillow. Her eyes stay peacefully closed, yet her posture retains a subtle feline poise above the distant tiled rooftops visible through the tall casement glass. Warm golden afternoon sunlight slants across the sheer curtains, cushions, and her resting form.",
+    "promptProse": "She curls tightly into a contented ball atop a deep cushioned window seat bathed in bright afternoon sunlight inside a quiet attic hideout. Both arms wrap snugly around a plump textured throw pillow tucked close under her chin as her eyes remain peacefully closed in deep sleep. Her alert golden feline ears twitch faintly above resting locks of hair, catching the soft hum of the breeze drifting outside. Small potted herbs, a neatly folded wool throw, and worn timber window shutters line the bright cozy alcove. Far past the beveled panes, rows of sun-warmed terracotta rooftops fade softly into peaceful hazy distance.",
     "promptTokens": [
-      "sleeping",
-      "curled up",
-      "eyes closed",
-      "hugging pillow",
-      "cushion",
-      "window seat",
-      "window",
-      "rooftop",
-      "curtains",
-      "sunlight",
-      "afternoon",
-      "indoors",
-      "from side",
-      "medium shot"
+      "cozy attic window seat",
+      "golden afternoon sunlight",
+      "curled asleep on cushions",
+      "hugging plush throw pillow",
+      "peacefully closed eyes",
+      "soft golden feline ears",
+      "relaxed sleeping posture",
+      "deep cushioned alcove",
+      "folded wool throw blanket",
+      "small ceramic herb pots",
+      "worn timber window shutters",
+      "sun-warmed terracotta rooftops",
+      "blurred distant skyline",
+      "hazy afternoon clouds",
+      "warm golden sunbeams",
+      "floating sunlit dust",
+      "snug quiet hideout",
+      "gentle breezy stillness",
+      "horizontal alcove framing",
+      "shallow depth of field",
+      "soft pillow fabric",
+      "tactile wood ledge",
+      "warm comforting palette",
+      "tranquil catnap mood",
+      "bright airy interior",
+      "natural window glow"
     ],
     "negativeTokens": [],
-    "animaCaption": "Curled on the cushioned window seat in her oversized grey hoodie, Zeta sleeps with her eyes closed and arms wrapped loosely around a soft pillow. Warm afternoon sunlight pours across the sill and sheer curtains above the distant town rooftops.",
+    "animaCaption": "She sleeps curled tightly on a thick cushioned window nook flooded with golden afternoon sunshine. Hugging a plush patterned pillow securely against her chest, she rests calmly with her eyes gently closed. Her feline ears tilt softly even in slumber, picking up quiet distant sounds from the breezy rooftop skyline. Worn painted window frames, small ceramic herb pots, and a draped blanket frame her warm hideout seat. Bright sunlit tiles and hazy afternoon clouds stretch peacefully outside the glass in effortless serenity.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunlit window with rooftops",
+        "bbox": [
+          0.04,
+          0.06,
+          0.52,
+          0.94
+        ]
+      },
+      {
+        "caption": "plush cushioned window seat",
+        "bbox": [
+          0.58,
+          0.04,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

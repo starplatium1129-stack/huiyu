@@ -1,44 +1,92 @@
 {
   "kind": "blueprint",
   "id": "misuzu_railroad_crossing_dinosaur_plush_summer_gust",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2352,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "misuzu_railroad_crossing_dinosaur_plush_summer_gust",
     "characterId": "kamio_misuzu",
     "outfitId": "air_summer_uniform",
-    "title": "神尾观铃 · 沿海公路的电车与汽水",
+    "title": "神尾观铃 · 海滨道口的夏日微风",
     "category": "校园日常",
     "description": "沿着海岸延伸的单轨电车轨道旁，蝉鸣如同潮水般汹涌。观铃单手抱紧心爱的恐龙布偶，另一只手紧紧抓着罐装蜜桃汽水。电车呼啸而过时，高马尾在阳光下跃动着耀眼的金光。",
-    "recommendedSize": "832x1216",
-    "location": "coastal train crossing barrier beside sparkling turquoise sea and telephone poles",
-    "action": "电车呼啸而过时，高马尾在阳光下跃动着耀眼的金光",
+    "recommendedSize": "1536x960",
+    "location": "碧蓝海畔的沿海电车道口与电线杆下",
+    "action": "坐在道口旁低矮护栏石墩上，一手轻扶身侧栏杆抵住海风，另一手握着冰凉玻璃汽水瓶，仰眸望向疾驰而过的白色电车与海平线。",
     "timeOfDay": "noon",
     "lighting": "dazzling white midsummer sunlight reflecting off steel rails and azure ocean",
-    "camera": "medium_shot",
+    "camera": "dynamic wide coastal view placing the turquoise sea and striped crossing barrier in depth",
     "mood": "端庄与幽微",
-    "promptProse": "Standing by coastal train tracks clutching a plush dinosaur, golden-haired Misuzu smiles warmly under the vast blue summer sky. Intense midsummer sunlight beats down on the rural railroad crossing, reflecting brilliant white light off warning gates and casting clear sharp shadows on the road.",
+    "promptProse": "She sits perched lightly on a low concrete guardrail pillar beside a sunlit coastal railroad crossing, knees angled toward the glistening sea. One hand braces gently against the warm stone edge against a lively ocean gust while the other cradles a condensation-beaded glass soda bottle. Her face tilts happily off-camera toward the passing silver commuter train blurring along the tracks beside the sparkling turquoise bay. Towering utility poles, crisp white cumulus clouds, yellow-black crossing gates, and wind-bent coastal grasses stretch beneath a vivid midday sky. Crisp salt-air sunlight and saturated azure tones evoke exhilarating summer freedom.",
     "promptTokens": [
-      "train crossing",
-      "railroad tracks",
-      "holding plushie",
-      "dinosaur",
-      "ocean",
-      "blue sky",
-      "wind",
-      "bright sun",
-      "medium shot",
-      "sunlight",
-      "direct sunlight",
-      "bright lighting"
+      "coastal crossing",
+      "railroad barrier",
+      "concrete pillar",
+      "perched pose",
+      "glass soda bottle",
+      "off-camera gaze",
+      "summer gust",
+      "turquoise sea",
+      "commuter train",
+      "utility poles",
+      "cumulus clouds",
+      "midday sun",
+      "coastal grass",
+      "sparkling water",
+      "vivid azure",
+      "crisp shadows",
+      "motion blur",
+      "wide vista",
+      "nostalgic summer",
+      "salt air",
+      "bright sky",
+      "striped gate",
+      "sunny horizon",
+      "carefree mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Misuzu Kamio holding her plush dinosaur by the seaside railroad crossing. Intense midsummer sunlight beats down on the rural railroad crossing, reflecting brilliant white light off warning gates and casting clear sharp shadows on the road.",
+    "animaCaption": "She perches on a low concrete bollard beside a coastal railroad crossing under a bright summer sky. One hand rests lightly against the stone edge while the other holds a cool glass soda bottle. Her gaze turns upward and away toward a sunlit train passing alongside the sparkling turquoise sea. Utility wires, striped crossing gates, and towering white cumulus clouds fill the expansive horizon. Brilliant midday light and vivid azure blues radiate nostalgic coastal breeze and freedom.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.22,
+      0.32,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "crossing barrier",
+        "bbox": [
+          0.36,
+          0.06,
+          0.54,
+          0.94
+        ]
+      },
+      {
+        "caption": "soda bottle",
+        "bbox": [
+          0.48,
+          0.48,
+          0.68,
+          0.58
+        ]
+      },
+      {
+        "caption": "turquoise sea",
+        "bbox": [
+          0.5,
+          0.58,
+          0.86,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,51 +1,63 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_swimsuit_poolside",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 907,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐躺椅喝冰饮",
+    "action": "半靠在泳池边的斜背躺椅上，单手握着结满水珠的冷饮杯，微微偏头欣赏晃动的泳池反光。",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "high angle looking down beside shaded lounge chair, looking up, medium shot, depth of field",
+    "camera": "斜侧平视微低机位，拉出躺椅、冰饮与泳池对角线纵深",
     "category": "泳装夏日",
     "characterId": "sorasaki_hina",
     "coverageTags": [
       "daily"
     ],
-    "description": "泳池边的白色躺椅上，日奈双手捧着一杯冰镇柠檬水，双腿放松地微微晃动，银白长发披散在躺椅软垫上。她微眯起紫瞳看向你，露出极其罕见的惬意笑容——「难得的假期……没有紧急联络，也没有违纪报告。老师，能像这样一直陪在我身边吗？」",
+    "description": "午后蝉鸣的夏日泳池边，她懒洋洋地半躺在宽大遮阳躺椅里，轻吮插着纸伞吸管的冰饮，目光放空望向水面波光。",
     "id": "sorasaki_hina_swimsuit_poolside",
     "kreaStyleHint": "",
-    "lighting": "泳池反光与遮阳伞",
-    "location": "歌赫娜夏日泳池边",
-    "mood": "难得放松",
+    "lighting": "明亮清透的午后阳光在水面跳跃出粼粼光斑，遮阳棚下保留清爽浅蓝阴影",
+    "location": "阳光充沛的校园夏日露天泳池畔",
+    "mood": "松弛、惬意、远离繁杂事务的夏日偷闲",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "Captured from a relaxed high-angle perspective beside the shaded poolside lounge chair, Hina cradles a chilled glass of lemonade in both hands and looks up with a gentle smile while reflected water light dances across the glass and parasol shade.",
+    "promptProse": "She lounges comfortably back on a reclined slatted deck chair beside a sunlit swimming pool, cradling a condensation-beaded iced glass with a tiny straw while letting her relaxed gaze drift across the sparkling water off-camera. A folding metal table holds a lemon water pitcher, citrus slices, and a rolled straw mat. Wet droplet splatters on the warm concrete tiles, a folded timetable sheet, a wooden coaster, and a forgotten paperback add casual poolside clutter. To the left brightly painted lane ropes stretch across the rippling turquoise pool, on the right a white canopy shades empty loungers, and behind a low fence meets summer sky and rooftops. Crisp golden sunlight contrasts with cool azure awning shadows as ripples dance continuously across the pool surface, captured from a candid angled perspective.",
     "promptTokens": [
-      "lemonade",
-      "lounge chair",
-      "poolside",
-      "medium shot",
-      "holding glass",
-      "both hands",
-      "smile",
-      "parasol shade",
-      "water reflection",
-      "sunlight",
-      "soft lighting",
-      "from above",
-      "high angle",
-      "looking up",
-      "depth of field",
-      "blurred foreground"
+      "lounging on deck chair",
+      "holding iced drink",
+      "looking at pool",
+      "off-camera gaze",
+      "relaxed peaceful mood",
+      "outdoor swimming pool",
+      "slatted wooden lounger",
+      "folding metal table",
+      "lemon water pitcher",
+      "citrus fruit bowl",
+      "condensation beads",
+      "rolled straw mat",
+      "wet concrete tiles",
+      "folded timetable",
+      "paperback book",
+      "turquoise pool lanes",
+      "white shade canopy",
+      "empty poolside chairs",
+      "distant city rooftops",
+      "clear summer sky",
+      "bright afternoon sun",
+      "cool azure shadows",
+      "shimmering water ripples",
+      "refreshing summer vibe",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "gehenna",
@@ -60,7 +72,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "午后",
-    "title": "空崎日奈 · 躺椅上的悠闲夏日",
-    "animaCaption": "Captured from an easy high-angle perspective beside her shaded lounge chair, both hands cradle a glass of lemonade as she looks up with a quiet smile."
+    "title": "空崎日奈 · 泳池躺椅的悠闲午后",
+    "animaCaption": "She lounges on a reclined poolside deck chair, holding a frosty iced drink while gazing lazily toward the shimmering pool surface. A folding metal table holds a lemon water pitcher, a bowl of citrus slices, and a rolled straw mat. Water droplets, a folded paper sheet, a wooden coaster, and a paperback book lie scattered nearby. Turquoise lanes stretch across the left, shaded empty loungers line the right under a white canopy, and summer sky meets distant rooftops behind. Warm sunshine contrasts with cool blue shade and dancing water ripples from a candid angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "folding metal side table holding a lemon water pitcher and bowl of citrus slices",
+        "bbox": [
+          0.54,
+          0.66,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "rippling turquoise swimming pool surface with floating lane ropes on the left",
+        "bbox": [
+          0.36,
+          0.02,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "tall white overhead canopy casting cool geometric shade across the upper background",
+        "bbox": [
+          0.04,
+          0.16,
+          0.32,
+          0.88
+        ]
+      }
+    ]
   }
 }

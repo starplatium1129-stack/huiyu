@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_intimate_sofa_tea_nap",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2028,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "characterId": "fujiwara_chika",
     "outfitId": "weekend_parka",
@@ -12,37 +12,83 @@
     "title": "藤原千花 · 学生会沙发上的甜点浅眠",
     "category": "私密温存",
     "description": "没有其他人的学生会活动室里，飘满浓郁的大吉岭红茶与草莓泡芙香气。吃饱了甜点的千华毫无防备地侧卧在真皮长椅上，黑色蝴蝶结发饰歪在一边，长长的粉色卷发散落一榻。当少年为她拿开脸颊边的碎屑时，她闭着眼睛发出满足可爱的呼噜声。",
-    "recommendedSize": "832x1216",
-    "location": "luxurious student council room leather sofa",
-    "action": "当少年为她拿开脸颊边的碎屑时，她闭着眼睛发出满足可爱的呼噜声",
+    "recommendedSize": "1536x960",
+    "location": "日间阳光柔和的豪华学生会室，宽大深色皮沙发旁茶点余温尚存",
+    "action": "安静蜷卧在阳光洒落的软皮沙发靠枕间香甜浅眠，茶几上瓷盘残留几粒蛋糕碎屑与温热红茶",
     "timeOfDay": "day",
     "lighting": "soft afternoon rays through tall arched windows",
-    "camera": "medium_shot",
+    "camera": "soft golden interior framing angled gently across the sunlit leather sofa toward tall draped office windows",
     "mood": "甜美惬意",
-    "promptProse": "Fast asleep curled up on the luxurious leather sofa of the empty student council room, Fujiwara Chika rests after tea time. Her pink wavy hair and black bow drape over the cushions as she mumbles cute nonsense in her peaceful slumber. Gentle afternoon sunlight filters through tall arched student council windows, casting long golden light beams and soft shadows across the plush leather sofa.",
+    "promptProse": "Inside a grand sunlit student council room glowing with peaceful afternoon quiet, tall draped windows send warm golden rectangles across thick Persian rugs and dark wainscoting. Curled cozily against plump cushions on the luxurious dark leather sofa, she sleeps deeply with soft relaxed cheeks and one hand tucked lightly beneath her chin. Beside the sofa on a gleaming mahogany coffee table, a porcelain tea service rests beside tiny biscuit crumbs left behind from an indulgent afternoon snack. Delicate drifting dust specks sparkle serenely above stacked paperwork and leather-bound ledgers left neatly aside in drowsy calm. The warm golden framing turns an ornate chamber into an adorable sanctuary of peaceful daytime slumber.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "black bow",
-      "hair bow",
-      "school uniform",
-      "sleeping",
-      "sofa",
-      "couch",
       "student council room",
-      "afternoon sun",
-      "cute",
-      "peaceful",
-      "medium shot",
-      "sunlight",
-      "window light",
-      "soft lighting"
+      "luxurious leather sofa",
+      "plump sofa cushions",
+      "mahogany coffee table",
+      "porcelain tea set",
+      "pastry crumbs plate",
+      "tall draped windows",
+      "dark wood wainscoting",
+      "persian area rug",
+      "golden afternoon sun",
+      "floating dust motes",
+      "curled sleeping pose",
+      "contented slumber",
+      "eyes gently closed",
+      "relaxed hand near face",
+      "drowsy peaceful mood",
+      "warm sunlit rectangles",
+      "classic ornate interior",
+      "rich brown gold palette",
+      "soft shadows",
+      "stacked neat ledgers",
+      "angled cozy framing",
+      "shallow depth of field",
+      "tactile leather sheen",
+      "detailed background",
+      "serene sanctuary",
+      "photo background",
+      "1girl"
     ],
     "negativeTokens": [],
-    "animaCaption": "Chika sleeping adorably on the leather couch after tea time. Gentle afternoon sunlight filters through tall arched student council windows, casting long golden light beams and soft shadows across the plush leather sofa.",
+    "animaCaption": "She sleeps peacefully curled across plump cushions on a plush dark leather sofa inside a grand sunlit student council room. Her cheeks soften in contented slumber with one relaxed hand tucked gently near her face while warm rays drift across her shoulder. A mahogany coffee table beside her displays a porcelain teacup, teapot, and tiny pastry crumbs from a happy afternoon break. Tall curtained windows and dark paneled walls glow richly with calm golden daylight and floating dust motes. The serene angled shot captures cozy afternoon drowsiness, rich classic luxury, and gentle endearing warmth.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.28,
+      0.2,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "leather sofa",
+        "bbox": [
+          0.24,
+          0.06,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "tea set",
+        "bbox": [
+          0.62,
+          0.56,
+          0.86,
+          0.84
+        ]
+      },
+      {
+        "caption": "draped window",
+        "bbox": [
+          0.04,
+          0.68,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

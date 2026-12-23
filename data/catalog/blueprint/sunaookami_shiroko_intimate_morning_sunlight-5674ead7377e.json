@@ -1,45 +1,55 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_intimate_morning_sunlight",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2129,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "sunaookami_shiroko_intimate_morning_sunlight",
     "characterId": "sunaookami_shiroko",
     "outfitId": "cotton_camisole_loungewear",
-    "title": "砂狼白子 · 晨光微澜床榻上的无声信赖",
+    "title": "砂狼白子 · 晨光微澜的卧室浅眠",
     "category": "深层欢愉",
-    "description": "纯白棉质窗帘透进清透宁静的清晨微光。松软的白色被褥间，白子身穿浅蓝色纯棉吊带背心，银灰短发略显凌乱。她毫无防备地侧卧在老师身侧，健美紧致的小腹与修长双腿在晨光下泛着瓷白光泽，冰蓝色的眼眸一眨不眨地凝望着刚醒来的老师，流露出极致的温顺与无声交付。",
-    "recommendedSize": "832x1216",
-    "location": "bright airy morning bedroom bed with white linen",
-    "action": "她毫无防备地侧卧在老师身侧，健美紧致的小腹与修长双腿在晨光下泛着瓷白光泽",
+    "description": "明朗通透的清晨阳光洒满白色床单，她安稳地侧卧在松软枕头旁，柔和呼吸着带着微风的清新晨光。",
+    "recommendedSize": "1536x960",
+    "location": "阳光通透的清晨现代卧室大床",
+    "action": "毫无防备地侧卧在铺满洁白亚麻床品的床榻上，一手轻搭枕边，微微眯眼望向窗帘缝隙洒入的柔和晨光。",
     "timeOfDay": "morning",
-    "lighting": "ethereal pure morning sunshine diffusing through white sheer curtains",
-    "camera": "soft high-angle bedside perspective looking down across sunlit white pillows, looking up, medium shot",
-    "mood": "动情与柔媚",
-    "promptProse": "Captured from a soft high-angle bedside perspective looking down across the sun-drenched morning bed, Sunaookami Shiroko lies in a light blue cotton camisole with relaxed wolf ears against white pillows, gazing up with trusting cyan-blue eyes.",
+    "lighting": "明亮清透的晨光穿过轻薄白色纱帘，在亚麻褶皱与木质床头上铺陈出柔润洁净的亮调。",
+    "camera": "低机位斜侧贴近床沿的自然抓拍，轻纱与光斑虚化出温和呼吸感。",
+    "mood": "安稳、信赖、纯净、清晨微澜",
+    "promptProse": "She reclines peacefully on her side atop crisp white linen bedding, resting one cheek lightly against a plump pillow while gazing softly toward the bright morning light streaming past sheer curtains. A rumpled pale cotton blanket, a smooth ceramic bedside mug, and a sleek alarm clock sit within easy reach in the foreground. Quiet morning details include gentle creases radiating across the sheets, warm dust particles drifting through sunbeams, and a small hardcover book lying face down on the nightstand. To the left tall glass windows frame swaying leafy branches, to the right a minimalist oak headboard anchors the clean wall, and light-toned wooden flooring stretches softly into the background. Fresh golden sunlight washes over airy whites as sheer fabric billows faintly in the breeze, captured from a candid low bedside angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "light blue cotton camisole",
-      "bare shoulders",
-      "collarbone",
-      "lying on bed",
-      "white pillows",
-      "relaxed wolf ears",
-      "soft blush",
-      "morning sunlight",
-      "from above",
-      "high angle",
-      "looking up",
-      "medium shot",
-      "depth of field"
+      "reclining on bed",
+      "lying on side",
+      "off-camera gaze",
+      "looking at window light",
+      "bright morning bedroom",
+      "white linen bedding",
+      "plump pillow",
+      "crumpled cotton blanket",
+      "sheer white curtains",
+      "ceramic bedside mug",
+      "small alarm clock",
+      "hardcover book",
+      "oak nightstand",
+      "oak headboard",
+      "swaying tree branches",
+      "pale wooden floor",
+      "airy golden sunlight",
+      "soft luminous highlights",
+      "floating dust motes",
+      "billowing sheer fabric",
+      "clean minimal room",
+      "trusting peaceful mood",
+      "candid low angle",
+      "shallow depth of field",
+      "gentle morning breeze",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a soft high-angle bedside view looking down across sunlit white pillows, Shiroko rests in a pale blue camisole gazing up with quiet devotion.",
+    "animaCaption": "She lies peacefully on her side on crisp white linen bedding, cheek on a soft pillow as she gazes toward morning sun through sheer curtains. A pale blanket, ceramic mug, and small clock sit in the foreground. Sheet creases, drifting dust, and a face-down hardcover book add gentle life. Sunlit leafy windows flank the left, an oak headboard anchors the right, and pale flooring fades behind. Airy golden daylight moves across billowing fabric in a candid low angle.",
     "isNsfw": false,
     "rating": "R15",
     "sampleRating": "R15",
@@ -56,6 +66,41 @@
       "high_angle",
       "looking_up",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall bedroom window with billowing sheer white curtains on the left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "oak nightstand holding a ceramic mug, clock, and hardcover book",
+        "bbox": [
+          0.46,
+          0.72,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "softly creased white linen blanket across the lower foreground",
+        "bbox": [
+          0.64,
+          0.08,
+          0.96,
+          0.68
+        ]
+      }
     ]
   }
 }

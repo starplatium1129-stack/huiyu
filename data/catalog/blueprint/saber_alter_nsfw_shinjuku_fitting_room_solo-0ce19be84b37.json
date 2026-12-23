@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_nsfw_shinjuku_fitting_room_solo",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 230,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "saber_alter_nsfw_shinjuku_fitting_room_solo",
-    "title": "黑呆 · 新宿更衣室的冷傲回眸",
+    "title": "黑呆 · 新宿黄昏巷隅的冷傲回眸",
     "category": "单人成人",
     "characterId": "artoria_pendragon_alter",
     "description": "新宿热闹商场的更衣室内，试衣镜映照出冷峻而诱人的身形。阿尔托莉雅[Alter]身着一身帅气的黑色皮夹克，内衬紧身黑色无袖抹胸与深色牛仔短裤，修长结实的双腿与纤细腰线尽显无遗。她单手将皮夹克利落地甩在单肩上，另一手拿着刚买的快餐汉堡纸袋，金色眼眸带着居高临下的傲然与一丝冷艳审视，嘴角勾起不羁的弧度——「怎么，连试衣间都要跟进来巡视吗？……站好了，陪我把这顿快餐吃完再走。」",
-    "location": "新宿街头潮牌服装店私密试衣隔间",
-    "action": "更衣镜前单手反搭皮衣于肩，紧身背心与牛仔短裤，手握快餐纸袋，琥珀金眸冷傲斜睨观众",
+    "location": "新宿街头傍晚余晖映照的窄静砖墙角落",
+    "action": "斜倚砖墙坐在低矮水泥花坛边，手握温热快餐纸袋冷淡望向街口车流",
     "timeOfDay": "傍晚",
     "lighting": "试衣间明亮顶灯与镜面反射微光",
-    "camera": "alluring slightly low three-quarter mirror-side angle inside narrow Shinjuku fitting room catching slipped leather jacket and haughty glance, cowboy shot",
+    "camera": "candid urban three-quarter shot along the dusk-lit Shinjuku alleyway",
     "mood": "街头恶霸女帝的冷艳霸道与反差魅力",
     "sceneTags": [
       "fitting_room",
@@ -28,37 +28,45 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Captured from an alluring slightly low three-quarter perspective inside the narrow Shinjuku fitting room, Saber Alter leans against the mirror with her black leather jacket sliding off her bare shoulders over a snug black tube top and denim shorts, fixing the viewer with haughty golden magnetism.",
+    "promptProse": "Seated atop a low concrete planter ledge beside a quiet Shinjuku brick wall at dusk, she leans one shoulder back with composed indifference. Her fingers grip the folded top of a crisp brown takeout paper bag resting lightly beside her thigh. She glances sideways and off-camera toward the passing evening avenue where neon kanji signs begin glowing against deep violet clouds. Last golden sunset streaks skim the damp asphalt while cool cyan reflections glimmer across shuttered metal storefronts opposite her. The grounded street-level perspective blends sharp urban grit with quiet, unhurried evening poise.",
     "promptTokens": [
-      "blonde hair",
-      "golden eyes",
-      "black leather jacket",
-      "unzipped jacket",
-      "slipping off shoulders",
-      "black tube top",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "denim shorts",
-      "bare legs",
-      "bare thighs",
-      "leaning against mirror",
-      "haughty glare",
-      "slight blush",
-      "fitting room curtain",
-      "warm fitting room lighting",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "1girl",
+      "solo",
+      "seated on ledge",
+      "leaning against wall",
+      "holding paper bag",
+      "takeout bag",
+      "off-camera gaze",
+      "aloof expression",
+      "shinjuku alley",
+      "brick wall",
+      "concrete planter",
+      "dusk light",
+      "neon signs",
+      "violet sky",
+      "metal shutters",
+      "damp asphalt",
+      "city intersection",
+      "golden hour",
+      "cyan shadows",
+      "mixed urban light",
+      "street photography",
+      "three-quarter shot",
+      "shallow depth of field",
+      "calm posture",
+      "twilight",
+      "urban texture",
+      "evening breeze",
+      "candid composition",
+      "grounded mood",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -69,7 +77,42 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from an alluring slightly low three-quarter angle beside the narrow fitting-room mirror, Saber Alter leans back with her unzipped black leather jacket slipping off her shoulders over a plunging tube top and denim shorts, piercing you with cold golden eyes and bare thighs in warm boutique light.",
-    "adultArtistHint": ""
+    "animaCaption": "She sits sideways on a low concrete planter ledge against a weathered Shinjuku brick wall during early evening dusk. One hand holds a folded brown paper takeout bag resting casually next to her on the concrete edge. Her sharp, aloof gaze sweeps off-camera toward the busy intersection glowing softly with awakening neon signs. Warm sunset light clashes gently with cool blue street shadows across damp asphalt and metal shutters. A candid urban three-quarter shot captures her calm, detached presence amidst the twilight city.",
+    "adultArtistHint": "",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded brown takeout paper bag on concrete ledge",
+        "bbox": [
+          0.56,
+          0.5,
+          0.78,
+          0.66
+        ]
+      },
+      {
+        "caption": "weathered brick wall and low concrete planter",
+        "bbox": [
+          0.02,
+          0,
+          0.98,
+          0.44
+        ]
+      },
+      {
+        "caption": "glowing neon street signs down the dusk alley",
+        "bbox": [
+          0.08,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

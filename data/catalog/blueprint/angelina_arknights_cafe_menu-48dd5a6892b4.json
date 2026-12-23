@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_cafe_menu",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3082,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "angelina_arknights_cafe_menu",
     "characterId": "angelina_arknights",
@@ -12,11 +12,11 @@
     "title": "安洁莉娜 · 饮品单",
     "category": "泰拉日常",
     "description": "菜单上有两种没见过的饮品，她犹豫了一会儿，决定先问问店员哪一种更清爽。",
-    "location": "咖啡馆",
-    "action": "查看饮品单",
+    "location": "午后阳光柔和的街角咖啡馆木桌旁",
+    "action": "坐在窗边木椅上微微倾身，双手展开纸质饮品单仔细浏览挑选",
     "timeOfDay": "下午",
     "lighting": "窗边日光",
-    "camera": "breezy three-quarter medium shot across sunlit cafe terrace table with illustrated menu and iced tea",
+    "camera": "wide three-quarter cafe seating angle capturing the sunlit window bay, tabletop drinks menu, and wooden counter depth，宽画幅",
     "mood": "好奇",
     "sceneTags": [
       "sitting",
@@ -25,33 +25,81 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Framed in a breezy three-quarter medium shot across a wooden sidewalk cafe terrace table, Angelina sits beneath a striped sun umbrella studying an illustrated drink menu with a light, thoughtful smile, a chilled glass of iced citrus tea garnished with mint beside her. Warm afternoon sunlight dapples the tabletop and terrace behind her.",
-    "animaCaption": "In a three-quarter medium shot at a sunlit sidewalk cafe terrace, she sits under an umbrella studying an illustrated drink menu beside a glass of iced tea in dappled afternoon sunlight.",
+    "promptProse": "Inside a bright corner cafe warmed by slatted afternoon sunlight, she sits slightly forward on a curved wooden chair with an open printed beverage menu held between both hands. Her brow lifts lightly in cheerful curiosity as her eyes scan neatly columned descriptions down the cream cardstock pages. A tall glass of iced water with a fresh lemon slice and a small brass bell catch crisp specular highlights across the sunlit oak table. Potted herbs along the windowsill, hanging pendant bulbs, and chalkboard menu boards further inside add cozy lived-in warmth. Balanced amber highlights and airy leaf shadows outside turn a simple midday break into a lively, inviting scene.",
+    "animaCaption": "She sits leaning forward on a curved timber chair inside a sunlit afternoon cafe, holding an open cream-colored drink menu in both hands. Her pleasant gaze moves carefully along the printed listings as she considers her order with a gentle, upbeat expression. Warm window rays fall across the oak tabletop, glancing off a chilled glass of lemon water and a small brass condiment caddy. Potted greenery, glowing bulb pendants, and soft wooden paneling fill the receding interior behind her seat. Clean natural colors and crisp sunlight contrast deliver a cheerful, unhurried café vignette.",
     "promptTokens": [
-      "sidewalk cafe",
-      "wooden table",
-      "cafe umbrella",
-      "sitting",
+      "1girl",
+      "seated",
+      "leaning forward",
       "holding menu",
-      "illustrated menu",
-      "glass of iced tea",
-      "mint garnish",
+      "drink menu",
+      "reading menu",
+      "gentle smile",
       "looking down",
-      "thoughtful smile",
-      "afternoon",
-      "dappled sunlight",
-      "warm breeze",
-      "medium shot",
+      "wooden chair",
+      "oak table",
+      "lemon water",
+      "glass cup",
+      "brass caddy",
+      "potted herbs",
+      "windowsill",
+      "slatted sunlight",
+      "afternoon cafe",
+      "pendant bulbs",
+      "chalkboard wall",
+      "warm interior",
+      "leaf shadows",
+      "wide angle",
       "three-quarter view",
-      "depth of field"
+      "depth of field",
+      "high detail",
+      "cheerful atmosphere",
+      "cream palette",
+      "bright natural light",
+      "cozy clutter"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "drink menu",
+        "bbox": [
+          0.44,
+          0.36,
+          0.68,
+          0.6
+        ]
+      },
+      {
+        "caption": "oak table",
+        "bbox": [
+          0.62,
+          0.18,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "lemon water",
+        "bbox": [
+          0.5,
+          0.66,
+          0.68,
+          0.76
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3422,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "alice_sao_swimsuit_allure",
     "characterId": "alice_sao",
@@ -14,19 +14,19 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "爱丽丝 · 圣堂微光掩映下的清冽泻湖试水",
-    "action": "足尖轻点清澈见底的浅水激起层层粼粼涟漪，一只手轻提薄纱裙摆，展颜回眸发出明朗邀请",
+    "title": "爱丽丝 · 圣堂微光下的清冽泻湖",
+    "action": "屈膝坐在清冽泻湖岸边光滑白石台阶上，足尖轻点澄澈浅水激起粼粼涟漪，一手轻扶石阶回眸浅笑望向泛金海面",
     "location": "白色大理石廊柱环绕的热带天然海湾泻湖",
     "timeOfDay": "上午",
     "lighting": "明净透亮的热带纯白日光照透碧绿海水，在水底白沙与大理石柱上投射出跃动的水焦散光纹",
-    "camera": "full body shot, eye level, dynamic three-quarter view, radiant lighting",
+    "camera": "wide sunlit classical colonnade shot overlooking shimmering turquoise lagoon ripples",
     "mood": "高洁明朗、端庄优雅与毫不掩饰的由衷喜悦",
     "description": "纯白大理石残柱环绕的天然泻湖碧蓝澄澈。爱丽丝提着泛金光的薄纱裙摆，试探性地将白皙足尖浸入微温的海水，水珠在明净日光下飞溅成点点碎金。她回过头，金发单马尾随着微风摇曳，神情灿然——「水温刚刚好，清澈得能直接看到底部的贝壳！别站在石阶上看书了，快过来，骑士可不允许你在这么好的天气里偷懒。」",
     "sceneTags": [
@@ -42,22 +42,70 @@
       "radiant_smile"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "single braid",
-      "white bikini",
-      "gold trim",
-      "lifting skirt",
-      "crystal clear water",
-      "marble ruins",
-      "water ripples",
-      "bright sunlight",
-      "water caustics",
-      "radiant smile",
-      "depth of field",
-      "cinematic lighting"
+      "marble colonnade",
+      "tropical lagoon",
+      "white stone steps",
+      "seated by water",
+      "dipping toe ripples",
+      "turquoise shallows",
+      "morning sunshine",
+      "fluted marble pillars",
+      "welcoming warm smile",
+      "over-shoulder gaze",
+      "concentric water rings",
+      "sunlight caustics",
+      "emerald headlands",
+      "pale blue sky",
+      "geometric column shadows",
+      "coastal palms",
+      "warm stone texture",
+      "glassy water surface",
+      "airy composition",
+      "refreshing summer mood",
+      "luminous daylight",
+      "classical architecture",
+      "serene cove",
+      "open horizon",
+      "soft sky reflections",
+      "refined ease",
+      "wide coastal framing"
     ],
-    "promptProse": "Alice Synthesis Thirty steps playfully into the crystal lagoon in her gold-trimmed white halter bikini and embroidered wrap skirt, lifting her sheer pareo and looking back with a bright, welcoming smile.",
-    "animaCaption": "Bright mid-morning sunlight casts dancing caustics across the shallow turquoise lagoon as she wades in with graceful radiance."
+    "promptProse": "She sits gracefully along the sunlit lowest marble step descending directly into a crystal-clear tropical lagoon ringed by classical white stone colonnades during bright morning. One toe dips delicately across the glassy turquoise surface, sending crisp concentric rings of silver sunlight rippling gently over pale sandy shallows below. Bracing one palm softly on the smooth sun-warmed stone beside her, she glances sideways over her shoulder with a bright, welcoming smile bathed in gleaming ocean bounce light. Towering carved fluted pillars cast clean geometric shadows along the bright terraced boardwalk, framing distant emerald headlands and serene pale sky. Luminous airy composition unites monumental purity with refreshing open-air coastal ease.",
+    "animaCaption": "In crisp morning sunshine, she perches lightly on pale marble steps edging a tranquil turquoise bay framed by white classical colonnades. Dipping her foot gently into clear glass-like water, she creates shimmering circular ripples glimmering brightly over soft seabed sand. Resting one hand smoothly against warm carved stone, she turns sideways with a radiant warm smile gazing outward toward sparkling bay waves. Tall fluted marble pillars, lush coastal palms, and bright sky clouds anchor the serene panoramic backdrop. Airy coastal framing pairs timeless architectural grace with vivid summer clarity.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall fluted white marble colonnade pillars",
+        "bbox": [
+          0.03,
+          0.04,
+          0.66,
+          0.3
+        ]
+      },
+      {
+        "caption": "sunlit marble steps descending into turquoise shallows",
+        "bbox": [
+          0.64,
+          0.06,
+          0.96,
+          0.72
+        ]
+      },
+      {
+        "caption": "rippling clear bay water reflecting distant green hills",
+        "bbox": [
+          0.26,
+          0.66,
+          0.84,
+          0.97
+        ]
+      }
+    ]
   }
 }

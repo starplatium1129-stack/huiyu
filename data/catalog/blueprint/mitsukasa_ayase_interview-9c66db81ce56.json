@@ -1,41 +1,53 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_interview",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2430,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "mitsukasa_ayase_interview",
     "characterId": "mitsukasa_ayase",
     "outfitId": "yellow_blazer",
-    "title": "三司绫濑 · 访谈前的提纲",
+    "title": "三司绫濑 · 访谈前的安静整顿",
     "category": "公众活动",
     "description": "活动开始前，绫濑最后看了一遍提纲。工作人员在门外招呼她时，她把纸放好，换上熟悉的笑容。",
-    "location": "event waiting room",
-    "action": "工作人员在门外招呼她时，她把纸放好，换上熟悉的笑容",
+    "location": "柔和明亮的活动后台休息室",
+    "action": "坐在米色布艺沙发上微微挺直腰背，双手将写满标注的访谈提纲纸叠放整齐放在矮几上，唇角扬起从容浅笑望向门边光线。",
     "timeOfDay": "afternoon",
     "lighting": "soft indoor light",
-    "camera": "slightly low three-quarter angle from doorway perspective across VIP lounge, medium shot, depth of field",
+    "camera": "clean editorial side view framed across the tidy glass coffee table and potted indoor plant",
     "mood": "准备",
-    "promptProse": "Captured from a slightly low three-quarter angle inside an elegant VIP waiting lounge, Ayase holds a typed interview outline against her chest and turns toward the open doorway with a practiced idol smile beneath warm modern wall sconces and a softly blurred corridor beyond.",
+    "promptProse": "She sits composed on a cream cushioned sofa inside a quiet event waiting room, hands aligning a neat stack of printed interview notes onto the low wooden table. Her head turns calmly toward soft hallway light slipping through the half-open door off-camera, a practiced gentle smile softening her expression. Soft diffused daylight pours through horizontal frosted blinds behind her, casting even pale highlights across minimalist plaster walls and a tall indoor ficus. A capped mineral water bottle, pen, and sleek clipboard rest beside her fingertips. Clean neutral beige, soft sage green, and calm natural lighting create an understated professional moment.",
     "promptTokens": [
-      "event waiting lounge",
-      "holding interview outline against chest",
-      "practiced idol smile",
-      "turning toward open doorway",
-      "modern wall sconces",
-      "glass coffee table",
-      "bottled water",
-      "blurred studio corridor",
-      "soft ambient light",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "waiting room",
+      "cream sofa",
+      "seated pose",
+      "interview notes",
+      "aligning papers",
+      "composed smile",
+      "off-camera gaze",
+      "wooden table",
+      "water bottle",
+      "pen",
+      "clipboard",
+      "frosted blinds",
+      "diffused daylight",
+      "potted ficus",
+      "minimalist interior",
+      "beige palette",
+      "sage green",
+      "soft shadows",
+      "editorial angle",
+      "calm poise",
+      "half-open door",
+      "hallway light",
+      "quiet moment",
+      "clean composition",
+      "photo background"
     ],
-    "animaCaption": "Captured from a slightly low three-quarter angle across the lamplit VIP lounge, she holds her interview outline neatly against her chest and turns toward the doorway with a radiant idol smile.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She sits poised on a cream waiting-room sofa, hands squaring a tidy stack of interview notes along a low table. Turning smoothly toward warm light spilling near the doorway off-camera, she wears a calm composed smile. Diffused daylight filters past horizontal blinds across smooth beige walls and a potted indoor plant. A glass water bottle, pen, and sleek clipboard rest neatly beside the notes. Minimalist neutrals and soft shadows capture quiet anticipation before the spotlight.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -51,6 +63,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.32,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "interview notes",
+        "bbox": [
+          0.62,
+          0.44,
+          0.78,
+          0.66
+        ]
+      },
+      {
+        "caption": "potted ficus",
+        "bbox": [
+          0.16,
+          0.08,
+          0.74,
+          0.26
+        ]
+      },
+      {
+        "caption": "window blinds",
+        "bbox": [
+          0.1,
+          0.66,
+          0.56,
+          0.96
+        ]
+      }
     ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "iroha_student_council_teasing_smile",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 358,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "iroha_student_council_teasing_smile",
-    "title": "一色彩羽 · 学生会室小恶魔托腮的虚假拒绝",
+    "title": "一色彩羽 · 学生会室夕阳里的托腮笑意",
     "category": "校园日常",
     "characterId": "isshiki_iroha",
     "outfitId": "official_sobu_uniform",
-    "description": "名台词名场面立魂。彩羽坐在会长专属办公椅上，单手托着下巴，另一手在胸前做出婉拒手势。蜜糖色波浪卷发垂落，那双狡黠灵动的大眼睛眯成恶魔般的月牙，脸上挂着戏谑而甜蜜的招牌坏笑。",
-    "location": "总武高学生会办公室大班椅前",
-    "action": "单手托腮一手做拒绝手势，蜜茶波浪发轻垂，小恶魔坏笑挑逗",
+    "description": "放学后的夕阳倾泻进总武高学生会室，她歪坐在大班椅上单手托腮，狡黠地望着桌上待签的审批文件。",
+    "location": "放学后夕阳下的总武高学生会办公室大班椅",
+    "action": "斜坐在学生会办公室宽大靠背椅上单手托腮，另一手轻搭文件边缘，侧眸浅笑望向纸页。",
     "timeOfDay": "放学后夕阳",
-    "lighting": "橘红色晚霞打在桌案文件与制服领口上",
-    "camera": "medium shot, seated in office chair, hand on chin, teasing gesture",
-    "mood": "假意拒绝、绝对诱惑",
+    "lighting": "浓烈的橙金夕阳穿透大窗在红木办公桌与地板上铺开长长斜影",
+    "camera": "略低斜侧构图，透过前景摞起的文件夹自然窥看桌面",
+    "mood": "俏皮灵动、校园黄昏、轻快松弛",
     "sceneTags": [
       "student_council",
       "office",
@@ -30,22 +30,38 @@
       "teasing",
       "iconic"
     ],
-    "promptProse": "Iroha rests her chin in one hand while the other makes a playful dismissive gesture toward the viewer across the desk. Orange sunset touches the council papers and her collar.",
+    "promptProse": "She leans sideways in a plush swivel office chair behind a desk, resting her cheek lazily on one cupped hand while her teasing sideways glance studies an open budget ledger spread right before her. A sleek wooden stamp box sits beside a green desk blotter, a capped gel pen, and a stack of manila proposal folders bound with rubber bands. Loose paper clips scatter inside a shallow ceramic dish, a bright pink sticky note flags a corner page, and dust swirls visibly through the bright window beam. Framed club charters and a glass trophy shelf line the left wall in soft amber bounce light, while tall sliding school windows on the right glow against glowing sunset clouds over distant athletic fields. Rich late-afternoon sunlight carves deep warm silhouettes across cool corner shadows as curtains sway slowly, captured from a candid angled perspective.",
     "promptTokens": [
-      "student council room",
-      "office desk",
-      "sitting",
-      "hand on chin",
-      "leaning forward",
-      "teasing smile",
-      "winking",
-      "soft blush",
-      "sunset",
-      "window light",
-      "medium shot"
+      "leaning in swivel chair",
+      "off-camera gaze",
+      "looking at budget ledger",
+      "cheek resting on palm",
+      "broad wooden desk",
+      "open budget ledger",
+      "wooden stamp box",
+      "green desk blotter",
+      "stacked manila folders",
+      "paper clips dish",
+      "pink sticky note",
+      "framed club charters",
+      "glass trophy shelf",
+      "tall school windows",
+      "distant athletic fields",
+      "sunset orange clouds",
+      "rich golden sunlight",
+      "deep warm shadows",
+      "swirling dust motes",
+      "gentle curtain sway",
+      "playful school mood",
+      "after-school nostalgia",
+      "candid oblique angle",
+      "soft folder foreground",
+      "shallow depth of field",
+      "photo background",
+      "cinematic sunset glow"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +70,41 @@
       "iconic",
       "romance"
     ],
-    "animaCaption": "Resting her chin in her hand at the student council desk, she tilts her head with a sly teasing wink in sunset light."
+    "animaCaption": "She leans casually inside a swivel chair behind a broad desk, propping her cheek up while looking sideways at an open ledger. A wooden stamp box, green blotter, gel pen, and stacked proposal folders fill the tidy desktop space. Scattered paper clips gleam in a dish, a pink sticky note marks one corner, and dust drifts through sunlight. Framed charters and a trophy cabinet line the left while tall sunset windows reveal sports fields on the right. Deep golden sunlight meets cool room shadows as curtains stir gently, shot from a candid oblique side angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall stack of bound manila folders and wooden stamp box on desk",
+        "bbox": [
+          0.56,
+          0.58,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "glass trophy cabinet and framed charters lining the left wall",
+        "bbox": [
+          0.08,
+          0.02,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "tall school windows glowing brilliantly with orange sunset light",
+        "bbox": [
+          0.06,
+          0.7,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

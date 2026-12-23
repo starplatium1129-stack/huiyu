@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "matou_sakura_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3256,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "matou_sakura_swimsuit_allure",
     "characterId": "matou_sakura",
-    "title": "间桐樱 · 浅滩波光中轻提遮阳帽的温柔注视",
+    "title": "间桐樱 · 浅滩波光间的温柔侧影",
     "category": "夏日海滩",
-    "action": "赤足涉入及膝的清澈浪花中，单手轻按宽檐编织草帽顶端，微侧螓首，眼含波光温柔浅笑",
-    "location": "水质纯净的白色细沙浅水海滩",
+    "action": "跪坐在清澈及膝的浅滩细沙浪花间，轻抚随波荡漾的水面并微微偏头迎着阳光浅笑",
+    "location": "水质清澈的白色细沙浅水海滩",
     "timeOfDay": "初夏晴朗上午",
     "lighting": "上午十点的澄澈阳光穿透透亮浪花，在细腻雪白肌肤与脚踝涟漪上泛起晶莹剔透的水纹光网",
-    "camera": "medium full shot, eye level, bright pastel tones, heartwarming domestic intimacy",
+    "camera": "eye-level coastal wide framing, sparkling early summer sun",
     "mood": "温婉依恋、纯净释怀与盛夏微甜",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "微凉的白浪一遍遍吻过赤裸脚背。樱单手轻扶着系有紫色缎带的宽檐草帽，荷叶边泳装衬得雪白肌肤如初生莲花般娇柔。她看着迎面走来的学长，紫水晶般的眼眸漾起纯粹的欢欣，轻柔的声音随着海风飘送——「学长，海水真的一点都不冷，很舒服呢……那个，防晒霜已经涂好了，等会儿……可以陪我一起去那边捡贝壳吗？」",
     "outfitId": "wisteria_frilled_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -40,26 +40,72 @@
       "soft_lighting"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hair ribbon",
-      "lavender bikini",
-      "ruffled bikini",
-      "straw hat",
-      "wading in shallow water",
-      "water ripples",
-      "sunlit beach",
-      "gentle warm smile",
-      "blush",
-      "morning sunlight",
-      "bright clear sky",
-      "depth of field",
-      "cinematic lighting"
+      "photo background",
+      "white sandy beach",
+      "shallow turquoise water",
+      "clear ocean ripples",
+      "seated in surf",
+      "gentle hand in water",
+      "tender sideways smile",
+      "early summer sunlight",
+      "white sea foam",
+      "wet pale sand",
+      "sparkling water droplets",
+      "cumulus clouds",
+      "calm ocean horizon",
+      "distant headland",
+      "luminous daylight",
+      "aquamarine palette",
+      "breezy coastal mood",
+      "delicate warmth",
+      "eye level framing",
+      "wide beach view",
+      "clean reflections",
+      "airy atmosphere",
+      "fresh natural light",
+      "soft focus distance",
+      "serene sea",
+      "crisp highlights"
     ],
     "negativeTokens": [],
-    "promptProse": "Matou Sakura wades through crystal shallow waves in her sweet ruffled lavender bikini and straw hat, holding the hat brim as she looks forward with a tender, adoring smile under bright morning sun.",
-    "animaCaption": "Sunlit aquamarine waves gently lap against her calves as she shares a sweet, serene moment by the sea.",
+    "promptProse": "Seated softly on smooth pale sand washed by clear knee-deep early summer ripples, she balances gracefully with one hand submerged slightly into the cool gentle surf. Her other hand sweeps lightly across sparkling water droplets skimming over the translucent turquoise shallows. Turning her head gracefully to the side toward the sunlit sparkling horizon, she offers a serene, tender smile bathed in bright coastal glow. Delicate white foam laces curve naturally across the smooth beach sand, mirroring soft drifting cumulus clouds overhead. Crisp aquamarine water and pale horizon haze give the entire scene effortless freshness and gentle warmth.",
+    "animaCaption": "She sits gracefully in clear shallow turquoise waves lapping across a smooth white sandy beach. Resting one hand lightly against the cool wet sand, she lets gentle ripples shimmer over her fingertips while smiling softly sideways toward the bright sea horizon. Thin white foam curls around her resting legs under crisp early summer sunlight and scattered fluffy clouds. Distant pale headland cliffs fade gently into hazy blue air along the calm ocean line. The eye-level coastal framing feels luminous, delicate, and refreshingly open.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear shallow turquoise surf curling over white sand",
+        "bbox": [
+          0.54,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "caption": "smooth pale coastal beach receding toward headland",
+        "bbox": [
+          0.36,
+          0.56,
+          0.62,
+          1
+        ]
+      },
+      {
+        "caption": "bright blue sky dotted with soft cumulus clouds",
+        "bbox": [
+          0,
+          0,
+          0.34,
+          1
+        ]
+      }
+    ]
   }
 }

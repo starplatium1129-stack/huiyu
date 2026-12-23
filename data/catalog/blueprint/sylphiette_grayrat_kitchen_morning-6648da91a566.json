@@ -1,41 +1,58 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_grayrat_kitchen_morning",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 472,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "穿着宽松睡衣哼着歌准备早餐",
+    "action": "轻坐在料理岛台旁的高脚木凳上，手持面包刀整理木砧板上的面包片，唇角含笑望向窗外绿意",
     "adult": false,
-    "camera": "medium shot",
+    "camera": "斜侧越过砧板边缘的自然视角，呈现温暖新婚居家感",
     "category": "温馨日常",
     "characterId": "sylphiette",
     "coverageTags": [
       "daily"
     ],
-    "description": "飘散着刚出炉面包香气的新家厨房里，希露菲穿着可爱的宽松居家服，一边哼着轻快的家乡小调一边熟练地翻动平底锅里的培根煎蛋。听到你的脚步声，她回过头笑靥如花——「早餐马上就好啦！快去洗手坐好，今天也为你准备了满满的能量哦！」",
+    "description": "木质温润的晨间厨房内，她坐在高脚木凳上切分刚出炉的乡村面包，微抬眼望向窗外透进阳光的庭院。",
     "id": "sylphiette_grayrat_kitchen_morning",
-    "lighting": "soft_morning_light",
-    "location": "格雷拉特家厨房",
-    "mood": "温馨惬意",
+    "lighting": "清亮金黄的晨光斜过拱形木窗，照亮空中飞舞的面粉微粒与热腾腾面包",
+    "location": "格雷拉特家木质温润的晨间厨房",
+    "mood": "柔和治愈、暖意融融",
     "negativeTokens": [],
     "outfitId": "oversized_nightshirt",
-    "promptProse": "At the country stove, she holds the pan handle in one hand and turns the bacon and egg with the other, smiling toward the doorway in morning light.",
+    "promptProse": "She perches comfortably on a sturdy wooden stool beside a sunlit farmhouse kitchen table, slicing a crusty loaf on a thick timber board while glancing off-camera toward the blooming courtyard window. A ceramic butter dish, a small clay pitcher of milk, and a freshly baked bread basket anchor the foreground. Homey clutter consists of scattered golden crumbs, a folded linen tea cloth, and a jar of berry jam with a wooden spoon leaning inside. To the left stands a brick hearth chimney softly glowing with embers, to the right open double wooden casement windows draped in morning mist, and behind her line copper pots hanging along a stone wall. Warm golden sunlight clashes with cool shaded stone masonry as fine flour dust floats gently in the air, framed from a candid angled over-the-table perspective.",
     "promptTokens": [
-      "adult",
-      "bacon",
-      "fried egg",
-      "cooking",
-      "kitchen",
-      "medium shot",
-      "holding pan",
-      "turning food",
-      "smile",
-      "looking toward doorway",
-      "morning light"
+      "perching on wooden stool",
+      "slicing bread",
+      "off-camera gaze",
+      "looking out window",
+      "rustic wooden kitchen",
+      "farmhouse table",
+      "crusty bread loaf",
+      "timber cutting board",
+      "ceramic butter dish",
+      "clay milk pitcher",
+      "berry jam jar",
+      "scattered crumbs",
+      "folded linen cloth",
+      "brick hearth",
+      "glowing embers",
+      "casement windows",
+      "copper pots",
+      "stone wall",
+      "morning mist",
+      "golden sunlight",
+      "floating flour dust",
+      "warm cozy mood",
+      "gentle domestic life",
+      "over-the-table angle",
+      "candid framing",
+      "depth of field",
+      "textured wood",
+      "rich highlights"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kitchen",
       "morning_sunlight",
@@ -47,7 +64,42 @@
       "bare_shoulders"
     ],
     "timeOfDay": "morning",
-    "title": "希露菲叶特 · 新婚宅邸晨间",
-    "animaCaption": "One hand holds the pan handle while the other turns the bacon and egg."
+    "title": "希露菲叶特 · 新婚宅邸的晨间面包香",
+    "animaCaption": "She perches on a wooden stool beside a farmhouse kitchen table, slicing warm bread on a timber board while looking off-camera toward the courtyard. A ceramic butter dish, clay milk pitcher, and bread basket anchor the foreground. Golden crumbs, a folded linen cloth, and a jam jar with a spoon add lived-in clutter. A glowing brick hearth stands left, open wooden casement windows face right, and copper pots hang on stone behind. Golden sun meets cool masonry shadows as flour dust drifts, shot from a candid angled view.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "crusty bread loaf on timber cutting board",
+        "bbox": [
+          0.58,
+          0.44,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "open wooden casement window with morning mist",
+        "bbox": [
+          0.06,
+          0.68,
+          0.6,
+          0.96
+        ]
+      },
+      {
+        "caption": "warm brick hearth chimney on left",
+        "bbox": [
+          0.1,
+          0.03,
+          0.78,
+          0.26
+        ]
+      }
+    ]
   }
 }

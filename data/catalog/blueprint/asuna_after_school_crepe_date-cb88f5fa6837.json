@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "asuna_after_school_crepe_date",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1365,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "asuna_after_school_crepe_date",
-    "title": "结城明日奈 · 涩谷街角的可丽饼喂食",
+    "title": "结城明日奈 · 涩谷街角的草莓可丽饼小憩",
     "category": "现代校园",
     "characterId": "asuna_yuuki",
     "description": "夕阳洒在热闹的商业街十字路口。脱离虚拟世界的亚丝娜穿着修身的灰色私立高中制服西装与藏青百褶裙，洋溢着高中少女的无限元气。她双手握着一份盛满新鲜草莓与鲜奶油的可丽饼，俏皮地递到你的嘴边，脸颊泛着娇羞的绯红，眨了眨灵动的大眼睛。",
-    "location": "现实世界涩谷商业街可丽饼小站前",
-    "action": "双手捧着草莓奶油可丽饼递向你喂食，微踮脚尖，身穿高中制服百褶裙，眼眸含笑俏皮娇嗔",
+    "location": "傍晚灯光渐起的涩谷商业街甜品小站木质吧台旁",
+    "action": "斜靠在小站暖光吧台边，双手捧着刚做好的草莓奶油可丽饼轻轻递向前方空处，眉眼弯起柔和笑意",
     "timeOfDay": "傍晚放学",
     "lighting": "繁华都市街头暖橙色夕阳光辉与两旁商店温暖橱窗暖光",
-    "camera": "playful first-person slightly high street-corner close-up with foreshortened strawberry crepe raised toward lens against glowing sunset shops",
+    "camera": "candid three-quarter side angle along the storefront counter with shallow depth of field and glowing bokeh behind her",
     "mood": "青春活力、心动甜蜜",
     "sceneTags": [
       "city_street",
@@ -32,26 +32,39 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "Shot from a playful first-person slightly elevated close-up along the sunset shopping street, Asuna brings a strawberry crepe toward the viewer’s mouth with both hands and a sweet teasing blush beside glowing window displays.",
+    "promptProse": "She leans comfortably against the warm wooden edge of a lively street-corner crepe stand as dusk settles over the busy shopping district. With both hands cradling a folded paper cone topped with whipped cream and glistening sliced strawberries, she tilts the treat playfully toward the empty space along the counter. Her gaze curves warmly off-camera toward the glowing neon reflections down the avenue, accompanied by a relaxed, teasing half-smile. Amber signage light catches her cheeks and the glossy menu board stacked behind glass display cases. Blurred pedestrian silhouettes and soft golden streetlamps melt into the twilight cityscape beyond the open stall window.",
     "promptTokens": [
-      "street",
-      "strawberry crepe",
-      "offering",
-      "blush",
-      "sunset",
-      "close-up",
-      "holding crepe",
-      "both hands",
-      "playful smile",
-      "shop windows",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "photo background",
+      "urban shopping district",
+      "street crepe stand",
+      "dusk twilight",
+      "leaning on counter",
+      "wooden service ledge",
+      "strawberry cream crepe",
+      "paper cone wrap",
+      "both hands holding",
+      "off-camera gaze",
+      "playful gentle smile",
+      "warm awning bulbs",
+      "glass display case",
+      "menu chalkboard",
+      "syrup bottles",
+      "fruit bowls",
+      "neon signage bokeh",
+      "amber highlights",
+      "cool blue evening",
+      "blurred street crowd",
+      "shallow depth of field",
+      "three-quarter angle",
+      "city storefront",
+      "warm rim lighting",
+      "candid evening mood",
+      "reflective pavement",
+      "cozy dessert stall",
+      "vibrant city dusk"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -63,6 +76,41 @@
       "school",
       "girlfriend"
     ],
-    "animaCaption": "Shot from a playful first-person slightly elevated close-up outside glowing Shibuya shop windows, Asuna raises a strawberry crepe in both hands toward your lips with a warm sunset blush."
+    "animaCaption": "At a bustling evening crepe stand in the city shopping district, she rests casually against the warm wooden service ledge under glowing awning bulbs. Both hands hold a freshly wrapped strawberry and cream crepe slightly angled toward the side counter space. Looking gently off-frame toward the dusk-lit street, she carries a bright, playful smile with warm amber highlights across her expression. Behind the glass counter stand neat rows of fruit toppings, syrup bottles, and softly illuminated menu chalkboards. Cool blue twilight mingles with golden storefront glow and distant neon bokeh along the lively urban walkway.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.94,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "fresh strawberry and whipped cream crepe wrapped in a paper cone",
+        "bbox": [
+          0.46,
+          0.54,
+          0.68,
+          0.69
+        ]
+      },
+      {
+        "caption": "warm wooden service counter with glass topping display case",
+        "bbox": [
+          0.58,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "glowing evening menu chalkboard and hanging awning bulbs",
+        "bbox": [
+          0.05,
+          0.05,
+          0.36,
+          0.44
+        ]
+      }
+    ]
   }
 }

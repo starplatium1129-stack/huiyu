@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_night_sky",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3074,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mon3tr_arknights_night_sky",
     "characterId": "mon3tr_arknights",
     "outfitId": "night_reflective",
-    "title": "Mon3tr · 记录星座",
+    "title": "Mon3tr · 屋顶花园的星图观测",
     "category": "泰拉日常",
     "description": "她将星图转了半圈，终于找到对应的星座，在纸边记下今晚的日期。",
-    "location": "屋顶花园",
-    "action": "拿着星图看夜空",
+    "location": "静谧夜晚种满花草的建筑屋顶花园与木质栏杆旁",
+    "action": "安静坐在屋顶花园的矮木凳上，双手捧着展开的纸质星图，微微仰头对照澄澈夜空寻找闪烁星座，神态专注宁静",
     "timeOfDay": "夜晚",
     "lighting": "星光与远处灯光",
-    "camera": "wide shot, 远景，星图与夜空同框",
+    "camera": "expansive nocturnal rooftop garden framing angled past glowing potted foliage upward toward a starry indigo sky",
     "mood": "平静",
     "sceneTags": [
       "sitting",
@@ -26,28 +26,80 @@
       "night",
       "wide shot"
     ],
-    "promptProse": "Sitting on an elevated metal catwalk under an open observation dome, Mon3tr looks upward at the starry night sky, her cat ears perked as soft starlight and gentle deck footlights illuminate her silhouette against the open starfield and shimmering constellations.",
-    "animaCaption": "Sitting on an elevated metal catwalk beneath an open observation dome, she looks upward at the shimmering constellations with perked ears. Soft starlight and gentle deck footlights trace her silhouette against the night sky.",
+    "promptProse": "She sits quietly on a low wooden bench amid fragrant flower beds inside a peaceful rooftop garden under a clear starry night. Both hands hold an unfolded printed star chart gently angled beside a dim glowing pocket lantern for easy reading. Tilting her face upward toward the vast indigo dome overhead, she traces faint constellation lines with calm, quiet wonder. Wooden trellis arches, softly lit glass garden lanterns, stone stepping slabs, and leafy potted plants frame the serene urban sanctuary. Cool starlight and soft warm lantern glow intermingle harmoniously across her hair and the crisp blue ink of the chart.",
+    "animaCaption": "At night inside a peaceful rooftop garden, she sits on a low wooden bench holding an open paper star chart near a small lantern. Her chin tilts gently upward as she scans the crystal-clear starry sky in quiet curiosity. Warm golden garden lights illuminate surrounding potted greenery, climbing vines, and stone walkways. A wooden railing separates the lush terrace from the quiet darkened silhouettes far beyond. Deep indigo night tones contrast softly with delicate amber highlights across her chart and hair.",
     "promptTokens": [
-      "sitting",
-      "observation catwalk",
-      "night sky",
+      "1girl",
+      "solo",
+      "seated on bench",
+      "holding star chart",
       "looking up",
-      "starfield",
+      "profile view",
+      "curious expression",
+      "calm wonder",
+      "night",
+      "rooftop garden",
+      "starry sky",
       "constellations",
-      "starlight",
-      "footlights",
-      "cat ears",
-      "crystal tail",
-      "wide shot"
+      "paper map",
+      "small lantern",
+      "wooden bench",
+      "potted plants",
+      "flower beds",
+      "wooden trellis",
+      "stone slabs",
+      "garden lights",
+      "indigo sky",
+      "warm amber glow",
+      "cool starlight",
+      "tranquil atmosphere",
+      "wide shot",
+      "open air",
+      "soft shadows",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "unfolded paper star chart held in hands",
+        "bbox": [
+          0.46,
+          0.38,
+          0.64,
+          0.58
+        ]
+      },
+      {
+        "caption": "potted garden foliage and glowing lantern",
+        "bbox": [
+          0.54,
+          0.04,
+          0.94,
+          0.32
+        ]
+      },
+      {
+        "caption": "clear starry indigo night sky above trellis",
+        "bbox": [
+          0.02,
+          0,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_pamphlet_table",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2916,
   "createdAt": "2026-11-04T04:23:37.003933500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "archetto_arknights_pamphlet_table",
     "characterId": "archetto_arknights",
@@ -12,31 +12,85 @@
     "title": "空弦 · 宣传单的折页",
     "category": "泰拉日常",
     "description": "空弦把宣传单按折痕一张张理齐，又检查地址有没有印错。你走过来时，她顺手递来一份，请你帮忙看看。",
-    "location": "舰内休息室",
-    "action": "整理一叠修道院宣传单",
+    "location": "上午光线清朗的休息室圆木桌前",
+    "action": "坐在桌前轻压纸张折痕，有条不紊地将一叠印刷宣传单整齐折页堆叠",
     "timeOfDay": "上午",
     "lighting": "窗边日光",
-    "camera": "中景，折页和桌面同框",
+    "camera": "wide crisp tabletop angle capturing neat fanned stacks of printed flyers, folded edges, and sunlit lounge seating",
     "mood": "认真",
-    "promptProse": "In a peaceful, sun-drenched ship lounge, Archetto meticulously arranges a neat stack of folded monastery pamphlets on a circular wooden table. Brilliant morning daylight pours through a large nearby window, casting soft shadows and highlighting the texture of the crisp, printed paper, while the warm, airy lounge background adds to the serene, industrious atmosphere.",
+    "promptProse": "Inside a breezy, sunlit lounge brightened by broad morning windows, she sits comfortably at a round timber table carefully creasing a crisp tri-fold pamphlet between her thumbs. Neat alternating stacks of freshly folded paper brochures sit aligned beside an untouched ceramic mug and a small dish of wooden paperclips. Her calm, diligent gaze focuses downward on matching each printed corner cleanly along the warm wood surface. Soft daylight slants across upholstered lounge benches, indoor potted ficus plants, and pale cream paneling in the calm background. Clean geometric paper folds and bright natural shadows bring cheerful order to the unhurried morning task.",
     "promptTokens": [
-      "lounge table",
-      "sitting",
-      "folding pamphlets",
-      "paper stack",
-      "morning window light",
-      "crisp paper texture",
-      "sunlight and shadows",
-      "serene lounge atmosphere",
-      "meticulous expression",
-      "medium shot"
+      "1girl",
+      "seated",
+      "leaning forward",
+      "folding paper",
+      "printed pamphlet",
+      "brochure stacks",
+      "focused expression",
+      "looking down",
+      "round wooden table",
+      "ceramic mug",
+      "paperclip tray",
+      "morning sunlight",
+      "tall windows",
+      "potted plants",
+      "lounge seating",
+      "cream paneling",
+      "crisp paper folds",
+      "wood grain",
+      "bright daytime",
+      "tidy arrangement",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "cheerful order",
+      "soft shadows",
+      "natural lighting",
+      "warm palette",
+      "calm atmosphere",
+      "clean framing"
     ],
-    "animaCaption": "Seated at a round wooden lounge table, she neatly aligns and folds a fresh stack of monastery pamphlets with calm, meticulous care. Bright morning window daylight casts crisp shadows across the printed pages.",
-    "recommendedSize": "1152x1536",
+    "animaCaption": "Sitting at a round wooden table in a bright morning lounge, she leans forward gently to crease the crisp edges of a printed paper pamphlet. Several neatly finished stacks of folded brochures rest lined beside a ceramic mug and a tiny tray of clips. Her attentive, pleasant gaze watches her thumbs smooth each fold precisely across the warm timber grain. Natural sunlight from tall windows softly illuminates pale walls, cushioned seating, and leafy potted plants in the background. Crisp paper textures and balanced daytime warmth create a tidy, uplifting morning vignette.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "pamphlet stacks",
+        "bbox": [
+          0.54,
+          0.36,
+          0.82,
+          0.78
+        ]
+      },
+      {
+        "caption": "wooden table",
+        "bbox": [
+          0.52,
+          0.1,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "ceramic mug",
+        "bbox": [
+          0.44,
+          0.74,
+          0.58,
+          0.84
+        ]
+      }
+    ]
   }
 }

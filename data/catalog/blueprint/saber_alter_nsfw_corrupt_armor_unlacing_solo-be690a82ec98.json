@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_nsfw_corrupt_armor_unlacing_solo",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 228,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "saber_alter_nsfw_corrupt_armor_unlacing_solo",
-    "title": "黑呆 · 漆黑哥特战铠半褪与锁骨暗纹自持",
+    "title": "黑呆 · 月影王座间的沉静长跪",
     "category": "卸甲事故",
     "characterId": "artoria_pendragon_alter",
     "description": "破败阴森的黑色王座圣殿内，阿尔托莉雅·Alter单手拄着暗红光芒缭绕的誓约胜利之剑。身上的漆黑哥特板甲搭扣完全解开，沉重的黑铁胸甲半滑脱下坠，露出一对饱满白皙、极具力量线条与肉感的丰满雪乳，挺立嫣红的乳尖在黑甲的反衬下散发着冷艳的光泽。锁骨处的黑化血丝暗纹因体内魔力奔涌而散发微弱的赤红暗芒，引发全身潮红发热。黑呆单膝跪地，一只手扶着拄地的剑柄，另一只手探入战裙下摆贴着平坦紧致的下腹深入腿心自抚，暗金色的眼眸泛起狂乱的水汽与屈辱的动情，咬牙冷酷低语——「唔……身体的魔力炉心……竟然发热到了这种地步……休想看到本王这副狼狈沉沦的姿态……！」",
     "location": "黑曜石王座之间冰凉坚硬的大理石地砖上",
-    "action": "单膝跪地，胸甲解开，一手拄剑支撑，另一手探入裙下自抚，暗红魔纹泛光",
+    "action": "单膝跪于黑曜石台阶旁，双手搭在剑柄上低首望向地砖映出的清冷月光",
     "timeOfDay": "深夜月影",
     "lighting": "破碎胸甲缝隙暗红魔能与清冷月光",
-    "camera": "dramatic slightly low three-quarter gothic-chamber angle catching unlatched blackened armor, glowing collarbone circuits, and moonlight dome, cowboy shot",
+    "camera": "dramatic low-angle three-quarter shot sweeping across the obsidian throne hall",
     "mood": "暴君动情",
     "sceneTags": [
       "throne_room",
@@ -37,29 +37,40 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Framed from a dramatic slightly low three-quarter perspective beneath the broken moonlit dome, Saber Alter kneels on one knee with her heavy black breastplate removed, leaning on her dark sword while slipping her other hand beneath her skirt amidst glowing crimson circuits and warm chandelier light.",
+    "promptProse": "In the cavernous stillness of an obsidian throne hall, she rests on one knee beside a cracked step of polished black marble. Both hands settle firmly over the crossguard of a heavy dark broadsword planted upright between the cold stone tiles. Her brow lowers slightly as her gaze traces the fractured reflection of silver moonlight stretching across the mirrored floor. Faint crimson dust motes drift along a single high lancet beam cutting cleanly through the deep charcoal vaulted shadows. The stark diagonal light lends solemn weight and austere beauty to the silent medieval chamber.",
     "promptTokens": [
-      "unlacing armor",
-      "damaged armor",
-      "breastplate removed",
-      "black camisole",
-      "heavy breathing",
-      "blush",
+      "1girl",
+      "solo",
       "kneeling",
-      "gothic bedroom",
-      "warm chandelier",
-      "soft ambient light",
-      "rim light",
-      "velvet chair",
-      "bright moonlight",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "one knee down",
+      "resting hands on sword",
+      "dark broadsword",
+      "off-camera gaze",
+      "downcast eyes",
+      "solemn expression",
+      "obsidian marble",
+      "throne hall",
+      "gothic interior",
+      "stone steps",
+      "moonlight beam",
+      "silver reflection",
+      "vaulted ceiling",
+      "tall pillars",
+      "dust motes",
+      "deep shadows",
+      "high contrast",
+      "cool palette",
+      "dramatic lighting",
+      "low-angle three-quarter shot",
+      "austere atmosphere",
+      "midnight",
+      "architectural depth",
+      "cracked tile",
+      "medieval stone",
+      "quiet stillness"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "All",
     "outfitId": "official_black_armor",
@@ -74,6 +85,41 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwProse": "",
     "nsfwTokens": [],
-    "animaCaption": "Framed from a dramatic slightly low three-quarter angle in the moonlit gothic chamber, kneeling Saber Alter unlatches her blackened breastplate exposing bare breasts and glowing crimson collarbone circuits while bracing on her sword with one hand and slipping the other beneath her skirt."
+    "animaCaption": "She kneels on one knee atop polished obsidian marble tiles inside a towering shadowy throne hall under late-night moonlight. Both hands rest composedly atop the hilt of a dark broadsword planted straight into the stone seam before her. Her head angles downward off-camera, fixed on bright silver reflections pooling across the cold marble floor. High Gothic lancet windows slice crisp pale beams through faint drifting dust and vaulted obsidian pillars. A dramatic low-angle three-quarter framing underscores the austere solitude and solemn tension.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.92,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy dark broadsword planted upright in the floor seam",
+        "bbox": [
+          0.3,
+          0.56,
+          0.9,
+          0.68
+        ]
+      },
+      {
+        "caption": "polished obsidian marble steps and reflective tiles",
+        "bbox": [
+          0.58,
+          0.02,
+          0.99,
+          0.98
+        ]
+      },
+      {
+        "caption": "tall gothic stone pillar catching pale moonlight",
+        "bbox": [
+          0.02,
+          0.72,
+          0.86,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_r18_b7_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1626,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
   "data": {
     "id": "kasugano_sora_r18_b7_04",
-    "title": "春日野穹 · 禁忌门扉榻榻米上的绝望独奏",
+    "title": "春日野穹 · 深夜玄关隔门的寂寥独处",
     "category": "私密自持",
     "characterId": "kasugano_sora",
-    "description": "所有禁忌打破后的执迷之夜。穹完全赤裸地仰躺在玄关铺就的草席上，银白长发披散如雪。双手毫无节制地在泥泞泛滥的私处疯狂抽动，泪水打湿了脸颊，流露出对世俗伦理的绝对背叛与献身——「悠……穹的身体……已经彻底变成悠的形状了……哈啊……」",
-    "location": "老宅玄关隔门·深夜",
-    "action": "仰卧玄关草席全裸自抚抽送，银发如雪散落，双腿大开失神高潮痛哭",
+    "description": "深夜的老宅玄关榻榻米边，她蜷坐于微凉的门扉阴影下，低头望着散落在草席边缘的浅色发饰与月光。",
+    "location": "老宅玄关隔门旁的榻榻米边缘",
+    "action": "屈膝蜷坐在玄关木框旁的草席上，单手轻靠门棂，目光落在地面长长倾斜的纸门影子上",
     "timeOfDay": "night",
-    "lighting": "silver_moonlight",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "走廊微弱的琥珀壁灯从门缝透入，与院外冷白月色在草席上切出狭长明暗带",
+    "camera": "低角度斜向广角构图，突出空旷寂静的空间感，宽画幅",
+    "mood": "孤寂清冷、深沉静谧",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,22 +30,39 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "Adult Sora lies on the tatami by the sliding door, fingering herself and calling her brother’s name in the moonlight. Her loose white hair spreads across the mat.",
+    "promptProse": "She curls sideways on the woven tatami beside a sliding wooden entryway door, resting one hand gently against the dark timber frame while gazing off-camera across the floor shadows. The weathered fusuma panel, a small ceramic incense holder, and a pale paper lantern resting unlit on the floor define the foreground. Small clutter includes a forgotten glass marble, a folded handkerchief lying beside the sill, and a faint curl of ash inside the saucer. To the left extends the recessed wooden step of the foyer, to the right runs a textured plaster wall, and behind her glows the narrow frosted transom above the hallway. Cool moonlight slicing through the doorway contrasts with dim amber lantern bounce as dust drifts slowly in the narrow beam, framed from a candid low diagonal wide angle.",
     "promptTokens": [
-      "nude",
-      "masturbation",
-      "fingering",
-      "on back",
-      "spread legs",
-      "tatami",
-      "shoji",
-      "moonlight",
-      "adult",
-      "lying on back",
-      "loose hair"
+      "curling on tatami",
+      "leaning against door frame",
+      "off-camera gaze",
+      "looking at floor",
+      "old japanese house",
+      "sliding wooden door",
+      "fusuma panel",
+      "woven tatami mat",
+      "ceramic incense holder",
+      "paper lantern",
+      "glass marble",
+      "wooden door sill",
+      "plaster wall",
+      "recessed foyer",
+      "frosted transom window",
+      "narrow light beam",
+      "cool moonlight",
+      "amber bounce light",
+      "dramatic shadows",
+      "floating dust",
+      "low diagonal angle",
+      "wide environmental framing",
+      "quiet night",
+      "solitary atmosphere",
+      "melancholic mood",
+      "minimalist space",
+      "textured wood grain",
+      "cinematic stillness"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -71,6 +88,41 @@
       "hair down"
     ],
     "identityProseOverride": "Sora Kasugano from Yosuga no Sora, with long loose white hair, antenna-like hair strands and grey eyes.",
-    "animaCaption": "Lying on her back with her legs parted, her loose hair spreads across the tatami beside the sliding door."
+    "animaCaption": "She curls sideways on woven tatami beside a wooden sliding door, resting one hand on the timber frame while gazing off-camera at floor shadows. A weathered fusuma panel, ceramic incense holder, and unlit paper lantern anchor the foreground. A glass marble, folded handkerchief, and fine ash sit near the sill. Left lies the recessed foyer step, right runs a plaster wall, and behind stretches the dim hallway transom. Cold moonlight cuts against faint amber bounce while dust drifts, framed from a low diagonal wide angle.",
+    "mossCharacterBox": [
+      0.3,
+      0.3,
+      0.92,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "sliding wooden entryway door frame",
+        "bbox": [
+          0.08,
+          0.04,
+          0.9,
+          0.32
+        ]
+      },
+      {
+        "caption": "ceramic incense holder and unlit lantern",
+        "bbox": [
+          0.68,
+          0.7,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "textured plaster wall with dim transom glow",
+        "bbox": [
+          0.1,
+          0.68,
+          0.6,
+          0.96
+        ]
+      }
+    ]
   }
 }

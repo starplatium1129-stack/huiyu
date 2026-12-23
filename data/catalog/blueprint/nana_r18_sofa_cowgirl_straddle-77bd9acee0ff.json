@@ -1,47 +1,62 @@
 {
   "kind": "blueprint",
   "id": "nana_r18_sofa_cowgirl_straddle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1276,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "跨坐沙发靠垫，一手扶住靠垫，尾巴与腿分开。",
+    "action": "屈腿斜靠在深色真皮大沙发的靠垫间，一手轻按柔软扶手，另一手轻抚抱枕边角，眼神带着几分倦意与傲娇望向客厅昏暗的角落。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, low angle, sofa cushion visible",
+    "camera": "斜侧低视角近景抓拍，以茶几上的玻璃杯与抱枕层次营造纵深",
     "category": "深层欢愉",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
       "cowgirl"
     ],
-    "description": "娜娜独自跨坐在客厅沙发的靠垫上，一手扶住靠垫，尾巴放在腿外侧。落地灯在沙发边缘留下温暖的亮线。",
+    "description": "深夜幽静的客厅灯光柔和，她歪靠在宽大的深色真皮沙发软垫上，双手轻轻抓着抱枕边角，微微嘟嘴偏头看向茶几上的夜灯。",
     "id": "nana_r18_sofa_cowgirl_straddle",
     "kreaStyleHint": "r18_sensual_cg",
-    "lighting": "客厅暗调落地灯照耀在起伏的雪肤与爱心恶魔尾巴上的温润反光",
-    "location": "客厅真皮大沙发中央骑乘姿态",
-    "mood": "极乐沉沦",
+    "lighting": "角落暖橘色落地灯在真皮沙发表面洒出柔和反光，窗外深蓝夜色显得安静微凉",
+    "location": "深夜微光流淌的居家客厅宽大真皮沙发",
+    "mood": "慵懒随性、深夜独处的微暖安静",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "casual_denim_no_pet",
-    "promptProse": "Adult Nana sits astride the sofa cushion with her top raised and shorts pulled aside, gripping the cushion while fingering herself; her tail rests clear of her legs. The floor lamp leaves a warm line along the sofa edge.",
+    "promptProse": "She lounges crookedly across the deep cushions of a wide dark leather sofa, tucking her legs sideways while gripping the edge of a soft accent pillow and glancing toward the dim glow of a corner lamp. Nearby rest a gleaming low glass coffee table, a half-full tumbler of cold water resting on a cork coaster, and a chunky knit throw bunched loosely beside her elbow. Small details include a misplaced wooden hair comb, a pair of neatly stacked magazines, and a half-peeled mandarin left on a tiny ceramic plate. To the left, tall window blinds hold back the quiet midnight city haze; to the right, a low wooden media console and potted indoor palm fade into deep shadow. Soft amber lamplight gleams along the dark leather creases against cool blue night tones as faint breeze moves the palm fronds, in a candid angled side view.",
     "promptTokens": [
-      "dark red crop top",
-      "denim shorts",
-      "shirt lift",
-      "shorts aside",
-      "demon tail",
-      "straddling",
-      "fingering",
-      "sofa cushion",
-      "hand on cushion",
-      "tail beside legs",
-      "floor lamp",
-      "medium shot",
-      "from below"
+      "lounging on leather sofa",
+      "legs tucked sideways",
+      "holding soft pillow",
+      "looking toward lamp",
+      "off-camera gaze",
+      "midnight living room",
+      "dark leather sofa",
+      "glass coffee table",
+      "water tumbler",
+      "cork coaster",
+      "knit throw blanket",
+      "wooden hair comb",
+      "stacked magazines",
+      "ceramic plate",
+      "mandarin orange",
+      "window blinds",
+      "wooden media console",
+      "potted indoor palm",
+      "amber corner lamp",
+      "leather surface gleams",
+      "cool blue night",
+      "warm cool contrast",
+      "candid angled shot",
+      "slight low angle",
+      "shallow depth of field",
+      "lazy cozy mood",
+      "quiet late night vibe",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl",
@@ -52,7 +67,42 @@
       "fang"
     ],
     "timeOfDay": "深夜",
-    "title": "娜娜 · 沙发跨坐主动起伏与小虎牙娇吟",
-    "animaCaption": "One hand grips the cushion while her tail rests beside her legs, clear of her seated pose."
+    "title": "娜娜 · 深夜沙发的慵懒蜷坐",
+    "animaCaption": "She lounges sideways on a wide dark leather sofa, holding the edge of a soft pillow while glancing lazily toward a dim corner lamp. A low glass coffee table, a cold water tumbler on a coaster, and a bunched knit throw anchor the foreground. A wooden comb, stacked magazines, and a small plate with a mandarin add casual clutter. Window blinds obscure midnight haze on the left, while a media console and indoor palm recede rightward. Warm amber lamplight gleams on dark leather against cool blue shadows in a candid angled view.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass coffee table holding a tumbler and small plate of fruit",
+        "bbox": [
+          0.62,
+          0.58,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "soft knit throw bunched loosely across the sofa armrest",
+        "bbox": [
+          0.46,
+          0.08,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "potted indoor palm beside the wooden media console",
+        "bbox": [
+          0.14,
+          0.72,
+          0.58,
+          0.95
+        ]
+      }
+    ]
   }
 }

@@ -1,48 +1,94 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_canyon_leap_slime_cleave",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2543,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "delta_shadow_canyon_leap_slime_cleave",
-    "title": "德尔塔 · 暖冬午后的绒毯求摸肚皮",
+    "title": "德尔塔 · 暖冬午后的绒毯惬意",
     "category": "温情依偎",
     "outfitId": "fluffy_dog_hoodie",
-    "description": "暖炉火光跳动的温馨客厅绒毯上，德尔塔穿着毛绒狗狗卫衣四脚朝天地仰面躺着。毛茸茸的犬耳微颤，大尾巴在身后欢快拍打地面，两只小手搭在软软的肚皮上，眼巴巴地哼唧着求摸肚子。",
-    "location": "cozy living room hearth rug with crackling fireplace",
-    "action": "穿着毛绒狗狗卫衣四脚朝天地仰面躺着，毛茸茸的犬耳微颤，大尾巴在身后欢快拍打地面",
+    "description": "午后温暖的壁炉客厅里，她舒展地仰躺在厚实绒毯上，耳尖轻动，眼神惬意地望向跳动的炉火光影。",
+    "location": "铺着厚绒毯的温馨壁炉客厅",
+    "action": "舒展地仰躺在壁炉前的厚实绒毯上放松休息，侧头望向跳跃的壁炉火光。",
     "timeOfDay": "afternoon",
-    "lighting": "warm flickering fireplace glow blended with soft afternoon window sunlight",
-    "camera": "medium shot",
-    "mood": "温存与俏皮",
-    "promptProse": "Lying playfully on her back on the living room rug wearing a fluffy hoodie, dog-girl Delta curls her tail happily and begs for belly rubs with an adorable fanged smile.",
+    "lighting": "噼啪作响的壁炉火光洒下温暖橘红辉光，与窗外微冷午后天光交织",
+    "camera": "略低平视斜角，沿绒毯纹理与茶几边缘贴近地面取景",
+    "mood": "慵懒暖心、安心依偎、毛茸茸治愈",
+    "promptProse": "She reclines lazily across a thick cream hearth rug with her shoulders relaxed and chin angled sideways, watching the flickering flames inside a crackling stone fireplace. A plump woven floor cushion rests beneath her arm alongside a chewed wooden throw toy and a heavy ceramic mug on a low wooden coaster. Fine tufts of carpet fiber catch stray sparks of light, a crumpled throw edge bunches near the hearthstone, and dried pine cones spill from a small wicker basket. A soot-darkened brick hearth and stacked firewood logs dominate the left foreground, while the right background opens onto a cushioned armchair, a low coffee table, and a frosty window framing soft afternoon snow. Rich amber firelight dances against cool pale winter daylight from the window as embers rise briefly, captured from a candid low ground-level angle.",
     "promptTokens": [
-      "living room",
-      "fur rug",
-      "fireplace",
-      "lying on back",
-      "belly",
-      "hands on chest",
-      "dog ears",
-      "dog tail",
-      "wagging tail",
-      "open mouth",
-      "fanged smile",
-      "pleading eyes",
-      "heavy blush",
-      "fire glow",
-      "warm lighting",
-      "medium shot"
+      "reclining on hearth rug",
+      "off-camera gaze",
+      "looking at fireplace flames",
+      "thick cream rug",
+      "crackling stone fireplace",
+      "stacked firewood logs",
+      "woven floor cushion",
+      "wooden throw toy",
+      "ceramic mug coaster",
+      "wicker pine cone basket",
+      "soot-darkened brick hearth",
+      "cozy armchair",
+      "low coffee table",
+      "frosty winter window",
+      "soft falling snow",
+      "amber firelight glow",
+      "cool winter daylight",
+      "rising floating embers",
+      "warm cozy mood",
+      "lazy afternoon comfort",
+      "low ground-level angle",
+      "candid diagonal framing",
+      "shallow depth of field",
+      "photo background",
+      "plush textile textures",
+      "glowing shadows",
+      "peaceful hearth warmth"
     ],
-    "animaCaption": "Lying on her back on the cozy hearth rug, she wags her tail and begs for belly rubs with an adorable fanged grin.",
+    "animaCaption": "She reclines comfortably on a thick cream hearth rug, turning her head calmly toward crackling flames in a stone fireplace. A woven floor cushion supports her arm beside a wooden toy and a ceramic mug on a coaster. Plush rug fibers catch firelight, a rumpled corner bunches near stone, and pine cones rest inside a wicker basket. Brick hearth masonry and stacked logs fill the left while an armchair and frosty winter window appear on the right. Warm orange embers contrast with cool pale window light as tiny sparks float, shot from a candid low angle.",
     "characterId": "delta_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.36,
+      0.28,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling brick fireplace with burning logs and glowing embers",
+        "bbox": [
+          0.16,
+          0.02,
+          0.74,
+          0.28
+        ]
+      },
+      {
+        "caption": "wicker basket overflowing with dried pine cones beside stacked firewood",
+        "bbox": [
+          0.64,
+          0.06,
+          0.94,
+          0.24
+        ]
+      },
+      {
+        "caption": "frosty window overlooking soft afternoon winter snow",
+        "bbox": [
+          0.06,
+          0.72,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

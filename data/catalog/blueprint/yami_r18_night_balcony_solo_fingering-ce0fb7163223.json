@@ -1,49 +1,63 @@
 {
   "kind": "blueprint",
   "id": "yami_r18_night_balcony_solo_fingering",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1233,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "靠在阳台栏杆撩裙微张双腿，单手掩面，另一手轻柔抚弄私密花径，月下红眸水汽弥漫",
+    "action": "斜坐在铺设软垫的阳台藤椅旁，背靠金属栏杆，一手轻抵额角侧首望向远方城市夜色。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, seated intimacy, focus on flushed face and delicate finger touch",
+    "camera": "阳台斜角低机位侧拍，借前景盆栽绿叶虚化边角，展现夜色开阔感与静谧情绪",
     "category": "私密探索",
     "characterId": "golden_darkness",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜微风轻拂的高层露天阳台上，小暗背靠着汉白玉护栏坐在柔软毛毯上。黑色蕾丝睡裙下摆被轻轻撩起推至大腿上方，纤细白嫩的双腿微微分开。她一只手捂住发烫通红的面颊，另一只白皙纤细的指尖在湿润花径间羞涩探索。清凉的夜风吹拂着她发烫的肌肤，红眸迷离地仰望着天边清冷皎洁的明月，唇边溢出羞涩轻柔的娇吟——「哈啊……脑子里……全都是那个笨蛋扑倒我的画面……身体好热……」",
+    "description": "深夜微凉的高层露天阳台上，她安静蜷坐在软垫扶手边，一手轻托下颌仰望明月，神情沉静而带着柔和思绪。",
     "id": "yami_r18_night_balcony_solo_fingering",
     "kreaStyleHint": "r18_sensual_cg",
-    "lighting": "高空皎洁银白月色斜射在光滑白皙大腿与纤细身姿上的冷艳轮廓光",
-    "location": "公寓高层露天阳台软垫坐姿",
-    "mood": "极乐沉沦",
+    "lighting": "清冷银白月光勾勒出金属栏杆与远方灯火轮廓，与室内透出的柔暖壁灯形成对照",
+    "location": "月色清朗、微风拂面的高层公寓露天阳台",
+    "mood": "清冷、沉静、深夜独处时的微暖慰藉",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_lace_negligee",
-    "promptProse": "Adult Yami sits on the soft blanket with her back against the marble balcony railing, one hand against her flushed cheek and the other beneath the raised negligee. Silver moonlight outlines her hair and the nearby stone.",
+    "promptProse": "Seated quietly on a low cushioned balcony seat against the cool railing, she gazes far off-camera toward glowing city horizons while resting one hand lightly beneath her chin in quiet reflection. Placed beside her on a wrought-iron side table rest an unread pocket paperback, a porcelain saucer with a half-warm teacup, and a small glass wind lantern casting steady light. Stray fallen petals from a railing planter, faint dew beads across the metal edge, and a folded paper bookmark soften the outdoor terrace clutter. Potted leafy shrubs cluster neatly along the left railing, dark glass sliding doors glow faintly amber from the right, and distant high-rise silhouettes shimmer beneath a pale moon in the background. Silver moonlight balances soft interior warmth as night breeze stirs nearby foliage across a low diagonal candid frame.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "black lace negligee",
-      "skirt lift",
-      "sitting",
-      "hand on cheek",
-      "masturbation",
-      "blanket",
-      "balcony",
+      "seated",
+      "balcony chair",
+      "leaning on railing",
+      "photo background",
+      "looking away",
+      "off-camera gaze",
+      "hand under chin",
+      "quiet reflection",
+      "wrought-iron table",
+      "pocket paperback",
+      "porcelain teacup",
+      "glass wind lantern",
+      "potted shrubs",
+      "dew drops",
+      "fallen petals",
+      "sliding glass door",
+      "city skyline",
       "moonlight",
-      "back against railing",
-      "blush",
-      "rim light",
-      "medium shot"
+      "amber indoor glow",
+      "cool warm contrast",
+      "night breeze",
+      "swaying leaves",
+      "serene night",
+      "contemplative mood",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -57,7 +71,42 @@
       "very_long_hair"
     ],
     "timeOfDay": "深夜",
-    "title": "金色暗影 · 月下阳台的私密情愫抚弄",
-    "animaCaption": "Her back rests against the railing while one hand touches her flushed cheek above the blanket."
+    "title": "金色暗影 · 深夜月光阳台的静思靠坐",
+    "animaCaption": "Seated on a cushioned balcony chair against the railing, she looks off-camera toward distant city lights with one hand resting softly beneath her chin. A pocket book, porcelain teacup, and glowing glass lantern occupy a small iron side table. Fallen petals, dew beads, and a paper bookmark lend subtle terrace detail. Potted shrubs line the left rail, glowing sliding doors stand right, and high-rise silhouettes fade under moonlight behind. Cool lunar glow balances soft indoor warmth as leaves stir in a low diagonal candid shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "potted leafy shrubs arranged along the balcony railing",
+        "bbox": [
+          0.34,
+          0.02,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "a glowing glass sliding door leading indoors",
+        "bbox": [
+          0.06,
+          0.72,
+          0.84,
+          0.98
+        ]
+      },
+      {
+        "caption": "a wrought-iron side table with a teacup and lantern",
+        "bbox": [
+          0.58,
+          0.44,
+          0.88,
+          0.68
+        ]
+      }
+    ]
   }
 }

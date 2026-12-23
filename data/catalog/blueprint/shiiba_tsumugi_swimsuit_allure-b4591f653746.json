@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3496,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "shiiba_tsumugi_swimsuit_allure",
     "characterId": "shiiba_tsumugi",
-    "title": "椎叶紬 · 遮阳棚角整理浮板被夸奖后的局促低头",
+    "title": "椎叶紬 · 遮阳棚角整理浮板的腼腆低头",
     "category": "夏日海滩",
-    "action": "抱着一块深蓝色的训练浮板坐在更衣棚长凳边，双手抓紧浮板边缘遮挡胸口，微微红着脸把视线移向侧方",
-    "location": "公众海滨浴场边缘较为安静的木质遮阳休憩长廊",
+    "action": "坐在木质长凳边缘怀抱深蓝色训练浮板，双颊微红地把目光羞怯移向海风吹过的侧方",
+    "location": "午后海滨浴场边缘安静的木质遮阳休憩长廊",
     "timeOfDay": "午后阳光",
     "lighting": "木质遮阳顶棚投射出条条分明的光影，金色的海滩强光在墨绿背心边缘打出柔和的反光",
-    "camera": "slightly high three-quarter pavilion-bench angle looking down past striped sun slats at her shy blush, medium shot",
+    "camera": "shaded pavilion side framing contrasting cool wooden bench slats against bright sunlit ocean surf beyond",
     "mood": "假小子内心的娇羞、猝不及防的心动与可爱的局促",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "平时总是习惯了男装打扮，突然换上展露双肩与腰腹的运动泳装，紬浑身都觉得不对劲。她把训练浮板紧紧抱在胸前当成盾牌，短发下的耳尖红得几乎要滴血。听到了你发自真心的赞美，她结结巴巴地把脸埋低在浮板后方，小声辩解——「别、别用那种温柔的眼神看我啦！我这种毫无女人味的平胸身材，穿什么泳装都不会好看的……唔，真、真的觉得适合我吗？你可不准骗我啊……」",
     "outfitId": "azure_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,23 +39,36 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "sitting on wooden bench",
-      "shaded beachfront pavilion",
-      "hugging blue foam kickboard to chest",
-      "flushed embarrassed blush",
-      "bright red ears",
-      "looking away shyly",
-      "striped afternoon sunlight through slats",
-      "outdoors",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "photo background",
+      "seaside wooden pavilion",
+      "seated on wooden bench",
+      "holding blue foam kickboard",
+      "shy sideways blushing gaze",
+      "slatted timber roof shade",
+      "striped afternoon shadows",
+      "bright turquoise ocean",
+      "distant white sailboats",
+      "weathered wooden pillars",
+      "sandy boardwalk edge",
+      "crisp coastal daylight",
+      "shallow depth of field",
+      "realistic beach setting",
+      "bashful poised posture",
+      "warm sunlit horizon",
+      "cool pavilion shade",
+      "deep blue foam texture",
+      "pale clear summer sky",
+      "side pavilion framing",
+      "gentle ocean breeze",
+      "quiet midday retreat",
+      "vivid blue and cedar",
+      "soft backlit edges",
+      "relaxed summer pause",
+      "wholesome coastal calm"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from a warm slightly high three-quarter perspective beneath a quiet beachfront rest pavilion, Tsumugi sits on a wooden bench in her olive-green cropped tankini and dark board shorts, hugging a blue swim kickboard tightly to her chest while looking bashfully aside under striped afternoon sunlight.",
-    "animaCaption": "Viewed from a warm slightly high three-quarter angle beneath the slatted beach pavilion, Tsumugi hugs a blue kickboard tight against her olive-green sporty tankini and board shorts, glancing shyly away with crimson ears.",
+    "promptProse": "Beneath the slatted timber roof of a quiet seaside rest pavilion, she sits perched modestly on a weathered wooden bench. Both hands grip the curved edges of a deep-blue foam kickboard hugged snugly in front of her chest. Bright coastal afternoon sunlight slants sharply onto the sandy boardwalk, casting crisp striped pergola shadows across the timber decking and her resting knees. Her shy, faintly blushing gaze turns gently sideways toward distant white sails gliding across calm turquoise water, completely off-camera. Cool pavilion shade and sunlit sea breeze blend seamlessly into wholesome summer coastal calm.",
+    "animaCaption": "She sits neatly on a wooden bench beneath a shaded seaside pavilion, hugging a deep-blue foam kickboard gently to her chest. Both hands grip the rounded edges of the board while her shy gaze drifts sideways toward shimmering ocean waves. Slatted overhead beams cast crisp golden afternoon stripes across the timber decking and sandy ground. Distant bright sea foam and pale coastal sky glow warmly behind the quiet wooden pillars. Soft bashful energy blends naturally with breezy sunlit beach charm.",
     "nsfwTokens": [
       "swimsuit",
       "green tankini",
@@ -67,6 +80,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a sporty olive-green and charcoal two-piece tankini with a cropped racerback top, black trim, and low-rise board shorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "blue foam kickboard",
+        "bbox": [
+          0.42,
+          0.34,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "caption": "wooden pavilion bench",
+        "bbox": [
+          0.56,
+          0.12,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "turquoise ocean surf",
+        "bbox": [
+          0.18,
+          0.62,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

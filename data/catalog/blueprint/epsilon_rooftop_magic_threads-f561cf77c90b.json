@@ -1,45 +1,94 @@
 {
   "kind": "blueprint",
   "id": "epsilon_rooftop_magic_threads",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2481,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "epsilon_rooftop_magic_threads",
     "characterId": "epsilon_shadow",
     "outfitId": "piano_teacher_blouse",
-    "title": "厄普西隆 · 琴房午后的指尖合奏教学",
+    "title": "厄普西隆 · 琴房午后的指尖韵律",
     "category": "高雅琴韵",
     "description": "午后静谧高雅的私人琴房内，厄普西隆在黑色三角钢琴前挨坐身旁，纤细双手轻叠指尖悉心指导，眼神既骄傲又藏着甜蜜的心跳。",
-    "recommendedSize": "832x1216",
-    "location": "elegant sunlit private piano music room with grand piano",
-    "action": "在黑色三角钢琴前挨坐身旁，纤细双手轻叠指尖悉心指导，眼神既骄傲又藏着甜蜜的心跳",
+    "recommendedSize": "1536x960",
+    "location": "阳光优雅的私人三角钢琴练习室",
+    "action": "端坐于黑色烤漆三角钢琴长凳上，纤细双手优雅悬落黑白琴键上方轻按和弦，嘴角带着骄傲又温柔的笑意凝视琴谱",
     "timeOfDay": "afternoon",
     "lighting": "soft golden window light casting gentle highlights on piano keys and sheer blouse",
-    "camera": "cowboy shot",
+    "camera": "elegant diagonal side shot sweeping along glossy grand piano keys and sunlit drapes",
     "mood": "浪漫温存",
-    "promptProse": "In a sunlit private music parlor, light blue-haired elf Epsilon sits closely on the grand piano bench, tenderly guiding hands over the ivory keys with a proud yet blushing smile.",
+    "promptProse": "She sits upright with poised elegance on a tufted dark bench before a glossy ebony grand piano in a sunlit private music room. Her slender fingers rest gracefully across ivory and dark keys, poised mid-chord as pale afternoon sunbeams shimmer brightly off the raised piano lid. Her calm gaze stays attentive on open engraved sheet music perched neatly on the carved wooden rack, lips curving into a proud yet softly tender smile. Tall paneled windows draped in cream sheer curtains reveal swaying garden treetops outside, while polished parquet flooring glows gently beneath gilded wall sconces. Warm diagonal framing lets the dramatic sweep of black lacquer guide the eye smoothly across quiet classical refinement.",
     "promptTokens": [
-      "music room",
-      "grand piano",
-      "sitting on piano bench",
-      "piano keys",
-      "guiding hands",
-      "finger touch",
-      "leaning close",
-      "sweet smile",
-      "proud expression",
-      "soft blush",
-      "window light",
-      "afternoon sun",
-      "cowboy shot"
+      "private music room",
+      "ebony grand piano",
+      "piano bench",
+      "seated gracefully",
+      "ivory piano keys",
+      "sheet music rack",
+      "engraved score",
+      "raised lacquer lid",
+      "afternoon sunlight",
+      "sheer cream curtains",
+      "arched windows",
+      "garden treetops",
+      "proud gentle smile",
+      "focused gaze",
+      "parquet wooden floor",
+      "gilded wall sconces",
+      "paneled white walls",
+      "warm diagonal light",
+      "glossy reflections",
+      "classical refinement",
+      "quiet atmosphere",
+      "graceful hands",
+      "soft depth blur",
+      "airy interior",
+      "golden rim light",
+      "elegant composition",
+      "natural warmth"
     ],
     "negativeTokens": [],
-    "animaCaption": "Leaning close on the piano bench to guide the viewer's fingers, she smiles with proud affection.",
+    "animaCaption": "During a sunlit afternoon, she sits composed at a polished black grand piano inside a refined private music hall. Both hands press smoothly across gleaming ivory keys while her focused eyes follow open classical sheet music resting on the tilted rack. A subtle smile carries quiet pride and gentle warmth as golden daylight glides along her profile and reflects brightly in the open lacquer lid. Sheer cream curtains sway beside tall arched windows framing quiet green canopy light above warm wooden floorboards. Diagonal wide framing balances dramatic ebony reflections with delicate afternoon serenity.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.21,
+      0.25,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "glossy ebony grand piano with open lid and ivory keys",
+        "bbox": [
+          0.36,
+          0.42,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "open engraved sheet music on wooden music rack",
+        "bbox": [
+          0.34,
+          0.5,
+          0.52,
+          0.69
+        ]
+      },
+      {
+        "caption": "tall sunlit windows draped with sheer cream curtains",
+        "bbox": [
+          0.04,
+          0.04,
+          0.72,
+          0.3
+        ]
+      }
+    ]
   }
 }

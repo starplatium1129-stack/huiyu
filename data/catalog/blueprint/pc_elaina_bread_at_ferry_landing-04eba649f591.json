@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_elaina_bread_at_ferry_landing",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3916,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_elaina_bread_at_ferry_landing",
     "characterId": "elaina",
@@ -12,27 +12,43 @@
     "title": "伊雷娜 · 渡口早餐先掰半块",
     "category": "旅行纪事",
     "description": "伊雷娜坐在渡船长椅上等靠岸，把刚买的硬面包掰成两半。河面晃出的光照着白衬衫领口和深灰马甲，带开衩的裙摆搭在长靴旁。她嚼着一小口面包，望向岸边指向下一站的木路标。",
-    "location": "河口渡船长椅",
-    "action": "把纸包里的面包掰成两半，目光越过船舷确认岸边的路标。",
+    "location": "晨雾缭绕的河口木质渡船长椅",
+    "action": "安静坐于渡船甲板磨损木质长椅上，双手将纸包里热腾腾的乡村面包轻掰成两半，目光越过船舷确认岸边木质路标",
     "timeOfDay": "清晨",
     "lighting": "reflected morning sunlight",
-    "camera": "cowboy shot, from side",
+    "camera": "serene wide river-ferry dawn shot gliding across misty silver water toward timber pier",
     "mood": "悠闲",
     "promptTokens": [
-      "boat",
-      "river",
-      "bench",
-      "sitting",
-      "bread",
-      "holding food",
-      "railing",
-      "morning",
-      "from side",
-      "sunlight",
-      "cowboy shot"
+      "wooden river ferry",
+      "weathered plank bench",
+      "seated relaxed",
+      "rustic loaf bread",
+      "brown wrapping paper",
+      "breaking bread in half",
+      "early morning mist",
+      "timber boat railing",
+      "painted wooden signpost",
+      "mossy riverside pier",
+      "silver-gold river",
+      "distant slate rooftops",
+      "coiled hemp rope",
+      "iron mooring bollard",
+      "curious attentive gaze",
+      "serene dawn light",
+      "drifting fog banks",
+      "rippling boat wake",
+      "solo travel mood",
+      "poetic stillness",
+      "warm bread crust",
+      "cool morning blues",
+      "wide river panorama",
+      "unrushed narrative",
+      "gentle reflections",
+      "natural wood grain",
+      "timeless charm"
     ],
-    "promptProse": "Seated on a ferry bench, she breaks a roll over its paper wrapping and looks across the rail to a wooden sign on shore. Reflected river light shimmers across the bench.",
-    "animaCaption": "She is already checking which path to take before the boat has docked.",
+    "promptProse": "She sits comfortably upon a weathered plank bench along the sunlit deck of a small wooden river ferry gliding gently toward shore through cool early-morning mist. Both hands break a crusty rustic loaf of warm bread cleanly in half over folded brown wrapping paper resting softly across her lap. Peering calmly over the curved timber gunwale, her curious eyes inspect the painted wooden signpost rising slowly from a mossy riverside landing pier ahead. Gentle ripples fan out silently behind the boat across pale silver-gold water reflecting drifting fog banks and distant slate rooftops waking beneath pale dawn. Unrushed panoramic balance celebrates serene travel storytelling, quiet morning hunger, and timeless riverside wonder.",
+    "animaCaption": "Aboard a quiet wooden river ferry crossing misty dawn water, she sits relaxed along a weathered deck bench holding warm bread wrapped in kraft paper. Breaking the crisp golden loaf neatly in half with both hands, she turns her attentive gaze past the timber railing toward an approaching wooden pier signpost. Thin morning fog drifts smoothly over pale silver river ripples reflecting soft sunrise warmth and muted riverside cottages. Coiled hemp mooring ropes and rustic iron bollards line the worn wooden boat deck. Calm horizontal framing evokes poetic solo travel, quiet wonder, and gentle early-morning stillness.",
     "sceneTags": [
       "boat",
       "river",
@@ -53,6 +69,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.23,
+      0.29,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "rustic golden bread loaf broken in half over kraft paper",
+        "bbox": [
+          0.54,
+          0.37,
+          0.7,
+          0.56
+        ]
+      },
+      {
+        "caption": "coiled hemp rope and timber railing along boat deck",
+        "bbox": [
+          0.58,
+          0.04,
+          0.94,
+          0.32
+        ]
+      },
+      {
+        "caption": "misty silver river and distant wooden pier signpost",
+        "bbox": [
+          0.16,
+          0.66,
+          0.64,
+          0.97
+        ]
+      }
+    ]
   }
 }

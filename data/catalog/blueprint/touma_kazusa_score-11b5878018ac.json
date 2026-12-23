@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_score",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2380,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "touma_kazusa_score",
     "characterId": "touma_kazusa",
@@ -12,34 +12,85 @@
     "title": "冬马和纱 · 谱页上的铅笔线",
     "category": "音乐练习",
     "description": "和纱停下练习，在谱页上用铅笔划出一个小节，目光仍停在那几行音符上。",
-    "location": "piano practice room",
-    "action": "和纱停下练习，在谱页上用铅笔划出一个小节，目光仍停在那几行音符上",
+    "location": "午后安静的钢琴练习室琴架前",
+    "action": "停下练习坐在琴凳上微微前倾，用铅笔在展开的乐谱页上细心划出一个小节标记",
     "timeOfDay": "afternoon",
     "lighting": "window light",
-    "camera": "medium shot",
+    "camera": "wide side-angle practice room composition focused on the sunlit music rack, graphite pencil mark, and glossy wood edge",
     "mood": "专注",
-    "promptProse": "Seated on an adjustable leather piano bench in a soundproofed practice room, Kazusa leans over the music rest with a sharp mechanical pencil, drawing an emphatic bracket around a difficult cadenza measure. Slanting late-afternoon sunlight catches the glossy ebony piano lid and her focused, furrowed brow as eraser crumbs gather on the score.",
+    "promptProse": "Inside a quiet piano studio washed in soft afternoon daylight, she pauses mid-rehearsal seated on the padded bench, leaning slightly forward toward the open printed score. Her slender fingers hold a sharpened wooden pencil steady against the staff lines, carefully drawing a crisp light bar marking across a tricky measure. Her focused gaze lingers intently along the inked notes while her opposite palm rests lightly near the cool edge of the polished keyboard fallboard. Faint window reflections glide across the lacquered dark wood beside a wooden metronome sitting still near the top panel. Crisp paper texture, gentle dust motes, and hushed studio acoustics shape an intimate moment of quiet musical discipline.",
     "promptTokens": [
-      "sitting",
-      "piano practice room",
+      "1girl",
+      "seated on bench",
+      "leaning forward",
+      "holding pencil",
+      "marking score",
       "sheet music",
-      "pencil",
-      "music stand",
-      "grand piano",
-      "leather piano bench",
-      "focused furrowed brow",
-      "ebony piano reflections",
-      "slanting afternoon sun",
-      "eraser crumbs",
-      "soft daylight",
-      "medium shot"
+      "musical notes",
+      "focused expression",
+      "looking down",
+      "wooden pencil",
+      "upright piano",
+      "music rack",
+      "metronome",
+      "lacquered wood",
+      "piano keys",
+      "afternoon daylight",
+      "practice room",
+      "window reflections",
+      "paper texture",
+      "dust motes",
+      "wide angle",
+      "side angle",
+      "depth of field",
+      "high detail",
+      "calm atmosphere",
+      "musical craft",
+      "photo background",
+      "soft shadows",
+      "muted palette"
     ],
-    "animaCaption": "On the leather piano bench, she leans over the music rest with a furrowed brow, bracketing a difficult measure on the score with her pencil. Slanting afternoon sunlight gleams off the glossy ebony lid and eraser crumbs.",
+    "animaCaption": "Seated at an upright piano in a sunlit practice room, she pauses to lean close over an open sheet music booklet propped along the wooden rack. Using a sharpened graphite pencil, she marks a neat small notation across a line of musical notes while studying the phrase intently. Her other hand rests relaxed against the glossy dark edge of the key cover. Soft afternoon daylight streams from a nearby window, illuminating fine paper fibers and a classic wooden metronome resting on top. Muted tones and calm spatial focus convey serene concentration and musical craft.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "sheet music",
+        "bbox": [
+          0.24,
+          0.42,
+          0.58,
+          0.78
+        ]
+      },
+      {
+        "caption": "metronome",
+        "bbox": [
+          0.08,
+          0.7,
+          0.26,
+          0.84
+        ]
+      },
+      {
+        "caption": "upright piano",
+        "bbox": [
+          0.06,
+          0.36,
+          0.9,
+          0.96
+        ]
+      }
+    ]
   }
 }

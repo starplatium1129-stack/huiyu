@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_r18_mansion",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 150,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "tohsaka_rin_r18_mansion",
-    "title": "远坂凛 · 魔术工房·暖炉夕照与红毛衣松垮过膝袜",
+    "title": "远坂凛 · 魔术工房与暖炉夕照",
     "category": "私密写真",
     "characterId": "tohsaka_rin",
     "description": "冬木市远坂邸地下魔术工房内，厚重红木书案与魔术典籍环绕。古董铸铁暖炉跳跃着柔和温润的木炭火光，斜射的夕阳暖光穿透高位气窗倾泻而下。凛身着标志性的赤红高领无袖毛衣，单膝踩在皮革圆凳边，双手正有些慌乱地重新整理双马尾的纯黑发带。黑色过膝长袜松垮地堆在小腿肚，修长双腿在夕光暖火下流转着蜜糖般的光泽。精致的脸颊透着不服输的浓郁红晕，澄澈的碧蓝眼眸带着傲娇与慌乱直视前方的你——「大、大笨蛋！进来之前为什么不敲门啊？！……才不是故意穿成这样的，只是魔力循环过热散热而已！……盯、盯着看够了没有？」",
-    "location": "远坂邸地下魔术工房，古董暖炉与红木实验台前",
-    "action": "单膝微踩圆凳，双手拢系双马尾黑发带，赤红毛衣与松垮过膝袜，碧蓝眼眸傲娇羞怒直视观众",
+    "location": "远坂邸地下古董暖炉与红木实验台前",
+    "action": "单膝轻抵圆木凳边，双手自然拢理长发，面带傲娇浅笑斜望壁炉跃动的暖橘火光",
     "timeOfDay": "黄昏",
     "lighting": "暖炉炭火橙红微光与高窗夕照暖光",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, eye level, cowboy shot",
+    "camera": "Rich dusk-lit workshop interior centered between hearth glow and desk",
     "mood": "知性大小姐的私密卸防与傲娇反差",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -38,34 +38,37 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "Rin stands facing the viewer in the warm workshop, resting one foot on the stool with slouched black stockings; her red virgin killer sweater reveals her slender collarbone, bare shoulders, and alluring sideboob as both hands adjust her twin-tail ribbons in the golden fireplace glow.",
+    "promptProse": "Inside an ornate subterranean workshop at dusk, she perches gracefully along a carved wooden stool near the glowing stone hearth and heavy mahogany workbench. Resting one knee lightly on the low rung while lifting both hands to gather her dark twin tails neatly, she throws a proud, slightly flustered glance toward the flickering amber flames. Antique brass astrolabes, tall glass alembics, and leather-bound grimoires crowd carefully along the cluttered tabletop under rich crimson firelight. Long horizontal beams of deep sunset filter faintly through a high basement grate, mingling softly with rising sparks inside the stone chimney. Layered mahogany grain and dancing orange highlights bathe the storied study in confident, timeless gothic warmth.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "red virgin killer sweater",
-      "open-side sweater",
-      "sideboob",
-      "bare shoulders",
-      "collarbone",
-      "bare arms",
-      "high leg cut",
-      "bare thighs",
-      "absolute territory",
-      "black thighhighs",
-      "slouched socks",
-      "foot on stool",
-      "adjusting hair ribbons",
-      "both hands on hair",
-      "blush",
-      "tsundere expression",
-      "magic workshop",
-      "alchemy desk",
-      "fireplace",
-      "warm hearth glow",
-      "sunset light",
-      "cowboy shot"
+      "1girl",
+      "solo",
+      "perched",
+      "wooden stool",
+      "adjusting hair",
+      "proud smile",
+      "looking aside",
+      "off-camera gaze",
+      "dark twin tails",
+      "mahogany workbench",
+      "stone hearth",
+      "fireplace flames",
+      "brass astrolabe",
+      "glass flasks",
+      "leather grimoires",
+      "basement workshop",
+      "dusk sunlight",
+      "amber firelight",
+      "crimson shadows",
+      "classical interior",
+      "high vent",
+      "dust motes",
+      "warm contrast",
+      "horizontal framing",
+      "shallow depth of field",
+      "fantasy study",
+      "gothic warmth",
+      "confident mood",
+      "rich textures"
     ],
     "negativeTokens": [
       "from behind",
@@ -74,6 +77,50 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Facing the viewer with a tsundere blush, her red open-side sweater reveals her sideboob, collarbone, and bare thighs by the hearth."
+    "animaCaption": "She sits poised beside an antique mahogany workbench inside a moody subterranean study during golden dusk. With one knee tucked up along the wooden stool rung, she raises both hands smoothly to neaten her long dark twin tails while glancing proudly toward the crackling fireplace. Polished brass instruments, glass flasks, and thick leather grimoires line the richly lit experimental desk nearby. Warm orange hearth glow dances across stone masonry, colliding delicately with cool dusk rays entering high basement vents. Deep shadows and sparkling reflections fill the classical workshop with energetic grace and noble elegance.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling stone hearth with glowing amber flames",
+        "bbox": [
+          0.22,
+          0.72,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "mahogany workbench with brass astrolabe and flasks",
+        "bbox": [
+          0.58,
+          0.04,
+          0.94,
+          0.4
+        ]
+      },
+      {
+        "caption": "carved round wooden stool beside desk",
+        "bbox": [
+          0.64,
+          0.36,
+          0.96,
+          0.66
+        ]
+      },
+      {
+        "caption": "high basement vent streaming dusk light",
+        "bbox": [
+          0.02,
+          0.06,
+          0.28,
+          0.36
+        ]
+      }
+    ]
   }
 }

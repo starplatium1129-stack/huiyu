@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_kasumigaoka_utaha_last_proof_at_bookseller",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3925,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_kasumigaoka_utaha_last_proof_at_bookseller",
     "characterId": "kasumigaoka_utaha",
@@ -13,28 +13,41 @@
     "category": "现代日常",
     "description": "店员已经开始收邻桌的空杯，霞之丘诗羽把校样翻回折角那页，给最后一句补了一道墨线。炭灰羊绒外套未脱，腰带压住象牙针织裙的褶皱。冬日侧光从金色表壳上滑到桌边，咖啡只剩一小口。",
     "location": "独立书店橱窗旁的木桌",
-    "action": "把校样翻回折角的一页，用钢笔划掉多余的句子。",
+    "action": "坐在临窗木桌旁低头将校样翻回折角一页，右手握着黑杆钢笔细细划掉多余字句",
     "timeOfDay": "冬日下午",
     "lighting": "winter window light and lamp light",
-    "camera": "cowboy shot, from side",
+    "camera": "quiet side three-quarter framing, soft winter afternoon window light",
     "mood": "沉着",
     "promptTokens": [
-      "bookstore",
-      "cafe",
-      "table",
-      "paper",
-      "pen",
-      "writing",
-      "looking down",
-      "window",
-      "coffee",
-      "sitting",
-      "sunlight",
-      "cowboy shot",
-      "from side"
+      "photo background",
+      "independent bookstore",
+      "dark oak table",
+      "display window",
+      "seated pose",
+      "leaning forward",
+      "galley proof pages",
+      "fountain pen",
+      "red ink edit",
+      "downward focus",
+      "composed half smile",
+      "ceramic teacup",
+      "brass bookends",
+      "tall timber bookshelves",
+      "dense paperbacks",
+      "winter afternoon light",
+      "slanted window rays",
+      "floating dust motes",
+      "literary calm",
+      "warm interior shadow",
+      "side framing",
+      "three quarter composition",
+      "tactile paper",
+      "quiet twilight",
+      "shallow depth",
+      "hushed elegance"
     ],
-    "promptProse": "Before the bookshop closes, she turns back to the folded page in her proofs and strikes one line with her pen. Winter sun from the shop window reaches the margin of the page.",
-    "animaCaption": "The last sip of coffee stays untouched while she finishes the correction.",
+    "promptProse": "Seated comfortably at a scarred dark-oak reading table beside the front display window of an independent bookshop, she leans gently over a neat stack of galley proofs. Her left fingertips press flat against a dog-eared manuscript page while her right hand draws a clean red ink stroke across a line using a slender fountain pen. Looking downward in absorbed editorial focus, she keeps a serene, composed half-smile touching her lips. Cool winter afternoon light slants through framed glass panes, catching floating dust motes, brass bookends, and a half-finished ceramic teacup. Tall timber bookshelves crammed with paperbacks dissolve softly behind her in hushed golden warmth.",
+    "animaCaption": "She sits quietly at a wooden table beside an independent bookstore window on a calm winter afternoon. Pressing down a folded galley proof page, she edits lines gracefully with a slender fountain pen while smiling softly in quiet focus. Pale slanted daylight illuminates manuscript stacks, a porcelain teacup, and polished oak wood grain right beside frosted window glass. Towering shelves lined densely with colorful books fade smoothly into warm shadow behind her. The side three-quarter framing captures literary calm, crisp paper textures, and unhurried focus.",
     "sceneTags": [
       "bookstore",
       "cafe",
@@ -57,6 +70,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "stack of dog-eared galley proof pages on oak table",
+        "bbox": [
+          0.58,
+          0.34,
+          0.88,
+          0.72
+        ]
+      },
+      {
+        "caption": "tall timber bookshelves crammed with books",
+        "bbox": [
+          0,
+          0,
+          0.72,
+          0.38
+        ]
+      },
+      {
+        "caption": "winter display window letting pale sunlight slant inside",
+        "bbox": [
+          0.02,
+          0.68,
+          0.66,
+          1
+        ]
+      }
+    ]
   }
 }

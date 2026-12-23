@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "isshiki_iroha_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3317,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "isshiki_iroha_swimsuit_allure",
     "characterId": "isshiki_iroha",
-    "title": "一色彩羽 · 遮阳伞底下的故意犯规大危机",
+    "title": "一色彩羽 · 遮阳伞底下的夏日午后",
     "category": "夏日海滩",
-    "action": "双手轻按膝头的雪纺开衫，微微歪着脑袋仰视，小脸涨红却故作受惊地双手护胸，露出招牌戏弄眼神",
+    "action": "歪着身子斜坐在软垫长椅上，单手轻托下巴微微歪头，唇边含着狡黠俏皮的浅笑望向波光粼粼的海平线。",
     "location": "临海木质休闲露台的双人遮阳伞软垫长椅",
     "timeOfDay": "午后两点",
     "lighting": "炎热的纯白正午光线被伞面过滤成温软粉润的室内调漫射光，照亮泛红的腮帮与光洁锁骨",
-    "camera": "close-up portrait from slightly high angle, heart-fluttering visual-novel heroine perspective",
+    "camera": "Bright sunlit three-quarter framing under crisp striped canvas shade, turquoise ocean sparkles dancing across the wooden deck behind her.",
     "mood": "假装防备、刻意撩拨中透出毫无掩饰的少女心动",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海浪声在午后的遮阳棚外轻轻拍打。一色彩羽侧坐在长椅垫上，身上的蕾丝开衫松垮垮地滑在肘弯，露出恰到好处的蜜桃色比基尼线条。看到你端着冰咖啡走近，她立刻双手护在胸前，眼睛骨碌碌一转，用甜得发腻却带着微颤的语调说道——「哇……学长，难道说刚才你一直盯着我的系带看吗？该不会是打算趁着海风把带子吹松的瞬间图谋不轨吧？……不行不行，虽然学长确实很可靠，但如果是告白的话，现在还太早了哦？……不过，咖啡可以分我一半♪」",
     "outfitId": "peach_lace_cardigan_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,23 +37,74 @@
       "afternoon_shade"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short brown hair",
-      "peach pink bikini",
-      "lace cardigan",
-      "hands crossed over chest playfully",
-      "blushing",
+      "coastal wooden terrace",
+      "afternoon sunlight",
+      "canvas beach umbrella",
+      "cushioned lounge bench",
+      "perched sideways",
+      "elbow on armrest",
       "tilted head",
-      "seaside lounge chair",
-      "soft afternoon shade",
-      "depth of field",
-      "cinematic lighting"
+      "playful smile",
+      "side gaze",
+      "off-camera gaze",
+      "flaxen hair",
+      "dappled sunlight",
+      "turquoise ocean",
+      "white deck railing",
+      "iced citrus glass",
+      "mint sprig",
+      "rattan side table",
+      "potted palm fronds",
+      "sea breeze",
+      "glittering waves",
+      "warm sunlit glow",
+      "breezy retreat",
+      "three-quarter framing",
+      "crisp shadows",
+      "shallow depth of field",
+      "summer vacation",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "promptProse": "Isshiki Iroha sits on a shaded beach lounger in her pastel peach halter bikini and lace cardigan, playfully covering her chest with mock-shock and a radiant, teasing blush.",
-    "animaCaption": "Gentle afternoon shadows play across her blushing cheeks as she delivers her signature delightfully calculated excuse.",
+    "promptProse": "Perched playfully sideways across a plush cream cushion bench resting on a sunlit coastal wooden terrace, she leans one elbow effortlessly along the woven armrest and tilts her chin toward her palm. Soft flaxen hair tumbles loosely over her shoulder as dappled sunlight filters delicately through the wide scalloped edge of a canvas beach umbrella overhead. Her cheeks glow lightly with warm afternoon sun while her playful eyes glint sideways toward the dazzling turquoise horizon beyond the white deck railing. A tall condensation-beaded iced citrus glass and fresh sprig of mint sit beside a small round rattan side table. Gentle sea breeze ripples potted palm fronds along the serene seaside retreat.",
+    "animaCaption": "Perched playfully sideways on a cushioned wooden deck lounge beneath a large beach umbrella, she rests one elbow on the armrest and lightly tilts her head. Dappled sunlight filters cleanly across her flaxen hair and warm rosy cheek from the wide canvas shade overhead. Her teasing bright eyes drift sideways toward glittering turquoise waves rolling beyond the crisp white terrace railing. A tall chilled citrus drink glistens on a nearby rattan table beside swaying potted palms. Bright three-quarter framing captures carefree coastal warmth and breezy afternoon charm.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "beach umbrella",
+        "bbox": [
+          0.04,
+          0.04,
+          0.3,
+          0.96
+        ]
+      },
+      {
+        "caption": "iced citrus glass",
+        "bbox": [
+          0.5,
+          0.72,
+          0.8,
+          0.88
+        ]
+      },
+      {
+        "caption": "white deck railing",
+        "bbox": [
+          0.44,
+          0.06,
+          0.6,
+          0.94
+        ]
+      }
+    ]
   }
 }

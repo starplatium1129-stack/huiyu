@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "miyabi_r18_yukata_untied_cowgirl_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1077,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "独自跨坐软垫，一手扶腿、一手腿间自抚",
+    "action": "静坐在和室柔软的坐垫中央，双手轻搭膝侧平稳呼吸，微偏脸颊凝望角落和纸落地灯映出的暖黄光晕",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "from below, cowboy shot",
+    "camera": "quiet low-angle tatami-level framing softened by warm washi lantern luminescence",
     "category": "深层欢愉",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "miyabi_r18_yukata_untied_cowgirl_straddle",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "和纸灯笼透出的暖黄柔光打在渗汗的玉肌上",
-    "location": "温泉旅馆榻榻米和室",
+    "location": "深夜纸灯柔和的温泉旅馆榻榻米和室",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her navy silk yukata patterned with golden spider lilies is untied and gathered below her waist, baring her breasts as her free hand slips between her thighs to pleasure herself.",
@@ -33,22 +33,38 @@
       "masturbation"
     ],
     "outfitId": "moonlight_yukata",
-    "promptProse": "Viewed from a slightly low angle inside a quiet tatami room lit by a warm paper lantern, Miyabi sits astride a floor cushion with one hand resting on her thigh and a deep flush warming her composed expression.",
+    "promptProse": "Seated gracefully atop a plump quilted floor cushion placed in the calm center of a traditional tatami guestroom, she keeps her relaxed posture composed beneath mellow midnight lamplight. Her fingertips rest gently alongside her knees on the woven rush matting, shoulders lowered calmly after a long soak in the nearby thermal springs. A delicate pink tint warms her cheeks as her quiet gaze lingers serenely on the soft golden glow radiating through a square paper floor lantern. Low lacquered tea tables, resting ceramic teacups, and pale painted sliding fusuma screens recede harmoniously into velvety dark wood shadows. Warm tranquil lantern light balances cool moonlight tracing the outer garden edges, creating a deeply serene and intimate nocturnal retreat.",
     "promptTokens": [
-      "straddling",
-      "cushion",
-      "hand on thigh",
-      "tatami",
-      "japanese room",
-      "paper lantern",
-      "warm lighting",
-      "heavy blush",
-      "parted lips",
+      "solo",
+      "1girl",
+      "seated",
+      "floor cushion",
+      "relaxed posture",
+      "hands on lap",
+      "looking aside",
+      "soft blush",
+      "calm expression",
+      "gentle poise",
+      "tatami room",
+      "japanese inn",
+      "washi lantern",
+      "paper lamp",
+      "low table",
+      "lacquered wood",
+      "ceramic teacup",
+      "fusuma screen",
+      "woven mats",
       "night",
-      "from below",
-      "cowboy shot"
+      "amber glow",
+      "warm shadows",
+      "soft lighting",
+      "traditional interior",
+      "quiet mood",
+      "intimate sanctuary",
+      "serene retreat",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "cowgirl_position",
@@ -60,8 +76,43 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "星见雅 · 浴衣半解跨坐骑乘与娇喘起伏",
-    "animaCaption": "Sitting astride a tatami floor cushion with her midnight-blue spider-lily yukata untied and pushed below her bare chest, she steadies one hand on her thigh while the other fingers herself between her legs under the warm lantern glow.",
-    "compositionIntent": "single"
+    "title": "星见雅 · 和室榻榻米的静夜灯影",
+    "animaCaption": "She sits calmly atop a thick woven cushion in the quiet center of a traditional tatami ryokan room at night. Resting both hands lightly beside her knees, she breathes gently while soft warmth lingers across her relaxed features. Her composed eyes drift serenely toward a glowing square washi paper floor lantern casting soft honey light across the mats. A low lacquered table, ceramic teacups, and sliding fusuma screens fade gently into deep timber shadows. Quiet amber lamplight shapes a deeply peaceful, intimate midnight atmosphere inside the Japanese inn.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing square washi paper floor lantern radiating soft amber light",
+        "bbox": [
+          0.28,
+          0.04,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "a low lacquered wood tea table holding two resting ceramic cups",
+        "bbox": [
+          0.58,
+          0.64,
+          0.92,
+          0.96
+        ]
+      },
+      {
+        "caption": "woven tatami mats framed by shadowed painted fusuma sliding screens",
+        "bbox": [
+          0.06,
+          0.56,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

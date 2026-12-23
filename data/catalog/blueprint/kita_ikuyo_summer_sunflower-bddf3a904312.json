@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_summer_sunflower",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1827,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kita_ikuyo_summer_sunflower",
     "characterId": "kita_ikuyo",
@@ -12,33 +12,39 @@
     "category": "假期出行",
     "outfitId": "summer_sunflower_dress",
     "description": "蔚蓝晴空下的向日葵花田小径上，喜多单手轻按草帽边缘，轻柔的夏风拂起黄色碎花裙摆与额前碎发。少女回眸向身后的你伸出手，笑容比阳光更加明媚耀眼。",
-    "action": "一手按住草帽，侧身回头伸出另一只手相邀",
-    "location": "向日葵花海小径",
+    "action": "微蹲在花海小径边缘轻触金色向日葵花瓣，回身侧望阳光深处绽放灿烂笑靥",
+    "location": "盛开金色花盘的向日葵花海土径",
     "timeOfDay": "正午",
     "mood": "明朗浪漫",
     "lighting": "明澈夏日日光与金黄向日葵漫反射",
-    "camera": "radiant slightly low three-quarter full-body trail angle amidst towering golden sunflowers as she reaches back with foreshortened hand",
+    "camera": "Sun-drenched low-angle floral composition surrounded by towering golden blooms beneath a vibrant cobalt sky.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "crouching",
       "sunflower field",
-      "holding hat",
-      "outstretched hand",
-      "turning back",
-      "wind",
-      "blue sky",
-      "sunny",
-      "full body",
-      "walking",
-      "smile",
-      "hat brim hold",
-      "sunlight",
-      "daylight",
-      "bright lighting",
-      "from below",
-      "slightly low angle",
-      "looking back",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "dirt footpath",
+      "touching petal",
+      "radiant smile",
+      "looking away",
+      "golden sunflowers",
+      "emerald leaves",
+      "midday sunlight",
+      "cobalt sky",
+      "cumulus clouds",
+      "warm breeze",
+      "sun flare",
+      "vibrant yellow",
+      "outdoor",
+      "summer",
+      "noon",
+      "joyful mood",
+      "youthful atmosphere",
+      "lush depth",
+      "crisp shadows",
+      "natural light",
+      "bright palette",
+      "photo background"
     ],
     "sceneTags": [
       "sunflower",
@@ -54,12 +60,47 @@
       "three_quarter_view",
       "foreshortening"
     ],
-    "promptProse": "Framed from a radiant slightly low three-quarter full-body perspective along a trail of towering golden sunflowers, Kita steadies her straw hat in the breeze and reaches one hand back toward the viewer with a beaming summer smile under bright blue sky.",
+    "promptProse": "She crouches lightly along a sunlit dirt footpath winding through a sprawling midsummer field bursting with towering golden sunflowers. One hand gently steadies a wide nodding blossom beside her cheek while she glances sideways into the warm breeze with a dazzling, joyful smile. Rich noon sunshine illuminates translucent yellow petals and deep emerald leaves, scattering bright golden flare around the edges of her hair. Far beyond the rolling sea of flowers, puffy white cumulus clouds tower dramatically against an intense azure summer sky. Every corner overflows with exuberant warmth, nostalgic youth, and radiant seasonal energy.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from a radiant slightly low three-quarter full-body angle along the sunlit sunflower path, she presses one hand to her straw hat and reaches backward toward you with a dazzling summer smile."
+    "animaCaption": "Nestled among dense rows of towering golden sunflowers, she crouches lightly beside a dusty footpath bathed in vivid midday sunlight. Her fingers delicately touch a heavy sunlit petal as she turns her smiling face sideways toward the bright open field. Warm yellow blooms and crisp green leaves surround her softly, glowing vibrantly against a deep cobalt sky packed with towering white clouds. Subtle golden lens warmth kisses the breeze-tossed petals with nostalgic midsummer radiance. Joyful bright palette, lush natural depth, uplifting outdoor energy, crisp sunny shadows.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "cluster of tall golden sunflowers towering along the path",
+        "bbox": [
+          0.06,
+          0.02,
+          0.78,
+          0.34
+        ]
+      },
+      {
+        "caption": "bright sunlit sunflower heads framing the right border",
+        "bbox": [
+          0.1,
+          0.68,
+          0.82,
+          0.98
+        ]
+      },
+      {
+        "caption": "warm dusty dirt footpath curving into the bright field",
+        "bbox": [
+          0.74,
+          0.24,
+          0.98,
+          0.78
+        ]
+      }
+    ]
   }
 }

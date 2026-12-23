@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "jalter_summer_beach_katana",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 171,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "jalter_summer_beach_katana",
     "characterId": "jeanne_alter",
-    "title": "贞德[Alter] · 落日海滩·水着狂阶收刀回眸",
-    "description": "落日余晖洒满海浪翻滚的金色沙滩，换上狂野黑色比基尼泳装的黑贞潇洒地将漆黑日本刀收入鞘中，海风吹卷着她短俏的白发。她回过头冲你挑眉一笑——「哼，区区几只海怪也敢打扰我们的假期？今晚的烧烤食材已经解决了，快去生火！」",
+    "title": "贞德[Alter] · 落日海滩的收刃微风",
+    "description": "落日熔金的海滩礁石旁，她斜倚着微凉的木栈柱收稳长刀刀鞘，偏头望向海平面涌动的碎金浪花。",
     "outfitId": "summer_swimsuit_berserker",
     "sceneTags": [
       "sunset_beach",
@@ -24,19 +24,36 @@
       "sunset_light",
       "medium_shot"
     ],
-    "promptProse": "The katana fully sheathed, Jeanne Alter leaves one hand on its hilt and the other steadying the scabbard as she glances back. Sunset glints along the sea beyond the golden sand.",
+    "promptProse": "She rests half-seated against a weathered slab of coastal driftwood near the shoreline at sunset, one hand settled firmly on the wrapped hilt of a sheathed blade while the other steadies the dark scabbard, turning her gaze off-camera toward the glowing horizon. Beside her lie a flat tide-smoothed stone, a coiled hemp tie, and small iridescent shells half-buried in damp sand. Scattered shore details fill the foreground, including tangled dried kelp, tiny foam bubbles fading across pebbles, and shallow footprint ridges melting into the tide. Along the left jagged basalt rocks catch fiery orange highlights, on the right rolling waves shimmer with copper reflections, and in the background the vast ocean blends into streaked crimson clouds. Intense warm sunset rim light contrasts sharply with cool violet shadow planes as sea spray drifts sideways, captured from a candid low angled viewpoint.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "katana",
-      "scabbard",
-      "looking back",
-      "beach",
-      "sunset",
-      "medium shot",
-      "hand on hilt",
-      "raised eyebrow",
-      "ocean waves"
+      "sunset beach",
+      "sheathed blade",
+      "dark scabbard",
+      "coastal driftwood",
+      "half-seated pose",
+      "off-camera gaze",
+      "horizon view",
+      "damp sand",
+      "rolling waves",
+      "sea foam",
+      "basalt rocks",
+      "seashells",
+      "dried kelp",
+      "crimson clouds",
+      "copper reflections",
+      "violet shadows",
+      "fiery rim light",
+      "sea spray",
+      "windy atmosphere",
+      "candid low angle",
+      "angled framing",
+      "cinematic sunset",
+      "shoreline",
+      "natural clutter",
+      "relaxed smirk",
+      "serene intensity",
+      "twilight sky",
+      "water sheen"
     ],
     "negativeTokens": [
       "drawn blade"
@@ -44,16 +61,51 @@
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "落日海滩",
-    "action": "刀已入鞘，一手留在刀柄一手稳住鞘身，转头朝同行者挑眉微笑",
+    "location": "落日时分的礁石海滩与浅浪岸线",
+    "action": "半坐半倚在海边低矮的礁石与漂流木上，一手轻握归鞘的刀柄、一手稳住漆黑鞘身，微微偏头朝向海风吹来的方向浅笑。",
     "timeOfDay": "sunset",
-    "lighting": "golden_hour",
-    "camera": "medium_portrait",
-    "mood": "俏皮灵动",
-    "recommendedSize": "1152x1536",
+    "lighting": "低垂烈日将海面染成熔金与赤铜色，湿润沙滩映出紫罗兰色晚霞反光。",
+    "camera": "略低角度斜侧构图，借由浅浪与漂流木线条引导视线。",
+    "mood": "凛然中透出难得的松弛，海风咸湿而热烈。",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The katana remains fully sheathed, one hand on the hilt and one supporting its scabbard."
+    "animaCaption": "She sits leaning against weathered driftwood on a sunset beach, one hand resting on a sheathed blade hilt and the other steadying the scabbard while looking off-camera toward the horizon. Nearby rest a smooth stone, coiled hemp cord, and small seashells in damp sand. Dried kelp, fading sea foam, and softened footprints scatter across the foreground. Basalt rocks rise on the left, copper-lit waves roll on the right, and crimson clouds fill the background. Fiery rim light contrasts with violet shadows in a candid angled frame.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered coastal driftwood slab half-buried in damp sand",
+        "bbox": [
+          0.58,
+          0.05,
+          0.92,
+          0.34
+        ]
+      },
+      {
+        "caption": "dark sheathed blade angled beside smooth shore rock",
+        "bbox": [
+          0.46,
+          0.56,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "glowing sunset waves reflecting fiery orange light",
+        "bbox": [
+          0.22,
+          0.68,
+          0.55,
+          0.97
+        ]
+      }
+    ]
   }
 }

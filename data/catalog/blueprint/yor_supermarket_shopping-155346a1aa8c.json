@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_supermarket_shopping",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 811,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yor_supermarket_shopping",
     "title": "约尔·福杰 · 蔬菜摊前的认真挑选",
@@ -12,13 +12,13 @@
     "characterId": "yor_forger",
     "outfitId": "beige_trench_boots",
     "adult": false,
-    "description": "约尔穿米色束腰风衣与及膝皮靴，在超市低矮的蔬菜架旁屈膝蹲下。购物篮稳放在脚边，她一手拿起一根胡萝卜，另一手轻扶篮柄，歪头仔细检查表皮，红眸认真得像在完成重要任务。木箱里的土豆和卷心菜层层排开，明亮柔和的顶灯照清她的脸。",
-    "location": "超市低层蔬菜货架旁",
-    "action": "蹲在蔬菜架旁，一手检查胡萝卜，另一手扶住脚边购物篮的提柄。",
+    "description": "白天的超市生鲜区整齐明亮，她蹲在低层蔬菜货架旁一手轻捏胡萝卜仔细挑选，另一手稳稳扶住脚边的购物篮提柄。",
+    "location": "采光明亮的超市低层蔬菜货架旁",
+    "action": "蹲在超市低层蔬菜货架旁，一手认真端详新鲜胡萝卜，另一手轻扶塑料购物篮提柄。",
     "timeOfDay": "day",
-    "lighting": "soft bright overhead store light",
-    "camera": "medium shot, three-quarter view, crouching environmental portrait",
-    "mood": "轻松明快",
+    "lighting": "顶置生鲜区柔和白光均匀洒亮鲜绿菜叶与橙红胡萝卜，地面瓷砖映出清爽反光",
+    "camera": "略低平视斜拍，沿着蔬菜货架陈列通道向后拉开整齐纵深",
+    "mood": "认真可爱、生活气息、清爽明亮",
     "sceneTags": [
       "crouching",
       "carrot",
@@ -34,24 +34,35 @@
       "belted_coat",
       "knee_boots"
     ],
-    "promptProse": "Yor examines a carrot beside the low vegetable crates with one hand while her other hand steadies the handle of the basket resting by her feet under the store lights.",
+    "promptProse": "She crouches beside the lower wooden produce bin of a bright neighborhood supermarket, lifting a fresh orange carrot to examine its smooth tip while her focused earnest gaze stays on the vegetable as her spare hand steadies a red plastic shopping basket. Neat stacks of radishes, green spinach bundles, and glossy bell peppers fill the chilled misted display beside a roll of clear produce bags. Fine water beads sparkle across carrot tops, paper price tags clip straight to the shelf rim, and a fallen leafy stem rests on clean linoleum tiles. Slanted mirrored produce shelves climb upward along the left aisle, while the right background recedes down a spotless sunlit corridor flanked by stacked grocery racks and blurred ceiling signage. Crisp even overhead market light bounces off polished floor tiles as gentle mist cools the greens, shot from a candid angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "Yor",
-      "fully clothed",
-      "black turtleneck",
-      "belted beige trench coat",
-      "closed coat",
-      "carrot",
-      "shopping basket",
-      "crouching",
-      "supermarket",
-      "medium shot",
-      "holding carrot",
-      "hand on basket handle",
-      "focused",
-      "overhead lighting"
+      "crouching by produce bin",
+      "off-camera gaze",
+      "looking at fresh carrot",
+      "red plastic basket",
+      "fresh orange carrots",
+      "misted green spinach",
+      "glossy bell peppers",
+      "pale white radishes",
+      "clear produce bag roll",
+      "paper price tags",
+      "fallen leafy stem",
+      "mirrored produce shelf",
+      "bright grocery aisle",
+      "polished tile floor",
+      "blurred aisle signage",
+      "soft produce mist",
+      "even overhead lighting",
+      "crisp natural colors",
+      "earnest cozy mood",
+      "everyday grocery errand",
+      "low angled perspective",
+      "leading aisle lines",
+      "candid side framing",
+      "shallow depth of field",
+      "photo background",
+      "clean supermarket detail",
+      "fresh vibrant palette"
     ],
     "negativeTokens": [
       "nude",
@@ -62,11 +73,46 @@
       "cleavage",
       "off shoulder"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Fully clothed in a belted beige trench coat over a black turtleneck sweater dress, Yor crouches beside the vegetable crates inspecting a carrot in one hand while steadying the basket handle with the other.",
-    "compositionIntent": "single"
+    "animaCaption": "She crouches neatly beside a low supermarket produce bin, earnestly examining a fresh carrot while steadying a red shopping basket. Bundles of spinach, pale radishes, and glossy peppers crowd the misted shelf next to clear produce bags. Water droplets glisten on crisp greens, tidy price tags line the rim, and one fallen leaf touches clean floor tile. Mirrored veggie displays angle up left while a bright grocery corridor with blurred signs recedes down the right. Even cool market light reflects gently across polished floors as light mist drifts over vegetables, framed candidly low.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "slanted mirrored produce shelves overflowing with bright fresh vegetables",
+        "bbox": [
+          0.1,
+          0.02,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "red plastic shopping basket resting neatly on polished supermarket tile",
+        "bbox": [
+          0.64,
+          0.56,
+          0.92,
+          0.82
+        ]
+      },
+      {
+        "caption": "bright sunlit grocery aisle receding past stocked racks on the right",
+        "bbox": [
+          0.12,
+          0.68,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

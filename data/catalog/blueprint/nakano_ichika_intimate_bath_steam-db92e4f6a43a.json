@@ -1,41 +1,58 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_intimate_bath_steam",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1958,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "nakano_ichika_intimate_bath_steam",
     "title": "中野一花 · 温泉雾气中的温软回眸",
     "outfitId": "white_bath_wrap",
     "category": "私密温存",
     "description": "露天温泉池畔热气缭绕，雪白浴巾贴合着湿润曼妙的身姿。一花微微侧身回首，锁骨挂着晶莹水珠，娇羞而迷人。",
-    "recommendedSize": "832x1216",
-    "location": "traditional open-air hot spring",
-    "action": "一花微微侧身回首，锁骨挂着晶莹水珠，娇羞而迷人",
+    "recommendedSize": "1536x960",
+    "location": "夜色静谧的传统露天岩石温泉",
+    "action": "依偎在温泉池边温润岩石旁，微微侧身垂眸浅笑，水雾轻绕肩头",
     "timeOfDay": "night",
     "lighting": "soft lantern glow through rising steam",
-    "camera": "three quarter view, medium shot",
+    "camera": "soft low-angle wide shot across the steaming mineral water surface, warm glowing bamboo lanterns diffusing softly through midnight mist",
     "mood": "柔媚与水光",
-    "promptProse": "Soaking in a secluded outdoor rock hot spring on a quiet night, Ichika Nakano glances back over her bare shoulder with a flushed, shy smile while wrapped snugly in a pure white bath towel. Warm lantern light filters softly through rising steam to catch glistening droplets along her collarbone.",
+    "promptProse": "Inside a secluded open-air natural hot spring bordered by mossy dark boulders at night, she settles serenely into the warm steaming mineral water near the stone rim. One smooth arm rests lightly along a flat river stone while delicate water droplets glisten across her relaxed shoulder. Turning her profile gently sideways, she lowers her gaze softly across the glowing steam swirls with a quiet, alluring smile. Warm amber light from a stone garden lantern filters through arching maple branches and rising misty clouds beneath the indigo sky. The hushed outdoor sanctuary breathes soothing thermal warmth, poetic intimacy, and unhurried nocturnal calm.",
     "promptTokens": [
-      "soaking",
-      "looking back",
-      "looking over shoulder",
-      "blush",
-      "shy smile",
-      "hot spring",
-      "rock pool",
-      "steam",
-      "wooden lantern",
-      "warm lighting",
-      "night",
-      "three quarter view",
-      "medium shot"
+      "open-air hot spring",
+      "nighttime",
+      "resting in water",
+      "mossy boulders",
+      "steaming mineral pool",
+      "rising mist",
+      "stone lantern",
+      "bamboo fence",
+      "maple branches",
+      "water droplets",
+      "amber glow",
+      "indigo night sky",
+      "glassy ripples",
+      "serene smile",
+      "sideways profile",
+      "off-camera gaze",
+      "tender mood",
+      "relaxed posture",
+      "low-angle",
+      "wide shot",
+      "soft vapor",
+      "glowing halos",
+      "natural rock",
+      "intimate calm",
+      "thermal warmth",
+      "traditional garden",
+      "muted contrast",
+      "depth of field",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "animaCaption": "Soaking in the secluded cedar-and-rock hot spring wrapped in a white bath towel, she turns back over her bare shoulder with a warm, bashful smile as droplets trace her collarbone. Soft wooden lantern light diffuses gently through rising night steam.",
+    "animaCaption": "Relaxed inside the steaming water of a tranquil traditional open-air hot spring at night, she leans lightly against smooth dark garden boulders. Glistening droplets shimmer faintly along her collarbone as she tilts her head sideways with a tender, dreamy smile toward the rising mist. Glowing bamboo and stone lanterns cast soft golden halos across thick vapor drifting over the calm glassy pool surface. Overhanging maple foliage and dark cedar privacy fencing fade softly into the crisp night air behind her. The peaceful mineral bath feels intimate, warm, and deeply serene.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -51,6 +68,41 @@
       "bare shoulders",
       "collarbone"
     ],
-    "nsfwProse": "She wears a pure white bath towel wrapped snugly around her chest while her bare shoulders and collarbone glisten with warm droplets in the steam."
+    "nsfwProse": "She wears a pure white bath towel wrapped snugly around her chest while her bare shoulders and collarbone glisten with warm droplets in the steam.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "mossy boulders",
+        "bbox": [
+          0.36,
+          0.04,
+          0.88,
+          0.38
+        ]
+      },
+      {
+        "caption": "stone garden lantern",
+        "bbox": [
+          0.22,
+          0.72,
+          0.64,
+          0.92
+        ]
+      },
+      {
+        "caption": "steaming pool surface",
+        "bbox": [
+          0.64,
+          0.14,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3207,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sakurajima_mai_swimsuit_allure",
     "characterId": "sakurajima_mai",
-    "title": "樱岛麻衣 · 江之岛黄昏防波堤上摘下墨镜的戏谑微挑",
+    "title": "樱岛麻衣 · 江之岛黄昏的防波堤微挑",
     "category": "夏日海滩",
-    "action": "倚在江之岛海滨防波堤的水泥栏杆旁，指尖轻轻把大框黑色墨镜推挂在鼻尖处，紫瞳微转，似笑非笑地迎视",
-    "location": "江之岛标志性海滨观光防波堤通道与落日余晖海平面",
+    "action": "斜倚在江之岛防波堤水泥栏杆旁，指尖轻搭栏沿迎着橘红海风，偏头露出似笑非笑的从容神情",
+    "location": "江之岛海滨防波堤栏杆旁与落日海面",
     "timeOfDay": "盛夏黄昏",
     "lighting": "落日将富士山海平线染成梦幻绝伦的紫金与橘红色调，强逆光在麻衣修长的模特身线上勾勒出耀眼的金色边缘",
-    "camera": "cowboy shot, slightly low angle, magazine cover cinematic framing, romantic high-contrast sunset",
+    "camera": "golden-hour wide side framing, vibrant sunset ocean haze",
     "mood": "成熟优雅、明星气场与专属于一人的戏谑深情",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "江之岛的暮色总带着令人心动的潮水温度。樱岛麻衣随性倚在防波堤旁，一袭高叉黑丝绒比基尼将身为国民女星无可挑剔的腿长与腰线展露无遗。她单手将墨镜稍稍拉低，紫眸中流转着迷人的余晖，嘴角浮现出令无数粉丝疯狂的招牌戏谑笑意——「怎么了，咲太？一直把视线黏在我的泳装上，难道是想确认我这次会不会真的在海滩上突然消失？放心吧……只要你还抓得住我，我就哪里也不会去。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -40,25 +40,72 @@
       "teasing_smile"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long black hair",
-      "bunny hair clip",
-      "black velvet halter bikini",
-      "highleg",
-      "leaning on beach breakwater",
-      "pulling sunglasses down nose",
-      "teasing confident smirk",
-      "breathtaking sunset ocean",
-      "golden hour rim lighting",
-      "celebrity beauty",
-      "depth of field",
-      "cinematic lighting"
+      "photo background",
+      "seaside breakwater promenade",
+      "concrete railing",
+      "leaning hip pose",
+      "forearm on ledge",
+      "sideways gaze",
+      "witty half smile",
+      "golden hour sunset",
+      "crimson horizon sun",
+      "shimmering pacific waves",
+      "molten orange light",
+      "violet twilight clouds",
+      "distant yacht silhouettes",
+      "coastal streetlamps",
+      "salt weathered stone",
+      "warm sea breeze",
+      "cinematic haze",
+      "nostalgic promenade",
+      "wide side framing",
+      "balanced depth",
+      "poised charm",
+      "glowing water path",
+      "twilight transition",
+      "natural warmth",
+      "shallow depth",
+      "serene coast"
     ],
     "negativeTokens": [],
-    "promptProse": "Sakurajima Mai leans alluringly against a coastal breakwater at sunset in her black velvet halter bikini, peering over dark sunglasses with a teasing, affectionate smirk as the sky blazes in amber and violet.",
-    "animaCaption": "Molten sunset horizons illuminate her flawless silhouette as the famous actress gifts you her exclusive, private summer smile.",
+    "promptProse": "Leaning effortlessly sideways with one hip and forearm resting along the concrete balustrade of a seaside breakwater walkway, she lets the warm evening breeze wash softly over her face. Her free hand rests lightly along the weathered railing edge dotted with faint salt crust. Turning her head slightly off-center toward the melting crimson sun sinking across shimmering Pacific swells, she holds a witty, unhurried half-smile filled with quiet poise. Distant silhouettes of yachts, low coastal lamps, and sweeping stone seawalls catch molten orange highlights against layered violet twilight clouds. The golden-hour sea haze wraps the nostalgic promenade in warm cinematic serenity.",
+    "animaCaption": "She leans casually against the weathered concrete railing of a scenic coastal breakwater promenade at sunset. Resting her forearm lightly along the sunlit ledge, she gazes sideways across the glowing horizon with a cool, witty half-smile. Bright orange and magenta twilight light spills over rolling ocean waves, distant boat silhouettes, and vintage harbor streetlamps turning on along the seawall. Soft purple clouds drift above the sparkling golden reflection path stretching out to sea. The wide side framing captures effortless seaside charm and nostalgic golden-hour warmth.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered concrete breakwater railing along sea",
+        "bbox": [
+          0.48,
+          0,
+          0.72,
+          1
+        ]
+      },
+      {
+        "caption": "sinking crimson sun glowing over shimmering ocean swells",
+        "bbox": [
+          0.06,
+          0.52,
+          0.48,
+          1
+        ]
+      },
+      {
+        "caption": "distant harbor lamps turning on along curved seawall",
+        "bbox": [
+          0.36,
+          0.02,
+          0.58,
+          0.34
+        ]
+      }
+    ]
   }
 }

@@ -1,44 +1,57 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_map_table",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2441,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "arihara_nanami_map_table",
     "characterId": "arihara_nanami",
     "outfitId": "support_uniform",
-    "title": "在原七海 · 桌面上的标记",
+    "title": "在原七海 · 简报桌上的细致标记",
     "category": "任务准备",
-    "description": "桌上的地图被几张便签压住。七海将一枚标记移到新的位置，确认不会挡住旁边的重要路线。",
-    "location": "briefing room",
-    "action": "七海将一枚标记移到新的位置，确认不会挡住旁边的重要路线",
+    "description": "傍晚安静的简报室内，大幅纸质地图平铺在长桌上，她俯身坐在桌旁认真移动一枚彩色小标记，确保重要路线清晰不被遮挡。",
+    "location": "傍晚光线聚焦的安静木质简报室长桌旁",
+    "action": "坐在简报桌旁的转椅上微微俯身，指尖轻捏一枚小巧的木质标记棋子缓缓移至新位置，视线专注沿地图上的折线逐寸核对。",
     "timeOfDay": "evening",
-    "lighting": "desk lamp",
-    "camera": "high-angle three-quarter briefing-table view looking down across topographical map and warm brass lamp pool, medium shot",
-    "mood": "细心",
-    "promptProse": "Captured from a focused high-angle three-quarter perspective looking down across the solid wood planning table, Nanami leans over an expansive topographical map adjusting a small acrylic route marker beside sticky tabs under the warm cone of an adjustable brass lamp.",
+    "lighting": "长桌上方悬吊的工业罩灯洒下集中暖光，四周深色书架与墙面退入安静阴影",
+    "camera": "沿桌面斜俯近景抓拍，以摊开地图与标记棋子作视觉中心",
+    "mood": "冷静周全、任务准备时的认真专注",
+    "promptProse": "She leans intently forward from a swivel chair beside a wide briefing table, nudging a small painted marker piece gently across a spread paper city map while checking carefully that it leaves the main drawn route unobstructed. Nearby rest crisp metal corner weights pinning the rolled map flat, a glowing desk task lamp pooling light over printed coordinates, and a brass compass resting beside a folded notepad. Small details include two uncapped colored pencils, sticky flags curling at the map edge, and a cooling ceramic coffee mug set on a cork mat. To the left, tall frosted windows admit soft amethyst dusk light; to the right, neatly labeled archival binders and a dark cork bulletin board fade into shadow. Focused amber lamp glow contrasts cool evening window tones as calm quietness settles over the desk, in a candid angled high-side view.",
     "promptTokens": [
-      "quiet tactical briefing room",
-      "solid wood map table",
-      "paper topographical map",
-      "leaning over table",
-      "placing acrylic route marker",
-      "colored sticky tabs",
-      "warm brass desk lamp cone",
-      "rolled blueprints on shelves",
-      "attentive expression",
-      "evening",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "sitting on swivel chair",
+      "leaning over map table",
+      "moving small marker",
+      "looking down at map",
+      "off-camera gaze",
+      "briefing room table",
+      "spread paper map",
+      "drawn route lines",
+      "metal corner weights",
+      "glowing desk lamp",
+      "brass compass",
+      "folded notepad",
+      "colored pencils",
+      "sticky note flags",
+      "cooling coffee mug",
+      "cork coaster",
+      "frosted dusk window",
+      "labeled binders",
+      "cork bulletin board",
+      "focused amber glow",
+      "cool amethyst dusk",
+      "warm cool contrast",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "focused tactical mood",
+      "quiet evening prep",
+      "photo background"
     ],
-    "animaCaption": "Captured from a focused high-angle three-quarter view over the wooden briefing table, she leans into the warm pool of a brass desk lamp setting an acrylic route marker onto the topographical map.",
+    "animaCaption": "She leans forward from a swivel chair over a wide briefing table, sliding a small marker piece neatly across a paper city map while verifying the plotted route. Metal corner weights, a glowing task lamp, and a brass compass anchor the midground. Colored pencils, curling sticky flags, and a cooling mug on a cork mat scatter across the wood. Frosted dusk windows line the left wall, while labeled binders and a corkboard recede rightward. Warm amber task light contrasts cool evening tones in a candid angled high view.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -54,6 +67,41 @@
       "from_above",
       "high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "spread paper city map weighted flat by metal blocks",
+        "bbox": [
+          0.58,
+          0.36,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "glowing brass desk task lamp illuminating the table edge",
+        "bbox": [
+          0.16,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "archival binders and cork bulletin board in background",
+        "bbox": [
+          0.14,
+          0.72,
+          0.52,
+          0.96
+        ]
+      }
     ]
   }
 }

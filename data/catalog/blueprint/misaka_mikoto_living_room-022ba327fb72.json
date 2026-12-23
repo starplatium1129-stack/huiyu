@@ -1,44 +1,57 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_living_room",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 397,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "盘腿坐在客厅地毯上，双手操作游戏手柄",
-    "camera": "medium shot, slightly high-angle three-quarter side view across the night living-room rug",
+    "action": "盘腿坐在客厅厚地毯上微微前倾，双手紧握无线游戏手柄飞快按键，目光紧紧盯着侧前方电视屏幕。",
+    "camera": "略低斜侧中近景，以散落抱枕与零食盘营造放松氛围",
     "category": "温馨日常",
     "characterId": "misaka_mikoto",
     "coverageTags": [
       "daily"
     ],
-    "description": "宿舍客厅松软的地毯上，美琴盘腿坐着，双手飞快地按动着游戏手柄上的每一个按键，屏幕上的格斗角色正打出一连串华丽连招。她兴奋地冲身旁的你大喊——「看招看招！这一套超必杀技你绝对防不住！今晚输掉游戏的人要负责去买明天的早餐便当！」",
+    "description": "夜晚温暖安静的家中客厅里，她盘腿坐在柔软地毯上全神贯注握着手柄，屏幕闪烁的彩光映亮专注的侧脸。",
     "id": "misaka_mikoto_living_room",
-    "lighting": "台灯与屏幕光",
-    "location": "家中客厅",
-    "mood": "放松畅快",
+    "lighting": "电视屏幕散发跳跃的冷蓝青色荧光，后方客厅台灯提供温和暖黄底光",
+    "location": "铺着柔软地毯的现代居家客厅",
+    "mood": "活跃、自在、沉浸在游戏世界里的痛快日常",
     "negativeTokens": [],
     "outfitId": "casual",
-    "promptProse": "Seen from a cozy slightly high three-quarter side vantage over the living-room rug at night, Mikoto sits cross-legged holding a game controller in both hands, her face split between the cool glow of the off-frame screen and a warm bedside lamp.",
+    "promptProse": "She sits cross-legged on a thick plush living-room rug, leaning forward energetically with both hands gripping a wireless game controller while her intensely focused gaze locks onto the glowing television screen off-camera. A low timber coffee table beside her holds a chilled canned soda, a small ceramic bowl of crunchy snacks, and a spare tangled controller cord. Tumbled sofa cushions, a half-open game manual, a stray coaster, and a resting TV remote add playful lived-in clutter across the cozy floor. On the left dark patterned curtains cover a quiet apartment window, on the right a soft upholstered sofa anchors warm residual lamp light, and in the background a simple doorway opens softly into a dim hallway. Vibrant cool cyan screen glow contrasts vividly with warm amber background lamplight as her thumbs shift rapidly across the controller buttons, shot from a candid angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "cross-legged",
-      "game controller",
-      "rug",
-      "living room",
-      "night",
-      "both hands on controller",
-      "looking at screen",
-      "screen light",
-      "table lamp",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view",
-      "side angle"
+      "sitting cross-legged",
+      "holding game controller",
+      "leaning forward",
+      "focused expression",
+      "off-camera gaze",
+      "looking at tv",
+      "cozy living room",
+      "plush area rug",
+      "wireless game controller",
+      "low coffee table",
+      "chilled soda can",
+      "ceramic snack bowl",
+      "spare charging cable",
+      "tumbled cushions",
+      "open game manual",
+      "tv remote control",
+      "patterned curtains",
+      "upholstered sofa",
+      "dim hallway background",
+      "nighttime gaming",
+      "cool cyan screen glow",
+      "warm amber lamplight",
+      "vivid light contrast",
+      "lively casual mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "living_room",
       "rug",
@@ -51,7 +64,42 @@
       "side_angle"
     ],
     "timeOfDay": "夜晚",
-    "title": "御坂美琴 · 客厅游戏",
-    "animaCaption": "Captured from a relaxed slightly high three-quarter side angle across the living-room rug at night, Mikoto sits cross-legged gripping a game controller in both hands as she focuses intently on the offscreen display. Cool screen light meets the warm table lamp across her face."
+    "title": "御坂美琴 · 客厅地毯的夜间通关",
+    "animaCaption": "She sits cross-legged on a thick living-room rug, leaning forward with a wireless controller while staring intently toward the off-camera TV screen. A low coffee table holds a chilled soda can, snack bowl, and spare cable. Tumbled cushions, an open manual, coaster, and TV remote clutter the cozy floor. Patterned curtains cover the left window, an upholstered sofa rests under warm lamplight right, and a dim hallway recedes behind. Cool cyan screen light contrasts sharply with amber room glow from a candid angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "low wooden coffee table holding a chilled soda can and snack bowl on the left",
+        "bbox": [
+          0.56,
+          0.04,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "plush upholstered sofa illuminated by warm background lamplight on the right",
+        "bbox": [
+          0.22,
+          0.68,
+          0.78,
+          0.96
+        ]
+      },
+      {
+        "caption": "soft cool cyan screen light spilling across the dark floor rug edge",
+        "bbox": [
+          0.08,
+          0.04,
+          0.44,
+          0.26
+        ]
+      }
+    ]
   }
 }

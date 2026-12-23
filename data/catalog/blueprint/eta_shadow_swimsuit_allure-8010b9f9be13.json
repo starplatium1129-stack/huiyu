@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3515,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "eta_shadow_swimsuit_allure",
     "characterId": "eta_shadow",
-    "title": "埃塔 · 充气防晒帐篷下的自动摇篮深睡",
+    "title": "埃塔 · 防晒帐篷下的摇篮深睡",
     "category": "夏日海滩",
-    "action": "整个人缩在便携充气折叠沙发里，怀里抱着巨大的鲸鱼充气玩偶，脑袋一点一点地打着哈欠，眼角泛起困意泪花",
-    "location": "海滨椰林树荫下的全自动科技露营帐篷内部",
+    "action": "整个人缩在便携折叠躺椅里，怀里紧紧抱着巨大的鲸鱼毛绒抱枕，困倦地轻闭双眼打盹",
+    "location": "海滨椰林树荫下的科技露营帐篷内部",
     "timeOfDay": "午后",
     "lighting": "帐篷防紫外线透光膜过滤进来的柔和冷调光线，与外界刺眼烈日形成鲜明温差隔断",
-    "camera": "medium close-up, slightly high-angle three-quarter view inside the shaded beach tent",
+    "camera": "cozy wide tent-interior view looking out past rolled mesh doorway toward sunlit turquoise waves and swaying palm shadows",
     "mood": "极度困倦、嗜睡萌系与毫无防备的懒散小动物感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "外面烈日炎炎，自动帐篷内的微型冷气装置却发出平稳的嗡嗡声。埃塔身上的白大褂滑落半边，抱着充气大鲸鱼蜷缩在便携气垫上，银色短发乱蓬蓬地贴在脸颊旁。她揉了揉泛红的眼眶，打了一个软绵绵的长哈欠，迷迷糊糊地朝你伸出一只手——「呼啊……好吵的海浪声……太阳能收集装置已经启动了……别叫醒我……如果要搬运我……请使用抗震模式……Zzz……」",
     "outfitId": "circuit_tech_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -41,27 +41,73 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "eta (the eminence in shadow)",
-      "silver hair",
-      "sleepy eyes",
-      "goggles on head",
-      "charcoal monokini",
-      "oversized lab coat",
-      "hugging inflatable whale",
-      "yawning",
-      "inside beach tent",
-      "soft diffuse lighting",
-      "drowsy expression",
-      "depth of field",
-      "cinematic lighting",
-      "medium close-up",
-      "slightly high angle",
-      "three-quarter view"
+      "beach tent",
+      "folding lounge chair",
+      "curled up",
+      "hugging whale plush",
+      "sleepy expression",
+      "eyes half-closed",
+      "midday nap",
+      "portable camp fan",
+      "insulated bottle",
+      "woven floor mat",
+      "rolled tent flap",
+      "cool shade",
+      "golden beach sand",
+      "turquoise ocean",
+      "palm fronds",
+      "bright tropical sun",
+      "seashells",
+      "lazy afternoon",
+      "wide shot",
+      "inside looking out",
+      "vacation bliss",
+      "cozy contrast",
+      "soft shadows",
+      "breezy atmosphere",
+      "playful comfort",
+      "clean depth",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from a cozy slightly high three-quarter angle inside a shaded beach tent, Eta curls up on an inflatable sofa wearing her charcoal circuit-tech monokini beneath an oversized white lab coat and head-mounted goggles, hugging an inflatable whale while yawning with sweet, sleepy exhaustion.",
-    "animaCaption": "Framed from a slightly high three-quarter angle inside the shaded beach tent, Eta curls up on an inflatable sofa in her charcoal tech monokini and oversized white lab coat with goggles pushed onto her silver hair. Hugging an inflatable whale plushie, she lets out a drowsy yawn in soft diffuse light.",
+    "promptProse": "She curls up tightly inside a cushioned folding camp lounge chair tucked safely beneath the cool shade of a sleek beach tent. Both arms wrap drowsily around an oversized soft whale plush pillow tucked warmly against her chin while her head droops gently sideways. Her eyes blink lazily shut with a tiny peaceful yawn as cool salty ocean breezes flutter the rolled-back canvas doorway ahead. Outside the breezy shelter, dazzling turquoise waves sparkle beneath palm fronds and golden afternoon sand scattered with quiet shells. The generous horizontal composition contrasts cool shaded nap comfort against brilliant tropical brightness simmering peacefully outside.",
+    "animaCaption": "She nestles deeply inside a comfortable folding lounge chair inside a high-tech shaded beach tent cooled by coastal palm shade. Hugging a giant plush blue whale cushion tightly in both arms, she nods off peacefully with sleepy half-closed eyes and soft relaxed breath. A small portable fan and chilled insulated bottle sit quietly atop a low aluminum camp table along the woven floor mat. Through the wide rolled-open tent flap, blazing sunlit golden sand and sparkling turquoise ocean waves shimmer vividly beneath palm leaves. Framed widely from inside the cool shelter, the charming vacation moment radiates lazy midday bliss and tropical serenity.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "oversized soft blue whale plush pillow hugged warmly inside the chair",
+        "bbox": [
+          0.42,
+          0.34,
+          0.72,
+          0.6
+        ]
+      },
+      {
+        "caption": "low aluminum camp table holding a small portable fan and bottle",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "rolled-open tent doorway framing dazzling golden sand and turquoise surf",
+        "bbox": [
+          0.06,
+          0.58,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

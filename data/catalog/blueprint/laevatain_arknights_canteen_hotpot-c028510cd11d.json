@@ -1,39 +1,56 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_canteen_hotpot",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 727,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "两眼放光地盯着九宫格辣锅里翻滚的红油与辣椒，熟练地捞起一块爽脆毛肚塞入口中，辣得直哈气却大呼痛快",
-    "camera": "medium shot",
+    "action": "坐在舰内食堂餐桌前微倾上身，执筷从沸腾的九宫格红油锅里夹起食材，目光发亮地盯着锅面。",
+    "camera": "略高斜侧构图，借锅口升腾的白雾与桌边餐具拉近临场感",
     "category": "塔罗斯科幻",
     "characterId": "laevatain_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "基地食堂热气滚滚的九宫格变态辣火锅桌前，莱万汀两眼放光地盯着锅里翻滚的红油与辣椒，熟练地捞起一大块爽脆毛肚塞入口中，辣得直哈气却大呼痛快——「这才叫真正的吃饭！管理员，连这种程度的辣都受不了可成不了优秀的指挥官哦，快张嘴吃这块牛肉！」",
+    "description": "中午的终末地舰内食堂热气翻涌，她坐在金属餐桌前双眼发亮地盯着九宫格红油锅，正夹起一块脆嫩食材准备品尝。",
     "id": "laevatain_arknights_canteen_hotpot",
-    "lighting": "bright cafeteria light",
-    "location": "终末地舰内食堂",
-    "mood": "好胜可爱",
+    "lighting": "头顶工业风冷白灯带照亮钢质桌面，与锅内翻滚的红油暖光形成鲜明对比",
+    "location": "终末地舰内食堂金属餐桌旁",
+    "mood": "酣畅热辣、元气十足、轻松欢快",
     "negativeTokens": [],
     "outfitId": "street_cafe_sweet",
-    "promptProse": "Laevatain holds a hotpot morsel in her chopsticks toward the viewer across the table, grinning through the spicy heat. Cafeteria light shines on the red broth beneath the rising steam.",
+    "promptProse": "She leans eagerly forward at a brushed-steel canteen table, holding wooden chopsticks poised high as her bright excited gaze locks onto bubbling crimson broth swirling inside a divided square hotpot pan. Small ceramic dipping bowls cluster around the glowing induction ring beside a chilled glass of iced lemon water and a metal slotted ladle resting on a napkin. Tiny droplets of chili oil speckle the wiped tabletop, floating dried red peppers bob densely across the steam, and a crumpled menu card leans against the napkin dispenser. Industrial bulkhead panels and stenciled supply lockers span the left wall, while the right background opens onto long empty cafeteria benches bathed in bright overhead corridor light beneath exposed steel ventilation ducts. Fiery red broth glow contrasts vividly with crisp cool fluorescent ship lighting as dense steam billows upward, captured from a candid elevated side angle.",
     "promptTokens": [
-      "chopsticks",
-      "spicy food",
-      "hot pot",
-      "cafeteria",
-      "holding chopsticks",
-      "offering food",
-      "grin",
-      "steam",
-      "bright lighting",
-      "medium shot"
+      "leaning at steel table",
+      "off-camera gaze",
+      "looking at boiling hotpot",
+      "wooden chopsticks lifted",
+      "nine-grid spicy hotpot",
+      "bubbling crimson broth",
+      "floating dried peppers",
+      "induction table burner",
+      "ceramic dipping bowls",
+      "iced lemon water glass",
+      "metal slotted ladle",
+      "napkin dispenser card",
+      "sci-fi ship canteen",
+      "industrial bulkhead wall",
+      "stenciled metal lockers",
+      "exposed ceiling ducts",
+      "long empty benches",
+      "billowing white steam",
+      "warm broth glow",
+      "cool fluorescent lighting",
+      "lively joyful mood",
+      "spicy feast energy",
+      "elevated oblique angle",
+      "candid dining framing",
+      "shallow depth of field",
+      "cinematic sci-fi contrast",
+      "metallic reflections"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cantine",
       "hotpot",
@@ -43,7 +60,42 @@
       "friends"
     ],
     "timeOfDay": "中午",
-    "title": "莱万汀 · 火锅挑战",
-    "animaCaption": "She holds a hotpot morsel toward the viewer across the table with her chopsticks."
+    "title": "莱万汀 · 舰内食堂的火锅挑战",
+    "animaCaption": "She leans eagerly at a brushed-steel ship canteen table, watching bubbling red broth intently while lifting chopsticks over a square hotpot. Ceramic dipping bowls surround the induction ring beside iced lemon water and a resting metal ladle. Tiny chili specks dot the tabletop, dried peppers float inside the broth, and a creased menu leans against a dispenser. Bulkhead panels and lockers line the left wall while bright steel benches recede under exposed ceiling ducts on the right. Warm orange pot glow contrasts with crisp cool cabin light as thick steam rises, shot from a candid elevated angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "bubbling square nine-grid spicy hotpot releasing billowing white steam",
+        "bbox": [
+          0.56,
+          0.34,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "chilled glass of iced lemon water beside ceramic dipping bowls",
+        "bbox": [
+          0.6,
+          0.74,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "industrial bulkhead panels with stenciled steel supply lockers",
+        "bbox": [
+          0.08,
+          0.02,
+          0.72,
+          0.24
+        ]
+      }
+    ]
   }
 }

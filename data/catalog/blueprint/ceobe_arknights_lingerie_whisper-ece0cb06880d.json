@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3158,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ceobe_arknights_lingerie_whisper",
     "characterId": "ceobe_arknights",
-    "title": "刻俄柏 · 厨房门后的蜜饼偷吃倒计时",
+    "title": "刻俄柏 · 厨房门后的蜜饼偷吃时光",
     "category": "私密内衣",
-    "action": "蹲在厨房储藏柜阴影下，双手捧着咬了一大口的蜂蜜饼，狗耳朵因警惕而竖得笔直，看见博士走来慌忙把蜜饼藏在身后咧嘴傻笑",
-    "location": "罗德岛生活区大厨房储藏柜阴影下",
+    "action": "蹲坐在储藏柜旁的木地板上，双手捧着咬了一大口的蜂蜜饼，微微偏头偷瞄门口方向窃笑",
+    "location": "午夜柔和微光下的厨房储藏柜阴影角落",
     "timeOfDay": "午夜",
     "lighting": "冰箱微启时流淌出的幽冷白光，照亮少女嘴角残留的蜂蜜渣与警惕晃动的大耳朵",
-    "camera": "low angle, medium shot",
+    "camera": "wide playful midnight-kitchen angle framing the ajar pantry door, golden honey biscuit, and cool hallway spill",
     "mood": "憨萌单纯、活泼贪吃、毫无心机的可爱本能",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@rella",
     "description": "罗德岛深夜空无一人的主厨房。刻俄柏只穿着一件印满小狗爪印的明黄纯棉运动背心和短裤，赤着脚丫蹑手蹑脚地摸进了饼干储藏室。她蹲在木柜角落，嘴里塞满了甜滋滋的刚出炉蜂蜜饼。听到脚步声，两只佩洛兽耳猛然警觉竖起，当看清是博士后，她连忙把剩下的大半块蜜饼背到身后，嘴里鼓鼓囊囊地发出含糊的傻笑——「唔……博、博士！小刻没有偷吃！小刻是在帮厨房……消灭坏掉的甜饼！真的好吃，要分博士一半吗？」",
     "outfitId": "paw_print_pajamas",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,39 @@
       "low_angle"
     ],
     "promptTokens": [
-      "squatting",
-      "holding pastry",
+      "1girl",
+      "crouching",
+      "holding biscuit",
+      "honey biscuit",
+      "missing bite",
+      "cheeky grin",
+      "looking sideways",
+      "pantry cabinet",
+      "wooden shelves",
+      "honey jars",
+      "stacked tins",
+      "ajar door",
+      "hallway light strip",
+      "tiled floor",
       "crumbs",
-      "guilty smile",
-      "looking up",
-      "kitchen",
-      "pantry",
-      "wooden barrel",
-      "open refrigerator",
-      "cold white light",
-      "dark room",
-      "night",
+      "copper pans",
+      "midnight kitchen",
+      "cool moonlight",
+      "amber accents",
+      "soft shadows",
+      "wide angle",
       "low angle",
-      "medium shot"
+      "depth of field",
+      "high detail",
+      "playful mood",
+      "warm snack detail",
+      "endearing scene",
+      "muted palette",
+      "quiet night"
     ],
     "negativeTokens": [],
-    "promptProse": "Ceobe is caught red-handed during a midnight raid on the Rhodes Island kitchen pantry, squatting barefoot beside a wooden barrel in a sunny-yellow paw-print cotton tank top and grey drawstring sleep shorts. Caught with honey biscuit crumbs around her mouth, she grins sheepishly into the crisp white light spilling from an open refrigerator door.",
-    "animaCaption": "Squatting barefoot behind a pantry barrel in a yellow paw-print cotton tank top and grey drawstring sleep shorts, she hides a half-eaten honey biscuit behind her back with crumbs on her cheek and a guilty grin. Cold white light from the cracked refrigerator cuts across the dark kitchen floor.",
+    "promptProse": "Crouching happily in the cozy shadow beside a wide pantry cabinet deep at night, she cradles a thick golden honey biscuit missing one generous semicircular bite between both hands. Warm crumbs scatter lightly near a ceramic plate on the cool tiled floor as she peeks cheekily sideways toward the narrow wedge of hallway light slipping past the ajar kitchen door. Her playful, mischievous grin glows softly against recessed wooden shelves stocked with neat glass jars of amber honey, rolled tea towels, and stacked tins. Muted moonlight through a high kitchen window casts pale blue gradients along stainless countertops and hanging copper pans. Charming midnight mischief and tactile pantry warmth turn a quiet late-night snack into a lively, endearing vignette.",
+    "animaCaption": "Crouched low beside an open wooden pantry cabinet inside a dimly lit midnight kitchen, she holds a thick golden honey biscuit with both hands. A generous bite is missing from its crisp edge as she glances sideways toward the cracked doorway with a delighted, cheeky grin. Soft silver moonlight and a faint warm strip from the corridor illuminate neat pantry shelves lined with amber honey jars and stacked canisters. Cool ceramic tiles and gleaming copper pots settle gently into dark background shadows. Playful lighting contrast and warm snack detail shape an endearing late-night mischief scene.",
     "nsfwTokens": [
       "yellow tank top",
       "paw print",
@@ -68,6 +83,41 @@
       "bare shoulders",
       "barefoot"
     ],
-    "nsfwProse": "She wears a sunny-yellow ribbed cotton tank top printed with puppy paw motifs and soft charcoal-grey drawstring athletic sleep shorts."
+    "nsfwProse": "She wears a sunny-yellow ribbed cotton tank top printed with puppy paw motifs and soft charcoal-grey drawstring athletic sleep shorts.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "honey biscuit",
+        "bbox": [
+          0.44,
+          0.4,
+          0.6,
+          0.56
+        ]
+      },
+      {
+        "caption": "pantry shelves",
+        "bbox": [
+          0.06,
+          0.04,
+          0.9,
+          0.44
+        ]
+      },
+      {
+        "caption": "honey jars",
+        "bbox": [
+          0.22,
+          0.14,
+          0.46,
+          0.34
+        ]
+      }
+    ]
   }
 }

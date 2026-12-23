@@ -1,47 +1,61 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_r18_jade_bath",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 656,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "倚在白玉池壁，一手稳住池沿酒杯，另一手轻拨水面桃花瓣。",
+    "action": "慵懒地斜倚在温润白玉池沿，一手轻稳住石台上的青瓷酒杯，另一手指尖轻拨漂浮的花瓣，眼波安静随花影流动。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot",
+    "camera": "贴近水面的斜侧低角度，花瓣与青瓷杯置于前景，雕花屏风与月窗虚化在后。",
     "category": "成人",
     "characterId": "ling_arknights",
-    "description": "岁府汤室的玉池水汽氤氲，青瓷香炉吐着袅袅白烟。令倚着白玉池壁，全裸的身子浸在温水中，湿漉漉的蓝发贴着光裸的脊背垂入池面，指尖有一搭没一搭地拨弄着水面漂浮的桃花瓣。她眯起蓝瞳，声音懒洋洋的——「水温正好，雾气也正好……博士，要下来一起泡一会儿吗？」",
+    "description": "夜间古风白玉汤池热气袅袅，水面漂着零星粉白桃花瓣，窗棂外透进清冽月光。",
     "id": "ling_arknights_r18_jade_bath",
     "kreaStyleHint": "",
-    "lighting": "warm candlelight through carved lattice, incense smoke, glistening jade pool reflections",
-    "location": "岁府玉池汤室",
-    "mood": "湿润微醺",
+    "lighting": "柔和宫灯暖黄微光与木格窗棂透入的银白月辉交错在水面。",
+    "location": "静谧典雅的古风白玉汤室。",
+    "mood": "诗意、悠远、微醺",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Ling rests against the jade bath wall, steadying the wine cup on the rim with one hand and moving a floating peach petal with the other. Candlelight through the carved lattice glimmers on the water; incense smoke rises beside the celadon burner.",
+    "promptProse": "She reclines gracefully along the smooth carved rim of a white jade thermal pool, resting one hand near a celadon cup on the ledge while brushing floating peach blossoms across gentle ripples off-camera. A small low lacquered stand, a matching celadon wine pot, and a brass incense burner anchor the poolside edge. Drifting pink petals, soft condensation beads, and faint steam streaks scatter delicate stillness across the stone. An inked folding screen rises along the shadowed left alcove, while intricate wooden lattice windows on the right reveal pale moonlight filtering through courtyard branches. Warm lantern amber mingles softly with silvery lunar highlights as fine vapor spirals upward, captured from a candid low angled camera.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "reclining",
-      "wine cup",
-      "peach blossoms",
-      "jade bath",
-      "steam",
-      "holding cup",
-      "floating petal",
-      "candlelight",
-      "lattice shadows",
-      "incense burner"
+      "reclining in thermal pool",
+      "leaning on jade rim",
+      "brushing flower petals",
+      "off-camera gaze",
+      "looking at water surface",
+      "white jade bathhouse",
+      "ancient courtyard aesthetic",
+      "rising steam",
+      "celadon wine cup",
+      "celadon wine pot",
+      "lacquered tray",
+      "brass incense burner",
+      "floating peach blossoms",
+      "water ripples",
+      "condensation beads",
+      "folding ink screen",
+      "wooden lattice window",
+      "moonlit branches",
+      "lantern glow",
+      "silver moonlight",
+      "warm and cool contrast",
+      "serene mood",
+      "poetic atmosphere",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -54,7 +68,42 @@
       "incense"
     ],
     "timeOfDay": "夜晚",
-    "title": "令 · 玉池汤沐",
-    "animaCaption": "One hand steadies the cup on the rim while the other moves a floating petal."
+    "title": "令 · 白玉汤室夜话",
+    "animaCaption": "She leans against the curved white jade rim of a steaming bath, steadying a celadon cup while guiding floating blossoms off-camera. A low lacquered tray, a celadon wine pot, and a bronze incense burner rest beside her. Scattered petals and moisture beads dot the pale stone edge. A painted folding screen anchors the left alcove, while lattice windows on the right frame moonlit courtyard branches. Warm lantern glow blends with cool silver moonlight as translucent steam curls slowly, shot from a candid low angle.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "celadon wine pot and cup on low lacquered stand",
+        "bbox": [
+          0.58,
+          0.12,
+          0.86,
+          0.42
+        ]
+      },
+      {
+        "caption": "painted folding screen inside shadowed stone alcove",
+        "bbox": [
+          0.12,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "carved wooden lattice window revealing moonlit branches",
+        "bbox": [
+          0.08,
+          0.72,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

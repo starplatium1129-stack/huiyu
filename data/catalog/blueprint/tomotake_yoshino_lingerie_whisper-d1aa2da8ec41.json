@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "tomotake_yoshino_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3296,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:54.561858100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "tomotake_yoshino_lingerie_whisper",
     "characterId": "tomotake_yoshino",
     "title": "朝武芳乃 · 神木清池旁的紫藤香影",
     "category": "私密内衣",
-    "action": "跪坐在神社回廊木地板上，双手轻按在膝前，紫藤花发饰在黑发间微摇，低眉垂目，微启朱唇含羞向主人行礼，温婉神态如古典画卷中的大和抚子。",
-    "location": "朝武神社深处温泉池畔的木质水榭，头顶开满如紫色飞瀑般的百年紫藤花",
+    "action": "端正跪坐在水榭木地板上，双手轻按在膝前，低眉垂目，在紫藤花影与灯笼柔光中静静望向澄澈池水。",
+    "location": "神社深处清池畔的木质水榭，头顶垂满百年紫藤花瀑",
     "timeOfDay": "春夜神乐祭后的私语时刻",
     "lighting": "温泉水面反光的柔和水波光斑，与木栈道旁挂着的昏黄纸提灯交相辉映",
-    "camera": "medium shot, high angle, front view, 正视微俯中景，古典端庄的正坐姿态与垂挂的紫藤花构成诗意国画意境",
+    "camera": "graceful wide horizontal framing under cascading wisteria blossoms overlooking the lantern-lit koi pond",
     "mood": "古风巫女的绝对温婉与奉献精神，清幽高雅中透着极致柔媚",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "朝武神社深处温泉池畔的木质水榭，头顶开满如紫色飞瀑般的百年紫藤花。跪坐在神社回廊木地板上，双手轻按在膝前，紫藤花发饰在黑发间微摇，低眉垂目，微启朱唇含羞向主人行礼，温婉神态如古典画卷中的大和抚子。 她微微抬眸轻语——“神乐之舞已罢……如今在这里的，不再是朝武家的巫女，而只是想要侍奉在您身旁的芳乃。”",
     "outfitId": "wisteria_yukata_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,28 +38,72 @@
       "front_view"
     ],
     "promptTokens": [
-      "medium shot",
-      "high angle",
-      "front view",
-      "shrine",
-      "torii",
-      "night",
-      "warm lighting",
-      "kneeling",
-      "blush",
-      "teacup",
-      "water",
-      "embroidered wisteria blossoms",
-      "flowing sheer kimono sleeves",
-      "side ribbon bow",
-      "indoors",
-      "lantern",
-      "water reflection"
+      "secluded shrine pavilion",
+      "spring night wisteria",
+      "lantern-lit garden pond",
+      "kneeling with poise",
+      "hands resting neatly",
+      "silky dark hair",
+      "lowered serene eyes",
+      "off-camera gaze",
+      "gazing at dark pond",
+      "cascading purple wisteria",
+      "floating blossom petals",
+      "polished cedar deck",
+      "warm paper lanterns",
+      "aged wooden pavilion eaves",
+      "dark reflective pond water",
+      "subtle evening mist",
+      "soft violet ambient glow",
+      "refined classic elegance",
+      "tranquil spring hush",
+      "wide horizontal framing",
+      "shallow depth of field",
+      "lush hanging blossoms",
+      "warm lantern reflections",
+      "tactile cedar grain",
+      "poetic nocturnal beauty",
+      "composed gentle stillness"
     ],
     "negativeTokens": [],
-    "promptProse": "Tomotake Yoshino kneels in polite seiza on wooden shrine pavilion deck, wearing a pale lavender silk yukata-style camisole dress. Hands resting gently on lap, wisteria floral hairpin in glossy black hair, gentle shy purple eyes amidst cascading purple wisteria blooms overhead, steam rising from onsen pool. Warm paper lanterns along the wooden shrine pavilion reflect gentle golden ripples off the hot spring water, bathing her polite seiza posture in soft light.",
-    "animaCaption": "Tomotake Yoshino kneels in polite seiza on wooden shrine pavilion deck, wearing a pale lavender silk yukata-style camisole dress.",
+    "promptProse": "She kneels with composed poise upon the smooth cedar deck of a quiet lakeside shrine pavilion tucked beneath cascading spring wisteria vines. Both delicate hands rest flat and neat ahead of her knees while dark glossy hair settles smoothly down her curved back. With softly lowered eyes and serene modesty, her gaze rests off-camera across the glossy black pond rippling beside floating blossom petals. Thick curtains of luminous violet wisteria hang low from the aged beams, glowing gently against warm paper lanterns strung near the eaves. Fragrant spring night stillness settles effortlessly over water and timber, echoing the refined elegance of a classic seasonal painting.",
+    "animaCaption": "She kneels gracefully on polished cedar planks inside a secluded shrine pavilion framed by drooping violet wisteria. Both hands rest politely in front of her knees while silky black hair drapes quietly over her shoulders. With tenderly lowered eyes, she directs a serene gaze off-camera onto the dark mirror pool speckled with fallen petals. Heavy clusters of pale-purple blossoms sway gently overhead beneath warm glowing paper garden lanterns. Subtle evening mist drifts above the tranquil pond surface, capturing timeless grace and hushed spring enchantment.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "cascading violet wisteria vines",
+        "bbox": [
+          0.02,
+          0.04,
+          0.34,
+          0.96
+        ]
+      },
+      {
+        "caption": "lantern-lit dark pond surface",
+        "bbox": [
+          0.68,
+          0.04,
+          0.98,
+          0.34
+        ]
+      },
+      {
+        "caption": "warm paper garden lantern",
+        "bbox": [
+          0.14,
+          0.72,
+          0.44,
+          0.9
+        ]
+      }
+    ]
   }
 }

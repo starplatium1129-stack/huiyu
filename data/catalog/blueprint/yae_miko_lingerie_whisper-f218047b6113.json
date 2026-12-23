@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3347,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:20.825991500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yae_miko_lingerie_whisper",
     "characterId": "yae_miko",
     "title": "八重神子 · 鸣神大社的狐影醉卧",
     "category": "私密内衣",
-    "action": "慵懒斜卧在神樱树下的朱红回廊榻榻米上，单手托腮，修长白皙的食指挑逗般绕着粉色狐耳下的垂穗耳坠，紫眸微眯，尽显宫司大人的倾城媚态。",
-    "location": "影向山鸣神大社最高殿宇回廊，古老神樱树在夜空中散落万千发光花瓣",
+    "action": "慵懒斜卧在神樱树下的朱红回廊榻榻米上，单手托腮，微眯双眸含笑远眺飘落花海",
+    "location": "影向山鸣神大社殿宇回廊，古老神樱树散落发光花瓣",
     "timeOfDay": "月上中天微风拂樱之刻",
     "lighting": "神樱树散发的荧光粉紫微光与满月清霜交融，在朱红回廊与白皙如雪的胴体上流淌",
-    "camera": "wide shot, full body",
+    "camera": "wide nocturnal shrine veranda shot framing vermilion timber pillars, towering luminous sakura canopy, and drifting petals",
     "mood": "千年狐妖的极度从容与玩世不恭，兼具神圣威仪与惊心动魄的肉食系诱惑",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "影向山鸣神大社最高殿宇回廊，古老神樱树在夜空中散落万千发光花瓣。慵懒斜卧在神樱树下的朱红回廊榻榻米上，单手托腮，修长白皙的食指挑逗般绕着粉色狐耳下的垂穗耳坠，紫眸微眯，尽显宫司大人的倾城媚态。 她微微抬眸轻语——“哎呀呀……小家伙，这么晚偷偷溜进大社后院，是想要向本宫司祈求签文呢，还是……祈求本宫司自己呢？”",
     "outfitId": "shrine_sacred_silk_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,39 @@
       "full_body"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "mountain shrine",
+      "vermilion veranda",
       "reclining",
+      "tatami mats",
       "chin on hand",
-      "touching earring",
-      "smirk",
-      "seductive smile",
-      "shrine",
-      "veranda",
-      "sakura tree",
-      "cherry blossoms",
+      "knowing smile",
+      "half-lidded eyes",
+      "looking sideways",
+      "sacred cherry tree",
+      "luminous petals",
+      "falling blossoms",
+      "crimson pillars",
+      "shrine lantern",
       "sake cup",
-      "full moon",
-      "night",
+      "misty valley",
+      "silver moonlight",
+      "pink glow",
+      "amber lantern light",
       "wide shot",
-      "full body"
+      "east asian fantasy",
+      "enchanting poise",
+      "nocturnal magic",
+      "drifting flowers",
+      "rich reflections",
+      "serene grandeur",
+      "atmospheric depth",
+      "poetic night"
     ],
     "negativeTokens": [],
-    "promptProse": "In a full-body wide view along the vermilion wooden veranda of the mountaintop shrine beneath the glowing Sacred Sakura and full moon, Yae Miko lounges beside a lacquer sake cup playing with her pendant earring and watching the visitor with amused, teasing poise.",
-    "animaCaption": "Reclining languidly across the lacquered Grand Narukami Shrine veranda beneath swirling glowing sakura petals and a bright full moon, she props her chin in one hand and toys with her tassel earring with a sly teasing smirk in a scarlet-and-white kimono-cut silk slip robe parted high along her bare legs.",
+    "promptProse": "She lounges languidly on her side across woven tatami mats laid beneath the vermilion eaves of a grand mountain shrine veranda at midnight. Propping her cheek effortlessly against one graceful palm, she lets her other slender fingers play idly with a fallen luminous cherry blossom resting on the floor. Her half-lidded eyes curve into a knowing amused smile as she watches glowing pink petals drift steadily through crisp lantern-lit night air. Towering sacred cherry branches arch high above lacquered red pillars, stone lanterns, and sweeping cloud-wrapped valleys bathed in pale moonlight. The expansive wide framing merges regal shrine architecture with swirling floral magic and tranquil seductive poise.",
+    "animaCaption": "She reclines leisurely along a polished vermilion temple veranda under a towering sacred cherry tree raining luminous pink blossoms. Supporting her chin calmly on one delicate hand, she gazes sideways with a knowing playful half-smile across the drifting floral breeze. Tiny glowing petals gather along the dark timber railing beside a warm paper shrine lantern and a small porcelain sake cup. Carved crimson pillars and mist-filled mountain valleys stretch softly behind her under a serene silver midnight sky. Composed widely along the shrine corridor, the enchanting eastern fantasy scene weaves glowing blossoms through opulent nocturnal calm.",
     "nsfwTokens": [
       "red robe",
       "white kimono",
@@ -69,6 +84,41 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a scarlet-and-white silk kimono-cut slip robe with sheer flowing peignoir sleeves, a red sacred cord knotted across her cleavage, and a waist-high open slit baring her legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.28,
+      0.24,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering sacred cherry canopy showering luminous pink glowing petals",
+        "bbox": [
+          0.02,
+          0.02,
+          0.44,
+          0.98
+        ]
+      },
+      {
+        "caption": "polished vermilion shrine pillars lining the quiet moonlit veranda",
+        "bbox": [
+          0.06,
+          0.7,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "warm glowing paper shrine lantern beside a delicate ceramic cup",
+        "bbox": [
+          0.54,
+          0.06,
+          0.88,
+          0.28
+        ]
+      }
+    ]
   }
 }

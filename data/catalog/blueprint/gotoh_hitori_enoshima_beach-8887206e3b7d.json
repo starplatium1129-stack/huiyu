@@ -1,42 +1,57 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_enoshima_beach",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1003,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "双手按住发丝回眸微笑，海风吹起裙角",
-    "camera": "medium shot, slightly low-angle three-quarter side view along the sunlit coastal railing",
+    "action": "轻靠在海滨步道金属护栏上，一手按住被海风吹起的发丝，侧首微笑着眺望远处海浪与帆影。",
+    "camera": "斜侧平视微低视角，沿海岸护栏延伸拉出开阔纵深",
     "category": "风景旅行",
     "characterId": "gotoh_hitori",
     "coverageTags": [
       "daily"
     ],
-    "description": "蔚蓝的大海泛着波光粼粼的浪花，江之岛海风卷起白色水手服的裙摆。后藤一里停在海滨栏杆旁，双手紧紧按住被风吹乱的发丝，回眸看向镜头，羞涩而灿烂的微笑在夏日晴空下格外动人——「大家一起看到的大海……比我想象中要辽阔几千倍呢。」",
+    "description": "晴空万里的江之岛海滨步道旁，她轻靠着被阳光晒暖的栏杆微微按住吹乱的发梢，侧首望向波光粼粼的大海。",
     "id": "gotoh_hitori_enoshima_beach",
-    "lighting": "夏日海滨明朗阳光与海面高光反光",
-    "location": "江之岛海滨步道",
-    "mood": "明媚开朗",
+    "lighting": "明朗海边日光洒满混凝土步道与金属栏杆，海面反射出跳跃的湛蓝光辉",
+    "location": "阳光通透的江之岛海滨漫步护栏边",
+    "mood": "清新、自由、夹杂海风与咸味阳光的旅行记忆",
     "negativeTokens": [],
     "outfitId": "shuka_summer_uniform",
-    "promptProse": "Viewed from a bright slightly low three-quarter angle along the Enoshima seaside railing, Hitori pauses to hold down her windblown hair with both hands and glances back with a shy smile as summer ocean reflections and crisp breeze animate her uniform.",
+    "promptProse": "She leans sideways against a sun-warmed coastal railing along a scenic seaside walkway, raising one hand gently to steady wind-tossed hair while her bright shy gaze reaches toward the shimmering bay off-camera. A concrete sea wall ledge beside her holds a chilled bottled drink, a small folded tourist map, and a resting painted wooden marker post. Fine sea spray speckles, a stray pebble cluster, sun-faded curb paint, and a corner of a simple canvas tote rest casually along the path. On the left open rocky shoreline plunges toward foaming teal waves and distant sailboats, on the right colorful coastal signs edge quaint shopfronts, and in the background hazy green island cliffs rise beneath clear blue skies. Brilliant daytime sunshine contrasts cleanly with crisp azure shadows as strong sea gusts ripple nearby foliage, captured from a candid angled viewpoint.",
     "promptTokens": [
-      "hands in hair",
-      "looking back",
-      "railing",
-      "ocean",
-      "summer",
-      "medium shot",
-      "both hands",
-      "wind",
-      "shy smile",
-      "sunlight",
-      "three-quarter view",
-      "slightly low angle",
-      "side angle"
+      "leaning on railing",
+      "hand steadying hair",
+      "looking at ocean",
+      "off-camera gaze",
+      "shy gentle smile",
+      "seaside promenade",
+      "metal coastal railing",
+      "concrete sea wall",
+      "chilled drink bottle",
+      "folded tourist map",
+      "canvas tote bag",
+      "painted marker post",
+      "rocky shoreline",
+      "foaming teal waves",
+      "distant sailboats",
+      "coastal shopfront signs",
+      "green island cliffs",
+      "clear blue sky",
+      "bright daytime sun",
+      "azure shadows",
+      "strong sea breeze",
+      "wind-tossed hair",
+      "fresh travel mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "coastal daylight",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "enoshima",
       "beach",
@@ -53,7 +68,42 @@
       "side_angle"
     ],
     "timeOfDay": "白天",
-    "title": "后藤一里 · 江之岛海风",
-    "animaCaption": "Framed from a slightly low three-quarter side angle along the Enoshima coastal railing against the bright summer sea, Bocchi reaches up with both hands to tame her windblown pink hair and looks back with a shy smile. Crisp sunlight and sea reflections catch her sailor uniform as the breeze lifts its hem."
+    "title": "后藤一里 · 江之岛海风的护栏小憩",
+    "animaCaption": "She leans against a warm coastal walkway railing, lifting one hand to steady windblown hair while smiling shyly out toward the sparkling bay. A chilled drink bottle, folded tourist map, and painted marker post sit on the concrete sea wall. Fine sea spray specks, pebbles, and a simple canvas tote corner rest nearby. Foaming teal waves and distant sailboats fill the left, shopfront signs edge the right, and green cliffs rise under blue sky behind. Bright coastal sun contrasts with crisp azure shadows and windy motion from a candid angle.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "chilled drink bottle and folded tourist map resting on the concrete sea wall ledge",
+        "bbox": [
+          0.56,
+          0.66,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "foaming teal ocean waves and distant sailboats stretching across the left horizon",
+        "bbox": [
+          0.18,
+          0.02,
+          0.68,
+          0.3
+        ]
+      },
+      {
+        "caption": "sunlit green coastal cliffs rising beneath a clear blue sky in the upper background",
+        "bbox": [
+          0.06,
+          0.56,
+          0.34,
+          0.96
+        ]
+      }
+    ]
   }
 }

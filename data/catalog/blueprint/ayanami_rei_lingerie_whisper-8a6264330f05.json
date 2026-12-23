@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3280,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ayanami_rei_lingerie_whisper",
     "characterId": "ayanami_rei",
     "title": "绫波丽 · 昏暗公寓窗前的凝眸",
     "category": "私密内衣",
-    "action": "独自坐在空无一物的简陋房间钢丝床边，双手交叠放在膝头，赤足踩在水泥地面上，红眸倒映着窗外电线杆上昏黄的单盏路灯",
-    "location": "第三新东京市第7区破旧公寓绫波丽的房间",
+    "action": "安静坐在简陋铁架床边缘，双手交叠轻放膝头，静静凝望窗外电线杆上昏黄的孤灯",
+    "location": "深夜寂静简约的公寓靠窗单人床边",
     "timeOfDay": "深夜",
     "lighting": "窗外路灯穿过破损纱窗投下的苍白死寂光斑，与空旷水泥墙面的冷灰阴影融为一体",
-    "camera": "austere slightly high three-quarter doorway angle emphasizing cold concrete solitude, single streetlight spill, and fragile stillness, medium shot",
+    "camera": "wide stark-minimalist interior view framing the narrow bed edge, pale concrete wall, and tall night window",
     "mood": "疏离空灵、脆弱神秘、直击心灵的纯粹孤独",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "第三新东京市破败公寓里死寂的深夜。绫波丽脱下浸泡过L.C.L溶液的战斗服，换上一件毫无任何多余装饰的纯白无痕棉质背心与短裤。房间里除了钢丝单人床和绷带药瓶外空无一物。她静静端坐在床沿，双手端正交叠于膝上，赤足轻触冰凉的水泥地面。窗外路灯在淡蓝短发上泛着薄光，她缓缓转过头，鲜红如血的眼眸倒映着你的身影，声音毫无起伏却令人心颤——「碇……为什么，你会在这里？……人的心，到了夜晚就会变得脆弱吗？」",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,23 +41,75 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "plain white tank top",
-      "shorts",
-      "sitting on cot",
-      "pale blue hair",
-      "concrete floor",
-      "barren room",
-      "streetlight",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "1girl",
+      "seated on bed",
+      "hands folded",
+      "still posture",
+      "looking outside",
+      "calm expression",
+      "metal bed frame",
+      "minimalist bedroom",
+      "apartment interior",
+      "bare concrete floor",
+      "plaster wall",
+      "aluminum window",
+      "utility wires",
+      "lone streetlamp",
+      "amber glow",
+      "cool moonlight",
+      "geometric shadows",
+      "wooden stool",
+      "empty cup",
+      "crumpled sheet",
+      "nighttime",
+      "wide angle",
+      "stark composition",
+      "depth of field",
+      "high detail",
+      "quiet solitude",
+      "muted palette",
+      "photo background",
+      "meditative mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from an austere slightly high three-quarter doorway perspective across her barren concrete room, Rei Ayanami sits barefoot on the edge of a stark single iron cot in a seamless white cotton tank and shorts, hands neatly folded on her lap as lone outdoor streetlight touches her pale skin and quiet crimson gaze.",
-    "animaCaption": "Viewed from an austere slightly high three-quarter doorway angle across her barren apartment, barefoot Rei sits on the iron cot edge in a plain hospital-white cotton tank top and shorts with hands folded over her knees, crimson eyes catching lone streetlight glow.",
+    "promptProse": "Inside a sparse, hushed apartment bedroom deep at night, she sits quietly along the edge of a simple metal-framed bed with her hands folded softly across her lap. Her poised posture stays still against the pale plaster wall as her calm gaze turns outward toward a lone sodium streetlight humming beside overhead utility wires. Cool moonlight and faint amber spill from the narrow aluminum window sketch long geometric rectangles across the bare concrete floor. A crumpled pale sheet, an empty plastic bottle on a low wooden stool, and stark room corners emphasize the quiet solitude of the dwelling. Minimalist framing and delicate tonal gradients give the late-night scene a poignant, meditative stillness.",
+    "animaCaption": "Seated quietly on the edge of a narrow metal bed frame in a sparse nighttime apartment, she rests both hands folded softly upon her lap. Her serene, unreadable gaze drifts sideways through the uncurtained window toward a lone amber streetlamp glowing against power lines outside. Pale blue moonlight blends with faint yellow window light, casting crisp rectangular shadows across bare concrete and plaster walls. A wooden stool holding an empty cup stands nearby inside the austere room. Muted shadows and minimalist composition evoke fragile solitude and quiet evening contemplation.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal bed frame",
+        "bbox": [
+          0.52,
+          0.1,
+          0.94,
+          0.68
+        ]
+      },
+      {
+        "caption": "apartment window",
+        "bbox": [
+          0.08,
+          0.58,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "wooden stool",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.86
+        ]
+      }
+    ]
   }
 }

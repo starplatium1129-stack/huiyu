@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "haruna_r18_bedroom_pajamas_slip",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1767,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "haruna_r18_bedroom_pajamas_slip",
-    "title": "西连寺春菜 · 暖光卧室的拘谨凝视",
+    "title": "西连寺春菜 · 暖光卧室的恬静小坐",
     "characterId": "sairenji_haruna",
     "outfitId": "soft_pajamas",
     "adult": true,
     "category": "闺房私语",
-    "action": "并膝端坐在松软床铺中央，双手平按在大腿上，上衣领口微偏，含羞仰望",
-    "camera": "high angle, medium shot",
+    "action": "并膝端坐在松软床铺中央，双手平轻按在膝头软被上，面颊微红目光柔和望向床边暖灯",
+    "camera": "wide gentle bedroom view looking across the pastel comforter, soft knit cushions, and glowing corner lamp，宽画幅",
     "lighting": "床头暖橙色小夜灯在柔顺棉被上投下的温暖对角线阴影",
-    "location": "春菜温馨私密的少女卧室浅粉色床铺中央",
+    "location": "深夜暖光柔和的少女卧室浅粉床铺中央",
     "mood": "柔情缱绻",
     "timeOfDay": "深夜",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "bed",
-      "sitting_on_bed",
+      "kneeling_on_bed",
       "soft_sheets",
       "off_shoulder",
       "bare_shoulder",
@@ -36,22 +36,37 @@
     ],
     "description": "深夜闺房内，床头暖灯洒下一圈柔和温热的橙黄光晕。春菜并膝拘谨地坐在整洁床铺上，双掌按在膝前，领口微偏露出小巧锁骨。她眼中泛着温柔的羞涩水光，静静仰望着走近的心上人。",
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "knees together",
+      "1girl",
+      "kneeling upright",
+      "seated on bed",
       "hands on lap",
-      "looking up",
-      "heavy blush",
-      "shy",
-      "pink sheets",
-      "bedroom",
-      "bedside lamp",
-      "warm amber light",
-      "night",
-      "high angle",
-      "medium shot"
+      "soft blush",
+      "gentle expression",
+      "looking sideways",
+      "pastel bedding",
+      "blush quilt",
+      "frosted lamp",
+      "warm amber glow",
+      "string lights",
+      "plush bear",
+      "wooden headboard",
+      "nightstand",
+      "glass tumbler",
+      "corkboard wall",
+      "pale curtains",
+      "cozy bedroom",
+      "nighttime",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "tender mood",
+      "soft fabrics",
+      "photo background",
+      "warm palette",
+      "quiet evening",
+      "subtle bokeh"
     ],
-    "promptProse": "Sitting neatly with knees together in the center of her soft pink bed at night, Haruna Sairenji rests both palms on her lap in relaxed pale-yellow cotton short-sleeved pajamas and shorts whose loose neckline slips gently off one bare shoulder. Looking up with a tender, shy blush, she is warmed by amber bedside lamplight.",
+    "promptProse": "Seated with quiet grace at the center of a plush bed covered in soft blush-toned bedding, she rests both palms gently atop the warm crumpled quilt across her knees. Her shy, affectionate expression catches a subtle golden blush as her eyes turn thoughtfully sideways toward a warm frosted bedside lamp glowing beside pale curtains. Delicate fairy lights draped softly along the corkboard wall scatter tiny amber stars across stacked pastel notebooks and a resting plush bear. Cozy cream shadows gather peacefully around the tidy wooden headboard and low nightstand holding a delicate glass tumbler. Soft domestic fabrics and glowing warm highlights create an understated, tender late-evening sanctuary.",
     "negativeTokens": [],
     "nsfwTokens": [
       "yellow pajamas",
@@ -63,8 +78,43 @@
       "barefoot"
     ],
     "nsfwProse": "She wears soft pale-yellow short-sleeved cotton pajamas whose loose collar slips casually off one bare shoulder above matching pajama shorts and bare feet.",
-    "animaCaption": "Seated neatly barefoot with knees together and both palms resting on her lap across soft pink bedsheets, she gazes up with a shy rosy blush as her loose pale-yellow cotton pajama collar slips off one shoulder. Warm amber light from the bedside lamp casts gentle diagonal shadows.",
+    "animaCaption": "Sitting neatly at the center of a cozy pastel bed illuminated by warm evening lamps, she rests her hands softly over the folded quilt across her lap. A faint gentle blush warms her cheeks as her calm, tender gaze drifts toward the glowing frosted lamp resting along the timber nightstand. Tiny warm string lights twinkle subtly across a neat corkboard wall, pastel cushions, and a soft plush bear tucked by the pillows. Deep cozy shadows hush the window corners behind drawn pale curtains. Soft bedding textures and gentle honeyed light shape an innocent, intimate bedroom atmosphere.",
     "sampleRating": "R15",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "bedside lamp",
+        "bbox": [
+          0.18,
+          0.72,
+          0.56,
+          0.9
+        ]
+      },
+      {
+        "caption": "pastel bedding",
+        "bbox": [
+          0.5,
+          0.08,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "plush bear",
+        "bbox": [
+          0.28,
+          0.14,
+          0.54,
+          0.3
+        ]
+      }
+    ]
   }
 }

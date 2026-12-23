@@ -1,40 +1,54 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_training_ground",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 477,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "反复挥剑训练",
-    "camera": "cowboy shot, practicing sword drills on the training ground",
+    "action": "压低重心在沙地上大步疾冲前挥木剑，炽红长发狂野扬起，汗珠飞溅间眼神炽烈如火盯住前方木靶。",
+    "camera": "Dynamic low-angle wide action shot freezing her explosive forward lunge against soaring amber dust clouds and fiery sunset skies.",
     "category": "战斗",
     "characterId": "eris_greyrat",
     "coverageTags": [],
     "description": "落日将训练场的木桩染成金色，艾莉丝挥剑的剪影一次比一次果断，汗珠顺着下颚滑落，深红发丝贴在颊边——「今天的千次，还差一百。」",
     "id": "eris_greyrat_training_ground",
     "lighting": "夕阳逆光",
-    "location": "剑术训练场",
+    "location": "夕阳染红尘埃与木桩的户外剑术训练场",
     "mood": "坚毅专注",
     "negativeTokens": [],
     "outfitId": "sword_king",
-    "promptProse": "With both hands on the hilt, she follows through a deliberate sword arc between the training posts. Sunset rims her red hair and lights the sweat at her jaw.",
+    "promptProse": "Lunging fiercely forward mid-stride across the dry kicked-up earth of an outdoor sword training ground at sunset, she drives a sturdy wooden practice sword diagonally down in a blazing arc of power. Her billowing crimson hair whips violently across her flushed shoulders while sparkling beads of sweat catch bright golden backlighting midair. Intense focused eyes lock unflinchingly onto a scarred upright wooden sparring post anchored inches ahead of her sweeping strike. Massive swirling clouds of backlit dust rise smoothly behind her sliding footwork beneath long amber shadows stretching past timber fence rails. Fierce fiery dusk colors mirror unstoppable determination and raw physical energy.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sword",
-      "training",
-      "sweat",
-      "concentration",
-      "dirt",
+      "sword training ground",
       "sunset",
-      "backlighting",
-      "cowboy shot",
-      "both hands",
-      "determined",
-      "training post"
+      "forward lunge",
+      "mid-stride action",
+      "wooden practice sword",
+      "diagonal slash",
+      "crimson hair",
+      "windswept hair",
+      "flying sweat drops",
+      "fierce gaze",
+      "off-camera gaze",
+      "wooden sparring post",
+      "kicked-up dust clouds",
+      "golden backlighting",
+      "timber fence",
+      "long shadows",
+      "blazing orange sky",
+      "dynamic wide shot",
+      "low-angle action",
+      "motion arcs",
+      "high energy",
+      "determined expression",
+      "dry sandy earth",
+      "dramatic rim light",
+      "warm fiery palette",
+      "sharp focus",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "training",
       "sword",
@@ -46,6 +60,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "艾莉丝 · 挥剑千次",
-    "animaCaption": "Both hands guide a deliberate sword arc between the training posts."
+    "animaCaption": "Lunging explosively forward across dusty earth in an outdoor swordsmanship ground at sunset, she slashes a wooden practice blade through a powerful diagonal arc. Wild crimson hair streams behind her flushed face while glittering droplets of sweat freeze midair against brilliant golden backlighting. Her fierce concentrated gaze locks unwaveringly onto a scarred wooden sparring post ahead. Swirling clouds of amber dust billow upward across timber fence lines beneath blazing orange evening clouds. Dynamic low-angle wide framing pulses with relentless energy and sheer grit.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden sparring post",
+        "bbox": [
+          0.18,
+          0.74,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "wooden practice sword",
+        "bbox": [
+          0.28,
+          0.34,
+          0.56,
+          0.76
+        ]
+      },
+      {
+        "caption": "amber dust clouds",
+        "bbox": [
+          0.52,
+          0.04,
+          0.94,
+          0.62
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_keys",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2389,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "touma_kazusa_keys",
     "characterId": "touma_kazusa",
@@ -12,33 +12,88 @@
     "title": "冬马和纱 · 后台的最后一遍",
     "category": "演出之前",
     "description": "候场的小琴房里，她低头轻触琴键，只确认开头几个音的力度。",
-    "location": "backstage practice room",
-    "action": "候场的小琴房里，她低头轻触琴键，只确认开头几个音的力度",
+    "location": "夜间演出现场安静的后台小琴房",
+    "action": "坐在琴凳上微倾身体，低头轻触黑白琴键，安静确认开头几个音的触键力度",
     "timeOfDay": "night",
     "lighting": "soft backstage light",
-    "camera": "medium shot",
+    "camera": "low-diagonal side angle looking across the glossy piano keyboard toward her poised hands and focused profile",
     "mood": "平静",
-    "promptProse": "Seated before a glossy black concert grand piano in the quiet backstage area backstage, Kazusa rests her pale, slender fingertips lightly on the ivory keys without pressing them down. Dramatic high-contrast theatrical spotlighting spills through the edge of the acoustic baffling, outlining her sharp profile and disheveled black hair in stark chiaroscuro.",
+    "promptProse": "Inside a compact backstage practice room before a late performance, she sits perched at the edge of a cushioned piano bench with her shoulders angled toward the grand keys. Her fingers press lightly along a quiet opening chord, testing the resistance of ivory and ebony while her downward gaze tracks the precise motion of her wrists. A single warm desk lamp clipped near the wooden music stand spills a golden pool across annotated score pages, leaving the acoustic wall panels in velvety shadow. Subtle specular gleams trace the lacquered piano lid and brass pedals down toward the scuffed parquet floor. The hushed contrast between concentrated stillness and glowing stage-side light evokes quiet mastery before the curtain rises.",
     "promptTokens": [
-      "sitting",
-      "backstage wings",
-      "concert grand piano",
-      "fingertips resting on keys",
-      "theatrical spotlight spill",
-      "sharp profile",
-      "stark chiaroscuro",
-      "disheveled raven hair",
-      "medium shot"
+      "1girl",
+      "seated on bench",
+      "leaning forward",
+      "piano keys",
+      "playing piano",
+      "focused expression",
+      "looking down",
+      "delicate hands",
+      "sheet music",
+      "music stand",
+      "gooseneck lamp",
+      "warm light pool",
+      "lacquered wood",
+      "brass hinge",
+      "practice room",
+      "acoustic panels",
+      "parquet floor",
+      "velvety shadows",
+      "nighttime",
+      "backstage",
+      "side angle",
+      "wide framing",
+      "depth of field",
+      "subtle gleam",
+      "high detail",
+      "calm anticipation",
+      "chiaroscuro",
+      "photo background",
+      "intimate mood"
     ],
-    "animaCaption": "Soft backstage light illuminates her face and fingers as she plays the piano.",
+    "animaCaption": "Perched gracefully on a padded bench inside a quiet backstage room, she leans slightly toward the keyboard of an upright piano. Her fingertips test the delicate weight of the opening notes while her lowered gaze concentrates solely on the ivory and ebony keys. A warm gooseneck lamp illuminates handwritten markings across the propped sheet music, leaving surrounding acoustic walls draped in soft shadow. Glossy dark wood catches faint amber reflections along the fallboard and brass hinge. Crisp lighting contrast and intimate side framing convey deep focus and calm anticipation.",
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.2,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "piano keyboard",
+        "bbox": [
+          0.54,
+          0.36,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "sheet music",
+        "bbox": [
+          0.22,
+          0.44,
+          0.5,
+          0.74
+        ]
+      },
+      {
+        "caption": "piano bench",
+        "bbox": [
+          0.66,
+          0.14,
+          0.94,
+          0.5
+        ]
+      }
+    ]
   }
 }

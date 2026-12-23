@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_rover_wind_ride",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 760,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rossy_arknights_rover_wind_ride",
     "characterId": "rossy_arknights",
-    "title": "洛茜 · 河边散步回头等你",
+    "title": "洛茜 · 河畔步道回首浅笑",
     "description": "傍晚河边步道，洛茜穿奶油白蝴蝶结衬衫与酒红A字裙，走出两步又回头等你。她笑着伸出空手，肩上的小包和身后的狼尾随着转身轻轻摆动，落日照亮裙摆与棕色玛丽珍鞋。",
     "category": "相伴日常",
-    "location": "城市河边步道",
-    "action": "走出两步回身，伸出空手邀你同行",
+    "location": "日落余晖染红水面的城市河边石砌步道",
+    "action": "轻盈倚坐在河畔低矮护栏边，微侧身回首望向夕阳方向，伸出一只空手轻轻致意并扬起明朗笑容",
     "mood": "明亮自然的亲近",
     "lighting": "河面反射的金色夕光",
     "timeOfDay": "日落",
-    "camera": "glowing slightly low three-quarter full-body riverside promenade angle as she turns back reaching out a hand in golden hour",
+    "camera": "warm wide sunset side angle following the curving riverside railing and sparkling water reflections",
     "outfitId": "cream_ribbon_date",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "promenade",
       "sunset",
@@ -35,25 +35,73 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "reaching out",
-      "riverside",
-      "sunset",
-      "full body",
-      "turning",
-      "reaching back",
-      "golden hour",
-      "river reflections",
-      "slightly low angle",
-      "looking back",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "riverside promenade",
+      "warm sunset sky",
+      "perched on guardrail",
+      "turning over shoulder",
+      "extended open hand",
+      "bright inviting smile",
+      "off-camera warm gaze",
+      "shimmering river ripples",
+      "distant bridge silhouette",
+      "peach twilight clouds",
+      "curving stone walkway",
+      "metal safety railing",
+      "evening river breeze",
+      "golden horizon light",
+      "concrete lamp posts",
+      "wide side angle",
+      "tranquil dusk atmosphere",
+      "sparkling water reflections",
+      "soft rooftop skyline",
+      "rose-gold rimlight",
+      "gentle relaxed posture",
+      "peaceful evening stroll",
+      "airy open distance",
+      "warm nostalgic glow",
+      "crisp sunset contrast",
+      "smooth depth falloff"
     ],
-    "promptProse": "Framed from a glowing slightly low three-quarter full-body perspective along the golden-hour riverside promenade, Rossi turns mid-stride extending her empty hand back toward the viewer as warm water light catches her skirt and tail.",
+    "promptProse": "She perches casually along the smooth metal guardrail lining a breezy riverside promenade as warm amber sunset floods the valley sky. Turning gracefully sideways over her shoulder, she extends one relaxed open hand gently off-camera toward the empty walkway behind her. Her bright, inviting smile catches the low golden horizon light as wind sweeps gently across the shimmering water surface. Distant arching steel bridges and city rooftops dissolve softly into peach clouds and shimmering twilight haze. Long warm reflections dance across gentle river ripples beneath quiet concrete lamp posts lining the path.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from a glowing slightly low three-quarter full-body angle along the sunset riverside path, Rossi turns back reaching an open hand toward you as river reflections rim her skirt and curved tail."
+    "animaCaption": "Perched casually on a curved railing along a quiet riverside walkway at sunset, she twists lightly backward with an easy joyful smile. One hand reaches gently out into the warm air off-frame as a welcoming gesture along the peaceful promenade. Her gaze drifts warmly down the glowing path rather than straight forward, framed by soft rose-gold dusk light. Slow shimmering ripples cross the wide river beside distant bridge silhouettes under streaked orange clouds. Gentle riverside breezes and luminous sunset tones fill the tranquil evening scene.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved metal riverside guardrail along the stone walkway",
+        "bbox": [
+          0.54,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "wide shimmering river reflecting golden sunset clouds",
+        "bbox": [
+          0.22,
+          0.56,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "distant arching bridge silhouetted against peach twilight sky",
+        "bbox": [
+          0.06,
+          0.08,
+          0.34,
+          0.62
+        ]
+      }
+    ]
   }
 }

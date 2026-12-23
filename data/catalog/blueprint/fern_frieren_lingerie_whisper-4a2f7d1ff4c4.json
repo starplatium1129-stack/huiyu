@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "fern_frieren_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3262,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "fern_frieren_lingerie_whisper",
     "characterId": "fern_frieren",
-    "title": "菲伦 · 吹头发时鼓脸看着芙莉莲大人",
+    "title": "菲伦 · 梳妆镜前鼓脸的睡前叹息",
     "category": "私密内衣",
-    "action": "坐在梳妆镜前一边用毛巾擦着厚重紫发，一边看着在床上滚来滚去的芙莉莲，两颊像小仓鼠一样鼓起来轻轻叹气",
+    "action": "坐在老旧木质梳妆镜前的圆凳上，双手轻理湿润长发，两颊微微鼓起轻轻叹气，无奈望向镜中安静的暖灯影。",
     "location": "宿场城镇老旧木质旅店房间梳妆镜前",
     "timeOfDay": "睡前",
     "lighting": "旅馆旧煤油灯散发的静谧暖黄光，照亮厚重饱满的深紫发丝与朴素的深紫高领棉睡袍",
-    "camera": "充满生活琐碎温暖的生活化中景，将小管家婆的无奈与纯真少女的可爱生动呈现",
+    "camera": "cozy horizontal framing past the aged wooden vanity table and brass oil lamp inside the rustic inn",
     "mood": "嘟嘴赌气、老成持重、让人想捏脸颊的可爱管家婆日常",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "旅行途中的普通旅店夜晚。魔法使菲伦洗完长发，换上一袭端庄保守的深紫色纯棉高领系带长睡袍。她坐在镜前，手里拿着白毛巾仔细擦拭着湿润厚重的深紫长发，看着床上把被子裹成寿司卷赖着不动的芙莉莲大人，两腮不由自主地鼓了起来，像一只憋气的小松鼠。她转头看向推门进来的修尔克（或者你），气鼓鼓地嘟囔着——「……芙莉莲大人又把换洗衣服丢在地板上了。真是的……为什么每次都要让人这么操心呢。不准笑，我是在很认真地生气哦。」",
     "outfitId": "violet_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,25 +37,63 @@
       "pouting_fern"
     ],
     "promptTokens": [
-      "sitting",
-      "wooden inn room",
-      "vanity mirror",
-      "violet cotton nightgown",
-      "high collar robe",
-      "white towel",
-      "drying hair",
-      "puffed cheeks",
-      "pouting",
-      "kerosene lamp",
-      "warm lamplight",
-      "dim night lighting",
-      "three-quarter view",
-      "medium shot"
+      "rustic wooden inn room",
+      "bedtime warm candlelight",
+      "seated on round stool",
+      "combing thick purple hair",
+      "lightly puffed cheeks",
+      "fond exasperated pout",
+      "off-camera gaze",
+      "gazing into vanity mirror",
+      "aged wooden mirror frame",
+      "glowing brass oil lamp",
+      "simple wooden hairbrush",
+      "ceramic water pitcher",
+      "rough plaster wall texture",
+      "dark timber beams",
+      "shadowed wooden bed frame",
+      "warm amber lamplight",
+      "soft nostalgic shadows",
+      "endearing bedtime routine",
+      "cozy domestic warmth",
+      "horizontal vanity framing",
+      "shallow depth of field",
+      "tactile weathered wood",
+      "gentle mirror glow",
+      "quiet traveler rest",
+      "soft golden palette",
+      "unhurried evening mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Fern dealing with nightly chores inside a cozy timber inn room. Clothed in a modest, sensible deep-violet high-neck belted cotton robe, she sits at the vanity towel-drying her magnificent dark purple hair. Her cheeks are comically puffed out like an adorable hamster as she glares with deadpan exasperation at Frieren lounging lazily on the bed. Quiet amber light from a vintage kerosene lamp glows softly upon the wooden vanity, warming her deep violet locks and modest nightgown.",
-    "animaCaption": "Seated at a wooden inn vanity in her belted violet cotton nightrobe, she dries her thick purple hair with a white towel, cheeks puffed in a pout. Warm kerosene lamplight fills the quiet timber room.",
+    "promptProse": "She sits upright on a simple round timber stool before a weathered wooden dressing mirror inside a rustic travel-town inn late at night. Both hands lift softly to gently comb and dry her thick glossy purple hair while her round cheeks puff slightly in a fond exasperated sigh. Her violet eyes glance mildly off-camera through the warm glass reflection toward the shadowed wooden bed frame behind her. A brass bedside oil lamp, simple porcelain pitcher, and worn wooden brush rest neatly across the scarred vanity ledge. Honeyed flame light radiates warmly over rough plaster walls and timber beams, capturing endearing bedtime routine and domestic comfort.",
+    "animaCaption": "She sits poised on a small wooden stool before an antique mirror in a snug timber-framed inn room at night. Running her fingers gently through thick damp purple hair, she puffs both cheeks softly in an affectionate exasperated pout. Her quiet gaze drifts sideways off-camera into the dimly lit mirror corner showing the warm cozy room behind. A glowing brass oil lamp, small wooden brush, and ceramic water cup sit cleanly upon the worn shelf. Warm amber lamplight bathes rough plastered walls and dark wood grain in soft nostalgic bedtime calm.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "aged wooden dressing mirror",
+        "bbox": [
+          0.06,
+          0.06,
+          0.78,
+          0.38
+        ]
+      },
+      {
+        "caption": "glowing brass oil lamp",
+        "bbox": [
+          0.28,
+          0.7,
+          0.66,
+          0.9
+        ]
+      }
+    ]
   }
 }

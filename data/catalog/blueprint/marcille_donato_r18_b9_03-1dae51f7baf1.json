@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_r18_b9_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1728,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "marcille_donato_r18_b9_03",
-    "title": "玛露希尔 · 法杖缎带缠绕长袍的更衣事故",
+    "title": "玛露希尔 · 营地屏风后的木杖缠绳",
     "category": "更衣事故",
     "characterId": "marcille_donato",
-    "description": "更换破损的法师长袍时，法杖上的魔法缎带和内衣系带死死缠绕在一起。玛露希尔双手撑在行囊箱上，身体前倾塌腰，过紧的袍服被拉扯得高高扬起，露出圆润白皙的精灵翘臀与开档内裤，胸前领口深陷溢乳。她哭丧着脸回头大叫——「呜哇！系带越拉越紧了！……再看把你变成蛤蟆哦！」",
-    "location": "安全营地换衣屏风后·早晨",
-    "action": "双掌撑住行囊箱，法杖挂带缠住袍服系带并牵起衣料；回头向画面外同伴求助，尖耳通红。",
+    "description": "晨光初透的营地折叠屏风后，她蹲扶着旅行木箱笨拙地解开缠在木杖上的细麻绳，侧脸满是手忙脚乱的懊恼。",
+    "location": "晨光微透的安全营地折叠木屏风后",
+    "action": "单手扶靠旅行木箱边缘微微蹲坐，另一手费力解开纠缠在木质法杖顶端的麻绳结，偏头望向屏风外侧",
     "timeOfDay": "morning",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "intimate horizontal medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "明亮暖金晨光穿过帐幕缝隙与屏风格子，洒在旅行木箱与草地上",
+    "camera": "越过木箱角边缘的斜向构图，充满诙谐生动的冒险日常感",
+    "mood": "手忙脚乱、诙谐鲜活",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,25 +30,39 @@
       "robe",
       "blue_robe"
     ],
-    "promptProse": "Marcille braces both palms on the crate as the staff sling catches her robe ties, pulling the fabric aside. She looks back to her off-frame companion in tearful frustration.",
+    "promptProse": "She crouches flustered beside a battered wooden travel chest behind a folding canvas camp screen, bracing one palm against the lid while tugging impatiently at tangled twine wound around her carved wooden staff, glancing off-camera toward the screen gap. The scuffed iron-bound trunk, a lantern resting unlit on flat stone, and a coiled length of hemp rope anchor the foreground. Camp clutter includes an unrolled parchment map corner, a small leather pouch spilled with dried herbs, and a chipped tin cup holding cooled tea. To the left stands the sunlit slatted folding screen silhouetting distant trees, to the right pile stuffed canvas supply packs, and behind her yawns the shadowed rock alcove ceiling. Warm golden morning shafts slice against cool cave shade as loose herb leaves flutter near the box edge, framed from a candid low diagonal angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "blue robe",
-      "tangled strap",
-      "staff",
-      "underwear",
-      "leaning forward",
-      "looking back",
-      "crate",
-      "dungeon camp",
-      "hands on crate",
-      "tears",
-      "warm lighting",
-      "medium shot"
+      "crouching by chest",
+      "bracing hand on lid",
+      "tugging tangled twine",
+      "off-camera gaze",
+      "looking toward gap",
+      "adventurer camp",
+      "wooden travel chest",
+      "carved wooden staff",
+      "folding camp screen",
+      "iron-bound trunk",
+      "unlit camp lantern",
+      "coiled hemp rope",
+      "parchment map",
+      "herb pouch",
+      "chipped tin cup",
+      "canvas supply packs",
+      "rock alcove ceiling",
+      "distant sunlit trees",
+      "golden morning shafts",
+      "cool cave shadows",
+      "flustered comedic mood",
+      "lively slice of life",
+      "low diagonal angle",
+      "over-the-chest framing",
+      "candid composition",
+      "depth of field",
+      "rustic fantasy",
+      "textured wood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -61,6 +75,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Her staff sling catches the robe ties as both palms brace on the crate."
+    "animaCaption": "She crouches flustered beside a battered wooden chest behind a camp screen, bracing one palm on the lid while tugging tangled twine off her wooden staff, glancing off-camera. The iron-bound trunk, unlit lantern, and coiled hemp rope anchor the foreground. A map corner, spilled herb pouch, and tin cup clutter the stone. The sunlit slatted screen stands left, canvas supply packs pile right, and a shadowed rock alcove arches behind. Morning shafts slice cool cave shade as dry leaves flutter, framed from a low diagonal angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "iron-bound wooden travel chest with map",
+        "bbox": [
+          0.58,
+          0.5,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "folding canvas camp screen sunlit left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "piled canvas supply packs on stone",
+        "bbox": [
+          0.28,
+          0.72,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

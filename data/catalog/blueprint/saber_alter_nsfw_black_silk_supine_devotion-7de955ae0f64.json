@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_nsfw_black_silk_supine_devotion",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 227,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "saber_alter_nsfw_black_silk_supine_devotion",
-    "title": "黑呆 · 黑色丝绸大床的傲慢仰卧交付",
+    "title": "黑呆 · 暗夜绸榻的静谧微光",
     "category": "私密温存",
     "characterId": "artoria_pendragon_alter",
     "description": "黑化骑士王独自仰卧在黑色丝绸床褥上。暗色礼裙与胸甲已经解开并堆在腰侧，她屈起双腿，一手按住裸露胸部，另一手探向腿间；紫黑魔力从指尖沿床单扩散，金色眼睛在阴影里保持命令般的凝视。散落的王冠与黑剑只作背景，不出现任何伴侣。",
-    "location": "奢华主卧铺着黑色丝绸被单的大床中央",
-    "action": "独自仰卧黑绸床褥，暗色礼裙与胸甲解至腰侧，一手按胸、一手探向腿间，紫黑魔力沿床单扩散",
+    "location": "铺着黑色丝绸床品的主卧大床中央",
+    "action": "独自仰卧于层叠暗色丝绸被褥间，一手轻搭心口，金眸微偏望向床畔飘散的淡淡紫光",
     "timeOfDay": "深夜",
     "lighting": "卧榻烛光柔和漫射与窗外清冷月辉",
-    "camera": "lavish high-angle three-quarter full-body overhead view looking down across black silk sheets bathed in candlelight and pale moonlight",
+    "camera": "Elevated diagonal bedroom shot framed by dark silk folds and moonlight",
     "mood": "傲慢交付",
     "sceneTags": [
       "bedroom",
@@ -31,31 +31,40 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Seen from a lavish high-angle three-quarter full-body perspective over black silk bedding, Saber Alter reclines arched with her black armor gown gathered at her waist, one hand against her chest and the other slipping between her spread thighs under dim candlelight and cool moonbeams.",
+    "promptProse": "Deep at night within a vaulted Gothic bedroom, she reclines calmly across expanses of smooth black silk bedding pooled in rippling silver highlights. One hand rests lightly over the center of her collarbone while the other lies relaxed along the dark folded sheet, her cool amber gaze angled toward the candlelit archway. Faint wisps of muted violet magic drift lazily along the edge of the mattress, reflecting delicately against hammered iron candelabras behind the tall headboard. Tall leaded windows admit pale slate-blue moonlight across carved stone floor tiles and heavy draped tapestries. The quiet contrast of cool stone shadow, lustrous dark silk, and distant ember light creates a regal, brooding nocturnal atmosphere.",
     "promptTokens": [
-      "lying",
-      "on bed",
-      "black lingerie",
-      "black silk stockings",
-      "spread legs",
-      "blush",
-      "parted lips",
-      "arched back",
-      "warm candlelight",
-      "candelabra",
-      "soft ambient light",
-      "silky sheets",
-      "pillows",
-      "moonlight through window",
-      "volumetric lighting",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "full body",
-      "depth of field"
+      "1girl",
+      "solo",
+      "reclining",
+      "lying on back",
+      "cool expression",
+      "looking aside",
+      "off-camera gaze",
+      "black silk sheets",
+      "luxury bed",
+      "carved headboard",
+      "gothic bedroom",
+      "violet glow",
+      "floating wisps",
+      "iron candelabra",
+      "flickering candles",
+      "leaded window",
+      "moonlight",
+      "slate blue shadows",
+      "stone arch",
+      "tapestry",
+      "night",
+      "dramatic contrast",
+      "lustrous fabric",
+      "elevated angle",
+      "cinematic lighting",
+      "fantasy interior",
+      "regal mood",
+      "quiet solitude",
+      "soft bokeh"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -68,6 +77,41 @@
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
-    "animaCaption": "Seen from a lavish high-angle three-quarter full-body view above the black silk bed, Saber Alter lies back arched with bare pink-nippled breasts and parted black-stockinged legs, one hand at her chest and the other between her thighs amid warm candlelight and pale moonlight."
+    "animaCaption": "She reclines gracefully across dark black silk sheets in the center of a vaulted Gothic bedchamber at night. With one hand resting lightly over her collarbone and the other open on the silky folds, she gazes coolly toward the glowing candelabra beside the tall headboard. Delicate ribbons of pale violet light drift softly across the dark bedding surface like faint evening mist. Iron candleholders, carved stone arches, and heavy wall tapestries fade quietly into deep nocturnal shadow behind her. Cold blue moonlight from leaded windows meets lustrous dark fabric, shaping a composed, atmospheric royal solitude.",
+    "mossCharacterBox": [
+      0.24,
+      0.2,
+      0.86,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "rippling black silk bedding across wide bed",
+        "bbox": [
+          0.42,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "tall iron candelabra with glowing tapers",
+        "bbox": [
+          0.1,
+          0.74,
+          0.56,
+          0.94
+        ]
+      },
+      {
+        "caption": "leaded gothic window casting cool moonlight",
+        "bbox": [
+          0.02,
+          0.04,
+          0.48,
+          0.28
+        ]
+      }
+    ]
   }
 }

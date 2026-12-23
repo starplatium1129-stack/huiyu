@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "rias_cathedral_bridal_vow",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1280,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rias_cathedral_bridal_vow",
     "title": "莉雅丝 · 逆光圣殿的真红誓约",
     "category": "纯白誓约",
     "characterId": "rias_gremory",
     "description": "古老而庄严的哥特式大教堂内，彩色琉璃窗透下绚烂璀璨的圣洁光束。莉雅丝身披纯白露肩鱼尾婚纱与半透明蕾丝长头纱，手中捧着一束白玫瑰与红山茶花。红发与洁白头纱形成强烈的神圣反差，她抬起含着泪光的清澈水蓝双瞳凝视着你，轻启樱唇许下一生的誓言——「无论未来是天界还是冥府，我的灵魂与身心，皆永远属于你。」",
-    "location": "庄严哥特式古老教堂中央圣坛前",
-    "action": "双手捧着鲜花捧花站在彩窗光芒下，眼眶湿润带着幸福浅笑仰视视角",
+    "location": "庄严哥特式古老教堂中央圣坛石阶前",
+    "action": "在彩绘玻璃洒下的正午圣光中跪坐于圣坛石阶前，双手轻捧纯白鲜花束，眼眶微润并带着幸福浅笑仰望穹顶光柱",
     "timeOfDay": "正午圣光",
     "lighting": "彩绘玻璃透下的绚丽丁达尔神圣光柱",
-    "camera": "cowboy shot, slightly high angle",
+    "camera": "vertical low-angle architectural shot emphasizing soaring gothic stained glass arches",
     "mood": "圣洁深情",
     "sceneTags": [
       "cathedral",
@@ -29,21 +29,39 @@
       "gentle_smile",
       "holy"
     ],
-    "promptProse": "Rias holds white roses and red camellias in both hands before the altar, looking tearfully toward the viewer; colored beams through the stained glass cross the bouquet and aisle.",
+    "promptProse": "She kneels gracefully on the sunlit marble steps before the carved altar of a soaring gothic cathedral at high noon. Both hands cradle a lush bouquet of white lilies and pale roses, their soft petals luminous inside a diagonal shaft of dust-filled radiance. Her chin lifts slightly toward the radiant rose window overhead, eyes glistening with quiet emotion and a tender serene smile curving her lips. Towering limestone pillars, ribbed stone vaults, and jewel-toned stained glass lancets rise high above her, showering crimson and sapphire reflections across the flagstones. The vertical composition frames her low against the monumental nave, allowing bright sanctuary light and deep architectural shadows to carry the solemn vow.",
     "promptTokens": [
-      "bouquet",
-      "tears",
-      "cathedral",
-      "stained glass",
-      "holding bouquet",
-      "both hands",
-      "gentle smile",
-      "light rays",
-      "cowboy shot",
-      "high angle"
+      "gothic cathedral",
+      "marble altar steps",
+      "kneeling pose",
+      "white flower bouquet",
+      "stained glass window",
+      "rose window",
+      "vertical architecture",
+      "noon sunbeams",
+      "dust motes",
+      "upward gaze",
+      "serene smile",
+      "glistening eyes",
+      "limestone pillars",
+      "ribbed stone vault",
+      "colored light reflections",
+      "wooden pews",
+      "backlight radiance",
+      "pointed arches",
+      "solemn atmosphere",
+      "flagstone floor",
+      "carved stone altar",
+      "crimson glow",
+      "sapphire tint",
+      "incense haze",
+      "white lilies",
+      "pale roses",
+      "monumental scale",
+      "symmetrical nave"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "outfitId": "sfw_white_mermaid_bridal",
     "coverageTags": [
       "bridal",
@@ -52,6 +70,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "White roses and red camellias rest in both hands before the cathedral altar."
+    "animaCaption": "Within a towering gothic cathedral at midday, she kneels on pale marble altar steps holding a rich bouquet of white flowers against her chest. She gazes upward toward soaring stained glass windows where bright sunlight pours downward through floating motes of incense dust. Her expression radiates gentle devotion with shimmering eyes and a calm, heartfelt smile caught in warm backlight. Symmetrical stone columns, pointed arches, and rows of distant wooden pews recede into cool shadow beneath the vaulted ceiling. The tall vertical frame honors both the delicate petals and the awe-inspiring height of the sacred hall.",
+    "mossCharacterBox": [
+      0.46,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "lush bouquet of white lilies and pale roses",
+        "bbox": [
+          0.58,
+          0.39,
+          0.72,
+          0.61
+        ]
+      },
+      {
+        "caption": "carved marble sanctuary altar steps",
+        "bbox": [
+          0.76,
+          0.04,
+          0.99,
+          0.96
+        ]
+      },
+      {
+        "caption": "soaring jewel-toned gothic stained glass windows",
+        "bbox": [
+          0.03,
+          0.14,
+          0.43,
+          0.86
+        ]
+      }
+    ]
   }
 }

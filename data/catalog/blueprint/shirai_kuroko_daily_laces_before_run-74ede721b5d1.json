@@ -1,35 +1,54 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_laces_before_run",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2016,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "shirai_kuroko_daily_laces_before_run",
     "title": "白井黑子 · 出发前再检查一遍",
     "description": "体育场看台旁，黑子坐在最低一阶，把一只鞋的鞋带重新系紧。她抬头看了眼跑道，决定先慢跑两圈热身。",
     "promptTokens": [
-      "safe",
-      "1girl",
       "solo",
-      "sitting",
+      "1girl",
+      "seated",
       "stadium steps",
-      "tying shoelaces",
-      "running track",
-      "sportswear",
-      "focused",
-      "morning light"
+      "leaning forward",
+      "holding stopwatch",
+      "water bottle",
+      "looking down",
+      "focused expression",
+      "athletic poise",
+      "concrete bleachers",
+      "school stadium",
+      "metal handrail",
+      "athletic field",
+      "green turf",
+      "track lanes",
+      "morning mist",
+      "dawn",
+      "early sunlight",
+      "long shadows",
+      "crisp air",
+      "fresh highlights",
+      "cool morning tones",
+      "warm gold",
+      "empty stadium",
+      "energetic mood",
+      "clean composition",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Beside a running track, Kuroko wears a burgundy tracksuit and white trainers. She sits on the lowest stadium step, leaning forward to tie one shoelace securely before warming up. Soft morning light outlines the empty track behind her.",
-    "animaCaption": "Both hands tie the lace of the same shoe while its sole stays on the ground.",
-    "camera": "cowboy shot",
-    "recommendedSize": "832x1216",
+    "promptProse": "Seated briskly on the clean sunlit concrete step of an outdoor school stadium bleacher at dawn, she leans neatly forward with steady athletic poise. Her right hand resets the gleaming metal crown of a compact stopwatch resting beside her knee while her left palm steadies a sleek insulated water bottle sitting flat on the step. Her calm focused gaze lowers attentively onto the clear ticking dial, brows gently knit as she prepares for an disciplined morning workout. Long crisp shadows sweep cleanly across tiered concrete rows overlooking a lush green athletic field, faint dawn mist hovering softly near the far goalposts. Fresh golden morning sunshine illuminates cool dew droplets along the metal handrail, radiating brisk energetic readiness.",
+    "animaCaption": "She sits upright on the sunlit concrete steps of an empty school stadium bleacher during crisp early morning. Leaning neatly forward, she checks a compact metal stopwatch beside her knee while steadying a chilled water bottle. Her focused gaze stays calmly fixed on the ticking dial, poised and ready for her morning sprint routine. Long clean dawn shadows stretch over concrete tiers overlooking bright green field turf and misty far track lanes. Cool morning air and warm golden sunlight lend the quiet stadium invigorating athletic freshness.",
+    "camera": "crisp morning wide athletic bleacher framing angled across sunlit concrete steps",
+    "recommendedSize": "1536x960",
     "lighting": "soft morning light",
-    "location": "运动场看台边",
+    "location": "清晨阳光清朗的运动场看台台阶边",
     "characterId": "shirai_kuroko",
     "outfitId": "training_pants",
-    "action": "坐在台阶上重新系紧跑鞋鞋带",
+    "action": "安静坐在温暖的水泥看台台阶上，微微俯身低头，指尖细致整理着手边的运动水壶与计时秒表，神情专注认真准备晨跑",
     "timeOfDay": "清晨",
     "mood": "出发前的认真",
     "category": "日常相处",
@@ -48,6 +67,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a compact metal stopwatch and insulated water bottle on the concrete step",
+        "bbox": [
+          0.56,
+          0.34,
+          0.82,
+          0.66
+        ]
+      },
+      {
+        "caption": "tiered concrete stadium bleachers lined with clean morning shadows",
+        "bbox": [
+          0.06,
+          0.02,
+          0.92,
+          0.34
+        ]
+      },
+      {
+        "caption": "a bright green athletic field softened by faint morning mist",
+        "bbox": [
+          0.14,
+          0.62,
+          0.66,
+          0.98
+        ]
+      }
     ]
   }
 }

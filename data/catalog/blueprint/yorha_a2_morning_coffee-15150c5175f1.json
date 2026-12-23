@@ -1,47 +1,93 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_morning_coffee",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2086,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "yorha_a2_morning_coffee",
     "title": "A2 · 清晨的热饮",
     "category": "私密时光",
     "outfitId": "rest_shirt",
     "description": "晨光穿过避难所破损的百叶窗。A2 穿着宽松衬衫坐在床边，低头吹凉手里的热饮。",
-    "location": "避难所卧室",
-    "action": "坐在床边吹凉热饮",
+    "location": "清晨微光透入的简朴避难所卧室",
+    "action": "安坐在简陋床沿微微低头，双手捧着粗陶热饮杯轻轻吹散飘起的热气",
     "timeOfDay": "清晨",
     "lighting": "百叶窗间的晨光",
-    "camera": "medium shot",
+    "camera": "stark atmospheric side framing contrasting cool dawn light from a narrow window against warm rising steam",
     "mood": "松弛",
-    "promptProse": "Sitting on the edge of a simple cot in an abandoned bunker, A2 holds a battered metal mug in both hands, blowing gently across the surface of a hot drink. Morning sunlight filters through cracked metal blinds, casting clear slashes of light across the concrete room.",
+    "promptProse": "Pale cool dawn filters through a narrow weathered window into a sparse quiet shelter room built from concrete and salvaged timber. Seated squarely on the firm edge of a simple cot, she cradles a heavy chipped ceramic mug close to her lips with both hands, blowing gently to cool the steaming dark drink inside. Her guarded expression softens marginally as her eyes remain lowered carefully on the dark rippling liquid, keeping her gaze completely off-camera. Wisps of translucent steam catch crisp morning rays while scuffed crates and quiet bedding sit behind in muted slate tones. Crisp dawn stillness and drifting warm steam lend quiet resilience to the sparse morning refuge.",
     "promptTokens": [
-      "sitting on bed",
-      "bunker",
-      "holding mug",
-      "both hands",
-      "steam",
-      "looking down",
-      "calm expression",
-      "window blinds",
-      "concrete wall",
-      "indoors",
-      "morning",
-      "sunlight",
-      "window light",
-      "medium shot",
-      "three-quarter view"
+      "sparse concrete shelter",
+      "seated on simple cot",
+      "blowing steaming hot mug",
+      "chipped ceramic cup",
+      "pale cool dawn light",
+      "narrow weathered window",
+      "translucent rising steam",
+      "salvaged timber crate",
+      "folded gray bedding",
+      "guarded soft expression",
+      "lowered focused gaze",
+      "muted slate palette",
+      "subtle morning rays",
+      "shallow depth of field",
+      "austere quiet sanctuary",
+      "scuffed concrete wall",
+      "relaxed resting shoulders",
+      "crisp steam highlights",
+      "minimalist morning ritual",
+      "side atmospheric framing",
+      "cool and warm contrast",
+      "weathered metal stool",
+      "peaceful solitary dawn",
+      "muted dusty shadows",
+      "calm resilient stillness",
+      "tactile ceramic surface"
     ],
-    "animaCaption": "Perched on a shelter cot in her oversized grey shirt, she holds a battered tin mug in both hands and blows softly over the rising steam. Crisp morning sunlight slashes through broken blinds onto the concrete.",
+    "animaCaption": "She sits quietly on the edge of a simple bed inside a stark concrete shelter at dawn, holding a chipped ceramic mug up near her chin. Gently blowing across the rim, she watches delicate ribbons of steam curl upward into cold pale window light. Her calm guarded gaze stays bowed over the warm cup rather than looking outward. Weathered timber crates and folded gray bedding fade softly into muted shadows behind her. Subtle steam warmth softens the austere peaceful morning.",
     "characterId": "yorha_a2",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "chipped ceramic mug",
+        "bbox": [
+          0.38,
+          0.36,
+          0.54,
+          0.5
+        ]
+      },
+      {
+        "caption": "narrow dawn window",
+        "bbox": [
+          0.08,
+          0.68,
+          0.58,
+          0.94
+        ]
+      },
+      {
+        "caption": "simple cot bedding",
+        "bbox": [
+          0.54,
+          0.1,
+          0.94,
+          0.82
+        ]
+      }
+    ]
   }
 }

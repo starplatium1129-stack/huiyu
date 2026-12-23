@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_tea_temperature",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3070,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mon3tr_arknights_tea_temperature",
     "characterId": "mon3tr_arknights",
@@ -12,11 +12,11 @@
     "title": "Mon3tr · 适合喝的温度",
     "category": "泰拉日常",
     "description": "她看了看温度计，等茶稍微凉一些，才将杯子推给坐在对面的朋友。",
-    "location": "茶水间",
-    "action": "查看茶杯旁的温度计",
+    "location": "整洁温暖的休息茶水间木质吧台旁",
+    "action": "微倾身伏在操作台边缘，低头专注查看冒着白汽的瓷杯旁银色探针温度计读数，指尖轻稳底座",
     "timeOfDay": "下午",
     "lighting": "暖色室内光",
-    "camera": "中景，茶杯与温度计清晰",
+    "camera": "eye-level close-wide interior framing along the wooden pantry counter",
     "mood": "平静",
     "sceneTags": [
       "sitting",
@@ -26,25 +26,80 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Resting her arms on a clean counter beside a steaming porcelain teacup, Mon3tr leans in slightly to watch the rising vapor with curious green eyes under soft laboratory lighting.",
-    "animaCaption": "Resting her arms on a clean counter beside a steaming porcelain teacup, she leans slightly forward to watch the curling vapor with curious eyes. Soft interior laboratory light highlights the delicate steam rising between them.",
+    "promptProse": "She leans forward with both elbows braced on a smooth wooden pantry counter inside a sunlit lounge kitchen during late afternoon. Her head tilts downward as she examines a sleek metal probe thermometer resting beside a steaming ceramic teacup filled with amber brew. Delicate wisps of steam rise past her attentive profile, catching pale golden light streaming across tiled backsplashes and stainless steel shelves. A brushed kettle, small porcelain saucers, and neatly lined glass storage jars occupy the far side of the counter, anchoring the quiet sci-fi station interior. The low horizontal framing preserves ample breathing room across the upper wall cabinets and warm afternoon shadows fading toward the corridor doorway.",
+    "animaCaption": "Inside a calm afternoon pantry, she perches leaning against a timber countertop while closely inspecting a slim metal thermometer beside a steaming teacup. Her fingers steady the small ceramic saucer as translucent curls of vapor drift upward into diagonal sunbeams. Her eyes stay fixed on the delicate gauge dial rather than turning outward, giving the quiet moment genuine absorbed stillness. Behind her sit an electric kettle, ceramic mugs on floating racks, and clean metallic trim under soft overhead fixtures. Balanced interior depth keeps the foreground cup crisp against gently muted corridor shadows.",
     "promptTokens": [
-      "leaning forward",
-      "steaming teacup",
-      "porcelain cup",
+      "sci-fi pantry",
+      "wooden counter",
+      "ceramic teacup",
       "rising steam",
-      "countertop",
-      "soft lighting",
-      "cat ears",
-      "close-up"
+      "metal thermometer",
+      "probe gauge",
+      "leaning posture",
+      "afternoon sunlight",
+      "attentive expression",
+      "downward gaze",
+      "tiled backsplash",
+      "electric kettle",
+      "porcelain saucer",
+      "storage jars",
+      "overhead cabinets",
+      "stainless shelf",
+      "amber tea",
+      "diagonal sunbeam",
+      "soft shadows",
+      "quiet interior",
+      "clean architecture",
+      "warm wood grain",
+      "shallow focus foreground",
+      "corridor doorway",
+      "pale golden light",
+      "steam wisps",
+      "calm atmosphere",
+      "natural contact pose"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming ceramic teacup and metal probe thermometer",
+        "bbox": [
+          0.56,
+          0.44,
+          0.72,
+          0.62
+        ]
+      },
+      {
+        "caption": "electric kettle on smooth wooden pantry countertop",
+        "bbox": [
+          0.46,
+          0.7,
+          0.71,
+          0.89
+        ]
+      },
+      {
+        "caption": "tiled wall backsplash with glass storage jars",
+        "bbox": [
+          0.14,
+          0.06,
+          0.56,
+          0.34
+        ]
+      }
+    ]
   }
 }

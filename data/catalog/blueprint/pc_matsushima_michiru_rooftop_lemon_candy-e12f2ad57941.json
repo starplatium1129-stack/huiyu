@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_matsushima_michiru_rooftop_lemon_candy",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3930,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_matsushima_michiru_rooftop_lemon_candy",
     "characterId": "matsushima_michiru",
@@ -12,28 +12,45 @@
     "title": "松岛满 · 海风偷走了糖纸角",
     "category": "校园日常",
     "description": "松岛满刚拆开一颗柠檬糖，海风就从天台围栏钻进来。她把糖纸按在矮栏上，摊开另一只手确认那颗糖还在。柠檬黄短帽衫、洗水牛仔背带裤和腕带像几块明亮的色纸，被斜阳照得清清楚楚。",
-    "location": "海边学园天台",
-    "action": "一手托着柠檬硬糖，另一手把快被风吹走的糖纸按在矮栏上。",
+    "location": "傍晚海风轻拂的海边学园天台矮栏旁",
+    "action": "趴靠在天台矮栏边缘，一手小心托着晶莹的柠檬硬糖，另一手按住差点被海风吹走的半透明糖纸，眉眼微扬望向海面落日",
     "timeOfDay": "黄昏",
     "lighting": "warm sunset light",
-    "camera": "cowboy shot, from side",
+    "camera": "slightly angled wide coastal rooftop framing overlooking the glittering bay",
     "mood": "俏皮",
     "promptTokens": [
-      "rooftop",
-      "wind",
-      "candy",
+      "solo",
+      "1girl",
+      "leaning",
+      "resting elbows",
+      "parapet",
       "holding candy",
-      "fence",
-      "railing",
+      "pinning wrapper",
+      "looking away",
+      "cheerful grin",
+      "wind-blown hair",
+      "school rooftop",
+      "concrete ledge",
+      "chain-link fence",
+      "paper bag",
+      "lemon candy",
+      "translucent wrapper",
+      "coastal view",
+      "ocean bay",
+      "sparkling water",
+      "cumulus clouds",
+      "golden hour",
       "sunset",
-      "hoodie",
-      "outdoors",
-      "sunlight",
-      "cowboy shot",
-      "from side"
+      "warm breeze",
+      "coral sky",
+      "rim lighting",
+      "crisp highlights",
+      "bright atmosphere",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "On the seaside school rooftop she traps a candy wrapper against the parapet with one palm and checks that the lemon drop is still in her other hand. Low sun shines through the fence onto the floor.",
-    "animaCaption": "The wind catches the wrapper just as she opens her hand to check the candy.",
+    "promptProse": "High atop a seaside school rooftop during late golden hour, she leans casually against the sun-warmed concrete parapet overlooking a wide sparkling bay. Her left palm gently cradles a translucent yellow lemon drop catching the low sunlight, while her right fingertips press firmly against the fluttering edge of its crinkly wrapper before the sea breeze steals it away. She glances out past the wire mesh safety fence toward the glowing horizon, her lips parted in a lively, half-relieved grin. Salt-bright gusts sweep strands of hair sideways across the sunlit concrete deck, rustling a small folded paper bag resting beside her wrist. Amber reflections shimmer across the distant harbor waves beneath towering cumulus clouds tinted warm coral and pale gold.",
+    "animaCaption": "She leans against the low concrete parapet of a seaside school rooftop bathed in late afternoon sun. One hand holds a glowing yellow lemon candy while the other pins its fluttering translucent wrapper firmly onto the ledge. Her gaze wanders eagerly toward the sparkling ocean bay beyond the tall rooftop wire fence. Warm sea gusts sweep hair across her cheek and stir a small folded paper bag sitting beside her arm. Distant waves glitter beneath towering coral-tinted clouds, completing the crisp coastal dusk scene.",
     "sceneTags": [
       "rooftop",
       "wind",
@@ -55,6 +72,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing yellow lemon drop and its fluttering wrapper pressed on the ledge",
+        "bbox": [
+          0.46,
+          0.48,
+          0.62,
+          0.68
+        ]
+      },
+      {
+        "caption": "a sun-warmed concrete parapet beneath a tall rooftop chain-link fence",
+        "bbox": [
+          0.22,
+          0.02,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "a glittering coastal bay framed by coral-lit cumulus clouds",
+        "bbox": [
+          0.04,
+          0.56,
+          0.52,
+          0.98
+        ]
+      }
+    ]
   }
 }

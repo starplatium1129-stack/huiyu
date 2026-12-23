@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cc_late_night_command_tea_stargazing",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1311,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐在指挥桌沿双腿交叠，端来红茶后侧首与视角并肩凝望窗外星海",
-    "camera": "atmospheric slightly low three-quarter bridge angle framing crossed legs on desk edge, glowing blue star charts, and vast night window behind, cowboy shot",
+    "action": "坐于平滑的指挥台边缘双腿自然交叠，手捧冒着轻烟的红茶杯，侧首凝望窗外璀璨无垠的深空星河",
+    "camera": "wide dramatic bridge silhouette overlooking the glowing curved starfield window",
     "category": "温柔陪伴",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -18,29 +18,41 @@
     "description": "巨大落地观察窗外的星空深邃无垠，母舰正在安静航行。C.C.端着一杯热气腾腾的红茶轻放在你桌前，随后顺势坐在桌沿边，双腿在微弱的战术屏幕蓝光下交叠。她凝视着舷窗外的茫茫星海，转过头将目光落在你身上，声音空灵而温柔——「不管这场战争的结果如何，只有这一刻的星空……以及你，是永恒的。」",
     "id": "cc_late_night_command_tea_stargazing",
     "lighting": "全息星图的淡蓝微光与舷窗外的浩瀚星空",
-    "location": "旗舰舰桥深处寂静的战术指挥台窗前",
+    "location": "旗舰舰桥寂静的战术指挥台高窗前",
     "mood": "深邃陪伴",
     "negativeTokens": [],
     "outfitId": "empress_black_gown",
-    "promptProse": "Framed from an atmospheric slightly low three-quarter perspective inside the quiet night command bridge, C.C. sits cross-legged atop the terminal desk beside a steaming teacup turning back from the starry observation window in soft blue hologram light.",
+    "promptProse": "Inside a silent starship command bridge during deep night transit, an immense curved observation pane reveals swirling nebulae and countless distant stars. She rests perched casually atop the sleek dark edge of a tactical console table, ankles crossed loosely as she cradles a warm porcelain teacup with drifting wisps of steam. Her composed profile turns peacefully outward toward the luminous starfield, reflecting serene detachment from the slumbering deck below. Dimly pulsing amber navigation charts, sleek steel bulkheads, and vacant pilot stations stretch back into cool indigo darkness. Faint starlight rims her shoulders against the glowing galactic sweep, blending cozy warmth with vast cosmic scale.",
     "promptTokens": [
-      "command room",
-      "tea",
-      "hologram",
-      "desk",
-      "sitting",
-      "crossed legs",
-      "night",
-      "sitting on desk",
-      "looking back",
-      "starry sky",
-      "blue light",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "starship command bridge",
+      "curved observation window",
+      "deep space starfield",
+      "cosmic nebula",
+      "tactical console",
+      "perched pose",
+      "crossed ankles",
+      "porcelain teacup",
+      "tea steam",
+      "off-camera gaze",
+      "serene profile",
+      "dimmed nav screens",
+      "steel bulkhead",
+      "vacant helm seats",
+      "silver starlight",
+      "indigo shadows",
+      "wide cinematic angle",
+      "cosmic scale",
+      "warm rim accent",
+      "quiet midnight",
+      "sleek sci-fi",
+      "glass reflections",
+      "shallow depth of field",
+      "contemplative calm",
+      "detailed tech",
+      "dramatic silhouette",
+      "atmospheric glow"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "sci-fi_bridge",
       "observation_window",
@@ -56,7 +68,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "深夜航行",
-    "title": "C.C. · 深夜指挥室的热茶与星河",
-    "animaCaption": "Perched cross-legged on the bridge desk edge beside a steaming teacup, she looks back from the starry window with a serene gaze. Soft blue hologram light outlines her dark velvet gown in the quiet room."
+    "title": "C.C. · 深夜舰桥的红茶与星海",
+    "animaCaption": "A vast curved observation window frames glowing starfields and cosmic nebulae inside a quiet midnight starship bridge. She sits perched along the sleek dark console edge with ankles crossed, holding a steaming porcelain cup of black tea. Turning calmly toward the endless stars outside, her face catches faint silver light from the glowing void. Softly dimmed navigation screens, metallic railings, and quiet helm seats fade into cool blue shadow behind her. Warm tea steam and cool galactic highlights establish a serene, contemplative sci-fi mood.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "immense curved bridge window revealing glowing nebula stars",
+        "bbox": [
+          0.02,
+          0.04,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "sleek dark tactical console with dimmed amber readouts",
+        "bbox": [
+          0.58,
+          0.06,
+          0.96,
+          0.78
+        ]
+      },
+      {
+        "caption": "porcelain teacup releasing thin curling steam",
+        "bbox": [
+          0.42,
+          0.48,
+          0.54,
+          0.6
+        ]
+      }
+    ]
   }
 }

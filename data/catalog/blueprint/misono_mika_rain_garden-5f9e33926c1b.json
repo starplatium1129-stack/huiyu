@@ -1,44 +1,65 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_rain_garden",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 892,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "撑着蕾丝洋伞漫步白蔷薇园，微笑回望",
+    "action": "斜坐在微湿的雕花石凳上，指尖轻触手边伞柄与沾露的蔷薇花枝，侧首望向花丛。",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, three-quarter rear view",
+    "camera": "低角度三四分侧拍，以前景雨滴蔷薇枝作虚化框架，保留回廊纵深",
     "category": "茶会权谋",
     "characterId": "misono_mika",
     "coverageTags": [
       "daily"
     ],
-    "description": "细雨轻落的圣三一庭园里，未花撑着一把蕾丝洋伞漫步在盛开的白蔷薇丛中，发丝与纯白羽翼上沾着晶莹的水珠。她转身朝你伸出手，金眸中满是依恋——「雨中的花香真好闻呢……不过只要有老师在身边，不管是晴天还是雨天，未花都觉得超幸福的☆」",
+    "description": "雨后宁静的庭园石凳旁，她收拢手中的白纸伞倚在栏杆边，目光垂落在沾满水珠的白蔷薇花瓣上。",
     "id": "misono_mika_rain_garden",
     "kreaStyleHint": "",
-    "lighting": "云隙光与湿润反光",
-    "location": "崔尼蒂雨后庭园",
-    "mood": "清冷深藏",
+    "lighting": "阴天漫射天光穿透薄云，湿润石阶折射出柔和银白反光与冷暖绿意层次",
+    "location": "雨后泛着水光的欧式白蔷薇庭园回廊",
+    "mood": "清润、柔和、略带思绪的雨后静谧",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "trinity_uniform",
-    "promptProse": "Seen from the rear at a three-quarter angle, Mika holds the umbrella in her right hand, offering her left to the viewer behind her. A break in the clouds lights rain on her wings and the roses.",
+    "promptProse": "Seated along the damp edge of a carved stone garden bench, she turns her gaze away from the viewer toward a cluster of rain-soaked white roses while resting one hand on the wooden handle of a furled paper parasol. Beside her rest a delicate porcelain teacup saucer, a folded parchment note dampened at the corner, and small pruning shears set on the stone ledge. Fallen white petals, scattered clover leaves, and tiny rainwater puddles collect unevenly around the bench base and mossy tiles. Along the left side rises a tangled white rose arbor dripping onto wet gravel, the right opens toward a low balustrade overlooking clipped hedges, and distant arched cloisters fade into pale mist across the background. Cool overcast daylight filters through thinning clouds against bright specular glints on wet petals as fine droplets drift past a low-angle three-quarter candid frame.",
     "promptTokens": [
-      "lace umbrella",
-      "hand offered",
+      "seated",
+      "carved stone bench",
+      "looking away",
+      "off-camera gaze",
       "white roses",
-      "garden",
-      "rain",
-      "three-quarter rear view",
-      "holding umbrella",
-      "outstretched hand",
-      "sunlight"
+      "rain garden",
+      "paper parasol",
+      "porcelain saucer",
+      "parchment note",
+      "fallen petals",
+      "rainwater puddles",
+      "mossy stone tiles",
+      "rose arbor",
+      "stone balustrade",
+      "arched cloisters",
+      "after rain",
+      "overcast daylight",
+      "cool silver reflections",
+      "misty background",
+      "falling droplets",
+      "botanical garden",
+      "quiet mood",
+      "soft contrast",
+      "low angle",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic composition",
+      "european courtyard",
+      "serene"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",
@@ -48,7 +69,42 @@
       "umbrella"
     ],
     "timeOfDay": "雨后",
-    "title": "圣园未花 · 雨中白蔷薇园的漫步",
-    "animaCaption": "Her right hand holds the umbrella while her left reaches toward the viewer behind."
+    "title": "圣园未花 · 雨后白蔷薇庭园的回廊小憩",
+    "animaCaption": "Seated on a carved stone garden bench, she looks off-camera at rain-drenched white roses with one hand resting on a furled paper parasol handle. Nearby sit a porcelain saucer, a damp parchment note, and small shears on the mossy ledge. Fallen petals, clover leaves, and shallow puddles gather beneath the damp bench. A dripping rose arbor frames the left, a low balustrade borders the right, and arched stone cloisters dissolve into soft mist behind. Diffused overcast daylight illuminates glistening droplets drifting gently across a low-angle three-quarter candid view.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a rain-soaked white rose arbor with dripping petals",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "a furled paper parasol resting against the stone bench",
+        "bbox": [
+          0.5,
+          0.58,
+          0.94,
+          0.8
+        ]
+      },
+      {
+        "caption": "a carved stone balustrade overlooking wet hedges",
+        "bbox": [
+          0.34,
+          0.7,
+          0.76,
+          0.98
+        ]
+      }
+    ]
   }
 }

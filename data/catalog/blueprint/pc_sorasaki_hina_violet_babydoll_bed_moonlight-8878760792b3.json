@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_violet_babydoll_bed_moonlight",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19076,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_sorasaki_hina_violet_babydoll_bed_moonlight",
     "characterId": "sorasaki_hina",
     "outfitId": "violet_chiffon_babydoll",
-    "title": "空崎日奈 · 幽紫薄纱的静夜依偎",
+    "title": "空崎日奈 · 月色卧房的静夜倚靠",
     "description": "忙碌到深夜的房间终于彻底安静下来，月光穿过薄纱窗帘在床单上铺开一层银辉。日奈穿着幽紫双层薄纱露背睡裙侧坐在柔软被褥边，轻轻垂下纤细的双肩，抬起小手轻拉你的袖口，柔声说「今晚能不能先别走，再多陪我五分钟就好」。",
-    "location": "月色轻洒的安静深夜卧房大床边",
-    "action": "侧坐柔软床沿轻拉来人衣角，微仰脸庞柔声挽留",
+    "location": "月光轻洒的安静深夜卧房柔软床沿与透光窗帘旁",
+    "action": "安静侧坐在柔软床沿，单手轻按蓬松的枕头边缘，微微仰头望向窗外静谧月色，眉眼柔和带着轻浅倦意",
     "timeOfDay": "深夜",
     "lighting": "清雅银白月光与床头低暖柔光交汇，薄纱隐透轻盈层次",
-    "camera": "intimate high-angle three-quarter bedside close-up, blurred curtain foreground, looking up",
+    "camera": "soft nocturnal bedroom framing angled from the foot of the bed toward the tall moonlit window and billowing drapery",
     "mood": "脆弱、依赖、只对一人流露的撒娇与深情",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "sitting_on_bed",
@@ -39,24 +39,37 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "quiet moonlit bedroom",
-      "sitting on soft bed",
-      "reaching out gently",
-      "tender vulnerable gaze",
-      "faint blush",
-      "silver moonlight through curtains",
-      "dim warm lamp",
-      "medium close-up",
-      "indoors",
-      "from above",
-      "high angle",
-      "looking up",
+      "1girl",
+      "solo",
+      "seated on bed edge",
+      "hand on pillow",
+      "head tilted",
+      "looking toward window",
+      "drowsy expression",
+      "serene mood",
+      "night",
+      "quiet bedroom",
+      "soft bed",
+      "plush pillows",
+      "wrinkled bedding",
+      "tall window",
+      "sheer curtains",
+      "wooden nightstand",
+      "glass carafe",
+      "dim bedside lamp",
+      "moonlight",
+      "silver highlights",
+      "violet shadows",
+      "cool blue contrast",
+      "breezy night",
+      "intimate calm",
+      "soft focus",
       "three-quarter view",
-      "blurred foreground",
-      "depth of field"
+      "peaceful atmosphere",
+      "photo background"
     ],
-    "promptProse": "Seen from an intimate high-angle three-quarter bedside perspective framed by softly blurred moonlit curtains, Hina sits at the edge of her bed reaching out gently as silver moonlight and dim bedside glow pass through her sheer deep-violet chiffon babydoll.",
-    "animaCaption": "Seen from an intimate high-angle three-quarter bedside view past sheer moonlit curtains, she reaches out softly and looks up with quiet vulnerability.",
+    "promptProse": "She sits quietly near the edge of a wide soft bed inside a hushed bedroom illuminated by cool midnight moonlight. One hand rests lightly against the wrinkled edge of a plush pillow while her posture relaxes slightly toward the breeze from the open window. Tilting her face gently upward and sideways, she watches the pale silver moonbeams drifting across the floor with a serene, drowsy gaze. Sheer curtains float in the night air beside a dark wooden nightstand holding a dim bedside lamp and a quiet glass carafe. Soft violet twilight shadows envelop the room while crisp silver moonlight highlights her hair and the crisp folds of bedding.",
+    "animaCaption": "Inside a peaceful bedroom bathed in silver moonlight, she sits sideways along the edge of a soft bed with one hand resting on a plush pillow. Her chin tilts slightly upward as she gazes calmly toward the moonlit window with a quiet, drowsy expression. Sheer drapes billow softly in the midnight breeze beside a wooden nightstand with a dim warm lamp. Layered pillows and crumpled bedding carry delicate blue-violet shadows across the mattress. Cool lunar light contrasts tenderly against faint amber warmth in the tranquil room.",
     "negativeTokens": [],
     "nsfwTokens": [
       "sheer violet chiffon babydoll",
@@ -67,6 +80,41 @@
     "nsfwProse": "Double-layer translucent violet chiffon drifts lightly across her shoulders and thighs under the pale bedroom moonlight.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "soft bed edge with plush pillows and moonlight",
+        "bbox": [
+          0.54,
+          0.04,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "wooden nightstand with dim bedside lamp",
+        "bbox": [
+          0.46,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "moonlit tall window with billowing sheer curtains",
+        "bbox": [
+          0.02,
+          0.06,
+          0.56,
+          0.52
+        ]
+      }
     ]
   }
 }

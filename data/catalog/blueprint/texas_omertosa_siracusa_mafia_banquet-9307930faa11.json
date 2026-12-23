@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "texas_omertosa_siracusa_mafia_banquet",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 661,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "端坐在复古皮质高背椅上，双腿交叠，单手轻按金色佩剑，眼神深邃冷静",
-    "camera": "cowboy shot, eye level, aristocratic elegance",
+    "action": "端坐在复古高背皮椅上双腿优雅交叠，单手轻按在金色剑柄顶端，目光沉静冷峻地望向雨帘遮蔽的长窗。",
+    "camera": "Low-angle symmetric three-quarter framing balanced between roaring stone hearth flames on one side and rain-streaked gothic banquet windows on the other.",
     "category": "黑帮史诗",
     "characterId": "texas_arknights",
     "coverageTags": [
@@ -16,24 +16,42 @@
     "description": "叙拉古古典庄严的家族官邸宴会厅内，高耸的水晶吊灯与壁炉火焰交相辉映。德克萨斯身着剪裁极其合体的黑色西装双排扣风衣，内衬透着暗红丝绸光泽。她优雅地端坐在皮质高背椅上，单手扶着金柄刺剑剑柄，神情冷峻而高贵——「家族的仇怨已经落幕。但叙拉古的雨……依然没有停。」",
     "id": "texas_omertosa_siracusa_mafia_banquet",
     "lighting": "暖色壁炉炭火与水晶吊灯金色漫射",
-    "location": "叙拉古古典贵族豪宅壁炉宴会厅",
+    "location": "壁炉火光摇曳的叙拉古古典贵族豪宅宴会厅",
     "mood": "高贵深沉",
     "negativeTokens": [],
     "outfitId": "omertosa_mafia",
-    "promptProse": "Texas sits with her legs crossed in the high-backed banquet chair, one hand on the gold rapier hilt; chandelier and fireplace light the crimson lining against rain-dark windows.",
+    "promptProse": "Seated with commanding stillness upon an antique high-backed leather chair inside a grand stone-walled banquet hall, she rests her legs crossed neatly beneath dramatic firelight. One hand settles effortlessly across the ornate golden pommel of a gleaming ceremonial rapier angled diagonally against the tiled floor. Her poised wolf ears tilt sharply toward quiet rain hammering relentlessly across towering arched windows behind her. Deep crimson hearth flames dance vividly across polished oak banquet tables, silver candelabras, and half-empty crystal decanters resting in deep indigo shadow. Cool lightning-tinted storm reflections trace one crisp side of her profile while warm embers ignite fierce amber highlights across the opposite edge.",
     "promptTokens": [
-      "rapier",
-      "chair",
-      "mansion",
-      "cowboy shot",
-      "sitting",
+      "grand banquet hall",
+      "rainy night",
+      "high-backed leather chair",
+      "seated pose",
       "crossed legs",
-      "hand on hilt",
-      "chandelier light",
-      "firelight",
-      "rainy window"
+      "hand on sword hilt",
+      "ornate gold pommel",
+      "wolf ears",
+      "calm gaze",
+      "off-camera gaze",
+      "fireplace hearth",
+      "dancing flames",
+      "rain-streaked windows",
+      "arched glass",
+      "oak banquet table",
+      "silver candelabras",
+      "crystal decanter",
+      "warm amber light",
+      "cool storm reflections",
+      "deep shadows",
+      "low-angle three-quarter",
+      "aristocratic grandeur",
+      "dramatic lighting",
+      "tension mood",
+      "shallow depth of field",
+      "crisp reflections",
+      "polished stone floor",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "mansion",
       "fireplace",
@@ -48,6 +66,41 @@
     ],
     "timeOfDay": "夜晚",
     "title": "德克萨斯 · 叙拉古雨夜的沉默家主",
-    "animaCaption": "One hand rests on the gold rapier hilt while her crossed legs settle in the high-backed chair."
+    "animaCaption": "Seated in poised stillness on an antique high-backed leather chair in a grand rain-lashed banquet hall, she crosses her legs calmly beneath flickering hearth light. One hand rests firmly atop the ornate gold hilt of a slender ceremonial sword angled beside her seat. Her dark wolf ears and calm gaze turn slightly toward rain-streaked arched windows illuminated by cool night storm light. Warm orange fireplace flames glow across polished oak tables, silver candelabras, and crystal decanters. Low-angle three-quarter framing evokes stark aristocratic tension and silent authority.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "stone fireplace",
+        "bbox": [
+          0.18,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "ceremonial sword",
+        "bbox": [
+          0.44,
+          0.56,
+          0.94,
+          0.72
+        ]
+      },
+      {
+        "caption": "rain-streaked window",
+        "bbox": [
+          0.06,
+          0.72,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_inspection_reward",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2844,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "eta_shadow_r18_inspection_reward",
     "characterId": "eta_shadow",
     "outfitId": "sleepy_pajama",
-    "title": "埃塔 · 深夜实验后的奖励",
+    "title": "埃塔 · 深夜实验后的纸堆小憩",
     "category": "私密休憩",
     "description": "实验室只亮着一盏灯。埃塔趴在图纸上睡了一会儿，醒来时睡衣已滑落在桌边。她揉揉眼睛，睡眼朦胧地靠着实验台，让手指缓缓探向腿间，决定先给自己一点奖励。",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "location": "阴影庭园地下实验室·深夜",
-    "action": "独自在实验台旁醒来，睡衣滑落，睡眼朦胧地靠着图纸，指尖探向腿间",
+    "action": "独自倚靠堆满图纸的实验台边沿，睡眼朦胧地轻伏在卷起的羊皮纸卷旁，目光呆萌地望向微弱台灯",
     "timeOfDay": "深夜",
     "lighting": "single lab lamp and sleeping monitors glow",
-    "camera": "cowboy shot, slightly high-angle three-quarter view across the cluttered drafting table",
+    "camera": "wide low-lit underground workshop shot showing cluttered blueprint tables, glass alchemical flasks, and warm brass desk lamp",
     "mood": "困倦索求",
     "sceneTags": [
       "laboratory",
@@ -29,18 +29,37 @@
       "three_quarter_view",
       "from_above"
     ],
-    "promptProse": "Viewed from a slightly high three-quarter angle over her cluttered midnight drafting table, adult Eta wakes beside scattered blueprints with her pajamas slipped completely off, leaning back nude under the warm lab lamp with drowsy eyes and one hand lingering between her thighs.",
+    "promptProse": "She rests semi-reclined against the sturdy edge of a crowded timber drafting table deep inside a hushed underground workshop long past midnight. One sleepy cheek leans against her folded forearm over spread parchment blueprints while her free hand loosely holds a rolled schematic scroll. Her drowsy half-lidded eyes blink softly toward the warm amber filament of a gooseneck brass desk lamp casting intimate pools of gold. Across the stone workbench gleam glass alchemical flasks, coiled copper wiring, ink bottles, and neatly cataloged leather journals retreating into vault shadows. The generous wide composition pairs tactile nocturnal inventiveness with quiet cozy exhaustion bathed in gentle low-key lamplight.",
     "promptTokens": [
-      "laboratory",
+      "1girl",
+      "solo",
+      "underground laboratory",
       "drafting table",
-      "blueprints",
-      "night",
-      "lab lamp",
-      "sleepy",
-      "leaning on table",
-      "cowboy shot",
-      "slightly high angle",
-      "three-quarter view"
+      "leaning on desk",
+      "sleepy expression",
+      "half-lidded eyes",
+      "cheek on arm",
+      "rolled blueprint",
+      "parchment sheets",
+      "brass desk lamp",
+      "amber lamplight",
+      "glass flasks",
+      "copper wiring",
+      "ink bottles",
+      "brass calipers",
+      "stone shelving",
+      "leather journals",
+      "timber workbench",
+      "midnight workshop",
+      "wide shot",
+      "low-key lighting",
+      "warm shadows",
+      "quiet exhaustion",
+      "fantasy science",
+      "intricate clutter",
+      "deep atmosphere",
+      "soft bokeh",
+      "cozy gloom"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -57,7 +76,42 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "Framed from a slightly high three-quarter angle under the late-night lab lamp, adult Eta leans completely nude against her blueprint-covered drafting table with sleepy, half-lidded eyes. Her bare breasts catch the warm desk glow as one hand slips slowly between her thighs.",
-    "compositionIntent": "single"
+    "animaCaption": "She slumps drowsily against the cluttered edge of an old drafting bench inside a shadowy underground laboratory late at night. Her cheek cushions softly on her forearm amid curled blueprint scrolls while half-open sleepy eyes linger calmly on a nearby glowing desk lamp. Amber lamplight picks out polished brass calipers, glass distillation flasks, and ink stains scattered over dark timber grain. Tall stone shelving packed with bound ledgers and wooden instrument cases recedes gently into cool subterranean gloom. Framed widely along the workbench, the atmospheric scene radiates quiet midnight weariness and intricate workshop charm.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "cluttered wooden drafting table spread with curled parchment blueprints",
+        "bbox": [
+          0.54,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "warm gooseneck brass desk lamp glowing over glass alchemical flasks",
+        "bbox": [
+          0.16,
+          0.66,
+          0.56,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall stone wall shelf lined with bound ledgers and wooden instrument boxes",
+        "bbox": [
+          0.04,
+          0.02,
+          0.52,
+          0.34
+        ]
+      }
+    ]
   }
 }

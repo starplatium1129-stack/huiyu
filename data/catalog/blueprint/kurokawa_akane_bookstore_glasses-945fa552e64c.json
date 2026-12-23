@@ -1,35 +1,53 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_bookstore_glasses",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 963,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "戴眼镜翻阅剧本研究",
-    "camera": "medium shot, leaning against bookshelf",
+    "action": "坐在旧书店通道木凳上微倾身体，双手捧住翻开的旧剧本，目光专注研读页边批注。",
+    "camera": "微高斜侧视角，透过前景一排旧书脊边缘自然取景",
     "category": "现代日常",
     "characterId": "kurokawa_akane",
     "coverageTags": [],
-    "description": "旧书店的角落，黑川茜戴上细框眼镜翻着剧本研究手册，镜片后的蓝紫眼睛认真得发亮，常服的她像是换了一个人——「研究角色的时候，戴眼镜更安心一些。」",
+    "description": "白天的旧书店纸香氤氲，她坐在高大木书架旁的矮凳上专注翻阅旧剧本，指尖停留在密密麻麻的批注行间。",
     "id": "kurokawa_akane_bookstore_glasses",
-    "lighting": "店内暖光",
-    "location": "旧书店",
-    "mood": "沉静书卷气",
+    "lighting": "窗棂洒入柔和的午后斜光，在浮尘与泛黄纸页间形成暖亮层次",
+    "location": "阳光斜照的安静旧书店木书架间",
+    "mood": "沉静专注、书香怀旧、知性细腻",
     "negativeTokens": [],
     "outfitId": "daily_glasses",
-    "promptProse": "Leaning against the bookshelf, Akane studies an open research book through her thin glasses in the narrow gap between the old shelves, its pages lit by the warm shop lamp.",
+    "promptProse": "She sits absorbed on a sturdy wooden step stool tucked inside a narrow used-bookstore aisle, leaning quietly forward while her focused gaze tracks annotations scribbled across an open stage-play script resting in both hands. A small stack of cloth-bound theater volumes balances on the shelf edge beside a brass bookend and a ceramic cup tucked safely on a high coaster. Yellowed paper bookmarks jut from neighboring spines, faint pencil shavings dot the script gutter, and a tiny curled price tag clings loosely to a weathered hardcover corner. Floor-to-ceiling mahogany bookshelves tower down the left corridor in warm amber shadow, while a tall arched front window on the right admits soft daylight illuminating floating dust motes above distant street trees. Warm sunlit patches contrast cleanly against deep aisle shadows as she gently steadies a loose page, shot from a candid oblique side angle.",
     "promptTokens": [
-      "book",
-      "reading",
-      "bookshelf",
-      "bookstore",
-      "leaning",
-      "glasses",
-      "warm lighting",
-      "medium shot"
+      "sitting on step stool",
+      "off-camera gaze",
+      "looking at open script",
+      "used bookstore aisle",
+      "annotated stage script",
+      "cloth-bound theater books",
+      "brass shelf bookend",
+      "yellowed paper bookmarks",
+      "curled price sticker",
+      "floor-to-ceiling bookshelves",
+      "mahogany wood shelving",
+      "tall arched window",
+      "floating dust motes",
+      "distant street trees",
+      "warm afternoon sunlight",
+      "deep aisle shadows",
+      "soft paper glow",
+      "intellectual calm mood",
+      "nostalgic bookish stillness",
+      "focused quiet study",
+      "candid oblique angle",
+      "foreground book spines",
+      "shallow depth of field",
+      "photo background",
+      "rich timber texture",
+      "cinematic warm light"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bookstore",
       "glasses",
@@ -40,7 +58,42 @@
       "casual"
     ],
     "timeOfDay": "白天",
-    "title": "黑川茜 · 书店眼镜",
-    "animaCaption": "She studies the open research book through thin glasses between the old shelves."
+    "title": "黑川茜 · 旧书店的剧本研读",
+    "animaCaption": "She sits focused on a wooden step stool in a narrow bookstore aisle, gazing down intently at an open script in her hands. Cloth-bound theater books lean against a brass bookend beside a small cup resting on a shelf ledge. Yellowed bookmarks poke from nearby spines, faint pencil marks cross the margins, and a curled price sticker clings loosely. Tall mahogany bookshelves tower along the left while an arched window glows softly with afternoon daylight on the right. Warm window shafts meet deep shadowed shelves as fine dust motes drift gently, framed from a candid side angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall floor-to-ceiling mahogany bookshelves densely packed with old books",
+        "bbox": [
+          0.04,
+          0.02,
+          0.94,
+          0.28
+        ]
+      },
+      {
+        "caption": "stacked cloth-bound theater volumes resting against a brass bookend",
+        "bbox": [
+          0.46,
+          0.66,
+          0.72,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall arched front window pouring sunlit dust motes into the aisle",
+        "bbox": [
+          0.06,
+          0.7,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

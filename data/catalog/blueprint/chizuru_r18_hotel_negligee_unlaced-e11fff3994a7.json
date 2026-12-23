@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_hotel_negligee_unlaced",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1883,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "chizuru_r18_hotel_negligee_unlaced",
     "characterId": "mizuhara_chizuru",
-    "title": "水原千鹤 · 温泉旅馆丝绸吊带的释怀",
+    "title": "水原千鹤 · 温泉旅馆榻榻米的夜色",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
@@ -16,30 +16,42 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "温泉旅馆和室榻榻米上，真丝吊带滑落至腰际，千鹤全裸半坐，修长结实的美腿大张。平日里不可接近的顶尖女演员，此刻满面酡红地伸手自抚在湿热的腿心，眼眸带着迷醉的湿润春水——「从一开始……我就已经无法自拔了……」",
-    "action": "在榻榻米上衣衫尽褪，修长美腿大张，伸手自抚腿心迷醉喘息",
-    "location": "日式温泉旅馆和室榻榻米",
+    "action": "优雅跪坐在温润榻榻米软垫旁轻理长发，微偏头望向障子纸门透出的庭院灯影，神情释然温柔",
+    "location": "静谧日式温泉旅馆和室榻榻米",
     "timeOfDay": "深夜",
     "mood": "迷离释怀",
     "lighting": "障子纸门透过的温润昏黄和室纸灯",
-    "camera": "cowboy shot, high angle from above, three-quarter intimate framing",
+    "camera": "Tranquil low tatami-level horizontal composition facing glowing shoji door",
     "promptTokens": [
-      "adult",
-      "nude",
-      "tatami",
-      "spread legs",
-      "female masturbation",
-      "slender legs",
-      "bare breasts",
-      "pink nipples",
-      "blush",
-      "intimate",
-      "cowboy shot",
-      "sitting",
-      "lantern light",
-      "hand on thigh",
-      "from above",
-      "high angle",
-      "three-quarter view"
+      "1girl",
+      "solo",
+      "kneeling",
+      "seated",
+      "floor cushion",
+      "brushing hair",
+      "gentle smile",
+      "looking aside",
+      "off-camera gaze",
+      "tatami mats",
+      "japanese inn",
+      "shoji doors",
+      "bamboo shadows",
+      "lacquer table",
+      "porcelain carafe",
+      "stoneware cups",
+      "white camellia",
+      "ceramic vase",
+      "lantern glow",
+      "warm amber light",
+      "night",
+      "minimalist interior",
+      "cedar alcove",
+      "quiet retreat",
+      "horizontal framing",
+      "shallow depth of field",
+      "photo background",
+      "soft shadows",
+      "serene relief"
     ],
     "sceneTags": [
       "japanese_room",
@@ -55,15 +67,59 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Seen from an elevated high angle looking down across the woven tatami mats of the hot-spring inn room, Chizuru sits completely nude with silky garments cast aside, her long legs parted wide as her trembling fingers touch herself between flushed inner thighs beneath warm lantern glow.",
+    "promptProse": "Inside a peaceful Japanese inn tatami suite late at night, she sits composed on a flat floor cushion beside a low dark-lacquer table and neatly folded linen futon. Brushing a soft lock of dark hair calmly behind her shoulder, she turns a relaxed, relieved gaze toward the warm backlit shoji lattice glowing softly along the courtyard veranda. Shadows of swaying bamboo leaves paint gentle ink-like silhouettes across the translucent paper panels as soft lantern warmth pools over woven green rush mats. A porcelain tea carafe, two tiny stoneware cups, and a simple ceramic vase holding one white camellia rest calmly nearby. Quiet nighttime hush settles evenly across the minimalist room, capturing genuine relief, grace, and unhurried sanctuary warmth.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Viewed from a high angle looking down onto the woven tatami mats under warm lantern light, Chizuru sits completely nude with bare breasts and pink nipples, spreading her slender legs wide. Deeply blushed, she caresses her inner thighs and sex with a trembling hand.",
+    "animaCaption": "She sits gracefully on a soft cushion across woven tatami mats inside a quiet traditional hot-spring inn late at night. Gently smoothing dark hair back across her shoulder, she gazes peacefully toward glowing translucent shoji doors etched with faint bamboo shadows from the garden. A low dark lacquer table holds a porcelain tea flask, tiny stoneware cups, and a single pale camellia stem inside a ceramic vase. Warm lantern glow spreads tenderly across textured rush flooring while deep calm shadows gather near the cedar alcove. Minimalist poise and hushed nocturnal air turn the private suite into a serene, restorative retreat.",
     "nsfwTokens": [
       "pussy"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing translucent shoji door with bamboo shadows",
+        "bbox": [
+          0.02,
+          0.04,
+          0.64,
+          0.42
+        ]
+      },
+      {
+        "caption": "low dark-lacquer table with porcelain tea set",
+        "bbox": [
+          0.58,
+          0.64,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "woven green tatami mat floor with cushion",
+        "bbox": [
+          0.64,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "ceramic vase holding a single white camellia",
+        "bbox": [
+          0.46,
+          0.72,
+          0.64,
+          0.86
+        ]
+      }
     ]
   }
 }

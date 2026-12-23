@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_return",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2503,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "arihara_nanami_after_return",
     "characterId": "arihara_nanami",
     "outfitId": "home_apron",
-    "title": "在原七海 · 任务后的那句欢迎",
+    "title": "在原七海 · 归家厨房的温热欢迎",
     "category": "恋爱后日谈",
-    "description": "门刚打开，七海就从厨房探出头来。看到平安回家的恋人，她先松了口气，随后把准备好的热茶端过来：“欢迎回来。”",
-    "location": "home kitchen doorway",
-    "action": "从厨房探出头端来准备好的热茶",
+    "description": "傍晚柔和温暖的家居玄关光影里，她倚靠在厨房木质门框边，双手端着温热陶瓷茶托微笑着探出半个身子，空气中弥漫着刚泡好的茶香。",
+    "location": "傍晚暖灯亮起的居家厨房木门框边",
+    "action": "安静斜倚在明亮的厨房门框边，双手稳稳端着盛有两杯热茶的浅色木托盘，目光柔和垂落在冒着细碎白雾的茶杯上。",
     "timeOfDay": "evening",
-    "lighting": "warm indoor light",
-    "camera": "first-person slightly low doorway angle as she steps up offering a steaming welcome-home teacup, medium shot",
-    "mood": "安心",
-    "promptProse": "Viewed from a warm first-person slightly low angle at the kitchen threshold, Nanami smiles with gentle relief as she extends a steaming cup of tea toward her returning partner, evening light illuminating the rising vapor and tidy kitchen behind her.",
+    "lighting": "厨房内柔和暖白灯光勾勒出轮廓，客厅方向渐暗的暮色带来安静温柔的反差",
+    "camera": "斜侧近景抓拍，以木门框形成天然框景并延伸厨房景深",
+    "mood": "温馨归属感、疲惫归家后被温柔接住的安心",
+    "promptProse": "She leans gently against the warm timber frame of a kitchen doorway, cradling a shallow wooden tray with two steaming teacups while glancing down at the rising tea mist. Nearby rest the matching ceramic teapot waiting behind her shoulder on the counter, a neat wooden knife block, and a small potted basil plant thriving along the tiled ledge. Small details include a folded checkered dishcloth on the oven handle, a stray grocery magnet pinned to the refrigerator edge, and a ceramic spoon rest holding a wooden ladle. To the left, sunlit kitchen tiles gleam softly beneath under-cabinet lights; to the right, a cozy hallway wall with a light switch recedes toward the dimmed living room background. Golden domestic warmth contrasts cool evening hallway shadows as faint tea steam drifts lazily past the doorway, in a candid angled side shot.",
     "promptTokens": [
-      "warmly lit kitchen doorway",
-      "holding steaming teacup forward",
-      "offering tea toward viewer",
-      "relieved affectionate smile",
-      "soft rising steam",
-      "tidy kitchen counters behind",
-      "warm evening indoor lighting",
-      "pov",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "leaning against doorframe",
+      "holding wooden tray",
+      "carrying steaming teacups",
+      "looking down at tea",
+      "off-camera gaze",
+      "home kitchen doorway",
+      "porcelain teacups",
+      "rising tea steam",
+      "ceramic teapot",
+      "wooden knife block",
+      "potted basil plant",
+      "checkered dishcloth",
+      "refrigerator magnets",
+      "ceramic spoon rest",
+      "wooden ladle",
+      "tiled kitchen backsplash",
+      "under-cabinet lighting",
+      "dimmed hallway wall",
+      "warm domestic light",
+      "cool evening shadows",
+      "warm cool contrast",
+      "candid angled shot",
+      "three-quarter side view",
+      "shallow depth of field",
+      "welcoming cozy mood",
+      "quiet evening home",
+      "photo background"
     ],
-    "animaCaption": "Viewed from a warm first-person slightly low doorway angle, she meets you at the kitchen threshold offering a steaming teacup with a soft, relieved smile.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She leans gently against a warm kitchen doorway frame, holding a wooden tray with two steaming porcelain teacups while smiling warmly down at the swirling mist. A matching ceramic teapot on the counter, a knife block, and a small basil plant fill the midground. A checkered dishcloth, a fridge magnet, and a wooden ladle add homey clutter. Gleaming kitchen tiles sit left beneath warm lights, while a dimmed hallway recedes rightward. Golden kitchen glow contrasts cool evening shadows in a candid angled shot.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -50,6 +65,41 @@
       "pov",
       "slightly_low_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden tray holding two steaming porcelain teacups",
+        "bbox": [
+          0.5,
+          0.36,
+          0.72,
+          0.62
+        ]
+      },
+      {
+        "caption": "kitchen counter with ceramic teapot and small potted basil",
+        "bbox": [
+          0.46,
+          0.04,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden knife block tucked beneath warm kitchen cabinets",
+        "bbox": [
+          0.24,
+          0.06,
+          0.44,
+          0.24
+        ]
+      }
     ]
   }
 }

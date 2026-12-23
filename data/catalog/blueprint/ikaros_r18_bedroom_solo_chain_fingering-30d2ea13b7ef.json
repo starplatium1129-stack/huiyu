@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ikaros_r18_bedroom_solo_chain_fingering",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1222,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "靠卧收腿，一手握松散断链，另一手留在腿间。",
+    "action": "靠卧在床榻软枕上微微侧首，指尖轻触散落在床单上的金属细链陷入安静沉思",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "intimate high-angle three-quarter bedside view looking down along moonlit sheets, raised thigh, and folded white wings, medium shot",
+    "camera": "soft oblique wide angle beside the low bed, deep midnight window shadows balanced by a muted bedside amber glow",
     "category": "私密探索",
     "characterId": "ikaros",
     "coverageTags": [
@@ -19,36 +19,46 @@
     "id": "ikaros_r18_bedroom_solo_chain_fingering",
     "kreaStyleHint": "",
     "lighting": "窗帘缝隙透射的微弱月色洒在湿漉漉雪白肌肤与金属项圈反光",
-    "location": "单人卧房被褥边缘坐姿",
+    "location": "单人卧房柔软被褥边缘",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "angeloid_dress",
-    "promptProse": "Viewed from an intimate high-angle three-quarter perspective over the moonlit bed, adult Ikaros reclines with her layered white dress lowered bare-chested, looping her loose collar chain around one raised thigh with one hand while gently touching herself with the other as folded white wings lie along the mattress.",
+    "promptProse": "Late at night inside a quiet minimalist bedroom, she reclines gently against stacked soft pillows along the edge of the mattress. Her fingers rest delicately atop a loose coiled length of weathered metal chain lying still across the rumpled cotton quilt. With her head tilted slightly toward the dim window, her quiet gaze drifts outward into the pale moonlight filtering through sheer blinds. A muted warm bedside lamp illuminates the smooth wooden headboard, a small glass of water, and soft folded bedsheets nearby. Deep indigo shadows wrap the peaceful room, giving the solitary midnight moment a fragile, contemplative intimacy.",
     "promptTokens": [
-      "adult",
-      "dress down",
-      "topless",
-      "reclining",
-      "leg up",
-      "chain",
-      "collar",
-      "female masturbation",
-      "blush",
-      "bed",
-      "moonlight",
-      "white dress",
-      "layered frills",
-      "red ribbon",
-      "folded wings",
-      "medium shot",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "depth of field"
+      "quiet bedroom",
+      "midnight",
+      "reclining on bed",
+      "soft pillows",
+      "rumpled quilt",
+      "metal chain links",
+      "wooden headboard",
+      "bedside lamp",
+      "glass of water",
+      "sheer blinds",
+      "pale moonlight",
+      "indigo shadows",
+      "warm amber glow",
+      "contemplative mood",
+      "off-camera gaze",
+      "gentle expression",
+      "relaxed posture",
+      "soft folds",
+      "minimalist room",
+      "oblique wide shot",
+      "shallow depth",
+      "intimate solitude",
+      "low light",
+      "soft contrast",
+      "nighttime calm",
+      "textured cotton",
+      "muted palette",
+      "quiet atmosphere",
+      "photo background",
+      "anime illustration"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "masturbation",
@@ -65,7 +75,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "深夜",
-    "title": "伊卡洛斯 · 卧房独处探寻心跳私密自抚",
-    "animaCaption": "Viewed from an intimate high-angle three-quarter perspective across the moonlit bed, topless adult Ikaros reclines with her dress lowered, looping her loose collar chain around one raised thigh while touching herself with her other hand as her wings rest spread across the sheets."
+    "title": "伊卡洛斯 · 卧房夜色的静谧沉思",
+    "animaCaption": "She leans back comfortably against plush pillows on the edge of a quiet bed during the hushed hours before dawn. One hand lightly holds a loose loop of dull metallic chain resting over the wrinkled pale bedding, while her other hand settles softly beside her. Looking pensively toward the moonlit window blinds off-camera, her expression stays tender and quietly absorbed. A dim bedside sconce washes warm cream light over the headboard and surrounding sheets, contrasting gently with cool blue night shadows. The tranquil bedroom setting feels hushed, poetic, and deeply atmospheric.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal chain links",
+        "bbox": [
+          0.58,
+          0.42,
+          0.74,
+          0.62
+        ]
+      },
+      {
+        "caption": "bedside lamp",
+        "bbox": [
+          0.26,
+          0.76,
+          0.58,
+          0.92
+        ]
+      },
+      {
+        "caption": "stacked pillows",
+        "bbox": [
+          0.3,
+          0.14,
+          0.62,
+          0.48
+        ]
+      }
+    ]
   }
 }

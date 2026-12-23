@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "maomao_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3357,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "maomao_lingerie_whisper",
     "characterId": "maomao",
     "title": "猫猫 · 百草幽香的药匣暗影",
     "category": "私密内衣",
-    "action": "盘坐在矮桌前的软垫上，鼻尖轻嗅着手里的干药草，长发用木簪松松挽起，回过头来半眯着猫一般的清冷双眸，神情既好奇又警惕。",
-    "location": "后宫偏僻的私密草药房，干燥草药束倒悬在房梁下，黄铜小药碾摆在桌头",
+    "action": "盘坐在矮桌前的软垫上，鼻尖轻嗅手中的干药草，微微侧眸半眯着清冷双眸，好奇地打量桌上的药匣与药碾。",
+    "location": "偏僻安静的私密草药房，干燥草药束倒悬房梁，黄铜药碾摆在桌头",
     "timeOfDay": "深夜熬药时刻",
     "lighting": "油灯微弱而温暖的红黄火光，在木质墙壁与散发微光的药草间摇曳晃动",
-    "camera": "high angle, three quarter view, medium shot",
+    "camera": "rich horizontal framing beneath hanging dried herb bundles toward the warm brass-lit apothecary table",
     "mood": "东方宫廷的神秘药香，清冷理智却又带着猫一般的俏皮野趣",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "后宫偏僻的私密草药房，干燥草药束倒悬在房梁下，黄铜小药碾摆在桌头。盘坐在矮桌前的软垫上，鼻尖轻嗅着手里的干药草，长发用木簪松松挽起，回过头来半眯着猫一般的清冷双眸，神情既好奇又警惕。 她微微抬眸轻语——“这种药香有助于安神……壬氏大人，深夜拜访草药房，总不会是又中了什么奇怪的毒物吧？”",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,27 +38,39 @@
       "back_view"
     ],
     "promptTokens": [
-      "sitting",
-      "cross-legged",
-      "cushion",
-      "low table",
-      "holding plant",
-      "herbs",
-      "mortar",
-      "looking back",
-      "slight smile",
-      "oil lamp",
-      "warm lighting",
-      "night",
-      "high angle",
-      "medium shot"
+      "secluded apothecary herb room",
+      "late night candlelight",
+      "sitting cross-legged on cushion",
+      "sniffing dried herb sprig",
+      "sharp half-lidded gaze",
+      "curious alert expression",
+      "off-camera gaze",
+      "gazing at medicine drawers",
+      "hanging dried herb bundles",
+      "dark timber ceiling beams",
+      "heavy brass mortar",
+      "small porcelain apothecary jars",
+      "wooden medicine cabinet",
+      "low timber worktable",
+      "warm flickering candle glow",
+      "curling faint incense wisp",
+      "aged dark wood grain",
+      "earthy amber palette",
+      "deep cozy shadows",
+      "clever nocturnal mood",
+      "horizontal interior framing",
+      "shallow depth of field",
+      "tactile botanical textures",
+      "rich atmospheric warmth",
+      "quiet scholarly intrigue",
+      "focused natural posture"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Seated cross-legged on a flat floor cushion before a low wooden apothecary desk strewn with a brass mortar and dried herbs late at night, Maomao wears a jade-green silk jacquard dudou under a gossamer sheer pale-yellow open robe. Lifting a sprig of dried herbs near her nose as bundles of medicinal plants hang from the rafters above, she glances back with sharp, catlike curiosity in the warm flickering glow of a tabletop oil lamp.",
-    "animaCaption": "Seated cross-legged at the low apothecary table in her jade-green silk dudou and sheer pale-yellow open robe, Maomao sniffs a sprig of dried herbs while glancing back with sharp curiosity. Warm oil-lamp light flickers across the brass mortar and hanging herb bundles.",
+    "promptProse": "She sits cross-legged upon a worn floor cushion directly before a low wooden apothecary table inside a secluded herb chamber late at night. Lifting a small sprig of dried medicinal leaves close to her nose, she carefully inhales the crisp earthy aroma with quiet focus. Her dark cool eyes narrow slightly like a curious cat as she glances sideways off-camera toward neatly arranged wooden medicine drawers. Bundles of fragrant herbs hang upside down from dark ceiling beams above a gleaming brass mortar and small porcelain jars. Warm flickering candle glow carves rich amber warmth across timber shelves and curling incense wisps, evoking clever nocturnal curiosity.",
+    "animaCaption": "She sits cross-legged on a soft cushion before a low apothecary table in a dim rustic herb room at night. Holding a dry sprig of medicinal herbs beneath her nose, she tests its scent with sharp half-lidded curiosity. Her keen gaze slides thoughtfully off-camera across polished wooden drawers and small ceramic specimen bottles. Inverted bundles of dried herbs sway faintly overhead while a heavy brass mortar gleams beside candlelight. Warm golden flame paints rich shadows over aged wood, capturing serene focus and quiet apothecary intrigue.",
     "nsfwTokens": [
       "green dudou",
       "silk",
@@ -69,6 +81,41 @@
       "bare back"
     ],
     "nsfwProse": "She wears a jade-green floral jacquard silk dudou bodice beneath an open gossamer pale-yellow sheer silk robe, showing her slender shoulders and narrow waist.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "hanging dried herb bundles",
+        "bbox": [
+          0.02,
+          0.04,
+          0.28,
+          0.96
+        ]
+      },
+      {
+        "caption": "brass mortar and jars",
+        "bbox": [
+          0.56,
+          0.14,
+          0.84,
+          0.38
+        ]
+      },
+      {
+        "caption": "wooden medicine drawer cabinet",
+        "bbox": [
+          0.22,
+          0.68,
+          0.86,
+          0.96
+        ]
+      }
+    ]
   }
 }

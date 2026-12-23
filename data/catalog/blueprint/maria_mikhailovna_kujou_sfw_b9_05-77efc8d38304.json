@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_sfw_b9_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 794,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "海滨温泉木台上披肩捧热可可，向镜头举杯分享冬日温暖",
+    "action": "坐在海滨木台长凳上倚靠栏杆，双手捧住冒热气的陶瓷可可杯，目光温柔望向暮色海湾。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, horizontal framing",
+    "camera": "略低斜侧构图，借栏杆透视望向远处海湾灯火",
     "category": "海滨度假",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
@@ -17,29 +17,45 @@
       "summer",
       "beach"
     ],
-    "description": "玛夏穿着浅棕泳装与厚披肩坐在海边温泉木台，双手捧着热可可，雪花落在卷发上；她把杯子朝镜头轻轻举起，像邀请远行的人一起分享温暖。",
+    "description": "黄昏的冬日海滨温泉木台上微风清冽，她坐在靠栏木凳上双手捧起温热马克杯，安静望向染着晚霞的海面与热气。",
     "id": "maria_mikhailovna_kujou_sfw_b9_05",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "blue dusk, warm steam and lantern light",
-    "location": "seaside hot-spring town in winter",
-    "mood": "学姐式的温柔海滨假日",
+    "lighting": "低沉粉橙暮光铺满海面波纹，与温泉木台暖色灯柱相映成趣",
+    "location": "冬日海滨温泉小镇木质观景台",
+    "mood": "冬日温存、宁静舒缓、柔和治愈",
     "negativeTokens": [],
     "outfitId": "sfw_beach",
-    "promptProse": "Maria raises the cocoa cup in both hands toward the viewer from the seaside deck. Its steam catches the lantern light while snow falls through the blue dusk behind her.",
+    "promptProse": "She sits snugly atop a wooden deck bench overlooking a quiet winter bay, cradling a thick ceramic mug of steaming hot cocoa close between both palms while her gentle eyes gaze toward fading sunset streaks across distant harbor waves. A wooden lantern glows beside her along the timber railing next to a folded woven coaster and a glass jar holding cinnamon sticks. Faint white steam curls quickly into the chilly twilight air, sea salt speckles crust the brass rail screws, and scattered pine needles collect along damp deck seams. Steamed hot-spring timber eaves and sliding glass screens anchor the left edge, while the right background unfolds across a serene slate-blue bay rimmed by distant coastal town lights glittering beneath rose-violet dusk clouds. Warm lantern highlights contrast against crisp winter twilight shadows as vapor dissolves softly, captured from a candid low angled view.",
     "promptTokens": [
-      "cocoa",
-      "deck",
-      "hot spring",
-      "snow",
-      "dusk",
-      "holding cup",
-      "both hands",
-      "steam",
-      "lantern light",
-      "blue lighting",
-      "medium shot"
+      "sitting on wooden bench",
+      "off-camera gaze",
+      "looking at sunset bay",
+      "holding hot cocoa mug",
+      "rising cocoa steam",
+      "wooden seaside railing",
+      "glowing timber lantern",
+      "small cinnamon jar",
+      "folded woven coaster",
+      "sea salt on bolts",
+      "scattered pine needles",
+      "hot-spring wooden eaves",
+      "sliding glass screens",
+      "slate-blue winter bay",
+      "distant coastal lights",
+      "rose-violet dusk clouds",
+      "warm amber highlights",
+      "crisp twilight shadows",
+      "gentle winter breeze",
+      "cozy serene mood",
+      "soothing seaside calm",
+      "low oblique angle",
+      "leading rail perspective",
+      "candid side framing",
+      "shallow depth of field",
+      "photo background",
+      "cinematic winter dusk"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "swimsuit",
@@ -54,7 +70,42 @@
       "dusk"
     ],
     "timeOfDay": "黄昏",
-    "title": "玛夏 · 冬日海湾的披肩与热可可",
-    "animaCaption": "She raises the cocoa cup toward the viewer with both hands above the snowy seaside deck."
+    "title": "玛夏 · 冬日海湾的热可可",
+    "animaCaption": "She sits comfortably on a weathered wooden deck bench, warming both hands around steaming hot cocoa while gazing across a winter bay. A wooden rail lantern glows softly beside a folded coaster and a tiny glass jar of cinnamon sticks. Thick cocoa steam curls into chilly air, sea salt marks brass bolts, and pine needles settle along damp planks. Warm hot-spring wooden eaves fill the left while a slate-blue bay and distant town lights shine under dusk clouds right. Soft amber lantern glow balances crisp winter shadows as rising steam fades, framed from a candid low side angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing wooden deck lantern perched on the seaside timber railing",
+        "bbox": [
+          0.36,
+          0.06,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "steaming ceramic mug held carefully between two palms",
+        "bbox": [
+          0.46,
+          0.44,
+          0.68,
+          0.62
+        ]
+      },
+      {
+        "caption": "distant coastal town lights twinkling across the slate-blue winter bay",
+        "bbox": [
+          0.2,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

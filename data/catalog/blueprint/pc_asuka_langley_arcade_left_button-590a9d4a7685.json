@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_asuka_langley_arcade_left_button",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3934,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_asuka_langley_arcade_left_button",
     "characterId": "asuka_langley",
@@ -12,29 +12,46 @@
     "title": "惣流·明日香 · 左键卡在第三关",
     "category": "现代日常",
     "description": "靠窗的游戏厅座位终于空了出来。明日香把卡键的掌机平放在桌上，左手扶住机身，右手拇指把按钮拨回原位。阳光照着红黑飞行夹克的袖口，旁边那杯热可可已经放凉了。",
-    "location": "游戏厅靠窗桌前",
-    "action": "坐在桌边扶稳掌机，用拇指把卡住的方向键拨回原位。",
+    "location": "游戏厅靠窗木桌前",
+    "action": "坐在靠窗高凳上扶稳掌机，低头用拇指用力把卡住的方向键拨回原位",
     "timeOfDay": "下午",
     "lighting": "soft window light",
-    "camera": "slightly high angle, three-quarter view, medium shot",
+    "camera": "over-table three-quarter wide shot beside the sunlit arcade window, colorful cabinet glow softly blurring in the lively background",
     "mood": "专注又不服输",
     "promptTokens": [
-      "arcade",
-      "indoors",
-      "sitting",
-      "table",
-      "handheld game console",
-      "holding",
-      "mug",
-      "looking down",
-      "window",
-      "sunlight",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "game arcade",
+      "afternoon",
+      "seated on stool",
+      "window table",
+      "handheld console",
+      "jammed button",
+      "pixelated screen",
+      "iced soda cup",
+      "arcade tokens",
+      "neon cabinets",
+      "street window",
+      "natural daylight",
+      "cyan magenta glow",
+      "focused frown",
+      "stubborn mood",
+      "downward gaze",
+      "leaning forward",
+      "gripping hands",
+      "three-quarter angle",
+      "wide shot",
+      "soft bokeh",
+      "retro atmosphere",
+      "vibrant colors",
+      "indoor scene",
+      "polished tabletop",
+      "playful energy",
+      "condensation",
+      "depth of field",
+      "photo background",
+      "anime illustration"
     ],
-    "promptProse": "Framed from a natural slightly high three-quarter angle across a sunlit table by the arcade window, Asuka steadies her handheld game console with one hand and works the stuck left button with her thumb beside a mug of cocoa, her flight-jacket sleeves and focused brow sharing the frame.",
-    "animaCaption": "Viewed from a slightly high three-quarter angle across a sunlit arcade window table, Asuka hunches in her flight jacket over a handheld console beside a forgotten cocoa mug, nudging the stuck direction button with her thumb.",
+    "promptProse": "Seated on a cushioned stool at a narrow window table inside a bustling afternoon arcade, she leans forward intently over a handheld game console. Both hands grip the scratched plastic shell tightly while her thumb carefully pries a jammed directional button back into place. Her eyebrows knit together in stubborn determination, her sharp gaze locked firmly downward onto the bright pixelated screen. Bright afternoon daylight pours through the street-facing glass window beside an iced soda cup and loose arcade tokens. Behind her, rows of blinking neon arcade cabinets blur softly into vibrant afternoon energy.",
+    "animaCaption": "She sits hunched forward at a sunlit window table inside a lively retro game arcade, steadying a glowing handheld console with both hands. Frowning with fierce focus, she works her left thumb firmly along the stuck directional pad to free the stubborn button. A plastic cup of iced soda with condensation and a small stack of brass game tokens wait beside her elbows. Warm daylight from the wide street window blends against colorful magenta and cyan arcade reflections behind her stool. The energetic afternoon scene feels playful, crisp, and nostalgic.",
     "sceneTags": [
       "arcade",
       "indoors",
@@ -55,6 +72,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "handheld console",
+        "bbox": [
+          0.54,
+          0.42,
+          0.7,
+          0.6
+        ]
+      },
+      {
+        "caption": "iced soda cup",
+        "bbox": [
+          0.44,
+          0.66,
+          0.72,
+          0.78
+        ]
+      },
+      {
+        "caption": "arcade cabinets",
+        "bbox": [
+          0.08,
+          0.68,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

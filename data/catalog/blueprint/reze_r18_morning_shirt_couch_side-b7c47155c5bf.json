@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "reze_r18_morning_shirt_couch_side",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 427,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "reze_r18_morning_shirt_couch_side",
     "characterId": "reze_chainsaw",
-    "title": "蕾塞 · 清晨床沿的白衬衫",
-    "description": "清晨的破旧公寓，阳光从蒙尘的窗户斜斜照进来。蕾塞单穿一件白衬衫坐在床沿，扣子只系了两颗，晨光在她赤着的腿上勾出金色的边。她伸了个懒腰，回头冲你狡黠一笑——「……早啊。要一起吃早饭吗？还是说，你更想先吃点别的？」",
+    "title": "蕾塞 · 清晨公寓窗边的微光轻笑",
+    "description": "破旧却充满烟火气的公寓清晨房间里，她慵懒地坐在窗边床沿单手支颐，回头望向洒满金色晨光的老旧阳台与晾晒的玻璃杯。",
     "outfitId": "white_morning_shirt",
     "sceneTags": [
       "bed",
@@ -20,23 +20,38 @@
       "window",
       "barefoot"
     ],
-    "promptProse": "Adult Reze sits sideways on the bed, stretching both arms behind her with her shirt open, looking back with a mischievous smile. Warm morning light slants through the dusty window and rims her bare legs.",
+    "promptProse": "Sitting relaxed along the creaking wooden edge of the unmade bed, she rests her elbow lightly against her knee and turns her head with a soft wistful smile toward the sunlit balcony door. A chipped enamel nightstand holds a mismatched ceramic coffee mug, a small brass ashtray, and a battered pocket paperback resting face up. Authentic apartment clutter includes a potted ivy vine trailing from the windowsill, two folded newspapers, and a half-full glass carafe gleaming in morning light. To the left, bright golden dawn filters past thin worn curtains onto scuffed floorboards, while muted plaster walls and a vintage wooden wardrobe sit calmly in the right background. Warm sunlit haze blends seamlessly with cool morning shadow as dust motes twinkle gently in a candid angled shot.",
     "promptTokens": [
-      "adult",
-      "white shirt",
-      "open shirt",
-      "topless",
-      "stretching",
-      "knee up",
-      "sitting",
-      "bed",
-      "morning",
-      "arms behind back",
-      "looking back",
-      "mischievous smile",
-      "sunlight",
-      "dust motes",
-      "medium shot"
+      "vintage modest apartment",
+      "photo background",
+      "sitting on bed edge",
+      "off-camera gaze",
+      "smiling toward balcony door",
+      "unmade wooden bed",
+      "chipped enamel nightstand",
+      "ceramic coffee mug",
+      "small brass ashtray",
+      "battered paperback book",
+      "potted trailing ivy",
+      "folded newspapers",
+      "glass water carafe",
+      "thin worn curtains",
+      "scuffed wood floorboards",
+      "faded plaster walls",
+      "vintage wooden wardrobe",
+      "bright golden dawn light",
+      "cool muted shadows",
+      "floating dust motes",
+      "lazy nostalgic mood",
+      "tender quiet morning",
+      "candid angled framing",
+      "shallow depth of field",
+      "authentic shabby charm",
+      "soft morning glow",
+      "cinematic realism",
+      "lived-in bedroom clutter",
+      "indoors",
+      "morning"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -45,16 +60,51 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "破旧公寓清晨床沿",
-    "action": "单穿白衬衫坐在床沿，晨光中回头轻笑",
+    "location": "充满复古生活气息的清晨老旧公寓卧室",
+    "action": "慵懒坐于靠窗木床沿，单手轻支脸颊偏头微笑，望向晨光透亮的阳台玻璃门",
     "timeOfDay": "清晨",
-    "lighting": "warm slanting morning sunlight, dust motes in the air, soft window glow",
-    "camera": "medium shot",
-    "mood": "慵懒狡黠",
-    "recommendedSize": "1152x1536",
+    "lighting": "柔和金黄清晨阳光斜穿过褪色窗帘，在斑驳墙面与旧地板洒下温润光影",
+    "camera": "斜侧角近景抓拍，前景掉漆床头柜与咖啡杯自然虚化",
+    "mood": "慵懒温柔、淡淡怀旧",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
-    "animaCaption": "She stretches both arms behind her and looks back from the bed edge with a playful smile."
+    "animaCaption": "She sits lazily on the wooden edge of the unmade apartment bed, leaning toward her knee while smiling softly toward the sunlit balcony glass door. A chipped nightstand holds a ceramic coffee mug, brass ashtray, and worn paperback book. Trailing potted ivy, stacked newspapers, and a half-full glass carafe add quiet lived-in detail. Golden morning sun pours through thin curtains on the left while faded plaster walls and a vintage wardrobe rest inside soft right shadows. Warm dawn rays contrast with cool muted apartment shade in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "chipped enamel nightstand holding ceramic mug, paperback book, and carafe",
+        "bbox": [
+          0.54,
+          0.66,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "potted trailing ivy hanging beside sunlit worn balcony curtains",
+        "bbox": [
+          0.06,
+          0.03,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "vintage wooden wardrobe resting quietly against faded plaster bedroom wall",
+        "bbox": [
+          0.08,
+          0.68,
+          0.56,
+          0.95
+        ]
+      }
+    ]
   }
 }

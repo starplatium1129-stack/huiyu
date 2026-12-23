@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_r18_b6_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1575,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "raphtalia_r18_b6_03",
-    "title": "拉芙塔莉雅 · 武器店试衣皮甲搭扣卡死的受力事故",
+    "title": "拉芙塔莉雅 · 武器店木桌的午后整备",
     "category": "更衣事故",
     "characterId": "raphtalia",
-    "description": "试穿新定制的赤棕轻皮甲时，后背侧搭扣不慎把尾巴根部的绒毛紧紧卷了进去。拉芙塔莉雅双手撑在试衣桌上，身体前倾塌腰，过紧的护胸把饱满的胸部挤压得几乎爆开，战裙掀起露出浑圆的翘臀与被扯痛的尾巴根部。她回头眼泛泪光——「呜呜……好痛！尚文大人不要乱动尾巴……先把搭扣解开啦！」",
-    "location": "武器店试衣隔间·午后",
-    "action": "双手撑住试衣桌，身后护甲搭扣卡住尾毛牵扯衣裙，回头求助",
+    "description": "午后木香浓郁的古风武器店隔间里，她双手撑住厚重橡木工作台微微前倾，回头望向墙上悬挂的工匠图纸与工具架。",
+    "location": "木香浓郁、陈列保养工具的古典武器店整备隔间",
+    "action": "双手轻撑橡木工作台边缘，微俯身子侧首望向墙面木架上的保养油壶与羊皮图纸",
     "timeOfDay": "afternoon",
-    "lighting": "warm_firelight",
-    "camera": "medium shot, three-quarter rear view",
-    "mood": "意外失控与羞赧",
+    "lighting": "午后斜阳从木格高窗透入，照亮桌面金属部件与空气中浮动的木屑",
+    "camera": "斜侧角低景深抓拍，前景油布与金属搭扣自然虚化",
+    "mood": "朴实专注、温暖奇幻",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,24 +30,41 @@
       "clothes_pull",
       "animal_ears"
     ],
-    "promptProse": "Raphtalia braces both palms on the fitting table, her armor buckle caught in her tail fur, tightening the cuirass and raising her skirt as she looks back for help. Warm firelight reaches the fitting table.",
+    "promptProse": "Leaning forward with both palms braced firmly on the scarred oak fitting table, she turns her head slightly sideways to inspect a pinned parchment schematic hanging across the timber wall. A neat canvas tool roll spreads open on the tabletop beside a small brass oil can, coiled copper wire, and a smooth whetstone soaking in a shallow bowl. Workshop clutter includes scattered wooden pegs, a tiny ink-stained measuring tape, and a small iron lantern resting unlit near the corner. To the left, bright amber daylight pours cleanly through high slatted shop windows, while racks of wooden practice poles and hanging pouches recede quietly into shadow along the right background. Warm sunlit grain contrasts with rich cedar shadows as fine dust drifts slowly in a candid angled shot.",
     "promptTokens": [
-      "brown leather armor",
-      "stuck clothes",
-      "sideboob",
-      "bare back",
-      "skirt lift",
-      "bent over",
-      "looking back",
-      "armor shop fitting room",
-      "red brown skirt",
-      "hands on table",
-      "firelight",
-      "medium shot",
-      "rear three-quarter view"
+      "rustic weapon shop room",
+      "leaning hands on oak table",
+      "off-camera gaze",
+      "inspecting wall schematic",
+      "scarred oak workbench",
+      "pinned parchment schematic",
+      "open canvas tool roll",
+      "brass oil can",
+      "coiled copper wire",
+      "soaking whetstone bowl",
+      "wooden pegs",
+      "measuring tape",
+      "unlit iron lantern",
+      "slatted wooden high windows",
+      "racks of wooden poles",
+      "timber interior walls",
+      "warm afternoon sunbeams",
+      "floating dust motes",
+      "rich cedar shadows",
+      "warm-dark contrast",
+      "focused craftsman mood",
+      "cozy fantasy atmosphere",
+      "candid angled framing",
+      "shallow depth of field",
+      "authentic workshop clutter",
+      "weathered wood grain",
+      "tactile metallic details",
+      "quiet afternoon light",
+      "indoors",
+      "afternoon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -60,6 +77,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Her armor buckle catches in the tail fur as both palms brace on the fitting table."
+    "animaCaption": "She leans forward with both hands braced on a scarred oak table inside the quiet shop room, turning her head sideways to inspect a hanging parchment schematic. An open canvas tool roll sits beside a brass oil can, coiled copper wire, and a soaking whetstone. Wooden pegs, a measuring tape, and an unlit iron lantern add authentic workshop clutter. Afternoon daylight spills through high slatted windows on the left while wooden racks recede softly into deep shadows along the right background. Warm sunlight highlights drifting dust motes against dark cedar walls in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open canvas tool roll, brass oil can, and soaking whetstone on oak table",
+        "bbox": [
+          0.56,
+          0.5,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "pinned parchment schematic diagram hanging against dark timber shop wall",
+        "bbox": [
+          0.08,
+          0.66,
+          0.48,
+          0.94
+        ]
+      },
+      {
+        "caption": "warm afternoon sunbeams streaming through high slatted wooden windows",
+        "bbox": [
+          0.05,
+          0.03,
+          0.52,
+          0.26
+        ]
+      }
+    ]
   }
 }

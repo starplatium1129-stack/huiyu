@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_headphones",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2382,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "touma_kazusa_headphones",
     "characterId": "touma_kazusa",
@@ -12,31 +12,83 @@
     "title": "冬马和纱 · 耳机里的一段旋律",
     "category": "聆听",
     "description": "她坐在地毯上听录音，手边摊开的谱纸被压在杯垫下面，免得卷起来。",
-    "location": "living room floor",
-    "action": "她坐在地毯上听录音，手边摊开的谱纸被压在杯垫下面，免得卷起来",
+    "location": "客厅地毯旁",
+    "action": "席地坐在厚地毯上靠着沙发边缘静静佩戴头戴式耳机听录音，手边乐谱被陶瓷杯垫压平",
     "timeOfDay": "evening",
     "lighting": "floor lamp light",
-    "camera": "medium shot",
+    "camera": "quiet floor-level three-quarter framing across the spread sheet music, warm lamp glow brushing quiet evening shadows",
     "mood": "沉静",
-    "promptProse": "Sitting on a soft wool rug in the corner of an apartment living room, Kazusa Touma wears studio monitor headphones, her eyes closed peacefully with music sheets spread across the floor. A warm floor lamp casts a gentle golden pool of light over her, the scattered sheet music, and a vacuum-tube amplifier on a low table.",
+    "promptProse": "Quiet dusk shadows gather inside a serene contemporary living room warmed by a single shaded table lamp. Seated relaxed on a thick charcoal woven rug with her shoulders leaning lightly against the upholstered sofa base, she wears large studio monitor headphones resting softly over her ears. Her eyes remain calmly half-closed and turned downward toward loose printed piano sheets anchored down along the rug corner by a small ceramic coaster. Beside her knees sit a slender portable audio player and a neatly coiled audio cable tracing graceful curves over the textured pile. Outside tall curtained windows, muted indigo twilight settles calmly over quiet residential rooftops.",
     "promptTokens": [
-      "sitting on rug",
+      "living room floor",
+      "charcoal woven rug",
+      "leaning against sofa",
       "studio headphones",
-      "wearing headphones",
-      "closed eyes",
-      "scattered sheet music",
-      "floor lamp",
-      "warm lamplight",
-      "vacuum-tube amplifier",
-      "living room",
-      "medium shot"
+      "half closed eyes",
+      "downward gaze",
+      "sheet music pages",
+      "ceramic coaster",
+      "portable audio player",
+      "braided cable",
+      "evening lamp glow",
+      "shaded table lamp",
+      "curtained window dusk",
+      "indigo twilight",
+      "quiet immersion",
+      "floor level framing",
+      "warm shadows",
+      "tactile rug texture",
+      "minimalist apartment",
+      "solitary music",
+      "serene expression",
+      "shallow depth of field",
+      "calm atmosphere",
+      "anime illustration",
+      "fine linework",
+      "muted warm palette",
+      "photo background"
     ],
-    "animaCaption": "Seated cross-legged on the wool rug with studio headphones over her ears, she closes her eyes peacefully amid sheet music spread across the floor. A nearby floor lamp casts a warm golden pool over her and the glowing tube amplifier.",
+    "animaCaption": "She sits casually on a plush woven living room rug leaning lightly back against the base of a quiet sofa. Large dark studio headphones rest over her ears as she listens intently to a recorded passage during calm evening hours. Her eyes stay softly lowered toward fanned pages of handwritten sheet music held flat under a round cork coaster. A sleek music player, braided cable, and quiet wooden coffee table leg sit softly within the warm amber lamp pool. Deep evening shadows cloak the tidy room beyond, keeping all focus on solitary musical immersion.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "sheet music pages",
+        "bbox": [
+          0.64,
+          0.44,
+          0.86,
+          0.8
+        ]
+      },
+      {
+        "caption": "studio headphones",
+        "bbox": [
+          0.22,
+          0.36,
+          0.4,
+          0.56
+        ]
+      },
+      {
+        "caption": "audio player",
+        "bbox": [
+          0.62,
+          0.16,
+          0.78,
+          0.32
+        ]
+      }
+    ]
   }
 }

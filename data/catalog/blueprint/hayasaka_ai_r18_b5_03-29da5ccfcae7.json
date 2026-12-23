@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_r18_b5_03",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1427,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "跪更衣凳塌腰回眸双手反剪扯拉链，女仆装勒肉溢乳，咬唇急汗交织",
+    "action": "安静跪坐在更衣室软垫矮凳上，一手轻搭身旁木质梳妆台边沿，略带困意地侧望透过窗帘缝隙洒入的清晨微光。",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "medium shot",
+    "camera": "斜侧低位抓拍，利用梳妆台一角与微晃纱帘营造静谧层次。",
     "category": "更衣事故",
     "characterId": "hayasaka_ai",
     "coverageTags": [
@@ -17,39 +17,46 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "description": "换装女仆「早坂爱」形态时，后背隐藏拉链卡死在内衣扣环上。早坂爱单膝跪在换衣凳上，双手反剪在背后用力拉扯，过紧的黑白女仆装勒得胸部几乎呼之欲出，围裙吊带滑落。她咬牙回头，满头冷汗——「还有三分钟早会……喂！你摸到哪里去了！……唔、好烫……快点啦……」",
+    "description": "破晓柔和的晨光穿过纱帘洒入安静更衣室，她屈膝跪坐在软垫矮凳上，微侧头望向窗台晨雾与光影。",
     "id": "hayasaka_ai_r18_b5_03",
     "kreaStyleHint": "",
-    "lighting": "warm_cinematic_lighting",
-    "location": "四宫别邸更衣室·早晨",
-    "mood": "意外失控与羞赧",
+    "lighting": "淡金破晓天光与室内柔和壁灯交织，在光滑木地板与黄铜镜框上铺出温润细腻的高光。",
+    "location": "破晓安静的古典别邸更衣室",
+    "mood": "微倦、静谧、克制、破晓晨光",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sfw_maid",
-    "promptProse": "She braces one knee on the dressing stool and reaches both hands behind her to free the caught back zipper, looking over her shoulder as the bodice pulls tight and the apron straps slip from her shoulders.",
+    "promptProse": "She kneels gently on a plush cushioned dressing bench inside a quiet manor chamber at dawn, resting one hand lightly along the wooden edge while glancing sideways toward pale morning rays slipping past heavy curtains. A framed floor mirror, a small porcelain ring dish, and a folded linen cloth sit close in the foreground. Subtle morning details include faint dew mist clinging to outer windowpanes, a glass atomizer catching amber light, and soft shadows stretching over herringbone wood flooring. To the left tall arched windows open onto hazy pale dawn sky, to the right paneled mahogany cabinets line the calm wall, and dim hallway doorways fade gently into the background. Cool silver dawn light mingles softly with warm wall-sconce highlights as sheer curtain edges sway lightly, framed from a candid low side angle.",
     "promptTokens": [
-      "adult",
-      "dressing room",
-      "long-sleeved black maid dress",
-      "white apron",
-      "stuck zipper",
-      "sideboob",
-      "bare back",
-      "black stockings",
-      "garter straps",
-      "kneeling",
-      "bent over",
-      "looking back",
-      "blush",
-      "medium shot",
-      "knee on stool",
-      "both hands behind back",
-      "slipping apron straps",
-      "sunlight",
-      "warm lighting"
+      "kneeling on bench",
+      "hand on wood edge",
+      "off-camera gaze",
+      "looking at dawn window",
+      "manor dressing room",
+      "cushioned dressing bench",
+      "framed floor mirror",
+      "porcelain dish",
+      "folded linen cloth",
+      "glass perfume atomizer",
+      "herringbone wood floor",
+      "heavy curtains",
+      "sheer dawn light",
+      "misty windowpane",
+      "arched tall windows",
+      "mahogany wall cabinets",
+      "dim hallway doorway",
+      "cool silver dawn",
+      "warm wall sconce",
+      "swaying curtain edge",
+      "quiet sleepy mood",
+      "refined stillness",
+      "candid low angle",
+      "shallow depth of field",
+      "soft morning shadows",
+      "photo background"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",
@@ -65,7 +72,42 @@
       "hands_behind_back"
     ],
     "timeOfDay": "dawn",
-    "title": "早坂爱 · 四宫别邸更衣间女仆装拉链卡壳事故",
-    "animaCaption": "Both hands reach for the caught rear zipper above the dressing stool."
+    "title": "早坂爱 · 别邸更衣间的破晓微光",
+    "animaCaption": "She kneels on a cushioned dressing bench at dawn, one hand resting on the wood edge while glancing toward pale rays through heavy curtains. A framed floor mirror, porcelain dish, and folded linen cloth sit nearby. Misty glass, a glass atomizer, and long shadows mark the herringbone floor. Tall dawn windows glow left, mahogany cabinets line the right, and a dim doorway fades behind. Cool silver dawn meets warm sconce light in a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched window glowing with hazy dawn light on the left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "porcelain dish and glass atomizer resting on wooden bench edge",
+        "bbox": [
+          0.6,
+          0.16,
+          0.9,
+          0.44
+        ]
+      },
+      {
+        "caption": "framed floor mirror and mahogany cabinet along the right wall",
+        "bbox": [
+          0.12,
+          0.7,
+          0.82,
+          0.96
+        ]
+      }
+    ]
   }
 }

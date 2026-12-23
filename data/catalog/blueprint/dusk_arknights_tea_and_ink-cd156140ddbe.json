@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_tea_and_ink",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 569,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "跪坐茶席前，研墨的手微顿",
-    "camera": "serene slightly high three-quarter veranda close-up looking down across inkstone, bamboo mat, and steaming teacup slid toward viewer",
+    "action": "安静跪坐于木廊茶席前，握着墨锭的手轻轻一顿，目光落向砚台波纹与院外摇曳青竹",
+    "camera": "wide painterly horizontal view framing the timber veranda, ink table, and misty bamboo courtyard",
     "category": "泰拉古风",
     "characterId": "dusk_arknights",
     "coverageTags": [
@@ -16,30 +16,41 @@
     "description": "古朴清幽的茶席前，红泥小火炉上的清泉正咕嘟作响。夕跪坐于竹席上，研墨的纤细玉手微微一顿，将一盏泛着墨香的春茶推到你的面前——「尝尝看吧，这是取画中雪水煮的雨前茶。哼，要是敢说不好喝，下次就只能喝砚台里的墨汁了。」",
     "id": "dusk_arknights_tea_and_ink",
     "lighting": "soft courtyard light",
-    "location": "岁家廊下",
+    "location": "竹影婆娑的古风回廊茶席旁",
     "mood": "闲适清寂",
     "negativeTokens": [],
     "outfitId": "celadon_studio_hanfu",
-    "promptProse": "Viewed from a serene slightly high three-quarter close-up across the afternoon veranda bamboo mat, Dusk halts her ink stick above the stone and slides a steaming cup of tea toward the viewer beside a warm clay stove.",
+    "promptProse": "Along a serene shaded wooden veranda during a quiet afternoon, pale misty light filters through swaying green bamboo groves into a tranquil courtyard. She kneels neatly before a low dark timber tea table spread with rolled scrolls, pausing delicately with a sleek black inkstick resting lightly inside a carved stone inkstone. Her pensive gaze drifts quietly toward the dark shimmering ink pool and thin wisps of steam rising from a clay teapot nearby. Curved tiled eaves, paper lattice lanterns, and distant grey garden stones frame the classical eastern corridor. Muted jade greens, slate greys, and warm timber tones give the scene painterly meditative stillness.",
     "promptTokens": [
-      "veranda",
-      "kneeling",
-      "bamboo mat",
-      "inkstone",
-      "brush",
-      "tea",
-      "ink stick",
-      "steam",
-      "clay stove",
-      "daylight",
-      "medium close up",
-      "pov",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "wooden veranda",
+      "bamboo courtyard",
+      "tea table",
+      "kneeling pose",
+      "black inkstick",
+      "stone inkstone",
+      "clay teapot",
+      "rising tea steam",
+      "paused hand",
+      "downward gaze",
+      "pensive expression",
+      "rolled paper scrolls",
+      "tiled eaves",
+      "paper lantern",
+      "garden boulders",
+      "misty daylight",
+      "wide horizontal framing",
+      "eastern architecture",
+      "muted jade palette",
+      "warm wood tones",
+      "painterly lighting",
+      "soft shadows",
+      "meditative stillness",
+      "detailed textures",
+      "depth of field",
+      "serene atmosphere",
+      "classical mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "veranda",
       "tea",
@@ -53,7 +64,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "午后",
-    "title": "夕 · 煮茶研墨",
-    "animaCaption": "Viewed from a serene slightly high three-quarter close-up across the bamboo veranda mat, Dusk pauses her ink stick over the stone and slides a steaming teacup toward you beside the red clay stove."
+    "title": "夕 · 岁家廊下的煮茶研墨",
+    "animaCaption": "A peaceful classical wooden veranda overlooks a misty courtyard filled with swaying green bamboo in soft afternoon light. She kneels calmly beside a low dark tea table, pausing thoughtfully with a black inkstick touching a carved stone inkstone. Looking gently down at the shimmering dark ink and rising clay teapot steam, her expression stays quiet and aloof. Scrolled calligraphy paper, dark tiled eaves, and muted garden boulders deepen the serene eastern corridor. Painterly jade greens, warm timber grains, and diffused daylight compose a timeless meditative atmosphere.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "low timber table with inkstone, scrolls, and clay teapot",
+        "bbox": [
+          0.56,
+          0.22,
+          0.9,
+          0.78
+        ]
+      },
+      {
+        "caption": "misty courtyard grove of tall swaying green bamboo",
+        "bbox": [
+          0.02,
+          0.6,
+          0.56,
+          0.98
+        ]
+      },
+      {
+        "caption": "curved dark tiled veranda eaves framing paper lantern",
+        "bbox": [
+          0.02,
+          0.02,
+          0.34,
+          0.42
+        ]
+      }
+    ]
   }
 }

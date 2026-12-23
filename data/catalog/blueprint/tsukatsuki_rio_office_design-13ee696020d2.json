@@ -1,45 +1,61 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_office_design",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 877,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "站在设计台前查看蓝图",
+    "action": "微倾上身轻靠在倾斜设计桌边缘，一手压住大型蓝图边角，目光冷静审视精密几何线条。",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, slightly low angle",
+    "camera": "略高斜俯侧角，借透明三角尺与蓝图网格线条营造几何纵深",
     "category": "研讨会日常",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
       "iconic"
     ],
-    "description": "千年研讨会会长办公室内，莉音伫立在巨大的全息交互蓝图前，如墨的长发垂落腰际，血红色的眼眸严谨地推演着每一条数据流。听见开门声，她微微侧头推了推镜架——「你来了，老师。我在推演千年未来三年的算力规划……不过既然你来了，这份计划可以为你腾出第一顺位的预算。」",
+    "description": "白天的千年研讨会办公室清冷整洁，她俯身靠在倾斜绘图桌前专注审视建筑蓝图，指尖轻压图纸边角防止卷起。",
     "id": "tsukatsuki_rio_office_design",
     "kreaStyleHint": "",
-    "lighting": "冷白顶灯与屏幕光",
-    "location": "千年研讨会办公室",
-    "mood": "天才自负",
+    "lighting": "大片落地玻璃倾泻清冷匀净的白昼光，在蓝图与金属绘图尺间泛出锐利反射",
+    "location": "采光通透的千年研讨会设计办公室",
+    "mood": "理性冷静、精密克制、未来秩序",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "seminar_uniform",
-    "promptProse": "Rio keeps one fingertip on a blueprint route and adjusts her glasses with the other hand, turning toward the arriving viewer; screen light catches her fingers beneath cool ceiling light.",
+    "promptProse": "She leans forward resting one poised hand on the smooth angled edge of a white drafting table, studying geometric schematics laid across a sprawling cyan blueprint with her analytical gaze lowered over the lines. A brushed aluminum parallel ruler sits aligned across the sheet beside a precision compass case, a black mechanical pencil, and a glowing slim tablet showing wireframe models. Fine eraser shavings collect near a corner clip, a half-empty glass of water leaves a ring beside sticky tabs, and spare rolled drawings rest upright inside a wire stand. Minimalist frosted partitions and illuminated data boards line the left wall in silver-gray light, while panoramic glass windows on the right overlook towering gleaming white research spires against daytime clouds. Cool neutral daylight carves clean sharp edges across architectural shadows as dust particles drift silently, framed from a candid elevated side angle.",
     "promptTokens": [
-      "Rio",
-      "glasses",
-      "hologram",
-      "office",
-      "medium shot",
-      "adjusting glasses",
-      "pointing",
-      "screen light",
-      "cool lighting",
-      "low angle"
+      "leaning on drafting table",
+      "off-camera gaze",
+      "looking at cyan blueprint",
+      "angled white drafting desk",
+      "detailed cyan blueprint",
+      "aluminum parallel ruler",
+      "precision compass case",
+      "black mechanical pencil",
+      "glowing wireframe tablet",
+      "rolled blueprint stand",
+      "eraser shavings detail",
+      "frosted glass partitions",
+      "illuminated data boards",
+      "panoramic office windows",
+      "white research spires",
+      "pale daytime clouds",
+      "cool neutral daylight",
+      "sharp architectural shadows",
+      "analytical calm mood",
+      "minimalist futuristic order",
+      "elevated oblique angle",
+      "geometric leading lines",
+      "candid side framing",
+      "shallow depth of field",
+      "sleek metallic highlights",
+      "clean sci-fi office"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",
@@ -50,6 +66,41 @@
     ],
     "timeOfDay": "白天",
     "title": "调月莉音 · 研讨会设计蓝图",
-    "animaCaption": "One fingertip stays on the blueprint route while the other hand adjusts her glasses."
+    "animaCaption": "She leans calmly on the edge of a white drafting table, studying intricate geometric lines across a wide cyan blueprint. An aluminum ruler, precision compass case, mechanical pencil, and glowing wireframe tablet line the crisp drawing surface. Tiny eraser crumbs gather by a corner clip, a water ring sits near sticky tabs, and rolled schematics stand nearby. Minimalist data boards line the left wall while panoramic windows reveal towering white research spires on the right. Cool clean daylight contrasts subtly with sharp architectural shadows, shot from a candid elevated oblique angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "sprawling cyan architectural blueprint with aluminum ruler and tablet",
+        "bbox": [
+          0.56,
+          0.34,
+          0.9,
+          0.78
+        ]
+      },
+      {
+        "caption": "tall wire stand filled with rolled architectural drawing tubes",
+        "bbox": [
+          0.54,
+          0.04,
+          0.92,
+          0.22
+        ]
+      },
+      {
+        "caption": "panoramic glass window overlooking towering white futuristic spires",
+        "bbox": [
+          0.06,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

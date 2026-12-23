@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "kazuki_r18_window_sill_solo_fingering",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1178,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kazuki_r18_window_sill_solo_fingering",
-    "title": "风见一姬 · 月夜窗台的私密情愫自抚",
+    "title": "风见一姬 · 月夜落地窗台的静思",
     "category": "私密探索",
     "characterId": "kazami_kazuki",
     "outfitId": "white_dress",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜微风轻拂的高层窗台边，一姬静静靠坐在窗沿软垫上。白色长裙被轻轻撩起推在膝头，修长柔嫩的白皙双腿微张。她一只手按住自己微热的平坦胸口，另一只白皙纤细的指尖轻柔探入湿润花径深处慢慢抚弄。在皎洁月光下，她红瞳迷离地凝视着天边星空，嘴角泛起极其罕见的温柔浅笑——「哈啊……明明是用逻辑构建的大脑……为什么只要想起你……就会变得如此不受控呢……」",
-    "location": "月光落地窗台软垫坐姿",
-    "action": "靠在窗台撩裙微张双腿自抚，手指轻触私处自我探索，一手按胸，红眸迷离凝视夜空",
+    "description": "深夜清澈月光铺满落地窗台软垫，她舒适地斜靠在窗边厚垫上，微侧头安静凝望窗外深邃夜空与银色星海。",
+    "location": "深夜月光照耀的落地窗台软垫角落",
+    "action": "斜靠在铺满绒垫的落地窗台边，一手轻触微凉玻璃窗面，神情冷静深邃地仰望夜空明月与城市微光。",
     "timeOfDay": "深夜",
-    "lighting": "高空皎洁银白月色斜射在光滑白皙大腿与银发上的冷艳轮廓光",
-    "camera": "medium shot, seated intimacy, focus on blushing expression, red eyes, and lifted dress",
-    "mood": "极乐沉沦",
+    "lighting": "清冷银白月光透过整面落地玻璃倾泻室内，将窗边软垫与地面切割出极具电影感的明暗边界。",
+    "camera": "斜侧低位安静抓拍，借用落地窗棂与垂落帘幕构建深邃幽静空间。",
+    "mood": "冷静、深邃、私密、静夜月华",
     "sceneTags": [
       "masturbation",
       "fingering",
@@ -31,30 +31,78 @@
       "red_eyes",
       "heavy_blush"
     ],
-    "promptProse": "Adult Kazuki sits on the cushioned windowsill with the skirt gathered at her knees, one hand resting against her chest and the other beneath the lifted hem. She looks toward the night sky in the cool moonlight.",
+    "promptProse": "She leans back calmly against deep velvet cushions along a wide floor-to-ceiling window sill, resting one hand gently on the cool pane while gazing out off-camera into the silent starry night sky. A small dark ceramic teacup, an open leather-bound journal, and a slender brass bookmark sit neatly beside her on the sill ledge. Quiet midnight details include delicate condensation near the metal window frame, silver moonlight reflected along brushed floorboards, and tiny glittering street lights far below. To the left vast panoramic glass reveals hazy night clouds drifting past a crescent moon, to the right heavy shadowed drapes frame the dimmer bedroom wall, and a sleek low reading shelf rests faintly in the background. Icy lunar blues carve sharp edges across deep velvety shadows as faint night breeze barely moves the curtain hem, captured from a candid low interior angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long white dress",
-      "skirt lift",
-      "hand on own chest",
-      "sitting",
-      "fingering",
-      "windowsill",
-      "moonlight",
-      "heavy blush",
-      "looking up",
-      "cushion",
-      "medium shot"
+      "leaning on window sill",
+      "hand on cool glass",
+      "off-camera gaze",
+      "watching night sky",
+      "floor-to-ceiling window",
+      "deep velvet cushions",
+      "ceramic teacup",
+      "open leather journal",
+      "brass bookmark",
+      "crescent moon",
+      "hazy night clouds",
+      "starry midnight sky",
+      "distant street lights",
+      "frame condensation",
+      "brushed wood floor",
+      "moonlight reflections",
+      "heavy shadowed drapes",
+      "low reading shelf",
+      "icy lunar blue",
+      "deep velvet shadows",
+      "serene solitude",
+      "contemplative poise",
+      "candid low angle",
+      "shallow depth of field",
+      "quiet night interior",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her skirt gathers at her knees as she looks toward the night sky from the cushioned sill."
+    "animaCaption": "She leans back against velvet cushions on a wide window sill, hand resting on cool glass while gazing into the starry night sky. A dark ceramic teacup, open leather journal, and brass bookmark sit neatly nearby. Window frame condensation, moonlight floor reflections, and distant street lights add quiet depth. Panoramic glass shows clouds and crescent moon left, dark drapes frame the right, and a low shelf fades behind. Lunar blue light cuts across deep shadows in a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "panoramic glass window framing crescent moon and clouds left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.72,
+          0.34
+        ]
+      },
+      {
+        "caption": "open leather journal, dark teacup, and bookmark on the sill",
+        "bbox": [
+          0.6,
+          0.38,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "heavy shadowed drapes and low reading shelf along the right",
+        "bbox": [
+          0.12,
+          0.72,
+          0.84,
+          0.96
+        ]
+      }
+    ]
   }
 }

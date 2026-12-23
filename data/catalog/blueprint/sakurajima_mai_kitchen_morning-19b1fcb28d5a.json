@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_kitchen_morning",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 47,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "sakurajima_mai_kitchen_morning",
-    "title": "樱岛麻衣 · 晨间厨房",
+    "title": "樱岛麻衣 · 晨光公寓厨房的轻烟",
     "category": "温馨日常",
     "characterId": "sakurajima_mai",
-    "description": "清晨的阳光斜洒在干净明亮的厨房台面上，系着淡色围裙的麻衣正熟练地煎着溏心荷包蛋，平底锅里发出滋滋的诱人声响。她听见你睡眼惺忪的脚步声，微微侧头轻笑——「洗脸刷牙了吗？快去坐好，热腾腾的味噌汤和早餐马上就准备好了。」",
-    "location": "公寓厨房",
-    "action": "一手扶平底锅柄，另一手持锅铲，听见脚步后微微回头笑",
+    "description": "柔和清晨日光漫入的公寓厨房内，她倚靠在料理台边轻握平底锅柄，偏头看向窗台边冒着热气的茶壶。",
+    "location": "阳光通透的现代公寓开放式厨房",
+    "action": "微倚在白色料理台边沿，一手握住平底锅木柄，一手轻持锅铲翻动煎蛋，视线斜落向窗台花草",
     "timeOfDay": "清晨",
-    "lighting": "柔和晨光",
-    "camera": "medium shot",
-    "mood": "温柔治愈",
+    "lighting": "清爽晨光自百叶窗斜穿入室，在流理台与不锈钢灶具上折射柔和暖白高光",
+    "camera": "越过餐桌角边缘的斜侧构图，呈现温柔真实的晨间氛围",
+    "mood": "温馨松弛、安然自若",
     "sceneTags": [
       "morning_kitchen",
       "frying_pan",
@@ -29,23 +29,78 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "One hand holds the pan handle while the other pauses with the spatula above the frying egg; she smiles toward the doorway as morning light crosses the dishes.",
+    "promptProse": "She leans casually against the edge of a bright laminate kitchen counter, steadying a cast-iron skillet handle with one hand and tilting a wooden spatula with the other while looking off-camera toward the sunlit window sill. A glowing gas stove burner, a ceramic plate holding toast, and a whistling steel kettle populate the foreground and midground. Everyday clutter includes a salt shaker near the backsplash, a butter knife resting on a folded napkin, and a small bottle of olive oil beside the spice rack. On the left runs a tiled kitchen window filled with morning greenery, on the right gleams a tall white refrigerator plastered with magnets, and behind her opens a sunlit living area. Crisp golden morning rays balance cool white tile reflections as delicate steam rises from the skillet, shot from a candid angled three-quarter view.",
     "promptTokens": [
-      "hair tied back",
-      "frying pan",
-      "spatula",
-      "kitchen",
-      "medium shot",
-      "looking back",
-      "smile",
-      "morning light"
+      "leaning against counter",
+      "holding skillet handle",
+      "holding wooden spatula",
+      "off-camera gaze",
+      "looking toward window",
+      "modern apartment kitchen",
+      "gas stove burner",
+      "cast-iron skillet",
+      "morning cooking",
+      "rising steam",
+      "steel kettle",
+      "ceramic plate",
+      "salt shaker",
+      "olive oil bottle",
+      "spice rack",
+      "tiled kitchen window",
+      "white refrigerator",
+      "fridge magnets",
+      "sunlit greenery",
+      "golden morning light",
+      "soft white reflections",
+      "warm domestic atmosphere",
+      "cozy mood",
+      "three-quarter angle",
+      "candid framing",
+      "depth of field",
+      "clean interior",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_kitchen_apron",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand holds the pan handle; the other pauses with the spatula above the frying egg."
+    "animaCaption": "She leans against a bright kitchen counter, holding a skillet handle and wooden spatula while looking off-camera toward the window sill. A gas stove burner, toast plate, and steel kettle anchor the foreground. A salt shaker, butter knife on a napkin, and olive oil bottle clutter the counter. A tiled sunlit window opens left, a magnet-covered fridge stands right, and a bright living area recedes behind. Golden morning rays meet white tile reflections as steam drifts up, framed from a three-quarter candid angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "cast-iron skillet with rising steam on gas stove",
+        "bbox": [
+          0.56,
+          0.5,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "tiled sunlit kitchen window with small plants",
+        "bbox": [
+          0.08,
+          0.03,
+          0.6,
+          0.26
+        ]
+      },
+      {
+        "caption": "tall white refrigerator with magnets",
+        "bbox": [
+          0.1,
+          0.72,
+          0.84,
+          0.96
+        ]
+      }
+    ]
   }
 }

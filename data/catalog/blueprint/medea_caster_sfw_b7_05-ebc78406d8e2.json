@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_sfw_b7_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 293,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "medea_caster_sfw_b7_05",
-    "title": "美狄亚 · 魔术师的海滨玻璃瓶",
+    "title": "美狄亚 · 海滨潮池的微光玻璃瓶",
     "category": "海滨度假",
     "characterId": "medea_caster",
     "outfitId": "sfw_beach",
-    "description": "美狄亚穿着紫蓝色泳装与轻便罩衫，坐在潮池旁把贝壳、海玻璃和海水装进小瓶；瓶中映出一枚微光魔法阵，她抬眼朝镜头微笑，像把海边的宁静也封存了。",
-    "location": "sunny Mediterranean-style cove",
-    "action": "潮池旁把贝壳海玻璃装入小瓶，微光魔法阵映出整片海湾",
+    "description": "晴朗的地中海风情礁石海湾边，她蹲坐在浅潮池旁把莹润海玻璃装入小瓶，指尖浮起的淡紫微光映亮水面。",
+    "location": "阳光明媚的地中海风情礁石海湾潮池",
+    "action": "屈膝蹲坐在阳光温暖的浅潮池礁石旁，双手将收集来的海玻璃与贝壳小心装入透明玻璃小瓶，目光专注在瓶口荡开的微弱光纹上。",
     "timeOfDay": "日间",
-    "lighting": "soft afternoon light on clear tide pools",
-    "camera": "medium shot, horizontal framing",
-    "mood": "把假日变成精密小魔术",
+    "lighting": "地中海晴昼的明亮阳光穿过清澈浅水，在礁石上绘出晃动的青蓝焦散。",
+    "camera": "略低角度斜侧近景，清晰捕捉潮池水纹、瓶中折射光与远海弧线。",
+    "mood": "宁静、满足、带着一丝古老魔术师难得的轻盈愉悦。",
     "sceneTags": [
       "swimsuit",
       "wrap_swimsuit",
@@ -30,22 +30,40 @@
       "quiet_smile",
       "afternoon_light"
     ],
-    "promptProse": "Medea holds the bottle in one hand, lowering sea glass into it with the other. A faint magic circle glows in the seawater inside the bottle beside the sunlit tide pool.",
+    "promptProse": "She crouches beside a crystal-clear rocky tide pool in a sun-drenched Mediterranean cove, dropping turquoise sea glass into a corked glass bottle while gazing down at a luminous rune circle shimmering just above the water. Resting on the dry limestone beside her are a carved wooden stopper, a handful of pearlescent shells, and a rolled parchment field chart held flat by a river stone. Natural shoreline details enrich the scene, including wet moss clinging to rock crevices, rippling water caustics across submerged pebbles, darting minnows, and salt crusts sparkling in the sun. Left, chalky cliffs climb toward fragrant coastal herbs, right, azure waves foam against dark boulders, and behind, a sunlit headland arches into a clear sky. Bright daylight contrasts with crisp sapphire water shadows as magical dust floats upward, in a candid low angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bottle",
-      "shells",
+      "mediterranean cove",
+      "daytime",
+      "rocky tide pool",
+      "crouching pose",
+      "off-camera gaze",
+      "looking at bottle",
+      "glass bottle",
       "sea glass",
-      "tide pool",
-      "holding bottle",
-      "magic circle",
-      "smile",
-      "sunlight",
-      "medium shot"
+      "seashells",
+      "luminous rune circle",
+      "subtle magic glow",
+      "parchment chart",
+      "cork stopper",
+      "limestone rocks",
+      "water caustics",
+      "clear shallow water",
+      "pale cliffs",
+      "coastal herbs",
+      "azure waves",
+      "sunlit headland",
+      "sapphire shadows",
+      "bright daylight",
+      "floating light specks",
+      "quiet satisfaction",
+      "candid low angle",
+      "angled framing",
+      "coastal magic",
+      "natural clutter",
+      "crisp air"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +73,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "One hand holds the bottle while the other lowers sea glass into the faintly glowing seawater inside."
+    "animaCaption": "She crouches beside a clear rocky tide pool in a sunny Mediterranean cove, placing turquoise sea glass into a small bottle while gazing at a faint glowing rune ring over the water. A cork stopper, pearlescent shells, and a stone-weighted parchment chart rest on dry limestone. Water caustics, mossy crevices, and tiny minnows detail the pool. Pale cliffs rise on the left, azure waves lap on the right, and a sunlit headland frames the background. Bright daylight meets crisp sapphire shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "small clear glass bottle filled with glowing turquoise sea glass",
+        "bbox": [
+          0.56,
+          0.44,
+          0.75,
+          0.56
+        ]
+      },
+      {
+        "caption": "rolled parchment chart held flat by a smooth river stone",
+        "bbox": [
+          0.66,
+          0.66,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "pale limestone cliffside with sunlit coastal herbs",
+        "bbox": [
+          0.09,
+          0.04,
+          0.54,
+          0.26
+        ]
+      }
+    ]
   }
 }

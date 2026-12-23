@@ -1,55 +1,65 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc05",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3705,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "蜷坐露台软垫双手捧热茶杯，微红脸颊别过视线",
+    "action": "安静蜷坐在露台宽大藤椅软垫上，双手合捧冒着热气的瓷花茶杯，轻偏脸颊望向星光闪耀的夜空栏杆",
     "adult": false,
-    "animaCaption": "Curled up on a cushioned balcony chair wrapped in a silver-fringed knit shawl, she holds a steaming teacup in both hands and glances sideways with a faint blush.",
-    "camera": "中景，平视",
+    "animaCaption": "She curls inside a cushioned rattan chair on a private observatory balcony, cradling a warm porcelain herbal tea cup while gazing off-camera at the starry horizon. A low wooden table, glowing brass lantern, and carved stone balustrade anchor the foreground. Steeping tea petals, a half-unrolled star chart, and railing dew add quiet detail. A tall brass telescope points skyward left, arched stone columns rise right, and starry sky with crescent glow stretches behind. Golden lantern bounce meets cool sapphire night as steam curls up, shot from a low wide angle.",
+    "camera": "微低斜侧广角构图，将辽阔繁星夜幕与温馨露台尽收眼底",
     "category": "索拉里斯日常",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "微凉的夜风拂过观星塔露台藤椅，尤诺披着银流苏冰蓝针织披肩连衣裙，赤足蜷在软垫上双手捧着温热花茶杯，耳根微红撇过视线。",
+    "description": "夜风轻拂的观星塔私人露台藤椅上，她抱膝蜷坐软垫间双手捧着热花茶杯，微偏视线望向璀璨夜空与栏杆外灯火。",
     "id": "wuwa_iuno_sc05",
-    "lighting": "露台风灯暖黄微光与夜空冷蓝对比",
-    "location": "观星塔私人露台藤椅",
+    "lighting": "暖黄桌面小提灯与幽蓝星空微光交织，在茶杯热气上折射温柔金边",
+    "location": "观星塔私人露台藤椅软垫旁",
     "mature": false,
-    "mood": "嘴硬心软",
+    "mood": "微暖静谧、浪漫悠远",
     "negativeTokens": [
       "noon"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "terrace_knit_shawl_dress",
-    "promptProse": "Tucked into a cushioned wicker chair on the observatory terrace, Iuno wraps herself in an ice-blue off-shoulder knit dress and fringed shawl, cradling a steaming mug of herbal tea.",
+    "promptProse": "She curls into plump cushions inside a woven rattan chair atop a private observatory balcony, cradling a warm porcelain cup of herbal tea while gazing off-camera toward the starry horizon. A dark wooden side table, a glowing brass lantern, and a carved stone balustrade anchor the foreground. Small details include pale petals steeping inside the cup, a half-unrolled star-chart scroll, and fine dew droplets gleaming along the railing. To the left stands a tall brass telescope aimed toward twilight, to the right rise arched observatory columns in night shadow, and behind her spreads a shimmering sea of stars and crescent moon glow. Warm golden lantern bounce contrasts cleanly with cool sapphire night air as delicate steam rises, framed from a candid low wide diagonal angle.",
     "promptTokens": [
-      "twin tails",
-      "long hair",
-      "crescent hair ornament",
-      "blue dress",
-      "off-shoulder sweater",
-      "knit dress",
-      "shawl",
-      "thighhighs",
-      "bare feet",
-      "sitting on cushioned chair",
-      "holding warm teacup",
-      "steam",
-      "slight blush",
-      "looking to the side",
-      "balcony",
-      "lantern light",
-      "starry night",
-      "medium shot"
+      "curling in rattan chair",
+      "cradling warm teacup",
+      "off-camera gaze",
+      "looking at starry sky",
+      "observatory balcony",
+      "private night terrace",
+      "carved stone balustrade",
+      "brass lantern",
+      "herbal porcelain teacup",
+      "rising tea steam",
+      "star-chart scroll",
+      "railing dew droplets",
+      "brass telescope",
+      "arched stone columns",
+      "crescent moon glow",
+      "starry night sky",
+      "golden lantern bounce",
+      "cool sapphire night",
+      "gentle night breeze",
+      "tranquil romance",
+      "cozy solitude",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "fantasy observatory",
+      "soft bokeh",
+      "atmospheric stillness"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -65,6 +75,41 @@
       "medium shot"
     ],
     "timeOfDay": "夜晚",
-    "title": "尤诺 · 夜风露台针织披肩捧热花茶"
+    "title": "尤诺 · 夜风观星露台的热花茶",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sleek brass telescope pointing at night sky",
+        "bbox": [
+          0.06,
+          0.03,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "glowing brass lantern on low wooden side table",
+        "bbox": [
+          0.58,
+          0.62,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "starry horizon and crescent moon glow",
+        "bbox": [
+          0.08,
+          0.42,
+          0.36,
+          0.88
+        ]
+      }
+    ]
   }
 }

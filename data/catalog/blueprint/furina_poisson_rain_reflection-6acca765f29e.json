@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "furina_poisson_rain_reflection",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 11,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "furina_poisson_rain_reflection",
     "title": "芙宁娜 · 雨幕中的落寞独白",
     "category": "剧情高潮",
     "characterId": "furina",
-    "description": "细雨落在枫丹廷露台的石雕栏杆上，远处街灯隔着雨幕泛出微弱暖光。芙宁娜身着蓝色礼服，轻靠栏杆，伸出的掌心里积着几滴雨水。她低头看着水面的小小涟漪，另一手扶住湿冷的石面，平日夸张的笑容暂时收起，只剩安静而疲惫的神情。",
-    "location": "枫丹廷雨中幽深露台",
-    "action": "倚靠枫丹廷露台栏杆，一手接雨滴，一手扶石面，低头凝视掌心。",
+    "description": "傍晚的枫丹廷幽深露台细雨绵绵，她倚靠在冰凉石雕栏杆上，一手轻承落雨一手扶石，垂眸凝视掌心泛开的微澜。",
+    "location": "傍晚细雨中的枫丹廷幽深石雕露台",
+    "action": "斜倚靠在枫丹廷雨中石雕露台栏杆旁，一手伸出微承落雨，另一手轻扶湿润石面，低头凝视掌心水光。",
     "timeOfDay": "evening",
-    "lighting": "cool diffuse rain light with distant warm street lamps",
-    "camera": "medium shot, eye level",
-    "mood": "凄美忧郁",
+    "lighting": "湿润栏杆反射着清冷蓝灰雨幕天光，与远处拱廊暖色街灯形成凄美冷暖对比",
+    "camera": "略低斜侧构图，借前景积水倒影与雨丝虚化烘托寂寥戏剧感",
+    "mood": "落寞孤寂、雨夜诗意、克制悲伤",
     "sceneTags": [
       "fontaine_terrace",
       "stone_balustrade",
@@ -30,26 +30,76 @@
       "distant_streetlights",
       "medium_shot"
     ],
-    "promptProse": "She studies the rain gathering in her upturned palm, her other hand on the wet balustrade. Cool diffuse rain light reaches her, with warm streetlights softened by the rain behind her.",
+    "promptProse": "She leans sideways against a wet carved stone balcony balustrade during a steady evening rainfall, steadying one palm against the damp marble rail while extending the other outward as her quiet downcast gaze watches raindrops collect in her hand. A ornate brass streetlamp flickers nearby beside a wet puddle mirroring lamplight and a stray fallen white camellia resting on the tiles. Fine rain streaks cut diagonally across misty air, droplets splash from carved stone acanthus scrolls, and water rivulets trace down the corner gutter. Ornate gothic stone archways and iron railings recede along the left terrace in indigo shadow, while the right background opens onto misty blue rooftops and shimmering canal reflections illuminated by distant glowing harbor lanterns. Cool silver rain light contrasts movingly against delicate amber lamp reflections as ripples pulse rapidly across puddles, framed from a candid low oblique angle.",
     "promptTokens": [
-      "leaning",
-      "open hand",
-      "railing",
-      "rain",
-      "terrace",
-      "tired",
-      "medium shot",
-      "hand on railing",
-      "looking down",
-      "streetlight",
-      "cool lighting"
+      "leaning on stone rail",
+      "off-camera gaze",
+      "looking at raindrops palm",
+      "catching falling rain",
+      "wet carved stone balustrade",
+      "ornate brass streetlamp",
+      "reflective rain puddle",
+      "fallen white camellia",
+      "diagonal rain streaks",
+      "splashing stone droplets",
+      "gothic stone archways",
+      "dark iron balcony rail",
+      "misty blue rooftops",
+      "shimmering canal reflections",
+      "distant harbor lanterns",
+      "cool silver rain light",
+      "amber lamp reflections",
+      "deep indigo shadows",
+      "rippling puddle surface",
+      "melancholic poetic mood",
+      "quiet solitary drama",
+      "low oblique angle",
+      "candid balcony framing",
+      "shallow depth of field",
+      "cinematic rainy evening",
+      "textured wet marble"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_archon",
     "coverageTags": [
       "story_climax"
     ],
-    "animaCaption": "Rain gathers in one upturned palm; her other hand rests on the wet balustrade."
+    "animaCaption": "She leans against a wet carved stone balustrade in steady rain, extending one hand quietly while gazing down at collecting raindrops. An ornate brass lamp glows faintly beside a reflective puddle and a fallen white camellia on damp stone tiles. Diagonal rain streaks pierce hazy dusk air, drops splash off carved stone, and thin rivulets slide down weathered gutters. Gothic stone arches shadow the left terrace while misty blue rooftops and glowing distant lanterns blur softly right. Cool silver rain tones contrast gently against amber lamp glare as puddles ripple, captured from a candid low angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate brass balcony streetlamp glowing softly through diagonal evening rain",
+        "bbox": [
+          0.06,
+          0.04,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "wet stone puddle reflecting amber lamplight beside a fallen white camellia",
+        "bbox": [
+          0.74,
+          0.56,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "misty distant blue rooftops shimmering above glowing harbor lanterns right",
+        "bbox": [
+          0.16,
+          0.68,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

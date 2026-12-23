@@ -1,47 +1,85 @@
 {
   "kind": "blueprint",
   "id": "ram_quiet_morning",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2057,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ram_quiet_morning",
     "title": "拉姆 · 未收起的薄毯",
     "category": "私密时光",
     "outfitId": "ivory_robe",
     "description": "天刚亮，拉姆穿着浴袍坐在床沿，薄毯仍搭在膝上。她伸手推开窗，让凉风进来。",
-    "location": "卧室窗边",
-    "action": "坐在床沿推窗",
+    "location": "洒满晨光的古典卧室窗边床沿",
+    "action": "坐在未整理完的床沿，一手轻推木格百叶窗，迎着清凉晨风微眯双眼望向窗外初醒庭院。",
     "timeOfDay": "清晨",
     "lighting": "微亮的窗光",
-    "camera": "from side, medium shot",
+    "camera": "airy horizontal framing from inside the quiet bedroom toward the sunlit open casement window",
     "mood": "慵懒",
-    "promptProse": "At first light in her quiet bedroom, Ram sits sideways on the edge of the mattress in her belted ivory bathrobe with a light folded blanket still draped lazily across her knees. Leaning forward slightly, she reaches out to push the wooden casement window ajar so the crisp dawn breeze lifts the sheer curtain inward. Pale early morning light spills across her hands, the bedding, and the open sill.",
+    "promptProse": "She sits quietly upon the edge of a freshly woken bed nestled beside a tall timber casement window in early morning. One hand pushes the wooden latch outward to swing the glass pane open, inviting a crisp breeze into the hushed room. Soft pale-pink hair lifts slightly against her cheek while her calm eyes gaze off-camera across dew-bright courtyard foliage outside. Rumpled cream linen blankets remain gathered loosely across the mattress beside a simple wooden nightstand holding a ceramic pitcher. Gentle pastel dawn sunlight pours obliquely across the floorboards, illuminating drifting dust motes and soft linen folds.",
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "blanket",
-      "reaching",
-      "window",
-      "open window",
-      "curtains",
-      "wind",
-      "bedroom",
-      "morning",
-      "window light",
-      "indoors",
-      "from side",
-      "medium shot"
+      "classic sunlit bedroom",
+      "early morning light",
+      "seated on bed edge",
+      "pushing open window",
+      "wooden casement latch",
+      "cool morning breeze",
+      "pale pink short hair",
+      "calm morning gaze",
+      "off-camera gaze",
+      "gazing at garden treetops",
+      "rumpled cream linen blanket",
+      "soft bed pillows",
+      "wooden nightstand",
+      "ceramic water pitcher",
+      "pastel dawn sunbeams",
+      "floating dust motes",
+      "weathered wood floorboards",
+      "soft curtain sway",
+      "quiet waking atmosphere",
+      "airy horizontal framing",
+      "shallow depth of field",
+      "tactile linen folds",
+      "fresh serene mood",
+      "gentle warm highlights",
+      "domestic morning stillness",
+      "clear daylight contrast"
     ],
-    "animaCaption": "Seated sideways on the bed edge in her ivory bathrobe with a thin blanket draped across her knees, Ram reaches out to push the casement window open. Pale morning light and a cool breeze billow the sheer curtain beside her.",
+    "animaCaption": "She perches gently on the side of an unmade wooden bed directly next to an open casement window at dawn. Extending one arm forward, she pushes the timber sash outward to welcome the cool fresh morning breeze. Her soft eyes gaze peacefully off-camera over misty garden treetops catching the very first sunlight. Gathered cream blankets and soft pillows lie loosely across the bed beside a small rustic nightstand. Golden early light spills softly across wooden planks and linen creases, wrapping the quiet room in calm awakening.",
     "characterId": "ram",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.17,
+      0.3,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open timber casement window",
+        "bbox": [
+          0.04,
+          0.6,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "rumpled linen bed edge",
+        "bbox": [
+          0.48,
+          0.05,
+          0.96,
+          0.7
+        ]
+      }
+    ]
   }
 }

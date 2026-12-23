@@ -1,41 +1,92 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_bonfire_festival_yukata",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1954,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_ichika_bonfire_festival_yukata",
     "title": "中野一花 · 夏夜祭典的烟火侧影",
     "outfitId": "yukata_summer_fireworks",
     "category": "节日祭典",
     "description": "神社石阶前夜空绽开璀璨的花火，一花手持折扇微微侧首。五彩光芒映照在她精致的面容上，眼神里满是浪漫与眷恋。",
-    "recommendedSize": "832x1216",
-    "location": "shrine festival terrace",
-    "action": "五彩光芒映照在她精致的面容上，眼神里满是浪漫与眷恋",
+    "recommendedSize": "1536x960",
+    "location": "神社高台祭典石阶与栏杆旁",
+    "action": "侧倚在古朴木栏边微微仰望绽放的五彩高空烟花，侧脸被流光映亮露出温柔眷恋的浅笑",
     "timeOfDay": "night",
     "lighting": "colorful fireworks bursts illuminating the night",
-    "camera": "cowboy_shot",
+    "camera": "sweeping low wide framing, luminous multicolor fireworks sky",
     "mood": "温存与幽微",
-    "promptProse": "Standing near a vibrant red shrine torii gate during a summer festival, Nakano Ichika watches brilliant fireworks illuminate the night sky. The colorful ambient bursts highlight her profile and her delicate, nostalgic expression.",
+    "promptProse": "Leaning comfortably sideways with one forearm along the weathered cedar railing of a quiet shrine terrace, she turns her gaze high upward toward the blooming night sky. Cascades of golden, rose, and emerald fireworks burst wide across the velvety darkness, showering soft flickering light across her serene smiling profile. The warm crackling glow of a distant festival bonfire glints softly along stone lanterns, hanging paper tassels, and cedar eaves beside her. Cool midnight shadows settle neatly across the stone courtyard steps behind the railing. The expansive framing lets radiant summer sky fireworks celebrate peaceful romantic nostalgia.",
     "promptTokens": [
-      "shrine",
-      "stone stairs",
-      "fireworks",
-      "holding fan",
-      "looking up",
-      "profile",
-      "romantic smile",
-      "lantern light",
-      "warm lighting",
-      "cowboy shot"
+      "photo background",
+      "shrine festival terrace",
+      "weathered cedar railing",
+      "leaning forearm",
+      "upward sideways gaze",
+      "wistful smile",
+      "blooming fireworks",
+      "golden rose sparks",
+      "emerald starburst",
+      "velvety night sky",
+      "stone lanterns",
+      "bonfire glow",
+      "paper tassels",
+      "dark wooded hills",
+      "festive nostalgia",
+      "vivid sky illumination",
+      "midnight shadows",
+      "summer celebration",
+      "low wide framing",
+      "celestial spectacle",
+      "soft bokeh",
+      "romantic warmth",
+      "cedar eaves",
+      "night breeze",
+      "dramatic highlights",
+      "tranquil emotion"
     ],
     "negativeTokens": [],
-    "animaCaption": "Holding a paper fan on the shrine steps, she looks up at the vibrant fireworks in warm lantern light.",
+    "animaCaption": "She leans gently against a cedar railing on an elevated shrine terrace overlooking a radiant fireworks display. Looking upward and sideways toward blooming golden and rose starbursts, she holds a soft, wistful smile lit vividly by flickering sky colors. Distant festival bonfire glow warms ancient stone lanterns and swaying paper decorations along the terrace edge. Dark wooded hillsides frame the glowing sparks rising into deep velvety indigo clouds. The wide low framing balances luminous celestial spectacle with intimate quiet emotion.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_ichika"
+    "characterId": "nakano_ichika",
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.9,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered cedar railing overlooking valley sky",
+        "bbox": [
+          0.5,
+          0,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "blooming golden and rose fireworks filling night sky",
+        "bbox": [
+          0.02,
+          0.34,
+          0.48,
+          0.98
+        ]
+      },
+      {
+        "caption": "carved stone lantern glowing softly beside railing",
+        "bbox": [
+          0.34,
+          0.04,
+          0.72,
+          0.22
+        ]
+      }
+    ]
   }
 }

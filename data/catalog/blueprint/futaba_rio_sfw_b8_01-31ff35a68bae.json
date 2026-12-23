@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_sfw_b8_01",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 58,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "futaba_rio_sfw_b8_01",
     "title": "双叶理央 · 实验室的烧杯咖啡",
     "category": "日常生活",
     "characterId": "futaba_rio",
     "outfitId": "sfw_school",
-    "description": "放学后的科学部休息桌，理央放下一只烧杯造型的干净咖啡杯，白大褂袖口挽好，长发扎起。实验用品与食物分区放置，她对着咖啡和合起的笔记短暂放松，夕阳照亮眼镜后的棕瞳。",
-    "location": "科学部休息桌",
-    "action": "放学后的科学部休息桌，理央放下一只烧杯造型的干净咖啡杯，白大褂袖口挽好，长发扎起",
+    "description": "放学后的科学部休息桌沐浴在落日余晖里，她安静地坐在木凳上，低头整理干净的烧杯咖啡杯与实验记录本。",
+    "location": "科学部休息桌与靠窗实验台",
+    "action": "坐在科学部休息桌旁的木凳上，单手轻扶一只烧杯造型的干净玻璃咖啡杯，目光落在笔记本与杯中升腾的热气上。",
     "timeOfDay": "日落时分",
-    "lighting": "sunset",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "斜射进百叶窗的琥珀色夕阳与桌角台灯暖光形成柔和冷暖对比。",
+    "camera": "微斜侧景构图，从桌角略高处自然捕捉人物与桌面器具的层次。",
+    "mood": "静谧、克制、带着放学后淡淡的咖啡香气。",
     "sceneTags": [
       "science_club",
       "break_table",
@@ -30,24 +30,41 @@
       "sunset",
       "medium_shot"
     ],
-    "promptProse": "She studies the coffee in the beaker-shaped mug beside her closed notes. Sunset reaches her rolled cuffs and eyes behind the glasses, with experimental equipment kept in the distant work area.",
+    "promptProse": "She sits on a worn wooden stool beside the science club break table, resting one forearm near the edge while gently steady-holding a clean beaker-shaped glass coffee mug and looking down toward its rising steam. Beside the mug sit a brass-rimmed pair of reading glasses, an open spiral notebook filled with handwritten equations, and a small coaster with two sugar packets. Everyday clutter fills the workspace, including clipped lab handouts, a stray mechanical pencil, a stack of dog-eared textbooks, and a dried coaster ring near the corner. Along the left edge tall glass shelves hold neatly lined flasks, on the right louvered blinds slice the sunset across a chalkboard, and in the background empty lab benches recede into shadow. Warm amber sunlight slices through the drifting dust motes against cool blue room shadows, captured from a candid angled three-quarter viewpoint.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "rolled sleeves",
-      "ponytail",
-      "coffee mug",
-      "notebook",
-      "break room",
+      "science club room",
       "sunset",
-      "medium shot",
-      "glasses",
+      "photo background",
+      "beaker coffee mug",
+      "wooden stool",
+      "seated pose",
+      "off-camera gaze",
       "looking down",
-      "experimental equipment",
-      "sunset light"
+      "leaning forearm",
+      "lab bench",
+      "louvered blinds",
+      "amber sunlight",
+      "cool blue shadows",
+      "dust motes",
+      "steam rising",
+      "open notebook",
+      "handwritten equations",
+      "reading glasses",
+      "cork coaster",
+      "textbooks",
+      "mechanical pencil",
+      "lab handouts",
+      "glass flasks",
+      "chalkboard",
+      "warm lighting",
+      "quiet atmosphere",
+      "candid angled framing",
+      "depth of field",
+      "after school",
+      "natural clutter"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +73,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "The closed notes sit beside the beaker-shaped mug she studies."
+    "animaCaption": "She sits on a wooden stool at the science club break table, steadying a clean beaker-shaped glass coffee mug while gazing down at the warm steam. Beside the mug lie reading glasses, an open spiral notebook with handwritten notes, and a small cork coaster. Scattered lab handouts, a mechanical pencil, and stacked textbooks add lived-in clutter across the wood. Glass shelves line the left wall, louvered blinds glow on the right, and empty lab benches fade into the background. Warm amber sunset light contrasts with cool blue shadows through drifting dust motes in a candid angled frame.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "clean beaker-shaped glass coffee mug with rising steam",
+        "bbox": [
+          0.6,
+          0.44,
+          0.77,
+          0.56
+        ]
+      },
+      {
+        "caption": "open spiral notebook and mechanical pencil on wooden table",
+        "bbox": [
+          0.64,
+          0.58,
+          0.85,
+          0.84
+        ]
+      },
+      {
+        "caption": "louvered window blinds casting warm sunset stripes",
+        "bbox": [
+          0.12,
+          0.72,
+          0.58,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "rias_beach_resort_sunshade_drink",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1279,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rias_beach_resort_sunshade_drink",
-    "title": "莉雅丝 · 碧海金沙的遮阳伞私语",
+    "title": "莉雅丝 · 碧海金沙的遮阳伞午后",
     "category": "海滨度假",
     "characterId": "rias_gremory",
     "description": "阳光灿烂的蔚蓝海岸线旁，白色遮阳伞下海风徐徐吹过。莉雅丝身着剪裁大胆的深红连体高开叉泳装斜倚在沙滩躺椅上，水珠顺着白皙胸口的沟壑与腹部线条缓缓滑落。她单手摘下大框太阳镜，另一手端着热带冷饮递向你，被海风吹拂的红发在蓝天下如烈焰绽放——「目光一直在往哪里看呢？我的身材，就这么让你移不开视线吗？」",
-    "location": "热带度假海滩遮阳伞下的白色躺椅",
-    "action": "优雅斜倚在沙滩躺椅上，单手微摘墨镜，侧头露出玩味而宠溺的浅笑",
+    "location": "正午艳阳高照、海风轻拂的热带度假海滩遮阳伞白色躺椅",
+    "action": "优雅斜倚在宽敞白色沙滩躺椅上，身旁摆放热带果饮，单手轻托腮边侧头露出玩味宠溺的浅笑望向碧海",
     "timeOfDay": "正午艳阳",
     "lighting": "热带烈日与遮阳伞下的柔和阴影交界",
-    "camera": "cowboy shot, three-quarter view",
+    "camera": "luxurious sunny wide resort angle showcasing the striped beach parasol, turquoise cove, and chilled tropical glass",
     "mood": "魅惑惬意",
     "sceneTags": [
       "beach",
@@ -29,22 +29,38 @@
       "hourglass_figure",
       "smirk"
     ],
-    "promptProse": "She lowers her sunglasses with one hand and extends the cold tropical drink toward the viewer with the other from beneath the parasol. The parasol's soft shade meets bright tropical sunlight at the chair edge.",
+    "promptProse": "She reclines gracefully across a cushioned white wooden lounger nestled safely beneath the dappled shade of a wide resort parasol on a bright tropical beach. Propping one cheek lightly against her relaxed palm with one arm resting comfortably across the armrest, she turns calmly off-camera toward sparkling turquoise ocean swells. Her alluring, affectionate smile catches soft bounced sandlight under the cool crisp shadow of the striped canopy overhead. A small round slatted side table holds a frosted crystal glass brimming with chilled amber fruit juice and a fresh pineapple slice. Distant whitewashed cliffs, swaying palm fronds, and brilliant sunlit surf radiate effortless summer luxury.",
     "promptTokens": [
-      "sunglasses",
-      "drink",
-      "offering",
-      "reclining",
-      "beach chair",
-      "parasol",
-      "coast",
-      "smirk",
-      "sunlight",
-      "shade",
-      "cowboy shot"
+      "photo background",
+      "tropical resort beach",
+      "white wooden lounger",
+      "reclining in shade",
+      "striped beach parasol",
+      "cheek propped on hand",
+      "affectionate playful smile",
+      "off-camera ocean gaze",
+      "chilled tropical juice",
+      "pineapple slice garnish",
+      "slatted wooden table",
+      "turquoise ocean swells",
+      "white sandy beach",
+      "swaying palm fronds",
+      "bright azure midday sky",
+      "wide sunny resort view",
+      "bounced golden sandlight",
+      "crisp canopy shadow",
+      "frothy white surf",
+      "effortless summer luxury",
+      "shallow depth of field",
+      "warm-cool seaside contrast",
+      "peaceful vacation mood",
+      "clear sunlit horizon",
+      "relaxed elegant posture",
+      "sparkling water gleam",
+      "vivid coastal colors"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sensual_swimsuit",
     "coverageTags": [
       "vacation",
@@ -53,6 +69,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand lowers her sunglasses while the other offers the drink from beneath the parasol."
+    "animaCaption": "Lounging relaxed on a plush white beach chair under a wide striped sun umbrella, she rests effortlessly beside calm sparkling tropical waters. One hand props softly near her temple while her opposite arm relaxes toward a tiny wooden side table holding a chilled citrus drink. Her confident, warmly amused smile gazes calmly off-frame across white sandy dunes and rolling turquoise waves. Crisp midday sunlight blazes across distant green palm trees, frothy ocean foam, and bright azure skies behind the shaded nook. Balanced sunlit highlights and cool breezy shadows deliver vivid effortless seaside leisure.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide striped resort beach parasol casting crisp cool shade",
+        "bbox": [
+          0.02,
+          0.08,
+          0.34,
+          0.88
+        ]
+      },
+      {
+        "caption": "chilled crystal glass of amber tropical juice on side table",
+        "bbox": [
+          0.56,
+          0.72,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "cushioned white wooden beach lounger resting on golden sand",
+        "bbox": [
+          0.5,
+          0.04,
+          0.98,
+          0.74
+        ]
+      }
+    ]
   }
 }

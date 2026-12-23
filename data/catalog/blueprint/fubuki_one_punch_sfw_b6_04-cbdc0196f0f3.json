@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_sfw_b6_04",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1592,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "fubuki_one_punch_sfw_b6_04",
-    "title": "吹雪 · 暴雪组的白色誓约",
+    "title": "吹雪 · 白玫瑰温室的黄昏誓约",
     "category": "圣洁花嫁",
     "characterId": "fubuki_one_punch",
     "outfitId": "sfw_bridal",
     "description": "吹雪穿着祖母绿与白色相间的礼服婚纱，站在盛放白玫瑰的温室中央；她一手整理珍珠项链，一手接过捧花，微笑从领导者的完美弧度变成只给镜头的轻微羞赧。",
-    "location": "Blizzard Group glass conservatory",
-    "action": "白玫瑰温室里接过捧花整理珍珠项链，领导者微笑变成轻微羞赧",
+    "location": "白玫瑰盛开的优雅玻璃温室回廊内",
+    "action": "端坐玻璃温室内的白色雕花铁艺长椅上，双手轻捧白玫瑰花束低垂眼帘，平日自信微笑化为柔和含蓄浅笑",
     "timeOfDay": "黄昏",
     "lighting": "green-gold evening light through the glass roof",
-    "camera": "medium full shot, vertical framing",
+    "camera": "elegant golden-hour glasshouse shot framed by climbing white roses and arched iron ribs",
     "mood": "体面铠甲下的私人誓约",
     "sceneTags": [
       "wedding_dress",
@@ -28,23 +28,38 @@
       "restrained_blush",
       "sunset"
     ],
-    "promptProse": "She adjusts her pearls with one hand and accepts the bouquet from the viewer with the other; green-gold light through the greenhouse roof softens her shy smile among the white roses.",
+    "promptProse": "She sits poised with quiet elegance on a scrolled white wrought-iron bench nestled deep inside an airy botanical glass conservatory overflowing with white roses at dusk. Both hands cradle a refined bouquet of ivory garden roses and silver eucalyptus sprigs against her lap, catching warm sunset light filtering through high arched glass panes. Lowering her gaze slightly toward delicate layered petals, her usual commanding poise softens unexpectedly into a serene, slightly shy tender smile. Climbing rose vines, damp terracotta pots, and glistening mist-touched floor tiles stretch quietly down the curving Victorian greenhouse aisle. Golden twilight beams and cool botanical shadows frame an unforgettable moment of quiet vulnerability and stately floral beauty.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bouquet",
-      "white roses",
-      "greenhouse",
-      "dusk",
-      "cowboy shot",
-      "adjusting necklace",
-      "accepting bouquet",
-      "shy smile",
-      "blush",
-      "sunset light"
+      "botanical glass conservatory",
+      "white rose bouquet",
+      "wrought-iron bench",
+      "seated gracefully",
+      "dusk golden light",
+      "arched iron glazing",
+      "ivory garden roses",
+      "eucalyptus sprigs",
+      "climbing rose vines",
+      "tender shy smile",
+      "downward gaze",
+      "terracotta planters",
+      "misted floor tiles",
+      "victorian greenhouse",
+      "potted green ferns",
+      "warm amber rays",
+      "cool evening shadow",
+      "stately poise",
+      "soft backlight",
+      "brick conservatory aisle",
+      "delicate petals",
+      "refined atmosphere",
+      "quiet vulnerability",
+      "gentle depth blur",
+      "airy floral framing",
+      "subtle rim light",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +69,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "One hand adjusts her pearls while the other accepts the bouquet from the viewer."
+    "animaCaption": "Inside a sunlit Victorian glasshouse brimming with blooming white roses at dusk, she rests gracefully seated on a white scrolled iron bench. Cradling a lush ivory rose bouquet gently across her lap, she lowers her gaze slightly with a soft, unguarded warm smile replacing cool pride. Warm amber sunset rays pass smoothly through slender arched iron glazing, lighting misted botanical foliage and glossy leaf edges. Curving brick walkways lined with potted ferns and ceramic planters retreat calmly into cool evening greenhouse shadow. Graceful horizontal framing unites stately poise with tender twilight romance.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "refined bouquet of ivory garden roses and eucalyptus",
+        "bbox": [
+          0.51,
+          0.39,
+          0.69,
+          0.6
+        ]
+      },
+      {
+        "caption": "scrolled white wrought-iron botanical bench",
+        "bbox": [
+          0.64,
+          0.14,
+          0.95,
+          0.84
+        ]
+      },
+      {
+        "caption": "arched iron glasshouse ceiling overgrown with white roses",
+        "bbox": [
+          0.03,
+          0.04,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

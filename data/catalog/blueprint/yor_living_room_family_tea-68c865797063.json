@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yor_living_room_family_tea",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 805,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yor_living_room_family_tea",
     "characterId": "yor_forger",
     "title": "约尔·福杰 · 厨房茶桌上的第一杯红茶",
-    "description": "约尔穿常服连衣裙、系好居家围裙，坐在厨房的小茶桌旁。一手握住茶壶把手，另一手轻扶壶盖，把红茶缓缓倒入桌上的一只白瓷杯。她低头看着茶水没有溅出，红眸里露出松了口气的笑意。身旁碟子里放着饼干，窗边柔光照亮黑发与金色耳饰。",
+    "description": "午后阳光和煦的居家厨房小茶桌旁，她坐得笔直而温柔，双手小心翼翼地将琥珀色红茶倒入白瓷杯，桌边摆着柠檬片与小碟点心。",
     "outfitId": "casual_home_apron",
     "sceneTags": [
       "kitchen",
@@ -25,34 +25,88 @@
       "relieved",
       "window_light"
     ],
-    "promptProse": "Seated at the small kitchen table, Yor holds the teapot handle with one hand and steadies its lid with the other while pouring, smiling with relief as the tea reaches the cup without spilling.",
+    "promptProse": "Sitting upright on a cushioned dining chair at the small kitchen table, she steadies a white porcelain teapot with both hands and watches a glistening amber arc of tea fill a waiting cup. On the sunny wooden surface rest a matching saucer, a small glass sugar bowl with a tiny silver spoon, and a plate of sliced lemon. Nearby everyday clutter includes a folded checkered dish mat, a small jar of blossom honey, and a handwritten shopping list tucked beneath a coaster. To the left, bright afternoon sun filters through tilted window blinds over potted kitchen herbs, while pale cabinetry and a stainless kettle anchor the right background. Warm sunlit porcelain contrasts with soft indoor shade as delicate tea steam curls upward in a candid angled shot.",
     "promptTokens": [
-      "Yor",
-      "teapot",
-      "cup",
-      "cookies",
-      "kitchen",
-      "medium shot",
-      "sitting",
-      "pouring tea",
-      "hand on lid",
-      "relieved smile",
-      "window light"
+      "cozy home kitchen",
+      "photo background",
+      "sitting at tea table",
+      "off-camera gaze",
+      "watching tea pour",
+      "white porcelain teapot",
+      "amber black tea",
+      "ceramic teacup and saucer",
+      "glass sugar bowl",
+      "tiny silver spoon",
+      "sliced lemon plate",
+      "blossom honey jar",
+      "checkered table mat",
+      "handwritten note",
+      "window blinds",
+      "potted kitchen herbs",
+      "pale kitchen cabinets",
+      "stainless kettle",
+      "rising tea steam",
+      "warm afternoon sunlight",
+      "soft indoor shadows",
+      "porcelain reflections",
+      "candid angled framing",
+      "shallow depth of field",
+      "warm domestic mood",
+      "careful gentle focus",
+      "clean wooden texture",
+      "cozy daily life",
+      "bright natural light",
+      "afternoon"
     ],
     "negativeTokens": [],
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "福杰家厨房小茶桌",
-    "action": "坐在厨房小桌旁，一手握壶柄另一手扶壶盖，将红茶倒入桌上白瓷杯。",
+    "location": "窗明几净、带有木质茶桌的现代居家厨房",
+    "action": "端坐于厨房木质小茶桌旁，一手握壶柄一手轻扶壶盖，将冒着热气的红茶稳稳倒入白瓷杯",
     "timeOfDay": "afternoon",
-    "lighting": "soft kitchen window light",
-    "camera": "medium shot, three-quarter view, seated environmental portrait",
-    "mood": "温馨惬意",
-    "recommendedSize": "1152x1536",
+    "lighting": "午后温暖自然阳光从百叶窗斜洒在桌面与茶壶瓷面上",
+    "camera": "斜侧角平视抓拍，前景点心小碟与茶杯蒸汽自然虚化",
+    "mood": "温馨居家、细致认真",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand holds the pot handle while the other steadies its lid as she pours without spilling."
+    "animaCaption": "She sits upright on a dining chair beside the small kitchen table, gripping the porcelain teapot carefully while watching amber tea pour into a white cup. A matching saucer, glass sugar bowl with silver spoon, and small plate of lemon slices rest on the tabletop. A checkered mat, honey jar, and short paper list add authentic daily clutter nearby. Sunny window blinds illuminate potted herbs on the left while clean kitchen cabinets and a kettle fill the right background. Warm golden daylight balances cool kitchen shadows as fine steam rises from the cup in a candid angled frame.",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "white porcelain teapot pouring amber tea into a matching teacup and saucer",
+        "bbox": [
+          0.46,
+          0.5,
+          0.72,
+          0.76
+        ]
+      },
+      {
+        "caption": "glass sugar bowl, sliced lemon plate, and jar of honey on wooden table",
+        "bbox": [
+          0.58,
+          0.74,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "potted kitchen herbs lined along the sunlit windowsill with tilted blinds",
+        "bbox": [
+          0.1,
+          0.04,
+          0.54,
+          0.24
+        ]
+      }
+    ]
   }
 }

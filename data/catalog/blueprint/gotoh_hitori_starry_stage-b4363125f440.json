@@ -1,40 +1,56 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_starry_stage",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 998,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "低头全神贯注弹奏电吉他，发丝随激烈演奏飘扬",
-    "camera": "medium shot, dynamic low angle",
+    "action": "微弓脊背坐在舞台乐手矮凳上低头专注弹奏电吉他，指尖紧扣品丝与琴弦。",
+    "camera": "低角度大仰角斜侧抓拍，借音箱与麦克风支架构成强烈动势",
     "category": "舞台演出",
     "characterId": "gotoh_hitori",
     "coverageTags": [
       "iconic"
     ],
-    "description": "下北泽 STARRY 的地下舞台上，眩目的聚光灯如潮水般打在身上。后藤一里深吸一口气，抱紧怀中的黑金电吉他，手指在指板上如幻影般飞舞，奏出撕裂全场的失真SOLO——「虽然我还是那么害怕社交……但这一刻在舞台上，我想要把心中的全部声音，传达给每一个人！」",
+    "description": "夜晚的地下 Livehouse 舞台光线炽烈，她坐在高脚乐手凳上低头专注拨动电吉他，音箱与冷蓝追光在烟雾里交错。",
     "id": "gotoh_hitori_starry_stage",
-    "lighting": "炫目舞台顶光与侧面冷蓝射灯",
-    "location": "STARRY Livehouse 地下舞台",
-    "mood": "激情热烈",
+    "lighting": "头顶炽白与青蓝舞台追光穿透薄烟，在琴身漆面与地板线缆上溅开锐利高光",
+    "location": "STARRY Livehouse 地下舞台夜晚",
+    "mood": "炽热专注、破茧觉醒、震撼临场",
     "negativeTokens": [],
     "outfitId": "kessoku_band_live_tshirt",
-    "promptProse": "She bends over the black-and-gold electric guitar, fretting with one hand and picking with the other beneath the bright overhead stage spotlight; cold blue side light catches her swinging hair.",
+    "promptProse": "She hunches focused atop a low black musician stool near center stage, pressing her cheek downward in total concentration as her eyes stay locked onto her fingertips sliding quickly across electric guitar strings. A scuffed guitar amplifier stack hums loudly behind her beside a coiled audio cable and a battered metal floor monitor angled toward the boards. Colored stage tape marks the wooden planks, spare guitar picks rest on the amp handle, and faint scuff streaks trace past a glowing red effects pedal. Heavy velvet side curtains and coiled mic cables anchor the left wing, while the right background dissolves into blinding blue stage haze and faint silhouettes of an attentive underground crowd. Sharp cyan spotlights slice through drifting concert fog against deep crimson shadows as strumming fingers blur with motion, shot from a candid low angled perspective.",
     "promptTokens": [
-      "electric guitar",
-      "playing instrument",
-      "stage",
-      "spotlight",
-      "night",
-      "from below",
-      "medium shot",
-      "leaning forward",
-      "sweat",
-      "blue lighting",
-      "side lighting"
+      "sitting on musician stool",
+      "off-camera gaze",
+      "looking at guitar fretboard",
+      "playing electric guitar",
+      "underground livehouse stage",
+      "scuffed amplifier stack",
+      "metal floor monitor",
+      "coiled audio cables",
+      "glowing effects pedal",
+      "neon stage tape",
+      "spare guitar picks",
+      "heavy velvet curtains",
+      "dim crowd silhouettes",
+      "cyan overhead spotlight",
+      "warm crimson rimlight",
+      "drifting concert haze",
+      "sharp glossy reflections",
+      "motion blur strumming",
+      "intense focused mood",
+      "live music energy",
+      "low angled perspective",
+      "candid diagonal framing",
+      "shallow depth of field",
+      "photo background",
+      "cinematic stage lighting",
+      "raw gritty atmosphere",
+      "dramatic high contrast"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "live_house",
       "stage",
@@ -51,6 +67,41 @@
     "title": "后藤一里 · STARRY 舞台觉醒",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand frets the guitar while the other picks beneath the overhead spotlight."
+    "animaCaption": "She sits hunched on a low black musician stool, locking her gaze fiercely onto her fingers playing an electric guitar. A scuffed guitar amplifier stack, coiled cables, and an angled metal floor monitor frame the worn wooden stage. Neon marking tape lines the boards, spare picks rest atop the amp, and a red effects pedal glows brightly. Dark side curtains anchor the left wing while hazy cyan spotlights illuminate a dim crowd silhouette on the right. Intense stage beams pierce drifting fog against deep shadows as her hand blurs in motion, captured from a candid low angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "scuffed guitar amplifier stack with spare picks on the handle",
+        "bbox": [
+          0.22,
+          0.04,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "angled metal floor monitor with glowing red effects pedal nearby",
+        "bbox": [
+          0.68,
+          0.56,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "bright cyan spotlight cutting through smoky concert haze on the right",
+        "bbox": [
+          0.04,
+          0.62,
+          0.36,
+          0.96
+        ]
+      }
+    ]
   }
 }

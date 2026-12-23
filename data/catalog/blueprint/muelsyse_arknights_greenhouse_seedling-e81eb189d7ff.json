@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_greenhouse_seedling",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2876,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "muelsyse_arknights_greenhouse_seedling",
     "characterId": "muelsyse_arknights",
@@ -12,11 +12,11 @@
     "title": "缪尔赛思 · 温室的新芽",
     "category": "泰拉日常",
     "description": "玻璃罩下冒出一点新绿。缪尔赛思蹲在花盆旁，拿铅笔在标签上记下日期，又招呼你过来看。",
-    "location": "玻璃温室",
-    "action": "蹲下观察刚发芽的植物",
+    "location": "清晨微露闪烁的玻璃温室苗床旁",
+    "action": "在苗床旁石砖上轻蹲下身，掌心护在柔嫩新芽侧面，满眼欣喜低首凝望初生绿叶",
     "timeOfDay": "清晨",
     "lighting": "玻璃顶透入的晨光",
-    "camera": "中景，新芽位于前景",
+    "camera": "wide crisp morning conservatory shot low along the terracotta seedling pots and misty glasshouse arches",
     "mood": "欣喜",
     "sceneTags": [
       "crouching",
@@ -26,27 +26,80 @@
       "morning light",
       "medium shot"
     ],
-    "promptProse": "Crouching beside a wooden nursery bench inside an airy glass greenhouse, Muelsyse smiles warmly as she watches a tiny emerald sprout unfurl under her moist fingertips. Shimmering condensed moisture clings to the glass dome, through which bright morning sunlight streams, illuminating rows of terracotta seedling pots, watering cans, and lush hydroponic vines.",
-    "animaCaption": "Crouching beside the wooden nursery bench, she hovers her moist fingertips gently over a tiny emerald sprout with a warm, tender smile. Morning sunlight filters through condensation-beaded glass onto terracotta pots and vines.",
+    "promptProse": "She crouches gently on damp red brick tiles beside a raised timber seedling bed inside a serene glass conservatory shortly after dawn. Cupping one open palm gently near a tiny terracotta pot, she watches a delicate pale-green sprout unfurling its first dewdropped leaves. Crisp cool morning beams slice brightly through misty arched window panes overhead, sparkling across hanging vines, misting bottles, and dark damp potting soil. Long rows of lush botanical tables fade softly into pale sunlit greenery across the calm humid chamber. With chin angled softly downward and a radiant gentle smile, she greets the quiet start of new life.",
+    "animaCaption": "Crouching softly beside a long raised planter bed inside a dewy glass greenhouse at dawn, she leans close to a row of small terracotta pots. Her hand hovers tenderly beside a fresh tiny green seedling catching crystal morning sunbeams. Misty glass arches overhead scatter cool bright daylight across watering cans, damp soil, and climbing greenery. Smiling softly with delighted eyes focused downward on the fragile sprout, she lingers in quiet hope. The wide low-angle conservatory shot blends fresh morning greens, dewy sparkles, and airy botanical serenity.",
     "promptTokens": [
-      "glass greenhouse nursery",
-      "crouching beside seedling",
-      "tiny emerald sprout",
-      "moist fingertips",
-      "condensed moisture on glass",
-      "morning sunbeams",
+      "glass greenhouse",
+      "early morning dawn",
+      "crouching pose",
+      "damp brick tiles",
+      "raised seedling bed",
       "terracotta pots",
-      "hydroponic greenery",
-      "caring elf expression",
-      "medium shot"
+      "tiny green sprout",
+      "morning dew droplets",
+      "hovering gentle hand",
+      "misty glass arches",
+      "watering can",
+      "damp potting soil",
+      "climbing vines",
+      "cool morning sunbeams",
+      "downward radiant smile",
+      "quiet hope",
+      "fresh botanical green",
+      "wide low-angle shot",
+      "shallow depth of field",
+      "humid airy light",
+      "crisp sparkling highlights",
+      "peaceful growth",
+      "lush background rows",
+      "soft morning mist",
+      "natural backlight",
+      "delicate sprout detail",
+      "serene dawn",
+      "botanical depth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "terracotta seedling pot",
+        "bbox": [
+          0.6,
+          0.56,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "watering can",
+        "bbox": [
+          0.34,
+          0.72,
+          0.62,
+          0.94
+        ]
+      },
+      {
+        "caption": "misty glass arches",
+        "bbox": [
+          0.06,
+          0.04,
+          0.36,
+          0.96
+        ]
+      }
+    ]
   }
 }

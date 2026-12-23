@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_r18_b8_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1688,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "tachibana_mikari_r18_b8_04",
-    "title": "橘美花莉 · 自家卧房的青梅竹马自持",
+    "title": "橘美花莉 · 深夜卧房的床头凝思",
     "category": "私密自持",
     "characterId": "tachibana_mikari",
-    "description": "成年橘美花莉盖着棉质被单在自家床上休息，栗棕长发散在枕边。她望向床头柜上的童年合照，暖色夜灯照亮相框与被单。",
-    "location": "橘家卧房·深夜",
-    "action": "盖着棉质被单躺在床上，侧头望向床头合照，栗棕长发散在枕边",
+    "description": "深夜幽静的卧室里灯光柔和，她侧身倚卧在柔软棉被中，长发散落在蓬松枕边，目光安静温柔地停留在床头柜的合照相框上。",
+    "location": "深夜微光流淌的温馨居家卧室",
+    "action": "安静侧卧在柔软的棉质被褥间，单手轻轻抵着脸颊下的枕角，微抬视线静静注视床头柜暖黄灯光照亮的木框合照。",
     "timeOfDay": "night",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "medium shot, eye level",
-    "mood": "安静回忆与休息",
+    "lighting": "床头暖橘小夜灯柔和勾勒出相框与枕边轮廓，窗外深邃夜空带来静谧冷调反差",
+    "camera": "沿床沿斜切的微俯近景抓拍，以相框与夜灯作柔和前景引导",
+    "mood": "柔和静谧、深夜独处时的细微思念",
     "sceneTags": [
       "adult",
       "solo",
@@ -29,24 +29,39 @@
       "brown hair",
       "lamplight"
     ],
-    "promptProse": "In her quiet bedroom at night bathed in soft amber light from a bedside lamp, Mikari rests under crisp cotton sheets with her hair spread across the pillow, looking gently over at a framed childhood photo on the nightstand.",
+    "promptProse": "She reclines gently on her side beneath a soft cotton duvet, chestnut hair fanned across a plump pillow as her quiet gaze lingers on a small framed photograph resting on the bedside table. Nearby rest a warm glowing ceramic nightlight, the slender wooden photo frame tilted slightly toward the bed, and a delicate porcelain teacup left half-finished on a cork coaster. Small details include a closed paperback romance resting beside the lamp, a small silver wristwatch curled neatly on a dish, and a folded tissue tucked under the alarm clock edge. To the left, dark windowpanes framed by soft drapes mirror distant streetlamp bokeh; to the right, plush cushions lean against a smooth white wall fading softly into shadowed stillness. Warm amber bedside light softens indigo twilight spilling through the glass as dust drifts peacefully, in a candid angled low-side view.",
     "promptTokens": [
-      "lying",
-      "on bed",
-      "under covers",
-      "looking aside",
-      "gentle smile",
-      "blush",
-      "photo frame",
-      "nightstand",
-      "bedroom",
-      "bedside lamp",
-      "warm lighting",
-      "night",
-      "medium shot"
+      "reclining on bed",
+      "head resting on pillow",
+      "looking at photo frame",
+      "off-camera gaze",
+      "soft cotton duvet",
+      "warm bedroom night",
+      "ceramic nightlight",
+      "wooden photo frame",
+      "porcelain teacup",
+      "cork coaster",
+      "paperback book",
+      "silver wristwatch",
+      "small ceramic dish",
+      "alarm clock",
+      "dark night window",
+      "soft window drapes",
+      "streetlamp bokeh",
+      "plush bed cushions",
+      "amber bedside glow",
+      "cool indigo shadows",
+      "warm cool contrast",
+      "floating dust motes",
+      "candid angled shot",
+      "low side perspective",
+      "shallow depth of field",
+      "gentle nostalgic mood",
+      "quiet late night",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "",
@@ -66,7 +81,42 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying nude beneath a soft cotton sheet pulled neatly up over her chest with her hair fanned across the pillow, she gazes fondly toward the framed childhood photo on her nightstand in the warm amber glow of the bedside lamp.",
-    "compositionIntent": "single"
+    "animaCaption": "She reclines on her side under a soft cotton duvet, hair spread over a plump pillow while gazing quietly at a small framed photograph on the nightstand. A warm ceramic nightlight, the wooden photo frame, and a half-finished teacup on a coaster anchor the foreground. A paperback book, a wristwatch in a small dish, and a folded tissue rest nearby. Dark windowpanes hold faint streetlamp bokeh on the left, while cushions against a plain wall fade rightward. Warm amber light contrasts cool indigo night shadows in a candid angled frame.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden framed photograph and glowing ceramic nightlight on nightstand",
+        "bbox": [
+          0.28,
+          0.04,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "porcelain teacup and closed paperback book near the bed edge",
+        "bbox": [
+          0.62,
+          0.06,
+          0.86,
+          0.24
+        ]
+      },
+      {
+        "caption": "dark bedroom window with soft drapes showing night bokeh",
+        "bbox": [
+          0.08,
+          0.72,
+          0.6,
+          0.96
+        ]
+      }
+    ]
   }
 }

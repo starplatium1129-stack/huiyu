@@ -1,41 +1,59 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_07",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1468,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "抱粉色灯笼写下分享美食的愿望，将绘马举向镜头",
+    "action": "坐在神社庭院木架旁的石阶上，一手轻提粉色小灯笼，低头温柔看着手中写好的木质绘马。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, horizontal framing",
+    "camera": "微低斜侧构图，借悬垂绘马木牌与红白绳结形成自然前景",
     "category": "节日约会",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
       "daily"
     ],
-    "description": "蜜璃穿着浅绿浴衣抱着粉色灯笼，在绘马架前认真写下“大家一起吃很多好吃的”；她把绘马举向镜头，绿瞳里的愿望比灯火更亮。",
+    "description": "黄昏的神社庭院灯笼渐亮，她坐在绘马木架旁的石阶上双手捧着木牌与粉色小灯笼，垂眸温柔凝视刚写下的心愿。",
     "id": "kanroji_mitsuri_sfw_b6_07",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "pink lantern light beneath the evening sky",
-    "location": "summer festival shrine courtyard",
-    "mood": "恋柱把幸福愿望写给所有人",
+    "lighting": "暖粉色纸灯笼微光与神社木梁橘色夕辉交织，映出柔和甜美氛围",
+    "location": "黄昏夏日祭神社庭院绘马架旁",
+    "mood": "纯粹温暖、欢欣期盼、柔美节日",
     "negativeTokens": [],
     "outfitId": "sfw_festival",
-    "promptProse": "Mitsuri holds the pink lantern in one hand and raises the finished ema toward the viewer with the other. Its warm light reaches the wooden plaque beneath the evening sky.",
+    "promptProse": "She sits comfortably along a weathered stone step beside a crowded wooden wish-plaque rack, holding a delicate pale-pink paper lantern near her chest while her joyful downcast eyes read a freshly inked wooden ema plaque resting across her palms. A bamboo calligraphy brush holder rests beside a small black inkstone and a resting lacquer tray perched cleanly on the corner stone. Tiny pink confetti petals cling to the damp moss seam, curled twine knots hang thickly from adjacent plaques, and stray ink smudges dry gently near the brush tip. A tall vermilion shrine gate and dark cedar trunks anchor the left background, while warm glowing festival lanterns stretch along the right pathway fading softly into twilight hills. Tender rose-gold lantern light balances deep indigo dusk shadows as tassels sway in mild evening wind, captured from a candid low side angle.",
     "promptTokens": [
-      "lantern",
-      "ema",
-      "shrine",
-      "festival",
-      "medium shot",
-      "holding lantern",
-      "holding ema",
-      "evening",
-      "warm lighting"
+      "sitting on stone step",
+      "off-camera gaze",
+      "looking at ema plaque",
+      "pale-pink paper lantern",
+      "freshly inked ema",
+      "wooden wish-plaque rack",
+      "bamboo brush holder",
+      "black calligraphy inkstone",
+      "small lacquer tray",
+      "knotted twine cords",
+      "damp mossy stone",
+      "scattered pink petals",
+      "vermilion shrine gate",
+      "tall cedar trunks",
+      "warm glowing pathways",
+      "twilight distant hills",
+      "rose-gold lantern light",
+      "indigo dusk shadows",
+      "swaying lantern tassels",
+      "gentle evening breeze",
+      "joyful festive mood",
+      "pure serene warmth",
+      "low oblique angle",
+      "candid shrine framing",
+      "shallow depth of field",
+      "cinematic dusk glow",
+      "textured aged timber"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "festival",
@@ -50,6 +68,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "甘露寺蜜璃 · 祭典灯笼的愿望",
-    "animaCaption": "One hand holds the lantern; the other raises the finished ema toward the viewer."
+    "animaCaption": "She sits happily on a stone step beside a wooden wish rack, gazing gently at a freshly written ema plaque in her hands. A pale-pink paper lantern glows beside her near a bamboo brush holder, black inkstone, and small lacquer tray. Damp moss holds stray petals, knotted twine clusters around stacked plaques, and fresh ink dries softly on wood. A vermilion shrine gate and cedars rise on the left while warm lanterns fade along twilight hills on the right. Rosy lantern radiance contrasts softly with indigo dusk shade as tassels sway, framed from a candid low oblique angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden shrine rack densely hung with tied ema wish plaques",
+        "bbox": [
+          0.16,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "glowing pale-pink paper lantern illuminating nearby calligraphy inkstone",
+        "bbox": [
+          0.46,
+          0.6,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "distant vermilion shrine pathway glowing with warm evening lanterns",
+        "bbox": [
+          0.18,
+          0.7,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

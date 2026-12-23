@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_hospital_bed_window_reading",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1165,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kazuki_hospital_bed_window_reading",
     "title": "风见一姬 · 白昼病房的书卷沉思",
@@ -14,13 +14,13 @@
     "coverageTags": [
       "daily"
     ],
-    "description": "洒满纯白阳光的安宁单人疗养病房内，微风吹拂着薄纱窗帘。一姬身穿宽松单薄的白色长衬衫，双腿自然曲起坐在洁白的病床被褥上。她单手托腮靠在曲起的膝盖上，另一只手翻阅着厚重的哲学典籍，散落的白发如丝缎般铺满床单，红瞳在文字间流转，展现出褪去风霜后令人心安的柔和文静。",
-    "location": "白色简约单人疗养病房靠窗病床",
-    "action": "曲膝坐在病床上单手托腮看书，宽松白衬衫领口微敞露出锁骨，神情专注沉静",
+    "description": "安静通透的白色单人疗养病房里，她曲膝坐在靠窗病床上单手托腮，低头沉浸在翻开的厚重书页间，窗外树影轻轻摇曳。",
+    "location": "窗外绿意透亮的白色简约单人疗养病房",
+    "action": "曲膝安坐于靠窗病床白被间，一手托腮一手轻抚打开的精装书页，目光沉静投入字里行间",
     "timeOfDay": "上午",
-    "lighting": "宽幅玻璃窗透射进来的明净晨曦与白被褥的柔和漫反射",
-    "camera": "medium shot, seated eye-level, intimate serene framing",
-    "mood": "恬静知性",
+    "lighting": "清爽上午自然阳光穿过百叶窗，在雪白床单与书页上洒下明净光斑",
+    "camera": "斜侧角平视抓拍，前景窗台玻璃花瓶形成轻盈虚化",
+    "mood": "冷静渊博、安宁澄澈",
     "sceneTags": [
       "hospital_room",
       "bed",
@@ -31,22 +31,76 @@
       "white_hair",
       "red_eyes"
     ],
-    "promptProse": "The open book rests against her raised knee as Kazuki props her cheek in one hand and turns a page with the other. Morning light through the moving curtain reflects softly from the white bedding.",
+    "promptProse": "Sitting comfortably with her knees drawn lightly atop the crisp white bedsheets, she rests her chin thoughtfully against one palm while gazing down into the open pages of a thick hardcover book. A small rolling tray table spans beside the mattress holding a porcelain mug of hot tea, a wooden bookmark ruler, and a pair of small reading notebooks. Everyday details include a plain glass vase carrying two white daisies, a bedside tissue box, and a folded paper schedule tucked near the rail. To the left, bright morning sunlight streams cleanly through open window panes framed by lush green tree leaves, while clean white cabinetry and a quiet clock wall fill the right background. Crisp silver daylight contrasts with pale blue sheet shadows as sheer curtains drift lightly in a candid angled shot.",
     "promptTokens": [
-      "sitting",
-      "bent knee",
-      "hand on own cheek",
-      "reading",
-      "hospital bed",
-      "morning",
-      "medium shot",
-      "turning page",
-      "window light",
-      "curtains",
-      "reflected light"
+      "minimalist sunlit hospital room",
+      "photo background",
+      "sitting knees drawn up",
+      "off-camera gaze",
+      "reading hardcover book",
+      "chin resting on palm",
+      "crisp white bedsheets",
+      "rolling tray table",
+      "porcelain tea mug",
+      "wooden bookmark",
+      "reading notebooks",
+      "glass vase white daisies",
+      "tissue box",
+      "folded paper schedule",
+      "wide sunlit window",
+      "green outdoor foliage",
+      "white cabinetry",
+      "wall clock",
+      "sheer white curtains",
+      "bright morning sunlight",
+      "pale blue sheet shadows",
+      "gentle breeze",
+      "candid angled framing",
+      "shallow depth of field",
+      "calm scholarly mood",
+      "serene recovery atmosphere",
+      "clean airy palette",
+      "naturalistic detail",
+      "quiet indoors",
+      "morning"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "The book rests against her raised knee as one hand supports her cheek and the other turns a page."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She sits quietly with knees drawn up on the white hospital bed, resting her chin in one hand while reading intently from a thick hardcover book. A rolling bedside tray holds a porcelain tea mug, wooden bookmark, and two small notebooks. A clear vase with white daisies, tissue box, and folded paper schedule clutter the calm windowsill edge. Bright morning sun pours past green outdoor leaves on the left while clean white cabinets line the right background. Crisp natural daylight balances cool pale shadows as sheer curtain folds stir softly in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open thick hardcover book resting gently on her drawn-up knees",
+        "bbox": [
+          0.48,
+          0.4,
+          0.72,
+          0.64
+        ]
+      },
+      {
+        "caption": "rolling tray table holding porcelain tea mug, notebooks, and wooden bookmark",
+        "bbox": [
+          0.56,
+          0.66,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "sunlit window with green tree leaves and clear vase of white daisies",
+        "bbox": [
+          0.06,
+          0.03,
+          0.64,
+          0.26
+        ]
+      }
+    ]
   }
 }

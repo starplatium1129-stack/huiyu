@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "makise_kurisu_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3479,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "makise_kurisu_lingerie_whisper",
     "characterId": "makise_kurisu",
     "title": "牧濑红莉栖 · 观测台侧的绯红羞恼",
     "category": "私密内衣",
-    "action": "蜷坐在实验室旧沙发里，双手紧拉着薄毯遮到胸口，栗色长发散乱在肩头，耳尖通红地别过脸紧抿着嘴唇，紫色眼眸里尽是藏不住的慌乱。",
-    "location": "秋叶原未来道具研究所里间，古旧显像管显示器泛着温暖琥珀色幽光",
+    "action": "蜷坐在研究所旧沙发里，双手轻轻抓着柔软毛毯拉至下巴旁，栗色长发散乱在肩头，耳尖微红地别过脸望向显示器微光。",
+    "location": "未来道具研究所里间，古旧显像管显示器泛着琥珀色幽光",
     "timeOfDay": "深夜实验告一段落时",
     "lighting": "显像管显示器的绿色文字与单侧工作台灯在昏暗房间里勾勒出暖黄与微绿光影",
-    "camera": "eye level, medium shot",
+    "camera": "warm horizontal framing across the cluttered cramped sofa nook toward glowing vintage CRT monitors",
     "mood": "经典傲娇天才少女的防线崩溃，极度羞涩可爱",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "秋叶原未来道具研究所里间，古旧显像管显示器泛着温暖琥珀色幽光。蜷坐在实验室旧沙发里，双手紧拉着薄毯遮到胸口，栗色长发散乱在肩头，耳尖通红地别过脸紧抿着嘴唇，紫色眼眸里尽是藏不住的慌乱。 她微微抬眸轻语——“才、才不是特意穿给你看的！只是实验做太晚换了套舒服的便服而已……笨蛋，不许乱看！”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,27 +39,39 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "couch",
-      "holding blanket",
-      "blanket",
-      "looking away",
-      "heavy blush",
-      "computer",
-      "monitor",
-      "oscilloscope",
-      "soda can",
-      "desk lamp",
-      "night",
-      "eye level",
-      "medium shot"
+      "cramped vintage laboratory nook",
+      "photo background",
+      "late night atmosphere",
+      "curled on old sofa",
+      "holding woven throw blanket",
+      "messy long chestnut hair",
+      "flushed ear tips",
+      "turning face aside",
+      "violet eyes",
+      "off-camera gaze",
+      "gazing at crt monitor",
+      "amber phosphor screen glow",
+      "stacked reference books",
+      "tangled bench cables",
+      "ceramic coffee mug",
+      "wooden crate side table",
+      "worn fabric sofa cushions",
+      "warm amber screen light",
+      "cool dim room shadows",
+      "shy flustered mood",
+      "nostalgic analog clutter",
+      "horizontal cozy framing",
+      "shallow depth of field",
+      "soft fabric folds",
+      "intimate hideout stillness",
+      "subtle screen reflections"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Curled self-consciously on the worn backroom sofa of the Future Gadget Lab late at night, Kurisu wears a crimson satin and black eyelash-lace camisole set while tugging a thin blanket defensively up toward her chest. Averting her gaze with reddened ears and a flustered pout beside a glowing amber CRT monitor, tangled oscilloscope leads, and a soda can, she sits lit by a warm desk lamp in the shadowy lab.",
-    "animaCaption": "Curled on the lab backroom sofa in her crimson satin and black lace camisole set while tugging a thin blanket up toward her chest, Kurisu looks away with deeply flushed ears and a flustered pout. A glowing retro CRT monitor and warm desk lamp light the cluttered room.",
+    "promptProse": "She curls up tightly inside a worn cushioned sofa tucked within a cramped dimly lit research room late at night. Both hands gather the soft edge of a woven throw blanket up close beneath her chin while messy chestnut hair spills loosely across her shoulders. With crimson-flushed ear tips, she turns her face sharply sideways to gaze off-camera toward the warm amber glow of an old cathode-ray monitor. Stacked reference books, dangling cables, and a cooling ceramic coffee mug crowd the small wooden crate serving as a side table. Subtle phosphor screen light mixes with faint corridor shadows, giving the secretive hideout a vulnerable, warmly nostalgic late-night charm.",
+    "animaCaption": "She sits curled neatly into the corner of an old plush sofa in a cluttered midnight laboratory lounge. Holding a soft woven blanket loosely up near her chin, she pulls slightly inward with rosy reddened ear tips. Long chestnut hair cascades carelessly around her shoulders as she averts her violet eyes toward an amber CRT screen. Tangled wires, towering paper stacks, and a lone mug fill the shadowed workspace edge behind her. Warm glowing screen phosphor softly illuminates the dim room, balancing nervous fluster with cozy late-night quiet.",
     "nsfwTokens": [
       "red lingerie",
       "satin",
@@ -71,6 +83,32 @@
       "collarbone"
     ],
     "nsfwProse": "She wears a deep crimson satin camisole and bralette trimmed with black eyelash lace and tiny black bows, clutching a thin throw blanket partway across her chest over bare shoulders.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing vintage crt monitor",
+        "bbox": [
+          0.22,
+          0.72,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "worn cushioned lounge sofa",
+        "bbox": [
+          0.4,
+          0.1,
+          0.96,
+          0.76
+        ]
+      }
+    ]
   }
 }

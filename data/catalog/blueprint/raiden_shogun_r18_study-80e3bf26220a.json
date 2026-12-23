@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_r18_study",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 8,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "raiden_shogun_r18_study",
     "title": "雷电将军 · 书斋墨夜",
     "category": "成人",
     "characterId": "raiden_shogun",
     "description": "深夜天守阁书斋内只留一盏柔和的纸灯，墨香在微凉夜气中弥漫。影侧倚在案旁厚软垫上，轻盈的深紫丝质外衣随意搭在肩头，露出优美修长的颈项与锁骨。一腿屈起压住铺开的典籍卷轴，单手托腮，另一手轻轻按着书页，神情沉静中透着一丝慵懒，紫眸在灯影与微弱跳动的电光中静静凝视着你。",
-    "location": "天守阁书斋",
-    "action": "侧倚于书斋软垫，一手支颐，一手翻阅古卷，侧首凝望观众，神情沉静迷人",
+    "location": "天守阁静谧书斋",
+    "action": "侧倚于书斋软垫，一手支颐，一手轻翻古卷，垂眸静读神情沉静迷人",
     "timeOfDay": "夜晚",
     "lighting": "纸灯暖光与淡紫静电微芒",
-    "camera": "tranquil slightly high three-quarter desk angle across moonlit scrolls and calligraphy brush catching parted purple silk robe, medium shot",
+    "camera": "elegant low-angle wide shot across the tatami floor, warm paper lantern glow illuminating drifting incense smoke and dark lacquered screens",
     "mood": "深夜书案旁的从容与亲昵",
     "sceneTags": [
       "tenshukaku",
@@ -29,35 +29,45 @@
       "slightly_high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Seen from a tranquil slightly high three-quarter perspective across her low wooden study desk at night, Ei rests her chin on one hand beside calligraphy scrolls as her draped purple silk robe slips open to reveal bare shoulders, collarbone, and cleavage under soft moonlight and faint Electro arcs.",
+    "promptProse": "Inside a hushed, grand study high within a traditional keep at night, she reclines gracefully sideways against dark embroidered floor cushions. One elbow rests upon a smooth lacquered armrest supporting her chin, while her other hand turns the aged parchment edge of an open scroll. With serene composure, her lowered gaze follows the brush-ink calligraphy rather than straying toward the edge of the room. A low wooden writing desk holds an inkstone, resting calligraphy brush, and a flickering floor lantern framed by gilded folding screens. Delicate trails of violet-tinted incense smoke curl upward through the warm candlelight, steeped in timeless nocturnal majesty.",
     "promptTokens": [
-      "purple silk robe",
-      "loose robe",
-      "off-shoulder",
-      "bare shoulders",
-      "delicate collarbone",
-      "cleavage",
-      "bare legs",
-      "sitting at low writing desk",
-      "resting chin on hand",
-      "unrolled scroll",
-      "calligraphy brush",
-      "gentle warm smile",
-      "purple lightning aura",
-      "shoji screen",
-      "moonlight through blinds",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "traditional study",
+      "nighttime",
+      "reclining sideways",
+      "tatami floor",
+      "floor cushions",
+      "lacquered armrest",
+      "ancient scroll",
+      "calligraphy ink",
+      "paper lantern",
+      "folding screens",
+      "gilded panels",
+      "incense burner",
+      "rising smoke",
+      "inkstone",
+      "writing desk",
+      "regal composure",
+      "downward gaze",
+      "resting chin",
+      "warm candlelight",
+      "deep shadows",
+      "violet accents",
+      "low-angle",
+      "wide shot",
+      "historical interior",
+      "quiet majesty",
+      "rich textures",
+      "serene mood",
+      "soft glow",
+      "dramatic depth",
+      "anime illustration"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -66,9 +76,44 @@
     "adultArtistHint": "@anmi",
     "outfitId": "purple_inner_robe",
     "sampleRating": "R15",
-    "animaCaption": "Seen from a tranquil slightly high three-quarter angle across the moonlit study desk, Ei rests her chin in one hand beside scrolls and brush with her loose purple silk robe parted off her bare shoulders to reveal collarbone and cleavage.",
+    "animaCaption": "She leans sideways with poised elegance across thick tatami cushions inside a candlelit historical study at night. Resting her cheek delicately against one raised hand, she uses the other to unroll an antique calligraphy scroll spread before her. Her calm, regal eyes stay lowered upon the elegant ink characters beneath the warm glow of a nearby paper lantern. Dark lacquered shelving, a small porcelain incense burner, and painted sliding screens enrich the shadowy interior behind her. The quiet midnight chamber radiates composed authority, refined warmth, and poetic serenity.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.22,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "open scroll",
+        "bbox": [
+          0.62,
+          0.36,
+          0.86,
+          0.72
+        ]
+      },
+      {
+        "caption": "paper lantern",
+        "bbox": [
+          0.28,
+          0.76,
+          0.7,
+          0.92
+        ]
+      },
+      {
+        "caption": "lacquered armrest",
+        "bbox": [
+          0.5,
+          0.14,
+          0.74,
+          0.34
+        ]
+      }
     ]
   }
 }

@@ -1,38 +1,53 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_dusk_street",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 600,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "提着理发工具包，在夕阳逆光中漫步",
-    "camera": "medium tracking shot",
+    "action": "倚靠在街角低矮石墙边沿轻提工具包，垂眸注视脚边被夕阳拉长的石板光影。",
+    "camera": "微低斜侧逆光构图，沿石板街道延伸向远处夕照路口",
     "category": "泰拉都市",
     "characterId": "goldenglow_arknights",
-    "description": "夕阳余晖洒满维多利亚红砖小镇的石板路上，苏茜提着小巧的皮质理发工具包漫步在金色逆光中，粉红色的长发如丝绸般随风轻扬。她放慢脚步回眸望向你——「今天给小镇的老奶奶修剪了头发，她夸我手艺超棒哦！博士，我们一起慢慢走回舰上去吧。」",
+    "description": "黄昏的维多利亚街角浸染在琥珀色余晖里，她倚靠在铸铁路灯旁的石阶矮墙上稍作歇息，目光安静望向手中的工具手提箱。",
     "id": "goldenglow_arknights_dusk_street",
-    "lighting": "orange backlight",
-    "location": "维多利亚街头",
-    "mood": "温暖日常",
+    "lighting": "低角度逆光夕阳给建筑尖顶与玻璃橱窗镀上金色轮廓，街面映出暖橙反光",
+    "location": "维多利亚风格石板街头黄昏",
+    "mood": "柔和温暖、归途松弛、微风怀旧",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Carrying the barber-tool bag at her side, she slows and looks back toward the viewer on the cobbled lane; the low sun outlines her pink hair against the red-brick houses.",
+    "promptProse": "She leans lightly against a low carved stone street wall beside a vintage lamppost, pausing after a long day as her gaze rests quietly on a compact leather styling case perched beside her palm. A small wooden planter overflowing with marigolds sits near her foot next to a folded brown paper bakery parcel tied tightly with twine. Dry autumn leaves collect along the cobblestone curb, a faint chalk drawing smudges the brick edge, and a stray brass latch gleams softly on the closed case. Warm brick shopfronts with glowing display windows curve along the left lane, while the right opens down a gently sloping avenue toward distant slate rooftops beneath amber clouds. Backlit golden sunset radiance bleeds into cool violet alley shadows as leaves skitter slowly in breeze, framed from a candid low diagonal angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "tool bag",
-      "walking",
-      "looking back",
-      "cobblestone street",
-      "dusk",
-      "medium shot",
-      "long hair",
-      "holding bag",
-      "sunset",
-      "backlighting"
+      "leaning against stone wall",
+      "off-camera gaze",
+      "looking at styling case",
+      "vintage street lamppost",
+      "leather styling case",
+      "brass suitcase latches",
+      "wooden marigold planter",
+      "twine bakery parcel",
+      "fallen autumn leaves",
+      "cobblestone curb edge",
+      "brick storefront windows",
+      "glowing shop signage",
+      "sloping Victorian avenue",
+      "distant slate rooftops",
+      "amber sunset clouds",
+      "golden backlit rimlight",
+      "violet alley shadows",
+      "gentle evening breeze",
+      "warm nostalgic mood",
+      "quiet walk home",
+      "low diagonal angle",
+      "candid street framing",
+      "shallow depth of field",
+      "photo background",
+      "cinematic dusk glow",
+      "textured brick and stone",
+      "peaceful urban twilight"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "street",
       "victorian_street",
@@ -44,6 +59,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "澄闪 · 黄昏归途",
-    "animaCaption": "She slows on the cobbled lane and looks back with the barber-tool bag at her side."
+    "animaCaption": "She leans casually against a low stone wall beside a lamppost, looking down warmly at a leather styling case resting nearby. A wooden planter of marigolds and a twine-tied bakery parcel sit closely beside her along the masonry ledge. Autumn leaves settle against cobblestones, chalk scuffs mark the brick, and brass clasps glint on the case. Lit brick shopfronts line the left street while a sloping avenue and slate roofs meet golden clouds on the right. Warm sunset backlight contrasts with violet alley shade as stray leaves drift, shot from a candid low side angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact leather styling case with gleaming brass latches on the wall",
+        "bbox": [
+          0.54,
+          0.58,
+          0.8,
+          0.82
+        ]
+      },
+      {
+        "caption": "vintage cast-iron lamppost glowing faintly against warm brick shopfronts",
+        "bbox": [
+          0.06,
+          0.04,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "wooden sidewalk planter filled with blooming orange marigolds",
+        "bbox": [
+          0.68,
+          0.08,
+          0.94,
+          0.28
+        ]
+      }
+    ]
   }
 }

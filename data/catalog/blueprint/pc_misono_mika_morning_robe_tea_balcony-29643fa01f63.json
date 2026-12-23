@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_misono_mika_morning_robe_tea_balcony",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19048,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_misono_mika_morning_robe_tea_balcony",
     "characterId": "misono_mika",
     "outfitId": "white_lace_morning_robe",
     "title": "圣园未花 · 白蔷薇露台的早茶时光",
     "description": "微凉的晴朗清晨，未花披着飘逸的白蔷薇蕾丝晨袍赤足推开露台玻璃门，在白色铁艺小圆桌旁斟好两杯红茶。晨风拂动宽大的真丝蕾丝袖口，她双手托起茶托朝刚醒来的老师弯眼一笑，满身都是明媚柔和的晨光。",
-    "location": "摆着白色铁艺茶桌的圣三一寝室清晨露台",
-    "action": "立于铁艺茶桌旁端起红茶杯，在晨风中温柔浅笑",
+    "location": "摆着白色铁艺茶桌的清晨蔷薇露台",
+    "action": "坐于白色铁艺椅上轻端红茶杯，在晨风中望向绽放的白蔷薇温柔浅笑",
     "timeOfDay": "晴朗清晨",
     "lighting": "清亮柔金的清晨斜阳穿透半透白纱袖口",
-    "camera": "平视中景，白蔷薇花盆与精巧瓷茶具作点缀",
+    "camera": "airy eye-level wide framing across the carved stone balustrade, sunlit white roses framing the foreground against soft pastel clouds",
     "mood": "明媚、优雅、带着公主般的娇俏温柔",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "balcony",
       "tea_cup",
@@ -33,18 +33,39 @@
       "outdoors"
     ],
     "promptTokens": [
-      "morning balcony",
-      "wrought iron tea table",
-      "holding porcelain teacup",
+      "rose terrace",
+      "clear morning",
+      "seated at table",
+      "wrought-iron chair",
+      "tea table",
+      "porcelain teacup",
+      "white teapot",
+      "rising steam",
       "white roses",
-      "gentle bright smile",
-      "golden morning sunlight",
-      "sheer sleeve flowing",
-      "medium shot",
-      "outdoors"
+      "climbing vines",
+      "fallen petals",
+      "stone balustrade",
+      "marble floor",
+      "silver pastry tray",
+      "pastel sky",
+      "distant spires",
+      "golden breeze",
+      "serene smile",
+      "off-camera gaze",
+      "graceful posture",
+      "airy lighting",
+      "soft shadows",
+      "wide shot",
+      "eye-level",
+      "refined mood",
+      "bright palette",
+      "floral foreground",
+      "depth of field",
+      "morning glow",
+      "anime illustration"
     ],
-    "promptProse": "On the sunlit balcony beside a white wrought-iron table set with porcelain teaware, Mika lifts a steaming cup of morning tea as gentle breeze lifts the wide rose-lace sleeves of her translucent white silk morning robe. Soft golden daylight glows through the fabric and brightens her warm smile.",
-    "animaCaption": "Standing by the sunlit balcony tea table, she lifts a porcelain cup as morning breeze lifts her sheer lace sleeves.",
+    "promptProse": "On an ornate sunlit terrace draped with climbing white roses, she sits gracefully at a wrought-iron garden table overlooking bright morning clouds. Her fingertips hold the delicate handle of a porcelain teacup as gentle wisps of steam lift into the crisp golden breeze. With a radiant, serene smile, she turns her gaze softly outward toward the sunlit courtyard gardens framed by the pale stone balustrade. A tiered silver tray with fresh scones, a white teapot, and scattered fallen rose petals decorate the lacy iron tabletop. Soft morning light washes across the marble floor and pastel sky, filling the elevated balcony with airy grace and warmth.",
+    "animaCaption": "She rests seated in a curved white wrought-iron chair beside a round terrace tea table surrounded by blooming white roses. Lifting a fine gold-rimmed porcelain cup near her lips, she gazes peacefully off-camera across the sunlit horizon with a gentle smile. Fresh pastries, a matching ceramic teapot, and drifting rose petals brighten the table beneath translucent morning sunlight. Carved pale stone railings frame distant sunlit spires and softly blurred sky clouds below the high balcony. The bright morning atmosphere feels refined, peaceful, and quietly luminous.",
     "negativeTokens": [],
     "nsfwTokens": [
       "translucent silk robe",
@@ -54,6 +75,41 @@
     "nsfwProse": "Morning sunlight shines gently through the translucent white silk robe loosely tied at her waist with a satin sash.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "wrought-iron tea table",
+        "bbox": [
+          0.54,
+          0.44,
+          0.9,
+          0.82
+        ]
+      },
+      {
+        "caption": "porcelain teacup",
+        "bbox": [
+          0.4,
+          0.46,
+          0.5,
+          0.56
+        ]
+      },
+      {
+        "caption": "white roses",
+        "bbox": [
+          0.08,
+          0.02,
+          0.62,
+          0.3
+        ]
+      }
     ]
   }
 }

@@ -1,43 +1,55 @@
 {
   "kind": "blueprint",
   "id": "alexia_midgar_snowy_cemetery_sword_vow",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2542,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "alexia_midgar_snowy_cemetery_sword_vow",
-    "title": "阿蕾克希亚 · 冬日屋檐下的围巾与热饮",
+    "title": "阿蕾克希亚 · 冬日屋檐下的热饮微暖",
     "category": "冬日暖恋",
     "outfitId": "street_casual_hoodie",
     "description": "飘雪的冬日商业街屋檐下，阿蕾克希亚红着脸将一条厚实的红色针织围巾拉开，悄悄分给身边的少年一半。双手捧着热可可纸杯，眼眸倒映着漫天落雪与温柔心意。",
-    "location": "snow-covered street corner under wooden awning, soft snowfall in background",
-    "action": "红着脸将厚实红围巾分给身旁少年，双手捧着热可可纸杯，在飘雪中温柔侧目",
+    "location": "飘雪街角的旧木檐下石阶",
+    "action": "坐于避雪的木檐下低石阶上，双手捧着冒出暖雾的热可可纸杯，脸颊微红望向缓缓飘落的雪花",
     "timeOfDay": "afternoon",
     "lighting": "soft diffuse winter daylight with warm lantern glow from shop window",
-    "camera": "intimate slightly low three-quarter angle beneath snowy shop awning, sharing red knit scarf, cowboy shot",
+    "camera": "wide cozy winter street corner shot sheltered beneath the snow-capped wooden awning",
     "mood": "傲娇与温存",
-    "promptProse": "Framed from a close, slightly low three-quarter angle beneath a snow-dusted shop awning as flakes drift past warm lantern light, Alexia shares her knit red scarf while cradling a steaming cocoa cup with an endearing bashful blush.",
+    "promptProse": "Beneath a heavy snow-laden wooden awning on a quiet winter town corner, soft fat snowflakes descend steadily across glowing lantern-lit cobblestones. She rests seated on a sheltered low stone stoop beside a timber wall, cupping a steaming paper mug of hot cocoa tightly between both hands. With delicate pink warmth rising across her cheeks, her quiet sideways gaze follows the swirling white flurries drifting past the eaves. Warm frosted café panes, hanging brass signage, and distant timber rooftops soften behind a translucent curtain of falling snow. Crisp wintry blues balance cozy amber doorway light, evoking gentle seasonal tenderness.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "snowfall",
-      "snow-dusted shop awning",
-      "sharing red knit scarf",
-      "cradling steaming hot cocoa cup",
-      "standing close",
-      "heavy blush",
-      "tsundere shy smile",
-      "winter dusk light",
-      "warm shop lantern",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "snowy street corner",
+      "wooden awning",
+      "winter afternoon",
+      "stone stoop",
+      "seated pose",
+      "hot cocoa cup",
+      "rising steam",
+      "soft blush",
+      "off-camera gaze",
+      "falling snowflakes",
+      "lantern-lit cobblestones",
+      "frosted window",
+      "hanging brass sign",
+      "timber rooftops",
+      "warm amber glow",
+      "slate winter blue",
+      "wide street framing",
+      "sheltered nook",
+      "soft bokeh snow",
+      "crisp cold air",
+      "cozy warmth",
+      "detailed woodwork",
+      "shallow depth of field",
+      "nostalgic mood",
+      "seasonal charm",
+      "fantasy town",
+      "gentle lighting"
     ],
-    "animaCaption": "Framed from a close slightly low three-quarter angle under the snow-dusted shop awning, she shares her warm red scarf and cradles hot cocoa with a bashful blush.",
+    "animaCaption": "Gentle snowfall drifts past a snow-dusted wooden awning on a charming winter street corner. She sits quietly on a sheltered stone step, cradling a steaming paper cup of hot cocoa with faint blush warming her cheeks. Looking softly away into the falling white flakes, her expression holds shy warmth against the crisp afternoon cold. Glowing shop windows, hanging lanterns, and frosted cobblestones form a serene snowy town backdrop. Muted slate winter tones balanced with warm doorway amber create a sweet nostalgic holiday mood.",
     "characterId": "alexia_midgar",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -54,6 +66,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "snow-capped wooden awning sheltering the street corner",
+        "bbox": [
+          0.02,
+          0.04,
+          0.28,
+          0.96
+        ]
+      },
+      {
+        "caption": "steaming paper cup of hot cocoa cradled closely",
+        "bbox": [
+          0.46,
+          0.4,
+          0.58,
+          0.52
+        ]
+      },
+      {
+        "caption": "glowing frosted shop window behind swirling snowflakes",
+        "bbox": [
+          0.24,
+          0.04,
+          0.68,
+          0.34
+        ]
+      }
     ]
   }
 }

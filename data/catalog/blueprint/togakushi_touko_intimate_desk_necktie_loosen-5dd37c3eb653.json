@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_intimate_desk_necktie_loosen",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2004,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "characterId": "togakushi_touko",
     "outfitId": "town_blouse",
     "id": "togakushi_touko_intimate_desk_necktie_loosen",
-    "title": "户隐憧子 · 办公桌后的解扣卸防",
+    "title": "户隐憧子 · 黄昏办公桌的卸防小憩",
     "category": "私密温存",
-    "description": "反锁的学生会办公室里，窗帘严严实实地拉拢。卸下会长威严的憧子学姐坐在宽大的办公桌边，指尖轻巧地解开第一颗领扣。她微微倾身靠近，乌黑长发自肩侧滑落，略带疲惫却无比宠溺地将额头抵在对方肩窝。",
-    "recommendedSize": "832x1216",
-    "location": "locked student council room",
-    "action": "她微微倾身靠近，乌黑长发自肩侧滑落，略带疲惫却无比宠溺地将额头抵在对方肩窝",
+    "description": "黄昏斜阳染红的学生会办公室里，她疲惫而放松地斜倚在宽大办公桌前，双手交叠托住下巴静望桌角茶盏。",
+    "recommendedSize": "1536x960",
+    "location": "门扉反锁、静谧无人的学生会办公室",
+    "action": "坐在皮质办公椅上微微前倾伏向桌面，单手轻揉眉心，另一手搭在摊开的文件边缘，望向斜照夕阳。",
     "timeOfDay": "dusk",
-    "lighting": "warm desk lamp casting long shadows",
-    "camera": "medium_shot",
-    "mood": "动情与治愈",
-    "promptProse": "Inside the quiet, locked office room at twilight, Togakushi Touko loosens her blouse collar while seated at the dark wooden desk. She leans her forehead gently against the viewer's shoulder, her long black hair cascading as she relaxes all defenses.",
+    "lighting": "浓稠的金橘色夕阳斜穿过百叶窗，在深色木桌上投下温暖明暗条纹",
+    "camera": "略高斜侧视角，借助成摞文件与茶具营造私密沉静氛围",
+    "mood": "疲惫中的松弛、温柔、夕阳下安静的喘息",
+    "promptProse": "She leans forward gently across a broad mahogany office desk while seated in a cushioned swivel chair, resting near her folded hands as her tired gaze settles toward the glowing blinds. A steaming porcelain teacup on a wooden saucer, stacked student council binders tied with twine, and a heavy brass desk lamp occupy the foreground and midground. Uncapped fountain pens, curling sticky notes, a wooden ink stamp, and scattered proposal sheets bring lived-in density to the glossy blotter. On the left floor-to-ceiling bookshelves lean neatly behind potted ferns, on the right tall vertical blinds cast amber stripes across the floor, and in the background a locked wooden door waits in quiet dusk shadow. Rich golden sunset light cuts sharply across cool mahogany darkness as fine dust drifts softly through the slanted beams, shot from a candid angled three-quarter perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "blouse",
-      "unbuttoned",
-      "collarbone",
-      "office",
-      "desk",
-      "leaning",
-      "head on shoulder",
-      "dusk",
-      "warm lighting",
-      "gentle smile",
-      "mature",
-      "medium shot"
+      "leaning on desk",
+      "sitting in swivel chair",
+      "resting chin",
+      "looking at window",
+      "off-camera gaze",
+      "soft tired smile",
+      "student council office",
+      "mahogany office desk",
+      "steaming porcelain teacup",
+      "stacked binders",
+      "brass desk lamp",
+      "fountain pens",
+      "sticky notes",
+      "wooden ink stamp",
+      "scattered papers",
+      "tall bookshelves",
+      "potted ferns",
+      "vertical window blinds",
+      "locked wooden door",
+      "golden dusk",
+      "amber light stripes",
+      "deep shadow contrast",
+      "drifting dust motes",
+      "intimate quiet mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic indoor",
+      "slice of life",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Touko leaning tenderly on a shoulder after loosening her collar in the office.",
+    "animaCaption": "She leans forward over a mahogany desk from a cushioned chair, resting near folded hands with a tired, soft gaze directed toward the sunlit blinds. A steaming teacup, twine-tied binders, and a brass desk lamp anchor the desktop. Fountain pens, curling sticky notes, a wooden stamp, and scattered sheets clutter the blotter. Tall bookshelves frame the left, vertical blinds stripe the right floor with light, and a closed door sits in dusk shadow behind. Golden sunset rays slice through dark wood shadows and drifting dust from a candid angled view.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall vertical window blinds casting golden dusk light stripes on the right",
+        "bbox": [
+          0.06,
+          0.7,
+          0.74,
+          0.96
+        ]
+      },
+      {
+        "caption": "steaming porcelain teacup and brass desk lamp on the mahogany desk corner",
+        "bbox": [
+          0.54,
+          0.04,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "twine-tied binders and tall wooden bookshelves framing the left background",
+        "bbox": [
+          0.08,
+          0.03,
+          0.5,
+          0.26
+        ]
+      }
+    ]
   }
 }

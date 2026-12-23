@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3222,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "emilia_rezero_swimsuit_allure",
     "characterId": "emilia_rezero",
@@ -14,19 +14,19 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "爱蜜莉雅 · 珊瑚浅礁边的冰晶微风赠礼",
-    "action": "赤足立于浅滩清流中，双手合拢在胸前凝聚微型雪花冰晶，微风吹拂银白长发，眼眸中满是纯善关切",
+    "title": "爱蜜莉雅 · 珊瑚浅礁边的冰晶微风",
+    "action": "温柔跪坐在清澈浅蓝的珊瑚沙洲浅水边，双手轻拢掌心凝聚出一朵晶莹剔透的冰晶雪花，目光纯净柔和望向悬浮微光",
     "location": "碧蓝天然海湾环抱的静谧白沙浅滩",
     "timeOfDay": "正午",
     "lighting": "正午热烈的太阳被头顶凝聚的微量冰雾软化成清凉的白光，在水面激起晶莹冰蓝反光",
-    "camera": "luminous slightly low three-quarter shallow-cove angle capturing glowing conjured ice snowflake and sheer breeze-lifted shawl against turquoise water, cowboy shot",
+    "camera": "luminous eye-level coastal shot centered on shimmering floating ice crystals over bright sea",
     "mood": "纯真无瑕、温柔体贴与令人心安的微凉救赎",
     "description": "盛夏的正午骄阳似火，但只要站在爱蜜莉雅身旁，空气里就会飘荡着清凉的雪绒花清香。她踩着清凉的海水，银色长发在微风中曼妙拂动，双手轻轻摊开，几朵永不融化的微缩冰晶在掌心跳跃。她关切地迎上前，把冰晶送到你额边——「太阳太毒了，额头都出汗了呢。快用这个稍微冰敷一下吧？……不用客气哦，能在这片漂亮的大海里帮上你的忙，我真的超级开心的！」",
     "sceneTags": [
@@ -43,24 +43,70 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "elf ears",
-      "white monokini",
-      "purple trim",
-      "sheer shawl",
-      "holding glowing ice snowflake",
-      "wading in turquoise water",
-      "sweet gentle smile",
-      "bright summer day",
-      "magical sparkle",
-      "depth of field",
-      "cinematic lighting",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "tranquil tropical bay",
+      "shallow turquoise water",
+      "kneeling in water",
+      "glowing ice crystal",
+      "intricate ice snowflake",
+      "cupped hands",
+      "silver-white hair",
+      "sparkling vapor",
+      "midday sunshine",
+      "white coral sand",
+      "kind gentle smile",
+      "downward gaze",
+      "shoreline seafoam",
+      "green coastal cliffs",
+      "bright blue sky",
+      "ocean breeze",
+      "sunlight caustics",
+      "cool-warm contrast",
+      "magical shimmer",
+      "crystal clear tide",
+      "peaceful atmosphere",
+      "luminous daylight",
+      "wide scenic framing",
+      "soft cumulus clouds",
+      "delicate icy glow",
+      "serene summer mood",
+      "natural clarity"
     ],
-    "promptProse": "Captured from a luminous slightly low three-quarter perspective in bright turquoise shallows, Emilia wades in her white-and-purple monokini and sheer shawl holding a sparkling ice snowflake with an innocent, tender smile.",
-    "animaCaption": "Captured from a luminous slightly low three-quarter angle wading in clear turquoise coral shallows, Emilia holds a glowing conjured snowflake in her frosted white-and-violet halter monokini and sheer shawl with an ethereal summer smile."
+    "promptProse": "She kneels gently in shallow crystal-clear turquoise water washing over pale smooth white sand inside a tranquil tropical bay under bright noon sun. Her cupped palms hover together near her chest, summoning an intricate translucent snowflake made of shimmering ice that radiates delicate silvery chill into the warm summer air. Silver-white hair floats lightly along a refreshing coastal breeze as her kind compassionate gaze rests warmly on the crystalline sparkle dancing above her hands. Glittering coral shadows, gentle curving shoreline foam, and sunlit lush bay headlands frame the quiet magical moment with natural clarity. Bright harmonious daylight balances cool icy sparkle effortlessly against vivid warm seaside blues.",
+    "animaCaption": "In bright sunlit turquoise shallows inside a peaceful natural bay, she kneels calmly on smooth pale seabed sand. Holding both hands cupped delicately before her, she forms a luminous crystalline ice snowflake glimmering brightly with fine sparkling vapor. Gentle ocean wind lifts her long silver hair as she smiles softly downward at the cool glowing emblem hovering above her palms. Clear sunlit water ripples softly around her knees beneath wide blue sky and distant green coastal cliffs. Refreshing balanced framing pairs delicate magical radiance with serene summer brightness.",
+    "mossCharacterBox": [
+      0.23,
+      0.31,
+      0.89,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "luminous floating crystalline ice snowflake above hands",
+        "bbox": [
+          0.43,
+          0.41,
+          0.59,
+          0.58
+        ]
+      },
+      {
+        "caption": "clear turquoise lagoon shallows with sandy seabed ripples",
+        "bbox": [
+          0.68,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "distant sunlit green coastal headlands across bay",
+        "bbox": [
+          0.24,
+          0.68,
+          0.48,
+          0.97
+        ]
+      }
+    ]
   }
 }

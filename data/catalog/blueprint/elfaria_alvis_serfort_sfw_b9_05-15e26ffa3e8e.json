@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_sfw_b9_05",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1689,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_sfw_b9_05",
-    "title": "艾尔菲利亚 · 冰海浮台的夏日魔法",
+    "title": "艾尔菲利亚 · 冰海浮台的夏日微光",
     "category": "海滨度假",
     "characterId": "elfaria_alvis_serfort",
     "outfitId": "sfw_beach",
-    "description": "艾尔菲利亚穿着冰蓝泳装坐在漂浮木台，脚边的海水凝成细小冰花；她一手举着冰镇果汁，一手让一只小冰鸟停在指尖，蓝瞳因为成功的魔法而闪亮。",
-    "location": "floating platform on a magical ice sea",
-    "action": "冰海浮台上让海水绽成冰花，举果汁展示停在指尖的小冰鸟",
+    "description": "奇幻晶莹的冰海浮台上漂浮着细碎冰花，她盘腿坐在透明冰晶边缘，微笑看着指尖凝聚的小巧冰鸟展翅。",
+    "location": "奇幻冰海晶莹浮台",
+    "action": "屈腿坐在晶莹剔透的冰海浮台边缘，一手轻托装着冰蓝果汁的玻璃杯，另一手微微抬起让晶莹的小冰鸟停驻指尖，满眼惊喜地看着冰鸟。",
     "timeOfDay": "日间",
-    "lighting": "bright afternoon light through crystalline spray",
-    "camera": "medium shot, horizontal framing",
-    "mood": "冰魔法使的活力假日",
+    "lighting": "清朗日光穿透漂浮冰晶折射出七彩虹光，与深海湛蓝水色交织出澄澈透明感。",
+    "camera": "微低广角斜侧视角，将漂浮冰花、水下暗蓝与远方冰山一并收拢。",
+    "mood": "澄澈奇幻、夏日冰凉、灵动欢喜、魔法假期",
     "sceneTags": [
       "swimsuit",
       "ice_blue_swimsuit",
@@ -30,25 +30,38 @@
       "crystal_light",
       "afternoon"
     ],
-    "promptProse": "Seated on the floating platform, she holds chilled juice in one hand and balances a tiny ice bird on the opposite fingertip. Afternoon sun catches the bird's clear wings above the bright water.",
+    "promptProse": "She perches near the beveled edge of a floating crystalline ice platform resting atop a magical summer sea, cradling an of blue citrus juice in one hand while raising her other palm so a sculpted ice bird can settle on her fingertip, her charmed gaze locked onto its translucent wings. Around her on the mirror-bright slab bloom delicate frost flowers from seawater, beside an ornate silver cooling tray and a cluster of ice cubes. Details scatter nearby, including a straw, stray crystalline shards catching rainbow glints, and ripples lapping against the platform rim. On the left shimmering floating ice floes drift across sunlit azure waves, while on the right translucent spires curve out of the sea, and pale glacial peaks rest aa bright distant horizon. Crisp high-daylight refracts prismatic highlights against cool cerulean shadows as sparkling frost dust drifts past, from a candid angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "juice",
-      "ice magic",
-      "bird",
-      "ocean",
-      "afternoon",
-      "medium shot",
-      "holding drink",
-      "raised finger",
-      "ice bird",
-      "floating platform",
-      "sunlight"
+      "floating ice platform",
+      "magical ice sea",
+      "perching on crystal edge",
+      "off-camera gaze",
+      "tiny sculpted ice bird",
+      "bird on fingertip",
+      "frosted glass of juice",
+      "glass drinking straw",
+      "blooming frost flowers",
+      "silver cooling tray",
+      "smooth ice cubes",
+      "rainbow crystal shards",
+      "lapping sea ripples",
+      "drifting ice floes",
+      "translucent ice spires",
+      "distant glacial peaks",
+      "azure summer ocean",
+      "crisp high daylight",
+      "prismatic light refraction",
+      "cool cerulean shadows",
+      "sparkling frost dust",
+      "whimsical magical mood",
+      "candid low angle",
+      "wide angled perspective",
+      "shallow depth of field",
+      "mirror-like ice texture",
+      "cinematic fantasy lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +71,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "One hand holds the juice while a tiny ice bird balances on the opposite fingertip."
+    "animaCaption": "She perches on a floating crystalline ice platform over a magical sea, holding pale blue juice while raising her other hand so a tiny ice bird rests on her fingertip. Delicate frost flowers bloom beside a silver tray and smooth ice cubes. Surface clutter includes a glass straw, rainbow crystalline shards, and gentle lapping ripples. Floating ice floes drift left, translucent spires curve right, and glacial peaks sit along the horizon. Crisp daylight refracts prismatic glints against cool cerulean water with sparkling frost dust in a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "blooming frost flowers and silver tray",
+        "bbox": [
+          0.58,
+          0.56,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "drifting floating ice floes on azure sea",
+        "bbox": [
+          0.18,
+          0.03,
+          0.68,
+          0.3
+        ]
+      },
+      {
+        "caption": "distant glacial peaks on bright horizon",
+        "bbox": [
+          0.06,
+          0.36,
+          0.38,
+          0.96
+        ]
+      }
+    ]
   }
 }

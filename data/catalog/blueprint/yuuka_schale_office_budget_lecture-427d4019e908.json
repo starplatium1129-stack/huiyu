@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuuka_schale_office_budget_lecture",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 915,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "一手叉腰，另一手托着计算器平板与账单文件，鼓腮说教",
-    "camera": "seated teacher slightly low three-quarter angle looking up at her stern hands-on-hip lecture, cowboy shot",
+    "action": "坐在办公桌边缘单手轻托计算平板与整齐账单，另一手轻点桌面微鼓双颊望向文件",
+    "camera": "Crisp bright office framing across the tidy glass desk, towering daylight windows illuminating organized folders.",
     "category": "学园日常",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -16,28 +16,40 @@
     "description": "夏莱总指挥室内，午后暖阳透过百叶窗洒下斑驳光影。优香一手叉腰站在老师的办公桌旁，另一手托着计算器平板和一叠被驳回的零食请款单，鼓起腮帮子故作威严地进行说教——「老师！怎么又偷偷买了这么多高价手办和点心！真拿老师没办法……这次的账目我帮您平了，但下不为例！」",
     "id": "yuuka_schale_office_budget_lecture",
     "lighting": "百叶窗透射的斜射暖阳与室内明亮荧光",
-    "location": "夏莱（SCHALE）中央办公室",
+    "location": "阳光洒满的夏莱（SCHALE）中央办公室宽大办公桌前",
     "mood": "傲娇关切",
     "negativeTokens": [],
     "outfitId": "millennium_uniform",
-    "promptProse": "Shot from a seated teacher’s slightly low three-quarter perspective beside the Schale office desk, Yuuka leans slightly over holding the calculator tablet and rejected snack receipts with her free hand on her hip as warm afternoon sunlight slants through the blinds.",
+    "promptProse": "She perches upright on the corner of a sleek modern office desk inside a spacious sunlit headquarters lined with towering floor-to-ceiling windows. One hand cradles a slim metallic tablet displaying tidy expense charts while her free index finger taps earnestly against a thick stack of printed invoices beside her. Her brows knit slightly and her cheeks puff in exasperated diligence as she studies the unbalanced column figures intently. Bright afternoon daylight pours smoothly across polished light oak flooring, neat rows of labeled binders, and a tidy ceramic coffee mug. Clean architectural clarity meets lively conscientious charm inside the gleaming workspace.",
     "promptTokens": [
-      "hand on hip",
-      "tablet",
-      "receipts",
+      "1girl",
+      "solo",
+      "perched",
+      "office desk",
+      "holding tablet",
+      "paper invoices",
       "puffed cheeks",
-      "office",
-      "afternoon",
-      "pout",
-      "sunlight",
-      "cowboy shot",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "pov",
-      "depth of field"
+      "earnest expression",
+      "looking at tablet",
+      "modern office",
+      "floor to ceiling window",
+      "binders",
+      "ceramic mug",
+      "desk plant",
+      "oak floor",
+      "afternoon daylight",
+      "indoor",
+      "bright lighting",
+      "clean architecture",
+      "silver blue palette",
+      "diligent mood",
+      "organized desk",
+      "crisp shadows",
+      "sharp detail",
+      "spacious room",
+      "wide framing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "office",
       "schale_office",
@@ -55,9 +67,44 @@
       "depth_of_field"
     ],
     "timeOfDay": "下午",
-    "title": "早濑优香 · 夏莱办公室的说教与陪伴",
+    "title": "早濑优香 · 夏莱办公室的账单说教",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Shot from a seated teacher’s slightly low three-quarter angle beside the desk, she holds up the tablet and rejected receipts with her free hand on her hip."
+    "animaCaption": "Perched neatly along the edge of a wide modern office desk, she balances a glowing digital tablet in one hand while reviewing crisp stacks of financial receipts. Her cheeks puff lightly with earnest exasperation as her gaze scans closely across dense ledger figures printed on crisp white paper. Expansive daylight windows fill the tidy headquarters with clean cool light, illuminating organized filing shelves and a modest desk plant. Sleek silver and pale blue accents lend polished energy to the spacious sunlit interior. Bright academic office mood, crisp clean lighting, charming diligent poise, modern framing.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "slim metallic tablet glowing with neat expense chart grids",
+        "bbox": [
+          0.42,
+          0.48,
+          0.6,
+          0.64
+        ]
+      },
+      {
+        "caption": "thick stack of printed invoices resting on the glass desk",
+        "bbox": [
+          0.64,
+          0.16,
+          0.86,
+          0.42
+        ]
+      },
+      {
+        "caption": "expansive office windows flooding the room with daylight",
+        "bbox": [
+          0.04,
+          0.66,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

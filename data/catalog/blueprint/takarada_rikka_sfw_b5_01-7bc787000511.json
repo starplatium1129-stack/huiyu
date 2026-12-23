@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1533,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_01",
-    "title": "宝多六花 · 绚 JUNK SHOP 的柜台",
+    "title": "宝多六花 · 旧物店玻璃柜台的午后作业",
     "category": "日常生活",
     "characterId": "takarada_rikka",
     "outfitId": "sfw_uniform",
-    "description": "六花靠在玻璃柜台前，右手握着铅笔在练习本上写作业，左手压着纸页，蓝眼睛看向本子。耳机挂在颈间，旧收音机与卡带占据两侧。夕阳穿过货架，照亮她额前碎发和柜台上的尘埃。",
-    "location": "绚JUNK SHOP玻璃柜台",
-    "action": "右手持铅笔写作业，左手压住练习本，耳机挂在颈间。",
+    "description": "安静温暖的午后旧物商店内，她伏坐在玻璃陈列柜台后方埋头写作业，身旁堆着泛黄旧书与怀旧电器。",
+    "location": "绚JUNK SHOP玻璃陈列柜台后",
+    "action": "伏坐在玻璃柜台后的木椅上，右手握铅笔书写练习本，左手轻压书页边缘，专注低头审视算式",
     "timeOfDay": "午后",
-    "lighting": "sunset",
-    "camera": "medium shot",
-    "mood": "自然日常、细腻表情",
+    "lighting": "午后斜阳穿过临街橱窗，在玻璃柜面与灰尘细雾中投下柔和温暖光斑",
+    "camera": "越过玻璃柜台一角的低斜角构图，突出怀旧杂货层次感",
+    "mood": "慵懒惬意、生活真实",
     "sceneTags": [
       "takarada_rikka",
       "shop",
@@ -38,20 +38,39 @@
       "horizontal_composition",
       "waist_up"
     ],
-    "promptProse": "She writes with her right hand and steadies the page with her left, headphones around her neck; golden-hour light through the shelves catches dust above the old radios.",
+    "promptProse": "She hunches slightly on a wooden stool behind a vintage glass shop counter, resting one hand flat on an open workbook while writing steadily with a wooden pencil, her gaze lowered onto the lined paper. The smudged glass showcase, an old desktop rotary phone, and a small tray of loose coins anchor the foreground. Everyday clutter includes an eraser flaking tiny shavings, a half-empty bottled tea, and a tangled charger cord coiled beside a desk fan. To the left rise cluttered wooden shelves stacked with retro radios and dusty boxes, to the right gleams the sunlit street-facing storefront window, and behind her hang faded vintage posters along a paneled wall. Warm afternoon sunlight clashes against cool shadowy aisles inside as dust motes hover above the counter, shot from a candid over-the-counter diagonal angle.",
     "promptTokens": [
-      "headphones around neck",
-      "homework",
-      "shop counter",
-      "sunset",
-      "medium shot",
-      "writing",
-      "holding page",
-      "golden hour",
-      "dust"
+      "leaning over counter",
+      "writing with pencil",
+      "off-camera gaze",
+      "looking down at workbook",
+      "junk shop interior",
+      "glass display counter",
+      "open workbook",
+      "rotary telephone",
+      "loose coin tray",
+      "eraser shavings",
+      "bottled tea",
+      "small desk fan",
+      "retro radios",
+      "cluttered wooden shelves",
+      "vintage posters",
+      "storefront window",
+      "afternoon sunlight",
+      "cool interior shadows",
+      "floating dust motes",
+      "nostalgic atmosphere",
+      "lazy afternoon mood",
+      "candid angle",
+      "over-the-counter framing",
+      "diagonal composition",
+      "depth of field",
+      "lived-in space",
+      "warm natural light",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,6 +79,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Her right hand writes while her left steadies the page beside the old radios."
+    "animaCaption": "She leans over a vintage glass shop counter on a stool, steadying an open workbook while writing with a pencil, eyes fixed downward. The smudged glass case, a rotary phone, and a coin tray anchor the foreground. Eraser shavings, bottled tea, and a coiled cord clutter the counter. Retro radios pack wooden shelves left, a sunlit window gleams right, and faded posters hang behind. Afternoon sun contrasts with shadowy aisles as dust motes hover, framed from an over-the-counter diagonal angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "retro radios stacked on wooden shelves",
+        "bbox": [
+          0.1,
+          0.03,
+          0.8,
+          0.26
+        ]
+      },
+      {
+        "caption": "vintage glass counter with rotary phone",
+        "bbox": [
+          0.62,
+          0.06,
+          0.94,
+          0.56
+        ]
+      },
+      {
+        "caption": "sunlit storefront window right",
+        "bbox": [
+          0.08,
+          0.72,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,60 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_r18_bubble_bath",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 503,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "泡在泡泡浴里",
+    "action": "舒适地半靠在满是洁白泡沫的浴缸内，指尖轻拨起一小撮漂浮气泡，歪头看着泡泡在微光中闪烁折射。",
     "adult": true,
     "adultArtistHint": "@atdan",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot, low-angle three-quarter waterline perspective across the bath",
+    "camera": "斜侧低俯视角，前景泡沫颗粒与漂浮小鸭子清晰可爱，镜面与窗帘柔和虚化。",
     "category": "成人",
     "characterId": "kitagawa_marin",
-    "description": "宽敞奢华的圆形浴缸里注满了白色的香氛泡泡，海梦整个人泡在水里，双手捧起一大团泡沫吹向你，白皙曼妙的曲线在水下若隐若现——「呼——哈哈，吹到你脸上了！浴缸超级大哦，一个人泡太冷清了，快点脱掉衣服进来嘛！」",
+    "description": "夜间浴室温暖湿润，白玉般的宽敞浴缸里堆满轻盈细腻的白色泡泡，水汽柔化了灯光边缘。",
     "id": "kitagawa_marin_r18_bubble_bath",
     "kreaStyleHint": "",
-    "lighting": "soft warm light and steam",
-    "location": "海梦家浴室",
-    "mood": "元气娇羞",
+    "lighting": "柔和暖白浴室顶灯穿过水汽，给洁白泡沫与浅色瓷砖映出通透粉暖光泽。",
+    "location": "水雾轻盈的现代家庭浴室。",
+    "mood": "轻松、明亮、治愈",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Captured from a playful low three-quarter waterline perspective skimming the surface of the round bath, Marin sits nude surrounded by thick foam, cupping a cloud of bubbles in both hands and blowing them toward the viewer while warm light glows through rising steam.",
+    "promptProse": "She reclines playfully inside a spacious white ceramic bathtub overflowing with thick iridescent soap bubbles, lifting a tiny tuft of foam on her fingertips while watching off-camera as bubbles shimmer in warm light. A small yellow rubber duck, a pastel bath caddy, and a frosted pump bottle rest securely along the wide tiled ledge. Floating tiny suds, glistening tile splashes, and warm vapor droplets add lighthearted bath clutter. Pale cream ceramic walls rise smoothly along the left edge, while a steamed vanity mirror and small potted fern sit calmly behind her on the right. Warm bright bathroom lighting diffuses gently across crisp cool steam as buoyant foam bubbles wobble slightly, shot from a candid angled camera.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
+      "reclining in bathtub",
+      "playing with bubbles",
+      "off-camera gaze",
+      "looking at foam",
+      "modern home bathroom",
       "bubble bath",
-      "holding bubbles",
-      "blowing bubbles",
-      "steam",
-      "both hands",
-      "waterline",
-      "warm lighting",
-      "medium shot",
+      "white ceramic tub",
+      "thick soap bubbles",
+      "yellow rubber duck",
+      "bath caddy",
+      "frosted pump bottle",
+      "tile splashes",
+      "steam droplets",
+      "cream ceramic tiles",
+      "steamed mirror",
+      "potted fern",
+      "warm overhead light",
+      "cool misty vapor",
+      "iridescent shimmer",
+      "bright mood",
+      "playful relaxation",
       "low angle",
-      "three-quarter view"
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -54,7 +67,42 @@
       "three_quarter_view"
     ],
     "timeOfDay": "夜晚",
-    "title": "喜多川海梦 · 泡泡浴",
-    "animaCaption": "Seen from a low three-quarter perspective right at the steaming waterline of the round tub, Marin sits nude amid thick white bubbles, cupping foam in both palms to playfully blow it toward the viewer. Warm bath lighting glows softly through the mist across her bare shoulders and chest."
+    "title": "喜多川海梦 · 夜晚绵密泡泡浴",
+    "animaCaption": "She lounges calmly in a white tub piled high with shimmering soap bubbles, lifting light foam while watching rainbows flicker off-camera. A rubber duck, a narrow caddy, and a frosted bottle line the tiled rim. Drifting suds and warm moisture droplets lend breezy everyday detail. Cream tiles frame the left wall, while a fogged mirror and small fern soften the right corner. Warm soft overhead light diffuses cleanly through delicate cool vapor as foam shifts gently, captured from a candid angled view.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "yellow rubber duck floating near thick iridescent foam",
+        "bbox": [
+          0.6,
+          0.14,
+          0.86,
+          0.36
+        ]
+      },
+      {
+        "caption": "frosted pump bottle and small pastel bath caddy on ledge",
+        "bbox": [
+          0.46,
+          0.72,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "fogged mirror and potted fern against cream tile wall",
+        "bbox": [
+          0.1,
+          0.68,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

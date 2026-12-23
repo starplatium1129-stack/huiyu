@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_sfw_b6_05",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1567,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "raphtalia_sfw_b6_05",
-    "title": "拉芙塔莉雅 · 海风里的尾巴防线",
+    "title": "拉芙塔莉雅 · 边境港湾的海风午后",
     "category": "海滨度假",
     "characterId": "raphtalia",
     "outfitId": "sfw_beach",
-    "description": "旅途抵达海边后，她换上红棕色系的端庄泳装，坐在木质海滩椅上给尾巴擦干；浪花扑到凉鞋边，她抬手挡住阳光，耳朵和尾巴同时因为海风欢快地动起来。",
-    "location": "frontier harbor beach",
-    "action": "海滩椅上整理尾巴并抬手遮阳，海浪溅到鞋边时耳尾一起欢快晃动",
+    "description": "阳光明亮的边境港湾沙滩上，她安坐在低矮木质躺椅上抬手遮阳，望向不断涌上湿沙的白色浪花。",
+    "location": "晴朗开阔的边境港湾细沙滩",
+    "action": "斜坐在帆布海滩躺椅上，一手轻抬遮在额前挡住耀眼阳光，另一手扶住扶手，目光追逐拍岸浪花",
     "timeOfDay": "日间",
-    "lighting": "clear summer sun with sea-sparkle reflections",
-    "camera": "medium shot",
-    "mood": "冒险间隙的活力假日",
+    "lighting": "明媚日间阳光洒在海面与沙滩上，波光粼粼反射出清亮暖光",
+    "camera": "微低斜角宽幅构图，收入湛蓝海平面与远处帆船",
+    "mood": "明快清新、惬意舒展",
     "sceneTags": [
       "swimsuit",
       "one_piece_swimsuit",
@@ -30,21 +30,39 @@
       "sun_hat",
       "laughing"
     ],
-    "promptProse": "Seated in the beach chair, she holds the cloth around her tail on her lap with one hand, shading her eyes with the other in the sea breeze.",
+    "promptProse": "She relaxes sideways on a weathered wooden beach lounge chair, raising one palm to shield her brow from bright sunlight while gazing off-camera toward foaming waves rushing up the shoreline. The slatted chair arm, a colorful straw parasol pole, and a woven picnic basket rest solidly in the foreground. Small details include scattered white seashells, a canteen resting half-buried in pale sand, and a tiny wooden wind-vane marker stuck beside the blanket edge. To the left stretches the shimmering turquoise harbor dotted with distant wooden sails, to the right rise low grassy coastal dunes, and behind her curves the sunlit stone harbor wall. Crisp midday sun clashes with cool translucent sea spray as curling froth splashes softly near the chair leg, captured from a candid low diagonal wide angle.",
     "promptTokens": [
-      "sitting",
-      "holding towel",
-      "drying tail",
-      "beach chair",
-      "sea",
-      "summer",
-      "shading eyes",
-      "sunlight",
-      "water reflection",
-      "medium shot"
+      "lounging on beach chair",
+      "shielding eyes with hand",
+      "off-camera gaze",
+      "watching ocean waves",
+      "frontier harbor beach",
+      "wooden lounge chair",
+      "straw parasol",
+      "woven picnic basket",
+      "pale sandy shore",
+      "scattered seashells",
+      "canteen in sand",
+      "turquoise ocean",
+      "foaming waves",
+      "sea spray splash",
+      "distant sailboats",
+      "coastal dunes",
+      "stone harbor wall",
+      "bright midday sun",
+      "sparkling water",
+      "clear blue sky",
+      "fresh breeze",
+      "airy atmosphere",
+      "cheerful mood",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "sunlit highlights"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +74,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand holds the cloth around her tail on her lap; the other shades her eyes."
+    "animaCaption": "She relaxes on a wooden beach lounge chair, shielding her brow with one hand while watching foaming waves off-camera. The slatted chair frame, a straw parasol pole, and a woven picnic basket anchor the foreground. Scattered seashells, a half-buried canteen, and a wooden marker add natural beach clutter. Shimmering harbor waters with distant sails lie left, grassy dunes rise right, and a stone harbor wall curves behind. Bright midday sun catches cool sea spray splashing softly, framed from a low diagonal wide angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden beach chair and straw parasol",
+        "bbox": [
+          0.12,
+          0.04,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "woven picnic basket with scattered seashells",
+        "bbox": [
+          0.64,
+          0.62,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "turquoise harbor water with gentle waves",
+        "bbox": [
+          0.24,
+          0.64,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

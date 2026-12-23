@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_sfw_b8_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 59,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "futaba_rio_sfw_b8_02",
-    "title": "双叶理央 · 图书馆最深处的高深书籍",
+    "title": "双叶理央 · 图书馆最深处的物理书",
     "category": "日常生活",
     "characterId": "futaba_rio",
     "outfitId": "sfw_casual",
-    "description": "图书馆角落，她抱着一摞远超高中水平的物理书找座位，眼镜稍稍滑下鼻梁；找到位置后立刻进入阅读状态，周围喧嚣与她无关。",
-    "location": "图书馆物理书区",
-    "action": "在图书馆找到座位后，将书堆放在桌旁，翻开最上层的物理书用指尖跟读",
+    "description": "午后极安静的图书馆物理书区木桌旁，她把厚重参考书叠在桌角，垂眼用指尖沿着密密麻麻的公式行间轻缓跟读。",
+    "location": "图书馆最深处的物理学书区阅览桌",
+    "action": "安静地坐在靠里的原木阅览桌前，身旁叠着几本厚重物理学典籍，指尖轻点翻开的书页公式行间专注跟读。",
     "timeOfDay": "日间",
-    "lighting": "afternoon_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "高侧窗洒下柔和均净的午后日光，深色书架间泛着沉静的木质暗影。",
+    "camera": "沿阅览桌微斜拍摄，前景书堆与绿色阅览灯营造沉浸的静谧感。",
+    "mood": "专注、理性、仿佛时间在泛黄纸页间放慢了流速。",
     "sceneTags": [
       "library",
       "physics_books",
@@ -30,23 +30,40 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Seated with the stack of physics books beside her, she opens the top volume and follows its argument with a fingertip. Afternoon light falls across the pages at the quiet library table.",
+    "promptProse": "She sits at a quiet oak reading table deep in the physics section of a library in the afternoon, guiding one fingertip beneath printed equations across a heavy open textbook while gazing down at the page. Stacked to her side are three thick hardcover volumes, a brass reading lamp switched on, and a clear mechanical pencil beside a narrow paper pad. study clutter dots the wooden surface, including tiny colorful sticky tabs bristling from book edges, an eraser crumb near the binding, a small cork coaster, and a worn canvas pen pouch. Left, towering dark shelves carry rows of numbered journals, right, muted window daylight slips across waxed floorboards, and behind, vacant tables fade into calm shadow. Crisp cool daylight blends with the warm amber pool under the desk lamp, in a candid angled perspective.",
     "promptTokens": [
-      "sitting",
-      "library table",
-      "stack of books",
-      "open physics book",
-      "reading",
-      "finger on page",
-      "glasses",
-      "focused expression",
-      "bookshelves",
-      "warm afternoon light",
-      "profile",
-      "medium shot"
+      "library",
+      "afternoon",
+      "photo background",
+      "physics section",
+      "oak reading table",
+      "seated pose",
+      "off-camera gaze",
+      "reading textbook",
+      "finger following text",
+      "open book",
+      "printed equations",
+      "hardcover stack",
+      "brass reading lamp",
+      "sticky tabs",
+      "mechanical pencil",
+      "pen pouch",
+      "cork coaster",
+      "dark bookshelves",
+      "numbered journals",
+      "waxed floorboards",
+      "vacant tables",
+      "cool window light",
+      "warm lamp pool",
+      "quiet focus",
+      "candid angled framing",
+      "foreground books",
+      "natural clutter",
+      "calm solitude",
+      "academic mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seated in a quiet corner of the library beside a tall stack of physics texts, she leans over an open volume and traces a line with one fingertip, her glasses slipping slightly. Soft afternoon light falls across the pages."
+    "animaCaption": "She sits quietly at an oak table deep in a library physics section, guiding one fingertip across equations in an open textbook while gazing down. Three thick hardcovers, a glowing brass lamp, and a mechanical pencil rest nearby. Sticky tabs, tiny eraser crumbs, and a canvas pen pouch add authentic study detail. Tall dark shelves line the left, soft daylight brightens the right, and empty tables recede behind her. Cool daylight meets warm lamp glow in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open physics textbook with equations and sticky tabs",
+        "bbox": [
+          0.6,
+          0.4,
+          0.86,
+          0.7
+        ]
+      },
+      {
+        "caption": "glowing brass reading lamp beside stacked thick hardcovers",
+        "bbox": [
+          0.34,
+          0.68,
+          0.8,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall dark wooden bookshelves filled with numbered journals",
+        "bbox": [
+          0.09,
+          0.04,
+          0.68,
+          0.26
+        ]
+      }
+    ]
   }
 }

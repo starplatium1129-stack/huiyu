@@ -1,37 +1,55 @@
 {
   "kind": "blueprint",
   "id": "pc_lucy_cyberpunk_rooftop_lunar_receiver",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3927,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_lucy_cyberpunk_rooftop_lunar_receiver",
     "characterId": "lucy_cyberpunk",
     "outfitId": "cyber_streetwear",
-    "title": "露西 · 让月球避开天线尖",
+    "title": "露西 · 沃森区天台的月球信号接收器",
     "category": "都市夜话",
     "description": "天台的新广告牌亮得晃眼，露西顺着检修步道多走了几步，直到月球从旧天线的尖端旁探出来。她靠着扶栏，把手里的接收器调到只剩几粒杂声。深色网眼背心和牛仔短裤被远处的蓝光描出边缘。",
-    "location": "沃森区天台检修步道",
-    "action": "一手转小接收器的旋钮，另一手撑住栏杆抬头寻找月球。",
+    "location": "深夜霓虹闪烁的沃森区高处天台检修步道与栏杆旁",
+    "action": "单膝半跪在检修步道的金属栏杆边，一手细心转动小型信号接收器的旋钮，另一手扶住栏杆抬头寻找避开天线尖端的皎洁月球",
     "timeOfDay": "深夜",
     "lighting": "moonlight and neon rim lighting",
-    "camera": "full body, from behind",
+    "camera": "atmospheric cyberpunk rooftop low angle framing silhouettes of tangled antenna spires against a luminous full moon",
     "mood": "出神",
     "promptTokens": [
-      "rooftop",
-      "railing",
-      "moon",
-      "night",
-      "cityscape",
+      "1girl",
+      "solo",
+      "kneeling",
+      "one knee down",
+      "adjusting receiver",
+      "hand on railing",
       "looking up",
-      "full body",
-      "neon lights",
-      "moonlight",
-      "from behind"
+      "profile view",
+      "calm focus",
+      "night",
+      "full moon",
+      "cyberpunk rooftop",
+      "metal catwalk",
+      "antenna spires",
+      "steel railing",
+      "signal receiver",
+      "coiled cables",
+      "cooling vents",
+      "neon haze",
+      "cyan glow",
+      "magenta accents",
+      "silver moonlight",
+      "deep shadows",
+      "sci-fi atmosphere",
+      "low angle",
+      "wide shot",
+      "quiet solitude",
+      "dramatic sky"
     ],
-    "promptProse": "On a Watson rooftop catwalk, she turns the dial of a handheld receiver, braces the rail with her other hand, and looks up as the moon clears an antenna. Blue light from a billboard catches the edge of the rail.",
-    "animaCaption": "She stops adjusting the receiver once the moon is clear of the antenna.",
+    "promptProse": "She kneels neatly on one knee along a narrow metal maintenance walkway on a high urban rooftop deep at night. One hand braces lightly against the cool steel railing while her opposite fingers carefully tune a compact dial on a glowing portable signal receiver. Tilting her chin gracefully upward, she looks past the jagged silhouette of rooftop antenna spires toward a bright pale full moon hanging in the hazy night sky. Tangled power conduits, humming cooling vents, distant holographic billboards, and steel catwalk grating weave rich nocturnal depth. Cool cyan and magenta city haze rises from below, blending smoothly with crisp silver moonlight shining across her pale hair.",
+    "animaCaption": "Late at night on a high neon-lit rooftop catwalk, she kneels on one knee beside the steel railing adjusting a compact portable receiver. Her fingertips turn the small illuminated dial carefully while her other hand steadies lightly on the metal bar. Tilting her face skyward, she seeks the bright full moon peeking just clear of dark silhouette antenna spires. Metal grating, coiled rooftop cables, and glowing distant urban haze fill the elevated nocturnal scene. Cool cyan shadows meet crisp silver moonlight tracing delicate highlights along her profile.",
     "sceneTags": [
       "rooftop",
       "railing",
@@ -51,6 +69,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact glowing lunar signal receiver",
+        "bbox": [
+          0.5,
+          0.42,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "silhouette rooftop antenna spires against night sky",
+        "bbox": [
+          0.04,
+          0.66,
+          0.72,
+          0.94
+        ]
+      },
+      {
+        "caption": "luminous full moon in hazy indigo sky",
+        "bbox": [
+          0.06,
+          0.14,
+          0.24,
+          0.3
+        ]
+      }
+    ]
   }
 }

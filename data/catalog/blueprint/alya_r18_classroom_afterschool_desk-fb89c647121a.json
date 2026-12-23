@@ -1,49 +1,61 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_classroom_afterschool_desk",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 784,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐在课桌边缘，制服上衣完全敞开露出饱满雪乳，黑丝褪到脚踝微卷",
+    "action": "侧坐在靠窗木桌边缘，双肘轻撑桌面，手指拨弄垂落的页角，目光落在窗外渐沉的霞光里。",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "medium shot, eye level, desk edge framing",
+    "camera": "斜侧抓拍视角，前景课桌椅角虚化，窗外夕云与楼影在后景铺展。",
     "category": "成人",
     "characterId": "alisa_mikhailovna_kujou",
-    "description": "夕阳落尽后的空私人工作室门扉紧锁，艾莉坐在最靠窗的课桌边缘，成年礼服制服上衣扣子被完全解开，雪白的胸口因急促的喘息而剧烈起伏。她咬着下唇抓住你的领带——「门已经反锁了……在被其他人发现之前，快一点……」",
+    "description": "夕阳斜照空荡的私人工作室，浮尘在金色光柱里缓缓飘浮，木桌散着摊开的笔记本。",
     "id": "alya_r18_classroom_afterschool_desk",
     "kreaStyleHint": "",
-    "lighting": "dramatic warm orange sunset illumination casting long shadows",
-    "location": "放学后空无一人的私人工作室",
-    "mood": "禁断刺激与满面潮红",
+    "lighting": "低角度橘红夕照穿过百叶窗，在地板与木桌上切出明暗交错的斜纹光带。",
+    "location": "放学后安静的私人工作室，靠窗长桌与黑板相对。",
+    "mood": "微暖、宁静、余韵",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "seirei_uniform",
-    "promptProse": "Seated on the window-side desk in the locked studio, she catches the viewer's tie with one hand and braces the other beside the papers, her black stockings gathered at her ankles. Low orange sunlight casts long desk shadows across the empty room.",
+    "promptProse": "She perches lightly on the edge of a sunlit timber worktable, resting one hand against the smooth grain while turning her gaze off-camera toward the glowing horizon. Open spiral notebooks, a neat stack of textbooks, and a brass desk lamp sit across the foreground desk surface. Scattered colored pencils, a half-used eraser, and loose index cards create authentic late-afternoon clutter. To the left rises a tall chalkboard streaked with faint chalk dust, while wide window frames on the right overlook distant rooftops beneath burning sunset clouds. Deep amber sunset rays slice across cool shadowed corners as fine dust motes drift upward, photographed from a candid tilted angle.",
     "promptTokens": [
-      "private studio",
-      "desk",
-      "sitting",
-      "open blouse",
-      "black stockings",
-      "holding necktie",
-      "sunset",
-      "white blouse",
-      "blue pleated skirt",
-      "red ribbon tie",
-      "blush",
-      "hand on desk",
-      "papers",
-      "stockings at ankles",
-      "window light",
-      "long shadow",
-      "medium shot"
+      "perching on desk",
+      "hand on table",
+      "off-camera gaze",
+      "looking out window",
+      "sunset glow",
+      "empty study room",
+      "after school",
+      "wooden worktable",
+      "open notebook",
+      "stacked textbooks",
+      "brass desk lamp",
+      "scattered pencils",
+      "eraser",
+      "index cards",
+      "chalkboard",
+      "chalk dust",
+      "tall windows",
+      "distant rooftops",
+      "twilight clouds",
+      "dust motes",
+      "amber sunlight",
+      "cool shadows",
+      "warm and cool contrast",
+      "tilted angle",
+      "candid framing",
+      "nostalgic mood",
+      "quiet atmosphere",
+      "shallow depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "private_studio",
@@ -55,7 +67,42 @@
       "intimate"
     ],
     "timeOfDay": "黄昏",
-    "title": "艾莉莎·米哈伊洛夫娜·九条 · 放学后的空私人工作室·课桌上的私语",
-    "animaCaption": "One hand catches the viewer's tie; the other braces beside the papers on the desk."
+    "title": "艾莉莎 · 放学后的黄昏工作室",
+    "animaCaption": "She perches on the edge of a warm wooden desk, fingertips resting on the wood while she gazes off-camera out the sunset window. Open notebooks, stacked textbooks, and a small brass lamp occupy the midground tabletop. Loose pencils, a rubber eraser, and stray index cards clutter the edge. A dusty chalkboard stands on the left wall, and tall windows line the right side facing distant twilight roofs. Golden sunset light contrasts sharply with cool evening shadows while dust motes float softly, captured from a candid angled view.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "open spiral notebooks and scattered pencils on wooden desk",
+        "bbox": [
+          0.58,
+          0.08,
+          0.88,
+          0.42
+        ]
+      },
+      {
+        "caption": "green chalkboard streaked with faint white chalk dust",
+        "bbox": [
+          0.12,
+          0.04,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall sunset window overlooking distant town rooftops",
+        "bbox": [
+          0.1,
+          0.74,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

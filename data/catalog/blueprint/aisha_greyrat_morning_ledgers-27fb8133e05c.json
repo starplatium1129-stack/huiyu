@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_morning_ledgers",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 484,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "aisha_greyrat_morning_ledgers",
-    "title": "爱夏·晨光中的账目核对",
+    "title": "爱夏 · 晨光中的账目核对",
     "outfitId": "maid_uniform",
-    "action": "左手压住账册，右手用羽毛笔圈出一项数字",
-    "location": "格雷拉特宅邸书房",
+    "action": "坐在木椅前俯身左手压稳厚重账册，右手握羽毛笔认真圈出一项关键数字",
+    "location": "清晨阳光洒满的宅邸书房长桌前",
     "timeOfDay": "清晨",
     "lighting": "温暖的窗边晨光",
     "mood": "专注而从容",
-    "camera": "three-quarter medium shot across sunlit study desk framing ledger, quill, and raised eyebrow",
+    "camera": "wide warm morning-study framing highlighting tall sunlit drapes, stacked parchment ledgers, and brass inkwell，宽画幅",
     "category": "日常",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "maid",
       "manor",
@@ -25,25 +25,37 @@
       "fantasy"
     ],
     "description": "晨光从书桌左侧照入。爱夏坐在桌后，左手压住摊开的账册，右手的羽毛笔停在刚圈出的数字上，眉梢微挑。深褐连衣裙与白色围裙保持整齐；前景的收据束与后方的分类书架交代宅邸事务，焦点落在脸、笔尖和账页之间。",
-    "promptProse": "Framed in a crisp three-quarter medium shot behind a wooden study desk at dawn, Aisha sits pressing an open manor ledger flat with her left hand while pausing her quill above a circled figure, one eyebrow subtly lifted. Warm morning light streams from the left window across bundled receipts and neatly ordered bookshelves behind her.",
+    "promptProse": "Inside a bright estate study bathed in crisp morning gold, she sits upright leaning attentively over a broad timber desk laid neatly with heavy leather-bound account books. Her left palm holds the thick parchment spread firmly flat while her right hand guides a white quill pen to circle a neat column figure with crisp ink precision. Bright slanted sunlight streams past billowing sheer drapes, illuminating floating dust motes, a brass inkwell, and stacked tied bundles of household receipts. Tall paneled bookshelves, potted parlor ferns, and warm parquet flooring enrich the orderly aristocratic room behind her chair. Clear golden brightness and disciplined handwork turn quiet morning bookkeeping into a polished, lively scene.",
     "promptTokens": [
-      "manor study",
-      "wooden desk",
-      "sitting",
-      "open ledger",
-      "holding quill",
-      "writing",
-      "raised eyebrow",
+      "1girl",
+      "seated",
+      "leaning forward",
+      "quill pen",
+      "account ledger",
+      "parchment book",
       "focused expression",
       "looking down",
-      "paper receipts",
+      "brass inkwell",
+      "receipt bundles",
+      "estate study",
+      "tall windows",
+      "morning sunlight",
+      "sheer drapes",
+      "dust motes",
       "bookshelves",
-      "early morning",
-      "warm morning window light",
-      "soft side lighting",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "parlor fern",
+      "parquet floor",
+      "wooden desk",
+      "crisp shadows",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "fantasy manor",
+      "warm gold palette",
+      "orderly mood",
+      "natural light",
+      "ink detail",
+      "bright morning"
     ],
     "adult": false,
     "characterId": "aisha_greyrat",
@@ -54,6 +66,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "In a three-quarter medium shot at the morning study desk, she sits holding an open ledger flat with her quill paused over an entry, eyebrow slightly lifted in warm side window light."
+    "animaCaption": "Seated briskly at a wide sunlit estate desk in early morning, she leans forward flattening a thick parchment ledger with her left hand. With her right hand, she dips a crisp white quill pen carefully circling a neat entry along the inked column. Brilliant golden daylight flows past tall draped windows, glancing off a brass inkwell, sealing wax, and orderly receipt bundles. Classic timber bookshelves and polished floor planks surround the bright, industrious workspace. Vibrant morning clarity and crisp parchment texture establish an alert, capable atmosphere.",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "account ledger",
+        "bbox": [
+          0.52,
+          0.34,
+          0.84,
+          0.72
+        ]
+      },
+      {
+        "caption": "brass inkwell",
+        "bbox": [
+          0.44,
+          0.7,
+          0.58,
+          0.8
+        ]
+      },
+      {
+        "caption": "wooden desk",
+        "bbox": [
+          0.5,
+          0.1,
+          0.96,
+          0.94
+        ]
+      }
+    ]
   }
 }

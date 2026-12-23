@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1460,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
-    "action": "推过去缝好的软垫，收好双手期待猫咪试坐。",
+    "action": "跪坐在木回廊边轻轻推过去缝好的软垫，收起双手满眼期待看着猫咪",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, environmental portrait",
+    "camera": "low porch angle framing veranda boards, cushion, and sunlit garden，宽画幅",
     "category": "日常生活",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -19,30 +19,42 @@
     "id": "kanroji_mitsuri_sfw_b6_03",
     "kreaStyleHint": "anime_portrait_sharp",
     "lighting": "soft garden-reflected light",
-    "location": "庭院廊下",
+    "location": "木质庭院檐下回廊",
     "mood": "自然日常",
     "negativeTokens": [],
     "outfitId": "sfw_refined_daily",
-    "promptProse": "Framed in a heartwarming three-quarter medium shot along the shaded wooden veranda overlooking a sunlit garden, Mitsuri kneels neatly in seiza with both hands tucked excitedly on her lap, holding back a cheer with a beaming smile as a tabby cat gingerly tests one paw on the soft cushion she sewed. Warm garden-reflected afternoon light bathes the veranda.",
+    "promptProse": "Along a sunlit wooden veranda overlooking a lush Japanese garden, she sits kneeling lightly as she gently slides a freshly stitched plump cat cushion toward a curious stray calico perched nearby. Drawing her hands softly back to her lap, she tilts her head with a sparkling, hopeful smile directed entirely at the small cat. A small wooden sewing box, colorful thread spools, and round embroidery hoop rest neatly on a low bamboo tray beside her knee. Beyond the veranda edge, dappled maple shade drifts across mossy stepping stones and a tranquil stone basin glistening in afternoon warmth. Rich wood grain and crisp green foliage fill the scene with breezy, heartwarming domestic charm.",
     "promptTokens": [
       "japanese wooden veranda",
-      "garden background",
-      "seiza",
-      "kneeling",
-      "hands on lap",
-      "hand-sewn cushion",
-      "tabby cat",
-      "cat stepping on cushion",
-      "looking down",
-      "joyful restrained smile",
-      "afternoon",
-      "soft garden-reflected light",
+      "afternoon sunlight",
+      "kneeling gentle pose",
+      "freshly sewn cushion",
+      "small calico cat",
+      "off-camera warm smile",
+      "hands gathered calmly",
+      "wooden sewing box",
+      "pastel thread spools",
+      "bamboo tray",
+      "dappled maple shade",
+      "mossy stepping stones",
+      "stone garden basin",
+      "lush green garden",
+      "polished wood grain",
+      "low porch angle",
+      "traditional courtyard",
+      "heartwarming mood",
+      "natural bounced sun",
+      "soft foliage shadows",
+      "breezy calm atmosphere",
+      "quiet afternoon craft",
+      "detailed garden view",
+      "shallow background blur",
       "warm wood tones",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "crisp daylight",
+      "tranquil domestic scene",
+      "solo human figure"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "seiza",
@@ -58,6 +70,41 @@
     ],
     "timeOfDay": "afternoon",
     "title": "甘露寺蜜璃 · 给猫咪缝的小软垫",
-    "animaCaption": "In a three-quarter medium shot on a garden veranda, she kneels in seiza with hands gathered on her lap and a beaming restrained smile as a tabby cat steps onto a handmade cushion in soft afternoon light."
+    "animaCaption": "On a sunlit wooden veranda beside a quiet garden, she kneels gracefully while pushing a freshly sewn plush cushion toward a small calico cat. Her hands gather gently as she watches the cat with a warm, eager smile directed off-camera. A tidy wooden sewing box and spools of pastel thread rest on a bamboo tray beside her. Soft maple leaf shadows dapple mossy garden stepping stones and a sunlit stone water basin outside. Breezy afternoon brightness wraps the traditional porch in gentle, affectionate peace.",
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "plush cat cushion",
+        "bbox": [
+          0.64,
+          0.5,
+          0.86,
+          0.72
+        ]
+      },
+      {
+        "caption": "small calico cat",
+        "bbox": [
+          0.52,
+          0.68,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "wooden sewing box",
+        "bbox": [
+          0.64,
+          0.08,
+          0.84,
+          0.24
+        ]
+      }
+    ]
   }
 }

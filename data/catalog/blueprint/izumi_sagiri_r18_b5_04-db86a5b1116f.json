@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1536,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_04",
-    "title": "和泉纱雾 · 壁橱深处抱枕自持的哭腔宣泄",
+    "title": "和泉纱雾 · 壁橱深处抱枕自持的安静独处",
     "category": "私密自持",
     "characterId": "izumi_sagiri",
     "description": "躲在最安心的小壁橱里。纱雾整个人抱紧了画有正宗小说的抱枕，光着下身仰躺在柔软的备用被褥上。手指在湿成一片的私处急速抽弄，泪水止不住地从蓝眼睛里涌出来——「笨蛋哥哥……为什么就是不懂成年女性子的心思……哈啊……哥哥……正宗哥哥……」",
-    "location": "纱雾房间大壁橱·午夜",
-    "action": "仰卧壁橱被褥抱紧抱枕自抚，双腿微屈大开，眼角泪崩哭腔娇喘",
+    "location": "午夜微光透入的卧室宽大壁橱软垫角落",
+    "action": "安静蜷卧在柔软被褥铺就的壁橱深处，双臂环抱松软大抱枕，闭眼倾听夜色中的细微声响",
     "timeOfDay": "night",
     "lighting": "liquid_reflection_lighting",
-    "camera": "high angle, from above, intimate medium shot",
+    "camera": "wide cozy alcove angle peeking gently past the slightly ajar wooden closet doors toward soft cushions and dim screen glow",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "closet",
@@ -29,29 +29,40 @@
       "from_above",
       "medium_shot"
     ],
-    "promptProse": "Captured from an intimate high angle above the secluded closet futon piled with soft blankets, unclothed adult Sagiri lies on her back with bent, parted knees and teary flushed cheeks. One arm hugs a body pillow tightly against her bare chest while her other hand rests between her thighs in quiet, breathless release.",
+    "promptProse": "Tucked safely inside a spacious wooden closet nook lined with plush folded bedding, she curls peacefully on her side clutching a soft oversized bolster pillow tightly against her chest. Her eyelids stay gently closed with a quiet, vulnerable expression as faint pastel light from a distant desk lamp spills dimly across the tatami-like cushion pad. Sliding wooden doors parted halfway frame the snug hideaway like a quiet stage, revealing stacked sketchbooks and a small plush mascot perched nearby along the upper shelf. Soft cotton wrinkles, warm shadows tucked into timber corners, and hushed midnight stillness give the sheltered recess a deeply comforting aura. Delicate rim glow along the pillow edge emphasizes the calm, dreamy privacy of her late-night retreat.",
     "promptTokens": [
-      "adult",
-      "closet",
-      "futon",
-      "dakimakura",
+      "1girl",
+      "curled on side",
       "hugging pillow",
-      "topless",
-      "bottomless",
-      "on back",
-      "spread legs",
-      "masturbation",
-      "tears",
-      "hand between legs",
-      "bent knees",
-      "blankets",
-      "soft lighting",
-      "high angle",
-      "from above",
-      "medium shot"
+      "bolster pillow",
+      "closed eyes",
+      "peaceful expression",
+      "closet nook",
+      "sliding wooden door",
+      "folded bedding",
+      "cotton quilt",
+      "plush mascot",
+      "sketchbooks",
+      "upper shelf",
+      "dim ambient light",
+      "pastel glow",
+      "midnight",
+      "indigo shadows",
+      "modern bedroom",
+      "snug alcove",
+      "timber panels",
+      "soft wrinkles",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "quiet privacy",
+      "comforting mood",
+      "photo background",
+      "warm shadows",
+      "restful scene"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -66,6 +77,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Viewed from an intimate high angle inside the softly lit closet futon, unclothed adult Sagiri lies back among spare blankets with bare breasts and spread knees, clinging to a body pillow with one arm while her tear-flushed face trembles as her other hand touches between her thighs."
+    "animaCaption": "Curled softly on her side inside a cushioned wooden closet nook at midnight, she hugs a plump oversized bolster pillow calmly against her chest. Her eyes remain gently shut in quiet repose, insulated by thick folded quilts and soft pillows piled along the sheltered wall. Dim ambient glow filters softly past the half-open sliding closet door, tracing gentle edges across stacked notebooks and small plush figures tucked overhead. Warm timber panels and deep indigo room shadows create a snug, protective sense of enclosure. Soft fabric textures and calm twilight lighting evoke restful, introspective solitude.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "bolster pillow",
+        "bbox": [
+          0.44,
+          0.36,
+          0.78,
+          0.68
+        ]
+      },
+      {
+        "caption": "sliding door",
+        "bbox": [
+          0.04,
+          0.04,
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "caption": "folded bedding",
+        "bbox": [
+          0.62,
+          0.18,
+          0.96,
+          0.86
+        ]
+      }
+    ]
   }
 }

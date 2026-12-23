@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_snow_letter",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2846,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "pramanix_arknights_snow_letter",
     "characterId": "pramanix_arknights",
@@ -12,11 +12,11 @@
     "title": "初雪 · 窗前的来信",
     "category": "泰拉日常",
     "description": "客舍窗棂覆着薄霜。初雪用指尖压平家书的一角，读到熟悉的字迹时停了片刻，桌上的热茶还在冒气。",
-    "location": "山中客舍",
-    "action": "坐在窗边拆开家书",
+    "location": "清晨雪山客舍的靠窗木榻旁",
+    "action": "安静坐在铺着软垫的窗前矮榻上，双手轻展开刚拆封的纸质家书细读",
     "timeOfDay": "清晨",
     "lighting": "雪地反射的冷白晨光",
-    "camera": "中景，侧面看见书信与窗外",
+    "camera": "wide serene mountain-lodge composition framing frosted timber window lattices, snow-draped pines, and the folded letter，宽画幅",
     "mood": "安静",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,81 @@
       "morning light",
       "medium shot"
     ],
-    "promptProse": "At a deep wooden windowsill inside a cozy mountain guesthouse in early morning, Pramanix reads a handwritten letter from home while cradling a steaming cup of herbal tea. Delicate ice crystals pattern the glass pane, through which silent snowflakes drift onto snow-laden evergreen boughs, casting cool, quiet morning snowlight across her thoughtful profile.",
-    "animaCaption": "Seated beside the deep wooden windowsill, she cradles a steaming cup of herbal tea while reading an open letter from home with tender nostalgia. Frosted glass and falling snow outside cast cool, quiet light across her profile.",
+    "promptProse": "Inside a peaceful timber mountain lodge overlooking crisp snow-laden pines, she sits gracefully on a cushioned window alcove holding an opened cream-colored letter between both hands. An unbroken crimson wax seal lies beside the torn envelope upon a low carved tea table, while her serene downward gaze follows lines of handwritten ink. Luminous blue-white snowlight reflects cleanly through lattice wood windows, mingling gently with amber warmth radiating from a small cast-iron brazier beside the floor. Delicate frost ferns trace the outer window corners, framing distant jagged alpine peaks drifting under pale rose dawn clouds. Crisp winter stillness and tender domestic warmth turn the quiet morning correspondence into a contemplative sanctuary.",
+    "animaCaption": "Seated calmly along a padded wooden window bench inside a quiet mountain lodge, she holds an unfolded cream paper letter softly in both hands. Her peaceful eyes scan the neat handwritten lines while a torn envelope and chipped red wax seal rest on the low side table. Crisp morning sunlight reflected from deep snow outside streams through lattice panes, balancing warm amber embers glowing inside a nearby brazier. Frosted evergreens and sunlit alpine ridges rise silently across the serene window view. Clean cool-warm contrast evokes delicate nostalgia and tranquil highland stillness.",
     "promptTokens": [
-      "cozy mountain guesthouse",
-      "wooden windowsill",
-      "sitting",
-      "reading handwritten letter",
-      "steaming herbal tea",
-      "frosted window glass",
-      "falling snow outside",
-      "snowy evergreen boughs",
-      "tender nostalgic expression",
-      "early morning",
-      "cool morning snowlight",
-      "soft winter shadows",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "1girl",
+      "seated",
+      "window bench",
+      "holding letter",
+      "opened letter",
+      "reading",
+      "calm expression",
+      "looking down",
+      "torn envelope",
+      "red wax seal",
+      "carved tea table",
+      "lattice window",
+      "frost on glass",
+      "snow-laden pines",
+      "alpine peaks",
+      "mountain lodge",
+      "wooden interior",
+      "snowlight",
+      "rose dawn",
+      "warm brazier",
+      "amber glow",
+      "cool-warm contrast",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "serene atmosphere",
+      "winter morning",
+      "paper texture",
+      "tranquil mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "opened letter",
+        "bbox": [
+          0.44,
+          0.36,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "lattice window",
+        "bbox": [
+          0.04,
+          0.5,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "tea table",
+        "bbox": [
+          0.62,
+          0.54,
+          0.94,
+          0.88
+        ]
+      }
+    ]
   }
 }

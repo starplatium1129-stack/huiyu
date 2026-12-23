@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3427,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yorha_a2_lingerie_whisper",
     "characterId": "yorha_a2",
-    "title": "A2 · 废墟机油微温的流亡独行",
+    "title": "A2 · 废墟高处的落日余晖与独行时刻",
     "category": "私密内衣",
-    "action": "坐在废墟大楼生锈的工字钢梁边缘，单手扶着破损的大剑剑柄，长发在风中乱舞，机械义体皮肤带着战斗风霜的磨损与划痕，冷漠独眸俯视着残破的世界。",
-    "location": "寄叶部队叛逃后的荒废都市工厂高层，锈蚀钢架外是漫天废墟与落日尘埃",
+    "action": "坐在生锈的工字钢梁边缘，单手扶着破损的大剑剑柄，长发在暮风中飞舞，神色冷峻地俯瞰残破的都市天际线",
+    "location": "荒废都市工厂高层生锈的钢架边缘，外侧是漫天废墟与落日尘埃",
     "timeOfDay": "末日黄昏苍凉时分",
     "lighting": "末日落日的血红余晖照亮废墟工厂，在破损的人工皮肤与金属接缝处拉出长长的冷影",
-    "camera": "from below, wide shot",
+    "camera": "wide three-quarter environmental shot from slightly below the rusted steel beam, angled past jagged girders toward the ruined skyline",
     "mood": "孤独叛逆人造人的苍凉与野性，饱经背叛与杀戮后的冰冷孤傲与内在脆弱",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "寄叶部队叛逃后的荒废都市工厂高层，锈蚀钢架外是漫天废墟与落日尘埃。坐在废墟大楼生锈的工字钢梁边缘，单手扶着破损的大剑剑柄，长发在风中乱舞，机械义体皮肤带着战斗风霜的磨损与划痕，冷漠独眸俯视着残破的世界。 她微微抬眸轻语——“……寄叶的追兵吗？不对……是你。离我远点。在我的系统彻底停转之前……我只想一个人呆着。”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,40 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "steel beam",
-      "hand on sword",
+      "1girl",
+      "solo",
+      "long hair",
+      "wind-blown hair",
+      "perched on beam",
+      "hand on sword hilt",
       "greatsword",
-      "wind",
-      "floating hair",
-      "expressionless",
-      "factory ruins",
-      "wasteland",
-      "dust motes",
+      "looking away",
+      "looking down",
+      "profile view",
+      "stoic expression",
+      "abandoned factory",
+      "ruined city",
+      "rusted steel beam",
+      "broken concrete",
+      "hanging cables",
+      "industrial ruins",
+      "shattered windows",
       "sunset",
+      "dusk",
       "amber light",
-      "from below",
-      "wide shot"
+      "backlighting",
+      "rim light",
+      "dust motes",
+      "atmospheric haze",
+      "wide shot",
+      "low angle",
+      "deep shadows",
+      "dramatic sky",
+      "melancholic mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from a low wide angle high inside the overgrown factory ruins as hazy amber sunset drifts through dust motes, A2 sits alone on a rusted I-beam resting her palm on her weathered greatsword with weary, guarded aloofness.",
-    "animaCaption": "Perched high atop a rusted steel girder inside a collapsed factory overlooking the amber sunset wasteland, she rests one hand on her battered greatsword hilt with windblown hair and cool stoicism wearing a distressed charcoal faux-leather tube top and utility boy-shorts.",
+    "promptProse": "She perches near the edge of a weathered rusted I-beam high inside an abandoned industrial tower at dusk, leaning slightly forward with one hand resting on the worn hilt of a battered greatsword. Her long pale hair sweeps sideways across her shoulders in the hot evening wind while faint scuffs mark the surface of her arms and knees. She gazes downward and away across the shattered concrete skeletons of a ruined metropolis fading into amber haze and drifting ash. Torn steel beams, hanging cables, and fractured window frames frame the foreground and mid-ground with crisp metallic texture and deep industrial shadows. Low golden sunset light backlights her silhouette and ignites the swirling dust motes suspended in the cooling twilight air.",
+    "animaCaption": "High inside an abandoned ruined factory at sunset, she sits on the edge of a rusted steel I-beam with one hand resting on the hilt of a damaged greatsword. Her long pale hair streams in the dusk wind as she looks downward across the broken city skyline below. Warm amber sunlight pierces through missing walls, rim-lighting her profile and illuminating drifting dust in the hollow interior. Jagged girders, coiled cables, and crumbling concrete columns enclose the elevated ledge. Deep cool shadows fill the lower chasm while orange twilight spreads across the distant horizon.",
     "nsfwTokens": [
       "black tube top",
       "leather",
@@ -69,6 +85,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a battle-worn charcoal faux-leather tube top and matching utility boy-shorts fitted with small metal ring clips, exposing her toned midriff, bare shoulders, and weathered android skin.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rusted steel I-beam ledge",
+        "bbox": [
+          0.68,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "damaged greatsword hilt and blade",
+        "bbox": [
+          0.36,
+          0.5,
+          0.88,
+          0.68
+        ]
+      },
+      {
+        "caption": "ruined city skyline in amber sunset haze",
+        "bbox": [
+          0.12,
+          0,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

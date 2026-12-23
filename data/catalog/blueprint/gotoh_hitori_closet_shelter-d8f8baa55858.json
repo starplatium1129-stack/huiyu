@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_closet_shelter",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 999,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "蜷坐于壁橱软垫上，头戴耳机专注看吉他谱",
-    "camera": "medium shot, slightly high-angle three-quarter view peeking into the string-lit closet",
+    "action": "蜷坐在壁橱软垫上，低头专注地翻阅面前的手写吉他乐谱",
+    "camera": "intimate low-angle framing peering past the ajar wooden closet sliding door, warm desk lamp glow contrasting against the dim bedroom behind",
     "category": "现代日常",
     "characterId": "gotoh_hitori",
     "coverageTags": [
@@ -20,25 +20,40 @@
     "mood": "静谧安详",
     "negativeTokens": [],
     "outfitId": "closet_pajamas_casual",
-    "promptProse": "Seen from a snug slightly high three-quarter angle inside her fairy-lit closet hideout, Hitori curls on a floor cushion with over-ear headphones, fretting guitar strings with one hand and picking with the other as her eyes trace the sheet music under warm string lights and cool screen glow.",
+    "promptProse": "Inside the snug interior of a wooden bedroom closet, she curls up cross-legged on a soft folded cushion surrounded by cozy clutter. Her shoulders hunch gently forward as both hands hold open a weathered notebook covered in handwritten guitar tablature. A small battery-powered reading lamp clips onto a shelf overhead, throwing a tight amber pool over the sheet music and her focused downward gaze. An electric guitar rests diagonally against the paneled side wall beside tangled audio cables, cardboard boxes, and a small portable amplifier. The sliding door stays mostly closed, turning the cramped alcove into a quiet, sheltered midnight practice sanctuary.",
     "promptTokens": [
-      "guitar",
-      "microphone",
-      "closet",
-      "string lights",
-      "night",
-      "medium shot",
-      "headphones",
-      "sitting",
-      "curled up",
-      "playing guitar",
-      "sheet music",
-      "screen light",
-      "warm lighting",
-      "slightly high angle",
-      "three-quarter view"
+      "bedroom closet",
+      "curled seated",
+      "floor cushion",
+      "guitar tablature",
+      "handwritten sheet music",
+      "electric guitar",
+      "practice amplifier",
+      "audio cables",
+      "cardboard boxes",
+      "wooden shelves",
+      "sliding door",
+      "clip-on lamp",
+      "warm amber glow",
+      "dim interior",
+      "nighttime",
+      "cozy hideaway",
+      "downward gaze",
+      "focused mood",
+      "hunched posture",
+      "intimate framing",
+      "low-angle",
+      "shallow depth",
+      "cramped alcove",
+      "quiet solitude",
+      "soft shadows",
+      "realistic textures",
+      "wood grain",
+      "indoor lighting",
+      "photo background",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "closet",
       "bedroom",
@@ -54,6 +69,41 @@
     ],
     "timeOfDay": "夜晚",
     "title": "后藤一里 · 壁橱秘密基地",
-    "animaCaption": "Captured from a cozy slightly high three-quarter angle peeking into her cramped string-lit bedroom closet, Bocchi curls on a cushion wearing over-ear headphones, fretting her guitar strings with one hand and picking with the other as she follows the sheet music. Warm fairy lights mingle with cool monitor glow across her quiet hideout."
+    "animaCaption": "She sits curled on a plush floor cushion tucked deep inside a cramped Japanese bedroom closet, leaning intently over a handwritten guitar score. Her eyes trace the chord diagrams carefully beneath the warm cone of a tiny clip-on shelf lamp. Beside her knees sit a compact practice amp, coiled instrument cables, and stacked cardboard storage boxes lining the wooden panels. Cool ambient darkness from the ajar sliding door frames the warm glowing alcove, amplifying the cozy sense of shy solitude. Every corner of the tiny hideaway feels lived-in, quiet, and deeply personal.",
+    "mossCharacterBox": [
+      0.26,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "electric guitar",
+        "bbox": [
+          0.2,
+          0.62,
+          0.86,
+          0.82
+        ]
+      },
+      {
+        "caption": "practice amplifier",
+        "bbox": [
+          0.6,
+          0.1,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "sheet music notebook",
+        "bbox": [
+          0.56,
+          0.36,
+          0.78,
+          0.56
+        ]
+      }
+    ]
   }
 }

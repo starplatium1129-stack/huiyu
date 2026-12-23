@@ -1,42 +1,56 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_bridge_ruins_number666_blade",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2553,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "rose_oriana_bridge_ruins_number666_blade",
-    "title": "萝丝 · 晨光寝殿的蕾丝披肩与初醒",
+    "title": "萝丝 · 晨光废桥碎石上的残刃守望",
     "category": "心海幻境",
     "outfitId": "illusion_bridal_gown",
-    "description": "晨光柔和地洒满雕花实木大床。萝丝身披轻柔纯白的半透明蕾丝披肩缓缓坐起身，微卷的金色长发随意散在肩头。她揉了揉微涩的眼角，回眸看见身旁的少年，露出了如初雪消融般的幸福浅笑。",
-    "location": "spacious sun-drenched bridal bedroom with carved wooden bed and white pillows",
-    "action": "坐在残桥碎石上紧握断刃，披风微卷，泪痕未干却眼神坚定",
+    "description": "晨光初露的古老石桥残垣上，她安静坐在散落的碎石堆边紧握断刃剑柄，眼神坚定望向远方云雾。",
+    "location": "晨雾笼罩的古老石桥残垣碎石处",
+    "action": "稳坐在坍塌石桥的平整断石边缘，双手紧紧握住插在石缝中的古旧断刃剑柄，仰望穿透薄雾的晨曦",
     "timeOfDay": "morning",
-    "lighting": "soft morning sunbeams diffusing through lace curtains onto rumpled bed linens",
-    "camera": "medium shot",
-    "mood": "温存与神圣",
-    "promptProse": "In a tranquil sunlit bedroom, blonde princess Rose Oriana sits up among white pillows draped in a sheer lace shawl, looking over with a sleepy, deeply affectionate morning smile.",
+    "lighting": "清亮金色晨曦冲破灰蒙蒙的废墟云雾，勾勒出断桥与钢刃的锋利轮廓",
+    "camera": "略低斜仰广角构图，突出悲壮史诗与不屈气息",
+    "mood": "坚定肃穆、悲壮希望",
+    "promptProse": "She sits resolutely atop a fallen weathered block of masonry across a ruined stone bridge, gripping the worn hilt of a broken steel blade lodged firmly between cracked flagstones while gazing off-camera toward brightening morning skies. The fractured sword edge, jagged scattered limestone rubble, and a half-buried brass crest anchor the foreground. Atmospheric ruin details include creeping dark moss clinging to carved stone, shallow rainwater puddles mirroring clouds, and stray dried thistle stems fluttering along the gap. To the left plunge mist-filled canyon depths ringed by distant cypress silhouettes, to the right rise the shattered stone arches of the old viaduct, and behind her roll low pale dawn clouds across ancient towers. Radiant golden sunrise shafts cleave cool slate-blue ruin shadows as faint morning wind sweeps fine dust along the bridge, framed from a candid low diagonal wide angle.",
     "promptTokens": [
-      "bedroom",
-      "in bed",
-      "pillows",
-      "white sheets",
-      "sitting up",
-      "lace shawl",
-      "rubbing eye",
-      "sleepy smile",
-      "sweet smile",
-      "soft blush",
-      "morning light",
-      "sunbeams",
-      "window light",
-      "medium shot"
+      "sitting on stone masonry",
+      "gripping broken blade",
+      "off-camera gaze",
+      "looking at morning sky",
+      "ruined stone bridge",
+      "cracked flagstones",
+      "fractured steel sword",
+      "limestone rubble",
+      "brass crest",
+      "creeping moss",
+      "rainwater puddles",
+      "dried thistle stems",
+      "misty canyon depths",
+      "distant cypress trees",
+      "shattered stone arches",
+      "ancient towers",
+      "pale dawn clouds",
+      "golden sunrise shafts",
+      "cool slate-blue shadows",
+      "sweeping wind dust",
+      "resolute solemn mood",
+      "epic quiet hope",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "fantasy ruins",
+      "dramatic lighting"
     ],
-    "animaCaption": "Sitting up among the sunlit white pillows draped in sheer lace, she smiles with sleepy morning tenderness.",
+    "animaCaption": "She sits resolutely on fallen masonry across a ruined stone bridge, gripping a broken steel blade lodged in cracked flagstones while gazing off-camera at brightening skies. The fractured sword, limestone rubble, and brass crest anchor the foreground. Creeping moss, cloud-mirroring puddles, and dry thistle stems enrich the ground. Misty canyon depths plunge left, shattered stone arches rise right, and pale dawn clouds roll behind ancient towers. Golden sunrise cuts slate-blue shadows as morning wind sweeps dust, shot from a low wide angle.",
     "characterId": "rose_oriana",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -44,6 +58,41 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "broken steel blade lodged in cracked flagstones",
+        "bbox": [
+          0.56,
+          0.54,
+          0.92,
+          0.8
+        ]
+      },
+      {
+        "caption": "shattered stone bridge arches rising right",
+        "bbox": [
+          0.08,
+          0.68,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "misty canyon depths and cypress trees left",
+        "bbox": [
+          0.12,
+          0.03,
+          0.66,
+          0.28
+        ]
+      }
+    ]
   }
 }

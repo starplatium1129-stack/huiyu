@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3203,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "acheron_swimsuit_allure",
     "characterId": "acheron",
@@ -14,19 +14,19 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "nihility_cutout_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "黄泉 · 忘川退潮时的静夜浅滩漫步",
-    "action": "手拎黑色平底凉鞋漫步在退潮的平缓沙洲边，任由冰凉浪花没过脚背，侧眸望向身侧同行之人",
-    "location": "夜幕笼罩下的隐秘黑曜石玄武岩浅滩与静谧海湾",
+    "title": "黄泉 · 忘川退潮时的静夜浅滩",
+    "action": "屈膝坐在平滑的湿润玄武岩礁石上，指尖轻触退潮的微凉海水，侧眸望向月色下的海面",
+    "location": "夜幕笼罩的隐秘黑曜石玄武岩浅滩与静谧海湾",
     "timeOfDay": "盛夏月夜",
     "lighting": "清冷皎洁的银白月光洒在墨蓝海面与湿润沙洲上，泛起微光倒影，远处薄雾中浮动幽紫水光",
-    "camera": "medium full shot, low angle tracking shot, cool moonlight atmosphere",
+    "camera": "low wide coastal angle across the mirror-flat tidal pool under moonlight",
     "mood": "清冷静默、若有所思与旅人间的默契陪伴",
     "description": "退潮后的黑曜石玄武岩浅滩浸润在泛白的水光里。黄泉赤足拎着系带凉鞋，踩过退去浪潮留下的细软水痕，深紫长发随夜海长风微扬。她停下脚步，侧头看着并肩走来的人，声音轻而沉静——「海浪的声音很低，像走过了很远的路。不用在意方向……今晚有月亮，走慢一些也无妨。」",
     "sceneTags": [
@@ -40,24 +40,71 @@
       "cool_tones"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hair over one eye",
-      "violet monokini",
-      "cutout swimsuit",
-      "chiffon sarong",
-      "holding sandals",
-      "barefoot",
-      "walking along shoreline",
-      "shallow waves",
-      "night",
-      "moonlight",
-      "calm sea",
-      "cool atmosphere",
-      "cinematic lighting",
-      "depth of field"
+      "moonlit cove",
+      "obsidian basalt",
+      "wet rock ledge",
+      "receding tide",
+      "shallow water",
+      "seated pose",
+      "trailing hand",
+      "water ripples",
+      "off-camera gaze",
+      "serene expression",
+      "silver moonlight",
+      "volcanic sea stacks",
+      "thin sea mist",
+      "indigo night sky",
+      "star reflections",
+      "mirror-like shallows",
+      "dark shoreline",
+      "faint seafoam",
+      "low wide angle",
+      "atmospheric lighting",
+      "cool color palette",
+      "peaceful silence",
+      "coastal horizon",
+      "glossy rocks",
+      "night atmosphere",
+      "depth of field",
+      "cinematic framing",
+      "detailed water"
     ],
-    "promptProse": "Acheron walks barefoot along the wet receding tide at night in her deep-violet cutout monokini and sheer spider-lily sarong, holding her sandals in hand and looking back with a calm, pensive expression under luminous cool moonlight.",
-    "animaCaption": "Cool silvery moonlight washes over the obsidian tide pools as she pauses mid-stride along the calm night shore."
+    "promptProse": "Under a vast midsummer moonlit night, a secluded cove of dark obsidian basalt shelves meets a calm receding tide. She rests seated on a smooth wet rock ledge just above the mirror-like shallows, leaning on one braced palm while her other hand trails lightly across the cool rippling water. Her eyes drift silently outward over the silvered horizon, reflecting quiet composure beneath the pale lunar glow. Jagged volcanic spires frame the far curve of the bay while thin sea mist curls low across the glassy surface. Cool indigo shadows and faint bioluminescent foam edge the dark shoreline in serene stillness.",
+    "animaCaption": "A quiet obsidian basalt cove glistens under a pale midsummer moon. She sits calmly on a low flat volcanic rock ledge beside the shallow tide, trailing one hand through the shimmering water surface. Looking sideways out across the silver bay, her expression remains serene and distant in the moonlight. Dark jagged sea stacks rise through thin coastal mist along the far shoreline while gentle ripples reflect starry sky tones. Indigo shadows, faint pale seafoam, and crisp water reflections establish a hushed nocturnal atmosphere.",
+    "mossCharacterBox": [
+      0.28,
+      0.3,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "flat wet obsidian basalt rock ledge at the water edge",
+        "bbox": [
+          0.58,
+          0.08,
+          0.96,
+          0.72
+        ]
+      },
+      {
+        "caption": "dark jagged volcanic sea stacks rising through mist",
+        "bbox": [
+          0.16,
+          0.58,
+          0.56,
+          0.98
+        ]
+      },
+      {
+        "caption": "moonlit tidal ripples reflecting the pale sky",
+        "bbox": [
+          0.64,
+          0.32,
+          0.98,
+          0.98
+        ]
+      }
+    ]
   }
 }

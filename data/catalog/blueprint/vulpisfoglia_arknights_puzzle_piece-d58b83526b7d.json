@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_puzzle_piece",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2858,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_puzzle_piece",
     "characterId": "vulpisfoglia_arknights",
@@ -12,11 +12,11 @@
     "title": "忍冬 · 最后一块拼图",
     "category": "泰拉日常",
     "description": "桌上的图案只剩一个空位。她把最后一块转了两次才放进去，抬头笑着说，刚才那几分钟只是为了确认方向。",
-    "location": "起居室",
-    "action": "在桌前放下拼图的最后一块",
+    "location": "安静明亮的起居室木桌旁",
+    "action": "坐于木桌前俯身拈起拼图，专注而从容地放下最后一块",
     "timeOfDay": "午后",
     "lighting": "侧窗日光",
-    "camera": "俯视中景，拼图与手部清晰",
+    "camera": "elevated three-quarter wide shot over the polished dining table, completed colorful jigsaw puzzle stretching clearly in front of her",
     "mood": "得意",
     "sceneTags": [
       "sitting",
@@ -26,27 +26,82 @@
       "window light",
       "overhead view"
     ],
-    "promptProse": "In the warm ambient glow of a private lounge, Vulpisfoglia hovers the final wooden piece over an intricate vintage map jigsaw puzzle, smiling with satisfied smile. Polished dark wood tables, leather-bound books, and a glass of scotch on the rocks frame her sharp intellect and leisurely, tactical mind.",
-    "animaCaption": "At a dark wood lounge table beside a glass of scotch and leather-bound books, she holds the final wooden piece poised above an antique map puzzle. A satisfied, sharp smile curves her lips in the warm side light.",
+    "promptProse": "Inside a calm, sunlit sitting room during a quiet afternoon, she sits poised at a wide wooden table facing an almost finished landscape jigsaw puzzle. Holding the single remaining cardboard piece delicately between thumb and forefinger, she lowers it gracefully toward the open gap near the center. A subtle, satisfied calm softens her features as her gaze remains fixed quietly downward on the intricate interlocking pattern. The empty puzzle box lid, a ceramic teapot, and a half-full cup of amber tea wait neatly at the corner of the table. Gentle afternoon light slants through framed windows behind her, warming the quiet room with peaceful domestic patience.",
+    "animaCaption": "Seated attentively at a clean wooden table in a cozy afternoon sitting room, she carefully places the final piece into a large scenic jigsaw puzzle. Her slender fingers hold the tiny piece steady over the empty slot while her calm gaze watches it align neatly. Warm sunlight washes over the textured cardboard surface, a neatly pushed-aside puzzle box, and a small teacup resting beside a saucer. Potted greenery and tall bookshelves sit softly blurred in the peaceful room behind her chair. The quiet afternoon captures understated triumph and gentle domestic warmth.",
     "promptTokens": [
-      "sitting",
-      "private lounge table",
+      "sitting room",
+      "afternoon",
+      "seated at table",
       "jigsaw puzzle",
-      "puzzle piece",
-      "triumphant predatory smile",
-      "vintage map puzzle",
-      "leather-bound books",
-      "glass of scotch",
-      "warm ambient glow",
-      "medium shot"
+      "final piece",
+      "wooden table",
+      "puzzle box lid",
+      "ceramic teapot",
+      "amber tea",
+      "interlocking pieces",
+      "framed window",
+      "potted plants",
+      "bookshelves",
+      "slanting sunlight",
+      "downward gaze",
+      "calm expression",
+      "focused hands",
+      "poised posture",
+      "three-quarter angle",
+      "wide shot",
+      "soft depth",
+      "warm palette",
+      "peaceful mood",
+      "domestic quiet",
+      "soft shadows",
+      "natural light",
+      "scenic puzzle",
+      "clean interior",
+      "unhurried atmosphere",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.8,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "jigsaw puzzle",
+        "bbox": [
+          0.62,
+          0.26,
+          0.94,
+          0.78
+        ]
+      },
+      {
+        "caption": "ceramic teapot",
+        "bbox": [
+          0.42,
+          0.76,
+          0.66,
+          0.92
+        ]
+      },
+      {
+        "caption": "puzzle box lid",
+        "bbox": [
+          0.5,
+          0.06,
+          0.74,
+          0.24
+        ]
+      }
+    ]
   }
 }

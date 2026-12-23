@@ -1,46 +1,55 @@
 {
   "kind": "blueprint",
   "id": "alexia_dojo_afterschool_sparring",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2473,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "alexia_dojo_afterschool_sparring",
     "characterId": "alexia_midgar",
     "outfitId": "midgar_academy_uniform",
-    "title": "阿蕾克希亚 · 放学后道场的木剑对决",
+    "title": "阿蕾克希亚 · 放学后道场的剑憩微喘",
     "category": "剑道切磋",
     "description": "放学后空荡的木地板剑术道场内，阿蕾克希亚单手持单手剑微喘，几缕银发贴在泛红的面颊上，红眸目光灼灼地迎视着对面的席德。",
-    "recommendedSize": "832x1216",
-    "location": "empty polished wooden dojo training hall in late afternoon",
-    "action": "单手持单手剑微喘，几缕银发贴在泛红的面颊上，红眸目光灼灼地迎视着对面的席德",
+    "recommendedSize": "1536x960",
+    "location": "傍晚金光斜照、抛光木地板泛亮的空旷剑道场",
+    "action": "单膝跪坐于光洁的木地板上稳住微喘，单手握持木剑剑柄拄地支撑，泛红面颊挂着不服输的锐利浅笑望向窗外",
     "timeOfDay": "late_afternoon",
     "lighting": "slanting golden sunset beams through dojo lattice windows",
-    "camera": "slightly low three-quarter angle across sunlit wooden dojo floor, cowboy shot, depth of field",
+    "camera": "dynamic low side-angle hugging the glossy dojo floorboards with diagonal sunset beams and airborne dust",
     "mood": "温存与私密",
-    "promptProse": "Shot from a slightly low three-quarter angle across the sunlit wooden dojo floor after sparring, silver-haired Alexia lowers her training sword with panting breath, fierce crimson eyes, and a warm flush under golden window light.",
+    "promptProse": "She kneels poised on one bent knee across the gleaming hardwood floor of an empty sparring dojo bathed in rich late-afternoon sunlight. Resting one hand firmly around the wrapped hilt of a wooden practice sword planted steadily against the floorboards, she pauses mid-breath with shoulders rising gently. A light flush warms her cheeks beneath wispy damp strands as her fierce, competitive gaze looks off-camera down the empty sunlit hall. Wide slatted sliding doors open along the back wall, flooding the polished grain with vivid amber light shafts and glowing floating motes. Cool shadowed rafters and wooden weapon racks line the quiet perimeter, celebrating sharp discipline and quiet pride.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dojo",
-      "polished wooden floor",
-      "lowering wooden training sword",
-      "light sweat",
-      "fierce red eyes",
-      "gentle flush",
-      "sunset",
-      "golden hour",
-      "window light",
-      "warm lighting",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "empty wooden dojo",
+      "late afternoon sunlight",
+      "kneeling on one knee",
+      "wooden practice sword",
+      "hand bracing hilt",
+      "flushed tired cheeks",
+      "determined sharp smile",
+      "off-camera hall gaze",
+      "gleaming hardwood floor",
+      "slatted sliding doors",
+      "diagonal amber sunbeams",
+      "floating golden dust",
+      "wooden weapon rack",
+      "shadowed ceiling rafters",
+      "low side perspective",
+      "spirited athletic focus",
+      "crisp floor reflections",
+      "warm wood grain texture",
+      "quiet sparring pause",
+      "dramatic light contrast",
+      "swept timber hall",
+      "intense competitive charm",
+      "clean architectural geometry",
+      "bright sunlit doorway",
+      "rich honey highlights",
+      "peaceful training stillness"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a slightly low three-quarter angle across the sunlit dojo floor, Alexia lowers her wooden training sword catching her breath with fierce red eyes and a warm flush.",
+    "animaCaption": "Inside an empty wooden training dojo glowing with late afternoon sunlight, she rests gracefully on one knee across the mirror-smooth floorboards. One hand braces firmly atop a wooden practice sword planted upright beside her while her opposite arm relaxes against her bent knee. Slightly flushed from vigorous sparring, she wears a stubborn determined smile turned off-frame toward the open hall doors. Wide golden sunbeams sweep diagonally across gleaming planks, illuminating delicate dust swirling in the quiet room. Dark timber beams, tall wall racks, and crisp warm shadows evoke spirited athletic focus.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -57,6 +66,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden practice sword planted firmly beside her bent knee",
+        "bbox": [
+          0.34,
+          0.56,
+          0.92,
+          0.72
+        ]
+      },
+      {
+        "caption": "gleaming polished hardwood dojo floor catching sunset streaks",
+        "bbox": [
+          0.68,
+          0.04,
+          0.99,
+          0.96
+        ]
+      },
+      {
+        "caption": "wide slatted wooden dojo doorway spilling bright golden sunlight",
+        "bbox": [
+          0.06,
+          0.04,
+          0.64,
+          0.36
+        ]
+      }
     ]
   }
 }

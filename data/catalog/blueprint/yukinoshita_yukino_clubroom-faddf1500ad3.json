@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_clubroom",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 338,
   "createdAt": null,
-  "updatedAt": "2026-10-28T04:03:33.409Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yukinoshita_yukino_clubroom",
-    "title": "雪之下雪乃 · 侍奉部教室",
+    "title": "雪之下雪乃 · 侍奉部窗畔的午后阅读",
     "category": "现代校园",
     "characterId": "yukinoshita_yukino",
-    "description": "午后微风吹拂着旧校舍的窗帘，红茶香气在空旷的侍奉部活动室里袅袅升起。雪乃坐在窗边的旧木椅上静静捧读文库本，听见推门声并未立刻抬头，只是优雅地翻过一页——「既然来了就坐下吧。红茶刚泡好，如果你不介意的话……可以自己倒一杯。」",
-    "location": "侍奉部活动室",
-    "action": "坐在窗边木椅上继续翻文库本，红茶杯放在旁边桌上",
+    "description": "午后柔和日光透过高大的教室玻璃窗洒入安静的侍奉部活动室，她端坐在窗边木椅上垂眸翻阅文库本，热腾腾的红茶在桌上静静冒烟。",
+    "location": "午后安静整洁的侍奉部活动室窗边",
+    "action": "端坐在窗边木质课桌旁的座椅上，双手捧着摊开的文库本轻轻翻页，目光专注停留在书页间，神情沉静优雅。",
     "timeOfDay": "午后",
-    "lighting": "斜窗暖光",
-    "camera": "medium shot",
-    "mood": "清冷专注",
+    "lighting": "斜射午后暖阳穿过百叶帘在木地板与书页上切出柔和条纹光影",
+    "camera": "侧面微俯角中近景构图，以窗框光柱与红茶杯形成纵深层次",
+    "mood": "知性沉静、清冷温和、书香与红茶交织的午后",
     "sceneTags": [
       "service_clubroom",
       "window_chair",
@@ -29,22 +29,39 @@
       "afternoon_window_light",
       "medium_shot"
     ],
-    "promptProse": "Seated by the window, Yukino supports the paperback in one hand and turns a page with the other as the clubroom door opens. Warm window light lies across the paper beside the steaming tea and gently moving curtain.",
+    "promptProse": "She sits upright on a wooden chair beside a sunlit clubroom window, holding an open paperback novel delicately as she flips a page with her gaze fixed calmly on the text. Foreground and midground props feature a worn rectangular wooden desk, a steaming porcelain teacup on a matching saucer, and a slender brass bookmark resting beside a neatly stacked pair of reference books. Everyday clutter stays minimal with a ceramic coaster, an uncapped black fountain pen, and a folded linen handkerchief set near the desk corner. To the left, tall windows framed by sheer curtains overlook green treetops; to the right, rows of spare desks and a green chalkboard fade into the quiet room background. Warm golden sunbeams cut diagonally across cool classroom shade as faint dust motes float in the air, captured in a candid angled profile shot.",
     "promptTokens": [
-      "paperback",
-      "page turning",
-      "black tea",
-      "chair",
-      "clubroom",
-      "afternoon",
-      "sitting",
-      "open book",
-      "turning page",
-      "tea steam",
-      "window light"
+      "sitting on wooden chair",
+      "holding open book",
+      "flipping page",
+      "looking down at book",
+      "off-camera gaze",
+      "clubroom interior",
+      "wooden school desk",
+      "porcelain teacup",
+      "rising steam",
+      "brass bookmark",
+      "stacked books",
+      "ceramic coaster",
+      "fountain pen",
+      "folded handkerchief",
+      "tall school windows",
+      "sheer curtains",
+      "green treetops outside",
+      "spare desks",
+      "green chalkboard",
+      "diagonal afternoon sunbeams",
+      "warm golden light",
+      "cool room shade",
+      "floating dust motes",
+      "candid angled shot",
+      "side three-quarter view",
+      "shallow depth of field",
+      "serene studious mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "school_uniform",
     "coverageTags": [
       "iconic",
@@ -52,6 +69,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand supports the book as the other turns a page toward the opening door."
+    "animaCaption": "She sits on a wooden chair beside a sunlit clubroom window, holding an open paperback novel and turning a page with eyes lowered to the text. A wooden desk holds a steaming porcelain teacup, a saucer, a brass bookmark, and stacked reference books. Minimal clutter includes a ceramic coaster, a black fountain pen, and a neatly folded handkerchief. Tall curtained windows overlook green treetops on the left, while spare desks and a green chalkboard sit in the right background. Diagonal afternoon sunbeams brighten cool shadows as dust motes drift gently in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming porcelain teacup and coaster on the wooden desk",
+        "bbox": [
+          0.58,
+          0.56,
+          0.8,
+          0.76
+        ]
+      },
+      {
+        "caption": "tall sunlit school windows with sheer white curtains",
+        "bbox": [
+          0.08,
+          0.03,
+          0.72,
+          0.27
+        ]
+      },
+      {
+        "caption": "green chalkboard and spare desks in the background",
+        "bbox": [
+          0.22,
+          0.7,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

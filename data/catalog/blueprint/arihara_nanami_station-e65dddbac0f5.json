@@ -1,42 +1,57 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_station",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2445,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "arihara_nanami_station",
     "characterId": "arihara_nanami",
     "outfitId": "yellow_cardigan",
-    "title": "在原七海 · 站台上的等候",
+    "title": "在原七海 · 晨间站台上的等候",
     "category": "日常出行",
     "description": "列车还要等几分钟，七海站在站台边查看路线。她把票收回包里，抬头寻找下一班车的信息。",
-    "location": "train platform",
-    "action": "她把票收回包里，抬头寻找下一班车的信息",
+    "location": "晨光清透的电车高架站台木质长椅旁",
+    "action": "安静坐在站台长椅边缘，一手刚将纸质车票收进随身包内，微微仰头望向悬于上方的列车电子时刻表",
     "timeOfDay": "morning",
     "lighting": "morning daylight",
-    "camera": "slightly low three-quarter platform angle catching her upward glance toward departure board and sunlit tracks, cowboy shot",
+    "camera": "clean diagonal platform framing leading past yellow tactile paving and overhead departure signs toward open morning sky",
     "mood": "从容",
-    "promptProse": "Shot from a crisp slightly low three-quarter perspective along an open-air commuter platform at dawn, Nanami stands behind the yellow tactile line holding her ticket and glancing upward toward the departure display while golden morning light glints down the tracks.",
+    "promptProse": "She sits neatly on a slatted station bench along an open elevated train platform during a crisp early morning. One hand rests beside the clasp of her small travel bag after tucking away a paper ticket while her posture turns slightly toward the tracks. Tilting her face gently upward, she reads the glowing departure times on an overhead electronic board with calm, patient focus. Yellow tactile paving lines, steel canopy pillars, distant suburban rooftops, and parallel iron tracks stretch smoothly toward the bright horizon. Cool silver morning sunlight slants beneath the platform roof, highlighting her hair and casting crisp diagonal shadows across the concrete.",
     "promptTokens": [
-      "open-air commuter train platform",
-      "holding small train ticket",
-      "looking up toward departure board",
+      "1girl",
+      "solo",
+      "seated on bench",
+      "hand on bag",
+      "looking up",
+      "profile view",
+      "calm expression",
+      "patient mood",
+      "morning",
+      "train platform",
+      "wooden bench",
+      "departure board",
+      "overhead canopy",
       "yellow tactile paving",
-      "steel safety railing",
-      "gleaming railway tracks",
-      "golden dawn sunlight",
-      "catenary wires",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "steel pillars",
+      "railway tracks",
+      "distant rooftops",
+      "clear morning sky",
+      "diagonal sunlight",
+      "cool highlights",
+      "crisp shadows",
+      "everyday travel",
+      "wide shot",
+      "leading lines",
+      "clean composition",
+      "peaceful solitude",
+      "shallow depth of field",
+      "photo background"
     ],
-    "animaCaption": "Shot from a crisp slightly low three-quarter angle along the sunlit commuter platform, she holds a train ticket behind the yellow safety line glancing up at the departure board.",
+    "animaCaption": "Along an open train platform in the crisp morning air, she sits neatly on a wooden bench with one hand resting on her travel bag. Her head tilts upward as she checks the glowing departure display suspended beneath the canopy roof. A calm, patient expression settles across her profile while waiting quietly for the approaching train. Yellow tactile strips, steel support columns, and gleaming railway tracks extend into the sunlit distance. Clean early morning light casts crisp diagonal shadows across the paved station floor.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -51,6 +66,41 @@
       "from_below",
       "slightly_low_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "slatted wooden station bench",
+        "bbox": [
+          0.58,
+          0.14,
+          0.94,
+          0.72
+        ]
+      },
+      {
+        "caption": "overhead electronic train departure board",
+        "bbox": [
+          0.06,
+          0.56,
+          0.24,
+          0.88
+        ]
+      },
+      {
+        "caption": "yellow tactile paving and steel canopy pillars",
+        "bbox": [
+          0.46,
+          0.66,
+          0.98,
+          0.98
+        ]
+      }
     ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3498,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rena_liechtenauer_swimsuit_allure",
     "characterId": "rena_liechtenauer",
-    "title": "蕾娜 · 豪华游艇甲板栏杆迎风举起香槟杯的爽朗致意",
+    "title": "蕾娜 · 豪华游艇甲板的举杯致意",
     "category": "夏日海滩",
-    "action": "倚靠在行驶于碧海中的私人白色游艇前端栏杆上，单手高举盛有金黄香槟的高脚杯，金发钻卷随海风张扬飞舞",
-    "location": "碧蓝无垠外海航行中的顶级奢华白色游艇前甲板",
+    "action": "斜倚于游艇洁白平滑的金属栏杆旁，迎着清爽海风高举盛满金色气泡香槟的高脚细杯，明朗大笑望向远方碧海航线",
+    "location": "碧蓝外海航行中的白色游艇前甲板",
     "timeOfDay": "午后碧空",
     "lighting": "外海强烈的明亮日光在洁白甲板与镀铬栏杆上反射出耀眼星芒，香槟杯在阳光下折射出琥珀金光",
-    "camera": "cowboy shot, low angle, luxurious high-seas sailing backdrop, dynamic windblown atmosphere",
+    "camera": "wide exhilarating bow-deck framing tilted gently with sunlit open sea spray",
     "mood": "自信开朗、异国贵族的落落大方与豪情万丈的夏日浪漫",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "游艇劈开深蓝海浪激起两道雪白航迹。蕾娜扶着前甲板金属栏杆，金色双螺旋发辫在海风中如琴弦般律动，象牙白金边比基尼彰显出毫无死角的名门仪态。她举起泛着气泡的香槟杯迎向前方，碧绿双眸闪烁着热烈耀眼的光芒——「为这无边无际的晴空与大海干杯！在我的故乡可没有这么辽阔温热的夏海呢！来吧亲爱的，尽情享受由我为你准备的盛宴吧！」",
     "outfitId": "royal_filigree_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,26 +39,73 @@
       "confident"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "rena liechtenauer (senren banka)",
-      "twin drills",
-      "emerald green eyes",
-      "ivory and gold bikini",
-      "holding champagne glass",
-      "standing on luxury yacht deck",
-      "leaning against ship railing",
-      "open ocean backdrop",
-      "wind blowing hair",
-      "bright summer sun",
-      "dazzling confident smile",
-      "depth of field",
-      "sunlight"
+      "luxury yacht deck",
+      "teak wood planking",
+      "chrome bow railing",
+      "leaning sideways",
+      "golden champagne flute",
+      "raised toast hand",
+      "cobalt open ocean",
+      "white sea wake",
+      "bright afternoon sun",
+      "crisp ocean breeze",
+      "radiant joyful smile",
+      "horizon gaze",
+      "sparkling sea spray",
+      "maritime rigging",
+      "clear azure sky",
+      "minimal white clouds",
+      "polished chrome cleats",
+      "effervescent bubbles",
+      "exhilarating mood",
+      "coastal freedom",
+      "wide dynamic framing",
+      "luminous sunlight",
+      "vivid blue palette",
+      "clean open horizon",
+      "celebratory energy",
+      "breezy atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Rena Liechtenauer stands radiantly against the railing of a gleaming white yacht in her ivory-and-gold royal bikini, raising a champagne glass with a proud, joyous laugh under open ocean skies.",
-    "animaCaption": "Golden hair coils whip in the brisk sea wind as the noble heiress toasts the endless summer sea.",
+    "promptProse": "She leans back comfortably against the gleaming stainless-steel railing at the sunlit bow deck of a sleek white yacht slicing through vivid cobalt sea. One hand raises a sparkling crystal flute filled with golden effervescent champagne high against the open sky, tiny bubbles catching brilliant afternoon glare. Hair curls dance wildly in the crisp ocean breeze as her joyful open smile turns brightly outward toward dazzling white wakes and distant shimmering horizon. Warm polished teak decking leads cleanly forward beneath taut maritime rigging and gleaming chrome cleats shining under deep azure skies. Exhilarating wide framing captures breezy luxury, radiant openness, and effortless celebratory momentum on the open water.",
+    "animaCaption": "On the sunny teak bow deck of a luxury yacht cruising open blue water, she leans effortlessly sideways against a bright chrome railing. Raising a gleaming crystal flute of golden champagne cheerfully into the sea breeze, she beams outward toward sunlit waves with radiant high spirits. Crisp afternoon sunlight sparkles brightly across flying saltwater mist, polished brass cleats, and swirling white wake trails stretching astern. Endless cobalt ocean meets bright clear sky along an unbroken clean horizon. Airy dynamic framing conveys freedom, sparkling luxury, and exuberant summer warmth.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "sparkling crystal flute of golden champagne",
+        "bbox": [
+          0.18,
+          0.61,
+          0.36,
+          0.72
+        ]
+      },
+      {
+        "caption": "gleaming chrome railing along polished teak bow deck",
+        "bbox": [
+          0.58,
+          0.04,
+          0.95,
+          0.96
+        ]
+      },
+      {
+        "caption": "deep cobalt ocean swells and bright clear sky horizon",
+        "bbox": [
+          0.04,
+          0.04,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

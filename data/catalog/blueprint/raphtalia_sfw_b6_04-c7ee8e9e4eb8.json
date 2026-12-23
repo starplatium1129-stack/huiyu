@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_sfw_b6_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1566,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "raphtalia_sfw_b6_04",
     "title": "拉芙塔莉雅 · 边境小镇的白誓约",
@@ -12,11 +12,11 @@
     "characterId": "raphtalia",
     "outfitId": "sfw_bridal",
     "description": "旅途暂歇，她换上简洁的象牙白婚纱，浣熊耳朵紧张地竖起，双手捧着野花束走过彩窗下的长椅；尾巴小心收在裙后，听见钟声时终于露出可靠又羞涩的笑。",
-    "location": "stone chapel beside a frontier town",
-    "action": "彩窗下捧野花束回眸，兽耳竖起，尾巴藏在裙后露出可靠的羞涩笑",
+    "location": "边境小镇石砌小礼拜堂彩绘窗前",
+    "action": "安静跪坐在彩绘玻璃洒落柔光的石砌教堂木椅前，双手轻捧纯白野花束低眉回眸，耳朵微竖露出可靠温柔浅笑",
     "timeOfDay": "午后",
     "lighting": "warm afternoon rays through stained glass",
-    "camera": "full-body shot",
+    "camera": "warm intimate afternoon chapel shot framed by rough carved stone arches and wildflower hues",
     "mood": "旅途后的可靠幸福",
     "sceneTags": [
       "wedding_dress",
@@ -30,22 +30,38 @@
       "blush",
       "walking"
     ],
-    "promptProse": "Raphtalia carries wildflowers toward the altar in both hands, ears above her short veil and tail tucked behind her skirt, smiling back shyly. Stained-glass afternoon light crosses the aisle and pews.",
+    "promptProse": "She kneels gently beside a worn wooden pew inside a humble stone chapel tucked beside a quiet frontier town bathed in mellow afternoon sunshine. Both hands cradle a simple hand-tied bouquet of fresh white daisies and pale blue wildflowers freshly gathered from surrounding meadows. With rounded ears perked attentively and fluffy tail curled neatly behind her on the flagstones, she glances sideways with a steady, trustworthy shy smile glowing in warm amber light. Thick rough-hewn limestone walls, slender rustic stained glass windows, and tiny brass taper holders bring heartfelt modest warmth to the peaceful chamber. Clean soft sunlight highlights floating dust motes, framing sincere affection and comforting frontier charm.",
     "promptTokens": [
-      "bouquet",
-      "church",
-      "stained glass",
-      "afternoon",
-      "walking",
-      "both hands",
-      "looking back",
-      "shy smile",
-      "blush",
-      "afternoon light",
-      "full body"
+      "stone frontier chapel",
+      "rough limestone walls",
+      "worn wooden pew",
+      "kneeling gently",
+      "wildflower bouquet",
+      "white meadow daisies",
+      "stained glass window",
+      "mellow afternoon light",
+      "perked animal ears",
+      "fluffy curved tail",
+      "trustworthy shy smile",
+      "sideways warm gaze",
+      "amber sunlight shafts",
+      "floating dust motes",
+      "flagstone floor",
+      "beeswax taper candles",
+      "rustic wooden rafters",
+      "colored light patches",
+      "modest heartfelt charm",
+      "humble sanctuary",
+      "sincere warmth",
+      "warm natural palette",
+      "soft background blur",
+      "quiet devotion",
+      "tactile stone texture",
+      "peaceful atmosphere",
+      "gentle rim light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +73,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her ears rise above the short veil and her tail stays tucked behind the skirt."
+    "animaCaption": "Inside a charming stone frontier chapel lit by mellow afternoon light, she kneels quietly beside a rustic carved wooden pew. Holding a fresh hand-tied bouquet of white meadow wildflowers gently against her chest, she offers a heartfelt reliable smile tinted softly with modest shyness. Her perked ears and neatly curled tail rest smoothly against warm sunlit flagstones patterned by gentle colored glass reflections. Rough masonry arches, simple wooden rafters, and flickering beeswax candles fill the serene humble interior. Warm balanced framing captures genuine devotion, tactile rustic simplicity, and peaceful golden calm.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "hand-tied bouquet of white daisies and pale wildflowers",
+        "bbox": [
+          0.48,
+          0.39,
+          0.66,
+          0.59
+        ]
+      },
+      {
+        "caption": "worn carved wooden chapel pew along sunlit flagstones",
+        "bbox": [
+          0.58,
+          0.04,
+          0.94,
+          0.34
+        ]
+      },
+      {
+        "caption": "rustic stained glass window glowing warmly in stone arch",
+        "bbox": [
+          0.06,
+          0.68,
+          0.56,
+          0.94
+        ]
+      }
+    ]
   }
 }

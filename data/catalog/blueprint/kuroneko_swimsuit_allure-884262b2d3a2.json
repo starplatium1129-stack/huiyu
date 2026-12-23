@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3469,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T17:40:57.147763+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kuroneko_swimsuit_allure",
     "characterId": "kuroneko",
-    "title": "五更琉璃 · 月夜黑猫的暗黑咏唱圣域",
+    "title": "五更琉璃 · 月夜黑猫的玄武岩咏唱",
     "category": "夏日海滩",
-    "action": "单手抚着胸前黑色荷叶边连体泳装的暗紫丝带，另一手轻拂被海风吹散的齐刘海黑发，中二气场全开却脸红害羞",
-    "location": "夜间涨潮前静谧险峻的玄武岩黑石海滩与海蚀岩缝",
+    "action": "屈膝坐于陡峭玄武岩海蚀岩缝边，一手轻拢胸前微凉空气作暗黑咏唱势，另一手轻拂被海风吹散的额发，脸颊微红",
+    "location": "夜间涨潮前静谧险峻的玄武岩黑石海滩",
     "timeOfDay": "盛夏月夜",
     "lighting": "皎洁清冷的苍白满月高悬，在墨黑连体泳装与雪白皮肤上勾勒出极具反差的哥特式幽光",
-    "camera": "cowboy shot, three-quarter angle, dramatic gothic moonlight portrait",
+    "camera": "wide nocturnal coastal framing emphasizing dark hexagonal basalt cliffs and silver moonlit tide",
     "mood": "中二傲娇、内心极度害羞与纯情少女的深层执念",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜晚的海浪拍打在黑色礁石上，白色的泡沫在月光下泛着幽冷的光泽。琉璃一身精心改良的黑猫荷叶边连体泳衣，双手按在胸前的丝带上，黑发长发在夜风中剧烈舞动。她努力挺直脊梁，用最具威严的堕天使语调宣读誓言，但耳垂却早已红得像煮熟的虾子——「哼……在这被月光眷顾的混沌海域，正是吾等暗黑眷属觉醒的最佳时刻！……什、什么叫穿成这样很容易着凉啊！你这个毫无情调的凡人，好不容易在没有外人的夜晚陪你来海边……给我好好看着黑猫大人的英姿啊！」",
     "outfitId": "summer_night_black_cat_swimsuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,32 +36,73 @@
       "cowboy_shot"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "ocean",
-      "seashore",
-      "night",
-      "moonlight",
-      "cool lighting",
-      "blush",
-      "1girl",
-      "solo",
-      "kuroneko (oreimo)",
-      "long black hair",
-      "hime cut",
-      "black one-piece swimsuit",
-      "frilled swimsuit",
-      "standing on moonlit beach rocks",
-      "holding chest ribbon",
-      "intense tsundere blush",
-      "cool moonlight",
-      "dramatic night sea",
-      "depth of field",
-      "cinematic lighting"
+      "basalt cliff cove",
+      "hexagonal rock columns",
+      "midnight moonlight",
+      "obsidian ledge",
+      "perched pose",
+      "theatrical hand gesture",
+      "brushing bangs",
+      "soft blush",
+      "off-camera gaze",
+      "sea cave",
+      "foaming dark waves",
+      "silver ocean swells",
+      "starry night sky",
+      "sea mist",
+      "lunar rim light",
+      "wide dramatic framing",
+      "obsidian shadows",
+      "gothic shoreline",
+      "cool monochrome palette",
+      "shallow depth of field",
+      "photo background",
+      "natural moonlight",
+      "detailed rock texture",
+      "mysterious mood",
+      "bashful charm",
+      "nocturnal calm",
+      "crisp reflections"
     ],
     "negativeTokens": [],
-    "promptProse": "Kuroneko stands upon wave-lashed basalt rocks at night in her gothic black ruffled one-piece swimsuit, her long black hair whipping in the sea wind as she delivers a haughty yet deeply flustered declaration beneath the full moon.",
-    "animaCaption": "Cold silvery moonlight illuminates her black ruffled swimsuit as the tsundere fallen angel tries to mask her burning embarrassment.",
+    "promptProse": "Inside a dramatic sea-carved alcove of dark hexagonal basalt columns at midnight, silver moonlight glides across calm rising ocean swells. She rests perched carefully on a flat obsidian ledge tucked between sheer volcanic rock walls, gesturing delicately with one slender arched hand in theatrical poise. With her other hand brushing windblown bangs gently aside, her shyly blushing profile turns away toward the glowing moonlit horizon. Mist-veiled sea caves, foamy dark waves, and sparse pinpoint stars frame the gothic coastal sanctuary around her. Cool silver highlights edge every rugged rock ridge, balancing playful theatrical mystery with tender bashfulness.",
+    "animaCaption": "Sheer dark basalt columns enclose a secluded rocky cove glittering under crisp midnight moonlight. She sits poised along a jagged flat volcanic ledge, raising one slender hand gracefully in dramatic theatrical posture. Brushing wind-tossed bangs aside with her other fingers, she turns shyly away with faint blushing embarrassment coloring her cheeks. Deep sea caves, foaming silver ripples, and vast starry twilight shape the dramatic moody shoreline. Crisp cool lunar rim light and dark obsidian shadows emphasize quiet nocturnal charm.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering dark hexagonal basalt cliff columns framing cove",
+        "bbox": [
+          0.02,
+          0.02,
+          0.68,
+          0.34
+        ]
+      },
+      {
+        "caption": "flat jagged volcanic rock ledge overlooking moonlit sea",
+        "bbox": [
+          0.56,
+          0.14,
+          0.96,
+          0.78
+        ]
+      },
+      {
+        "caption": "foaming silver ocean ripples reflecting pale midnight sky",
+        "bbox": [
+          0.46,
+          0.62,
+          0.96,
+          0.98
+        ]
+      }
+    ]
   }
 }

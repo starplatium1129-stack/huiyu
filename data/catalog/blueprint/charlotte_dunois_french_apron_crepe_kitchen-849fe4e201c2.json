@@ -1,47 +1,58 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_french_apron_crepe_kitchen",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2732,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "charlotte_dunois_french_apron_crepe_kitchen",
     "characterId": "charlotte_dunois",
     "outfitId": "cozy_french_apron",
-    "title": "夏洛特 · 晨光厨房的法式可丽饼甜点",
+    "title": "夏洛特 · 晨光厨房的法式可丽饼",
     "category": "私享时刻",
     "description": "宿舍小厨房内飘荡着黄油与香草的甜美香气。夏洛特系着浅色法式棉麻围裙，内穿贴身无袖背心，金发扎在脑后。她双手小心翼翼地托着刚装盘的草莓可丽饼，微红着脸颊向你递来。碧蓝的眼眸扑闪着期待与害羞，像一位初学做菜的小娇妻般期盼着你的品尝与夸奖。",
-    "action": "系着浅色法式棉麻围裙，内穿贴身无袖背心",
-    "recommendedSize": "832x1216",
-    "location": "cheerful sunlit kitchen with cooking utensils and fruit basket",
+    "action": "微倚在洁净岛台旁手握木柄锅铲轻翻金色可丽饼，唇角含笑安静望向平底锅热气",
+    "recommendedSize": "1536x960",
+    "location": "阳光明媚摆放果篮与厨具的法式厨房",
     "timeOfDay": "morning",
     "lighting": "pure morning sunbeams streaming through kitchen window onto breakfast counter",
-    "camera": "three-quarter side angle, cowboy shot",
+    "camera": "Bright inviting morning kitchen framing angled across sunlit countertop",
     "mood": "温存与神圣",
-    "promptProse": "Positioned at a gentle three-quarter angle beside a sunlit kitchen counter, Charlotte Dunois holds a plate of freshly folded strawberry crepes while wearing a soft cotton apron over her tank top. Morning sunbeams catch her golden ponytail as her orange eyes sparkle with eager, shy affection.",
+    "promptProse": "On a radiant morning inside a cheerful sunlit kitchen, she leans lightly beside the pale marble countertop holding a smooth wooden spatula poised over a warm crepe pan. Watching a delicate golden crepe cook gently with a soft, pleased smile, she keeps her calm gaze lowered toward the faint ribbons of fragrant butter steam. A woven fruit basket piled high with fresh strawberries, sliced oranges, ceramic mixing bowls, and glass honey jars crowd cheerfully across the sunlit island. Bright morning beams pour generously through wide white-framed windows above green herb pots lining the gleaming sill. Airy pale tones and crisp natural shadows lend the morning breakfast scene genuine warmth, lightness, and unhurried domestic joy.",
     "promptTokens": [
       "1girl",
       "solo",
-      "side ponytail",
-      "orange eyes",
-      "apron",
-      "tank top",
-      "bare arms",
-      "bare shoulders",
-      "collarbone",
-      "crepe",
-      "plate",
-      "kitchen",
-      "morning light",
-      "sunbeam",
-      "blush",
-      "sweet smile",
-      "three-quarter view",
-      "cowboy shot"
+      "leaning",
+      "holding spatula",
+      "cooking crepe",
+      "looking down",
+      "gentle smile",
+      "frying pan",
+      "rising steam",
+      "marble countertop",
+      "wicker fruit basket",
+      "fresh strawberries",
+      "honey jar",
+      "ceramic bowl",
+      "herb pots",
+      "white window",
+      "morning sunlight",
+      "sunlit kitchen",
+      "bright palette",
+      "pastel tones",
+      "clean shadows",
+      "domestic joy",
+      "horizontal framing",
+      "shallow depth of field",
+      "photo background",
+      "warm breakfast",
+      "crisp detail",
+      "cheerful mood",
+      "airy room"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a warm three-quarter side angle in a sunlit kitchen, Charlotte holds out a plate of fresh strawberry crepes in her cotton apron with sparkling orange eyes and a sweet blush.",
+    "animaCaption": "She leans softly against a pale marble island inside a bright morning kitchen while flipping a golden crepe with a slender wooden spatula. Her tender smile stays lowered toward faint curls of butter steam rising smoothly from the dark flat skillet. Fresh strawberries in a wicker basket, ceramic bowls, a honey jar, and neatly arranged cutlery gleam brightly in wide golden window light. Small potted green herbs line the white-framed windowsill overlooking pale leafy trees beyond the glass. Clean pastel tones and cheerful natural warmth give the morning kitchen an effortless, inviting charm.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -55,6 +66,50 @@
       "three_quarter_view",
       "side_angle",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark flat skillet cooking golden crepe",
+        "bbox": [
+          0.6,
+          0.4,
+          0.82,
+          0.68
+        ]
+      },
+      {
+        "caption": "wicker fruit basket filled with strawberries",
+        "bbox": [
+          0.52,
+          0.7,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "white-framed sunlit window with green herb pots",
+        "bbox": [
+          0.04,
+          0.04,
+          0.56,
+          0.34
+        ]
+      },
+      {
+        "caption": "pale marble island counter with honey jar",
+        "bbox": [
+          0.68,
+          0.04,
+          0.98,
+          0.96
+        ]
+      }
     ]
   }
 }

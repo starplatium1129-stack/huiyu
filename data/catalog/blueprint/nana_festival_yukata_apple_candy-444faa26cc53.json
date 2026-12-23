@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "nana_festival_yukata_apple_candy",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1269,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "单手举着红亮苹果糖递向对方喂食，脸颊微红露出小虎牙，爱心尾巴欢快甩动",
-    "camera": "medium shot, eye level, both companions visible",
+    "action": "侧身朝向身旁同伴，举起晶莹红亮的苹果糖欢快递向对方，脸颊微红露出小虎牙笑容",
+    "camera": "lively festive street-level framing glowing with strings of red paper lanterns and candid warm bokeh",
     "category": "夏夜漫步",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
@@ -16,28 +16,40 @@
     "description": "彩南神社挂满朱红纸灯笼的小吃祭典长街上，微风吹拂着祭典彩旗。娜娜单手举着一根晶莹剔透、包裹着红糖浆的大苹果糖，正高高兴兴地小口舔食。看着身旁走着的梨斗，她罕见地没有发脾气，而是微红着脸把苹果糖递到梨斗嘴边，小虎牙笑成可爱的弧度——「喏……看你一副嘴馋的样子，就勉为其难分你咬一口好了……只有一口哦！」",
     "id": "nana_festival_yukata_apple_candy",
     "lighting": "两侧红灯笼洒落的浓郁暖橙火光与苹果糖糖衣晶莹反光",
-    "location": "祭典红灯笼小吃街小道",
+    "location": "夏夜红灯笼摇曳的祭典小吃街小道",
     "mood": "甜美傲娇",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "Nana lifts the glossy red candy apple to Rito with a hesitant, fanged smile, her pink twintails swaying behind her. Rito, with short spiky brown hair and a dark festival jacket, turns his face toward the apple as they walk. Warm lanterns line the stalls behind them.",
+    "promptProse": "Beneath warm swaying strings of red paper lanterns lining a cheerful summer festival alleyway, she leans happily sideways toward a companion positioned just beside her in the vibrant night glow. Raising a glossy crimson candied apple on a wooden skewer playfully toward them, she breaks into a radiant blushing smile revealing a tiny cheerful fang as her lively heart-tipped tail wags behind. Crowded glowing food stalls, drifting barbecue smoke, and golden fairy reflections blur richly into dreamy nocturnal bokeh. The candid composition pulses with affectionate warmth and joyful festival energy. Sparkling crimson highlights and warm night breeze fill the festival lane with pure lighthearted joy.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "candy apple",
-      "offering food",
-      "blush",
-      "festival",
-      "lantern",
-      "medium shot",
-      "holding candy",
-      "fang",
-      "shy smile",
-      "swaying tail",
-      "lantern light",
-      "yuuki rito"
+      "summer festival alley",
+      "two figures close together",
+      "offering glossy candied apple",
+      "crimson glazed apple skewer",
+      "glowing red paper lanterns",
+      "playful blushing fang smile",
+      "heart-tipped waving tail",
+      "lively night food stalls",
+      "drifting warm festival smoke",
+      "golden amber night bokeh",
+      "in-scene companion gaze",
+      "cheerful affectionate mood",
+      "vibrant crimson and gold",
+      "shallow depth of field",
+      "warm festive street glow",
+      "dark summer night sky",
+      "candid street-level framing",
+      "paper booth signage",
+      "energetic joyful leaning",
+      "glossy sugar candy sheen",
+      "nostalgic summer memory",
+      "dense crowd silhouettes",
+      "soft backlit edges",
+      "radiant playful warmth",
+      "rich evening contrast",
+      "carefree festival night"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "festival",
       "lanterns",
@@ -56,6 +68,6 @@
     "characterTokens": [
       "yuuki rito"
     ],
-    "animaCaption": "Nana, with pink twintails and a shy fang showing, holds the red candy apple toward Rito. The short spiky brown-haired boy, walking beside her in a dark festival jacket, leans toward the apple."
+    "animaCaption": "She leans brightly toward a companion along a lively festival street lit overhead by glowing red paper lanterns. Holding up a glossy crimson candied apple on a stick, she offers it cheerfully with a blushing grin and playful eyes turned wholly toward them. Her slender heart-shaped tail swishes gently behind in buoyant night excitement. Glowing snack booths, paper signs, and warm crowd silhouettes dissolve softly into amber bokeh behind both figures. Vibrant crimson and golden tones capture pure carefree summer joy."
   }
 }

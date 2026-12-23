@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_r18_morning_sheets",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1771,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "si_arknights_r18_morning_sheets",
     "characterId": "si_arknights",
-    "title": "祀 · 晨光凌乱被单间的温存缠绵",
+    "title": "祀 · 晨光凌乱被单间的静谧",
     "category": "成人",
-    "action": "侧卧在床龙尾缠绕依恋回眸",
-    "location": "阳光洒照的主卧大床",
+    "action": "安静侧卧于松软明亮的白色被褥间，长尾温柔绕拢床单褶皱，半阖双眸迎着窗棂斜射的温暖晨光浅浅微笑",
+    "location": "阳光洒照的温暖主卧大床",
     "timeOfDay": "清晨",
     "lighting": "薄纱窗透射的明亮晨光与通透微尘",
-    "camera": "cowboy shot",
+    "camera": "soft low morning bedside shot bathing rumpled white linen in golden dawn rays",
     "mood": "极致温柔欢愉",
     "adult": true,
     "sampleRating": "R15",
     "description": "初晨明媚的阳光透过薄纱窗帘散落一床凌乱，祀慵懒无力地伏在白色床单深处，长发如绿藻般散开。龙尾亲昵无间地卷住你的大腿，身上微汗渐退、留下点点红痕。感受到你的轻抚，她回眸绽开极尽柔媚的甜笑，在被单下悄悄向你贴近——「早上好……今天哪也不准去，就在床上陪我……」",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [],
     "sceneTags": [
       "morning",
@@ -33,29 +33,76 @@
       "sunlight"
     ],
     "promptTokens": [
-      "adult",
-      "cowboy shot",
-      "lying in bed",
-      "white sheets",
-      "looking back",
-      "tangled sheets",
-      "completely nude",
-      "bare back",
-      "bare buttocks",
-      "blush",
-      "sweet smile",
-      "morning sunlight",
-      "love bites",
-      "tail curled",
-      "sensual intimacy"
+      "sunlit master bedroom",
+      "rumpled white sheets",
+      "reclining on side",
+      "slender dragon tail",
+      "plush cotton pillow",
+      "golden dawn rays",
+      "sheer fluttering curtains",
+      "balcony glass doors",
+      "serene sleepy smile",
+      "lazy morning gaze",
+      "warm oak flooring",
+      "floating dust motes",
+      "wooden bedside table",
+      "ceramic tea mug",
+      "soft duvet folds",
+      "pale warm shadows",
+      "airy bright whitespace",
+      "unhurried calm",
+      "tender atmosphere",
+      "low bedside angle",
+      "diagonal morning light",
+      "gentle rim light",
+      "quiet sanctuary",
+      "delicate linen texture",
+      "peaceful waking mood",
+      "soft background blur",
+      "natural morning warmth"
     ],
     "negativeTokens": [],
-    "promptProse": "Curled under tangled white sheets bathed in warm morning sun, Si glances over her bare shoulder with a radiant, affectionate smile as her dragon tail rests entwined with the viewer.",
-    "animaCaption": "She looks back over her shoulder with a loving smile from the tangled morning sheets as sunlight washes over her skin.",
+    "promptProse": "She rests curled gently on her side atop sunlit rumpled white linen sheets inside a spacious master bedroom waking to crisp golden dawn. Her slender dragon tail coils affectionately across the soft folded duvet beside her, anchored gently amid sunlit cotton creases and pale warm shadows. Resting her cheek lightly into the plush pillow, she offers a serene sleepy smile as her peaceful gaze drifts lazily toward billowing sheer curtains by the tall balcony door. Clear early-morning rays cut diagonally across warm oak flooring and a small ceramic tea mug placed on a low timber table nearby. The generous sunlit whitespace and tranquil pace express pure tender comfort, quiet affection, and unhurried morning calm.",
+    "animaCaption": "Early golden dawn spills smoothly across a wide sunlit bed where she lies curled calmly on her side amidst plush white cotton sheets. Her slender tail rests lightly curled over rumpled linen folds while her relaxed cheek sinks warmly against a soft pillow. She smiles softly with drowsy tenderness, eyes drifting gently toward translucent white curtains fluttering along bright morning glass doors. Warm diagonal shafts reveal floating dust specks above smooth pale floorboards and a quiet wooden bedside table. Soft low framing preserves peaceful intimacy, airy brightness, and delicate waking serenity.",
     "nsfwTokens": [
       "nipples",
       "pussy"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.27,
+      0.25,
+      0.85,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunlit rumpled white cotton sheets and plush pillow",
+        "bbox": [
+          0.46,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "tall glass balcony doors with fluttering sheer curtains",
+        "bbox": [
+          0.04,
+          0.66,
+          0.66,
+          0.97
+        ]
+      },
+      {
+        "caption": "low wooden bedside table holding a ceramic tea mug",
+        "bbox": [
+          0.34,
+          0.05,
+          0.62,
+          0.23
+        ]
+      }
+    ]
   }
 }

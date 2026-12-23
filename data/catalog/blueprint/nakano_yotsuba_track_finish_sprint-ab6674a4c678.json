@@ -1,40 +1,95 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_track_finish_sprint",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1960,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_yotsuba_track_finish_sprint",
     "title": "中野四叶 · 操场跑道上的冲线阳光",
     "outfitId": "track_athletic_hoodie",
     "category": "运动高光",
     "description": "阳光充盈的红色塑胶跑道终点线上，四叶刚完成全力冲刺。额角微微渗着汗珠，双手比着可爱的V字胜利手势，胸口随着轻快喘息起伏，笑容耀眼。",
-    "recommendedSize": "832x1216",
-    "location": "school track and field oval",
-    "action": "额角微微渗着汗珠，双手比着可爱的V字胜利手势，胸口随着轻快喘息起伏，笑容耀眼",
+    "recommendedSize": "1536x960",
+    "location": "阳光炽热的校园红土跑道终点线旁",
+    "action": "跑完冲线后微俯着身子扶膝喘息，额角渗出晶莹汗珠，单手高高比出欢快的V字胜利手势，侧头望向蓝天白云露出耀眼笑容",
     "timeOfDay": "day",
     "lighting": "bright midday sunshine, clear blue sky",
-    "camera": "cowboy_shot",
+    "camera": "dynamic low-angle athletic framing along sunlit red running track lanes",
     "mood": "意气风发",
-    "promptProse": "On a vibrant red running track under an open blue sky, Nakano Yotsuba crosses the finish line in her green-and-white athletic hoodie and gym shorts. She flashes energetic double peace signs with sweat glistening on her smiling cheeks.",
+    "promptProse": "Pausing just past the painted white finish stripe of a sun-drenched school running track, she bends lightly forward resting her left palm firmly against her knee to catch her breath. Her right arm lifts high into the clear afternoon air forming a joyful peace sign, sparkling beads of perspiration gleaming faintly across her flushed forehead and temples. Turning her radiant face toward the breezy bleachers, she beams with infectious triumphant energy as crisp sunlight traces brilliant highlights through her windblown hair. Distinct white lane lines sweep gracefully into shallow depth behind her beside vibrant green field turf, sports hurdles, and towering summer clouds. Fresh high-key daylight floods every frame edge with crisp athletic vitality and carefree youthful warmth.",
     "promptTokens": [
-      "running track",
-      "sports field",
-      "sweat droplet",
+      "solo",
+      "1girl",
+      "leaning forward",
+      "hand on knee",
+      "victory gesture",
       "peace sign",
-      "energetic smile",
-      "panting",
-      "bright sunlight",
-      "sunbeams",
-      "cowboy shot"
+      "looking aside",
+      "bright smile",
+      "sweat glisten",
+      "flushed face",
+      "running track",
+      "white lane lines",
+      "finish line",
+      "athletic field",
+      "green turf",
+      "distant bleachers",
+      "summer sky",
+      "cumulus clouds",
+      "daylight",
+      "high-key light",
+      "sunlit hair",
+      "energetic mood",
+      "youthful vibe",
+      "crisp shadows",
+      "dynamic angle",
+      "bright palette",
+      "sports scene",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Flashing a cheerful peace sign on the sunny track finish line, sweat glimmers on her smiling brow.",
+    "animaCaption": "She leans forward resting one hand lightly on her knee just beyond the white finish line of a sunlit running track. Her other hand raises cheerfully high forming a triumphant victory gesture, tiny sweat beads catching crisp afternoon glare. Her radiant flushed face beams sideways in pure joy, windblown hair glowing cleanly against the bright blue sky. Painted red track lanes, vibrant green athletic turf, and quiet distant bleachers sweep smoothly out of focus. High-energy summer daylight illuminates the dynamic athletic scene with bright, uplifting freshness.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_yotsuba"
+    "characterId": "nakano_yotsuba",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "red running track lanes marked cleanly with a bright white finish line",
+        "bbox": [
+          0.64,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "sunlit green athletic turf bordered by distant white stadium bleachers",
+        "bbox": [
+          0.22,
+          0.6,
+          0.62,
+          0.98
+        ]
+      },
+      {
+        "caption": "vibrant summer blue sky crowned with crisp puffy white clouds",
+        "bbox": [
+          0.02,
+          0.04,
+          0.36,
+          0.56
+        ]
+      }
+    ]
   }
 }

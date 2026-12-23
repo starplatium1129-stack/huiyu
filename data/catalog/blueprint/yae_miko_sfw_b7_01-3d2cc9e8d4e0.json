@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_sfw_b7_01",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 32,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yae_miko_sfw_b7_01",
-    "title": "八重神子 · 鸣神大社的晨间洒扫",
+    "title": "八重神子 · 鸣神大社的清晨参道",
     "category": "日常生活",
     "characterId": "yae_miko",
     "outfitId": "sfw_shrine",
-    "description": "清晨的参道，她穿着宫司正装手持御币缓步而行，狐耳在晨雾里微动；向石阶上的神樱微微颔首——端庄的一面只在无人的清晨营业。",
-    "location": "清晨鸣神大社参道",
-    "action": "清晨的参道，她穿着宫司正装手持御币缓步而行，狐耳在晨雾里微动",
+    "description": "薄雾缭绕的清晨神社参道旁，她轻倚在朱红鸟居柱石边缘手持木柄竹扫帚，含笑眺望落满樱瓣的石阶。",
+    "location": "晨雾缭绕的鸣神大社石阶参道",
+    "action": "单手倚靠朱红色鸟居底座木柱，另一手轻扶竹扫帚长柄，眼神悠然望向山岚间飘散的粉樱花瓣",
     "timeOfDay": "清晨",
-    "lighting": "dawn_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "初升朝阳穿透高耸杉树林与晨雾，洒下柔和金辉与淡蓝薄雾层次",
+    "camera": "低斜角顺着石阶向上仰望，突出庄严静谧的神社纵深",
+    "mood": "从容优雅、清冷空灵",
     "sceneTags": [
       "shrine_path",
       "gohei",
@@ -30,20 +30,39 @@
       "dawn_light",
       "medium_shot"
     ],
-    "promptProse": "Yae Miko carries the gohei along the quiet shrine approach and inclines her head toward the Sacred Sakura. Dawn mist softens the stone steps beneath her red-and-white robes.",
+    "promptProse": "She leans gracefully against the thick crimson timber base of a weathered torii gate, resting one hand on a tall bamboo broom while turning her gaze off-camera down the misty stone stairway. A moss-speckled stone lantern, scattered pink sakura petals, and a wooden water ladle resting atop a basin define the foreground. Small natural details include damp fallen leaves clustered in the step crevices, a worn wicker basket holding swept twigs, and pale mist clinging to wooden railings. To the left rise towering ancient cedar trunks, to the right stretches a curving path lined with glowing paper lanterns, and behind her perches the distant vermilion shrine roof in morning haze. Soft golden sunrise beams pierce cool slate-blue forest fog as petals drift gently through the air, framed from a candid low diagonal angle.",
     "promptTokens": [
-      "gohei",
-      "shrine",
-      "dawn",
-      "medium shot",
-      "walking",
-      "holding gohei",
-      "nodding",
-      "mist",
-      "dawn light"
+      "leaning against torii",
+      "holding bamboo broom",
+      "off-camera gaze",
+      "looking down stairs",
+      "japanese mountain shrine",
+      "crimson torii gate",
+      "mossy stone lantern",
+      "stone stairway",
+      "sakura petals",
+      "wooden water ladle",
+      "wicker basket",
+      "fallen leaves",
+      "ancient cedar forest",
+      "paper lanterns",
+      "vermilion shrine roof",
+      "morning mist",
+      "golden sunrise beams",
+      "slate-blue fog",
+      "floating petals",
+      "serene atmosphere",
+      "mystical calm",
+      "unhurried poise",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "ethereal lighting",
+      "traditional architecture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +71,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She inclines her head toward the Sacred Sakura while carrying the gohei along the misty shrine path."
+    "animaCaption": "She leans against a weathered crimson torii pillar, holding a tall bamboo broom while gazing off-camera down the misty stone stairs. A mossy stone lantern, scattered sakura petals, and a wooden ladle anchor the foreground. Damp leaves, a wicker twig basket, and clinging mist enrich the ground. Ancient cedar trunks rise left, lantern-lined paths curve right, and a vermilion shrine roof floats in haze behind. Golden sunrise beams cut cool forest fog as petals drift gently, shot from a low diagonal angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "crimson wooden torii gate pillar",
+        "bbox": [
+          0.06,
+          0.03,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "mossy stone lantern beside stairway",
+        "bbox": [
+          0.46,
+          0.68,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "distant vermilion shrine roof in morning mist",
+        "bbox": [
+          0.08,
+          0.56,
+          0.42,
+          0.92
+        ]
+      }
+    ]
   }
 }

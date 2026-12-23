@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yor_r18_shower_steam_wet_hair",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 813,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yor_r18_shower_steam_wet_hair",
     "characterId": "yor_forger",
-    "title": "约尔·福杰 · 浴室水汽中的荆棘玫瑰",
-    "description": "夜晚的福杰家浴室蒸汽弥漫，约尔站在淋浴下，湿透的黑发贴着脊背，水珠沿着锁骨滚落。她回眸的瞬间，浴巾边缘露出了半截荆棘针——那是她藏了一整天的习惯。她慌忙把针藏进抽屉，红着脸若无其事——「……什么都没有哦。只是普通的沐浴时间而已。」",
+    "title": "约尔·福杰 · 浴室水汽中的温柔夜色",
+    "description": "雾气弥漫的居家浴室夜晚，暖灯穿透白雾柔和散开，她靠着洗手台轻轻拭去雾镜上的水痕，把精致的金属发针收进小抽屉里。",
     "outfitId": "nsfw_nude",
     "sceneTags": [
       "bathroom",
@@ -20,17 +20,36 @@
       "spy",
       "mirror"
     ],
-    "promptProse": "Adult Yor looks back from beside the steaming shower while slipping the golden needle from the towel’s edge into a drawer. Her wet hair rests against her back in the warm bathroom light.",
+    "promptProse": "She sits quietly on a teak stool beside a marble vanity inside a steamy bathroom at night, steadying one hand on the damp rim while placing two golden hairpins into a pulled wooden drawer box, her gentle gaze downcast. On the countertop rest a ceramic tray holding a frosted diffuser, capped floral lotion, and a glowing glass soap dispenser. Clutter stays subtle, including a fogged mirror with a hand-wiped clearing, water droplets beading down subway tiles, and a folded dark cloth by the basin. Frosted shower doors hold soft silhouettes on the left, tiled wall niches display amber jars on the right, and misty ceilings glow faintly overhead. Warm amber sconces bloom through cool bathroom mist as delicate steam curls slowly, from a candid angled view.",
     "promptTokens": [
-      "Yor Forger",
-      "shower",
-      "steam",
-      "wet hair",
-      "looking back",
-      "drawer",
-      "golden needle at towel edge",
-      "needle in drawer",
-      "warm lighting"
+      "steamy home bathroom",
+      "marble vanity sink",
+      "sitting on teak stool",
+      "resting on damp rim",
+      "off-camera gaze",
+      "gentle downcast smile",
+      "golden hairpins",
+      "small wooden drawer box",
+      "ceramic diffuser tray",
+      "frosted glass diffuser",
+      "floral lotion bottle",
+      "glass soap dispenser",
+      "fogged bathroom mirror",
+      "hand-wiped mirror spot",
+      "pale subway tiles",
+      "glistening water droplets",
+      "folded dark cloth",
+      "frosted shower door",
+      "tiled wall niches",
+      "amber glass jars",
+      "lingering warm mist",
+      "soft amber sconces",
+      "cool misty shadows",
+      "warm cool contrast",
+      "intimate relaxing mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -43,13 +62,13 @@
     ],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "福杰家浴室",
-    "action": "淋浴旁湿发贴背回眸，一手把浴巾边的荆棘针收进抽屉",
+    "location": "居家雾气浴室洗手台旁",
+    "action": "安静坐在浴室洗手台旁的木圆凳上微微侧身，一手轻扶起雾的陶瓷台面边缘，另一手将两枚金色发针轻放进拉开的小抽屉木盒中，垂眸浅笑。",
     "timeOfDay": "夜晚",
-    "lighting": "warm bathroom lamp glow, dense steam, soft water reflections",
-    "camera": "medium shot",
-    "mood": "温柔杀机",
-    "recommendedSize": "1152x1536",
+    "lighting": "镜前暖白壁灯透过氤氲水汽散出柔和光晕，与瓷砖暗影形成温暖朦胧的居家夜景。",
+    "camera": "微斜侧平视角度，透过雾气朦胧的玻璃边角与镜面倒影营造温柔私密氛围。",
+    "mood": "柔和私密、朦胧水汽、深夜放松、细腻温柔",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
@@ -65,6 +84,41 @@
       "spy x family"
     ],
     "identityProseOverride": "Adult Yor Forger from SPY x FAMILY, with long wet black hair resting against her back, red eyes and gold rose earrings.",
-    "animaCaption": "She looks back while slipping the golden needle from the towel edge into the drawer."
+    "animaCaption": "She sits on a teak stool beside a marble vanity in a steamy home bathroom at night, resting one hand on the damp rim while placing two golden hairpins into a small drawer box with a gentle downward gaze. The counter holds a diffuser tray, capped floral lotion, and a glass soap dispenser. Clutter includes a fogged mirror with a wiped clearing, tiled water droplets, and a folded cloth. Frosted shower doors stand left, tiled niches hold amber jars right, and misty ceilings glow overhead. Warm sconces bloom through cool steam from a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "fogged mirror and marble vanity with diffuser",
+        "bbox": [
+          0.1,
+          0.56,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "frosted glass shower door glowing through mist",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "tiled wall niche holding amber glass jars",
+        "bbox": [
+          0.22,
+          0.3,
+          0.48,
+          0.52
+        ]
+      }
+    ]
   }
 }

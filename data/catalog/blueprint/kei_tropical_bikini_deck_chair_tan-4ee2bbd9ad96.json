@@ -1,47 +1,55 @@
 {
   "kind": "blueprint",
   "id": "kei_tropical_bikini_deck_chair_tan",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2773,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kei_tropical_bikini_deck_chair_tan",
     "characterId": "karuizawa_kei",
     "outfitId": "summer_tropical_sunlit_bikini",
-    "title": "轻井泽惠 · 游轮甲板热带比基尼的慵懒侧卧",
+    "title": "轻井泽惠 · 游轮甲板的盛夏慵懒",
     "category": "Classroom of the Elite",
     "description": "豪华特别考试游轮顶层甲板，惠身穿热带印花亮丽比基尼斜倚在白色躺椅上，戴着心形太阳镜，纤细身材与修长双腿尽显夏日魅力。",
-    "recommendedSize": "832x1216",
-    "location": "豪华邮轮顶层日光浴甲板",
-    "action": "斜倚在白色躺椅上，单手拉低墨镜露出狡黠紫眸，双腿优雅交叠，指尖轻勾比基尼系带",
+    "recommendedSize": "1536x960",
+    "location": "豪华邮轮顶层阳光洒满的柚木甲板躺椅",
+    "action": "斜倚在白色木质躺椅上双腿交叠，单手轻搭扶手，侧眸望向湛蓝海面浅笑惬意",
     "timeOfDay": "盛夏上午",
     "lighting": "纯净热烈的南国海风阳光，甲板木纹与遮阳伞光影分明",
-    "camera": "slightly high three-quarter full-body sundeck angle framing ocean horizon and reclined deck chair, depth of field",
+    "camera": "Sun-drenched diagonal poolside deck shot framed by striped canopy shade and shimmering turquoise sea.",
     "mood": "阳光时尚，性感自信",
-    "promptProse": "Photographed from a bright, slightly elevated three-quarter full-body angle across the luxury cruise sundeck, Kei Karuizawa lounges on a white deck chair in her tropical halterneck bikini, lowering heart-shaped sunglasses to glance up with a teasing smirk against the blue ocean.",
+    "promptProse": "She reclines effortlessly on a cushioned white wooden deck chair atop the sunlit upper terrace of a cruising ocean liner. With her legs crossed gracefully and one hand resting lightly along the slatted armrest, she turns her head sideways to admire the sparkling turquoise wake below. Bright summer sunlight filters cleanly through a crisp canvas umbrella, dappling cool shade across warm teak deck planks and a chilled citrus drink beside her. Brushed steel railings glint against the crisp blue horizon dotted with drifting cotton clouds. The breezy resort morning radiates radiant leisure, refreshing coastal color, and lighthearted vacation charm.",
     "promptTokens": [
       "1girl",
       "solo",
-      "tropical print halterneck bikini",
-      "heart sunglasses lowered",
-      "peeking over sunglasses",
-      "reclining on white deck chair",
+      "reclining",
+      "deck chair",
+      "cruise ship",
+      "teak deck",
       "crossed legs",
-      "luxury cruise ship deck",
-      "azure ocean",
-      "clear sky",
-      "bright sunlight",
-      "confident teasing smirk",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "looking up",
-      "full body",
-      "depth of field"
+      "looking at ocean",
+      "relaxed smile",
+      "canvas umbrella",
+      "iced drink",
+      "citrus garnish",
+      "side table",
+      "steel railing",
+      "turquoise sea",
+      "blue sky",
+      "white clouds",
+      "summer sunlight",
+      "dappled shade",
+      "outdoor",
+      "morning",
+      "breezy atmosphere",
+      "vacation mood",
+      "crisp shadows",
+      "vibrant colors",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Photographed from a bright slightly high three-quarter sundeck angle over the azure sea, Kei lounges on a white deck chair lowering her heart sunglasses with a knowing smirk.",
+    "animaCaption": "On the gleaming teak deck of a luxury cruise ship under bright summer skies, she lounges comfortably on a padded white deck chair. Turning her face calmly toward the open sea, she smiles softly as cool ocean breezes brush past under the shade of a wide parasol. A tall iced glass garnished with citrus rests neatly on the low wooden side table beside crisp deck shadows. Sparkling turquoise water stretches peacefully to a clean bright horizon lined by fluffy white clouds. Airy tropical vacation mood, crisp sunlit highlights, turquoise and white palette, vibrant summer clarity.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -58,6 +66,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "full_body"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.84,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "cushioned white wooden deck chair on sunlit teak planks",
+        "bbox": [
+          0.46,
+          0.14,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall chilled citrus drink on a low deck side table",
+        "bbox": [
+          0.54,
+          0.72,
+          0.8,
+          0.92
+        ]
+      },
+      {
+        "caption": "wide canvas parasol casting cool summer shade overhead",
+        "bbox": [
+          0.02,
+          0.04,
+          0.3,
+          0.62
+        ]
+      }
     ]
   }
 }

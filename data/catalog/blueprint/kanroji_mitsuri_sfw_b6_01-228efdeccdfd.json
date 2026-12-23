@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_01",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1458,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
-    "action": "午后缘侧，蜜璃抱着盛满樱饼的盘子，举起一块准备品尝，绿瞳里全是期待",
+    "action": "坐在阳光明媚的缘侧木廊上双手端起盛满粉嫩樱饼的瓷盘，举起一块满眼闪烁期待望向糕点",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "warm three-quarter medium shot along sunlit wooden veranda framing sakura mochi and delighted smile",
+    "camera": "cheerful bright three-quarter framing along the sunlit cedar engawa, blooming cherry petals drifting softly across mossy garden stones，宽画幅",
     "category": "日常生活",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -20,32 +20,44 @@
     "id": "kanroji_mitsuri_sfw_b6_01",
     "kreaStyleHint": "anime_portrait_sharp",
     "lighting": "soft afternoon daylight reflected from the veranda and garden",
-    "location": "庭院缘侧",
+    "location": "庭院木质缘侧",
     "mood": "自然日常",
     "negativeTokens": [
       "black hair",
       "alternate hairstyle"
     ],
     "outfitId": "sfw_daily",
-    "promptProse": "Framed in a warm three-quarter medium shot along a sunlit wooden garden veranda in the afternoon, Mitsuri sits holding a plate piled with pink sakura mochi in one hand while lifting one treat eagerly toward her lips with sparkling, delighted eyes, a teacup resting beside her. Soft garden-reflected daylight illuminates the wooden floorboards and cherry leaves beyond.",
+    "promptProse": "Warm spring sunshine drenches a broad cedar veranda overlooking a tranquil garden dusted delicately with drifting pink cherry petals. Seated comfortably on a woven straw cushion with relaxed knees angled toward the garden courtyard, she balances a shallow glazed ceramic plate brimming with leaf-wrapped pink mochi sweets across one palm while her other fingers lift a single treat slightly higher. Her sparkling eyes shine warmly downward onto the delicate confection with pure, joyful anticipation. A rustic teapot, stepping stones nestled in plush green moss, and wooden shoji frames enrich the luminous foreground and far backdrop. Gentle afternoon breeze flutters overhanging blossom branches, framing the serene spring snack pause in vibrant warmth.",
     "promptTokens": [
-      "japanese wooden veranda",
-      "garden cherry leaves",
-      "sitting",
-      "plate of sakura mochi",
-      "holding sakura mochi",
-      "green tea cup",
-      "looking at food",
-      "delighted sparkling smile",
-      "afternoon",
-      "soft afternoon daylight",
-      "warm veranda reflections",
-      "cozy garden shadows",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "wooden engawa veranda",
+      "spring cherry garden",
+      "drifting pink petals",
+      "woven straw cushion",
+      "seated happily",
+      "ceramic plate",
+      "pink sakura mochi",
+      "lifting sweet treat",
+      "downward sparkling gaze",
+      "joyful radiant smile",
+      "open shoji screens",
+      "mossy stepping stones",
+      "stone water basin",
+      "blooming sakura branch",
+      "warm spring sunshine",
+      "gentle breeze",
+      "three-quarter framing",
+      "vibrant pastel palette",
+      "clean shadows",
+      "historical japanese manor",
+      "peaceful snack time",
+      "shallow depth of field",
+      "lush foliage",
+      "anime illustration",
+      "crisp linework",
+      "delicate sunlight",
+      "heartwarming mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "veranda",
@@ -62,6 +74,41 @@
     ],
     "timeOfDay": "日间",
     "title": "甘露寺蜜璃 · 樱饼与发色的传说",
-    "animaCaption": "In a warm three-quarter medium shot on a wooden garden veranda, she sits supporting a plate of sakura mochi and lifting one eagerly with a delighted smile beside a teacup in soft afternoon daylight."
+    "animaCaption": "She sits joyfully along a sunlit wooden veranda overlooking a blooming spring garden dotted with fluttering cherry petals. Cradling a painted ceramic plate stacked high with bright pink leaf-wrapped mochi sweets, she lifts one dainty treat slightly toward her smile. Her warm eyes gleam downward in bright, cheerful delight at the delicate traditional pastry. Moss-covered stepping stones, a shallow stone water basin, and open shoji screens shape the lush traditional courtyard behind her. Golden spring daylight fills the tranquil wooden corridor with radiant softness and cheerful seasonal charm.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "plate of sakura mochi",
+        "bbox": [
+          0.48,
+          0.42,
+          0.72,
+          0.68
+        ]
+      },
+      {
+        "caption": "ceramic teapot",
+        "bbox": [
+          0.58,
+          0.1,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "blooming sakura branch",
+        "bbox": [
+          0.04,
+          0.66,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,42 +1,93 @@
 {
   "kind": "blueprint",
   "id": "rose_cathedral_balcony_coronation_wave",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2522,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rose_cathedral_balcony_coronation_wave",
     "characterId": "rose_oriana",
     "outfitId": "coronation_queen_gown",
-    "title": "萝丝 · 王城露台的加冕宣誓",
+    "title": "萝丝 · 王城圣殿露台的清晨誓约",
     "category": "加冕登基",
     "description": "奥利安娜王宫宏伟的圣殿露台上。晨钟回荡，千万白鸽飞跃王都。萝丝头戴金冠，一手按在胸前，向广阔广场上的臣民俯身致敬，曾经的迷茫退去，眼眸中闪烁着斩断苦难的坚毅王者威光。",
-    "recommendedSize": "832x1216",
-    "location": "grand royal palace balcony overlooking a vast fantasy kingdom square filled with banners and flying white doves",
-    "action": "王宫宏伟的圣殿露台上，晨钟回荡，千万白鸽飞跃王都，萝丝头戴金冠，一手按在胸前",
+    "recommendedSize": "1024x1536",
+    "location": "晨钟回荡、彩旗飘扬且群鸽掠空的宏伟王宫圣殿露台",
+    "action": "优雅倚靠在宽阔大理石露台栏杆上，一手轻按胸前心口，侧首望向沐浴晨光的广袤王都广场与飞翔白鸽",
     "timeOfDay": "morning",
     "lighting": "brilliant morning sunlight bathing the palace white marble and golden ornaments",
-    "camera": "wide_shot",
+    "camera": "majestic vertical low-angle view capturing the towering stone colonnade, sunlit fluttering banners, and soaring white doves",
     "mood": "典雅端庄",
-    "promptProse": "Rose as a crowned queen stands on the palace balcony in white gold coronation robes, hand on heart looking out with majestic resolve as brilliant morning sunlight bathes the white marble regalia around her.",
+    "promptProse": "She rests poised against the wide sculpted marble balustrade of a towering royal cathedral balcony high above a sunlit fantasy capital. One hand rests solemnly over her heart while her other fingers brush the cool carved ledge beside sunlit crimson banners rippling in the brisk morning wind. Turning her resolute gaze out off-camera across the vast crowded plaza below, she wears a calm, noble expression filled with quiet resolve. Dozens of soaring white doves burst upward past monumental stone arches into radiant golden morning skies. Crisp sunlight gilds the towering cathedral spires, fluttering pennants, and drifting feathery clouds into a triumphant vertical panorama.",
     "promptTokens": [
-      "palace",
-      "balcony",
-      "doves",
-      "banners",
-      "cityscape",
-      "hand on chest",
-      "regal",
-      "morning sun",
-      "wide shot",
-      "sunlight"
+      "royal cathedral balcony",
+      "towering stone arches",
+      "vertical majestic view",
+      "leaning on marble parapet",
+      "hand pressed near heart",
+      "resolute off-camera gaze",
+      "noble calm expression",
+      "soaring white doves",
+      "fluttering royal banners",
+      "grand fantasy plaza",
+      "golden morning sunrise",
+      "sculpted stone balustrade",
+      "monumental colonnade scale",
+      "drifting morning clouds",
+      "crisp sunlit spires",
+      "brisk highland wind",
+      "triumphant ceremonial mood",
+      "low angle composition",
+      "radiant sky backdrop",
+      "warm gilded limestone",
+      "luminous feathered wings",
+      "clear azure horizon",
+      "regal timeless dignity",
+      "dramatic sunlit depth",
+      "historic kingdom vista",
+      "clean architectural lines"
     ],
     "negativeTokens": [],
-    "animaCaption": "Waving to the cheering kingdom from the sunlit palace balcony in coronation regalia.",
+    "animaCaption": "On an elevated marble balcony overlooking a grand fantasy kingdom square, she leans solemnly against the carved stone parapet during golden dawn. With one hand pressed gently near her heart, she looks resolutely off-frame across fluttering royal banners and soaring flocks of white doves. Monumental arched colonnades frame the vertical skyline rising high behind her shoulders into luminous blue morning skies. Warm sunrise rays illuminate drifting cloud edges, gleaming stone carvings, and bright feathered wings beating through crisp air. Majestic architectural scale and quiet poise define the historic morning ceremony.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.34,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "sculpted marble balcony parapet overlooking the sunlit royal square",
+        "bbox": [
+          0.68,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "flock of soaring white doves ascending past golden stone arches",
+        "bbox": [
+          0.06,
+          0.08,
+          0.42,
+          0.92
+        ]
+      },
+      {
+        "caption": "fluttering crimson royal banners mounted to tall marble columns",
+        "bbox": [
+          0.02,
+          0.72,
+          0.74,
+          0.98
+        ]
+      }
+    ]
   }
 }

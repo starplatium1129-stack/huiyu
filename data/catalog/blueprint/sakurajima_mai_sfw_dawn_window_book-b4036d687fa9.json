@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_sfw_dawn_window_book",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3210,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sakurajima_mai_sfw_dawn_window_book",
     "characterId": "sakurajima_mai",
@@ -13,10 +13,10 @@
     "category": "居家片刻",
     "description": "街上刚传来第一辆车的声音。麻衣坐在卧室窗边的椅子上，把一小段缎带夹进读了一半的书里，再伸手拨开窗帘。鸽灰色真丝睡衣的缎面在晨光中泛出淡淡的蓝。",
     "location": "卧室靠窗的扶手椅",
-    "action": "给书夹上缎带书签，拨开窗帘",
+    "action": "蜷坐在靠窗软扶手椅上，指尖轻轻将纸质书签夹进书页，另一手微微拨开窗帘望向黎明微光",
     "timeOfDay": "黎明",
     "lighting": "天将亮时的淡蓝窗光映在书页和真丝衣料上",
-    "camera": "坐姿侧面，全身含椅",
+    "camera": "quiet wide dawn bedroom shot centered on the cushioned armchair, parted sheer curtains, and pale rose horizon",
     "mood": "读完一章的安静",
     "sceneTags": [
       "sleepwear",
@@ -33,34 +33,83 @@
       "from_side",
       "full_body"
     ],
-    "promptProse": "At the first sound from the street, Mai tucks a narrow ribbon between the pages of her book and reaches toward the bedroom curtain. Pale blue dawn light grazes her dove-grey silk camisole and matching shorts as she sits in the window chair.",
-    "animaCaption": "She keeps one finger between the pages beside the ribbon as she draws back the curtain.",
+    "promptProse": "She sits peacefully tucked into a plush cushioned armchair beside her tall bedroom window just as the deep night blue softens into dawn. One hand gently slips a slim pressed-paper bookmark between the thick pages of a hardcover novel resting comfortably on her lap. Her opposite fingertips draw back the edge of a sheer linen curtain, revealing pale rose sunrise clouds drifting quietly over sleeping rooftops. A small round side table beside the chair holds a cooled ceramic mug and a reading lamp dimming softly against the fresh morning air. The calm wide composition bridges quiet night solitude and delicate first light with airy cinematic stillness.",
+    "animaCaption": "She curls comfortably inside a soft upholstered armchair beside a tall window as early dawn begins warming the quiet bedroom. Resting an open hardcover book securely on her lap, she slides a slender paper bookmark cleanly between its pages. Her other hand parts the pale linen curtain slightly, letting serene rose-gold morning light glide across her calm profile and thoughtful eyes. Soft lavender shadows linger along the bedside wall beside a quiet ceramic cup and dimming amber floor lamp. Framed widely in gentle side light, the tranquil transition moment radiates poetic calm and quiet refreshing clarity.",
     "promptTokens": [
       "1girl",
       "solo",
-      "sleepwear",
-      "camisole",
-      "shorts",
-      "sitting",
-      "holding book",
-      "ribbon",
-      "reaching",
-      "chair",
       "bedroom",
-      "window",
-      "dawn",
-      "from side",
-      "full body"
+      "plush armchair",
+      "seated",
+      "curled in chair",
+      "hardcover book",
+      "paper bookmark",
+      "parting curtain",
+      "thoughtful expression",
+      "looking out window",
+      "dawn light",
+      "pale rose sky",
+      "sleeping rooftops",
+      "sheer linen curtain",
+      "round side table",
+      "ceramic mug",
+      "reading lamp",
+      "lavender shadows",
+      "soft gold highlights",
+      "wide shot",
+      "quiet morning",
+      "transition light",
+      "cinematic stillness",
+      "slice of life",
+      "airy atmosphere",
+      "gentle warmth",
+      "clean depth",
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open hardcover novel resting on her lap with a slender paper bookmark",
+        "bbox": [
+          0.56,
+          0.34,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "caption": "parted sheer linen bedroom curtain revealing pale rose dawn rooftops",
+        "bbox": [
+          0.02,
+          0.56,
+          0.68,
+          0.98
+        ]
+      },
+      {
+        "caption": "small round wooden side table holding a ceramic mug beside the lamp",
+        "bbox": [
+          0.54,
+          0.04,
+          0.88,
+          0.28
+        ]
+      }
     ]
   }
 }

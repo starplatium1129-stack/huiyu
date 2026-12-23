@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_r18_b5_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1565,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "hori_kyouko_r18_b5_03",
-    "title": "堀京子 · 试衣镜前耳钉勾住吊带裙的拉扯事故",
+    "title": "堀京子 · 夜晚梳妆台前的发饰整理",
     "category": "更衣事故",
     "characterId": "hori_kyouko",
-    "description": "试穿性感吊带红裙时，耳洞上的银色耳钉意外勾住了细肩带蕾丝。京子歪着头，一手撑住梳妆台，另一手扶着耳钉附近被勾住的肩带，不敢乱动。裙子半拉在腰间，平坦紧实的小腹与纤细的侧乳完全暴露在镜子前。她含着泪咬牙切齿——「呜……耳朵好痛……宫村你再敢笑出声，今晚就睡地板去！」",
-    "location": "京子卧室·约会前夕",
-    "action": "一手撑梳妆台，另一手扶住耳边勾住的肩带，歪头回眸求助，眼眶泛泪",
+    "description": "夜间卧室暖灯柔和亮起，木质梳妆台前散落着发夹与细小首饰盒。",
+    "location": "灯光温润的私人卧室梳妆台旁。",
+    "action": "微身倚靠着木质梳妆台边缘，一手轻扶桌面稳住重心，另一手轻理耳侧被风吹乱的发丝，目光落在台面小镜里。",
     "timeOfDay": "night",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "intimate horizontal medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "镜框两侧暖白台灯洒下温柔光晕，后景窗帘边透进幽微夜色。",
+    "camera": "斜侧偏低构图，前景桌面玻璃瓶虚化，镜面倒影与灯光形成层次。",
+    "mood": "日常、柔软、静谧",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,28 +30,37 @@
       "earrings",
       "pierced_ears"
     ],
-    "promptProse": "She braces one hand on the vanity and holds the caught dress strap near her earring with the other, the dress lowered to her waist. She turns toward the viewer for help; warm room light reveals the snag and her embarrassed face.",
+    "promptProse": "She leans gently against the rim of a wooden vanity table, bracing one palm flat on the surface while lifting her other hand toward loose strands near her ear, her gaze fixed off-camera on a tilted tabletop mirror. A framed oval mirror, a small velvet jewelry box, and a frosted glass diffuser sit neatly across the foreground. Scattered bobby pins, an uncapped lip balm, and a ceramic catchall dish add realistic bedroom clutter. A tall wooden wardrobe sits against the left wall, while drawn beige drapes on the right soften the cool moonlight entering the room behind her. Warm vanity bulb light contrasts delicately with muted blue shadows as sheer curtain edges sway barely, photographed from a candid side angle.",
     "promptTokens": [
-      "adult",
-      "bedroom",
-      "vanity",
-      "red slip dress",
-      "thin straps",
-      "silver earrings",
-      "wardrobe malfunction",
-      "strap slip",
-      "topless",
-      "leaning",
-      "looking back",
-      "blush",
-      "medium shot",
-      "lace trim",
-      "hand on vanity",
-      "teary eyes",
-      "warm lighting"
+      "leaning on vanity",
+      "hand on table",
+      "fixing hair",
+      "off-camera gaze",
+      "looking at mirror",
+      "nighttime bedroom",
+      "wooden vanity table",
+      "oval mirror",
+      "trinket box",
+      "glass diffuser",
+      "hairpins",
+      "ceramic catchall dish",
+      "wooden wardrobe",
+      "soft window drapes",
+      "moonlight rim",
+      "warm vanity bulbs",
+      "muted blue shadows",
+      "gentle contrast",
+      "intimate atmosphere",
+      "calm mood",
+      "realistic clutter",
+      "side angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -64,6 +73,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "One hand braces on the vanity; the other holds the strap caught near her earring."
+    "animaCaption": "She leans lightly against a wooden vanity, steadying one hand on the table while smoothing hair beside her ear, looking off-camera into the mirror. An oval mirror, a small trinket box, and a glass diffuser stand in front. Loose hairpins, a small balm tube, and a ceramic tray create lived-in clutter. A wooden cabinet fills the left corner, while soft drapes on the right hold back faint blue night light. Warm bulb glow meets pale cool shadows as faint air shifts the curtain, captured from a candid side angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "framed oval vanity mirror lit by warm bulbs",
+        "bbox": [
+          0.14,
+          0.08,
+          0.62,
+          0.32
+        ]
+      },
+      {
+        "caption": "wooden vanity surface with trinket box and ceramic dish",
+        "bbox": [
+          0.64,
+          0.12,
+          0.92,
+          0.56
+        ]
+      },
+      {
+        "caption": "drawn beige drapes softening faint blue night light",
+        "bbox": [
+          0.08,
+          0.78,
+          0.78,
+          0.97
+        ]
+      }
+    ]
   }
 }

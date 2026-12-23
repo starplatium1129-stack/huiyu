@@ -1,40 +1,54 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_cultural_maid_serving",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1836,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kita_ikuyo_cultural_maid_serving",
     "characterId": "kita_ikuyo",
-    "title": "喜多郁代 · 文化祭女仆的美味魔法",
+    "title": "喜多郁代 · 文化祭咖啡厅的蛋包饭托盘",
     "category": "校园日常",
     "outfitId": "cultural_festival_maid",
-    "description": "秀华高中热闹非凡的文化祭班级咖啡厅里，穿上黑白蕾丝女仆装的喜多郁代一手端着画有番茄酱爱心的蛋包饭，另一手俏皮地在脸颊边比出半颗心形，对桌前的客人送上元气爆棚的灿烂微笑——「萌え萌えキュン～！愿主人的每一天都像阳光一样闪闪发亮哦♪」",
-    "action": "单手端着托盘蛋包饭，一手在颊边比爱心手势开朗微笑",
-    "location": "秀华高中文化祭女仆咖啡厅",
+    "description": "热闹温馨的文化祭教室咖啡厅里，她倚靠在木质柜台旁微笑低头整理托盘上的蛋包饭与番茄酱瓶，午后阳光洒满黑板与彩旗。",
+    "action": "轻靠木质咖啡厅柜台，双手端稳放有蛋包饭的托盘并低眼确认摆盘细节",
+    "location": "装饰彩旗与黑板菜单的高中文化祭咖啡厅",
     "timeOfDay": "午后",
-    "mood": "甜美元气",
-    "lighting": "教室窗户透入的明亮白昼日光",
-    "camera": "cheerful slightly low tilted table-side three-quarter angle with heart-drawn omurice tray slightly foreshortened forward, medium shot",
+    "mood": "明朗欢快、校园活力",
+    "lighting": "明亮午后窗光配合暖色调手工艺彩灯",
+    "camera": "微斜角中近景抓拍，前景餐桌花瓶与远处黑板形成景深",
     "promptTokens": [
-      "maid uniform",
-      "holding tray",
-      "omelet rice",
-      "heart gesture",
-      "smile",
-      "beaming",
-      "classroom",
-      "school festival",
-      "medium shot",
-      "bright lighting",
-      "pov",
-      "slightly low angle",
-      "dutch angle",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "school festival cafe",
+      "photo background",
+      "leaning on wooden counter",
+      "off-camera gaze",
+      "looking down at tray",
+      "serving tray",
+      "steaming omelet rice",
+      "ketchup squeeze bottle",
+      "wrapped silver spoons",
+      "ceramic oval plate",
+      "handwritten menu sign",
+      "pastel paper napkins",
+      "mason jar wildflowers",
+      "checkered tablecloths",
+      "classroom windows",
+      "colorful paper garlands",
+      "chalkboard menu",
+      "warm fairy lights",
+      "bright afternoon sunlight",
+      "rising food steam",
+      "cheerful energetic mood",
+      "vibrant campus atmosphere",
+      "candid angled framing",
+      "shallow depth of field",
+      "crisp natural daylight",
+      "warm highlights",
+      "clean indoor colors",
+      "lively festival clutter",
+      "soft bokeh lights",
+      "afternoon"
     ],
     "sceneTags": [
       "classroom",
@@ -52,12 +66,47 @@
       "three_quarter_view",
       "foreshortening"
     ],
-    "promptProse": "Captured from a bubbly slightly low, gently tilted table-side perspective in the bright school festival classroom, Kita balances a silver omurice tray in one hand and flashes a sparkling cheek-heart gesture with the other.",
+    "promptProse": "Leaning lightly beside the decorated wooden service counter, she holds a rounded serving tray steady and looks down brightly at a freshly plated omelet rice dish. On the tray sit a steaming ceramic oval plate topped with glossy ketchup lettering, a bright red squeeze bottle, and a pair of paper-wrapped silver spoons. Across the counter edge cluster a handwritten chalk menu sign, stacked pastel paper napkins, and a small mason jar holding wildflowers. To the left, tall classroom windows flood the checkerboard tablecloth rows with sunny afternoon light, while colorful paper garlands and a chalk-drawn menu board fill the right background. Warm fairy lights sparkle against bright daylight as steam curls upward in a candid angled shot.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from a bubbly slightly low tilted table-side angle in the sunlit festival classroom, she holds a silver tray of heart-decorated omurice in one hand while beaming with a cheek-heart gesture."
+    "animaCaption": "She leans beside the wooden service counter, steadying a serving tray while smiling down at a steaming plate of omelet rice. The tray carries the oval ceramic plate, a red ketchup squeeze bottle, and paper-wrapped spoons. A small chalk menu card, folded pastel napkins, and a tiny flower jar crowd the counter surface. Sunny classroom windows illuminate table rows on the left while paper garlands and a decorated chalkboard span the right background. Crisp afternoon daylight blends with warm string lights as faint steam rises in a candid angled frame.",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.9,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "serving tray with steaming omelet rice plate and red squeeze bottle",
+        "bbox": [
+          0.46,
+          0.46,
+          0.72,
+          0.74
+        ]
+      },
+      {
+        "caption": "mason jar with wildflowers and folded napkins beside chalk menu sign",
+        "bbox": [
+          0.56,
+          0.74,
+          0.8,
+          0.92
+        ]
+      },
+      {
+        "caption": "decorated chalkboard menu and colorful paper garlands on classroom wall",
+        "bbox": [
+          0.06,
+          0.62,
+          0.46,
+          0.96
+        ]
+      }
+    ]
   }
 }

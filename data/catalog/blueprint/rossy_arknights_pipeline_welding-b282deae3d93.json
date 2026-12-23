@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_pipeline_welding",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 758,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "rossy_arknights_pipeline_welding",
     "characterId": "rossy_arknights",
-    "title": "洛茜 · 拼图拼到一半偷看你",
-    "description": "家里一起拼图，洛茜穿莓红卫衣坐在矮桌旁，捏着最后一块边角片却先抬脸看你。她笑得有点狡黠，像是等你夸她找到关键那块；未完成的拼图和整齐的小零片盒摊在桌上。",
+    "title": "洛茜 · 客厅矮桌的拼图午后",
+    "description": "阳光洒满的温馨客厅里，她盘腿坐在毛绒地毯旁的矮木桌边，手指拈着一块拼图悬在缺口上方，脸上带着发现规律的小得意。",
     "category": "相伴日常",
-    "location": "家中客厅矮桌",
-    "action": "手拿拼图片停在桌面上方，抬头带笑看你",
-    "mood": "俏皮的小得意与默契",
-    "lighting": "客厅窗边柔光",
+    "location": "温馨客厅毛绒地毯矮桌旁",
+    "action": "盘腿坐在毛绒地毯上微微前倾靠着原木矮桌，一手轻扶桌面边缘，另一手捏着一块彩绘拼图悬停在半完成的画面上方，低头嘴角弯起轻松笑意。",
+    "mood": "轻松治愈、居家慵懒、发现乐趣、午后阳光",
+    "lighting": "明亮午后阳光穿过米色纱帘洒满矮桌拼图与木地板，室内呈现温柔暖白色调。",
     "timeOfDay": "下午",
-    "camera": "playful high-angle three-quarter living-room table view looking down over scattered jigsaw pieces as she peeks up smiling, medium shot",
+    "camera": "略高斜侧角度，完整呈现散落桌面的彩色拼图碎片与她轻松专注的姿态。",
     "outfitId": "pioneer_hoodie",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "living_room",
       "jigsaw_puzzle",
@@ -34,23 +34,75 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "jigsaw puzzle",
-      "living room",
-      "medium shot",
-      "looking up",
-      "smile",
-      "puzzle piece",
-      "window light",
-      "from above",
-      "high angle",
+      "cozy bright living room",
+      "sitting cross-legged on rug",
+      "low oak coffee table",
+      "off-camera gaze",
+      "holding puzzle piece",
+      "half-finished jigsaw puzzle",
+      "smiling at mosaic",
+      "sorted ceramic dishes",
+      "puzzle box reference lid",
+      "glass of apple juice",
+      "plush woven rug",
+      "knitted floor cushion",
+      "cork drink coaster",
+      "stray puzzle pieces",
+      "sheer linen curtains",
+      "hardwood floorboards",
+      "soft fabric sofa",
+      "scattered throw pillows",
+      "potted indoor plants",
+      "warm afternoon daylight",
+      "soft wood shadows",
+      "floating dust motes",
+      "cheerful relaxed mood",
+      "candid elevated angle",
       "three-quarter view",
-      "depth of field"
+      "shallow depth of field",
+      "photo background",
+      "natural home lighting"
     ],
-    "promptProse": "Seen from a playful high-angle three-quarter perspective looking down over the unfinished jigsaw puzzle on the low table, Rossi holds a corner piece poised midair and glances upward smiling in soft window daylight.",
+    "promptProse": "She sits cross-legged on a woven rug beside a low oak coffee table, resting one palm near the edge while suspending a painted puzzle piece above a half-finished coastal mosaic, her pleased smile focused on matching shapes below. The table displays sorted ceramic dishes of colorful pieces, the propped box lid, and a glass of chilled apple juice. Clutter lingers naturally, including a knitted cushion against the couch base, a forgotten lip balm beside a coaster, and two stray pieces on the lid. Sheer linen curtains glow with afternoon sun on the left, a soft fabric sofa with pillows sits on the right, and potted greenery softens the wall behind her. Warm daylight bounces across cool wood shadows as dust drifts above the mosaic, from a candid elevated angle.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seen from a playful high-angle three-quarter view over the sunlit low living-room table, Rossi pauses with a jigsaw corner piece hovering in hand and peeks up at you with an endearing grin."
+    "animaCaption": "She sits cross-legged on a plush rug beside a low oak coffee table, suspending one painted puzzle piece above a half-finished mosaic with a pleased smile focused on matching shapes. The table holds sorted ceramic dishes of pieces, the open box lid, and apple juice. Clutter includes a knitted cushion, a coaster, and stray puzzle pieces. Glowing sheer curtains stand left, a cushioned sofa rests right, and indoor plants soften the background wall. Warm daylight bounces across cool shadows in a candid elevated angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "low oak table covered with half-finished puzzle",
+        "bbox": [
+          0.56,
+          0.14,
+          0.94,
+          0.82
+        ]
+      },
+      {
+        "caption": "sheer linen curtains glowing in afternoon sun",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "fabric sofa with scattered throw pillows",
+        "bbox": [
+          0.12,
+          0.72,
+          0.58,
+          0.97
+        ]
+      }
+    ]
   }
 }

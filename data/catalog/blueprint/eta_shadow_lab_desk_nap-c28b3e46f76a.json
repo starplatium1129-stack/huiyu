@@ -1,40 +1,56 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_lab_desk_nap",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2817,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "eta_shadow_lab_desk_nap",
     "characterId": "eta_shadow",
     "outfitId": "sleepy_pajama",
-    "title": "埃塔 · 实验台上的午睡",
+    "title": "埃塔 · 实验台上的午睡时刻",
     "category": "疯狂研究",
-    "description": "实验做到一半，埃塔直接趴在实验台上睡着了。公式写到一半的笔记摊在脸旁，烧杯里的液体还在轻轻冒泡，实验室里只听得见仪器的细响。",
-    "recommendedSize": "832x1216",
-    "location": "laboratory bench with open formula notebooks, beakers and a sleeping researcher",
-    "action": "直接趴在实验台上睡着了，公式写到一半的笔记摊在脸旁，烧杯里的液体还在轻轻冒泡",
+    "description": "午后阳光透进堆满器皿与笔记的神秘实验室，她直接枕着交叠的手臂趴在实验台上熟睡，身旁玻璃烧杯里的淡蓝液体还在轻轻冒泡。",
+    "recommendedSize": "1536x960",
+    "location": "堆满玻璃烧杯与公式笔记的午后实验室",
+    "action": "疲惫地枕着交叠的双臂趴在实验台上沉睡，脸颊轻贴着写满推导公式的摊开笔记本，呼吸平稳安详。",
     "timeOfDay": "afternoon",
-    "lighting": "实验室午后斜射的柔和光线",
-    "camera": "medium shot, high-angle three-quarter view looking down across the lab bench",
-    "mood": "慵懒静谧",
-    "promptProse": "Seen from an elevated high three-quarter angle looking down across the laboratory workbench, Eta naps alone with her head pillowed on folded arms in oversized pajamas, surrounded by open formula notebooks and glass beakers bathed in warm afternoon light.",
+    "lighting": "高窗斜射的午后暖阳照亮漂浮尘埃，玻璃器皿折射出晶莹的淡蓝与翠绿光斑",
+    "camera": "沿桌面斜切的低平视抓拍，以冒泡烧杯与散落稿纸作前景虚化",
+    "mood": "慵懒专注、学术狂热的安静间歇、奇幻微光",
+    "promptProse": "She rests fast asleep slumped across a cluttered stone laboratory bench, cradling her cheek on folded arms with eyes closed beside an open notebook covered in half-finished diagrams. Core foreground and midground props include a cluster of glass beakers gently bubbling with pale azure liquid, a brass desk microscope, and a glowing crystal condenser coil humming quietly. Everyday clutter overflows along the bench with uncapped quill pens, crumpled calculation scraps, and dried botanical specimens tucked beneath a heavy glass paperweight. To the left, tall arched laboratory windows pour dusty sunbeams across wooden reagent shelves; to the right, stacked archival ledgers and copper tubing disappear into the shadowed background. Warm golden daylight refracts through cool cyan potion reflections as tiny bubbles rise steadily inside the glassware, framed in a candid angled tabletop shot.",
     "promptTokens": [
-      "laboratory",
-      "sleeping",
-      "lying on table",
-      "pajamas",
-      "open notebook",
-      "beakers",
-      "afternoon light",
-      "medium shot",
-      "high angle",
-      "from above",
-      "three-quarter view"
+      "sleeping on lab bench",
+      "head resting on arms",
+      "eyes closed",
+      "off-camera gaze",
+      "fantasy alchemy lab",
+      "open formula notebook",
+      "bubbling glass beakers",
+      "pale azure liquid",
+      "brass microscope",
+      "crystal condenser coil",
+      "quill pens",
+      "crumpled paper scraps",
+      "dried specimens",
+      "glass paperweight",
+      "tall arched windows",
+      "wooden reagent shelves",
+      "copper tubing",
+      "stacked ledgers",
+      "warm afternoon sunbeams",
+      "floating dust motes",
+      "cool cyan reflections",
+      "rising air bubbles",
+      "candid angled shot",
+      "low tabletop perspective",
+      "shallow depth of field",
+      "quiet scholarly mood",
+      "whimsical atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a high three-quarter angle looking down over the cluttered laboratory bench, Eta sleeps face-down on her folded arms in loose pajamas beside open formula notebooks and glass beakers. Soft afternoon light slants across her silver hair and scattered research notes.",
+    "animaCaption": "She sleeps slumped over a cluttered laboratory bench, resting her cheek on folded arms beside an open notebook of half-finished formulas. Bubbling glass beakers of pale blue liquid, a brass microscope, and a glowing crystal coil crowd the midground. Uncapped quill pens, crumpled paper scraps, and dried specimens under a paperweight scatter across the stone surface. Arched windows spill dusty sunbeams over reagent shelves on the left, while copper tubing and ledgers fade rightward. Warm daylight refracts cool cyan reflections as bubbles rise in a candid angled tabletop frame.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -51,6 +67,41 @@
       "high_angle",
       "from_above",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass beakers bubbling with pale blue liquid in the foreground",
+        "bbox": [
+          0.46,
+          0.04,
+          0.82,
+          0.26
+        ]
+      },
+      {
+        "caption": "brass microscope and copper tubing on the cluttered bench",
+        "bbox": [
+          0.22,
+          0.7,
+          0.68,
+          0.94
+        ]
+      },
+      {
+        "caption": "open formula notebook covered with diagrams beside her arms",
+        "bbox": [
+          0.68,
+          0.56,
+          0.9,
+          0.82
+        ]
+      }
     ]
   }
 }

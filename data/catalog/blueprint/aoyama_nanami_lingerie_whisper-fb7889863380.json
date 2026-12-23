@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "aoyama_nanami_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3473,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "aoyama_nanami_lingerie_whisper",
     "characterId": "aoyama_nanami",
-    "title": "青山七海 · 樱花庄和室的台词本晚自习",
+    "title": "青山七海 · 和室里的台词本晚自习",
     "category": "私密内衣",
-    "action": "规规矩矩地正坐在榻榻米座垫上，两手捧着荧光笔划满记号的声优试音台词本，马尾辫已经拆开，神情专注认真中透着少女的倔强",
-    "location": "樱花庄二楼七海的和室房间",
+    "action": "规规矩矩地正坐在榻榻米座垫上，双手捧着划满记号的台词本，神情专注认真",
+    "location": "深夜暖灯映照的整洁和室榻榻米房间",
     "timeOfDay": "深夜",
     "lighting": "矮桌上小台灯聚焦在翻开的剧本上，暖色光圈衬托出少女素颜的清秀白皙",
-    "camera": "high angle, side view, medium shot",
+    "camera": "wide low tatami-level view framing the warm floor lamp, woven mat geometry, and annotated script booklet in her hands",
     "mood": "刻苦坚韧、青涩倔强与让人心疼的努力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "破旧却充满回忆的樱花庄和室。青山七海结束了便利店的打工，换上一件洗得发软的蜜桃粉条纹纯棉睡裙。平日紧扎的高马尾在就寝前拆开，柔顺的长发散在肩侧。她正坐在小圆桌前，用荧光笔一遍遍核对声优养成所的试音台词，嘴里小声念诵着发音练习，眼神满是不服输的倔强——「神田同学……？呜哇，你怎么直接进来了！等、等一下，我还在练习明天的台词呢……不准笑话我的大阪腔啦！」",
     "outfitId": "sheer_peach_camisole_nightwear",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,25 +37,39 @@
       "hardworking_girl"
     ],
     "promptTokens": [
-      "seiza",
-      "hair down",
+      "1girl",
+      "kneeling upright",
+      "seated on cushion",
       "holding script",
-      "highlighter pen",
-      "blush",
-      "looking up",
-      "low table",
-      "tatami",
-      "japanese room",
-      "desk lamp",
-      "warm lighting",
-      "night",
-      "high angle",
-      "side view",
-      "medium shot"
+      "open booklet",
+      "reading",
+      "focused expression",
+      "looking down",
+      "highlighter marks",
+      "tatami mats",
+      "floor cushion",
+      "paper floor lantern",
+      "low wooden table",
+      "ceramic teacup",
+      "highlighter pens",
+      "alarm clock",
+      "shoji screens",
+      "warm amber glow",
+      "midnight study",
+      "traditional room",
+      "wide angle",
+      "low angle",
+      "depth of field",
+      "high detail",
+      "quiet perseverance",
+      "photo background",
+      "straw texture",
+      "warm shadows",
+      "calm atmosphere"
     ],
     "negativeTokens": [],
-    "promptProse": "Sitting neatly on a tatami cushion at her low wooden desk late at night in Sakurasou, Nanami Aoyama wears a comfortable peach-and-white striped cotton henley nightdress with her hair loose. Holding a script marked with highlighter lines, she looks up with a dedicated, gently flustered blush under the warm pool of her desk lamp.",
-    "animaCaption": "Sitting neatly in seiza on a tatami cushion with her hair let down in a peach-and-white striped cotton nightdress, she holds her marked audition script and looks up with a tired, earnest blush. A small desk lamp pools warm focus across the pages.",
+    "promptProse": "Inside a serene traditional tatami room illuminated deep at night by a soft paper floor lantern, she sits upright with neat poise atop a plump square floor cushion. Both hands hold an open paperback script filled with crisp pastel highlighter streaks and tidy handwritten margins, keeping her earnest gaze focused firmly upon the printed lines. A low timber folding table nearby carries a ceramic teacup, two uncapped highlighter pens, and a quiet digital alarm clock glowing softly in the shadows. Sliding shoji screens softly diffuse the nocturnal room, drawing gentle geometric borders along woven green-gold straw mats. Warm amber lantern light and quiet perseverance lend the midnight study session heartfelt warmth and steady grace.",
+    "animaCaption": "Seated upright in neat posture on a square floor cushion inside a quiet tatami room at night, she cradles an open script booklet marked heavily with pastel highlighter lines. Her determined eyes trace the pages carefully, absorbed fully in silent late-evening rehearsal. Warm honeyed light from a paper floor lantern glows smoothly over woven straw mats, sliding shoji screens, and a low wooden table holding pens and a ceramic teacup. Deep tranquil shadows gather softly along the timber beams overhead. Natural fabric and straw textures evoke earnest dedication and cozy late-night solitude.",
     "nsfwTokens": [
       "peach nightgown",
       "white stripes",
@@ -66,6 +80,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a loose peach-and-white striped cotton dorm nightdress with a modest buttoned henley neckline and side pockets.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "script booklet",
+        "bbox": [
+          0.42,
+          0.36,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "floor lantern",
+        "bbox": [
+          0.24,
+          0.72,
+          0.7,
+          0.9
+        ]
+      },
+      {
+        "caption": "low wooden table",
+        "bbox": [
+          0.62,
+          0.1,
+          0.92,
+          0.48
+        ]
+      }
+    ]
   }
 }

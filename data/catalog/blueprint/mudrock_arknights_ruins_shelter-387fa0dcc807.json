@@ -1,40 +1,52 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_ruins_shelter",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 578,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "坐在断墙上，头盔搁在膝边",
-    "camera": "three quarter view, medium shot",
+    "action": "安静坐在风化的低矮断墙上，双手轻搭在身侧的粗糙石块上，神情温和地望向远处黄昏地平线。",
+    "camera": "broad horizontal framing along the crumbling stone wall against sweeping amber dusk clouds",
     "category": "泰拉自然",
     "characterId": "mudrock_arknights",
     "description": "被夕阳染红的残破石堡废墟顶端，脱下厚重全覆式头盔的泥岩将头盔搁在膝边，一头如瀑布般的银白色长发在晚风中散落开来。她碧蓝色的眼眸中满是宁静——「战场上的废墟虽然荒凉……但只要头顶还有天空，泥土里就依然会蕴藏着新生的希望。」",
     "id": "mudrock_arknights_ruins_shelter",
     "lighting": "amber ruins light",
-    "location": "泰拉战场废墟",
+    "location": "荒凉辽阔的战场石砌废墟断墙",
     "mood": "疲倦而平静",
     "negativeTokens": [],
     "outfitId": "cozy_winter_knit_coat",
-    "promptProse": "Resting atop a weathered stone wall amid the quiet ruins of a Terra battlefield at dusk, Mudrock wears her camel wool overcoat over an ivory cable-knit turtleneck with her heavy full-face helmet set down beside her knee. Evening breeze lifts strands of her long silver hair across her shoulder as she gazes serenely out across the quiet horizon. Warm amber sunset light washes the broken stonework and softens the edges of her coat.",
+    "promptProse": "She rests seated atop a crumbling weathered stone wall overlooking a vast silent expanse of ruined masonry at dusk. Both palms lie calmly on the rough pale limestone beside her while her posture relaxes fully from long arduous labor. A quiet, grounded softness lingers on her face as her eyes gaze off-camera toward hazy amber clouds drifting above distant ridges. Shattered concrete blocks, sparse tufts of resilient dry grass, and cool evening shadows fill the silent terrain below. Late sunset fire fades gently into slate-blue twilight across the sky, honoring a rare peaceful breath among ancient rubble.",
     "promptTokens": [
-      "sitting",
-      "helmet",
-      "looking away",
-      "serene",
-      "wind",
-      "ruins",
-      "stone wall",
-      "rubble",
-      "sunset",
-      "orange sky",
-      "warm lighting",
-      "outdoors",
-      "three quarter view",
-      "medium shot"
+      "vast stone ruins",
+      "weathered crumbling wall",
+      "golden amber dusk",
+      "seated on broken wall",
+      "hands resting on stone",
+      "calm resting posture",
+      "peaceful gentle gaze",
+      "off-camera gaze",
+      "gazing at dusk horizon",
+      "rough pale limestone",
+      "shattered masonry rubble",
+      "sparse dry weeds",
+      "distant hazy ridges",
+      "slate-blue twilight clouds",
+      "warm sunset rim light",
+      "long cool rubble shadows",
+      "rare serene respite",
+      "quiet dignified mood",
+      "broad horizontal framing",
+      "shallow depth of field",
+      "tactile weathered rock",
+      "expansive open sky",
+      "muted earth tones",
+      "calm atmospheric fade",
+      "solitary evening stillness",
+      "grounded natural weight"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "ruins",
       "dusk",
@@ -48,6 +60,32 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single",
-    "animaCaption": "Seated atop a broken fortress wall in her camel coat and ivory turtleneck with her heavy helmet resting beside her knee, Mudrock gazes peacefully toward the horizon as evening wind stirs her hair. Warm amber dusk light glows across the quiet ruins."
+    "animaCaption": "She sits quietly upon a low fractured stone wall within a sweeping silent ruin field during golden dusk. Her hands rest steadily against rough weathered stones beside her as she catches a calm evening breath. With peaceful eyes softened by solitude, she gazes off-camera across glowing amber clouds and distant ridges. Broken pale slabs, dry swaying weeds, and scattered pebbles stretch quietly beneath the ledge. Warm sunset hues blend gently into cool slate shadows, crafting a serene dignified pause in the wasteland.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "crumbling limestone wall",
+        "bbox": [
+          0.54,
+          0.06,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "glowing dusk cloud horizon",
+        "bbox": [
+          0.04,
+          0.04,
+          0.36,
+          0.96
+        ]
+      }
+    ]
   }
 }

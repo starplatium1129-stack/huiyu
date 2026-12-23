@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_r18_bath",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 7,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "raiden_shogun_r18_bath",
-    "title": "雷电将军 · 天守阁汤殿",
+    "title": "雷电将军 · 天守阁汤殿的夜色水汽",
     "category": "成人",
     "characterId": "raiden_shogun",
     "description": "温热的水汽与松木香气在宽阔的石砌汤池中弥漫，暗紫色的灯影在水面轻轻荡漾。影背靠池壁仰起脸庞，水珠沿着优美的下颌与锁骨缓缓滑落，被水温熏蒸得酡红的脸庞满是动情——「即便身为雷电之神，在这池暖水中……似乎也会生出贪恋体温的软弱呢。」",
-    "location": "天守阁汤殿",
-    "action": "优雅侧倚在天守阁深色石砌汤池池沿，单臂搭在石沿上，微扬下颌任温热水汽熏蒸白皙肩颈与精致锁骨，暗紫眼眸在水光中流转",
+    "location": "天守阁深色石砌温泉汤池池沿",
+    "action": "优雅侧倚在温热石砌池沿上，单臂轻搭暗色青石，微扬下颌闭目任水汽拂过面颊与肩头",
     "timeOfDay": "夜晚",
     "lighting": "warm steam and soft violet lantern glow",
-    "camera": "steamy slightly high three-quarter stone-bath angle looking down over glistening bare shoulders, violet ripples, and lantern mist, cowboy shot",
+    "camera": "Low tranquil water-level horizontal shot across dark stone bath",
     "mood": "冷艳与氤氲水汽",
     "sceneTags": [
       "japanese_bath",
@@ -30,34 +30,40 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Captured from a steamy slightly high three-quarter perspective above the polished stone rim of the Tenshukaku bath, nude Raiden Ei reclines with one arm along the edge as soft violet lantern light and drifting mist shimmer across her glistening bare shoulders, collarbone, and ripples.",
+    "promptProse": "Inside the hushed stone bathhouse of the castle keep at night, she reclines gracefully beside the dark basalt rim with one forearm draped smoothly over the wet edge. Lifting her chin gently against the drifting steam, she lets her deep violet gaze rest along the trembling amber reflections gliding across the mineral water. Thick curls of pale mist rise between dark cedar pillars and carved stone lanterns set neatly into mossy recesses along the courtyard wall. Fallen violet petals float slowly around the rippling edge of the pool, carrying quiet elegance across the mirror-dark surface. Warm lantern glow meets cool blue night air streaming through the high slatted eaves, evoking serene, regal stillness.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "braid",
-      "hair flower",
-      "hair ornament",
-      "nude",
-      "bare shoulders",
-      "collarbone",
-      "stone bath",
-      "steam",
-      "arm on edge",
       "reclining",
-      "wet skin",
-      "water droplets",
-      "violet lighting",
-      "lantern",
+      "leaning on rim",
+      "resting arm",
+      "looking aside",
+      "off-camera gaze",
+      "serene expression",
+      "chin up",
+      "hot spring",
+      "stone bath",
+      "basalt rim",
+      "rising steam",
+      "rippling water",
+      "floating petals",
+      "stone lantern",
+      "cedar pillars",
+      "mossy rocks",
+      "castle bathhouse",
       "night",
-      "cowboy shot",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "amber reflections",
+      "cool blue shadows",
+      "lantern glow",
+      "misty air",
+      "tranquil mood",
+      "low angle",
+      "cinematic lighting",
+      "fantasy architecture",
+      "regal stillness"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -68,6 +74,50 @@
     "adultArtistHint": "@tiv",
     "outfitId": "bath_unclothed",
     "sampleRating": "R15",
-    "animaCaption": "Captured from a steamy slightly high three-quarter angle over the moonlit Tenshukaku stone bath, nude Ei reclines against the polished rim with one arm draped along the edge as violet lantern steam glows over her wet bare shoulders and chest."
+    "animaCaption": "She rests sideways along the wet dark basalt rim of an indoor castle hot spring at night, draping one arm calmly over the stone edge. Her chin lifts slightly as translucent ribbons of warm steam drift upward, while her violet gaze drifts peacefully across flickering water reflections. Carved stone lanterns, dark cedar beams, and mossy rock walls enclose the quiet bath chamber in dignified stillness. A few pale blossoms float lazily across the dark rippling surface beside the tiled steps. Golden lantern light contrasts softly with cool midnight air beneath the high timber eaves, creating a refined nocturnal sanctuary.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.84,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "wet dark basalt rim of hot spring pool",
+        "bbox": [
+          0.46,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "glowing carved stone lantern in mossy recess",
+        "bbox": [
+          0.16,
+          0.72,
+          0.54,
+          0.92
+        ]
+      },
+      {
+        "caption": "floating pale petals on dark rippling water",
+        "bbox": [
+          0.7,
+          0.14,
+          0.94,
+          0.62
+        ]
+      },
+      {
+        "caption": "dark cedar pillar framing upper eaves",
+        "bbox": [
+          0.02,
+          0.04,
+          0.76,
+          0.18
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_r18_den_restless_night",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2840,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "zeta_shadow_r18_den_restless_night",
     "characterId": "zeta_shadow",
     "outfitId": "slime_bodysuit",
-    "title": "泽塔 · 金豹的燥热夜",
+    "title": "泽塔 · 暗影据点的静夜休憩",
     "category": "私密自持",
     "description": "金豹族的血脉到了某些夜里会自己烧起来。泽塔反锁了据点单间的门，战服褪得干干净净，赤裸着蜷在毯子上，尾巴不受控制地缠紧自己的大腿。她咬住手背不让声音漏出去，指尖在腿间又快又狠——脑子里全是白天他望过来的那一眼。「……只有一眼……就够我烧一整晚了……」",
-    "recommendedSize": "1152x1536",
-    "location": "阴影庭园据点单间·深夜",
-    "action": "赤裸蜷卧在毯子上，尾巴缠住大腿，咬着手背，指尖在腿间动作",
+    "recommendedSize": "1536x960",
+    "location": "深夜微光的隐秘木质据点单间，窗口洒入清冷月色",
+    "action": "安静蜷卧在铺着厚实毛毯的木榻上，下巴轻枕在弯曲前臂间，半眯双眸凝望窗缝透入的月光尘埃",
     "timeOfDay": "深夜",
     "lighting": "thin moonlight through a narrow window",
-    "camera": "medium shot, low angle",
+    "camera": "moody low nocturnal interior framing looking across soft blanket folds toward moonlit narrow window slats",
     "mood": "燥热压抑",
     "sceneTags": [
       "hideout_room",
@@ -28,22 +28,36 @@
       "tail",
       "solo"
     ],
-    "promptProse": "On the nights her leopard blood runs hot, adult Zeta locks her hideout door, strips off her slime suit and curls naked on the blanket, tail coiling around her thigh, biting her hand quiet as she touches herself. A narrow shaft of cool moonlight cuts through the hideout grate, casting a sharp silvery beam across her restless posture and golden feline gaze.",
+    "promptProse": "Inside a secluded timber hideaway chamber deep at night, silvery moonlight slips carefully through narrow slatted shutters across a low woven bed platform. Curled gracefully upon thick soft wool blankets, she rests her cheek lightly against her folded forearm in quiet feline poise. Her half-lidded eyes gaze languidly toward pale drifting dust motes suspended in the slender lunar beam crossing dark floorboards. Rough-hewn wall beams, a resting ceramic water pitcher, and shadowed storage crates recede silently into deep cobalt stillness around her. The low moody framing turns a modest nocturnal shelter into a hushed atmospheric retreat brimming with calm untamed grace.",
     "promptTokens": [
-      "lying",
-      "small room",
-      "blanket",
-      "tail around leg",
-      "biting hand",
-      "heavy blush",
-      "sweat",
-      "indoors",
-      "night",
-      "moonlight",
-      "window light",
-      "dim lighting",
-      "medium shot",
-      "low angle"
+      "rustic wooden hideaway",
+      "low bed platform",
+      "thick wool blankets",
+      "narrow slatted shutters",
+      "silvery moonlight beam",
+      "floating dust motes",
+      "dark timber beams",
+      "ceramic water pitcher",
+      "deep cobalt shadows",
+      "late night stillness",
+      "curled reclining pose",
+      "cheek on forearm",
+      "half-lidded eyes",
+      "off-camera gaze",
+      "quiet feline poise",
+      "serene solitude",
+      "moody nocturnal light",
+      "dramatic light shaft",
+      "tactile fabric folds",
+      "minimalist shelter",
+      "cool blue contrast",
+      "low intimate angle",
+      "shallow depth of field",
+      "detailed wood grain",
+      "hushed atmosphere",
+      "calm watchful grace",
+      "painterly lighting",
+      "1girl"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -63,6 +77,41 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "Curled completely nude on the hideout blanket with her tail wrapped tight around her thigh, she bites her hand quiet while touching herself between spread legs. A narrow beam of cool moonlight cuts across her flushed skin."
+    "animaCaption": "She lies curled quietly on thick woven blankets inside a darkened rustic wooden hideaway room late at night. Resting her cheek lazily against her bent forearm, she watches pale shimmering dust motes floating inside a narrow shaft of cool moonlight. Deep shadows swallow the timber beams, small side table, and ceramic pitcher sitting silently along the dim cabin edge. Her calm half-lidded gaze radiates serene solitude and quiet watchful grace in the hushed chamber. The low moody framing captures intimate nocturnal atmosphere, crisp moonlight contrast, and tactile rustic stillness.",
+    "mossCharacterBox": [
+      0.34,
+      0.2,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wool blanket",
+        "bbox": [
+          0.5,
+          0.08,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "slatted window",
+        "bbox": [
+          0.08,
+          0.64,
+          0.44,
+          0.92
+        ]
+      },
+      {
+        "caption": "ceramic pitcher",
+        "bbox": [
+          0.32,
+          0.06,
+          0.52,
+          0.2
+        ]
+      }
+    ]
   }
 }

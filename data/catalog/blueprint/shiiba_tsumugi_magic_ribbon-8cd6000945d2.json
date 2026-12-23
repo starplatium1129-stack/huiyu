@@ -1,44 +1,55 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_magic_ribbon",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2414,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "shiiba_tsumugi_magic_ribbon",
     "characterId": "shiiba_tsumugi",
     "outfitId": "witch_cape",
-    "title": "椎叶紬 · 魔女帽上的缎带",
+    "title": "椎叶紬 · 傍晚梳妆台的静谧端详",
     "category": "魔女时刻",
-    "description": "换上魔女服后，紬在镜前调整帽上的缎带。这套衣服不会触发平日的限制，她于是多花了点时间端详。",
-    "location": "dressing room",
-    "action": "这套衣服不会触发平日的限制，她于是多花了点时间端详",
+    "description": "傍晚温暖灯光照亮安静的梳妆室，她坐在矮凳上轻轻托腮，眼神柔软地看着镜前陈列的小物件与烛光倒影。",
+    "location": "傍晚温馨安静的复古更衣梳妆间",
+    "action": "安静坐在铺着软垫的梳妆台矮凳上，一手轻托下巴，另一手轻触木桌上的铜框小镜，目光沉静地停留在桌面器物上。",
     "timeOfDay": "evening",
-    "lighting": "warm lamplight",
-    "camera": "warm over-the-shoulder three-quarter vanity mirror angle catching crimson ribbon and glowing bulbs, medium shot",
-    "mood": "欣喜",
-    "promptProse": "Captured from a warm over-the-shoulder three-quarter perspective before the dressing room vanity mirror, Tsumugi adjusts the crimson ribbon on her witch costume with a playful smile as golden vanity bulbs illuminate both her and her reflection.",
+    "lighting": "暖色梳妆台壁灯与窗外最后一线暮蓝光线交融，在黄铜镜框与木质纹路上泛出柔和光泽。",
+    "camera": "斜侧贴近镜面边框的自然抓拍，透过前景玻璃瓶虚影带出安静私密感。",
+    "mood": "柔美、沉思、安心、魔女黄昏",
+    "promptProse": "She sits comfortably on a round tufted stool before a vintage wooden vanity, resting her chin lightly on one palm while glancing down attentively at the antique glass jars and brass tray arranged across the tabletop. A hinged oval mirror, a small ceramic saucer, and a slender glass vial catching golden light sit closely in the foreground. Delicate everyday clutter includes tiny dried lavender sprigs, a wooden hairbrush, and a folded cream parchment note tucked under the mirror base. To the left heavy draped curtains soften a twilight window, to the right paneled wooden wardrobe doors reflect warm lamp glow, and softly blurred wall shelves fill the cozy background. Amber vanity bulbs balance against cool evening blue leaking past the glass as dust motes glimmer faintly, framed from a candid side angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dressing room",
-      "vanity mirror",
-      "mirror reflection",
-      "adjusting ribbon",
-      "red ribbon",
-      "witch hat",
-      "playful smile",
-      "evening",
-      "warm lamplight",
-      "warm lighting",
-      "over-the-shoulder",
-      "three-quarter view",
-      "medium shot"
+      "sitting on vanity stool",
+      "chin resting on hand",
+      "off-camera gaze",
+      "looking at tabletop",
+      "vintage dressing room",
+      "wooden vanity table",
+      "oval brass mirror",
+      "antique glass jars",
+      "small brass tray",
+      "ceramic saucer",
+      "glass vial",
+      "dried lavender sprigs",
+      "wooden hairbrush",
+      "folded parchment note",
+      "tufted round stool",
+      "draped curtains",
+      "twilight window",
+      "paneled wood wardrobe",
+      "wall shelves",
+      "warm amber bulb glow",
+      "cool evening blue",
+      "floating dust motes",
+      "cozy intimate mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "subtle magical warmth"
     ],
-    "animaCaption": "Framed over her shoulder into the vanity mirror, she adjusts the crimson ribbon on her witch hat and studies her reflection with a playful smile. Warm evening lamplight glows softly across the dressing table.",
+    "animaCaption": "She sits on a tufted stool before a vintage vanity, chin resting on one hand while inspecting glass jars and a brass tray. An oval mirror, ceramic saucer, and glowing glass vial anchor the foreground. Dried lavender, a wooden brush, and a folded note scatter casually across the wood. Draped curtains soften a dusk window on the left, wood wardrobe panels glow on the right, and shelves blur behind. Warm vanity light balances cool evening blue in a candid side angle.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -53,6 +64,41 @@
       "over_the_shoulder",
       "three_quarter_view",
       "mirror_reflection"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage wooden vanity table with oval brass mirror and glass jars",
+        "bbox": [
+          0.46,
+          0.14,
+          0.88,
+          0.56
+        ]
+      },
+      {
+        "caption": "draped twilight window casting soft blue light on the left",
+        "bbox": [
+          0.08,
+          0.03,
+          0.58,
+          0.26
+        ]
+      },
+      {
+        "caption": "paneled wooden wardrobe door reflecting warm lamp light on the right",
+        "bbox": [
+          0.12,
+          0.72,
+          0.84,
+          0.96
+        ]
+      }
     ]
   }
 }

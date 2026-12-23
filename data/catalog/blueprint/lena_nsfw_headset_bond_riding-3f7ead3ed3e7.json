@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_nsfw_headset_bond_riding",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1364,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:25:49.757873800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "独自跨坐床褥，身体前倾，双手撑在自己的膝头",
+    "action": "静坐于微凉床褥上微微前倾，双手轻搭在自己的膝头，目光静静望向窗边泛起的微蓝晨曦与桌旁通讯器",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "from below, cowboy shot",
+    "camera": "wide quiet minimalist bedroom framing looking toward the tall dawn window and desk console",
     "category": "主控骑乘",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -21,28 +21,42 @@
     "id": "lena_nsfw_headset_bond_riding",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "耳机幽蓝辉光与窗外微明星光勾勒汗珠轮廓",
-    "location": "军官寝室床上",
+    "location": "天色将亮未亮的简洁军官寝室床铺",
     "mood": "深情主控、痴缠沉溺",
     "negativeTokens": [],
     "nsfwProse": "Completely unclothed apart from white thigh-high stockings fastened to delicate garter straps, her bare breasts and hips are softly outlined in the cool blue light.",
     "outfitId": "white_stockings_headset",
-    "promptProse": "Seen from a low angle in a quiet officer's bedroom before dawn, Lena leans forward astride the rumpled bedsheets with both hands steadying on her knees as faint starlight meets the pale blue glow at her collar.",
+    "promptProse": "Inside a spotless spartan officer quarters just before sunrise, cool cerulean dawn light breaks quietly across a tall unadorned windowpane. She rests seated neatly atop folded grey bedding, leaning subtly forward while resting both palms gently together over her lap in poised stillness. Her hushed gaze drifts off-center toward a small glowing communications headset resting quietly beside a dim desk lamp on the wooden table. Crisp linen folds, austere plaster walls, and a pale bedside chair compose the quiet disciplined interior around her. Soft indigo shadows recede slowly before advancing morning silver, evoking resolute tenderness and faithful silence.",
     "promptTokens": [
-      "straddling",
-      "hands on knees",
+      "minimalist quarters",
+      "pre-dawn blue light",
+      "folded grey bedding",
+      "tall plain window",
+      "seated pose",
       "leaning forward",
-      "headset",
-      "blue light",
-      "heavy blush",
-      "parted lips",
-      "bedroom",
-      "bed",
-      "starlight",
-      "night",
-      "from below",
-      "cowboy shot"
+      "hands on knees",
+      "off-camera gaze",
+      "quiet resolve",
+      "desk comm unit",
+      "dim desk lamp",
+      "plaster walls",
+      "bedside chair",
+      "silver morning rim",
+      "slate indigo shadows",
+      "wide austere framing",
+      "disciplined stillness",
+      "soft linen folds",
+      "shallow depth of field",
+      "faithful calm",
+      "clean interior",
+      "detailed textures",
+      "subtle glow",
+      "emotional silence",
+      "early morning",
+      "balanced contrast",
+      "poised mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -57,7 +71,7 @@
       "sweat"
     ],
     "timeOfDay": "黎明前",
-    "title": "芙拉蒂蕾娜 · 同调状态下的主控跨坐骑乘",
+    "title": "芙拉蒂蕾娜 · 黎明寝室的静默连结",
     "nsfwTokens": [
       "nude",
       "white thighhighs",
@@ -66,7 +80,42 @@
       "pussy",
       "bare thighs"
     ],
-    "animaCaption": "Holding a solitary straddling pose atop her predawn quarters bed with both palms braced on her knees, she wears only white thigh-high stockings, garter straps, and her neck-worn Para-RAID glowing soft blue against the window starlight.",
-    "compositionIntent": "single"
+    "animaCaption": "Pale pre-dawn blue light slips quietly into a tidy minimalist bedroom before sunrise. She sits poised atop folded cool grey bedding, leaning softly forward with hands resting gently over her knees. Looking silently away toward a small communication unit glowing faintly on the dark desk nearby, her expression holds quiet resolve. Plain plaster walls, neat bed corners, and tall frosted glass windows keep the composition stark and atmospheric. Soft silver dawn highlights and deep slate shadows evoke hushed longing and unwavering calm.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall unadorned window glowing with pre-dawn blue sky",
+        "bbox": [
+          0.02,
+          0.04,
+          0.56,
+          0.38
+        ]
+      },
+      {
+        "caption": "dimly lit desk holding small glowing communications unit",
+        "bbox": [
+          0.34,
+          0.68,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "neatly folded cool grey bedding on minimalist bed",
+        "bbox": [
+          0.56,
+          0.16,
+          0.96,
+          0.82
+        ]
+      }
+    ]
   }
 }

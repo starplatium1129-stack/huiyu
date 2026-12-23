@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3328,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "arima_kana_swimsuit_allure",
     "characterId": "arima_kana",
@@ -14,21 +14,21 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "crimson_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "有马加奈 · 码头旧木桩边的盛夏演技指导",
-    "action": "坐在海边木质游船码头的缆绳系船柱上，双脚悬空一晃一晃，双手压着被大风吹动的草帽檐",
+    "title": "有马加奈 · 码头旧木桩边的傍晚海风",
+    "action": "坐在海边木质游船码头的旧系船柱上，双手轻撑木柱边缘，侧眸望向落日海面。",
     "location": "充满生活气息的小镇木质渔港与海鸥码头",
     "timeOfDay": "傍晚",
-    "lighting": "落日将渔港旧木桩与渔船染成浓郁金红，逆光将帽子边缘与翘起的红发勾勒出发光轮廓",
-    "camera": "medium shot, eye level, nostalgic golden hour, seaside town vibe",
-    "mood": "傲娇嘴硬、内心期待与闪闪发光的偶像底色",
-    "description": "夕阳把小镇码头的旧木板晒出温暖的松木香气。加奈坐在系缆桩上，双手紧紧按住快被海风卷走的草帽，短发在金红色的夕照里飞扬。她红着脸别开视线，却悄悄把身旁的空位让出来——「看什么看啦！我好不容易有一整天外景休假，才不是为了和你偶遇才穿这套衣服的！不过……既然你都特意买了两支海盐冰淇淋，我就勉为其难陪你坐一会儿好了。」",
+    "lighting": "低垂的琥珀色夕照斜掠海面，在旧木板与麻绳纹理间镀上温暖金边",
+    "camera": "略低斜侧构图，沿着木栈道透视延伸向远处海平面",
+    "mood": "海风轻拂、青春怀旧、自在明朗",
+    "description": "充满生活气息的小镇木质渔港里，她坐在旧缆绳系船柱上晃动视线，望向夕阳下的海鸥与归港波纹。",
     "sceneTags": [
       "fishing_pier",
       "wooden_bollard",
@@ -40,22 +40,70 @@
       "pout"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short red hair",
-      "cherry red bikini",
-      "ruffled bandeau",
-      "straw hat",
-      "holding hat against wind",
-      "sitting on pier bollard",
-      "golden hour sunset",
-      "nostalgic harbor",
-      "tsundere pout",
-      "blush",
-      "depth of field",
-      "cinematic lighting"
+      "sitting on mooring bollard",
+      "off-camera gaze",
+      "looking at sunset horizon",
+      "wooden harbor pier",
+      "coiled hemp ropes",
+      "aluminum fishing bucket",
+      "weathered dock lantern",
+      "rusted iron bolts",
+      "paper ferry stub",
+      "bobbing wooden dinghies",
+      "coastal hillside silhouette",
+      "distant red lighthouse",
+      "circling sea gulls",
+      "shimmering harbor water",
+      "warm amber sunset",
+      "cool steel-blue shadows",
+      "golden rim lighting",
+      "gentle sea breeze",
+      "rippling ocean surface",
+      "nostalgic coastal mood",
+      "candid low side angle",
+      "leading lines pier",
+      "shallow depth of field",
+      "photo background",
+      "cinematic dusk palette",
+      "textured driftwood grain",
+      "open sky horizon"
     ],
-    "promptProse": "Arima Kana clutches her straw hat against the coastal sea wind while sitting on a wooden harbor bollard in her cherry-red polka-dot bikini, blushing warmly under the brilliant evening sunset.",
-    "animaCaption": "Golden harbor light catches the rim of her straw hat as she swings her legs over the sun-warmed wooden pier."
+    "promptProse": "She sits balanced atop a weathered timber mooring bollard along the wooden harbor pier, braced lightly by both palms while her eyes drift across the shimmering sunset horizon toward circling gulls. Coiled hemp mooring ropes slump beside an aluminum fishing bucket and a worn portable lantern resting on the sun-bleached planks. Dried sea salt streaks the grain near iron bolt heads, a fluttering paper ferry stub sits tucked under a cleat, and tiny pebbles gather between deck seams. Anchored wooden dinghies bob lazily against rusted tires on the left side, while the right background opens onto a sparkling bay rimmed by distant coastal hills and a tiny red lighthouse. Amber evening light glints across moving harbor ripples against cool steel-blue shadows as gulls glide past, framed from a candid low angled view.",
+    "animaCaption": "She sits on a weathered wooden mooring bollard on the pier, looking out calmly toward the sunset horizon and circling gulls. Coiled hemp ropes, an aluminum bucket, and a worn lantern rest across the sun-bleached dock planks. Salt streaks mark rusted bolts, a paper ferry stub lies under a cleat, and gravel settles inside deck cracks. Small boats bob along the left edge while a bright bay and distant red lighthouse unfold across the right background. Warm golden dusk highlights meet cool blue shadows as breeze ripples the harbor, shot from a candid low side angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "thick coiled hemp mooring ropes beside an aluminum bucket",
+        "bbox": [
+          0.64,
+          0.08,
+          0.94,
+          0.3
+        ]
+      },
+      {
+        "caption": "small wooden harbor boat bobbing against the left pier edge",
+        "bbox": [
+          0.42,
+          0.02,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "distant red lighthouse at the tip of the rocky coastal breakwater",
+        "bbox": [
+          0.24,
+          0.72,
+          0.44,
+          0.86
+        ]
+      }
+    ]
   }
 }

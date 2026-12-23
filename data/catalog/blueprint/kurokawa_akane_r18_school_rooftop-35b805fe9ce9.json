@@ -1,47 +1,58 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_r18_school_rooftop",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 970,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "跪坐在戏服箱旁，一手拿剧本，另一手放在腿间",
+    "action": "屈膝跪坐在天台角落的木质道具箱旁，一手轻握翻开的排练剧本，另一手搭在箱面沿边，低头沉入角色情绪。",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot, eye-level with the kneeling subject",
+    "camera": "斜侧低位广角感抓拍，借由铁丝护栏与漫天绯云烘托青春戏剧氛围。",
     "category": "成人",
     "characterId": "kurokawa_akane",
     "coverageTags": [],
-    "description": "毕业后的屋顶排练间隙，成年茜跪坐在戏服箱旁，女仆装松开，一手拿着剧本，紫金色晚霞映在屋顶与衣料上。",
+    "description": "黄昏晚霞染红整片学校天台，她安静跪坐在厚重的道具木箱旁，一手翻开台本仔细研读，眼神专注而深情。",
     "id": "kurokawa_akane_r18_school_rooftop",
     "kreaStyleHint": "",
-    "lighting": "绚烂紫金晚霞逆光与金色高光轮廓",
-    "location": "晚霞天台",
-    "mood": "微嗔傲娇",
+    "lighting": "浓郁的晚霞橘红光芒穿过铁丝网洒在水泥地面与道具箱上，拉出极具戏剧张力的修长倒影。",
+    "location": "黄昏晚霞映照的学校天台角落",
+    "mood": "专注、细腻、戏剧感、黄昏天台",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "rehearsal_maid",
-    "promptProse": "Adult Akane kneels beside costume cases after graduation, holding her marked script while her other hand moves between her legs beneath the opened maid costume. Violet-gold sunset light edges her hair and the fabric against the rooftop.",
+    "promptProse": "She kneels beside a weathered wooden prop crate on a school rooftop at dusk, holding an open theater script in one hand while steadying the other on the lid and gazing down at the lines. A small thermos flask, a red highlighter pen, and folded paper cue cards sit across the crate top in the foreground. Rehearsal clutter includes penciled margin notes, tiny scuffs on sunlit concrete, and windblown dandelion seeds caught near the fence. To the left chain-link fencing catches amber backlight, to the right stairwell walls glow orange-pink, and twilight clouds blaze over city silhouettes in the background. Rich crimson sunset clashes against indigo shadows as wind flips one page corner, framed from a candid low rooftop angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "open maid dress",
-      "bare breasts",
-      "stockings",
-      "kneeling",
-      "script",
-      "hand between legs",
-      "rooftop",
-      "sunset",
-      "costume case",
-      "frown",
-      "rim light",
-      "medium shot"
+      "kneeling by crate",
+      "reading theater script",
+      "off-camera gaze",
+      "focused on script",
+      "school rooftop dusk",
+      "wooden prop crate",
+      "dog-eared script",
+      "small thermos flask",
+      "red highlighter pen",
+      "folded cue cards",
+      "penciled margin notes",
+      "scuffed concrete floor",
+      "chain-link fence",
+      "concrete stairwell wall",
+      "blazing sunset clouds",
+      "city silhouettes",
+      "fiery amber backlight",
+      "crimson orange sky",
+      "indigo evening shadows",
+      "wind-flipped page",
+      "dramatic quiet mood",
+      "devoted rehearsal",
+      "candid low angle",
+      "wide sky horizon",
+      "shallow depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "rooftop",
@@ -56,6 +67,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "黑川茜 · 晚霞屋顶的排练间隙",
-    "animaCaption": "Her marked script rests in one hand beside the costume cases."
+    "animaCaption": "She kneels beside a wooden prop crate on a dusk rooftop, holding an open theater script while studying the lines intently. A small thermos, red highlighter, and folded cue cards sit across the crate top. Margin pencil notes, concrete scuffs, and dandelion seeds add rehearsal realism. Chain-link fencing glows amber left, stairwell concrete reflects pink right, and sunset clouds blaze behind. Crimson dusk meets indigo shadows as wind lifts a page corner in a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.36,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered wooden prop crate holding thermos and cue cards left",
+        "bbox": [
+          0.54,
+          0.12,
+          0.92,
+          0.42
+        ]
+      },
+      {
+        "caption": "tall chain-link rooftop fence glowing with fiery sunset backlight",
+        "bbox": [
+          0.06,
+          0.03,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "blazing crimson twilight clouds above distant city silhouettes right",
+        "bbox": [
+          0.06,
+          0.66,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

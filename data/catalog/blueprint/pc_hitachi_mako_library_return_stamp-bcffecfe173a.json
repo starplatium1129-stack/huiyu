@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_hitachi_mako_library_return_stamp",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19006,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_hitachi_mako_library_return_stamp",
     "characterId": "hitachi_mako",
     "outfitId": "school_uniform",
     "title": "常陆茉子 · 盖错格的归还章",
     "description": "茉子把借书卡往灯下转了半圈，才发现日期章落在上一行。她从桌边拉过便签，认真补写上今天的日期，再把书递还给等在柜台外的同学。",
-    "location": "学校图书室的借阅台",
-    "action": "在借书卡旁用笔补写日期，另一只手扶住书",
+    "location": "放学后夕阳斜照的学校图书室借阅台",
+    "action": "坐于借阅台木椅前倾，一手轻按厚书封面，另一手握笔在借书卡旁认真补写归还日期",
     "timeOfDay": "放学后",
     "lighting": "近处台灯照亮纸面，窗边还有日光",
-    "camera": "斜侧中景，手和图书入镜",
+    "camera": "wide warm afternoon counter shot angled across the checkout desk toward wooden shelves",
     "mood": "专注，有一点不好意思",
     "category": "日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "library",
       "book",
@@ -34,23 +34,78 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "library",
-      "book",
-      "writing",
-      "pen",
-      "desk",
-      "desk lamp",
-      "indoors",
-      "school uniform",
-      "medium shot"
+      "school library",
+      "after school",
+      "checkout counter",
+      "seated leaning pose",
+      "lending slip",
+      "rubber date stamp",
+      "ink pad",
+      "ballpoint pen",
+      "hardcover book",
+      "hand steadying book",
+      "stacked return books",
+      "wooden counter",
+      "golden afternoon light",
+      "tall windows",
+      "long shadows",
+      "bookshelves background",
+      "earnest expression",
+      "downward gaze",
+      "quiet focus",
+      "nostalgic warmth",
+      "wide counter shot",
+      "shallow depth of field",
+      "warm amber palette",
+      "tidy desk details",
+      "dust motes",
+      "peaceful mood",
+      "wood grain texture",
+      "everyday slice of life",
+      "photo background"
     ],
-    "promptProse": "Mako holds a library book open flat against the counter and writes the correct return date on a small slip beside its card. Her green ribbon and navy sailor collar are just above the warm circle on the desktop. The edge of a date stamp is visible beside the book.",
-    "animaCaption": "She steadies the book with one hand while copying the date onto a spare note.",
+    "promptProse": "She sits leaned slightly forward on a wooden stool behind the school library checkout counter in warm late-afternoon light. One hand steadies the corner of a thick hardcover book while her right hand guides a fine ink pen carefully across a small paper lending slip beside an inked rubber stamp. A wooden stamp pad, neatly stacked returns, and a quiet brass desk bell sit tidy along the sunlit oak counter. Golden sunset rays spill through tall classroom windows behind her, illuminating drifting chalk dust and rows of quiet wooden bookcases. With eyebrows gently knit over the tiny misaligned stamp mark, she focuses earnestly on correcting the date.",
+    "animaCaption": "Seated at a polished checkout counter inside a quiet school library after classes, she bends gently over an open lending slip. One palm steadies a thick returned book while the other hand carefully writes a neat date correction with a ballpoint pen. Nearby lie a red ink pad, wooden date stamp, and a neat pile of awaiting volumes. Warm amber sunlight streams across the desk from tall hallway windows, casting long soft shadows over shelves behind. Her concentrated downward gaze captures gentle everyday diligence and nostalgic after-school warmth.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "returned book and slip",
+        "bbox": [
+          0.62,
+          0.32,
+          0.9,
+          0.64
+        ]
+      },
+      {
+        "caption": "date stamp and pad",
+        "bbox": [
+          0.64,
+          0.66,
+          0.84,
+          0.84
+        ]
+      },
+      {
+        "caption": "library bookshelves",
+        "bbox": [
+          0.1,
+          0.04,
+          0.66,
+          0.3
+        ]
+      }
     ]
   }
 }

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "akeno_tatami_ear_cleaning_pampering",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1289,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "akeno_tatami_ear_cleaning_pampering",
-    "title": "姬岛朱乃 · 和室榻榻米的治愈耳语",
+    "title": "姬岛朱乃 · 和室榻榻米的午后清香",
     "category": "居家温存",
     "characterId": "akeno_himejima",
     "description": "幽静和室里微风拂动竹帘，熏香在空气中静静弥漫。朱乃跪坐在榻榻米上，轻拍着自己铺着紫色晨袍的修长大腿，手中拿着一根细巧的棉顶耳勺。她俯下身凑近你的耳畔吐气如兰，眼神里带着极致的母性与宠溺——「来吧，乖乖躺下……今天就让我好好为你掏掏耳朵，把一整天的疲惫都融化掉吧。」",
-    "location": "推开日式障子门、散发蔺草清香的和室",
-    "action": "跪坐在榻榻米上轻拍大腿，一手执耳勺，微俯身面露温柔宠溺的微笑",
+    "location": "推开障子门、散发蔺草清香的日式和室",
+    "action": "端正跪坐于阳光温暖的榻榻米上，一手轻握精致竹制耳勺，微微俯身望向庭院摇曳的枫叶露出温柔笑意",
     "timeOfDay": "午后闲暇",
     "lighting": "透过竹帘洒入的斑驳柔和光线",
-    "camera": "inviting first-person slightly high three-quarter tatami angle looking down as she holds an ear pick and pats her lap in bamboo-striped sunlight, cowboy shot",
+    "camera": "wide serene interior angle looking across woven tatami toward the open sunlit engawa",
     "mood": "极致治愈",
     "sceneTags": [
       "tatami_room",
@@ -33,32 +33,79 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Viewed from an inviting first-person slightly elevated three-quarter perspective inside the sunlit tatami room, Akeno kneels holding a fluffy ear pick in one hand and patting her lap with the other as bamboo-blind shadows stripe the mats.",
+    "promptProse": "Inside a spotless traditional Japanese room on a quiet sunny afternoon, sliding shoji doors stand wide open to a peaceful moss garden beyond the wooden veranda. She kneels smoothly atop fragrant woven tatami mats next to a plump brocade floor cushion, gently resting a slender carved bamboo ear pick between her fingers. Leaning softly forward with an indulgent tender smile, her gaze drifts warmly out across sunlit maple shadows dancing along the polished engawa. A low wooden tea table with ceramic cups, drifting incense wisps, and bright green garden foliage softly frame the open doorway. Warm natural daylight saturates the tranquil interior with gentle timeless calm.",
     "promptTokens": [
-      "kneeling",
-      "ear pick",
-      "tatami",
-      "bamboo blinds",
-      "cowboy shot",
-      "holding ear pick",
-      "patting lap",
-      "gentle smile",
-      "dappled sunlight",
-      "window light",
-      "pov",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "japanese tatami room",
+      "open shoji doors",
+      "sunlit garden",
+      "woven tatami mats",
+      "kneeling pose",
+      "floor cushion",
+      "bamboo ear pick",
+      "tender smile",
+      "off-camera gaze",
+      "wooden veranda",
+      "maple leaf shadows",
+      "low tea table",
+      "ceramic teacups",
+      "warm afternoon light",
+      "moss garden",
+      "wide serene framing",
+      "natural daylight",
+      "soft shadows",
+      "clean woodwork",
+      "shallow depth of field",
+      "healing calm",
+      "photo background",
+      "detailed textures",
+      "quiet hospitality",
+      "warm green accents",
+      "peaceful mood",
+      "timeless charm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "purple_lace_negligee",
     "coverageTags": [
       "healing",
       "pampering",
       "domestic"
     ],
-    "animaCaption": "Viewed from an inviting first-person slightly elevated tatami angle striped with bamboo-blind daylight, Akeno kneels holding a cotton-tipped ear pick in one hand while gently patting her lap with a pampering smile."
+    "animaCaption": "Open shoji screens reveal a serene sunlit garden beyond a tidy Japanese tatami room in mid-afternoon. She kneels gently beside a soft floor cushion on the fragrant woven mats, holding a slender bamboo ear pick lightly. Leaning slightly forward with a warm affectionate smile, she looks softly toward dappled leaves outside on the veranda. A low timber tea table, porcelain teacups, and lush green maples frame the peaceful background. Soft natural sunlight, clean wood lines, and quiet domestic warmth create an inviting healing atmosphere.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open wooden shoji screens overlooking sunny moss garden",
+        "bbox": [
+          0.02,
+          0.56,
+          0.62,
+          0.98
+        ]
+      },
+      {
+        "caption": "low timber tea table with ceramic cups on tatami",
+        "bbox": [
+          0.58,
+          0.04,
+          0.92,
+          0.34
+        ]
+      },
+      {
+        "caption": "plump woven floor cushion beside kneeling spot",
+        "bbox": [
+          0.62,
+          0.28,
+          0.92,
+          0.62
+        ]
+      }
+    ]
   }
 }

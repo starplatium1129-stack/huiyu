@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_r18_b9_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1739,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "dorothy_nikke_r18_b9_03",
-    "title": "桃乐丝 · 晚礼服背后羽翼铰链锁死的更衣事故",
+    "title": "桃乐丝 · 午后更衣室的微光停驻",
     "category": "更衣事故",
     "characterId": "dorothy_nikke",
-    "description": "更换仪式礼服时，机械羽翼的背部卡扣死死绞住了丝绒束腰的骨架。桃乐丝一手撑在金属更衣柜前，另一手伸向背后的羽翼卡扣，身体前倾塌腰，礼服被强行拉扯得后背全开，纤细的腰身被勒出深红血痕，胸前布料崩开露出半颗雪乳与深陷的乳沟。她恼羞成怒地回头——「不准盯着机械接口看！……要是敢嘲笑我，就把你永远关在伊甸园里！」",
-    "location": "伊甸园指挥室更衣间·午后",
-    "action": "一手撑更衣柜前倾回眸，另一手伸向背后卡住的羽翼铰链，束腰绷紧，羞怒瞪视",
+    "description": "午后斜光穿过百叶窗洒在伊甸园私人更衣室，她单手撑在木质储物柜边回眸轻瞥，目光避开正前方而落在窗边光斑上。",
+    "location": "伊甸园指挥室旁的私密更衣间",
+    "action": "单手撑在储物柜边缘微微前倾，另一手轻触肩侧，神色略带局促地侧望百叶窗洒下的午后光斑。",
     "timeOfDay": "afternoon",
-    "lighting": "cool overhead dressing-room lights reflected by steel lockers",
-    "camera": "intimate horizontal medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "午后暖金光线被百叶窗切成条状，斜斜铺在木地板与光滑柜面上，营造出静谧而富有张力的氛围。",
+    "camera": "斜后侧自然抓拍，利用更衣柜门板制造景深遮挡与空间层次。",
+    "mood": "静谧、克制、微窘、午后余温",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,26 +30,37 @@
       "angel_wings",
       "mechanical_parts"
     ],
-    "promptProse": "She steadies one hand against the steel locker while reaching behind with the other for the wing mount caught in the velvet corset frame. Cool overhead lights reflect from the steel brackets and the opened fabric.",
+    "promptProse": "She leans forward with one palm braced against the smooth door of a cream wooden locker, turning her gaze sideways toward the slatted afternoon light falling across the wall. A cushioned bench, a brass-framed floor mirror, and a shallow ceramic tray sit nearby in the foreground. Everyday details include a delicate glass perfume atomizer, a folded ivory cloth, and a pair of small paper tags resting on the bench edge. On the left stand tall paneled lockers, on the right louvered window blinds filter bright daylight, and potted indoor greenery softens the corner in the background. Warm striped sunlight plays across the polished floorboards as dust drifts in the still air, shot from a candid over-the-shoulder angle.",
     "promptTokens": [
-      "dressing room",
-      "steel locker",
-      "white gown",
-      "velvet corset",
-      "mechanical wings",
-      "caught clothes",
-      "topless",
-      "bent over",
-      "looking back",
-      "pink panels",
-      "pearl buttons",
-      "hand on locker",
-      "reaching behind",
-      "fluorescent lighting",
-      "medium shot"
+      "leaning against locker",
+      "hand on door",
+      "off-camera gaze",
+      "looking sideways",
+      "private dressing room",
+      "cream wooden lockers",
+      "afternoon sunlight",
+      "louvered window blinds",
+      "striped shadows",
+      "cushioned bench",
+      "brass floor mirror",
+      "ceramic tray",
+      "glass perfume bottle",
+      "folded ivory cloth",
+      "paper tags",
+      "polished wood floor",
+      "indoor greenery",
+      "floating dust",
+      "warm daylight",
+      "soft contrast",
+      "intimate quiet atmosphere",
+      "candid angled shot",
+      "over-the-shoulder perspective",
+      "shallow depth of field",
+      "cinematic shadows",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -62,6 +73,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "One hand steadies against the locker while the other reaches for the caught wing mount."
+    "animaCaption": "She leans with one hand braced on a cream wooden locker, glancing sideways toward striped sunlight on the wall. A cushioned bench, brass-framed mirror, and small ceramic tray sit in the foreground. A glass perfume bottle, a folded ivory cloth, and paper tags scatter on the bench. Tall lockers run along the left, louvered blinds glow on the right, and greenery fills the rear corner. Slatted afternoon light falls across polished wood in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.32,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream paneled wooden lockers along the left wall",
+        "bbox": [
+          0.1,
+          0.04,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "cushioned bench holding a ceramic tray and perfume bottle",
+        "bbox": [
+          0.62,
+          0.36,
+          0.94,
+          0.82
+        ]
+      },
+      {
+        "caption": "louvered window blinds casting striped afternoon sunlight on the right",
+        "bbox": [
+          0.12,
+          0.72,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

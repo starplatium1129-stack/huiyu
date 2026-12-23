@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_garan_no_dou_sofa_lap_pillow",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1344,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "穿白和服侧卧沙发，头枕视角膝上闭眼休息，双手自然放松。",
-    "camera": "medium shot, high angle, pov",
+    "action": "侧身蜷卧在复古深棕皮沙发上，头轻靠在柔软抱枕边缘闭目浅眠，一手自然垂搭在沙发扶手边，另一手轻搭身侧。",
+    "camera": "微低斜侧水平构图，透过前景茶几边缘虚化捕捉她安静的侧颜。",
     "category": "温柔陪伴",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -15,27 +15,46 @@
       "peaceful",
       "lap_pillow"
     ],
-    "description": "午后的光穿过伽蓝之堂的百叶窗，落在复古沙发上。两仪式已经把红夹克挂在远处的衣帽架，穿整齐的白色和服侧卧在沙发上，把头安静地枕在你的膝上。她一手放松地搭在自己腰间，另一手蜷在脸旁，眼睛微阖，嘴角只有一点不易察觉的安宁。百叶窗的光斑慢慢移过靠垫，屋里只剩安静的呼吸声。",
+    "description": "堆满古董与木偶的安静事务所里，她侧卧在深色皮革沙发上闭目休憩，午后阳光在茶几的瓷杯与玻璃瓶上折射出温润光泽。",
     "id": "shiki_garan_no_dou_sofa_lap_pillow",
-    "lighting": "soft afternoon window light",
-    "location": "摆放着人偶与古董的伽蓝之堂事务所沙发",
-    "mood": "安宁依恋",
+    "lighting": "午后斜阳穿过百叶窗洒在皮革沙发与尘埃微粒上，深色木架在阴影中显出厚重质感。",
+    "location": "伽蓝之堂古董事务所沙发",
+    "mood": "慵懒静谧、古旧幽深、温柔松弛、午后时光",
     "negativeTokens": [],
     "outfitId": "sfw_white_kimono_without_jacket",
-    "promptProse": "She lies on her side with her head resting on the offscreen viewer's visible lap, one hand at her waist and the other beside her face, blind-filtered sunlight crossing her closed eyes.",
+    "promptProse": "She reclines sideways aa worn dark brown leather sofa in an antique studio, her head cushioned against a muted velvet bolster with her eyes closed, one hand resting over the rolled armrest and the other tucked near her side. On the scarred mahogany coffee table sit a half-drunk glass of chilled citrus soda, a tarnished brass ashtray holding a resting fountain pen, and a stack of clothbound occult monographs. Clutter occupies the margins, including a wooden carving tray dusted with fine shavings, a porcelain doll torso half-wrapped in unbleached tissue paper, and stray magnifying lenses. On the left towering shelves packed with antique curiosities and wooden puppets recede into shadow, while on the right dusty Venetian blinds frame golden street light, and a arched doorway opens behind her. Slanted afternoon beams ignite floating dust motes against deep cool shadows, from a candid side angle.",
     "promptTokens": [
-      "lap pillow",
-      "sofa",
-      "afternoon",
-      "medium shot",
-      "pov",
-      "on side",
-      "closed eyes",
-      "peaceful smile",
-      "window light",
-      "high angle"
+      "antique studio interior",
+      "reclining on leather sofa",
+      "velvet bolster cushion",
+      "eyes closed sleeping",
+      "peaceful resting pose",
+      "mahogany coffee table",
+      "glass of citrus soda",
+      "brass ashtray",
+      "fountain pen",
+      "stacked clothbound books",
+      "wood carving tray",
+      "fine wood shavings",
+      "porcelain doll torso",
+      "tissue paper",
+      "magnifying lens",
+      "towering curio shelves",
+      "wooden puppets",
+      "dusty venetian blinds",
+      "dim arched doorway",
+      "slanted afternoon sunlight",
+      "floating dust motes",
+      "deep cool shadows",
+      "warm cool contrast",
+      "quiet nostalgic mood",
+      "candid low angle",
+      "side perspective",
+      "shallow depth of field",
+      "photo background",
+      "rich leather texture"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "office",
       "vintage_sofa",
@@ -51,8 +70,43 @@
       "medium_shot"
     ],
     "timeOfDay": "afternoon",
-    "title": "两仪式 · 伽蓝之堂的膝枕休憩",
+    "title": "两仪式 · 伽蓝之堂的午后小憩",
     "compositionIntent": "single",
-    "animaCaption": "Her head rests on the viewer's visible lap, one hand at her waist and one beside her face."
+    "animaCaption": "She reclines sideways on a worn leather sofa inside an antique studio, resting her head on a velvet bolster with closed eyes and relaxed hands. The mahogany coffee table holds citrus soda, a brass ashtray with a fountain pen, and stacked clothbound books. Workshop clutter includes wood shavings, a doll torso wrapped in tissue paper, and magnifying lenses. Curiosity shelves stand left, dusty blinds filter golden light right, and a dim arched doorway lies behind her. Slanted afternoon beams illuminate floating dust against deep shadows in a candid angled side view.",
+    "mossCharacterBox": [
+      0.24,
+      0.16,
+      0.84,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "mahogany coffee table with soda and books",
+        "bbox": [
+          0.64,
+          0.08,
+          0.96,
+          0.62
+        ]
+      },
+      {
+        "caption": "antique shelves packed with wooden curios",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.34
+        ]
+      },
+      {
+        "caption": "dusty venetian blinds with golden sunlight",
+        "bbox": [
+          0.08,
+          0.74,
+          0.58,
+          0.97
+        ]
+      }
+    ]
   }
 }

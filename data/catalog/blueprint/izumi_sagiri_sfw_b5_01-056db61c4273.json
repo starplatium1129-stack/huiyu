@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1523,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_01",
-    "title": "和泉纱雾 · 被炉绘图舱",
+    "title": "和泉纱雾 · 被炉桌前的绘图午后",
     "category": "日常生活",
     "characterId": "izumi_sagiri",
     "outfitId": "sfw_drawing",
-    "description": "她的房间中央，被炉上架着绘图板与显示器，她整个人缩在被炉里只露出脑袋和拿笔的手，耳机夹着碎发；屏幕上是从未示人的新插画，房间灯光全关只剩屏幕光。",
-    "location": "卧室被炉绘图桌",
-    "action": "缩在被炉中，戴着耳机用数位笔绘制新插画。",
+    "description": "日间卧室拉着半透窗帘，低矮被炉桌上摆着发亮的绘图数位屏与手写草稿。",
+    "location": "日间安静的卧室被炉绘图角。",
+    "action": "舒适地窝在暖和的被炉旁，一手扶住数位屏边缘，另一手握着压感笔在屏幕细描线条，全神贯注盯住画稿。",
     "timeOfDay": "日间",
-    "lighting": "二楼卧室内和暖吸顶灯光与绘图板屏幕亮光",
-    "camera": "high angle, three-quarter view, horizontal medium shot",
-    "mood": "自然日常、细腻表情",
+    "lighting": "半透白纱窗滤出柔和自然光，数位屏散发冷白微光映亮桌面笔具。",
+    "camera": "低角度斜侧抓拍，数位屏亮面与散落彩笔置于前景，书架与床边堆叠在后景。",
+    "mood": "专注、宅静、温馨",
     "sceneTags": [
       "kotatsu",
       "blanket",
@@ -31,25 +31,40 @@
       "three_quarter_view",
       "horizontal_composition"
     ],
-    "promptProse": "Captured from a gentle high three-quarter horizontal angle inside her softly lit bedroom, Sagiri sits tucked beneath the kotatsu blanket surrounded by plush toys. Warm room light meets the cool glow of her pen display as she focuses intently with her stylus.",
+    "promptProse": "She curls snugly beside a warm low kotatsu table, leaning forward slightly with a stylus poised over a glowing drawing tablet while focusing intently off-camera on fine canvas details. A sleek pen display, a compact keyboard, and a ceramic mug of warm milk sit cleanly across the table. Scattered sketchbooks, colorful stylus nib cases, and loose sticky notes add authentic creator clutter. Packed bookshelves line the left wall beside stacked cardboard boxes, while sheer curtained windows on the right bathe the wooden floor in soft afternoon glare. Cool screen illumination contrasts against gentle sunlit fabric as dust particles hang faintly in the air, framed from a candid low angle.",
     "promptTokens": [
       "sitting at kotatsu",
-      "blanket",
-      "holding stylus",
-      "drawing tablet",
-      "drawing tablet glow",
-      "headphones",
-      "plush toys",
-      "warm room lighting",
-      "hoodie",
-      "pout",
-      "soft room shadows",
-      "high angle",
-      "three-quarter view",
-      "horizontal medium shot"
+      "leaning forward",
+      "drawing with stylus",
+      "off-camera gaze",
+      "focused on screen",
+      "bedroom workspace",
+      "daytime light",
+      "low heated table",
+      "pen display tablet",
+      "compact keyboard",
+      "ceramic mug",
+      "sketchbooks",
+      "marker tray",
+      "sticky notes",
+      "stylus nib case",
+      "packed bookshelves",
+      "cardboard boxes",
+      "sheer white curtains",
+      "wooden floor",
+      "filtered daylight",
+      "screen glow",
+      "cool and warm contrast",
+      "dust particles",
+      "cozy atmosphere",
+      "creative mood",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +73,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Viewed from a cozy high three-quarter angle in her dim bedroom, Sagiri sits tucked into the kotatsu in her hoodie surrounded by plushies, stylus poised over her glowing drawing tablet."
+    "animaCaption": "She curls neatly at a low kotatsu desk, guiding a stylus across a bright drawing screen while focusing off-camera on her illustration. A tilted pen display, a small keyboard, and a warm mug anchor the foreground. Open sketchbooks, marker trays, and sticky notes scatter casual studio clutter. Tall bookshelves stand on the left wall, and sheer white curtains on the right soften bright daytime light. Cool monitor glow blends with warm filtered daylight as faint dust drifts lazily, captured from a candid low angle.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tilted pen display tablet glowing softly on low wooden table",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.54
+        ]
+      },
+      {
+        "caption": "packed wooden bookshelf lined with reference books",
+        "bbox": [
+          0.1,
+          0.04,
+          0.66,
+          0.24
+        ]
+      },
+      {
+        "caption": "sheer curtained window diffusing bright afternoon daylight",
+        "bbox": [
+          0.1,
+          0.74,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

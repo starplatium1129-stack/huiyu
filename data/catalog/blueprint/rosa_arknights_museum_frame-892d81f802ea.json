@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_museum_frame",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2949,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "rosa_arknights_museum_frame",
     "characterId": "rosa_arknights",
@@ -12,11 +12,11 @@
     "title": "早露 · 画框前的停留",
     "category": "泰拉日常",
     "description": "画前的说明牌写得很短，她却看了很久。走到下一幅之前，早露回头又看了一眼画面里的雪。",
-    "location": "小型画廊",
-    "action": "站在画作前端详",
+    "location": "小型画廊木质长椅",
+    "action": "微倾坐在木质长椅上，静静端详前方挂着的油画",
     "timeOfDay": "白日",
     "lighting": "画廊柔和顶光",
-    "camera": "中景，画框和人物侧影同框",
+    "camera": "eye-level wide three-quarter angle across gallery bench",
     "mood": "安静",
     "sceneTags": [
       "standing",
@@ -26,26 +26,82 @@
       "soft indoor light",
       "medium shot"
     ],
-    "promptProse": "Standing in the hushed, cavernous hall of a history museum, Rosa thoughtfully examines a large, ornate golden-gilded frame containing a faded, historical painting on the wall. Dramatic gallery spotlights cast sharp shadows, highlighting the intricate woodwork of the frame, the cracks in the oil painting, and the serene, reverent posture she maintains in the dignified museum silence.",
-    "animaCaption": "Pausing in the hushed history museum hall, she stands with serene, reverent poise as her gaze studies a faded oil painting set in an ornate gilded frame. Focused gallery spotlights cast crisp shadows across the quiet space.",
+    "promptProse": "Inside a quiet small gallery during soft daylight, she sits angled gently on a dark wooden bench before a large framed oil painting. Her hands rest lightly along the bench edge as she leans slightly forward, her gaze absorbed in the painted brushwork rather than the lens. Tall pale plaster walls display neatly aligned gilt frames separated by generous negative space and warm track spotlights overhead. Polished parquet floorboards catch gentle reflections from the frosted side skylight, grounding the tranquil interior with crisp architectural lines. Fine dust motes drift through diffused amber beams, balancing cool stone shadows with a calm museum hush.",
+    "animaCaption": "She sits on a dark wooden bench inside a quiet small gallery during soft daylight, leaning gently toward a large framed oil painting. Her gaze stays fixed on the canvas surface while her fingers rest quietly along the polished wood seat. Pale plaster walls hold neatly spaced frames illuminated by focused overhead spotlights and frosted window light. Warm parquet flooring reflects the calm geometry of the room with subtle depth. Soft diffused shadows and drifting dust motes create a serene, unhurried museum atmosphere.",
     "promptTokens": [
-      "walking",
-      "history museum hall",
-      "examining gilded painting frame",
-      "dramatic gallery spotlights",
-      "sharp shadows",
-      "oil painting details",
-      "serene reverent posture",
-      "dignified museum silence",
-      "medium shot"
+      "small gallery",
+      "dark wooden bench",
+      "seated pose",
+      "leaning forward",
+      "gaze at painting",
+      "off-camera gaze",
+      "large framed oil painting",
+      "gilt picture frame",
+      "pale plaster wall",
+      "overhead track spotlight",
+      "frosted side skylight",
+      "polished parquet floor",
+      "soft daylight",
+      "warm highlights",
+      "cool shadows",
+      "dust motes",
+      "architectural symmetry",
+      "quiet museum",
+      "calm atmosphere",
+      "wide three-quarter angle",
+      "eye-level camera",
+      "depth of field",
+      "fine brushwork",
+      "wooden grain texture",
+      "minimalist interior",
+      "natural bounce light",
+      "tranquil mood",
+      "soft contrast",
+      "detailed background",
+      "solo composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "framed oil painting",
+        "bbox": [
+          0.14,
+          0.52,
+          0.68,
+          0.9
+        ]
+      },
+      {
+        "caption": "wooden gallery bench",
+        "bbox": [
+          0.64,
+          0.16,
+          0.92,
+          0.64
+        ]
+      },
+      {
+        "caption": "track spotlight",
+        "bbox": [
+          0.04,
+          0.58,
+          0.14,
+          0.78
+        ]
+      }
+    ]
   }
 }

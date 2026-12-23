@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_sfw_b9_05",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1731,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "dorothy_nikke_sfw_b9_05",
     "title": "桃乐丝 · 乐土海湾的玫瑰冰茶",
     "category": "海滨度假",
     "characterId": "dorothy_nikke",
     "outfitId": "sfw_beach",
-    "description": "桃乐丝穿着白粉色泳装坐在白色海湾露台，手边摆着玫瑰冰茶与一把小剪刀；她修剪一枝被风折弯的花后，把盛开的花推向镜头，紫瞳里带着从容而明亮的满足。",
-    "location": "Eden seaside garden terrace",
-    "action": "海湾露台修好被风折弯的玫瑰，把重新盛开的花推向镜头",
+    "description": "海风轻拂的白色海湾露台上，她坐在雕花铁艺椅旁精心扶正被风吹斜的玫瑰枝条，玻璃壶里玫瑰冰茶闪耀琥珀光泽。",
+    "location": "海湾花园白露台",
+    "action": "侧坐在雕花白铁艺圆桌旁，一手轻稳住修剪好的粉白玫瑰花茎，另一手捏着小剪刀微偏头端详花瓣角度，神情温柔专注。",
     "timeOfDay": "日间",
-    "lighting": "bright afternoon sea light and soft rose shadows",
-    "camera": "medium shot, horizontal framing",
-    "mood": "把乐土的美好变成可分享的假日",
+    "lighting": "明媚日间海光穿透白色藤架，在露台地砖与冰茶玻璃杯上投下柔和蕾丝状斑影。",
+    "camera": "微斜平视构图，借前景玫瑰枝叶虚化带出开阔海湾与湛蓝海平线。",
+    "mood": "明媚海风、优雅惬意、花香清甜、假日午后",
     "sceneTags": [
       "swimsuit",
       "white_pink_swimsuit",
@@ -30,21 +30,39 @@
       "sea_breeze",
       "afternoon_light"
     ],
-    "promptProse": "With the small shears set down, she slides the freshly trimmed rose toward the viewer beside the iced tea. Sea light catches the glass while soft rose shadows fall across the terrace table.",
+    "promptProse": "She sits at a wrought-iron patio table on a sunlit seaside garden terrace, straightening the stem of a clipped pink rose inside a crystal vase while holding brass floral shears beside the saucer, her delighted gaze fixed on the reopened bloom. The white scalloped tabletop carries a pitcher of rose iced tea, two crystal tumblers brimming with clinking ice, and a porcelain plate of lemon macarons. Clutter rests nearby, including a few fallen green leaves, a folded woven fan resting on a chair, and linen napkins weighted by a shell. On the left white balustrade columns overfwith blooming climbing roses, while on the right a pergola draped with trailing vines frames bright sunlit stones, and a sparkling turquoise bay meets the hazy horizon behind her. Crisp coastal sunlight sparkles through swaying vine shadows as the sea breeze lifts loose petals, from a candid angled view.",
     "promptTokens": [
-      "seaside terrace",
-      "rose iced tea",
-      "flower",
-      "shears",
-      "afternoon",
-      "holding flower",
-      "offering flower",
-      "smile",
-      "sunlight",
-      "medium shot"
+      "seaside garden terrace",
+      "sitting at patio table",
+      "wrought-iron chair",
+      "off-camera gaze",
+      "straightening pink rose",
+      "crystal flower vase",
+      "brass floral shears",
+      "rose iced tea pitcher",
+      "iced crystal tumblers",
+      "lemon macarons plate",
+      "fallen green leaves",
+      "linen napkins",
+      "seashell paperweight",
+      "white stone balustrade",
+      "climbing roses",
+      "vine-draped pergola",
+      "turquoise bay horizon",
+      "sparkling ocean water",
+      "bright coastal sunlight",
+      "dappled vine shadows",
+      "sea breeze motion",
+      "drifting petals",
+      "cheerful elegant mood",
+      "candid angled framing",
+      "three-quarter perspective",
+      "shallow depth of field",
+      "cinematic daylight",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +72,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "With the shears set down, she slides the trimmed rose toward the viewer beside the iced tea."
+    "animaCaption": "She sits at a wrought-iron table on a sunlit seaside terrace, gently straightening a pink rose inside a crystal vase while holding brass shears and focusing softly on the bloom. The table holds rose iced tea in a pitcher, iced tumblers, and lemon macarons. Clutter includes fallen leaves, damp linen napkins, and a shell paperweight. White balustrade roses stand left, a vine-draped pergola frames right, and a turquoise bay stretches across the background. Bright coastal sunlight dapples through vine shadows with drifting petals in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal vase with pink roses and iced tea pitcher",
+        "bbox": [
+          0.46,
+          0.56,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "white balustrade overflowing with climbing roses",
+        "bbox": [
+          0.1,
+          0.02,
+          0.68,
+          0.3
+        ]
+      },
+      {
+        "caption": "sparkling turquoise bay horizon",
+        "bbox": [
+          0.06,
+          0.32,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

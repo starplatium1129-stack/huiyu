@@ -1,41 +1,94 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_intimate_balcony_night",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1955,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_ichika_intimate_balcony_night",
-    "title": "中野一花 · 微风阳台的深夜私语",
+    "title": "中野一花 · 微风阳台的深夜夜景",
     "outfitId": "silky_negligee",
     "category": "私密温存",
     "description": "深夜公寓露台上夜风拂过丝绸睡衣，一花两手交叠搭在栏杆上。身旁是璀璨的城市夜景，她转头投来缱绻深情的目光。",
-    "recommendedSize": "832x1216",
-    "location": "high-rise apartment balcony",
-    "action": "身旁是璀璨的城市夜景，她转头投来缱绻深情的目光",
+    "recommendedSize": "1536x960",
+    "location": "高层公寓灯火璀璨的露天玻璃阳台边缘",
+    "action": "单手肘倚在高层公寓的阳台护栏上，晚风轻拂发丝，侧过脸颊望向远方铺展的城市星海，神色温柔惬意",
     "timeOfDay": "night",
     "lighting": "公寓阳台温柔夜风中的皎洁月光与都市万家灯火",
-    "camera": "medium_shot",
+    "camera": "wide nocturnal skyline framing along the sleek glass balcony railing with glittering city bokeh stretching into the dark",
     "mood": "浪漫温存",
-    "promptProse": "On a tranquil high-rise balcony at midnight, Nakano Ichika leans against the metal railing wearing a blush pink silk negligee. The moonlight softly touches her shoulders and bare feet as she glances back with a tender, deeply affectionate gaze.",
+    "promptProse": "She leans comfortably on one elbow against the sleek glass railing of a high-rise apartment balcony late at night. Her opposite hand rests lightly near her shoulder as the gentle night breeze stirs soft strands of hair across her cheek. Turning her head sideways, she gazes calmly over the sprawling ocean of distant city lights with a tender, unhurried smile. Minimalist dark balcony flooring, a low round table with two quiet glass tumblers, and potted bamboo stalks anchor the foreground. Cool midnight blue sky meets glittering golden and cyan urban bokeh, painting delicate rim light along her silhouette and hair.",
     "promptTokens": [
-      "balcony railing",
-      "night breeze",
-      "apartment terrace",
-      "bright moonlight",
-      "distant city bokeh",
-      "casual top",
-      "flirtatious smile",
-      "blush",
-      "soft ambient light",
-      "rim light"
+      "1girl",
+      "solo",
+      "leaning on railing",
+      "elbow on rail",
+      "wind-blown hair",
+      "profile view",
+      "looking at skyline",
+      "tender smile",
+      "relaxed mood",
+      "night",
+      "high-rise balcony",
+      "glass railing",
+      "city skyline",
+      "city bokeh",
+      "patio table",
+      "glass tumblers",
+      "potted bamboo",
+      "dark floorboards",
+      "midnight blue sky",
+      "golden lights",
+      "cyan glow",
+      "rim light",
+      "intimate calm",
+      "urban night",
+      "wide shot",
+      "shallow depth of field",
+      "romantic atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Gentle moonlight and twinkling city lights illuminate Ichika's teasing smile over the apartment balcony.",
+    "animaCaption": "On a high-rise apartment balcony late at night, she leans casually against the sleek railing overlooking a vast expanse of sparkling city lights. One hand rests softly near her shoulder as the evening breeze moves wisps of hair beside her cheek. She turns her head in a serene three-quarter profile, gazing across the distant skyline with a gentle, affectionate smile. A small round patio table with glass tumblers and sleek balcony plants frames the darkened foreground. Cool blue twilight and warm glowing urban bokeh rim-light her silhouette against the night sky.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "characterId": "nakano_ichika"
+    "characterId": "nakano_ichika",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "sleek glass apartment balcony railing",
+        "bbox": [
+          0.46,
+          0.02,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "round patio table with glass tumblers",
+        "bbox": [
+          0.64,
+          0.68,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "sparkling city skyline bokeh at night",
+        "bbox": [
+          0.06,
+          0,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

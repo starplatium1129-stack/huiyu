@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_moon_book",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3015,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "blemishine_arknights_moon_book",
     "characterId": "blemishine_arknights",
@@ -12,11 +12,11 @@
     "title": "瑕光 · 月亮图鉴",
     "category": "泰拉日常",
     "description": "图鉴里画着不同形状的月亮。她把书翻到窗边，对照着今晚的月相看了半天。",
-    "location": "图书馆",
-    "action": "翻开天文图鉴",
+    "location": "石砌图书馆窗边木桌",
+    "action": "伏坐在木桌前翻开厚重的天文图鉴，指尖沿着月相插图轻滑",
     "timeOfDay": "夜晚",
     "lighting": "阅读灯暖光",
-    "camera": "中景，书页和窗外夜色同框",
+    "camera": "three-quarter high angle framing open atlas and arched window",
     "mood": "好奇",
     "sceneTags": [
       "sitting",
@@ -27,30 +27,81 @@
       "night",
       "medium shot"
     ],
-    "promptProse": "Curled up in a deep velvet reading chair beside a grand arched library window at midnight, Blemishine studies an illustrated celestial atlas open on her lap. Outside, a luminous silver full moon shines brightly in the starry night sky, while an adjustable brass reading lamp casts a cozy pool of light over intricate star charts and lunar diagrams.",
-    "animaCaption": "Curled in a deep reading chair beside an arched library window at midnight, she studies an open celestial atlas resting on her lap. A brass lamp lights the star charts while a bright full moon shines through the glass.",
+    "promptProse": "Within a quiet stone-walled library at night, she leans forward seated at a broad oak table to turn the heavy pages of an open lunar atlas. Her fingertip traces ink-drawn crescent diagrams beneath the focused pool of a brass banker lamp, her eyes wholly immersed in the faded script. Tall mahogany shelves packed with leather-bound tomes rise into dim shadow behind her while a Gothic arched window reveals a pale full moon. A ceramic teacup, brass magnifying glass, and rolled parchment notes rest beside the spread book spine. Silvery moonlight mixes gently with amber lamplight across aged paper fibers and carved wood molding.",
+    "animaCaption": "Inside a quiet stone library at night, she sits leaned over a broad oak table studying a heavy open astronomy atlas. Her eyes follow delicate lunar phase diagrams while her fingers steady the thick parchment page. A brass desk lamp pours amber glow over the book spine, magnifying glass, and cooling teacup. Through the tall arched window behind her, silver moonlight drifts down from a bright night sky. Rows of towering dark bookshelves fade into calm shadows, blending scholarly warmth with cool lunar light.",
     "promptTokens": [
-      "sitting",
-      "sitting in armchair",
-      "reading chair",
-      "arched window",
-      "library",
-      "open celestial atlas",
-      "starry sky",
-      "full moon",
-      "brass reading lamp",
-      "warm lighting",
-      "lunar illustrations",
-      "quiet nocturnal mood",
-      "medium shot"
+      "stone library",
+      "night interior",
+      "broad oak table",
+      "seated leaning forward",
+      "open lunar atlas",
+      "moon phase diagram",
+      "aged parchment pages",
+      "brass desk lamp",
+      "warm amber pool",
+      "magnifying glass",
+      "ceramic teacup",
+      "rolled notes",
+      "mahogany bookshelves",
+      "leather-bound books",
+      "arched gothic window",
+      "pale full moon",
+      "silvery moonlight",
+      "mixed warm cool light",
+      "off-camera gaze",
+      "focused reading",
+      "three-quarter high angle",
+      "quiet scholarly mood",
+      "carved wood molding",
+      "paper grain detail",
+      "soft vignette shadows",
+      "fantasy study room",
+      "calm silence",
+      "detailed background",
+      "solo scene"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open astronomy atlas",
+        "bbox": [
+          0.62,
+          0.34,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "brass desk lamp",
+        "bbox": [
+          0.38,
+          0.14,
+          0.72,
+          0.32
+        ]
+      },
+      {
+        "caption": "arched moonlit window",
+        "bbox": [
+          0.1,
+          0.68,
+          0.62,
+          0.94
+        ]
+      }
+    ]
   }
 }

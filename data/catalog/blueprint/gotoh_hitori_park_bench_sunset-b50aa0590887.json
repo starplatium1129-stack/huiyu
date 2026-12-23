@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_park_bench_sunset",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1001,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "缩在长椅一侧抱膝沉思，吉他包靠在身旁",
-    "camera": "medium shot, side three-quarter angle along the sunset park bench, slightly low angle",
+    "action": "缩坐在长椅一侧抱膝沉思，黑色吉他包斜靠身旁，视线垂落在落叶满地的步道",
+    "camera": "wide golden-hour side framing emphasizing long sunset shadows across the park bench and gravel path",
     "category": "现代日常",
     "characterId": "gotoh_hitori",
     "coverageTags": [
@@ -16,25 +16,40 @@
     "description": "放学后的静谧街心公园，夕阳将天空染成温柔的金粉色。后藤一里独自坐在木质长椅一角，把下巴深深埋进粉色运动服的高领里，身旁放着心爱的黑色吉他包，静静看着飘落的晚霞落叶——「今天也没有鼓起勇气去搭话……不过，有吉他陪伴的黄昏，似乎也没有那么难熬。」",
     "id": "gotoh_hitori_park_bench_sunset",
     "lighting": "金色落日逆光与柔和余晖轮廓光",
-    "location": "社区公园长椅",
+    "location": "晚霞染橙的社区公园木质长椅",
     "mood": "宁静微忧",
     "negativeTokens": [],
     "outfitId": "pink_tracksuit",
-    "promptProse": "Framed from a slightly low side three-quarter angle tracing the sunset-lit park bench among fallen autumn leaves, Hitori curls up hugging her knees with her chin tucked deep into her tracksuit collar, her guitar case propped beside her as warm golden rim light outlines her hair.",
+    "promptProse": "As burnt-orange sunset light stretches low across a quiet neighborhood park, she tucks herself neatly onto one end of a weathered wooden bench with her knees drawn tight and arms wrapped around them. A large padded guitar case leans upright against the slatted backrest right beside her shoulder. Her downcast eyes wander quietly over scattered dry leaves and long stretched shadows carpeting the gravel walkway, keeping her posture shy and turned off-camera. Distant swing sets, chain-link fencing, and glowing streetlamps soften into warm dusk bokeh under drifting pink clouds. Mellow dusk tones and quiet neighborhood stillness honor the gentle solitude of a fading afternoon.",
     "promptTokens": [
-      "sitting",
-      "park bench",
-      "guitar case",
-      "autumn leaves",
-      "sunset",
-      "medium shot",
-      "hugging knees",
-      "rim light",
-      "three-quarter view",
-      "side angle",
-      "slightly low angle"
+      "photo background",
+      "neighborhood park sunset",
+      "curled on wooden bench",
+      "hugging knees tightly",
+      "padded guitar case",
+      "burnt-orange golden hour",
+      "long evening shadows",
+      "scattered autumn leaves",
+      "gravel walking path",
+      "weathered bench slats",
+      "downcast reflective gaze",
+      "distant park trees",
+      "glowing dusk streetlamp",
+      "drifting pink clouds",
+      "shallow depth of field",
+      "shy introverted posture",
+      "warm amber sunlight",
+      "realistic outdoor park",
+      "quiet after-school pause",
+      "wide side-angle framing",
+      "soft sunset bokeh",
+      "chain-link fence distance",
+      "peaceful evening calm",
+      "rich golden shadows",
+      "muted urban greenery",
+      "solitary dusk mood"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "park",
       "park_bench",
@@ -53,6 +68,41 @@
     "title": "后藤一里 · 黄昏公园长椅",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Shot from a slightly low side three-quarter angle along the autumn park bench at dusk, Bocchi hugs her knees at one end with her chin buried in her pink tracksuit collar beside her resting guitar bag. Golden sunset backlight rims her pink hair and scattered fallen leaves."
+    "animaCaption": "She sits curled neatly on one corner of a wooden park bench at sunset, wrapping her arms loosely around her drawn-up knees. Beside her rests a padded soft guitar case leaning straight against the weathered bench slats. Low golden-orange sunlight casts long shadows over fallen leaves along the quiet gravel path where her gaze rests thoughtfully. Distant park trees, soft evening clouds, and a glowing lamp post dissolve into gentle warm depth. Peaceful sunset hues embrace the quiet solo pause.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.89,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "padded guitar case",
+        "bbox": [
+          0.24,
+          0.58,
+          0.88,
+          0.76
+        ]
+      },
+      {
+        "caption": "wooden park bench",
+        "bbox": [
+          0.52,
+          0.1,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "gravel leaf path",
+        "bbox": [
+          0.76,
+          0.08,
+          0.96,
+          0.94
+        ]
+      }
+    ]
   }
 }

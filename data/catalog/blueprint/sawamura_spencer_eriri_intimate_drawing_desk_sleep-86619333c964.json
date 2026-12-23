@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_intimate_drawing_desk_sleep",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2032,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "studio_tracksuit",
@@ -12,41 +12,50 @@
     "title": "英梨梨 · 赶稿深夜的画板前熟睡",
     "category": "私密温存",
     "description": "同人本截稿日前夕的深夜画室里，数位屏还亮着未保存的线稿。精疲力竭的英梨梨摘下厚黑框眼镜搁在数位板旁，趴在桌上沉沉睡去。两根金色的双马尾垂落在地板上。当伦也为她披上外套时，英梨梨小声嘟囔着「笨蛋伦也……」往衣服深处缩了缩，嘴角却微微抿起。",
-    "recommendedSize": "832x1216",
-    "location": "messy manga artist studio desk",
-    "action": "摘下厚黑框眼镜搁在数位板旁",
+    "recommendedSize": "1536x960",
+    "location": "深夜暖光低垂的漫画工作室数位画桌前",
+    "action": "伏在凌乱温馨的画桌臂弯间安静熟睡，身旁数位板屏幕散发微光，周围散落着铅笔与草图稿纸",
     "timeOfDay": "night",
     "lighting": "glow of digital drawing monitor in darkened studio",
-    "camera": "high angle, from above, medium shot",
+    "camera": "wide studio desk angle drifting softly past the glowing pen display, scattered sketches, and warm task lamp",
     "mood": "温存与神圣",
-    "promptProse": "Captured from a tender high angle over a messy manga studio desk late at night, Eriri Spencer Sawamura rests fast asleep beside her luminous drawing tablet. Her golden twintails drape down from her shoulders under a warm draped jacket while soft desk-lamp and room fill light illuminate her peaceful sleeping face and scattered drafts.",
+    "promptProse": "Inside a cozy cluttered artist studio deep past midnight, she rests soundly folded forward across her arms upon a broad work desk bathed in quiet lamp glow. Her peaceful sleeping face turns sideways away from the bright blue-white glow of an active pen display monitor resting undisturbed beside a stylus stand. Scattered rough storyboard sketches, pastel markers, a half-empty energy can, and a crisp ceramic mug fill the surrounding tabletop with lived-in creative energy. A warm articulated desk lamp paints honeyed highlights across towering manga shelves and pinned reference sheets receding into velvety night shadows. Gentle warmth contrasting with cool screen radiance turns exhausted dedication into a deeply endearing late-night refuge.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "twintails",
-      "fang",
-      "tracksuit",
-      "green jacket",
-      "sleeping",
-      "head on desk",
-      "computer",
-      "drawing tablet",
-      "studio",
-      "papers",
-      "night",
-      "tender",
-      "screen glow",
+      "sleeping at desk",
+      "head on arms",
+      "closed eyes",
+      "peaceful sleep",
+      "pen display tablet",
+      "glowing screen",
+      "digital stylus",
+      "scattered sketches",
+      "pastel markers",
+      "pencil cup",
+      "ceramic mug",
       "desk lamp",
-      "soft room lighting",
-      "high angle",
-      "from above",
-      "medium shot"
+      "amber glow",
+      "cool screen light",
+      "messy studio",
+      "bookshelves",
+      "pinned notes",
+      "midnight",
+      "wooden desk",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "creative clutter",
+      "warm-cool contrast",
+      "photo background",
+      "endearing mood",
+      "soft shadows",
+      "quiet night"
     ],
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "animaCaption": "Viewed from a gentle high angle above her cluttered midnight drawing desk, Eriri sleeps soundly beside her glowing pen tablet with a jacket draped over her shoulders and a tiny fang peeking out under soft desk-lamp light.",
+    "animaCaption": "Asleep with her head pillowed peacefully across folded arms at a cluttered artist desk late at night, she exhales softly amid quiet studio stillness. Beside her elbow, a glowing graphics tablet displays faint unfinished line art next to a dropped digital stylus and neat pencil cups. Scattered sketch sheets, half-used marker trays, and a ceramic mug dot the warm wood surface illuminated by an angled amber desk lamp. Tall shelves packed with reference books fade comfortably into dim midnight shadow behind her chair. Warm-cool light contrast and honest creative clutter evoke restful, hardworking charm.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -61,6 +70,41 @@
       "high_angle",
       "from_above",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "pen display tablet",
+        "bbox": [
+          0.42,
+          0.56,
+          0.74,
+          0.88
+        ]
+      },
+      {
+        "caption": "desk lamp",
+        "bbox": [
+          0.08,
+          0.1,
+          0.48,
+          0.3
+        ]
+      },
+      {
+        "caption": "scattered sketches",
+        "bbox": [
+          0.64,
+          0.22,
+          0.94,
+          0.72
+        ]
+      }
     ]
   }
 }

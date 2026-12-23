@@ -1,42 +1,56 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_cafe_window",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2438,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mitsukasa_ayase_cafe_window",
     "characterId": "mitsukasa_ayase",
     "outfitId": "blue_jacket",
-    "title": "三司绫濑 · 靠窗的位置",
+    "title": "三司绫濑 · 靠窗咖啡座的独处午后",
     "category": "独处时间",
-    "description": "绫濑选了咖啡馆最靠窗的座位，把手机扣在桌上。饮料还热着，她先看了一会儿窗外的人来人往。",
-    "location": "cafe window table",
-    "action": "饮料还热着，她先看了一会儿窗外的人来人往",
+    "description": "午后安静的街角咖啡馆靠窗位，热饮在木桌上袅袅冒烟，她单手轻支脸颊坐在软椅上，安静凝视玻璃窗外缓慢经过的人来人往。",
+    "location": "午后光线通透的街角咖啡馆靠窗位",
+    "action": "安静坐在靠窗木桌旁的软垫椅上，单手轻支着脸颊，目光透过明亮的落地玻璃窗望向午后阳光下的行道树与行人剪影。",
     "timeOfDay": "afternoon",
-    "lighting": "window light",
-    "camera": "soft three-quarter side profile angle along rain-speckled cafe glass framing street bokeh outside, medium shot",
-    "mood": "安静",
-    "promptProse": "Framed from a quiet three-quarter side profile beside an expansive rain-speckled cafe window, Ayase sits with folded hands near her porcelain coffee cup, gazing thoughtfully at blurred street pedestrians as soft daylight traces highlights along her cheek and hair.",
+    "lighting": "柔和明亮的午后日光透过大面积玻璃洒在桌面，形成通透明快的自然光影",
+    "camera": "微斜侧中近景视角，借玻璃窗外的街景倒影丰富画面层次",
+    "mood": "淡然惬意、都市独处时的安静放空",
+    "promptProse": "She sits quietly beside a broad street-facing cafe window, resting one cheek lightly against her curled fingers while gazing out at passing afternoon pedestrians beyond the glass. Core foreground and midground props include a steaming ceramic latte cup painted with soft foam art, a petite glass water tumbler, and a folded paper cafe menu leaned against a small metal napkin dispenser. Everyday clutter keeps the scene natural with a wrapped sugar stick, a wooden stir spoon laid across a damp coaster, and a tiny condensation ring darkening the table grain. To the left, clear glass catches faint reflections of sunlit street trees and parked bicycles; to the right, warm pendant lamps and chalkboard specials retreat into the cozy cafe background. Crisp afternoon daylight illuminates cool interior wood shadows as faint coffee steam curls upward, framed in a candid angled side shot.",
     "promptTokens": [
-      "street-side cafe window seat",
-      "rain-speckled glass",
-      "blurred pedestrians outside",
-      "sitting with folded hands",
-      "warm porcelain coffee cup",
-      "looking outside thoughtfully",
-      "bright overcast daylight",
-      "soft rim highlights",
-      "rustic wooden tabletop",
-      "from side",
-      "side profile",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "sitting by cafe window",
+      "cheek resting on hand",
+      "looking out window",
+      "off-camera gaze",
+      "quiet corner cafe",
+      "ceramic latte cup",
+      "latte foam art",
+      "rising steam",
+      "water tumbler",
+      "folded paper menu",
+      "napkin dispenser",
+      "wrapped sugar stick",
+      "wooden stir spoon",
+      "damp coaster",
+      "glass window reflections",
+      "sunlit street trees",
+      "parked bicycles outside",
+      "pendant lamps",
+      "chalkboard specials",
+      "natural afternoon daylight",
+      "cool wood shadows",
+      "candid angled shot",
+      "three-quarter side view",
+      "shallow depth of field",
+      "peaceful solitary mood",
+      "urban cafe calm",
+      "soft bokeh street",
+      "photo background"
     ],
-    "animaCaption": "Framed from a quiet three-quarter side profile beside the rain-speckled cafe window, she rests her hands near a porcelain coffee cup and gazes out at blurred city passersby.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She sits beside a broad cafe window, cheek resting on her hand while watching afternoon pedestrians pass beyond the glass. A steaming ceramic latte cup, a small water tumbler, and a folded menu against a napkin dispenser rest on the wood. A sugar stick, a wooden stirrer, and a faint coaster ring add gentle table clutter. Clear glass reflects sunlit trees and bicycles on the left, while pendant lamps and chalkboard menus fade rightward. Crisp natural daylight balances cool wood shadows as steam curls upward in a candid angled frame.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -53,6 +67,41 @@
       "from_side",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming ceramic latte cup and water tumbler on the wooden table",
+        "bbox": [
+          0.58,
+          0.56,
+          0.84,
+          0.84
+        ]
+      },
+      {
+        "caption": "large cafe window reflecting sunlit street trees and bicycles",
+        "bbox": [
+          0.08,
+          0.03,
+          0.7,
+          0.28
+        ]
+      },
+      {
+        "caption": "folded menu leaned beside a metal napkin dispenser",
+        "bbox": [
+          0.56,
+          0.16,
+          0.78,
+          0.3
+        ]
+      }
     ]
   }
 }

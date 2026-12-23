@@ -1,41 +1,96 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_tea",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2407,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_tea",
     "characterId": "bazett_fraga_mcremitz",
     "outfitId": "irish_linen_shirt_casual",
-    "title": "巴泽特·弗拉加·马克雷米兹 · 雨天的热茶",
+    "title": "巴泽特 · 雨天窗边的温热红茶",
     "category": "休息",
-    "description": "雨点敲着玻璃，她坐在窗边捧着茶杯，难得没有查看放在一旁的日程。",
-    "location": "window seat",
-    "action": "雨点敲着玻璃，她坐在窗边捧着茶杯，难得没有查看放在一旁的日程",
+    "description": "雨点细密敲打着古老窗棂，她难得放下日程本，抱着温热的白瓷茶杯缩在窗边软座里，静静看雨痕在玻璃上滑落。",
+    "location": "雨天木窗软座角落",
+    "action": "屈腿坐在铺着厚格纹软垫的深木窗座里，背靠漆木窗框，双手捧着冒热气的白瓷茶杯，侧头注视玻璃上蜿蜒滑落的雨滴。",
     "timeOfDay": "afternoon",
-    "lighting": "soft overcast window light",
-    "camera": "medium shot",
-    "mood": "安静",
-    "promptProse": "Leaning comfortably against a wooden kitchen counter in the morning, Bazett holds a warm ceramic mug in both hands. Gentle sunlight filters through lace window curtains, softly illuminating the stove and kitchen shelves.",
+    "lighting": "窗外阴雨灰蓝天光勾勒她的侧颜轮廓，与室内一盏复古暖光台灯形成温柔冷暖对比。",
+    "camera": "微侧平视构图，透过窗玻璃上的雨珠虚化营造安静隔绝的氛围。",
+    "mood": "雨天静谧、难得松弛、微凉茶香、午后独处",
+    "promptProse": "She sits curled into a cushioned deep wooden window seat on a rainy afternoon, leaning back against the oak frame while cradling a steaming white porcelain teacup in both hands, her quiet gaze tracking rivulets of rain sliding down the glass pane. Beside her rests an unclosed leather-bound schedule planner left ignored, a bookmark, and a glass saucer with two shortbread biscuits. Clutter gathers on the sill, including a folded knitted throw tucked into the corner, a half-burned beeswax pillar candle, and a coaster ringed by tea stains. On the left dark wainscoting panels hold a glowing shaded reading lamp, while on the right glass panes overlook rain-drenched courtyard evergreens, and slate clouds hang heavily beyond the window behind her. Cool overcast daylight washes across warm amber lamp light as raindrops race down the glass, from a candid angled view.",
     "promptTokens": [
-      "sitting",
-      "leaning against counter",
-      "holding mug",
-      "kitchen counter",
-      "kettle on stove",
-      "morning sunlight",
-      "lace curtains",
-      "gentle expression",
-      "medium shot"
+      "deep wooden window seat",
+      "sitting curled comfortably",
+      "leaning on oak frame",
+      "off-camera gaze",
+      "watching raindrops",
+      "steaming porcelain teacup",
+      "misty rain-streaked glass",
+      "leather schedule planner",
+      "brass bookmark",
+      "shortbread biscuits",
+      "glass saucer",
+      "folded knitted throw",
+      "beeswax pillar candle",
+      "ceramic coaster",
+      "dark wainscoting panel",
+      "shaded reading lamp",
+      "rain-drenched evergreens",
+      "slate storm clouds",
+      "cool overcast daylight",
+      "warm amber lamp glow",
+      "warm cool contrast",
+      "moving rain rivulets",
+      "quiet rainy afternoon",
+      "rare relaxation mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic natural light",
+      "photo background",
+      "rich timber texture"
     ],
-    "animaCaption": "Relaxed beside the wooden kitchen counter, she wraps both hands around a warm ceramic mug with a quiet, unhurried expression. Soft morning light filters through lace curtains onto the stovetop kettle and shelves.",
+    "animaCaption": "She curls into a deep wooden window seat on a rainy afternoon, leaning against dark oak framing while cradling a steaming teacup and watching raindrops slide down misty glass. Beside her rest an ignored leather planner, a brass bookmark, and shortbread biscuits on a saucer. Clutter includes a folded throw, a beeswax candle, and a stained ceramic coaster. A warm reading lamp glows left, wet courtyard evergreens stand right, and slate storm clouds fill the background. Cool overcast daylight contrasts warm lamp glow in a candid angled view.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "rain-streaked tall window pane",
+        "bbox": [
+          0.06,
+          0.56,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "ignored leather planner and biscuit saucer",
+        "bbox": [
+          0.62,
+          0.14,
+          0.92,
+          0.54
+        ]
+      },
+      {
+        "caption": "shaded reading lamp on wood panel wall",
+        "bbox": [
+          0.1,
+          0.04,
+          0.52,
+          0.26
+        ]
+      }
+    ]
   }
 }

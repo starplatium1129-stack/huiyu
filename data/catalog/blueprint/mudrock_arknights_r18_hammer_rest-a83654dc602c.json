@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_r18_hammer_rest",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 585,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "单手倚握战锤长柄，细吊带紧裹身姿，银白发丝与黑角沐浴月华，红眸含情直视观众",
+    "action": "斜坐在舱室矮榻边缘，单手轻抚身旁靠放的沉重战锤长柄，微仰头望向舷窗外静谧的夜空与银白月华",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, slightly low angle",
+    "camera": "intimate low-angle side-three-quarter framing beside the moonlit cabin viewport",
     "category": "成人",
     "characterId": "mudrock_arknights",
     "description": "激战平息后的荒野石台上，那柄巨大的源石重锤沉重地顿在地面。泥岩倚靠在锤柄旁稍作歇息，脱去了外层厚甲，身上仅余一件贴身的黑色细吊带打底衫，微汗浸湿的发丝拂过她小巧高挺的鼻梁。月光如水洒在她苍白无瑕的身躯与蜿蜒的黑角上，形成了极具反差的震撼美感。她微微仰首看向赶来的你，绯红眼眸中带着劫后余生的释然与浓郁的信任。",
     "id": "mudrock_arknights_r18_hammer_rest",
     "kreaStyleHint": "",
     "lighting": "夜空冷冽银月清辉与战锤微弱源石光晕",
-    "location": "罗德岛·泥岩私人舱室",
+    "location": "月光洒落的安静私人舱室窗台边",
     "mood": "重锤与柔美躯体的反差张力，战后卸防的深情",
     "negativeTokens": [
       "from behind",
@@ -27,34 +27,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "thin_camisole",
-    "promptProse": "Mudrock leans against her colossal warhammer facing the viewer in a thin black camisole with slender straps, showcasing her bare shoulders, collarbone, cleavage, and bare midriff; cool desert moonlight gleams softly against her horns and slender frame.",
+    "promptProse": "In the quiet stillness of a high-altitude metal cabin at night, she sits reclined slightly against the edge of a low padded bench beside a broad reinforced viewport. One hand rests lightly along the weathered wooden shaft of a massive stone-headed warhammer leaning upright against the bulkhead, while her other hand anchors her weight on the bench cushion. Silver moonlight streams through the angled glass pane, tracing soft luminous edges across her face, shoulders, and curved dark horns. Her gaze drifts thoughtfully upward toward the pale moonlit cloudscape outside, holding a hushed, relaxed expression far removed from the noise of battle. Cool slate shadows pool across riveted steel paneling and a small ceramic cup on the side ledge, creating a deeply serene, intimate nocturnal sanctuary.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "Mudrock Arknights",
-      "white hair",
-      "obsidian horns",
-      "thin black camisole",
-      "thin shoulder straps",
-      "scoop neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare midriff",
-      "navel",
-      "bare legs",
-      "short shorts",
-      "resting against giant warhammer",
-      "night breeze",
-      "moonlit desert",
-      "ruins",
-      "cool rim light",
-      "tender smile",
-      "cowboy shot"
+      "solo",
+      "1girl",
+      "seated",
+      "leaning",
+      "resting",
+      "hand on weapon",
+      "looking away",
+      "looking upward",
+      "peaceful expression",
+      "soft blush",
+      "private cabin",
+      "steel bulkhead",
+      "riveted metal",
+      "reinforced viewport",
+      "low bench",
+      "massive warhammer",
+      "stone hammer",
+      "wooden shaft",
+      "ceramic cup",
+      "folded blanket",
+      "moonlight",
+      "silver light",
+      "night sky",
+      "drifting clouds",
+      "dim indicator glow",
+      "cool palette",
+      "deep shadows",
+      "intimate atmosphere",
+      "quiet mood",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "battlefield_rest",
@@ -68,9 +74,44 @@
     ],
     "timeOfDay": "夜晚",
     "title": "泥岩 · 战锤之侧的月夜轻风",
-    "animaCaption": "Leaning against her warhammer facing the viewer, her thin camisole reveals her delicate collarbone, cleavage, and bare midriff in the moonlight.",
+    "animaCaption": "She sits quietly on the edge of a low bench inside a dimly lit steel cabin beside a wide viewport. Her fingers rest gently along the long handle of a massive stone warhammer leaning upright against the reinforced wall. Silvery moonlight pours across her curved horns and pale hair while she looks peacefully toward the night clouds outside. Soft cool shadows settle over riveted metal panels, folded blankets, and a resting ceramic mug on the ledge. The contrast between cold moonlight and warm dim indicator glow builds a calm, intimate resting atmosphere.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a massive stone-headed warhammer leaning upright against the metal cabin wall",
+        "bbox": [
+          0.08,
+          0.56,
+          0.94,
+          0.86
+        ]
+      },
+      {
+        "caption": "a broad reinforced viewport revealing silver moonlit clouds in the night sky",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.44
+        ]
+      },
+      {
+        "caption": "a low padded bench with a ceramic mug resting on the side ledge",
+        "bbox": [
+          0.6,
+          0.06,
+          0.96,
+          0.68
+        ]
+      }
     ]
   }
 }

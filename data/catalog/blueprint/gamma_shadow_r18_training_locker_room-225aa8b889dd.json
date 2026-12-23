@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_r18_training_locker_room",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2828,
   "createdAt": "2026-10-31T04:39:58.773044+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "gamma_shadow_r18_training_locker_room",
     "characterId": "gamma_shadow",
     "outfitId": "slime_bodysuit",
-    "title": "伽玛 · 更衣室的战服拉链",
+    "title": "伽玛 · 训练场更衣室的战后小憩",
     "category": "头脑特化",
     "description": "训练结束的更衣室里，伽玛背靠金属柜门拉开史莱姆战服的前襟散热，汗水顺着锁骨滑下。理论满分的她今天又摔了三跤——但拉链拉开的那一刻，精灵的身段可一点都不“最弱”。",
-    "recommendedSize": "1152x1536",
-    "location": "阴影庭园训练场更衣室",
-    "action": "背靠更衣柜拉开战服拉链，大汗淋漓，仰头喘息",
+    "recommendedSize": "1536x960",
+    "location": "白天光影安静的阴影庭园训练场更衣室",
+    "action": "疲惫地靠坐在木质长凳上，一手轻抵额角平复呼吸，另一手搭在身旁微敞的金属储物柜边，微仰头望向高窗斜射入室的光束",
     "timeOfDay": "白天",
     "lighting": "yellow work lamps and a shaft of daylight in the locker room",
-    "camera": "cowboy shot, eye level",
+    "camera": "quiet diagonal interior framing inside a dimly lit sunlit locker room",
     "mood": "野性反差",
     "sceneTags": [
       "locker_room",
@@ -26,18 +26,36 @@
       "sweat",
       "training"
     ],
-    "promptProse": "In the training ground locker room, adult Gamma leans against the lockers and unzips her slime bodysuit to cool down under dim yellow work lamps and a shaft of daylight, sweat tracing her collarbone after another fall-filled practice.",
+    "promptProse": "Inside a hushed training locker room after intense drills, she leans back heavily against a row of cool slate metal lockers while seated along a narrow wooden bench. Her right fingertips brush lightly across her flushed brow to calm her uneven breathing, while her left hand rests weakly against the smooth bench plank beside a glass water bottle. She tilts her head slightly upward with parted lips and half-lidded eyes, watching dust motes swirl leisurely inside a pale sunbeam slanting down from high clerestory vents. Row upon row of neatly closed steel doors, hanging training wooden swords in a distant rack, and faint sweat glinting softly along her neck capture realistic exertion. Clean cool shadow tones balance warm afternoon glare, crafting a quiet, intimate moment of well-earned rest.",
     "promptTokens": [
-      "locker room",
-      "black bodysuit",
-      "unzipped",
-      "topless",
-      "sweat",
+      "solo",
+      "1girl",
+      "seated",
       "leaning back",
-      "metal locker",
-      "sunlight",
-      "lamp",
-      "shadow"
+      "wooden bench",
+      "hand on forehead",
+      "flushed face",
+      "looking upward",
+      "tired relief",
+      "parted lips",
+      "locker room",
+      "metal lockers",
+      "water bottle",
+      "training room",
+      "clerestory window",
+      "dust motes",
+      "sunbeam",
+      "sweat glisten",
+      "polished floor",
+      "deep shadows",
+      "daytime",
+      "diagonal light",
+      "cool slate tones",
+      "warm highlights",
+      "quiet mood",
+      "intimate rest",
+      "fantasy academy",
+      "depth of field"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -51,6 +69,41 @@
       "sweaty skin"
     ],
     "nsfwProse": "",
-    "animaCaption": "She unzips against the cold metal, breathless — the weakest Shadow, everywhere except on paper."
+    "animaCaption": "She sits exhausted on a narrow wooden bench leaning back against cool steel lockers inside a quiet training room. One hand brushes lightly across her damp brow as she steadies her breathing while the other rests beside a water bottle. Her head tilts upward, eyes half-closed in peaceful relief as she watches sunlit dust drift down from high narrow windows. Neat rows of slate metal lockers and soft floor reflections recede quietly into deep cool afternoon shadows. Warm diagonal shafts of daylight lend the restful locker room an understated, intimate stillness.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a row of cool slate metal storage lockers lining the wall",
+        "bbox": [
+          0.06,
+          0.04,
+          0.84,
+          0.36
+        ]
+      },
+      {
+        "caption": "a clear glass water bottle resting along the wooden locker bench",
+        "bbox": [
+          0.64,
+          0.6,
+          0.88,
+          0.78
+        ]
+      },
+      {
+        "caption": "a warm diagonal sunbeam streaming down from high clerestory windows",
+        "bbox": [
+          0.04,
+          0.56,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

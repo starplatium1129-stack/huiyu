@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_swimsuit_cliff_pool",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19099,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "arcane_arknights_swimsuit_cliff_pool",
     "characterId": "arcane_arknights",
     "title": "诀 · 山崖无边温水池畔休憩",
     "category": "夏日海滩",
-    "action": "扶着山崖无边池畔石沿凝望远山后回眸",
+    "action": "轻扶着山崖无边水池光滑石沿，微侧身凝望远处层叠暮色山峦与水天交界",
     "location": "高地度假崖边无边水池",
     "timeOfDay": "傍晚",
     "lighting": "柔和橘粉晚霞与清蓝池水反光",
-    "camera": "cowboy shot",
+    "camera": "sweeping panoramic framing, golden twilight reflections",
     "mood": "疏朗动人",
     "description": "高地崖边的无边温水池倒映着淡橘色晚霞。换上朱砂红露背连体泳装的李织烟外披半透明玄黑轻纱站在池畔，微湿的发丝与雪青羽翼在晚风中轻轻晃动。她偏头回望，冷白肌肤与朱红泳装在霞光下形成鲜明而克制的视觉张力。",
     "outfitId": "vermilion_onepiece_swimsuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "swimsuit"
     ],
@@ -31,20 +31,72 @@
       "elegant"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "standing by infinity pool",
-      "looking back over shoulder",
-      "calm alluring gaze",
-      "sunset sky",
-      "distant misty mountains",
-      "shimmering water reflection",
-      "warm twilight glow",
-      "damp skin"
+      "cliffside infinity pool",
+      "dark stone ledge",
+      "warm pool water",
+      "leaning forearms",
+      "sideways gaze",
+      "serene expression",
+      "layered mountain ridges",
+      "sunset twilight",
+      "peach violet sky",
+      "molten gold reflections",
+      "misty valley",
+      "glassy water surface",
+      "subtle ripples",
+      "stone planters",
+      "ornamental grasses",
+      "recessed floor lanterns",
+      "highland retreat",
+      "panoramic framing",
+      "tranquil mood",
+      "twilight haze",
+      "smooth coping stone",
+      "ambient water glow",
+      "expansive horizon",
+      "calm luxury",
+      "soft contrast",
+      "evening breeze"
     ],
     "negativeTokens": [],
-    "promptProse": "Standing beside a cliffside infinity pool reflecting warm sunset clouds, Arcane wears a vermilion halter one-piece swimsuit draped with a sheer black beach cover-up and glances back over her shoulder with cool poise.",
-    "animaCaption": "She pauses beside the sunset-lit cliffside infinity pool, glancing back over her shoulder as the breeze lifts her sheer black cover-up.",
+    "promptProse": "Resting effortlessly inside the calm warm water of a cliffside infinity pool, she props both forearms lightly along the smooth dark stone ledge. Her chin dips gracefully near her folded hands while she turns sideways to gaze across the misty valley where layered mountain ridges melt into amber sunset haze. The glassy water surface stretches uninterrupted right to the cliff drop, mirroring streaks of peach, violet, and molten gold across subtle ripples around her shoulders. Low stone planters with swaying ornamental grasses anchor the foreground deck beside warm recessed floor lanterns. The vast highland horizon glows softly as twilight deepens over the tranquil retreat.",
+    "animaCaption": "She rests quietly against the dark stone ledge of a highland cliffside infinity pool, forearms folded along the damp rim. Turning sideways, she gazes calmly over layered mountain ridges fading into soft peach and violet twilight clouds. Mirror-like pool water stretches smoothly to the cliff edge, reflecting bright amber sunset ribbons and ripples around her resting arms. Subtle recessed lanterns glow along the stone coping beside wind-swept ornamental grasses on the corner terrace. The panoramic framing captures expansive highland serenity and rich twilight color gradients.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.84,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "smooth dark stone ledge along cliffside infinity pool",
+        "bbox": [
+          0.44,
+          0,
+          0.66,
+          1
+        ]
+      },
+      {
+        "caption": "calm infinity pool water reflecting twilight sky",
+        "bbox": [
+          0.58,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "caption": "layered distant mountain ridges glowing at sunset",
+        "bbox": [
+          0.06,
+          0,
+          0.44,
+          1
+        ]
+      }
+    ]
   }
 }

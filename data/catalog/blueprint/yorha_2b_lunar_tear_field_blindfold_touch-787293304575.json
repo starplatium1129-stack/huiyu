@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_lunar_tear_field_blindfold_touch",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1114,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:07:00.000Z",
+  "updatedAt": "2026-12-22T19:35:46.290049700+00:00",
   "data": {
     "id": "yorha_2b_lunar_tear_field_blindfold_touch",
     "title": "2B · 月之泪花海的微风轻拂",
@@ -16,10 +16,10 @@
     ],
     "description": "深藏于地底圣所的隐秘阳光洞窟中，漫山遍野盛开着发光的白色「月之泪」奇花。2B 单膝跪在纯白的花海花丛中，微风吹拂着她纯黑的裙角与白色花瓣。她微微抬起戴着黑手套的右手，指尖轻触着脸上的黑色眼罩边缘，唇边的美人痣在圣洁白光中若隐若现，流露出冰冷杀戮兵器外表下对生命与人性的深沉敬畏。",
     "location": "地下洞窟月之泪纯白花海圣所",
-    "action": "单膝跪在纯白花海中，纤手轻抚眼罩边缘，发丝与花瓣在微风中轻舞",
+    "action": "单膝跪于纯白月之泪花海中，指尖轻抚颊侧微闭双目感受花瓣拂面",
     "timeOfDay": "上午",
     "lighting": "天顶裂缝投射下的神圣纯白圣光柱与花瓣发光微尘",
-    "camera": "medium shot, three-quarter front view, kneeling figure and flowers visible",
+    "camera": "ethereal wide cavern angle showcasing subterranean sky shaft and flowers，横图构图",
     "mood": "神圣凄美",
     "sceneTags": [
       "flower_field",
@@ -31,27 +31,74 @@
       "god_rays",
       "peaceful"
     ],
-    "promptProse": "Framed in a serene three-quarter medium shot inside a hidden underground cavern carpeted with luminous white Lunar Tear blossoms, 2B kneels gracefully on one knee and lifts her black-gloved right fingertips to brush the edge of her blindfold with quiet reverence. A pure shaft of morning sunlight pours from the ceiling fissure across swirling petals and glowing dust.",
+    "promptProse": "Within a hushed subterranean cavern blanketed in pure white Lunar Tear blossoms, she kneels quietly on one knee among waist-high luminous petals swaying gently in an unseen breeze. Her delicate fingertips rise lightly near her cheek as drifting white petals brush softly past her lowered, serene profile. Far above, a colossal circular opening in the mossy cave ceiling pours a diffused waterfall of cool pale morning light straight down across the hollow sanctuary. Weathered stone ruins, climbing pale ivy, and misty rock ridges melt smoothly into soft gray shadows around the glowing clearing. Delicate glowing pollen floats upward through the vertical sunbeam, sealing the melancholic field in timeless poetic grace.",
     "promptTokens": [
-      "underground sunlit cavern",
-      "white Lunar Tear flowers",
-      "flower field",
-      "kneeling on one knee",
-      "touching blindfold edge",
-      "black gloves",
-      "calm reverent expression",
-      "gentle breeze",
-      "drifting white petals",
-      "morning",
-      "overhead light shaft",
-      "glowing dust motes",
-      "soft petal glow",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "subterranean cavern",
+      "white flower meadow",
+      "lunar tear blossoms",
+      "kneeling gentle pose",
+      "hand near cheek",
+      "serene lowered profile",
+      "off-camera gaze",
+      "swaying white petals",
+      "circular ceiling skylight",
+      "cool silver light shaft",
+      "weathered stone ruins",
+      "climbing pale ivy",
+      "misty rock ridges",
+      "floating glowing pollen",
+      "soft gray shadows",
+      "morning diffused light",
+      "ethereal wide angle",
+      "melancholic poetic mood",
+      "timeless sanctuary",
+      "delicate breeze",
+      "high contrast clearing",
+      "soft focus foreground petals",
+      "fantasy sci-fi ruin",
+      "calm stillness",
+      "natural light falloff",
+      "detailed floral field",
+      "minimalist palette",
+      "solo composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "In a serene three-quarter medium shot in a cavern of white Lunar Tear flowers, she kneels on one knee touching the edge of her blindfold with gloved fingertips beneath a pure shaft of overhead sunlight."
+    "recommendedSize": "1536x960",
+    "animaCaption": "In a quiet underground cavern overflowing with white Lunar Tear flowers, she kneels softly on one knee while gentle air drifts through glowing petals. Her raised fingers rest lightly near her cheek as her calm profile turns slightly toward the falling light shaft. A wide opening in the mossy cavern ceiling sends cool silver morning rays down onto the luminous meadow. Ancient stone walls and mist-veiled ridges fade softly into cool shadowed depths around the clearing. Floating pollen and swaying blossoms create a hushed, poetic sanctuary.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "white flower meadow",
+        "bbox": [
+          0.62,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "overhead cave skylight",
+        "bbox": [
+          0.02,
+          0.34,
+          0.28,
+          0.68
+        ]
+      },
+      {
+        "caption": "weathered stone ruin",
+        "bbox": [
+          0.24,
+          0.06,
+          0.66,
+          0.26
+        ]
+      }
+    ]
   }
 }

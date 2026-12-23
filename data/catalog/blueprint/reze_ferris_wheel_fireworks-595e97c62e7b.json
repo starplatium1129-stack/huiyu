@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_ferris_wheel_fireworks",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 428,
   "createdAt": null,
-  "updatedAt": "2026-11-22T01:48:55.068887900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "reze_ferris_wheel_fireworks",
     "title": "蕾塞 · 摩天轮烟花",
@@ -13,11 +13,11 @@
     "outfitId": "sfw_fireworks_borrowed_bomber",
     "adult": false,
     "description": "夏夜游乐园升至最高点的摩天轮座舱内，绚烂的花火在巨大的玻璃窗外接连炸裂。蕾塞将男士外套松松披在肩头，仰起清秀的脸庞看着满天火树银花，眼底藏着转瞬即逝的落寞——「烟花虽然短暂，但盛开的那一瞬间真的好美啊……就像我和你在一起的时光一样。」",
-    "location": "夏夜游乐园摩天轮最高处的封闭座舱",
-    "action": "仰头看烟花，外套披在肩头",
+    "location": "夏夜游乐园摩天轮最高处的封闭玻璃座舱",
+    "action": "蜷腿坐在靠窗的弧形座椅上，单手轻抵微凉的弧形舱壁，仰头望向窗外在深蓝夜空绽开的绚烂烟花。",
     "timeOfDay": "night",
     "lighting": "窗外烟花的暖白光照亮侧脸和缝线，座舱底部留冷紫夜色",
-    "camera": "three quarter view, medium shot",
+    "camera": "Low-angle interior wide framing inside the compact glass gondola, vibrant firework bursts reflecting sharply across curved panes behind her upturned profile.",
     "mood": "浪漫温存",
     "sceneTags": [
       "amusement_park",
@@ -29,29 +29,79 @@
       "colorful_lights",
       "summer"
     ],
-    "promptProse": "At the top of the ferris wheel, Reze sits sideways on the worn burgundy bench inside the enclosed gondola. A borrowed olive flight jacket lies across her shoulders with the sleeves hanging empty. Her hand lightly keeps its collar in place as she lifts her face to a gold firework outside the curved window. A faint reflection catches the glass beside her profile. Below the lower window rail, the lights of the amusement stalls are small and distant. The cabin struts, the close bench and the sky through the windows make separate layers in the same view.",
+    "promptProse": "Seated with her knees tucked loosely against the curved bench of an enclosed Ferris wheel gondola at its highest peak, she leans one shoulder softly toward the cool panoramic glass. One palm presses gently against the metal window mullion as she tilts her head upward, watching brilliant chrysanthemum fireworks bloom across the velvety summer night sky. Rapid bursts of coral pink, gold, and pale violet light wash across her upturned profile and scatter gleaming sparkles along her dark eyes. Far below the swaying cabin, miniature strings of warm carnival lights trace the winding midway and shimmering harbor coastline. Within the quiet floating compartment, every fleeting explosion paints crisp shifting shadows across the bench and clear glass panels.",
     "promptTokens": [
-      "sitting",
-      "bench",
-      "cabin",
-      "indoors",
-      "window",
-      "looking up",
-      "fireworks",
-      "night",
-      "cityscape",
-      "reflection",
-      "three quarter view",
-      "medium shot"
+      "ferris wheel gondola",
+      "summer night",
+      "enclosed glass cabin",
+      "seated pose",
+      "tucked knees",
+      "hand on window",
+      "upturned head",
+      "off-camera gaze",
+      "fireworks display",
+      "chrysanthemum burst",
+      "coral pink glow",
+      "gold sparks",
+      "violet reflections",
+      "curved window panes",
+      "carnival lights below",
+      "distant harbor",
+      "dark night sky",
+      "high altitude",
+      "dramatic backlighting",
+      "shifting shadows",
+      "low-angle wide shot",
+      "glass reflections",
+      "festival atmosphere",
+      "vivid color contrast",
+      "quiet moment",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Reze sits inside the enclosed gondola with the borrowed jacket draped across her shoulders and its sleeves hanging empty. She looks up through the window at a gold firework, with the tiny park lights far below."
+    "animaCaption": "Seated on the curved bench inside a Ferris wheel gondola at peak height, she rests her hand against the glass frame and tilts her head upward. Brilliant coral, gold, and violet fireworks burst across the dark summer sky outside the panoramic window. Vivid flashes illuminate her side profile and sparkle in her upturned gaze away from the interior. Tiny ribbons of warm amusement park lights glow far below across the quiet harbor. Low-angle wide framing captures the intimate calm suspended above the festival.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "fireworks burst",
+        "bbox": [
+          0.06,
+          0.08,
+          0.44,
+          0.56
+        ]
+      },
+      {
+        "caption": "curved glass window",
+        "bbox": [
+          0.04,
+          0.02,
+          0.68,
+          0.98
+        ]
+      },
+      {
+        "caption": "carnival lights below",
+        "bbox": [
+          0.58,
+          0.14,
+          0.78,
+          0.86
+        ]
+      }
+    ]
   }
 }

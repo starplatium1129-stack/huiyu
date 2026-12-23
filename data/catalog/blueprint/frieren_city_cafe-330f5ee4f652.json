@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_city_cafe",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 110,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "frieren_city_cafe",
     "title": "芙莉莲 · 现代咖啡馆",
@@ -12,10 +12,10 @@
     "characterId": "frieren",
     "description": "都市露天咖啡座的圆桌旁，芙莉莲换上鼠尾草绿开衫与燕麦色针织上衣，一手托腮，另一手放在杯碟旁，认真研究拿铁上小猫形状的奶泡。近处的碟边放着一块杏仁饼干和茶匙，露台栏杆旁的花槽沿石砖路面延伸；越过栏杆，可见停靠的自行车和向街角退去的商店立面。遮篷滤过的日光从右前方照亮她的绿眼睛和奶泡，杯碟下有柔和接触阴影，远处街面稍亮——「只要用牛奶和奶泡，就能在杯子里画出猫咪的图案吗？现代人类发明出来的东西……意外地很有意思呢。」",
     "location": "都市露天咖啡座，花槽栏杆外可见自行车与沿街店面",
-    "action": "右手托腮，左手放在桌上杯碟旁，好奇地研究小猫拿铁拉花；杯子留在桌上。",
+    "action": "坐于露天圆桌前右手轻托腮边，左手轻置杯碟旁，好奇低头打量杯中精致的小猫拿铁拉花",
     "timeOfDay": "白天",
     "lighting": "filtered daylight from the front right under the terrace awning; brighter street beyond",
-    "camera": "high angle tabletop shot, from above, looking down at coffee, medium shot, blurred foreground",
+    "camera": "wide sunlit street-cafe shot framing the patio round table, planter railing, and soft city backdrop",
     "mood": "新奇安然",
     "sceneTags": [
       "outdoor_cafe",
@@ -37,37 +37,83 @@
       "depth_of_field",
       "blurred_foreground"
     ],
-    "promptProse": "Captured from an elevated tabletop angle looking down across the outdoor cafe table, she rests her right cheek in her palm while her left hand lies beside the saucer, studying the tiny foam cat. Filtered light catches the latte art and almond cookie, with bicycles softly blurred beyond the terrace rail.",
+    "promptProse": "She sits comfortably in a curved bistro chair at a bright outdoor sidewalk cafe table on a pleasant sunny day. Resting her right cheek softly in her palm, she leaves her left hand idle beside a porcelain saucer while gazing closely down into her cup. Inside the steaming ceramic mug, delicate foam forms the tiny smiling silhouette of a cat drawn in rich espresso crema. Beyond low metal railings lined with overflowing flower boxes, parked bicycles and softly blurred urban storefronts stretch along the sunlit pavement. Her quiet, fascinated expression lends crisp modern charm and gentle curiosity to the breezy street scene.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hand on cheek",
-      "latte art",
-      "coffee",
-      "cookie",
-      "cafe terrace",
-      "day",
-      "medium shot",
-      "studying coffee",
-      "foam cat",
-      "bicycle",
-      "filtered sunlight",
-      "from above",
-      "high angle",
-      "looking down",
-      "depth of field",
-      "blurred foreground"
+      "outdoor cafe patio",
+      "daytime sunlight",
+      "round bistro table",
+      "bistro chair",
+      "seated pose",
+      "cheek in palm",
+      "porcelain coffee cup",
+      "cat latte art",
+      "milk foam",
+      "ceramic saucer",
+      "downward curious gaze",
+      "flower box railing",
+      "parked bicycles",
+      "street storefronts",
+      "paved sidewalk",
+      "breezy daylight",
+      "soft urban bokeh",
+      "crisp dappled shadows",
+      "wide patio shot",
+      "shallow depth of field",
+      "modern slice of life",
+      "warm coffee tones",
+      "fresh greenery",
+      "calm wonder",
+      "sunny atmosphere",
+      "airy composition",
+      "city backdrop",
+      "natural lighting",
+      "photo background"
     ],
     "negativeTokens": [
       "cup in hands"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "sfw_sage_city_knit",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Shot from a high tabletop angle above the terrace cafe, her right cheek rests in her palm while her left hand stays beside the saucer."
+    "animaCaption": "Seated at a small round table on a sunlit urban cafe patio during the day, she rests her cheek lightly in one hand. Her other hand stays relaxed beside the saucer of a porcelain cup decorated with adorable cat-shaped latte art. She studies the delicate milk foam downward with serene, curious wonder while faint warmth curls upward. Low flower-box railings frame passing street charm, parked bicycles, and soft sunlit city storefronts behind. The wide patio view blends breezy daylight, crisp shadows, and charming modern slice-of-life calm.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "cat latte cup",
+        "bbox": [
+          0.66,
+          0.44,
+          0.84,
+          0.62
+        ]
+      },
+      {
+        "caption": "flower box railing",
+        "bbox": [
+          0.34,
+          0.04,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "parked bicycles",
+        "bbox": [
+          0.26,
+          0.68,
+          0.54,
+          0.94
+        ]
+      }
+    ]
   }
 }

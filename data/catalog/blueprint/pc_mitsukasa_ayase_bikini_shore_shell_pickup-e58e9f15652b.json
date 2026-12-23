@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_mitsukasa_ayase_bikini_shore_shell_pickup",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19053,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_mitsukasa_ayase_bikini_shore_shell_pickup",
     "characterId": "mitsukasa_ayase",
     "outfitId": "crimson_summer_bikini",
     "title": "三司绫濑 · 浅浪沙滩的贝壳拾趣",
     "description": "傍晚微凉的海风卷来一层层白色细浪，绫濑赤脚蹲在湿润的浅滩边，惊喜地拾起一枚带着珠光的淡粉小贝壳举到眼前细看。珊瑚粉褶皱泳裙边被海风轻拂，她扬起笑脸喊你快看这枚像极了珍珠胸针的小贝壳。",
-    "location": "白浪轻拍的黄昏细沙滩边缘",
-    "action": "赤脚蹲在浅浪边高举拾到的贝壳，回头展露惊喜笑容",
+    "location": "白浪轻拍的晴朗黄昏细沙滩边缘",
+    "action": "屈膝蹲在湿润的浅浪沙滩边缘，单手高兴地举起刚拾到的螺旋贝壳端详，另一手轻触微凉浪花，展露明亮惊喜的笑容",
     "timeOfDay": "晴朗傍晚",
     "lighting": "柔和暖金斜阳洒满湿沙与浅浪反光",
-    "camera": "slightly high three-quarter full-body shoreline angle capturing crouching pose and foaming shallow surf, looking up",
+    "camera": "low seaside shoreline perspective angled across foamy shallow waves toward the blazing golden sunset horizon",
     "mood": "纯真、欣喜、毫无伪装的明朗",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "crouching",
@@ -38,29 +38,77 @@
       "full_body"
     ],
     "promptTokens": [
-      "sandy shoreline",
+      "1girl",
+      "solo",
       "crouching",
-      "holding small seashell",
-      "shallow white waves",
-      "barefoot",
-      "delighted smile",
-      "warm late afternoon sunlight",
-      "sea breeze",
-      "full body",
-      "outdoors",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "looking up",
-      "depth of field"
+      "holding seashell",
+      "touching water",
+      "bright smile",
+      "looking at shell",
+      "wind-blown hair",
+      "sandy beach",
+      "shallow waves",
+      "seafoam",
+      "wet sand",
+      "mirror reflection",
+      "scattered pebbles",
+      "ocean horizon",
+      "sunset",
+      "golden hour",
+      "coral sky",
+      "amber light",
+      "backlighting",
+      "water sparkles",
+      "summer evening",
+      "breezy atmosphere",
+      "low angle",
+      "wide shot",
+      "joyful mood",
+      "vibrant colors",
+      "photo background"
     ],
-    "promptProse": "Viewed from a warm slightly high three-quarter full-body perspective along the wet sandy shoreline, Ayase crouches barefoot in gentle foaming surf holding up a pearlescent pink seashell and beaming upward as golden late-afternoon light highlights her coral-pink ruffled bikini.",
-    "animaCaption": "Viewed from a warm slightly high three-quarter shoreline angle as white foam washes around her bare feet, she crouches to hold up a pearlescent pink seashell and beams upward in late afternoon sun.",
+    "promptProse": "She crouches lightly near the glossy edge of receding shallow waves along a broad sandy beach at golden sunset. One hand holds a pearlescent spiral seashell aloft toward the warm evening light while her opposite fingertips brush the cool incoming foam. Tilting her face toward the gleaming shell, she breaks into a bright, delighted smile as sea breezes lift wisps of her hair. Wet mirror-like sand reflects peach and violet clouds while scattered pebbles and delicate white seafoam trace the curving shoreline. Low amber sunlight backlights the curling surf and casts sparkling diamond glints across the gentle evening tide.",
+    "animaCaption": "At golden sunset along a wide sandy shoreline, she crouches gracefully by the shallow receding tide and lifts a spiral seashell toward the light. Her other hand brushes gently along the foamy water edge while she smiles brightly at her seaside find. Warm evening winds sweep stray strands of hair across her cheek against the glowing ocean horizon. Mirror-wet sand, scattered beach pebbles, and lacy white seafoam ripple across the foreground. Vibrant amber and coral sunlight reflects across the waves beneath a sweeping summer sky.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "foamy shallow ocean waves on wet sand",
+        "bbox": [
+          0.58,
+          0,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "caption": "pearlescent spiral seashell held aloft",
+        "bbox": [
+          0.26,
+          0.56,
+          0.4,
+          0.68
+        ]
+      },
+      {
+        "caption": "golden sunset clouds over ocean horizon",
+        "bbox": [
+          0.02,
+          0,
+          0.44,
+          0.98
+        ]
+      }
     ]
   }
 }

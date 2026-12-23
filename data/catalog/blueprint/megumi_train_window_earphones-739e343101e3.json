@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "megumi_train_window_earphones",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1440,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "megumi_train_window_earphones",
     "title": "加藤惠 · 傍晚通勤电车靠窗的晚霞",
@@ -12,11 +12,11 @@
     "characterId": "katou_megumi",
     "outfitId": "official_toyogasaki_uniform",
     "description": "夕阳沉落的归途电车。白色耳机线垂在校服前襟，惠坐在靠窗座位上，原本看着手机屏幕的视线突然抬起望向车窗外的紫粉色晚霞，恬静的面庞倒映着落日余晖。",
-    "location": "傍晚返程通勤电车车厢",
-    "action": "靠窗侧坐，戴耳机从手机抬眼凝望窗外晚霞",
+    "location": "傍晚返程通勤电车靠窗座椅",
+    "action": "靠窗侧坐戴着耳机轻捧手机，抬眼静静凝望窗外流逝的晚霞",
     "timeOfDay": "黄昏傍晚",
     "lighting": "夕阳透过车窗切出的大块金橙与薄紫光芒",
-    "camera": "quiet three-quarter medium shot inside evening commuter train bathed in sunset window light",
+    "camera": "cinematic wide commuter car view framing window sunset and empty seats，宽画幅",
     "mood": "宁静温柔、思绪漫步",
     "sceneTags": [
       "train_interior",
@@ -28,27 +28,40 @@
       "calm",
       "looking_out_window"
     ],
-    "promptProse": "Captured in a quiet three-quarter medium shot beside the window of an evening commuter train, Megumi sits with white earphone cords trailing over her collar and her phone resting loosely in her hands, lifting her gaze toward the violet-orange sunset outside. Broad bands of warm golden-orange and pale violet light slant across her serene face and the train seats.",
+    "promptProse": "Inside a nearly empty commuter train car gliding home at dusk, she sits angled lightly sideways along the padded window seat with small white earphones tucked softly in place. Resting her glowing smartphone lightly on her palm, she lifts her calm eyes sideways out through the wide glass pane to watch the passing crimson sunset. Warm orange twilight floods across brushed steel handrails, dangling white grip straps, and muted upholstered benches receding down the aisle. Silhouetted suburban rooftops, utility wires, and twilight clouds streak subtly behind faint window reflections. Gentle evening stillness blends nostalgic commute rhythm with quiet, unhurried emotional calm.",
     "promptTokens": [
-      "train interior",
-      "by window",
-      "sitting",
-      "white earphones",
-      "holding phone",
+      "commuter train interior",
+      "sunset dusk hour",
+      "padded window seat",
+      "seated angled sideways",
+      "holding resting phone",
+      "calm off-camera gaze",
       "looking out window",
-      "calm expression",
-      "profile",
-      "sunset",
-      "violet orange sky",
-      "golden hour",
-      "slanted sunset light",
-      "warm window glow",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "crimson orange sunset",
+      "wide glass train window",
+      "brushed steel handrails",
+      "hanging white straps",
+      "empty bench aisle",
+      "suburban rooftop silhouettes",
+      "utility wires blur",
+      "faint window reflection",
+      "twilight violet clouds",
+      "warm amber light flood",
+      "cool shadow recesses",
+      "cinematic wide angle",
+      "nostalgic commute mood",
+      "quiet return journey",
+      "subtle motion blur",
+      "authentic everyday scene",
+      "soft lens glow",
+      "clean modern transit",
+      "gentle emotional calm",
+      "detailed rail car",
+      "solo composition",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +70,41 @@
       "daily",
       "sunset"
     ],
-    "animaCaption": "In a quiet three-quarter medium shot by a commuter train window, she sits wearing white earphones with her phone in hand, gazing out at the sunset as warm orange-violet window light crosses her face."
+    "animaCaption": "On a quiet commuter train at sunset, she sits sideways beside the wide window wearing simple earphones and holding a resting phone loosely. Her calm gaze drifts away from the screen toward glowing orange and violet clouds streaming past the glass. Late-afternoon sun drenches brushed metal grab poles, hanging white straps, and long empty bench seats. Dark suburban rooflines and electric poles blur gently beyond faint glass reflections. Warm dusk hues and swaying stillness seal the return journey in peaceful everyday nostalgia.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunset train window",
+        "bbox": [
+          0.08,
+          0.44,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "padded bench seat",
+        "bbox": [
+          0.6,
+          0.14,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "hanging grab straps",
+        "bbox": [
+          0.06,
+          0.08,
+          0.32,
+          0.36
+        ]
+      }
+    ]
   }
 }

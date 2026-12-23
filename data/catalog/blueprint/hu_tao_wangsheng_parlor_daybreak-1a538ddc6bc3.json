@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_wangsheng_parlor_daybreak",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 22,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "hu_tao_wangsheng_parlor_daybreak",
     "title": "胡桃 · 往生堂晨曦清理",
@@ -12,10 +12,10 @@
     "characterId": "hu_tao",
     "description": "清晨第一缕阳光洒在往生堂古朴的青石庭院里，案几上摊开着古老的阴阳仪式典籍与往来账簿。胡桃坐在青石雕花凳上，侧着脑袋轻嗅手中刚刚折下的清晨红梅花枝，神情少见地柔和宁静——「晨光清朗，梅花正艳。生老病死本是常事，但活着的每一天都要开开心心才对嘛！」",
     "location": "往生堂门前青石小院",
-    "action": "整理好的账簿与线装古籍留在案几上，坐在石凳侧头嗅手中红梅",
+    "action": "坐在院中冰凉青石圆凳上歪头浅笑，一手轻托折起一枝沾露红梅凑近轻嗅，身后案几上留着整理整齐的线装账簿。",
     "timeOfDay": "清晨",
     "lighting": "柔和清朗的晨曦金光与庭院青砖冷调",
-    "camera": "slightly low three-quarter view past blurred foreground plum blossoms, medium shot",
+    "camera": "serene courtyard diagonal framing highlighting the stone stool, red plum blossoms, and morning mist",
     "mood": "恬淡宁静",
     "sceneTags": [
       "courtyard",
@@ -33,33 +33,77 @@
       "blurred_foreground",
       "depth_of_field"
     ],
-    "promptProse": "Framed from a slightly low three-quarter angle with softly blurred red plum blossoms in the foreground, she sits on the carved stone bench lifting a plum branch beneath her nose while her free hand rests on her lap beside neatly arranged ledgers in morning light.",
+    "promptProse": "She sits playfully perched on a smooth carved bluestone stool inside a hushed courtyard bathed in crisp early daybreak. Tilting her head gently sideways, she holds a slender branch of crimson plum blossoms near her smiling face to savor its faint wintry fragrance. Her lively eyes close halfway in delighted off-camera enjoyment toward the misty garden eaves. Behind her elbow, a weathered wooden table holds neat stacks of thread-bound ledgers, a stone inkwell, and a cooling ceramic teapot. Pale dawn fog, vermilion eaves, mossy flagstones, and ruby petals weave poetic, cheerful early-morning tranquility.",
     "promptTokens": [
-      "sitting",
-      "stone bench",
-      "plum blossoms",
-      "book",
       "courtyard",
-      "morning",
-      "smelling flower",
-      "holding branch",
-      "hand on lap",
+      "bluestone stool",
+      "perched pose",
+      "red plum blossoms",
+      "smelling flowers",
+      "tilted head",
       "gentle smile",
-      "morning light",
-      "medium shot",
-      "three-quarter view",
-      "slightly low angle",
-      "blurred foreground",
-      "depth of field"
+      "off-camera gaze",
+      "wooden table",
+      "thread-bound ledgers",
+      "inkstone",
+      "ceramic teapot",
+      "tiled eaves",
+      "dawn mist",
+      "mossy flagstones",
+      "vermilion pillars",
+      "daybreak light",
+      "ruby accents",
+      "crisp morning",
+      "diagonal framing",
+      "poetic tranquility",
+      "soft fog",
+      "shallow depth",
+      "traditional charm",
+      "fantasy courtyard"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_funeral_director",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a slightly low three-quarter angle past blurred plum blossoms in the foreground, she lifts a branch beneath her nose while resting her free hand on her lap."
+    "animaCaption": "She perches playfully on a smooth bluestone stool inside a quiet misty courtyard at daybreak. One hand raises a delicate sprig of red plum blossoms near her face as her head tilts warmly with a gentle smile. Behind her, neatly stacked thread-bound ledgers, an inkstone, and a small teapot rest cleanly on a wooden table. Pale sunrise fog drifts past curved tiled eaves, mossy flagstones, and dark wooden pillars. Crisp dawn blues and vivid ruby blossoms evoke playful serenity.",
+    "mossCharacterBox": [
+      0.22,
+      0.32,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "plum branch",
+        "bbox": [
+          0.36,
+          0.44,
+          0.56,
+          0.62
+        ]
+      },
+      {
+        "caption": "wooden table",
+        "bbox": [
+          0.48,
+          0.66,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "tiled eaves",
+        "bbox": [
+          0.08,
+          0.04,
+          0.28,
+          0.68
+        ]
+      }
+    ]
   }
 }

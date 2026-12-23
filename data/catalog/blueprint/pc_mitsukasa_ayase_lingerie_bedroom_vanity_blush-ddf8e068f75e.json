@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_mitsukasa_ayase_lingerie_bedroom_vanity_blush",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19050,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "pc_mitsukasa_ayase_lingerie_bedroom_vanity_blush",
     "characterId": "mitsukasa_ayase",
     "outfitId": "crimson_lace_lingerie",
-    "title": "三司绫濑 · 暖灯试镜前的悄悄确认",
-    "description": "深夜房门反锁后的卧室里，三司绫濑站在半身镜前轻轻整理着深邃幽蓝的微透蕾丝吊带，指尖略带忐忑地抚过精致托高的波浪边罩杯。卸下镜头前完美偶像般从容的她，此刻对着镜中微微泛红的脸颊轻呼一口气，透着难得一见的青涩认真。",
-    "location": "暖光温柔的深夜个人卧室穿衣镜前",
-    "action": "立于穿衣镜前轻抚幽蓝蕾丝肩带，带着略显紧张的认真神情",
+    "title": "三司绫濑 · 暖灯试镜前的静谧时刻",
+    "description": "深夜个人卧室暖灯轻亮，细框全身镜映着柔和灯光与安静的室内摆设。",
+    "location": "暖光温柔的深夜个人卧室镜前。",
+    "action": "侧坐在细框穿衣镜前的软垫圆凳上，指尖轻抚耳畔发尾，目光安静落在镜面边缘微亮的灯晕上。",
     "timeOfDay": "深夜",
-    "lighting": "卧室暖黄落地灯与镜面柔光映出幽蓝蕾丝层次",
-    "camera": "angled three-quarter side mirror-reflection shot catching her shy blush in warm lamplight, medium shot",
-    "mood": "忐忑、害羞、藏着自尊心的可爱",
+    "lighting": "落地台灯的柔暖琥珀光沿木地板铺开，镜面后景留有淡淡冷蓝夜色。",
+    "camera": "斜侧抓拍视角，木框镜边缘虚化在近处，室内暖灯与窗帘形成柔和纵深。",
+    "mood": "腼腆、柔静、安心",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "mirror",
@@ -38,24 +38,35 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "bedroom",
-      "standing mirror",
-      "adjusting camisole strap",
-      "blushing",
-      "shy self-conscious expression",
-      "warm room lamp",
-      "night",
-      "reflection",
-      "medium shot",
-      "indoors",
-      "from side",
-      "three-quarter view",
-      "mirror reflection",
-      "slightly low angle",
-      "depth of field"
+      "sitting on round stool",
+      "tucking hair",
+      "off-camera gaze",
+      "looking at mirror",
+      "nighttime bedroom",
+      "tall wooden floor mirror",
+      "brass floor lamp",
+      "glass perfume bottle",
+      "ceramic tray",
+      "hair ties",
+      "folded ribbon",
+      "open hardcover book",
+      "bedside table",
+      "sheer window drapes",
+      "wooden desk",
+      "soft reflections",
+      "warm amber lamp",
+      "cool midnight tones",
+      "gentle contrast",
+      "quiet mood",
+      "intimate atmosphere",
+      "side angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
-    "promptProse": "Framed from a quiet three-quarter side angle capturing both her profile and reflection in the standing bedroom mirror late at night, Ayase Mitsukasa lightly adjusts the slender strap of her translucent deep-blue lace camisole and sleep shorts, blushing softly in private vulnerability.",
-    "animaCaption": "Framed from a quiet three-quarter side angle catching her mirror reflection in warm bedroom lamplight, she lightly adjusts the strap of her translucent deep-blue lace camisole with an earnest shy blush.",
+    "promptProse": "She sits poised on a small cushioned stool before a tall wooden floor mirror, resting one palm lightly on her knee while smoothing a strand beside her temple, her gaze directed off-camera into the soft reflection. A slender brass floor lamp, a glass perfume bottle, and a ceramic tray on a bedside table occupy the midground. Scattered hair ties, a folded ribbon, and an open hardcover novel add intimate room clutter. The tall framed mirror anchors the left side of the composition, while sheer drawn curtains and a neat wooden desk soften the shadowy right background. Warm amber lamplight collides subtly with dim cool midnight tones as distant streetlights shimmer faintly outside, photographed from a candid angled perspective.",
+    "animaCaption": "She sits gracefully on a round stool before a tall floor mirror, tucking hair gently while glancing off-camera into the reflection. A brass floor lamp, a glass bottle, and a small tray stand beside her. Loose hair ties, a neat ribbon, and an open book add gentle bedroom clutter. The wooden mirror rises along the left edge, while quiet drapes and a compact desk soften the right wall. Warm amber glow balances faint cool night tones as curtains barely tremble in room air, shot from a candid side angle.",
     "negativeTokens": [],
     "nsfwTokens": [
       "translucent blue lace camisole",
@@ -65,6 +76,41 @@
     "nsfwProse": "Sheer deep-blue floral lace with scalloped edging highlights her slender silhouette and fair skin under the warm bedroom lamp.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall wooden floor mirror reflecting warm amber room light",
+        "bbox": [
+          0.08,
+          0.04,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "brass floor lamp glowing beside small wooden bedside table",
+        "bbox": [
+          0.18,
+          0.74,
+          0.76,
+          0.94
+        ]
+      },
+      {
+        "caption": "open hardcover book and glass bottle on wooden tray",
+        "bbox": [
+          0.64,
+          0.56,
+          0.9,
+          0.82
+        ]
+      }
     ]
   }
 }

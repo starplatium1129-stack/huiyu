@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_sfw_b9_07",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1663,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "cartethyia_sfw_b9_07",
-    "title": "卡提希娅 · 溪边擦剑的短暂休息",
+    "title": "卡提希娅 · 溪边巨石的擦剑休憩",
     "category": "专属羁绊",
     "characterId": "cartethyia",
     "outfitId": "sfw_rest",
-    "description": "卡提希娅穿着白衬衫与长蓝裙坐在溪石上，把旅途用剑横放膝头擦拭；水声让她停下手，抬头朝镜头举起擦亮的剑身，像确认归途仍在自己手中。",
-    "location": "stream outside Egra",
-    "action": "溪石上擦亮旅途用剑，举起剑身确认自己终于有地方休息",
+    "description": "澄澈见底的山间溪水在石间潺潺流过，她安静坐在平滑大溪石上，专注擦拭旅途陪伴已久的佩剑，阳光在剑脊上跳动碎金光芒。",
+    "location": "林间澄澈溪畔大石上",
+    "action": "屈腿安静坐在溪畔被阳光晒暖的扁平大鹅卵石上，双手轻握洁白软布仔细擦拭横放在膝上的长剑剑身，神色安宁地欣赏剑面映出的晴空流云。",
     "timeOfDay": "日间",
-    "lighting": "clear afternoon light on water and polished steel",
-    "camera": "medium shot, horizontal framing",
-    "mood": "流浪骑士终于拥有的停歇",
+    "lighting": "明媚午后日光透过婆娑树叶洒在清澈溪水与抛光剑脊上，折射出跳跃的水波碎金光影。",
+    "camera": "略低斜侧平视角度，透过前景摇曳野草与水花虚化营造清新松弛的旅途感。",
+    "mood": "旅途小憩、澄澈溪水、释然宁静、自然清风",
     "sceneTags": [
       "stream",
       "stone",
@@ -29,21 +29,38 @@
       "relaxed",
       "afternoon_light"
     ],
-    "promptProse": "Seated on the stream rock, she raises the freshly polished sword for the viewer to see while the cleaning cloth rests on her lap. Afternoon light glints along the steel above the moving water.",
+    "promptProse": "She sits atop a sun-warmed flat boulder beside a crystal-clear forest stream, polishing the gleaming blade of her traveling sword laid across her lap with a folded linen cloth while her calm relieved gaze studies drifting clouds mirrored athe steel. Resting beside her on the stone sit an unlatched leather scabbard, a small tin of sharpening oil, and a wooden canteen capped tightly with cork. Details soften the scene, including white foam bubbling around smooth submerged stones, drifting green leaves swirling past the bank, and reeds trembling in the light breeze. On the left lush mossy ferns spill down shaded earthen embankments, while on the right sparkling shalripples cascade over flat pebble beds, and sunlit wooded hills climb into a clear blue sky behind her. Dappled golden afternoon sunlight dances across cool emerald stream shadows as water ripples shimmer continuously, from a candid angle.",
     "promptTokens": [
-      "stream",
-      "sword",
-      "cloth",
-      "sitting",
-      "afternoon",
-      "medium shot",
-      "holding sword",
-      "polished blade",
-      "rock",
-      "afternoon light"
+      "clear forest stream",
+      "sun-warmed flat boulder",
+      "sitting peacefully on rock",
+      "off-camera gaze",
+      "polishing sword blade",
+      "folded linen cloth",
+      "gleaming traveling sword",
+      "cloud reflection on steel",
+      "leather sword scabbard",
+      "sharpening oil tin",
+      "corked wooden canteen",
+      "white bubbling foam",
+      "submerged river pebbles",
+      "swirling drifting leaves",
+      "trembling riverside reeds",
+      "mossy bank ferns",
+      "shallow cascading ripples",
+      "sunlit wooded hills",
+      "clear blue sky",
+      "dappled afternoon sunlight",
+      "cool emerald shadows",
+      "dancing water glints",
+      "peaceful respite mood",
+      "candid low angle",
+      "reed foreground framing",
+      "shallow depth of field",
+      "cinematic fantasy daylight"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The cleaning cloth rests on her lap as she shows the polished blade."
+    "animaCaption": "She sits peacefully on a warm flat boulder beside a clear forest stream, polishing her traveling sword blade with a linen cloth while watching drifting clouds reflect along the steel. Nearby rest an unlatched scabbard, sharpening oil, and a corked wooden canteen. Details include bubbling stream foam, swirling leaves, and trembling reeds. Mossy ferns line shaded banks left, sunlit pebble ripples flow right, and wooded hills rise under a clear sky behind her. Dappled sunlight dances across cool emerald shadows in a candid low angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "leather scabbard oil tin and wooden canteen",
+        "bbox": [
+          0.58,
+          0.6,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "mossy ferns along shaded earthen bank",
+        "bbox": [
+          0.1,
+          0.02,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "sparkling clear stream cascading over pebbles",
+        "bbox": [
+          0.62,
+          0.06,
+          0.96,
+          0.62
+        ]
+      }
+    ]
   }
 }

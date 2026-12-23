@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "matou_sakura_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3257,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "matou_sakura_lingerie_whisper",
     "characterId": "matou_sakura",
     "title": "间桐樱 · 和室月华的温顺隐衷",
     "category": "私密内衣",
-    "action": "规矩端坐在和室榻榻米上，低垂着眼眸，纤细手指绞着睡衣带子，紫发长辫搭在胸前，神情温婉却带着一丝隐秘情愫，默默凝视着推门而入的学长。",
-    "location": "卫宫邸传统和室，月光透过日式障子木格窗在草席上投下清晰方格影",
+    "action": "规矩端坐在和室榻榻米上，双手轻叠在膝前，低垂眼眸带着柔和羞怯，静静望向推门处洒落的银白月光。",
+    "location": "传统和室，月光透过日式障子木格窗投下清晰方格影",
     "timeOfDay": "深宵万籁俱寂时",
     "lighting": "皎洁月光穿透障子纸形成大面积柔白漫射，与走廊投进的微弱暖光形成静谧对比",
-    "camera": "three quarter view, medium shot",
+    "camera": "soft low-angle horizontal framing across patterned moonlit tatami mats toward delicate shoji lattice screens",
     "mood": "传统大和抚子的极致顺从与深藏于心底的炽烈执念",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@reDrop",
     "description": "卫宫邸传统和室，月光透过日式障子木格窗在草席上投下清晰方格影。规矩端坐在和室榻榻米上，低垂着眼眸，纤细手指绞着睡衣带子，紫发长辫搭在胸前，神情温婉却带着一丝隐秘情愫，默默凝视着推门而入的学长。 她微微抬眸轻语——“学长……今晚的饭菜合您的口味吗？如果不介意的话……请让我一直服侍在您身边。”",
     "outfitId": "sakura_yukata_silk_camisole",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,27 +38,39 @@
       "eye_level"
     ],
     "promptTokens": [
-      "sitting",
-      "seiza",
-      "looking down",
-      "blush",
-      "gentle smile",
-      "tatami",
-      "japanese room",
-      "shoji",
-      "window",
-      "moonlight",
-      "night",
-      "warm lighting",
-      "three quarter view",
-      "medium shot"
+      "traditional japanese room",
+      "bright midnight moonlight",
+      "seated neatly on tatami",
+      "hands clasped softly",
+      "long purple braided hair",
+      "lowered shy lashes",
+      "tender quiet expression",
+      "off-camera gaze",
+      "gazing toward doorway",
+      "wooden shoji lattice panes",
+      "geometric grid shadows",
+      "woven straw tatami mats",
+      "silver moonbeams",
+      "quiet wooden alcove",
+      "folded floor cushion",
+      "aged cedar pillars",
+      "cool blue-silver palette",
+      "soft deep shadows",
+      "serene nocturnal hush",
+      "unspoken tender mood",
+      "low horizontal framing",
+      "shallow depth of field",
+      "crisp paper texture",
+      "minimal tranquil interior",
+      "poetic moonlight contrast",
+      "composed gentle posture"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Seated neatly in formal seiza atop the woven tatami mats of a quiet traditional Japanese room at midnight, Sakura wears a cherry-blossom pink sheer silk cross-over camisole with translucent wide sleeves parted gently at the collar. Twisting the silken side-tie ribbon shyly between her slender fingers as her long braid drapes over her shoulder, she glances up quietly as crisp silver moonlight casts shoji lattice shadows across the room.",
-    "animaCaption": "Seated neatly in seiza on the tatami mat in her cherry-blossom pink sheer silk cross-over camisole, Sakura twists the side ribbon shyly between her fingers with a tender blush. Silver moonlight filters through the shoji paper screen in clean lattice shadows.",
+    "promptProse": "She sits neatly upright with knees tucked quietly together upon woven tatami mats inside a hushed traditional room bathed in moonlight. Her slender fingers fold softly in her lap as a thick braided lock of deep purple hair drapes gently forward over her shoulder. With softly lowered lashes and quiet tenderness, she gazes off-camera toward the pale silver shaft of light entering near the doorway. Sharp geometric grid shadows from the wooden shoji lattice stretch neatly across the golden straw flooring beside a small folded cushion. Cool midnight luminescence fills the serene domestic space, evoking shy devotion and unspoken warmth held within the silence.",
+    "animaCaption": "She sits properly on crisp tatami matting in a silent traditional wooden room illuminated solely by moonlight. Both hands rest gently clasped together while her long purple braid drapes softly down across her front. With shyly lowered eyes, she directs a tender gaze off-camera toward the pale doorway shadow. Clean geometric grid shadows from wooden shoji lattice panes fall sharply across the golden floor mats. Cool silver moonlight bathes the uncluttered interior, capturing quiet modesty and deep unspoken affection.",
     "nsfwTokens": [
       "pink nightgown",
       "silk",
@@ -70,6 +82,32 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a cherry-blossom pink double-layered sheer silk yukata-style camisole with a parted cross-over neckline, translucent wide sleeves, and a delicate side-tie ribbon.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "moonlit shoji lattice screen",
+        "bbox": [
+          0.06,
+          0.04,
+          0.78,
+          0.42
+        ]
+      },
+      {
+        "caption": "patterned grid shadow tatami",
+        "bbox": [
+          0.66,
+          0.08,
+          0.97,
+          0.94
+        ]
+      }
+    ]
   }
 }

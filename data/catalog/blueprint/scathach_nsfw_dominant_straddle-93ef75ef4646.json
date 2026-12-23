@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "scathach_nsfw_dominant_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 251,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "scathach_nsfw_dominant_straddle",
-    "title": "斯卡哈 · 师匠的主控反客为主骑乘特训",
+    "title": "斯卡哈 · 古城寝室的静夜沉思",
     "category": "主控骑乘",
     "characterId": "scathach_fate",
     "description": "斯卡哈独自在床榻中央跨坐狭长训练软垫。黑色蕾丝胸衣褪至胸下，吊袜带绷紧修长有力的大腿；她双手撑膝，以缓慢腰部动作压住软垫并磨蹭自己的敏感处。挺拔胸线随呼吸起伏，湿润私密处对准低机位，灼热赤瞳仍像训练时一样发出不容退缩的挑战。",
-    "location": "居城寝室大床",
-    "action": "独自跨坐狭长训练软垫，黑蕾丝半褪、吊袜带绷腿，双手撑膝以腰部动作自我磨蹭并俯视镜头",
+    "location": "石砌古城寝室的低矮软垫榻旁，壁炉余烬微明",
+    "action": "单膝半跪倚靠在铺着深色软垫的矮榻边沿，一手轻扶榻面支撑身体，深紫长发垂落肩侧，猩红眼眸冷峻地望向壁炉火光。",
     "timeOfDay": "深夜",
     "lighting": "床头幽暗暖光与蕾丝黑红的诱惑光泽",
-    "camera": "low angle, medium shot",
+    "camera": "low diagonal framing from beside the hearthstones, emphasizing shadowed stone arches and warm ember light",
     "mood": "女王主控、好胜撩拨",
     "sceneTags": [
       "nsfw",
@@ -28,25 +28,38 @@
       "exposed_pussy",
       "dominant"
     ],
-    "promptProse": "Alone in her castle bedroom at night, Scathach kneels astride a long training cushion on the bed with both hands braced on her knees. Her black lace bra is pulled down beneath her bare breasts, garter straps pull tight over black thighhighs, and her panties are shifted aside as she presses against the cushion and glares down at the low camera in dim warm bedside light.",
+    "promptProse": "She kneels poised on one knee beside a low dark-cushioned divan inside a cavernous stone castle chamber late at night. One hand rests firmly on the tufted cushion for balance while her other hand lingers near a carved wooden spear rack beside the wall. Long deep-purple hair cascades down her back and her crimson eyes remain fixed off-camera on the dying embers inside the stone hearth. Tall vaulted shadows stretch across ancient flagstones, carved stone pillars, and heavy velvet wall hangings illuminated only by amber firelight. Cool midnight draft seeps through a narrow lancet window, weaving a regal, hushed tension between flickering warmth and cold stone.",
     "nsfwProse": "Her black lace bra is tugged down beneath her bare breasts, taut garter straps hold black thighhighs along her thighs, and her strappy panties are shifted aside as she presses against the cushion.",
     "promptTokens": [
-      "straddling",
-      "cushion",
-      "hands on knees",
-      "looking down",
-      "sweat",
-      "intense gaze",
-      "bedroom",
-      "large bed",
-      "bedside lamp",
-      "dim warm light",
-      "night",
-      "low angle",
-      "medium shot"
+      "ancient stone castle chamber",
+      "late night hearthlight",
+      "kneeling beside divan",
+      "hand resting on cushion",
+      "long deep purple hair",
+      "crimson eyes",
+      "gazing at fireplace",
+      "off-camera gaze",
+      "dark tufted divan",
+      "stone fireplace embers",
+      "warm amber glow",
+      "vaulted stone arches",
+      "flagstone floor",
+      "carved masonry pillars",
+      "heavy wall drapery",
+      "narrow gothic window",
+      "cool midnight moonlight",
+      "flickering rim light",
+      "deep chiaroscuro shadows",
+      "wooden weapon rack",
+      "composed regal posture",
+      "quiet atmospheric tension",
+      "rich interior depth",
+      "dramatic low angle",
+      "warm cool light contrast",
+      "still nocturnal mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -68,7 +81,42 @@
       "panties aside",
       "pussy"
     ],
-    "animaCaption": "Alone on the big bed, she kneels astride a long training cushion with both hands braced on her knees, black lace bra pulled below her breasts and garters taut, staring down with a fierce challenging gaze. Dim bedside lamplight warms her flushed skin.",
-    "compositionIntent": "single"
+    "animaCaption": "She kneels gracefully against the edge of a low cushioned divan in a dim stone castle bedchamber. One palm presses lightly into the dark cushion while deep-purple hair spills softly over her shoulder. Her sharp crimson eyes gaze off-camera toward the quiet orange embers pulsing in the stone fireplace. Weathered masonry arches, a tall wooden floor lamp, and thick tapestries recede into rich shadow. Flickering amber firelight contrasts against cool moonlight entering from a narrow gothic stone window.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "low dark cushioned divan",
+        "bbox": [
+          0.56,
+          0.18,
+          0.96,
+          0.82
+        ]
+      },
+      {
+        "caption": "glowing stone fireplace",
+        "bbox": [
+          0.24,
+          0.72,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "gothic lancet window",
+        "bbox": [
+          0.06,
+          0.05,
+          0.58,
+          0.24
+        ]
+      }
+    ]
   }
 }

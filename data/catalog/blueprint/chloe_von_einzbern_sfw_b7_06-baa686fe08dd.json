@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 288,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_06",
     "title": "克洛伊 · 雨天窗边的真话",
@@ -12,11 +12,11 @@
     "characterId": "chloe_von_einzbern",
     "outfitId": "sfw_school",
     "description": "下雨的午后，她趴在窗边看雨，难得没有耍宝；被问怎么了的时候用平时的腔调说「没什么」，但抱着膝盖的手指收紧了一下——被抹杀过的十年只在这种天气露出边角。",
-    "location": "雨天教室窗边",
-    "action": "下雨的午后，她趴在窗边看雨，难得没有耍宝",
+    "location": "雨天午后安静的教室窗边课桌",
+    "action": "伏在靠窗课桌边缘双手枕着下巴，安静凝望玻璃上滑落的雨滴，神情难得温柔坦率",
     "timeOfDay": "日间",
     "lighting": "overcast_light",
-    "camera": "horizontal medium shot",
+    "camera": "wide classroom window-side angle tracing rain-streaked glass panes across rows of quiet timber desks，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "classroom",
@@ -30,28 +30,40 @@
       "overcast_light",
       "horizontal_composition"
     ],
-    "promptProse": "Framed horizontally in a quiet side-three-quarter medium shot along a rainy classroom window bench, Chloe sits drawing her knees tightly to her chest with her arms wrapped around them, gazing silently out at the falling rain without her usual bravado. Cool overcast afternoon light traces her thoughtful profile and raindrops streaking the glass.",
+    "promptProse": "Inside a hushed afternoon classroom emptied after the bell, she rests perched at a window-side wooden desk with her forearms folded cleanly beneath her chin. Her usually lively expression softens into quiet candor as her gaze follows clear raindrops winding down the tall sliding panes toward the overcast courtyard. Cool silver daylight washes across lined notebook paper, a wooden ruler, and scuffed timber grain, while deep shadows gather along the interior chalkboard wall. Empty student chairs tucked neatly down the aisle emphasize the rare, unguarded stillness of the rainy pause. Delicate condensation along the window sash and muted slate-blue skies lend the quiet confession moment an honest, tender mood.",
     "promptTokens": [
-      "classroom",
-      "window seat",
-      "rainy window",
-      "sitting",
-      "hugging knees",
-      "chin near knees",
-      "looking out window",
-      "quiet wistful expression",
-      "rain",
+      "1girl",
+      "seated",
+      "arms folded on desk",
+      "chin on arms",
+      "looking outside",
+      "soft expression",
+      "classroom window",
       "raindrops on glass",
-      "afternoon",
-      "cool overcast light",
-      "soft window shadows",
-      "medium shot",
-      "side profile",
-      "horizontal framing",
-      "depth of field"
+      "wooden desk",
+      "open notebook",
+      "wooden ruler",
+      "empty chairs",
+      "chalkboard",
+      "sliding windows",
+      "rainy afternoon",
+      "overcast daylight",
+      "slate-grey sky",
+      "cool tones",
+      "soft shadows",
+      "quiet classroom",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "reflective glass",
+      "introspective mood",
+      "condensation",
+      "photo background",
+      "natural lighting",
+      "calm atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a quiet horizontal medium shot on a classroom window bench, she sits hugging her knees and gazing silently out at the rain with a wistful profile in cool overcast afternoon light."
+    "animaCaption": "Leaning forward over a wooden classroom desk by the window, she rests her chin peacefully upon her folded arms during a rainy afternoon. Her eyes soften into rare sincerity as she watches glistening raindrops trail downward across the tall glass panes. Cool overcast daylight spills across open notebook pages, scuffed timber desks, and rows of empty chairs stretching deeper into the quiet room. Faint mist clings to the outer trees beneath pale slate-grey clouds. Soft atmospheric lighting and reflective window textures shape a gentle, introspective slice-of-life mood.",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "classroom window",
+        "bbox": [
+          0.04,
+          0.04,
+          0.64,
+          0.62
+        ]
+      },
+      {
+        "caption": "wooden desk",
+        "bbox": [
+          0.56,
+          0.16,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "open notebook",
+        "bbox": [
+          0.62,
+          0.56,
+          0.8,
+          0.8
+        ]
+      }
+    ]
   }
 }

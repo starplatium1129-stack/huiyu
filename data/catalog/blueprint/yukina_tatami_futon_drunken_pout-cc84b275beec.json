@@ -1,45 +1,56 @@
 {
   "kind": "blueprint",
   "id": "yukina_tatami_futon_drunken_pout",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2194,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-08T14:11:57.455912400+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "yukina_tatami_futon_drunken_pout",
     "characterId": "himeragi_yukina",
     "outfitId": "pure_white_cotton_camisole",
-    "title": "姬柊雪菜 · 温泉旅馆的吃醋撒娇",
+    "title": "姬柊雪菜 · 温泉旅馆的微醺轻嗔",
     "category": "私密温存",
     "description": "温泉旅馆和风榻榻米上，喝了点甜酒的雪菜双颊染满绯红。纯白细吊带睡裙微微松散，她气鼓鼓地鼓着脸颊坐在被褥前，水润眼眸中含着委屈又娇蛮的醋意，轻轻扯着身旁前辈的衣角不依不饶。",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "location": "和风温泉旅馆榻榻米障子房",
-    "action": "跪坐榻榻米气鼓鼓嘟嘴撒娇，单手微扯衣角含泪轻嗔",
+    "action": "跪坐在铺好棉被的榻榻米上微微鼓起脸颊，眼神略带羞怯地偏向暖灯照亮的障子纸门",
     "timeOfDay": "静谧深夜",
     "lighting": "和纸灯笼透出的暖金色温润光晕与榻榻米倒影",
-    "camera": "半身中近景，焦点落在娇嗔绯红的面庞与微嘟红唇",
+    "camera": "low tatami-level three-quarter framing across the low cedar table, glowing lantern light filtering through shoji lattice",
     "mood": "微醺娇嗔，甜意横生",
-    "promptProse": "Sitting on a comfortable futon in a traditional Japanese ryokan, Yukina pouts adorably with a flushed tipsy blush across her cheeks. Dressed in a delicate white cotton camisole with thin straps, her glossy amber-brown eyes glisten with playful jealous tears. Warm ambient light from paper lanterns illuminates her charming pouting expression as she leans forward.",
+    "promptProse": "Quiet nighttime calm wraps a traditional hot-spring inn room scented faintly with fresh woven tatami and damp cedar. Kneeling neatly on a plump floor cushion beside a low lacquered chabudai table, she leans slightly forward with puffed cheeks and a faint rosy flush across her nose. Her eyes glance shyly sideways toward the warm paper glow of the shoji screens, keeping her expression endearing and softly petulant. Two small ceramic sake cups, a slender stoneware flask, and a folded linen tea mat sit undisturbed beside the tray. Amber shadows ripple gently across textured plaster walls as distant garden bamboo rustles softly outside the veranda.",
     "promptTokens": [
-      "solo",
-      "sitting",
-      "on futon",
-      "tatami",
-      "pouting",
-      "puffed cheeks",
-      "drunk blush",
-      "flushed face",
-      "teary eyes",
-      "white camisole",
-      "spaghetti straps",
-      "leaning forward",
-      "ryokan",
-      "paper lantern",
-      "warm lighting",
-      "medium shot"
+      "traditional ryokan",
+      "tatami mat room",
+      "shoji paper screens",
+      "kneeling posture",
+      "pouting expression",
+      "flushed cheeks",
+      "off-camera gaze",
+      "low lacquered table",
+      "stoneware flask",
+      "ceramic sake cups",
+      "paper floor lantern",
+      "bamboo silhouettes",
+      "warm amber lighting",
+      "plaster wall texture",
+      "quiet night atmosphere",
+      "cozy interior",
+      "low angle framing",
+      "soft shadows",
+      "intimate warmth",
+      "japanese inn",
+      "clean wooden beams",
+      "gentle bokeh",
+      "serene mood",
+      "anime illustration",
+      "refined linework",
+      "rich warm palette",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sitting on the tatami futon with an adorable tipsy pout and flushed cheeks, bathed in warm lantern glow.",
+    "animaCaption": "She kneels politely on woven tatami mats beside a low dark-wood table inside a serene hot-spring inn room at night. Pouting softly with faintly flushed cheeks, she tilts her head away toward the golden light radiating from sliding shoji screens. Her hands rest lightly near her knees as she holds a quiet, mildly sulky expression. A stoneware carafe, two tiny porcelain cups, and a warm paper floor lantern occupy the polished tabletop close by. Soft bamboo silhouettes ripple quietly behind the translucent paper panes, deepening the cozy, unhurried evening mood.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -48,6 +59,41 @@
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "low lacquered table",
+        "bbox": [
+          0.62,
+          0.42,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "paper floor lantern",
+        "bbox": [
+          0.34,
+          0.08,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "shoji paper screens",
+        "bbox": [
+          0.06,
+          0.68,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

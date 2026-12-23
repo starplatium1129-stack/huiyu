@@ -1,38 +1,53 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_sweets_shop",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 559,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐在靠窗桌边的轮椅上，一手托住草莓圣代，另一手把一勺冰淇淋递向画面外同伴。",
-    "camera": "slightly high angle, three-quarter medium close-up",
+    "action": "安静坐于靠窗木桌旁的轮椅上，一手轻托玻璃高脚草莓圣代杯，另一手执小银勺舀起一勺冰淇淋轻递向桌面侧方",
+    "camera": "wide bright patisserie window view capturing the sunlit display counter and cozy wheelchair nook",
     "category": "泰拉都市",
     "characterId": "lemuen_arknights",
     "description": "装潢雅致的拉特兰露天甜品店内，蕾缪安坐在轮椅上，双手捧着点缀着金箔与草莓的高级特制圣代，嘴角噙着温柔满足的笑意——「拉特兰人对甜食的执着可是铭刻在源石律法里的哦。来，张开嘴，尝尝这一口香草奶油冰淇淋。」",
     "id": "lemuen_arknights_sweets_shop",
     "lighting": "warm cozy shop light",
-    "location": "拉特兰甜品店",
+    "location": "阳光洒满的拉特兰街角甜品店靠窗位",
     "mood": "甜美放松",
     "negativeTokens": [],
     "outfitId": "baking_apron_loungewear",
-    "promptProse": "Captured from a cozy slightly high three-quarter medium close-up by a glowing patisserie window, Lemuen cradles a tall strawberry sundae in one hand from her wheelchair and offers a neat spoonful forward with a gentle, teasing smile.",
+    "promptProse": "Inside an airy bright patisserie in early afternoon, golden sunlight filters through tall arched cafe windows onto polished cream marble tiles. She rests peacefully seated in a sleek silver wheelchair pulled beside a round café table, holding a frosty glass strawberry sundae steady with one hand. With a gentle welcoming smile, her other hand raises a dainty metal spoon filled with pale vanilla cream slightly outward across the sunlit tabletop. Glass pastry displays stacked with berry tarts, trailing potted ivy, and warm ivory arches compose the serene airy shop behind her. Soft natural glare blooms gently along glassware edges, bathing the afternoon treat in tender sweetness.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "wheelchair",
-      "sundae",
-      "strawberry",
-      "shop window",
-      "holding sundae",
-      "offering spoon",
-      "warm lighting",
-      "slightly high angle",
-      "three-quarter view",
-      "medium close-up"
+      "sunny patisserie",
+      "arched cafe windows",
+      "sleek wheelchair",
+      "round marble table",
+      "seated pose",
+      "strawberry sundae",
+      "silver dessert spoon",
+      "warm smile",
+      "off-camera gaze",
+      "glass pastry display",
+      "berry tarts",
+      "trailing potted ivy",
+      "cream marble floor",
+      "ivory arches",
+      "golden afternoon",
+      "wide airy framing",
+      "soft window glare",
+      "pastel palette",
+      "gentle hospitality",
+      "shallow depth of field",
+      "clean linework",
+      "detailed glass",
+      "sweet atmosphere",
+      "peaceful joy",
+      "bright daylight",
+      "subtle shadows",
+      "healing mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cafe",
       "sweets",
@@ -45,7 +60,42 @@
       "medium_close_up"
     ],
     "timeOfDay": "午后",
-    "title": "蕾缪安 · 甜品店",
-    "animaCaption": "Viewed from a warm slightly high three-quarter medium close-up beside a sunlit sweets-shop window, Lemuen steadies a strawberry sundae glass in her wheelchair and extends a tempting spoonful with a playful smile."
+    "title": "蕾缪安 · 拉特兰甜品店的午后圣代",
+    "animaCaption": "Warm afternoon light pours through tall arched windows inside a serene pastel patisserie. She sits comfortably in a sleek modern wheelchair beside a sunlit table, holding a tall glass strawberry sundae gently with one hand. Offering a dainty spoonful of creamy ice cream playfully toward the empty side of the table, she smiles with radiant warmth. Illuminated glass cake displays, white floral vases, and delicate ironwork frame the cheerful bakery behind her. Soft golden bloom, airy ivory tones, and crisp dessert glass reflections evoke gentle healing joy.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall frosty glass strawberry sundae on marble table",
+        "bbox": [
+          0.46,
+          0.5,
+          0.72,
+          0.68
+        ]
+      },
+      {
+        "caption": "sleek silver wheelchair positioned beside round café table",
+        "bbox": [
+          0.44,
+          0.24,
+          0.94,
+          0.62
+        ]
+      },
+      {
+        "caption": "illuminated glass pastry counter displaying berry tarts",
+        "bbox": [
+          0.16,
+          0.02,
+          0.64,
+          0.34
+        ]
+      }
+    ]
   }
 }

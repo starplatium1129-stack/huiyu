@@ -1,47 +1,58 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_bedroom_camisole_quiet_gaze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2675,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "sunaookami_shiroko_bedroom_camisole_quiet_gaze",
     "characterId": "sunaookami_shiroko",
     "outfitId": "cotton_camisole_loungewear",
-    "title": "砂狼白子 · 居室床榻的棉麻吊带凝视",
+    "title": "砂狼白子 · 月光卧室的静谧跪坐",
     "category": "私密温存",
-    "description": "阿拜多斯宁静的宿舍卧室内，夜风轻拂窗纱。白子只穿着一件浅蓝色的简约棉质细吊带背心，银白色的短发略带蓬松凌乱，狼耳微微耸立。她跪坐在单人床褥上，双手放在大腿上，面容清秀如冰雪初融，浅蓝色的眼眸直直地凝视着你，眼神中透着毫无杂质的执着信任与让人怦然心动的纯净诱惑。",
-    "action": "她跪坐在单人床褥上，双手放在大腿上，面容清秀如冰雪初融，浅蓝色的眼眸直直地凝视着你",
-    "recommendedSize": "832x1216",
-    "location": "spartan clean bedroom in Abydos dorm in soft moonlight",
+    "description": "月色柔和的整洁宿舍卧室里，她安静地跪坐在单人床铺中央，双手轻叠在膝前，侧首望向窗外静谧的夜色沙丘。",
+    "action": "安静跪坐在整洁的床褥上，脊背挺直双手轻叠，神色清冷宁静地望向窗外月光。",
+    "recommendedSize": "1536x960",
+    "location": "整洁朴素、洒满柔和月光的宿舍单人卧室",
     "timeOfDay": "night",
-    "lighting": "pale desert moonlight washing through window onto white bedding",
-    "camera": "slightly high three-quarter moonlit bedroom angle, kneeling on bed looking up, medium shot",
-    "mood": "神圣与坚毅",
-    "promptProse": "Seen from a quiet, slightly elevated three-quarter perspective in soft bedroom moonlight, Sunaookami Shiroko kneels neatly on the bed in a simple light blue cotton camisole, wolf ears perked alertly as her crystal blue eyes look up with tender devotion.",
+    "lighting": "清冷银白月光透过百叶窗缝隙倾泻在床单与木地板上，墙角映出淡暖台灯微晕",
+    "camera": "微低斜侧近景，借百叶窗光栅营造静谧克制的层次感",
+    "mood": "清冷、纯净、寂静深夜里的安稳独处",
+    "promptProse": "She kneels calmly in the center of a neatly made single bed, resting her hands folded gently ahead of her while turning her serene gaze toward the moonlit window blinds off-camera. A small minimalist bedside table bearing a ceramic mug, a digital alarm clock glowing faint green, and a simple folded blanket anchor the foreground. A stack of neatly aligned notebooks, a small potted cactus, a stray pen, and a water bottle resting slightly askew add quiet lived-in detail. On the left pale louvered blinds filter crisp silver moonlight across bare floorboards, on the right a narrow study desk sits beneath a pinned corkboard, and in the background a plain painted door rests in soft indigo gloom. Cool lunar slats contrast delicately with the faint bedside glow as night wind gently shifts the blind cords, photographed from a candid angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "light blue cotton camisole",
-      "bare shoulders",
-      "collarbone",
       "kneeling on bed",
-      "bedroom",
-      "silver moonlight",
-      "night",
-      "soft blush",
-      "calm tender gaze",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "looking up",
-      "medium shot",
-      "depth of field"
+      "hands folded",
+      "looking at window",
+      "off-camera gaze",
+      "calm serene expression",
+      "minimalist dorm bedroom",
+      "neatly made single bed",
+      "bedside table",
+      "ceramic mug",
+      "digital alarm clock",
+      "folded blanket",
+      "aligned notebooks",
+      "potted cactus",
+      "water bottle",
+      "louvered window blinds",
+      "moonlight slats",
+      "narrow study desk",
+      "pinned corkboard",
+      "plain wooden door",
+      "quiet night",
+      "cool silver lighting",
+      "deep indigo shadows",
+      "subtle warm glow",
+      "swaying blind cord",
+      "pure peaceful mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic indoor",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seen from a quiet slightly elevated three-quarter moonlit bedroom angle, Shiroko kneels on the bed in a light blue camisole holding an unwavering tender gaze.",
+    "animaCaption": "She kneels calmly on a tidy single bed, hands lightly folded as her serene gaze drifts toward the moonlit louvered blinds. A minimalist bedside table holds a ceramic mug, a glowing digital clock, and a folded blanket. Aligned notebooks, a potted cactus, a stray pen, and a water bottle add subtle daily detail. Moonlight stripes fall from the left blinds, a narrow desk with a corkboard sits on the right, and a plain door rests in shadow behind. Cool silver light contrasts with faint warm shadows and softly swaying blind cords from a candid angle.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -58,6 +69,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "minimalist bedside table holding a glowing digital clock and ceramic mug on the left",
+        "bbox": [
+          0.52,
+          0.04,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "louvered window blinds filtering crisp silver moonlight stripes along the left wall",
+        "bbox": [
+          0.06,
+          0.03,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "caption": "narrow study desk beneath a pinned corkboard on the right side of the room",
+        "bbox": [
+          0.34,
+          0.7,
+          0.88,
+          0.96
+        ]
+      }
     ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "saint_cecilia_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3265,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "saint_cecilia_swimsuit_allure",
     "characterId": "saint_cecilia",
-    "title": "塞西莉亚 · 遮阳树荫下抱膝啃食冰镇司康饼的幸福微眯",
+    "title": "塞西莉亚 · 树荫野餐垫上的冰镇司康饼",
     "category": "夏日海滩",
-    "action": "盘腿坐在铺着鹅黄色野餐垫的绿树浓荫下，两只小手捧着一块刚从保鲜盒里拿出来的甜司康饼，鼓起腮帮幸福嚼动",
-    "location": "紧邻平静蔚蓝海湾的绿草茵茵海滨崖顶松树野餐区",
+    "action": "盘腿坐在铺着鹅黄色野餐垫的绿树浓荫下，双手捧着一块甜司康饼小口咀嚼，脸颊微鼓，惬意望向远方湛蓝海湾。",
+    "location": "紧邻平静蔚蓝海湾的海滨崖顶松树野餐区",
     "timeOfDay": "初夏正午",
     "lighting": "浓密海松树枝筛落圆形金斑，微风吹动裙角，阳光在浅金色的松针与柔顺金发上镀满温暖蜜意",
-    "camera": "high angle, medium shot",
+    "camera": "bright horizontal framing under overhanging coastal pine branches overlooking the shimmering blue bay",
     "mood": "纯真娇憨、无忧无虑与满溢而出的甜美幸福感",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海风带走了一切暑气，树荫下的野餐篮散发着烘焙的甜香。塞西莉亚换下了厚重的圣女修道袍，象牙白的泳裙显得格外纯洁温婉。她两只小手宝贝似的捧着劳伦斯亲手烘烤的柠檬司康，两颊像花栗鼠一样塞得满满当当，眯起那双海蓝宝石般的眼睛，含含糊糊地向你撒娇——「唔……劳伦斯做的冰镇司康太好吃了……海风吹得肚子好舒服，等会儿吃饱了，劳伦斯可以陪我在树荫下睡个午觉吗？」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,25 +39,36 @@
       "sweet"
     ],
     "promptTokens": [
-      "sitting",
-      "picnic blanket",
-      "holding food",
-      "eating",
-      "puffed cheeks",
-      "happy",
-      "closed eyes",
-      "picnic basket",
-      "pine tree",
-      "cliff",
-      "ocean",
-      "outdoors",
-      "dappled sunlight",
-      "high angle",
-      "medium shot"
+      "coastal grassy cliff",
+      "pine tree shade",
+      "turquoise ocean bay",
+      "early summer noon",
+      "sitting cross-legged",
+      "holding baked scone",
+      "slightly puffed cheeks",
+      "delighted happy gaze",
+      "off-camera gaze",
+      "gazing at sea bay",
+      "pale yellow picnic blanket",
+      "open wicker picnic basket",
+      "chilled glass bottle",
+      "scattered pine needles",
+      "dappled pine shadows",
+      "bright coastal sky",
+      "sparkling blue horizon",
+      "soft white clouds",
+      "fresh ocean breeze",
+      "cheerful tranquil mood",
+      "horizontal scenic framing",
+      "shallow depth of field",
+      "natural daylight colors",
+      "crisp summer air",
+      "layered cliffside depth",
+      "unhurried joyful break"
     ],
     "negativeTokens": [],
-    "promptProse": "Sitting cross-legged on a pale yellow picnic blanket beneath shaded coastal pine trees overlooking a calm blue bay, Cecilia wears a modest ivory swimdress trimmed with delicate pale-gold embroidery and a sheer flowing skirt. Cradling a freshly baked lemon scone in both hands, she chews happily with puffed cheeks and squinted blissful eyes beside an open picnic basket. Dappled noon sunlight filters through the pine needles and warms the grassy clifftop.",
-    "animaCaption": "Seated cross-legged on a yellow picnic blanket under coastal pine shade in her gold-trimmed ivory swimdress, Cecilia holds a lemon scone with both hands and chews happily with puffed cheeks. Dappled midday sunlight filters through the pine needles above the blue bay.",
+    "promptProse": "She sits cross-legged upon a cheerful pale-yellow picnic blanket spread beneath the cool shade of coastal pine trees on a grassy bluff. Both hands cradle a golden baked scone taken from an open basket, her cheeks puffing slightly in pure delight as she savors the sweet bite. With softly squinted happy eyes, she gazes off-camera toward the sparkling turquoise sea bay curving calmly below the cliff edge. A woven wicker picnic basket, chilled glass lemonade bottle, and scattered pine needles rest neatly beside her across the sunlit meadow edge. Bright early-summer noon sun filters crisply through the fragrant green needles, creating dappled amber-green joy across the serene headland.",
+    "animaCaption": "She sits cross-legged on a soft pale-yellow picnic mat nestled beneath cool pine shade overlooking a calm ocean bay. Holding a fresh golden scone carefully in both hands, she chews happily with lightly puffed cheeks. Her sparkling eyes drift cheerfully off-camera toward bright azure sea waves shimmering far below the green grassy cliff. An open wicker basket, cool glass drink bottle, and small linen napkin rest neatly along the blanket edge. Crisp early summer sunlight dances through tall pine branches, bathing the breezy coastal picnic in effortless warmth.",
     "nsfwTokens": [
       "white swimsuit",
       "swimdress",
@@ -68,6 +79,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a modest ivory cathedral-style swimdress accented with pale gold embroidery, an empire waist, and a sheer flowing chiffon skirt.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wicker picnic basket",
+        "bbox": [
+          0.56,
+          0.62,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "pale yellow picnic blanket",
+        "bbox": [
+          0.66,
+          0.14,
+          0.98,
+          0.88
+        ]
+      },
+      {
+        "caption": "coastal pine tree canopy",
+        "bbox": [
+          0.02,
+          0.04,
+          0.3,
+          0.96
+        ]
+      }
+    ]
   }
 }

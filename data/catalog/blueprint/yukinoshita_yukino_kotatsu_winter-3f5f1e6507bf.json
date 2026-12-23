@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_kotatsu_winter",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 344,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yukinoshita_yukino_kotatsu_winter",
     "title": "雪之下雪乃 · 暖桌冬夜",
     "category": "温馨日常",
     "characterId": "yukinoshita_yukino",
-    "description": "冬夜窗外细雪纷飞，屋内暖桌散发着让人沉沦的温暖。雪乃整个人缩在毛毯与暖桌间，怀里抱着一只毛绒猫咪玩偶，双颊被烘得泛着红晕——「进入暖桌之后……确实连站起来的意志都会被瓦解呢。今晚就允许你和我一起在这多呆一会儿。」",
-    "location": "公寓和室",
-    "action": "穿针织家居服坐在暖桌毯边，双臂抱猫咪毛绒玩偶，脸颊微微泛暖",
+    "description": "冬夜的公寓和室安静柔和，她安坐在温暖的暖桌边沿轻抱猫咪玩偶，垂眸望向热气氤氲的红茶与橘子果盘。",
+    "location": "冬夜微光的公寓和室暖桌旁",
+    "action": "坐在暖桌边的榻榻米软垫上，双臂轻抱毛绒猫咪玩偶，垂眸注视桌面温热茶杯与蜜柑。",
     "timeOfDay": "冬夜",
-    "lighting": "暖桌与台灯暖光",
-    "camera": "medium shot",
-    "mood": "慵懒惬意",
+    "lighting": "暖色和风纸罩立灯晕开柔和橘黄光晕，与窗外深蓝雪夜形成舒适对比",
+    "camera": "略高斜侧构图，借前景橘子瓷碗与毛绒玩偶营造温馨居家纵深",
+    "mood": "安静暖心、柔和治愈、冬夜松弛",
     "sceneTags": [
       "kotatsu_room",
       "sitting_under_blanket",
@@ -29,35 +29,81 @@
       "table_lamp_light",
       "medium_shot"
     ],
-    "promptProse": "Yukino cradles the plush cat above the kotatsu blanket, looking down with a rare relaxed smile. Warm lamplight rests on her knitted sleeves as fine snow drifts beyond the window.",
+    "promptProse": "She sits snugly tucked along the plush quilted edge of a wooden kotatsu table inside a calm tatami room, cradling a gray cat plushie against her arms while her softened gaze rests on a steaming porcelain cup of black tea. A ceramic bowl overflowing with bright winter mandarins sits near an open hardcover novel and a folded linen coaster resting across the tabletop. A peeled mandarin curl sits tucked on a paper napkin, cotton quilt creases pool over woven tatami straw, and tea steam curls through lamplight. A glowing washi paper floor lamp and sliding shoji screens anchor the left recess, while a frosted balcony glass door on the right frames delicate night snowflakes drifting silently past blurred city lights. Rich honeyed indoor radiance embraces the cozy corner against midnight snow shadows as steam fades upward, framed from a candid selevated side angle.",
     "promptTokens": [
-      "sitting",
-      "kotatsu",
-      "cat plush",
-      "hugging object",
-      "blush",
-      "gentle smile",
-      "looking down",
-      "japanese room",
-      "window",
-      "snow",
-      "indoors",
-      "night",
-      "lamp",
-      "warm lighting",
-      "medium shot",
-      "three-quarter view"
+      "sitting at kotatsu",
+      "off-camera gaze",
+      "looking at steaming tea",
+      "hugging cat plushie",
+      "low wooden kotatsu",
+      "quilted kotatsu blanket",
+      "porcelain black tea cup",
+      "rising gentle steam",
+      "bowl of mandarins",
+      "peeled mandarin skin",
+      "open hardcover novel",
+      "woven tatami mats",
+      "washi paper floor lamp",
+      "sliding shoji screens",
+      "frosted balcony door",
+      "falling night snowflakes",
+      "blurred distant city lights",
+      "warm amber lamplight",
+      "cool winter night shadows",
+      "cozy serene mood",
+      "peaceful winter comfort",
+      "elevated oblique angle",
+      "candid room framing",
+      "shallow depth of field",
+      "photo background",
+      "soft domestic textures",
+      "gentle evening glow"
     ],
     "negativeTokens": [
       "live cat"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_kotatsu_homewear",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Tucked into the kotatsu in her knit sweater, she cradles a plush cat to her chest with a soft blush and rare relaxed smile. Warm lamplight fills the tatami room as snow drifts beyond the night window."
+    "animaCaption": "She sits comfortably along the quilted edge of a low kotatsu table, hugging a gray cat plushie while watching steaming black tea. A ceramic bowl of bright winter mandarins, an open novel, and a folded coaster decorate the smooth wooden tabletop. A neat mandarin peel rests on a napkin, soft quilt folds pool across tatami, and warm tea steam drifts upward. A glowing washi floor lamp and shoji screens anchor left while a frosted glass door reveals night snowfall right. Warm cozy lamplight balances cool snowy shadows outside, captured from a candid elevated oblique side angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic bowl of bright winter mandarins beside steaming black tea on kotatsu",
+        "bbox": [
+          0.58,
+          0.56,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "glowing washi paper floor lamp placed beside sliding shoji screens",
+        "bbox": [
+          0.16,
+          0.04,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "frosted balcony glass door revealing silent night snowflakes outside",
+        "bbox": [
+          0.06,
+          0.7,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

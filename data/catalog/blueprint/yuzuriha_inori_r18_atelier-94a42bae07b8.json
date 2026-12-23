@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_r18_atelier",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 331,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "yuzuriha_inori_r18_atelier",
     "title": "楪祈 · 虚空晶簇间的独奏",
     "category": "成人",
     "characterId": "yuzuriha_inori",
     "description": "二十岁后的祈独自在重建东京的私人录音室休息，未完成的新曲从画外录音台扬声器低声循环。她斜倚在深红丝绒躺椅上，歌姬礼裙前襟松开并滑到腰际，双腿屈起收进中近景；一只手覆住裸露胸口，指尖围着心口浮现的微型虚空晶体缓慢施压。淡青晶簇随着心跳和喘息明灭，她用湿润红瞳望来——「这次不是谁从我体内取走虚空……是我自己选择，把最真实的声音唱给你听。」",
-    "location": "重建东京私人录音室休息区",
-    "action": "斜倚丝绒躺椅屈起双腿，红裙滑至腰际，单手按压裸露胸口的虚空晶体，晶簇随心跳发光",
+    "location": "摆放声学板与悬浮晶簇的重建东京私人录音室",
+    "action": "斜倚在深色丝绒躺椅上屈起双膝，指尖轻抚胸前散发微光的透明晶簇，静静望向四周随脉动闪烁的光点。",
     "timeOfDay": "夜晚",
     "lighting": "录音室休息区暖调地灯与落地窗外东京星夜",
-    "camera": "intimate cowboy shot, reclining diagonal, face and folded legs visible",
+    "camera": "Low diagonal wide framing across the darkened studio lounge, prismatic cyan-rose refractions painting luminous arcs along curved acoustic panels.",
     "mood": "成年歌姬的空灵自主与脆弱坦诚",
     "sceneTags": [
       "recording_studio",
@@ -24,22 +24,40 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Inori presses her fingertips around the small Void crystal glowing at her chest as the demo loops. Cyan light mingles with the recording console's amber indicators and moonlight.",
+    "promptProse": "Reclining serenely back against a contoured dark velvet chaise lounge inside a hushed private recording studio at night, she draws her knees upward gently into a graceful poised curve. One slender palm hovers lightly above a delicate cluster of translucent violet-cyan crystal shards glowing steadily near her chest. Subtle rhythmic pulses radiate outward through tiny suspended glass dust motes, painting prismatic pink and ice-blue refractions across curved timber acoustic diffusers and silent microphone stands. Her soft pale hair spreads gently across the plush headrest while distant crimson eyes gaze peacefully toward shimmering crystal reflections along the dark studio glass. Every hush between heartbeats lingers inside a dreamy crystalline sanctuary.",
     "promptTokens": [
-      "on sofa",
-      "revealing pink dress",
-      "studio headphones",
-      "warm interior floor lamp",
-      "city night lights outside",
-      "blushing gaze",
-      "soft pillows",
-      "ambient glow",
-      "volumetric light"
+      "private recording studio",
+      "nighttime",
+      "velvet chaise lounge",
+      "reclining pose",
+      "bent knees",
+      "glowing crystal shards",
+      "hovering fingertips",
+      "pale hair",
+      "serene gaze",
+      "off-camera gaze",
+      "crimson eyes",
+      "prismatic reflections",
+      "cyan-rose glow",
+      "suspended light motes",
+      "acoustic wood panels",
+      "microphone stand",
+      "dark studio glass",
+      "deep shadows",
+      "dreamy sanctuary",
+      "melancholic sci-fi",
+      "low diagonal wide",
+      "shallow depth of field",
+      "luminous arcs",
+      "fragile stillness",
+      "soft ambient light",
+      "crisp refractions",
+      "anime illustration"
     ],
     "negativeTokens": [
       "orange dress"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -48,6 +66,41 @@
     "adultArtistHint": "@anmi",
     "outfitId": "red_dress",
     "sampleRating": "R15",
-    "animaCaption": "Soft floor lamps illuminate Inori resting on the recording lounge sofa, her pink dress catching the city lights outside."
+    "animaCaption": "Reclining gracefully on a dark velvet chaise lounge inside a hushed nighttime recording studio, she draws her knees gently upward beneath glowing ambient light. Slender fingertips hover delicately near translucent crystal shards pulsing softly with cyan and rose radiance. Luminous dust motes drift across curved wooden acoustic panels and silent studio microphones resting quietly in deep shadow. Her pale hair fans softly over the plush headrest as her serene gaze follows dancing prismatic reflections on dark glass. Low diagonal wide framing blends sci-fi melancholy with fragile luminous calm.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing crystal shards",
+        "bbox": [
+          0.34,
+          0.36,
+          0.56,
+          0.62
+        ]
+      },
+      {
+        "caption": "microphone stand",
+        "bbox": [
+          0.14,
+          0.74,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "acoustic wood panels",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.42
+        ]
+      }
+    ]
   }
 }

@@ -1,42 +1,60 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_sfw_b7_07",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1162,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "点心店门口检查怀旧糖果后递给镜头，外套和侧马尾迎风轻动",
+    "action": "微蹲坐在门口旧木凳边缘，低头双手打开褐色小纸袋挑选糖果，唇角带着淡淡笑意望向阳光地面",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, horizontal framing",
+    "camera": "斜侧微低构图，收纳琳琅满目的零食货架与木门细节",
     "category": "现代日常",
     "characterId": "akizuki_kanna",
     "coverageTags": [
       "daily"
     ],
-    "description": "栞那穿着外出便装站在点心店门口，双手抱着刚买的纸袋，先挑出一颗糖确认包装，再把最怀旧的那颗递给镜头。",
+    "description": "日间阳光微暖的小镇粗点心店门口，她蹲坐在木制长凳一角翻看牛皮纸袋里的怀旧糖果，微风吹动店门布帘。",
     "id": "akizuki_kanna_sfw_b7_07",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "late afternoon street light and warm shop glow",
-    "location": "small-town dagashi shop",
-    "mood": "把童年味道带进今天的外出",
+    "lighting": "温和明亮的日间阳光透过老旧遮阳棚洒下，在石板路面上投下柔和条影",
+    "location": "小镇街角的怀旧粗点心店门口",
+    "mood": "怀旧温和、轻快日常",
     "negativeTokens": [],
     "outfitId": "sfw_errand",
-    "promptProse": "She offers a nostalgic candy toward the viewer with one hand, holding the paper bag against her with the other. Afternoon street light meets the shop's warm doorway glow.",
+    "promptProse": "She perches comfortably on a weathered wooden bench outside a quaint corner dagashi shop, opening a small brown paper bag with both hands while gazing down off-camera at nostalgic wrapped candies inside. The slatted storefront counter, glass jars packed with colorful sweets, and a hanging wind chime frame the foreground and midground. Everyday clutter includes handwritten cardboard price cards, a faded tin sign leaning against the frame, and a small plastic basket stacked beside the doorway. To the left stretches the narrow sunlit village alley bordered by utility poles, to the right opens the shadowed shop interior lined with toy racks, and behind her flaps a softly worn canvas awning. Bright natural daylight contrasts against cool shop doorway shadows as a warm breeze stirs the hanging price tags, captured from a candid low three-quarter angle.",
     "promptTokens": [
-      "sweet shop",
-      "paper bag",
-      "candy",
-      "offering",
-      "afternoon",
-      "medium shot",
-      "holding bag",
-      "playful smile",
-      "wind",
-      "warm lighting"
+      "perching on wooden bench",
+      "opening paper bag",
+      "off-camera gaze",
+      "looking at candies",
+      "nostalgic dagashi shop",
+      "glass candy jars",
+      "slatted wooden counter",
+      "hanging wind chime",
+      "brown paper bag",
+      "price cards",
+      "faded tin sign",
+      "plastic shopping basket",
+      "canvas storefront awning",
+      "narrow village alley",
+      "utility poles",
+      "toy racks",
+      "daylight shadows",
+      "warm sunlit street",
+      "cool shop interior",
+      "gentle breeze",
+      "nostalgic mood",
+      "wholesome slice of life",
+      "low angle",
+      "three-quarter candid framing",
+      "depth of field",
+      "rich textures",
+      "vintage charm",
+      "photo background"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "snack_shop",
@@ -50,7 +68,42 @@
       "afternoon_light"
     ],
     "timeOfDay": "日间",
-    "title": "明月栞那 · 粗点心店的纸袋",
-    "animaCaption": "One hand offers the candy; the other holds the paper bag against her."
+    "title": "明月栞那 · 小镇粗点心店的纸袋",
+    "animaCaption": "She perches on a weathered bench outside a corner dagashi shop, opening a brown paper bag while gazing down off-camera at nostalgic candies. Glass candy jars, a slatted counter, and a hanging wind chime anchor the foreground. Handwritten price cards, a faded tin sign, and a small basket add charm. A sunlit village alley extends left, the shadowed shop interior opens right, and a worn awning hangs overhead. Bright daylight contrasts with cool interior shade as breeze moves tags, shot from a low three-quarter angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass jars filled with colorful sweets",
+        "bbox": [
+          0.42,
+          0.64,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "narrow sunlit village alley left",
+        "bbox": [
+          0.1,
+          0.03,
+          0.66,
+          0.26
+        ]
+      },
+      {
+        "caption": "weathered canvas storefront awning",
+        "bbox": [
+          0.06,
+          0.24,
+          0.28,
+          0.86
+        ]
+      }
+    ]
   }
 }

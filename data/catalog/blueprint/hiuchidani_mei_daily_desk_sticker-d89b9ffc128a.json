@@ -1,41 +1,53 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_daily_desk_sticker",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1991,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "hiuchidani_mei_daily_desk_sticker",
-    "title": "火打谷爱衣 · 这个贴纸像不像你",
+    "title": "火打谷爱衣 · 课桌上的猫咪贴纸",
     "description": "爱衣把刚买的猫咪贴纸排在桌边，挑出一枚举到你眼前。她自己先笑了起来，书包里还露着没拆完的包装袋。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "sitting",
-      "classroom",
-      "desk",
-      "sticker",
-      "cat print",
-      "school bag",
-      "holding",
-      "grin",
-      "looking up",
-      "daylight",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "japanese classroom",
+      "wooden student desk",
+      "seated leaning sideways",
+      "small cat sticker",
+      "holding toward light",
+      "amused side smile",
+      "off-camera gaze",
+      "open notebooks",
+      "pencils and case",
+      "stacked textbooks",
+      "scratched wood grain",
+      "tall sliding windows",
+      "afternoon sunbeams",
+      "golden window glow",
+      "swaying green treetops",
+      "drifting white clouds",
+      "empty neighboring desks",
+      "chalkboard rail",
+      "diagonal shadows",
+      "nostalgic school mood",
+      "angled desktop view",
+      "warm amber bounce",
+      "quiet before dismissal",
+      "dust motes in sun",
+      "crisp surface detail",
+      "shallow background blur",
+      "solo classroom scene",
+      "photo background"
     ],
-    "promptProse": "Framed from a slightly high three-quarter angle beside a classroom desk in warm afternoon daylight, Mei sits in her pale blue sailor blouse and plaid skirt, holding a cat-print sticker toward the viewer with a playful grin. The rest of the sticker sheet lies beside her school bag as sunlight illuminates her tanned face and short lavender hair.",
-    "animaCaption": "Viewed from a slightly high three-quarter angle at a sunlit classroom desk, Mei pinches a small cat sticker by its corner and grins up brightly in her pale blue sailor uniform while the opened packet rests beside her bag.",
-    "camera": "slightly high angle, three-quarter view, medium shot",
-    "recommendedSize": "1216x832",
+    "promptProse": "Inside a sunlit classroom just before dismissal, she sits leaned sideways across a wooden student desk, pinching a tiny illustrated cat sticker up toward the golden window light. Her bright side gaze studies the glossy sticker edge with an amused grin instead of glancing toward the lens. Open notebooks, a zippered canvas pencil case, and stacked textbooks rest neatly along the scratched wood grain beside her resting forearm. Tall sliding windows frame drifting afternoon clouds and waving green tree crowns outside the hallway courtyard. Slanting amber beams stretch diagonally across empty wooden desks and chalkboard rails, capturing a nostalgic after-school quiet.",
+    "animaCaption": "Before dismissal in a quiet sunlit classroom, she leans sideways over a wooden desk holding a small cat sticker toward the afternoon window glow. She inspects the playful sticker with a bright side smile while her other arm rests among open notebooks. Pencils, stacked books, and a tidy canvas case occupy the scratched desk surface beneath warm sunbeams. Through wide sliding glass panels, soft clouds float above swaying green treetops. Diagonal golden shadows cross empty neighboring desks, sealing a calm, nostalgic school moment.",
+    "camera": "angled desktop view showing sticker, window light, and rows of desks",
+    "recommendedSize": "1536x960",
     "lighting": "afternoon daylight",
-    "location": "放学前的教室",
+    "location": "放学前靠窗的教室课桌",
     "characterId": "hiuchidani_mei",
     "outfitId": "sailor_blue",
-    "action": "把一枚猫咪贴纸举到你眼前",
+    "action": "伏坐在课桌边捏起一枚猫咪贴纸对着窗光细看，嘴角扬起轻快笑意",
     "timeOfDay": "放学前",
     "mood": "顽皮开心",
     "category": "日常相处",
@@ -56,6 +68,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "small cat sticker",
+        "bbox": [
+          0.36,
+          0.56,
+          0.5,
+          0.68
+        ]
+      },
+      {
+        "caption": "wooden student desk",
+        "bbox": [
+          0.62,
+          0.16,
+          0.94,
+          0.78
+        ]
+      },
+      {
+        "caption": "sliding classroom window",
+        "bbox": [
+          0.08,
+          0.66,
+          0.68,
+          0.98
+        ]
+      }
     ]
   }
 }

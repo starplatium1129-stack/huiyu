@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_sfw_b8_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1541,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "shinjou_akane_sfw_b8_03",
     "title": "新条茜 · 深夜零食的战利品",
@@ -12,11 +12,11 @@
     "characterId": "shinjou_akane",
     "outfitId": "sfw_refined_daily",
     "description": "便利店冷柜前，茜穿紫灰运动套装，弯腰从下层挑出一杯冰淇淋。购物篮里放着饼干和一小卷模型胶带，她举起杯子检查口味，脸上露出模型制作间隙终于休息的松快神情。",
-    "location": "便利店冷柜",
-    "action": "从冷柜下层取出冰淇淋，检查口味后轻笑。",
+    "location": "便利店冷柜前",
+    "action": "半蹲在明亮冷柜前从下层取出盒装冰淇淋，歪头端详包装标签并露出轻快笑意",
     "timeOfDay": "night",
     "lighting": "soft freezer and shop light",
-    "camera": "medium shot, environmental portrait",
+    "camera": "low eye-level three-quarter framing along the convenience store aisle, cool refrigerated LED glow meeting warm ceiling strips，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "convenience_store",
@@ -29,26 +29,38 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Framed in a candid three-quarter medium shot beside the open ice-cream freezer of a quiet convenience store late at night, Akane leans slightly forward inspecting an ice-cream cup with a relaxed, pleased smile, her shopping basket holding biscuits and a roll of hobby tape. Cool white freezer glow mixes softly with warm overhead store lights.",
+    "promptProse": "Hum of compressors fills a quiet suburban convenience store glowing brightly beneath rows of clean fluorescent ceiling lights. Crouching low beside a sliding glass freezer case, she reaches inside with one hand to lift a small chilled cup of ice cream from the lower wire basket while her other palm steadies against the cool metal rim. Her face turns sideways toward the colorful foil lid, a playful, pleased smile forming as she inspects the flavor. Frost clings faintly to the interior glass panels and stacks of boxed popsicles, reflecting crisp turquoise and pink labels across the tiled linoleum floor. Beyond her shoulder, neatly aligned snack shelves stretch down the empty midnight aisle toward rain-flecked automatic doors.",
     "promptTokens": [
       "convenience store",
-      "ice cream freezer",
-      "bending slightly forward",
-      "holding ice cream cup",
-      "shopping basket",
-      "biscuits and hobby tape in basket",
-      "looking at cup",
-      "relaxed pleased smile",
-      "late night",
-      "cool freezer glow",
-      "warm overhead shop lighting",
-      "mixed store light",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "midnight aisle",
+      "crouching pose",
+      "freezer case",
+      "sliding glass door",
+      "ice cream cup",
+      "cool led glow",
+      "fluorescent ceiling",
+      "frosty glass",
+      "linoleum floor reflections",
+      "snack shelves",
+      "automatic glass doors",
+      "off-camera gaze",
+      "playful smile",
+      "low angle framing",
+      "wire basket",
+      "colorful packaging",
+      "nighttime atmosphere",
+      "crisp shadows",
+      "quiet solitude",
+      "urban slice of life",
+      "anime illustration",
+      "sharp reflections",
+      "subtle bokeh",
+      "cool warm contrast",
+      "detailed background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a candid three-quarter medium shot by a late-night convenience store freezer, she inspects an ice-cream cup with a relaxed smile beside her basket of snacks and hobby tape in mixed shop light."
+    "animaCaption": "She crouches comfortably before a brightly lit convenience store freezer late at night. Lifting a chilled cup of ice cream from the lower basket, she tilts her head slightly to read the flavor printed across the lid. A subtle, amused smile touches her expression while cool white LED light illuminates her cheeks and fingertips. Frosty glass panels, colorful frozen treat cartons, and glossy linoleum tiles reflect sharp streaks of neon and fluorescent glow. Empty snack aisles vanish gently into soft background depth beneath quiet nighttime silence.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "freezer case",
+        "bbox": [
+          0.22,
+          0.04,
+          0.88,
+          0.56
+        ]
+      },
+      {
+        "caption": "ice cream cup",
+        "bbox": [
+          0.42,
+          0.42,
+          0.56,
+          0.56
+        ]
+      },
+      {
+        "caption": "snack shelves",
+        "bbox": [
+          0.12,
+          0.66,
+          0.82,
+          0.96
+        ]
+      }
+    ]
   }
 }

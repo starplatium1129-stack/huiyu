@@ -1,49 +1,65 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_swimsuit_watermelon",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 908,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "蹲在西瓜旁研究",
+    "action": "屈膝蹲在摆放着大西瓜的木质矮凳旁，单手扶住西瓜侧边歪头专注寻找下刀角度",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly low crouched three-quarter poolside angle looking down at watermelon, medium shot, depth of field",
+    "camera": "斜侧角低机位户外抓拍，前景遮阳伞影与冰桶自然虚化",
     "category": "泳装夏日",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
       "daily"
     ],
-    "description": "清凉的度假泳池边，和纱蹲在冰镇大西瓜旁，黑发扎成可爱的小团子，猫耳随着动作一颤一颤。她握着塑料小刀认真比划着分割线，粉瞳满是专注——「老师快看，这个西瓜绝对超甜！我把最中间最甜的那一块切给你，作为交换……今天的防晒油你要负责帮我涂完全身哦。」",
+    "description": "阳光炽热的夏日泳池边，她蹲在圆滚滚的大西瓜旁歪头认真端详纹路，手中握着切瓜刀，蓝汪汪的池水泛着耀眼碎金波光。",
     "id": "kyouyama_kazusa_swimsuit_watermelon",
     "kreaStyleHint": "",
-    "lighting": "夏日阳光",
-    "location": "夏日泳池边",
-    "mood": "认真可爱",
+    "lighting": "正午明朗晴空阳光直射池边，水面反射耀眼晃动的波纹高光",
+    "location": "盛夏阳光照耀的露天蓝色瓷砖泳池边",
+    "mood": "认真可爱、盛夏清新",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "Shot from a slightly low three-quarter angle at crouch height beside the sunlit pool deck, Kazusa focuses seriously downward, steadying the striped watermelon with one hand while lining up the plastic knife against its rind.",
+    "promptProse": "Crouching carefully beside a broad wooden cutting board set on the sunlit pool deck, she steadies a large striped watermelon with one palm and studies its curved green rind closely before slicing. A stainless kitchen knife rests ready beside a small stack of white paper plates and a metal scoop tray holding glistening ice cubes. Nearby summer clutter includes a brightly colored inflatable ring leaning on a lounge chair, a beaded cold bottle of soda, and a folded beach umbrella edge. To the left, shimmering turquoise pool water flashes bright sun ripples across wet pale tiles, while leafy park trees and white concrete deck walls rise brightly in the right background. Harsh sunlit clarity contrasts with cool parasol shade as water reflections dance softly in a candid low-angle shot.",
     "promptTokens": [
-      "watermelon",
-      "plastic knife",
-      "crouching",
-      "poolside",
-      "hair buns",
-      "sunlight",
-      "holding watermelon",
-      "knife against rind",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "looking down",
-      "medium shot",
-      "depth of field"
+      "sunny outdoor pool deck",
+      "photo background",
+      "crouching by watermelon",
+      "off-camera gaze",
+      "studying watermelon rind",
+      "striped green watermelon",
+      "wooden cutting board",
+      "stainless kitchen knife",
+      "white paper plates",
+      "ice cube tray",
+      "inflatable pool ring",
+      "chilled soda bottle",
+      "patio lounge chair",
+      "beach umbrella shadow",
+      "turquoise swimming pool",
+      "wet pale deck tiles",
+      "lush green park trees",
+      "bright summer sunlight",
+      "dancing water reflections",
+      "crisp parasol shade",
+      "focused cute mood",
+      "refreshing summer energy",
+      "candid low angle",
+      "shallow depth of field",
+      "vibrant daylight colors",
+      "authentic pool clutter",
+      "clear blue afternoon",
+      "high contrast sun",
+      "outdoors",
+      "daytime"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "pool",
@@ -58,7 +74,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "白天",
-    "title": "杏山和纱 · 泳池边切西瓜的认真瞬间",
-    "animaCaption": "Shot from a slightly low crouched three-quarter poolside angle, one hand steadies the summer watermelon while the other carefully aligns the plastic knife against its rind."
+    "title": "杏山和纱 · 泳池畔的西瓜切分瞬间",
+    "animaCaption": "She crouches beside a large wooden cutting board on the sunlit pool deck, holding a striped watermelon steady while studying where to make the first cut. A stainless knife rests beside stacked white paper plates and a small tray of sparkling ice cubes. An inflatable pool ring, chilled soda bottle, and lounge chair add lively summer clutter. Bright turquoise pool water sparkles along the left side while green trees and pale concrete walls frame the right background. Strong summer sunlight clashes with crisp umbrella shadows as water glints playfully in a candid low angled frame.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "large striped watermelon on a wooden cutting board with stainless knife",
+        "bbox": [
+          0.58,
+          0.44,
+          0.9,
+          0.74
+        ]
+      },
+      {
+        "caption": "chilled glass soda bottle and stacked paper plates beside ice cube tray",
+        "bbox": [
+          0.64,
+          0.72,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "sparkling turquoise pool water reflecting bright midday sunlight",
+        "bbox": [
+          0.16,
+          0.03,
+          0.66,
+          0.34
+        ]
+      }
+    ]
   }
 }

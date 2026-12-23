@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3394,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "inaba_meguru_lingerie_whisper",
     "characterId": "inaba_meguru",
-    "title": "因幡巡 · 摘掉假发片后的真实娇嗔",
+    "title": "因幡巡 · 梳妆台前的睡前小懊恼",
     "category": "私密内衣",
-    "action": "坐在梳妆镜前刚拆下平日精心打理的金发发片，露出原本有些杂乱的头发，红着脸双手捂头向你求饶",
-    "location": "因幡家单身公寓梳妆台前小圆凳上",
+    "action": "坐在梳妆台前的小圆凳上，刚梳理完毕略显凌乱的发梢，泛红着脸双手轻捂发顶，羞恼地望向镜面边缘的柔和灯影。",
+    "location": "温馨整洁的单身公寓梳妆台前小圆凳上",
     "timeOfDay": "睡前",
     "lighting": "梳妆镜带柔光灯泡的粉白补光，照亮樱花粉镂空绑带蕾丝睡衣与通红的耳尖",
-    "camera": "亲密私密的小角度近景平视，抓住时尚辣妹在恋人面前褪去伪装时最真实的羞耻与可爱",
+    "camera": "playful horizontal framing past the glowing bedroom vanity mirror and scattered cosmetic trays",
     "mood": "真实羞赧、秘密共享、彻底卸下辣妹包袱的纯情悸动",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "公寓房间私密而紧张的夜晚。平日里以时髦、完美辣妹形象示人的因幡巡，此刻刚洗完脸，换上一套樱花粉色的镂空系带细蕾丝睡衣。她坐在镜子前，刚刚取下支撑平日丰盈发量的金发假发片，露出了有些发翘凌乱的本色头发。没想到你突然开门递毛巾，她瞬间羞得满面通红，两只小手死死捂住自己的头顶，眼角含泪娇嗔地跺脚——「呀啊啊啊！秀一！笨蛋！不准看！绝对不准看啦！……在女孩子摘掉假发片和美瞳的瞬间冲进来什么的……简直太犯规了！快把眼睛闭上啦！」",
     "outfitId": "pink_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,26 +37,63 @@
       "flustered_romance"
     ],
     "promptTokens": [
-      "medium shot",
-      "eye level",
-      "three-quarter view",
-      "pink lace camisole",
-      "ruffled tap shorts",
-      "bare shoulders",
-      "sitting",
-      "vanity mirror",
-      "hands on head",
-      "messy hair",
-      "hair extensions on desk",
-      "heavy blush",
-      "teary eyes",
-      "vanity light",
-      "soft warm lighting"
+      "tidy apartment bedroom",
+      "photo background",
+      "warm vanity bulb lighting",
+      "seated on small round stool",
+      "hands covering tousled hair",
+      "sheepish rosy blush",
+      "flustered candid expression",
+      "off-camera gaze",
+      "gazing past mirror rim",
+      "bright framed vanity mirror",
+      "neat glass skincare bottles",
+      "wooden grooming comb",
+      "small plush vanity tray",
+      "clean laminate desk top",
+      "soft amber bulb glow",
+      "gentle bedtime shadows",
+      "cute candid vulnerability",
+      "cozy private atmosphere",
+      "playful horizontal framing",
+      "shallow depth of field",
+      "tactile soft hair",
+      "clean modern room details",
+      "warm golden evening palette",
+      "endearing everyday charm",
+      "peaceful late-night mood",
+      "lively shy posture"
     ],
     "negativeTokens": [],
-    "promptProse": "Meguru Inaba in a state of sheer romantic mortification inside her private apartment bedroom. Dressed in a delicate sakura-pink strappy lace camisole and ruffled tap shorts, she clutches both hands over her head to conceal her unstyled natural hair after taking out her extensions. Blushing furiously to the tips of her ears, she begs the viewer to avert their eyes with irresistible gyaru vulnerability. Soft diffused vanity bulb lighting surrounds the dressing mirror, casting flattering rosy illumination over her blushing face and delicate lace straps.",
-    "animaCaption": "At her vanity mirror in a sakura-pink lace camisole and ruffled tap shorts, she covers her unstyled hair with both hands and blushes furiously. Soft rosy bulb light warms her teary, flustered glance.",
+    "promptProse": "She perches sheepishly on a small cushioned round stool before a warmly lit vanity mirror inside her tidy apartment bedroom before sleep. Both hands lift hurriedly to cover her slightly tousled natural hair just moments after finishing her late-night grooming routine. Bright rosy embarrassment warms her cheeks as her flustered eyes glance sideways off-camera toward soft reflections along the mirror rim. Neat skincare bottles, a wooden comb, and a small plush tray populate the clean laminate tabletop under cheerful warm bulb glow. Gentle evening shadows soften the snug private room, capturing adorable candid vulnerability and cozy bedtime warmth.",
+    "animaCaption": "She sits shyly on a compact round stool at her glowing bedroom vanity desk late at night. Raising both palms playfully to hide slightly messy natural hair, she curls inward with cute flustered energy. Warm rosy blush spreads over her cheeks while her sparkling eyes dart off-camera past the bright framed mirror edge. Small glass skincare jars, a tidy brush tray, and a folded face cloth rest cleanly along the desk surface. Cheerful amber mirror bulbs illuminate the snug apartment corner, turning candid bedtime shyness into sweet everyday charm.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing framed vanity mirror",
+        "bbox": [
+          0.04,
+          0.04,
+          0.78,
+          0.38
+        ]
+      },
+      {
+        "caption": "skincare bottles and tray",
+        "bbox": [
+          0.62,
+          0.08,
+          0.9,
+          0.42
+        ]
+      }
+    ]
   }
 }

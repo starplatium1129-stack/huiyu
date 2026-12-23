@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_r18_royal_chamber",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 655,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "斜倚锦被，一手举酒盏，另一手向画面外同伴招手，烟气绕过榻柱。",
+    "action": "慵懒斜倚在宽大乌木床榻的堆叠锦枕上，一手轻举温润白玉酒盏微晃酒光，另一手自然搭在身侧暗纹软被边缘，微醺凝望雕花窗棂外的清冷圆月。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "微低斜侧角度，借半透明轻纱帷幔虚化作为前景，营造古雅朦胧意境。",
     "category": "成人",
     "characterId": "ling_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "岁府寝殿内红烛高照，锦帐半垂。全裸的令斜倚在堆叠的锦被之间，蓝发如月光般铺满枕席，龙角在烛光下泛着温润的光。她慵懒地朝你招手，声音带着微醺的笑意——「春宵苦短，博士还在等什么呢？过来，与我对饮这最后一杯。」",
+    "description": "沉静古雅的岁府寝殿里，檀香青烟绕着雕花榻柱缓缓升起，她慵懒斜倚在锦绣软枕间举起青瓷酒盏，眼波柔和望向雕窗外明月。",
     "id": "ling_arknights_r18_royal_chamber",
     "kreaStyleHint": "",
-    "lighting": "warm candlelight, flickering red candle glow, soft silk shadows",
-    "location": "岁府寝殿",
-    "mood": "慵懒私密",
+    "lighting": "案头红烛暖光勾勒青烟与白玉酒盏通透质感，与雕窗透入的清冷银白月辉交错成诗。",
+    "location": "岁府古雅寝殿雕花床榻",
+    "mood": "微醺豪迈、诗意幽玄、古雅月夜、慵懒松弛",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,22 +29,38 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Ling reclines among layered silk cushions, raising a wine cup and beckoning to her off-frame companion with her free hand. Dragon smoke curls around the bedposts in red candlelight beyond the half-drawn curtains.",
+    "promptProse": "She reclines lazily among brocade bolsters atop a rosewood canopy bed in an ancient chamber, lifting a translucent jade wine cup while her other hand rests on rumpled bedding, her serene gaze turned toward moonlight through lattice windows. On the inlaid bedside stand sit a celadon wine ewer, a smoking bronze incense censer, and an unrolled calligraphy scroll weighted by jade bars. Clutter softens the margin, including a bamboo inkstone, a lacquer dish of sugared plums, and fallen osmanthus blossoms along the dark step. Carved screens glow beside crimson pillar candles on the left, geometric moonbeams streak stone tiles on the right, and ornate beams recede overhead. Warm flickering candlelight contrasts silver moonlight as incense smoke curls slowly, from a candid low angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "reclining",
-      "beckoning",
-      "wine cup",
-      "daybed",
-      "dragon smoke",
-      "raising cup",
-      "silk cushions",
-      "red candlelight",
-      "curtains"
+      "ancient royal chamber",
+      "carved rosewood canopy bed",
+      "reclining on brocade bolsters",
+      "off-camera gaze",
+      "looking at moonlit window",
+      "raising jade wine cup",
+      "celadon wine ewer",
+      "bronze incense censer",
+      "curling silver incense smoke",
+      "unrolled calligraphy scroll",
+      "jade scroll paperweights",
+      "bamboo inkstone",
+      "sugared plums dish",
+      "fallen osmanthus blossoms",
+      "carved lattice windows",
+      "sheer wooden screens",
+      "crimson pillar candles",
+      "geometric moon shadows",
+      "stone floor tiles",
+      "ornate ceiling beams",
+      "warm flickering candlelight",
+      "cool silver moonlight",
+      "warm cool contrast",
+      "tipsy poetic mood",
+      "candid low angle",
+      "curtain foreground framing",
+      "shallow depth of field",
+      "cinematic fantasy lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bed",
@@ -56,7 +72,42 @@
       "lamp"
     ],
     "timeOfDay": "深夜",
-    "title": "令 · 寝殿春宵",
-    "animaCaption": "She raises the cup and beckons to her off-frame companion."
+    "title": "令 · 岁府寝殿的月夜酒盏",
+    "animaCaption": "She reclines among brocade bolsters on a carved rosewood bed in an ancient chamber, lifting a jade wine cup while gazing serenely toward moonlight through lattice windows. The bedside stand holds a celadon wine ewer, a smoking bronze censer, and an unrolled calligraphy scroll. Clutter includes an inkstone, sugared plums, and fallen osmanthus blossoms. Carved screens and candles glow left, moonlit stone tiles shine right, and ornate beams recede overhead. Warm candlelight contrasts cool moonlight through drifting incense smoke from a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "celadon wine ewer and smoking bronze censer",
+        "bbox": [
+          0.46,
+          0.64,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "carved lattice window with silver moonbeams",
+        "bbox": [
+          0.06,
+          0.68,
+          0.56,
+          0.97
+        ]
+      },
+      {
+        "caption": "glowing crimson pillar candles by carved screen",
+        "bbox": [
+          0.1,
+          0.03,
+          0.66,
+          0.28
+        ]
+      }
+    ]
   }
 }

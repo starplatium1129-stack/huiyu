@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1416,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
-    "action": "比好两本书后数零钱，把选中的一本抱在怀里。",
+    "action": "蹲坐在书架前比较两本旧书后数着零钱，把选中的书轻抱在怀里",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, environmental portrait",
+    "camera": "slightly low aisle angle along overflowing wooden secondhand crates，宽画幅",
     "category": "日常生活",
     "characterId": "shirogane_kei",
     "coverageTags": [
@@ -19,30 +19,43 @@
     "id": "shirogane_kei_sfw_b8_06",
     "kreaStyleHint": "anime_portrait_sharp",
     "lighting": "soft reflected daylight",
-    "location": "周末旧书摊",
+    "location": "周末露天旧书摊",
     "mood": "自然日常",
     "negativeTokens": [],
     "outfitId": "sfw_refined_daily",
-    "promptProse": "Framed in a grounded three-quarter medium shot beside low wooden stacks at a weekend secondhand bookstall, Kei crouches down hugging her chosen paperback against her chest with one forearm while carefully counting coins in her open palm with a quietly pleased smile. Soft afternoon daylight reflected beneath the stall awning warms her face and the aged book covers.",
+    "promptProse": "Beside a lively weekend secondhand bookstall bathed in soft afternoon light, she crouches neatly next to low wooden book crates, cradling a chosen paperback gently against one arm. With the other hand she tilts a small open coin pouch to count modest silver coins carefully, her brow slightly knitted in earnest focus. Hand-lettered cardboard price tags sprout from densely packed rows of sun-faded paperbacks, vintage art volumes, and bundled manga tied with twine. Overhead, a striped canvas awning filters warm daylight across dappled stone paving and strolling background pedestrians. Dusty paper scent and golden street reflections lend the thrifty book hunt a charming, grounded slice-of-life tone.",
     "promptTokens": [
-      "outdoor bookstall",
-      "book stacks",
-      "crouching",
-      "holding book to chest",
-      "coin purse",
-      "counting coins",
-      "open palm",
-      "looking down",
-      "pleased slight smile",
-      "canvas awning",
-      "afternoon",
-      "soft reflected daylight",
-      "warm street shadows",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "outdoor secondhand bookstall",
+      "weekend afternoon",
+      "low wooden crates",
+      "crouching careful pose",
+      "cradling paperback book",
+      "small coin pouch",
+      "counting silver coins",
+      "earnest focused gaze",
+      "off-camera downward gaze",
+      "handwritten price tags",
+      "sun-faded paperbacks",
+      "twine-tied manga",
+      "striped canvas awning",
+      "filtered warm daylight",
+      "dappled stone paving",
+      "blurred street pedestrians",
+      "slightly low aisle angle",
+      "thrifty book hunt",
+      "nostalgic paper stacks",
+      "grounded everyday mood",
+      "crisp daylight shadows",
+      "warm amber highlights",
+      "detailed book spines",
+      "airy open street",
+      "natural bounce glow",
+      "candid moment",
+      "rich street texture",
+      "solo composition",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "crouching",
@@ -58,6 +71,41 @@
     ],
     "timeOfDay": "afternoon",
     "title": "白银圭 · 旧书摊前的精打细算",
-    "animaCaption": "In a three-quarter medium shot beside a weekend bookstall, she crouches hugging a chosen paperback against her chest while counting coins in her palm with a pleased smile in soft afternoon daylight."
+    "animaCaption": "At a sunny weekend outdoor bookstall, she crouches beside low wooden crates holding a selected paperback while carefully counting coins in a small open pouch. Her focused gaze stays down on the small change instead of turning toward the lens. Faded book spines, tied manga stacks, and handwritten price cards fill the crowded shelves around her. Striped canvas awnings soften afternoon sunlight into warm patches across textured stone paving. Cozy street bustle and nostalgic bookshop clutter give the errand a crisp, relatable warmth.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden book crate",
+        "bbox": [
+          0.56,
+          0.08,
+          0.92,
+          0.44
+        ]
+      },
+      {
+        "caption": "open coin pouch",
+        "bbox": [
+          0.5,
+          0.46,
+          0.62,
+          0.58
+        ]
+      },
+      {
+        "caption": "striped canvas awning",
+        "bbox": [
+          0.04,
+          0.04,
+          0.28,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,45 +1,58 @@
 {
   "kind": "blueprint",
   "id": "viper_bedroom_bed_jealous_pout",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2167,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "viper_bedroom_bed_jealous_pout",
     "characterId": "viper_nikke",
     "outfitId": "cozy_bedroom_lace_camisole",
-    "title": "毒蛇 · 卧室床沿的吃醋查岗",
+    "title": "毒蛇 · 卧室床沿的微嗔轻哼",
     "category": "日常约会",
     "description": "暖黄色小彩灯点缀的温馨卧室内，穿着粉色吊带裙的毒蛇坐在床边。她轻拽着你的领带，腮帮子微微鼓起吃醋撒娇，碧绿大眼睛眨巴眨巴地要你保证只爱她一个。",
-    "recommendedSize": "832x1216",
-    "location": "romantic private bedroom with fairy lights",
-    "action": "坐在床边轻拽对方领带，腮帮微鼓吃醋撒娇，眨着碧绿眼眸要求承诺",
+    "recommendedSize": "1536x960",
+    "location": "星光串灯点缀的私密温馨卧室",
+    "action": "坐在床沿微微侧身，腮帮轻鼓双手按住抱枕，眼神别向一旁流露娇嗔",
     "timeOfDay": "night",
     "lighting": "warm cozy fairy lights casting soft romantic golden bokeh",
-    "camera": "slightly high angle, three-quarter view, medium shot",
+    "camera": "wide low-angle three-quarter seated framing along the softly lit bed edge",
     "mood": "温存与俏皮",
-    "promptProse": "Framed from a close slightly high three-quarter angle over the edge of a cozy bed strung with warm fairy lights, Viper sits in her pink lace camisole tugging persistently at her partner's necktie. Puffing her cheeks in a jealous, blushing pout, she demands undivided attention with gleaming emerald eyes.",
+    "promptProse": "She sits perched along the cushioned edge of a cozy bedroom bed, leaning slightly forward with both hands pressed into a soft throw pillow beside her hip. Strands of warm golden fairy lights drape along the dark wall behind her, scattering gentle bokeh halos over framed prints and sheer window curtains. Her cheeks puff into a playful, slightly jealous pout as her eyes slide sideways toward a quiet shadow across the mattress. Plush blankets pool in deep indigo folds around her seated posture, catching soft highlights from the glowing headboard string lights. The intimate nighttime room balances warm twinkling light with hushed, teasing domestic tension.",
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "pink camisole",
-      "holding necktie",
-      "pouting",
-      "blush",
-      "looking up",
-      "bedroom",
-      "indoors",
-      "night",
+      "private bedroom",
+      "night scene",
       "fairy lights",
-      "warm lighting",
-      "bokeh",
-      "medium shot",
-      "high angle",
-      "three-quarter view"
+      "warm bokeh",
+      "bed edge",
+      "perched pose",
+      "seated posture",
+      "plush throw pillow",
+      "layered indigo blanket",
+      "sheer curtains",
+      "wooden headboard",
+      "puffed cheeks",
+      "playful pout",
+      "sideways gaze",
+      "teasing expression",
+      "soft ambient shadow",
+      "golden highlights",
+      "dim interior",
+      "cozy atmosphere",
+      "wall frames",
+      "wide low-angle shot",
+      "three-quarter view",
+      "shallow depth of field",
+      "tactile bedding",
+      "intimate mood",
+      "warm wall glow",
+      "soft light falloff",
+      "quiet evening",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated on the bed edge in her pink lace camisole, she tugs lightly at your necktie and puffs her cheeks in a jealous, blushing pout. Warm golden fairy lights soften the night bedroom into cozy bokeh as she looks up.",
+    "animaCaption": "Perched on the edge of a soft bed in a dim private bedroom, she presses her palms lightly into a plush pillow beside her. Warm fairy lights draped above the headboard bathe the pillows and sheer curtains in gentle golden bokeh. With puffed cheeks and a playful pout, she angles her gaze sideways toward the empty space next to her. Layered indigo blankets crease smoothly beneath her weight under soft ambient shadow. The wide three-quarter composition highlights warm sparkling lights, cozy textures, and teasing late-evening mood.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -53,6 +66,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "fairy lights",
+        "bbox": [
+          0.1,
+          0.12,
+          0.34,
+          0.88
+        ]
+      },
+      {
+        "caption": "throw pillow",
+        "bbox": [
+          0.52,
+          0.56,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "indigo blanket",
+        "bbox": [
+          0.62,
+          0.1,
+          0.96,
+          0.92
+        ]
+      }
     ]
   }
 }

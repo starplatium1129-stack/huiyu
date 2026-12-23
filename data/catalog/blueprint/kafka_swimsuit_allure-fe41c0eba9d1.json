@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kafka_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3285,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kafka_swimsuit_allure",
     "characterId": "kafka",
-    "title": "卡芙卡 · 无人海崖酒廊遮阳榻上的命运低语",
+    "title": "卡芙卡 · 悬崖海景露台的日落微醺",
     "category": "夏日海滩",
-    "action": "斜倚在俯瞰万丈悬崖与波涛的奢华圆形遮阳榻上，食指轻推墨镜架，手中高脚杯盛着冰镇红葡萄酒，唇角扬起从容弧度",
-    "location": "悬崖边缘私人会所孤立海景木质悬空观景露台",
+    "action": "优雅斜倚在悬崖露台的圆形藤编遮阳榻靠枕间，一手轻捏墨镜边角微推，另一手轻晃盛着红葡萄酒的水晶高脚杯，从容凝视远方沉落海平面的夕阳。",
+    "location": "海崖边缘木质悬空观景露台",
     "timeOfDay": "傍晚日落",
-    "lighting": "深红熔金般的夕阳余晖平铺在海面，逆光将曼妙起伏的惊艳剪影与红酒杯中的暗红光芒点缀得神秘华美",
-    "camera": "medium shot, cinematic low-angle three-quarter view across the sunset cliff daybed",
-    "mood": "神秘从容、无法挣脱的命运掌控与隐秘深沉的怜爱",
+    "lighting": "浓烈橘红与紫罗兰交织的落日余晖洒满木质栈台与酒液，海面波光映出迷离暖金倒影。",
+    "camera": "略低广角斜侧视角，突出悬崖高差、开阔海平线与她从容慵懒的气场。",
+    "mood": "优雅神秘、日落微醺、海风晚霞、奢华松弛",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "悬崖之下的海浪撞击着万载巨岩，发出雄浑的轰鸣。卡芙卡斜倚在圆榻软垫上，深红色的镂空泳装将成熟曼妙的曲线收束得极致惊艳，指尖慢条斯理地将墨镜推至发间。她轻轻晃动杯中的深红浆果酒，紫眸在落日霞光中流转着洞悉一切的暗香，低沉优雅的嗓音在海风里微响——「听听海浪的声音，开拓者。剧本里并没有写下今天下午的每一个音符……但无论何时，只要你向这片悬崖走来，我就一定会在这里等候你。」",
+    "description": "日落熔金的海崖私人观景露台上，她从容斜倚在圆形藤编遮阳榻上，指尖轻推墨镜架，高脚杯中红酒映出整片橘紫晚霞。",
     "outfitId": "stellaron_spiderweb_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -41,28 +41,75 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "magenta hair",
-      "wine red monokini",
-      "spiderweb straps",
-      "sunglasses on head",
-      "holding wine glass",
-      "reclining on round daybed",
-      "cliffside ocean overlook",
-      "dramatic sunset glow",
-      "alluring confident smile",
-      "depth of field",
-      "cinematic lighting",
-      "medium shot",
-      "low angle",
-      "from below",
-      "three-quarter view"
+      "cliffside viewing terrace",
+      "circular woven daybed",
+      "reclining on bolsters",
+      "off-camera gaze",
+      "watching ocean sunset",
+      "adjusting tinted sunglasses",
+      "crystal red wine glass",
+      "silver ice bucket",
+      "chilled wine bottle",
+      "dish of dark olives",
+      "glowing glass lantern",
+      "teak side table",
+      "folded linen throw",
+      "open paperback book",
+      "glass cliff balustrade",
+      "crashing white surf",
+      "windswept coastal shrubs",
+      "recessed path lights",
+      "violet-amber twilight sky",
+      "vast ocean horizon",
+      "blazing sunset rays",
+      "deepening twilight shadows",
+      "warm cool contrast",
+      "sea breeze motion",
+      "poised mysterious mood",
+      "candid low angle",
+      "wide angled perspective",
+      "photo background",
+      "cinematic golden hour"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from a neo-noir low three-quarter perspective beside a cliffside lounge daybed overlooking the crimson ocean sunset, Kafka reclines in her wine-red spiderweb cutout monokini tilting a wine glass with effortless, captivating poise.",
-    "animaCaption": "Shot from a sleek cinematic low three-quarter angle beside the round cliffside daybed at sunset, Kafka reclines effortlessly in her wine-red spiderweb cutout monokini with sunglasses perched on her magenta hair. Holding a glass of red wine, she meets the viewer with an enigmatic, spellbinding smile against the glowing ocean horizon.",
+    "promptProse": "She reclines against cream bolsters on a circular woven daybed along a cliffside wooden terrace at sunset, adjusting tinted sunglasses while tilting a crystal glass of red wine, her gaze fixed on the glowing ocean horizon. On the teak side table sit a chilled wine bottle inside a silver ice bucket, a dish of dark olives, and a lit glass lantern. Clutter stays tasteful, including a draped linen throw, an open paperback lying spine up, and condensation droplets along brass table legs. Glass balustrades drop toward white surf on the left, windswept shrubs glow beside recessed lights on the right, and a violet-amber dusk sky spans behind her. Golden rays rim the wine against twilight shadows as sea breeze sweeps the terrace, from a candid low angle.",
+    "animaCaption": "She reclines on a circular woven daybed on a cliffside wooden terrace at sunset, gently adjusting tinted sunglasses while tilting a crystal glass of red wine and gazing out toward the ocean horizon. The teak table holds an ice bucket with a wine bottle, olives, and a glowing glass lantern. Clutter includes a draped throw, an open paperback, and brass condensation droplets. Glass balustrades drop toward surf left, windswept shrubs glow right, and a violet-amber sunset fills the background. Golden rays illuminate the wine against deep twilight shadows from a candid low angle.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.22,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "teak table with wine ice bucket and lantern",
+        "bbox": [
+          0.54,
+          0.66,
+          0.9,
+          0.95
+        ]
+      },
+      {
+        "caption": "glass cliff balustrade overlooking white surf",
+        "bbox": [
+          0.26,
+          0.02,
+          0.76,
+          0.24
+        ]
+      },
+      {
+        "caption": "violet-amber sunset over ocean horizon",
+        "bbox": [
+          0.06,
+          0.08,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

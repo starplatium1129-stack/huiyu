@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_sfw_b6_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1587,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "tatsumaki_sfw_b6_05",
-    "title": "战栗的龙卷 · 海风也不能命令我",
+    "title": "战栗的龙卷 · 海景露台遮阳伞下的青柠汽水",
     "category": "海滨度假",
     "characterId": "tatsumaki",
     "outfitId": "sfw_beach",
-    "description": "龙卷穿着黑绿色泳装悬浮在遮阳伞旁，手里端着冰镇青柠苏打；她故意把脚尖离开沙面，海风把卷发吹成一圈绿色光环，最后还是被浪花溅到裙边而恼怒地瞪向镜头。",
-    "location": "private rooftop beach terrace",
-    "action": "遮阳伞旁悬浮喝青柠苏打，被浪花溅到裙边后恼怒瞪海",
+    "description": "晴朗通透的私人海景露台上，她轻倚在藤编矮椅扶手旁手握青柠汽水杯，微眯眼望向远方拍打礁石的白浪。",
+    "location": "私人海景顶层露台遮阳伞下",
+    "action": "微斜坐在宽大藤编露台椅中，轻摇手里浮着冰块与青柠片的汽水玻璃杯，别开视线俯视下方海面",
     "timeOfDay": "日间",
-    "lighting": "hard noon sun softened by a turquoise parasol",
-    "camera": "medium shot, horizontal framing",
-    "mood": "把假日也过成超能力管辖区",
+    "lighting": "耀眼正午阳光透过帆布遮阳伞边缘，在瓷砖地面切出鲜明几何阴影与海面反光",
+    "camera": "略高俯视斜角构图，收入露台栏杆与辽阔碧海",
+    "mood": "骄傲惬意、清爽明亮",
     "sceneTags": [
       "swimsuit",
       "emerald_swimsuit",
@@ -30,19 +30,39 @@
       "annoyed",
       "noon"
     ],
-    "promptProse": "Tatsumaki hovers beside a turquoise parasol with citrus soda, glaring at a wave splashing her wrap skirt; its shade covers her face while noon light catches the droplets.",
+    "promptProse": "She perches comfortably sideways in a woven rattan lounge chair under a broad white patio parasol, swirling a tall glass of sparkling lime soda while looking off-camera across the sparkling sea. A frosted glass tumbler beaded with droplets, a wooden side table, and a clean ceramic saucer anchor the foreground. Small details include a green cocktail straw, a stray lime wedge sitting beside a linen coaster, and a slight water puddle drying near the umbrella base. To the left runs a sleek glass terrace railing overlooking crashing white surf, to the right rise manicured potted palms, and behind her stretches the crisp white resort facade. Dazzling midday sunlight slices against cool cobalt parasol shade as sea breeze lifts nearby palm fronds, framed from a candid high diagonal angle.",
     "promptTokens": [
-      "soda",
-      "floating",
-      "parasol",
-      "beach",
-      "medium shot",
-      "annoyed",
-      "water splash",
-      "sunlight"
+      "perching in rattan chair",
+      "holding glass tumbler",
+      "off-camera gaze",
+      "looking at ocean",
+      "rooftop beach terrace",
+      "white patio parasol",
+      "sparkling lime soda",
+      "wooden side table",
+      "ceramic saucer",
+      "lime wedge",
+      "condensation droplets",
+      "glass terrace railing",
+      "potted palm trees",
+      "white resort facade",
+      "crashing white surf",
+      "bright midday sun",
+      "cool parasol shade",
+      "geometric shadow lines",
+      "clear turquoise sea",
+      "sea breeze motion",
+      "refreshing summer mood",
+      "aloof poise",
+      "high diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "crisp daylight",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +72,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "She glares at a wave splashing her wrap skirt beneath the turquoise parasol."
+    "animaCaption": "She sits sideways in a woven rattan chair under a white patio parasol, swirling a frosted lime soda while gazing off-camera across the sea. The beaded glass tumbler, wooden side table, and ceramic saucer anchor the foreground. A green straw, lime wedge on a coaster, and drying droplet add casual detail. A glass railing overlooks surf on the left, potted palms stand right, and a white facade rises behind. Bright midday sun contrasts with cool parasol shade as breeze stirs palm fronds, captured from a high diagonal angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "broad white patio parasol overhead",
+        "bbox": [
+          0.06,
+          0.16,
+          0.34,
+          0.84
+        ]
+      },
+      {
+        "caption": "frosted lime soda glass on wooden side table",
+        "bbox": [
+          0.58,
+          0.64,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "glass terrace railing overlooking ocean",
+        "bbox": [
+          0.28,
+          0.03,
+          0.82,
+          0.26
+        ]
+      }
+    ]
   }
 }

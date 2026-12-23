@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_board_game",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2403,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_board_game",
     "characterId": "bazett_fraga_mcremitz",
@@ -12,30 +12,82 @@
     "title": "巴泽特·弗拉加·马克雷米兹 · 棋盘前的一步",
     "category": "休息",
     "description": "轮到她走棋时，巴泽特拿起棋子停了一会儿，仔细看向棋盘另一端。",
-    "location": "table with a board game",
-    "action": "拿起棋子停了一会儿，仔细看向棋盘另一端",
+    "location": "午后阳光洒落的木桌棋盘旁",
+    "action": "安坐在木椅上微微前倾，捏起一枚深色木质棋子停顿半空，专注凝视棋盘另一端",
     "timeOfDay": "afternoon",
     "lighting": "soft indoor light",
-    "camera": "medium shot",
+    "camera": "tabletop diagonal framing emphasizing carved wooden chess pieces, board grid, and crisp afternoon side light",
     "mood": "思考",
-    "promptProse": "Sitting at a heavy oak pub table beside a warm peat fireplace, Bazett hovers a carved wooden chess piece above the board, studying her next move with a focused expression. A glass of dark stout rests on the weathered wood, softly lit by the amber hearth glow.",
+    "promptProse": "Warm afternoon light cuts diagonally across a quiet wooden table inside a tidy living room where she sits leaning forward slightly with poised concentration. Holding a smooth carved wooden game piece suspended neatly between her fingers, she pauses mid-move as her sharp eyes scan carefully across the opposite side of the checkered board. Her steady focused gaze stays entirely locked on the strategic layout, keeping her expression serious yet calm and completely off-camera. Neat spare pieces, a small teacup, and soft curtain shadows enrich the unhurried afternoon match. Warm timber textures and poised shadow lines underscore the calm tension of a thoughtful afternoon match.",
     "promptTokens": [
-      "sitting",
-      "pub oak table",
-      "holding chess piece",
-      "chessboard",
-      "focused expression",
-      "fireplace in background",
-      "warm firelight",
-      "tavern interior",
-      "medium shot"
+      "photo background",
+      "sunlit wooden board table",
+      "seated leaning forward",
+      "holding carved game piece",
+      "checkered wooden board",
+      "strategic mid-move pause",
+      "sharp focused downward gaze",
+      "diagonal afternoon sunlight",
+      "ceramic teacup saucer",
+      "spare wooden game pieces",
+      "quiet living room",
+      "soft window curtains",
+      "dim background bookshelves",
+      "shallow depth of field",
+      "realistic indoor setting",
+      "warm amber wood grain",
+      "crisp shadows across grid",
+      "composed serious posture",
+      "delicate poised fingers",
+      "tabletop diagonal framing",
+      "calm competitive mood",
+      "muted brown and cream",
+      "soft diffused daylight",
+      "peaceful afternoon game",
+      "fine carved wood detail",
+      "absorbed quiet focus"
     ],
-    "animaCaption": "At a weathered oak pub table beside a glowing hearth, she holds a carved chess piece poised above the board while studying her next move. Warm firelight flickers across the chessboard, her glass of dark stout, and her intent expression.",
+    "animaCaption": "She sits slightly leaned forward at a sunlit wooden table, holding a carved game piece delicately above an intricate checkered board. Paused thoughtfully mid-turn, her sharp gaze studies the far side of the board with quiet strategic intensity. Diagonal afternoon rays gleam softly across the wooden tiles, scattered spare pieces, and a ceramic teacup resting nearby. Dimly lit bookshelves and soft curtains frame the peaceful domestic interior. Crisp wooden textures and warm daylight define the absorbed afternoon pause.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden game board",
+        "bbox": [
+          0.58,
+          0.24,
+          0.9,
+          0.78
+        ]
+      },
+      {
+        "caption": "carved game piece",
+        "bbox": [
+          0.46,
+          0.42,
+          0.6,
+          0.52
+        ]
+      },
+      {
+        "caption": "ceramic teacup",
+        "bbox": [
+          0.48,
+          0.76,
+          0.68,
+          0.9
+        ]
+      }
+    ]
   }
 }

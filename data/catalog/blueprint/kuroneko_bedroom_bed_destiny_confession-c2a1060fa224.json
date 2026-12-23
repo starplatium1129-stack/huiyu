@@ -1,43 +1,59 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_bedroom_bed_destiny_confession",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2266,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kuroneko_bedroom_bed_destiny_confession",
     "characterId": "kuroneko",
     "outfitId": "sheer_black_lace_babydoll",
-    "title": "五更琉璃 · 散落床单的命定黑蕾丝",
+    "title": "五更琉璃 · 夜纱窗畔的命定低语",
     "category": "私密温存",
-    "description": "静谧的寝室内摆着可爱的黑猫玩偶与轻小说原稿。琉璃身穿一袭精致半透的黑色蕾丝娃娃装吊带短裙，斜倚在深色床铺上。姬发式的乌黑长发如黑丝缎铺展在枕榻间，胸前红水晶项链泛着微光。她微微别过通红的脸蛋，用蚊子般细小的声音说着傲娇而认真的命运誓言，眼神中却盛满了对你毫无保留的迷恋。",
-    "recommendedSize": "832x1216",
-    "location": "dim cozy bedroom with sheer black lace curtains",
-    "action": "她微微别过通红的脸蛋，用蚊子般细小的声音说着傲娇而认真的命运誓言",
+    "description": "昏暗静谧的深夜卧房里，她坐在微皱床铺边缘轻别过泛红的脸颊，低眸凝视手中泛黄日记本与床头摇曳的暗紫灯影。",
+    "recommendedSize": "1536x960",
+    "location": "垂挂深色半透纱帘与复古台灯的昏暗夜间卧室",
+    "action": "静坐于床铺边缘双手轻捧旧式手账本，微微别过脸颊垂眸望向摇曳的窗纱与星光",
     "timeOfDay": "night",
-    "lighting": "dim romantic fairy lights combined with soft moonlight through curtains",
-    "camera": "medium_shot",
-    "mood": "傲娇与温存",
-    "promptProse": "Reclining on her bed in a sheer black lace babydoll negligee, Kuroneko holds her red gem pendant against delicate collarbones. Her black hime cut flows over pillows as she turns with a shy, tsundere blush.",
+    "lighting": "床头暗琥珀小灯勾勒柔和轮廓，窗外深蓝夜色穿过轻纱洒在床单",
+    "camera": "斜侧角低景深抓拍，前景垂落纱帘与蜡烛瓶虚化",
+    "mood": "矜持傲娇、幽邃浪漫",
+    "promptProse": "Sitting lightly on the edge of the softly rumpled bed, she cradles a thick leather-bound notebook in both hands and turns her blushing profile softly aside toward the dim swaying window curtains. A small antique bedside table supports a low warm glass lamp, an unlit rose taper candle, and a tiny dark porcelain teacup resting upon a saucer. Quiet everyday clutter includes stacked gothic paperbacks, a dried dark rose tucked into a small vial, and a metallic bookmark chain coiled beside the lamp base. To the left, sheer dark curtains billow gently against midnight blue sky and faint distant stars, while framed monochrome prints and a cluttered desk disappear into warm shade along the right background. Low amber lamplight contrasts with deep indigo night shadows as sheer fabric folds stir faintly in a candid angled shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hime cut",
-      "lying on bed",
-      "black negligee",
-      "babydoll",
-      "lace trim",
-      "bare shoulders",
-      "collarbone",
-      "red pendant",
-      "bedroom",
-      "moonlight",
-      "dim lighting",
-      "medium shot"
+      "dim gothic-touched bedroom",
+      "photo background",
+      "sitting on bed edge",
+      "off-camera gaze",
+      "turning face sideways",
+      "leather-bound notebook",
+      "antique bedside table",
+      "warm glass lamp",
+      "unlit taper candle",
+      "dark porcelain teacup",
+      "stacked paperbacks",
+      "dried rose glass vial",
+      "metal bookmark chain",
+      "sheer dark curtains",
+      "midnight blue sky",
+      "framed monochrome prints",
+      "rumpled dark bedding",
+      "amber lamplight glow",
+      "deep indigo shadows",
+      "gentle night breeze",
+      "shy earnest mood",
+      "poetic quiet atmosphere",
+      "candid angled framing",
+      "shallow depth of field",
+      "moody cozy clutter",
+      "soft rim lighting",
+      "nocturnal stillness",
+      "intimate low-key light",
+      "subtle filmic grain",
+      "night"
     ],
     "negativeTokens": [],
-    "animaCaption": "Reclining on dark bedsheets in a sheer black lace babydoll negligee that reveals her pale skin beneath, Kuroneko turns her flushed face away with a bashful smile while clutching her red pendant. Soft moonlight and faint fairy lights gleam across the pillows.",
+    "animaCaption": "She sits quietly along the rumpled bed edge, holding a thick leather-bound notebook while turning her face slightly away toward the dim window curtains. A small bedside table supports a warm glass lamp, taper candle, and dark porcelain teacup. Stacked paperbacks, a single dried rose in a small glass vial, and a metal bookmark add quiet personal detail. Sheer dark curtains ripple softly against midnight sky on the left while framed prints and a desk darken along the right wall. Amber lamplight contrasts smoothly with deep indigo shadows in a candid angled frame.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -48,6 +64,41 @@
       "see-through",
       "cleavage",
       "heavy blush"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm glowing glass lamp, dried rose vial, and dark teacup on bedside table",
+        "bbox": [
+          0.44,
+          0.68,
+          0.8,
+          0.94
+        ]
+      },
+      {
+        "caption": "sheer dark window curtains billowing gently against midnight blue sky",
+        "bbox": [
+          0.05,
+          0.03,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "stacked gothic paperbacks resting casually near crumpled bedding corner",
+        "bbox": [
+          0.7,
+          0.14,
+          0.92,
+          0.42
+        ]
+      }
     ]
   }
 }

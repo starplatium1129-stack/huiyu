@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "furina_director_studio_night",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 16,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "furina_director_studio_night",
-    "title": "芙宁娜 · 深夜剧本案头创作",
+    "title": "芙宁娜 · 深夜剧团案头的创作",
     "category": "工作创作",
     "characterId": "furina",
-    "description": "午夜的剧团工作室只亮着一盏绿罩台灯，暖黄的光落在红木桌面与反复修改的剧本上。芙宁娜戴着贝雷帽，披深蓝开衫，一手压住手稿，另一手把羽毛笔杆的末端轻抵唇边，笔尖朝向墨水瓶。她没有急着落笔，而是盯着空白的一行，认真推敲下一句对白。",
-    "location": "剧团工作室实木书桌前",
-    "action": "坐在剧本桌前，一手压手稿，另一手将羽毛笔杆末端抵在唇边思考，笔尖远离嘴唇。",
+    "description": "深夜温暖的台灯照亮剧团工作室，她端坐在实木书桌前一手压住手稿，另一手将羽毛笔杆末端轻抵唇边陷入思考。",
+    "location": "深夜温暖安静的剧团工作室实木书桌",
+    "action": "安静坐在堆满剧本的实木书桌前，一手轻压摊开的手稿页面，另一手将羽毛笔杆末端轻抵唇边思索对白。",
     "timeOfDay": "night",
-    "lighting": "warm light from a green-shaded desk lamp",
-    "camera": "medium shot, slightly high angle",
-    "mood": "专注宁静",
+    "lighting": "复古黄铜台灯在稿纸与木纹上投下暖金焦点，四周满墙道具与书架悄然融入深蓝夜影。",
+    "camera": "斜侧低位桌沿抓拍，前景墨水瓶与剧本厚册虚化出浓厚创作氛围。",
+    "mood": "专注、投入、沉思、深夜剧场",
     "sceneTags": [
       "theatre_studio",
       "mahogany_desk",
@@ -33,30 +33,78 @@
       "focused_expression",
       "medium_shot"
     ],
-    "promptProse": "She presses revised script pages flat while touching the blunt quill end to her lips, its inked nib pointing toward the inkwell. A single green-shaded desk lamp casts warm yellow light across the manuscript and mahogany table.",
+    "promptProse": "She sits focused at a cluttered solid-wood director desk inside a quiet night studio, pressing one palm firmly against open script pages while resting the blunt feather end of a quill pensively near her lips. A glowing green-shaded brass desk lamp, a dark inkwell, and a small china teacup sit arranged neatly across the foreground blotter. Lively theatrical clutter includes highlighted dialogue sheets, small sticky notes marked with stage cues, and a rolled paper theater poster resting beside the desk edge. To the left tall arched windows mirror starry midnight shadows, to the right timber wall shelves hold antique scripts and wooden stage models, and soft velvet wall drapes recede into the dim background. Intense warm lamp pools battle deep midnight blue shadows as faint tea steam rises slowly through still air, captured from a candid low side angle.",
     "promptTokens": [
-      "quill",
-      "manuscript",
-      "inkwell",
-      "desk lamp",
-      "studio",
-      "night",
-      "from above",
-      "medium shot",
-      "sitting",
-      "holding quill",
-      "hand on paper",
-      "focused",
-      "warm lighting"
+      "sitting at wood desk",
+      "quill end near lips",
+      "off-camera gaze",
+      "thinking over script",
+      "theater director studio",
+      "midnight workspace",
+      "open script pages",
+      "feather quill pen",
+      "green brass desk lamp",
+      "glass inkwell",
+      "china teacup",
+      "highlighted dialogue",
+      "stage cue notes",
+      "rolled paper poster",
+      "arched night windows",
+      "script bookshelves",
+      "wooden stage models",
+      "velvet wall drapes",
+      "warm lamp pool",
+      "deep midnight blue",
+      "rising tea steam",
+      "focused creative mood",
+      "quiet theatrical calm",
+      "candid low angle",
+      "shallow depth of field",
+      "cinematic shadows"
     ],
     "negativeTokens": [
       "quill nib in mouth"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual_director",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The blunt quill end touches her lips; its inked nib points toward the inkwell."
+    "animaCaption": "She sits focused at a cluttered wood desk in a quiet night studio, one hand on script pages and the quill end near her lips. A green-shaded brass lamp, inkwell, and china teacup sit in the foreground. Highlighted dialogue sheets, stage cue notes, and a rolled poster crowd the surface. Arched night windows sit left, script shelves line the right, and velvet drapes fade behind. Warm lamp pools cut through deep midnight shadows in a candid low angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open script pages, brass lamp, and inkwell on cluttered wood desk",
+        "bbox": [
+          0.54,
+          0.14,
+          0.92,
+          0.74
+        ]
+      },
+      {
+        "caption": "tall arched studio window showing midnight sky on the left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "timber bookshelves holding scripts and small wooden models on right",
+        "bbox": [
+          0.1,
+          0.72,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,44 +1,56 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_classroom_ear_touch",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2127,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sunaookami_shiroko_classroom_ear_touch",
     "characterId": "sunaookami_shiroko",
     "outfitId": "abydos_foreclosure_uniform",
-    "title": "砂狼白子 · 旧校舍课后的狼耳轻触",
+    "title": "砂狼白子 · 旧校舍课后的温暖晚霞",
     "category": "治愈甜宠",
     "description": "阿拜多斯旧校舍安静的傍晚教室，金色夕阳将木质地板染上一片温暖光晕。白子坐在课桌前，乖巧地微微歪着脑袋，任由老师的大手轻轻抚摸头顶毛茸茸的灰色狼耳。狼耳随着抚摸轻轻颤动，清冷的少女双颊悄悄泛起好看的绯红，流露出只对老师一人的全心依赖。",
-    "recommendedSize": "832x1216",
-    "location": "warm empty Abydos classroom beside desk",
-    "action": "狼耳随着抚摸轻轻颤动，清冷的少女双颊悄悄泛起好看的绯红，流露出只对老师一人的全心依赖",
+    "recommendedSize": "1536x960",
+    "location": "夕阳金光洒满旧校舍课桌椅的温暖空教室",
+    "action": "安静坐在靠窗木质课桌旁的座椅上，头顶狼耳轻轻微颤，双颊悄悄泛起淡绯色，眼神温柔依赖望向窗外晚霞",
     "timeOfDay": "sunset",
     "lighting": "warm golden sunset brilliance pouring through dusty classroom windows",
-    "camera": "intimate first-person slightly high three-quarter side close-up by sunset classroom window",
+    "camera": "warm nostalgic eye-level side shot across scarred wooden student desks bathed in glowing sunset beams",
     "mood": "温存与宁静",
-    "promptProse": "Viewed from a gentle first-person slightly elevated three-quarter close-up beside the sunset classroom window, Sunaookami Shiroko tilts her head obediently under a hand petting her soft wolf ears, warm dusk light catching her blushing cheeks.",
+    "promptProse": "She sits quietly upright beside a scarred wooden student desk inside a peaceful sun-drenched classroom as golden afternoon light pours inward. Her alert pointed wolf ears tilt delicately downward in gentle trust while a faint, pretty blush warms both cheeks in unguarded softness. Resting both palms quietly along the smooth desktop edge, she turns her calm, deeply affectionate gaze off-camera toward the glowing sunset breeze fluttering sheer white curtains. Tiny drifting chalk motes dance lazily through rich honey-gold shafts spanning empty chairs and a pale chalkboard wall. Quiet dusk serenity and warm nostalgic shadows wrap the cozy after-school sanctuary in tender calm.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "classroom",
-      "wooden desk",
+      "photo background",
+      "warm empty classroom",
       "sunset window light",
-      "headpat",
-      "petting wolf ears",
-      "twitching ears",
-      "soft blush",
-      "tilting head",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "close-up",
-      "depth of field"
+      "seated at student desk",
+      "alert wolf ears",
+      "soft rosy blush",
+      "hands on wooden desk",
+      "tender affectionate gaze",
+      "off-camera window look",
+      "fluttering sheer curtains",
+      "honey-gold sunbeams",
+      "floating chalk motes",
+      "scarred wooden tabletop",
+      "open small notebook",
+      "empty classroom chairs",
+      "pale chalkboard wall",
+      "eye-level side shot",
+      "shallow depth of field",
+      "nostalgic after-school mood",
+      "trusting quiet calm",
+      "warm amber shadows",
+      "scuffed timber floor",
+      "delicate rim highlights",
+      "peaceful cozy sanctuary",
+      "soft evening breeze",
+      "gentle pastel warmth",
+      "tender solitary pause"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a gentle first-person slightly high close-up beside the sunset classroom window, Shiroko tilts her head with a soft blush as a hand pets her twitching wolf ears.",
+    "animaCaption": "Seated calmly at a sunlit window desk inside a quiet empty classroom at sunset, she leans lightly forward over the worn wooden tabletop. Her soft wolf ears perk gently sideways with faint shy trembling as delicate rosy warmth spreads quietly across her cheeks. Resting both hands relaxed beside a small open notebook, she gazes tenderly off-frame toward golden light rippling through fluttering white curtains. Warm amber sunbeams wash diagonally over empty student chairs, glowing dust particles, and scuffed wooden floorboards. Soft nostalgic sunset tones deepen the peaceful, trusting after-school stillness.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -54,6 +66,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "scarred wooden student desk with a small open notebook",
+        "bbox": [
+          0.56,
+          0.22,
+          0.96,
+          0.78
+        ]
+      },
+      {
+        "caption": "tall sunlit classroom windows framed by fluttering sheer curtains",
+        "bbox": [
+          0.02,
+          0.02,
+          0.68,
+          0.34
+        ]
+      },
+      {
+        "caption": "empty wooden chairs receding softly into glowing sunset shafts",
+        "bbox": [
+          0.46,
+          0.66,
+          0.94,
+          0.98
+        ]
+      }
     ]
   }
 }

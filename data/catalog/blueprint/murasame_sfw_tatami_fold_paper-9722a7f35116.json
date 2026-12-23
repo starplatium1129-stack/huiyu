@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "murasame_sfw_tatami_fold_paper",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3300,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "murasame_sfw_tatami_fold_paper",
     "characterId": "murasame",
     "outfitId": "white_underkimono",
-    "title": "丛雨 · 把纸边折进菱形",
+    "title": "丛雨 · 神社和室里的折纸菱饰",
     "category": "和室手作",
     "description": "和室的矮桌上压着一叠裁齐的素纸。丛雨盘坐在垫子上，用拇指把翘起的折边沿着旧痕压成菱形。纯白棉单衣的交领整齐合拢，宽袖放在桌边，暖阳把手下的折痕照得清清楚楚。",
-    "location": "神社和室的矮桌前",
-    "action": "盘坐，用双手折好准备悬挂的菱形纸饰",
+    "location": "阳光静洒的古朴神社和室矮桌前",
+    "action": "盘坐于矮木桌前专注折叠洁白宣纸边缘，将折好的菱形纸饰轻放竹盘上",
     "timeOfDay": "上午",
     "lighting": "纸门透进的日光照清手指下的折痕",
-    "camera": "平视侧面全身坐姿，矮桌在前",
+    "camera": "calm eye-level three-quarter shot overlooking the sunlit paper-folding table",
     "mood": "专注得忘了时间",
     "sceneTags": [
       "white_kimono",
@@ -33,34 +33,83 @@
       "from_side",
       "full_body"
     ],
-    "promptProse": "Murasame sits cross-legged by the low table and presses an errant fold into a diamond as morning light crosses the tatami. Her white cotton underkimono is worn fully closed, with the wide sleeves resting at the table edge and a plain cord holding the overlap in place.",
-    "animaCaption": "She presses her thumb along the crease until the raised corner lies flat.",
+    "promptProse": "Seated cross-legged before a low cedar table inside a peaceful shrine room, she leans carefully forward to crease the crisp corner of a square sheet of white washi paper. Both hands align the symmetrical diamond fold with quiet precision beside finished origami ornaments resting neatly inside a shallow bamboo tray. Morning sunlight glides sideways through lattice windows, drawing crisp pale reflections across the glossy tabletop and woven green tatami border. Her calm, absorbed eyes stay lowered on the delicate paper edge rather than drifting outward. Sparse wooden architecture and soft natural light lend timeless focus to the traditional craft morning.",
+    "animaCaption": "She sits cross-legged at a low wooden table inside a bright traditional shrine room during a quiet morning. Using both hands carefully, she folds white washi paper into a crisp symmetrical diamond ornament beside a shallow bamboo tray. Her serene gaze remains concentrated downward on the sharp paper crease lit cleanly by slanted window sunbeams. Woven tatami mats, dark timber beams, and open garden greenery softly frame the peaceful interior behind her. A balanced three-quarter angle highlights delicate handcraft and hushed sunlit stillness.",
     "promptTokens": [
       "1girl",
       "solo",
-      "white kimono",
-      "kimono",
-      "long sleeves",
-      "sitting",
-      "paper",
-      "origami",
-      "table",
-      "tatami",
-      "indoors",
-      "sunlight",
-      "morning",
-      "from side",
-      "full body"
+      "sitting cross-legged",
+      "folding paper",
+      "washi paper",
+      "origami ornament",
+      "off-camera gaze",
+      "downcast eyes",
+      "focused expression",
+      "shrine room",
+      "low cedar table",
+      "bamboo tray",
+      "tatami mats",
+      "lattice window",
+      "morning sunlight",
+      "garden greenery",
+      "timber beams",
+      "crisp paper folds",
+      "soft shadows",
+      "quiet craft",
+      "eye-level three-quarter shot",
+      "shallow depth of field",
+      "peaceful atmosphere",
+      "warm natural light",
+      "traditional japan",
+      "minimalist interior",
+      "tactile detail",
+      "calm morning",
+      "clean composition"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.26,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "shallow bamboo tray holding finished diamond paper folds",
+        "bbox": [
+          0.58,
+          0.64,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "low cedar table with crisp white washi sheet",
+        "bbox": [
+          0.56,
+          0.06,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "lattice window letting bright morning sunlight across tatami",
+        "bbox": [
+          0.02,
+          0.02,
+          0.5,
+          0.34
+        ]
+      }
     ]
   }
 }

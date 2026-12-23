@@ -1,38 +1,58 @@
 {
   "kind": "blueprint",
   "id": "miyabi_summer_festival_fireworks_yukata",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1067,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "手持折扇侧身回眸，夜空烟花璀璨，浴衣下摆微扬，神情柔和含蓄",
-    "camera": "medium shot, low angle looking up, dramatic sky view",
+    "action": "安静地倚靠在神社高台观景石阶的朱红栏杆上，一手轻握合拢的折扇垂在身侧，微侧脸庞望向远处夜空绽开的金色花火。",
+    "camera": "略低仰的宽幅电影感斜构图，借由朱红鸟居柱体框出璀璨烟火夜空。",
     "category": "夏夜华彩",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
       "festival"
     ],
-    "description": "临海神社石阶的高台上，夜空绽放出一朵璀璨耀眼的千轮金色花火。雅身穿月夜深蓝暗纹浴衣，系着深红腰带，手持一柄精巧的折扇侧身回眸。盛大花火的光华映照在她清秀绝俗的面庞上，红色的眼瞳中罕见地流露出一丝少女特有的柔软微光。",
+    "description": "花火绽放的夏夜神社石阶高台边，她安静倚靠在朱红木栏旁轻执折扇，侧眸凝望远方夜空中层叠散落的绚丽烟火。",
     "id": "miyabi_summer_festival_fireworks_yukata",
-    "lighting": "漫天花火爆开的金色、绯红多重光晕映照脸庞与发丝",
-    "location": "神社鸟居石阶高台观景处",
-    "mood": "绚烂唯美",
+    "lighting": "远处绽放的金色与绯红花火将夜空照亮，身旁石灯笼散发温柔稳重的琥珀微光。",
+    "location": "夏夜神社鸟居石阶高台观景处",
+    "mood": "柔和、含蓄、宛如盛夏祭典里最安静动人的一瞬。",
     "negativeTokens": [],
     "outfitId": "moonlight_yukata",
-    "promptProse": "Miyabi holds the folding fan at her side and looks back from the shrine steps. Gold and crimson fireworks above the sea light her gentler expression and the edge of her sleeve.",
+    "promptProse": "She rests leaning against the vermilion wooden balustrade atop a high shrine staircase during a summer festival night, holding a slim folding fan in one hand while turning her serene gaze off-camera toward radiant blossoms of fireworks bursting across the dark sky. Along the worn stone steps rest a paper lantern, a ceramic chime token, and some fallen petals scattered by the warm night breeze. festival details frame the quiet overlook, including subtle moss tucked in stone seams, drifting trails of smoke high above the trees, glowing festival stalls far below, and amber reflections along the painted railing. Left, a towering vermilion torii pillar catches fiery golden flashes, right, dark cedar canopies silhouette against purple night haze, and behind, overlapping fireworks shower glowing sparks over the town. Brilliant ephemeral gold and crimson bursts contrast with indigo shrine shadows, in a candid angled perspective.",
     "promptTokens": [
+      "shrine staircase",
+      "summer festival",
+      "night",
+      "fireworks sky",
+      "vermilion balustrade",
+      "leaning pose",
+      "off-camera gaze",
+      "looking at fireworks",
       "folding fan",
-      "looking back",
-      "fireworks",
-      "seaside shrine",
-      "holding fan",
-      "gentle expression",
-      "shrine steps",
-      "rim light",
-      "medium shot"
+      "paper lantern",
+      "chime token",
+      "stone steps",
+      "fallen petals",
+      "mossy seams",
+      "torii pillar",
+      "cedar canopies",
+      "distant festival stalls",
+      "drifting smoke",
+      "golden sparks",
+      "crimson bursts",
+      "indigo shadows",
+      "amber lantern glow",
+      "serene expression",
+      "candid angled framing",
+      "low angled view",
+      "wide night sky",
+      "poetic festival",
+      "subtle clutter",
+      "ephemeral beauty"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "fireworks",
       "festival",
@@ -44,7 +64,42 @@
       "gazing_at_viewer"
     ],
     "timeOfDay": "夜晚",
-    "title": "星见雅 · 夏夜花火与深蓝浴衣",
-    "animaCaption": "The folding fan rests at her side as she looks back from the shrine steps beneath the fireworks."
+    "title": "星见雅 · 夏夜花火与神社高台",
+    "animaCaption": "She leans against a vermilion balustrade atop a shrine staircase at night, holding a folding fan while gazing off-camera toward radiant fireworks bursting overhead. A small paper lantern, chime token, and fallen petals rest on the stone steps. Moss seams, drifting smoke, and distant glowing stalls add festival charm. A towering torii pillar flashes gold on the left, dark cedars frame the right, and fireworks sparkle over the town behind her. Gold and crimson bursts meet indigo shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering vermilion torii pillar catching golden firework flash",
+        "bbox": [
+          0.09,
+          0.04,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "small glowing paper lantern resting on worn stone step",
+        "bbox": [
+          0.64,
+          0.68,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "radiant golden and crimson fireworks blooming in dark sky",
+        "bbox": [
+          0.09,
+          0.64,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

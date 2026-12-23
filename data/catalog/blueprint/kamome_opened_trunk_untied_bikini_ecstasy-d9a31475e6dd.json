@@ -1,41 +1,56 @@
 {
   "kind": "blueprint",
   "id": "kamome_opened_trunk_untied_bikini_ecstasy",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2350,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kamome_opened_trunk_untied_bikini_ecstasy",
     "characterId": "kushima_kamome",
     "outfitId": "marine_striped_bikini",
-    "title": "久岛鸥 · 旧皮箱上的亲密约定",
+    "title": "久岛鸥 · 航海秘密基地的旧皮箱之约",
     "category": "私密温存",
     "description": "在铺着厚绒毯的秘密基地内，巨大的复古皮箱被当成了临时桌榻。比基尼的系带被一根根解开，鸥双手支撑在箱体两角，仰起脖颈在接连不断的亲吻中娇声喘息。",
-    "recommendedSize": "832x1216",
-    "location": "secret wooden hideout decorated with ship ropes, nautical flags, and velvet rugs",
-    "action": "比基尼的系带被一根根解开，鸥双手支撑在箱体两角，仰起脖颈在接连不断的亲吻中娇声喘息",
+    "recommendedSize": "1536x960",
+    "location": "挂满粗麻船绳、彩旗与厚织地毯的木质秘密小屋",
+    "action": "安静斜倚在敞开的复古木质皮箱边沿，双手向后轻撑箱角，微仰脖颈望向屋顶斜射的午后阳光",
     "timeOfDay": "afternoon",
     "lighting": "warm dust-mote beams streaming through secret knotholes highlighting bare curves",
-    "camera": "cowboy shot, eye level",
+    "camera": "warm wide side angle emphasizing the open vintage steamer trunk, coiled hemp ropes, and sunbeams cutting through timber slats",
     "mood": "温存与柔媚",
-    "promptProse": "Inside her warm sunlit secret hideout laid with thick rugs, Kamome perches on a large antique suitcase supporting herself with both hands on its corners and tilting her head back in breathless, flushed emotion.",
+    "promptProse": "She perches lightly against the brass-cornered edge of an open vintage travel trunk inside a cozy secret wooden hideout. Both hands brace softly backward on the sturdy leather lid rims as she leans back slightly, tilting her chin upward toward golden shafts of afternoon sunlight filtering between timber beams. Her gaze drifts dreamily off-camera across the hanging nautical flags and sunlit dust motes, framed by a warm breathless smile. Thick coiled hemp ropes, old brass lanterns, and patterned woven rugs clutter the sunlit cabin floorboards with nostalgic charm. Warm amber rays illuminate every grain of weathered wood and floating speck in the hushed afternoon air.",
     "promptTokens": [
-      "sitting",
-      "suitcase",
-      "hands behind back",
-      "arched back",
-      "head back",
-      "heavy blush",
-      "parted lips",
-      "attic",
-      "rug",
-      "sunlight",
-      "warm lighting",
-      "cowboy shot"
+      "photo background",
+      "wooden secret hideout",
+      "open vintage trunk",
+      "brass-cornered luggage",
+      "perched on trunk edge",
+      "hands bracing backward",
+      "chin tilted upward",
+      "dreamy off-camera gaze",
+      "warm expectant smile",
+      "coiled hemp ropes",
+      "nautical pennant flags",
+      "patterned woven rugs",
+      "old brass lantern",
+      "afternoon sunbeams",
+      "timber wall slats",
+      "floating dust motes",
+      "nostalgic adventure mood",
+      "wide side angle",
+      "warm amber lighting",
+      "weathered wood grain",
+      "cozy cabin clutter",
+      "shallow depth of field",
+      "golden rim highlights",
+      "quiet afternoon warmth",
+      "rustic maritime props",
+      "sunlit floorboards",
+      "relaxed carefree pose"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated atop her vintage leather trunk on the plush hideout rug with both hands braced back on the corners, she arches her neck with heavy blush and parted lips as the loose ties of her sky-blue striped halter bikini slip away from her bare chest.",
+    "animaCaption": "Inside a sunlit wooden hideout packed with nautical keepsakes, she sits angled on the corner of a sturdy open vintage steamer trunk. Both hands press lightly against the leather trunk edges behind her as she tilts her head upward into warm streaming sunbeams. Her dreamy gaze follows floating dust motes near the rafters off-frame, softened by a joyful, expectant smile. Coiled hemp ship ropes, faded triangular pennants, and plush patterned rugs decorate the cozy timber interior. Rich golden afternoon light cuts diagonally across the cabin planks, highlighting nostalgic warmth and quiet adventure.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -50,6 +65,41 @@
       "nipples",
       "barefoot"
     ],
-    "nsfwProse": "The halter strings of her sky-blue and white striped nautical bikini have been untied, letting the top slip free off her bare breasts while the matching side-tie bottoms rest low on her hips."
+    "nsfwProse": "The halter strings of her sky-blue and white striped nautical bikini have been untied, letting the top slip free off her bare breasts while the matching side-tie bottoms rest low on her hips.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open brass-cornered vintage steamer trunk resting on a rug",
+        "bbox": [
+          0.54,
+          0.2,
+          0.98,
+          0.8
+        ]
+      },
+      {
+        "caption": "coiled thick hemp ship ropes beside weathered wooden crates",
+        "bbox": [
+          0.46,
+          0.02,
+          0.86,
+          0.24
+        ]
+      },
+      {
+        "caption": "strung nautical pennant flags hanging beneath sunlit rafters",
+        "bbox": [
+          0.02,
+          0.08,
+          0.28,
+          0.92
+        ]
+      }
+    ]
   }
 }

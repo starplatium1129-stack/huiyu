@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_vintage_shirt_open",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1843,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yamada_ryo_r18_vintage_shirt_open",
     "characterId": "yamada_ryo",
-    "title": "山田凉 · 宽大古着衬衫下的真空诱惑",
+    "title": "山田凉 · 昏暗复古公寓的深夜独坐",
     "category": "私密情欲",
     "outfitId": "shimokitazawa_vintage",
     "adult": true,
@@ -16,30 +16,40 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "下北泽昏暗合租公寓的旧榻榻米上，凉仅穿着一件宽大的橄榄绿古着纽扣衬衫，扣子敞开露出锁骨、平坦微凹的小腹和白皙挺立的胸尖。修长双腿懒散交叠，一手撑着地板一手随意揉抚湿润的腿间，三白眼眸透着难以抗拒的禁欲与反差色气——「看傻了吗？今天被你看到了，那借我的钱就一笔勾销吧。」",
-    "action": "仅穿宽大衬衫半卧榻榻米，扣子全敞，一手撑地一手抚弄腿心",
-    "location": "下北泽昏暗复古公寓单间",
+    "action": "慵懒半卧于铺着素色薄垫的榻榻米上，一手轻撑地板，另一手轻搭膝边，神情淡然望向墙角黑胶唱片架",
+    "location": "深夜灯光微黄、摆放着旧音响与榻榻米的下北泽复古单间",
     "timeOfDay": "夜晚",
     "mood": "散漫妖娆",
     "lighting": "复古暖色落地纸灯与阴影边缘",
-    "camera": "cowboy shot, slightly high angle, intimate framing",
+    "camera": "moody low diagonal angle across the woven tatami mats, vintage stereo stack, and warm floor-lamp shadow pool",
     "promptTokens": [
-      "adult",
-      "open oversized shirt",
-      "green shirt",
-      "topless",
-      "bare breasts",
-      "pink nipples",
-      "exposed pussy",
-      "female masturbation",
-      "tatami floor",
-      "blush",
-      "mole under eye",
-      "night",
-      "cowboy shot",
-      "reclining",
-      "hand on floor",
-      "warm lighting",
-      "high angle"
+      "photo background",
+      "vintage japanese apartment",
+      "woven tatami mats",
+      "reclining on cushion",
+      "palm braced on floor",
+      "cool aloof gaze",
+      "off-camera distant look",
+      "vinyl record crates",
+      "old stereo amplifier",
+      "coiled instrument cables",
+      "resting bass silhouette",
+      "paper floor lamp",
+      "warm tungsten glow",
+      "dim amber shadows",
+      "textured plaster wall",
+      "low diagonal angle",
+      "indie late-night mood",
+      "compact cozy room",
+      "shallow depth of field",
+      "relaxed solitary pause",
+      "muted retro tones",
+      "soft evening hush",
+      "cluttered creative nook",
+      "wooden shelf racks",
+      "peaceful unhurried calm",
+      "ambient night shadow",
+      "subtle retro grain"
     ],
     "sceneTags": [
       "apartment",
@@ -53,12 +63,47 @@
       "mole_under_eye",
       "flushed"
     ],
-    "promptProse": "Sprawled lazily on the apartment floor wearing only an open oversized vintage shirt that parts over bare breasts and porcelain skin, she slips one hand between her parted thighs with an aloof, captivating gaze.",
+    "promptProse": "She lounges casually across worn woven tatami mats inside a compact, softly cluttered vintage apartment late at night. With one palm braced lazily against the floor cushion behind her, she rests her opposite hand calmly near her knee in unhurried solitude. Her cool, aloof gaze wanders off-camera toward neatly stacked vinyl record crates glowing softly in the amber corner. An old silver stereo amplifier, coiled instrument cables, and a resting bass guitar silhouette quietly against textured plastered walls. Dim warm tungsten light from a low paper floor lamp pools gently across the room, sculpting peaceful indie-night shadows.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "One hand supports her on the tatami beneath the open vintage shirt."
+    "animaCaption": "Inside a dimly lit vintage Japanese apartment at night, she reclines lazily against a thin floor cushion across woven tatami mats. One hand props her posture easily against the floor while the other rests relaxed beside her drawn knee. Her composed, detached gaze drifts off-frame toward rows of vinyl sleeves and shadowed musical equipment against the wall. An old brushed-metal amplifier, tangled guitar cables, and wooden shelving softly absorb the warm tungsten glow. Intimate muted amber shadows fill the quiet compact room with calm late-night indie atmosphere.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing low paper floor lamp casting warm amber light",
+        "bbox": [
+          0.16,
+          0.72,
+          0.64,
+          0.94
+        ]
+      },
+      {
+        "caption": "stacked vinyl record crates beside old silver stereo amplifier",
+        "bbox": [
+          0.26,
+          0.04,
+          0.76,
+          0.3
+        ]
+      },
+      {
+        "caption": "woven tatami floor mats with a soft dark cushion",
+        "bbox": [
+          0.64,
+          0.04,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

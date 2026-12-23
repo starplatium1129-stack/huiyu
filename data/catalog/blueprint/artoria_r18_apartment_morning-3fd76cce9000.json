@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "artoria_r18_apartment_morning",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 145,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "artoria_r18_apartment_morning",
-    "title": "阿尔托莉雅 · 公寓晨光",
+    "title": "阿尔托莉雅 · 公寓清晨阳光床沿",
     "category": "成人",
     "characterId": "artoria_pendragon",
-    "description": "阿尔托莉雅独坐在卫宫宅卧室床沿，宽松白衬衫敞至腰际。她把双臂举过头顶伸展，裸露胸部随动作抬起，一腿屈在床面、另一腿垂向地板；晨光穿过窗纱照亮肌肤与散开的金发。她用膝间夹住滑落衣摆，翠绿眼睛仍带着骑士般认真，却因私密晨间姿态染红耳尖。",
-    "location": "冬木市卫宫宅卧室",
-    "action": "独坐床沿举臂伸展，白衬衫敞至腰际，一腿屈起夹住衣摆，晨光照亮裸露胸线与潮红神情",
+    "description": "清晨第一缕明亮日光斜照进简朴洁净的卧室，木地板被染上淡金色，窗外隐约传来宁静晨意。",
+    "location": "阳光洒满的清晨简洁卧室。",
+    "action": "端坐在铺着浅色棉被的床沿，双手舒展轻撑身侧床垫，仰首轻望百叶窗外亮起的清澈晨空。",
     "timeOfDay": "清晨",
-    "lighting": "bright morning sun through curtains",
-    "camera": "soft slightly low three-quarter bedside angle catching backlit morning curtains, stretched arms, and unbuttoned oversized white shirt, medium shot",
-    "mood": "恬淡亲和",
+    "lighting": "百叶窗缝隙透入锐利清亮的晨光光带，在浅灰墙面与木桌上形成柔和反射。",
+    "camera": "斜侧低角度抓拍，床单褶皱与木质床头柜构成自然前景，阳光斜切画面。",
+    "mood": "清爽、宁静、苏醒",
     "sceneTags": [
       "apartment_bedroom",
       "bed",
@@ -28,33 +28,42 @@
       "backlighting",
       "depth_of_field"
     ],
-    "promptProse": "Captured from a soft slightly low three-quarter perspective beside the morning-lit apartment bed, Artoria stretches sleepily on the mattress edge with her oversized white cotton shirt hanging open topless, one leg tucked and the other reaching for the floor in backlit curtain light.",
+    "promptProse": "She sits calmly on the edge of a freshly sunlit bed, bracing both hands gently on the soft mattress while turning her gaze off-camera toward glowing morning blinds. A small wooden bedside table holds a plain alarm clock, a clear glass of water, and a folded linen cloth. Creased bedsheets, a stray book, and morning dust flecks add genuine waking-hour clutter. Smooth plaster walls framed by a simple wooden doorway line the left side, while tall slatted blinds on the right cast bright golden bars across polished timber flooring. Crisp warm sunrise light collides cleanly against cool indigo indoor shade as floating dust motes drift peacefully, captured from a candid low angle.",
     "promptTokens": [
-      "bedroom",
-      "oversized white shirt",
-      "long sleeves",
-      "cotton",
-      "open clothes",
-      "topless",
       "sitting on bed edge",
-      "stretching",
-      "raised arms",
-      "one leg folded",
-      "morning sunlight",
-      "sheer curtains",
-      "soft blush",
-      "slightly low angle",
-      "three-quarter view",
-      "backlighting",
-      "medium shot",
-      "depth of field"
+      "hands on mattress",
+      "off-camera gaze",
+      "looking at morning light",
+      "morning bedroom",
+      "simple apartment",
+      "sunlit bedsheets",
+      "wooden nightstand",
+      "alarm clock",
+      "glass of water",
+      "folded cloth",
+      "bedside book",
+      "plaster wall",
+      "wooden doorway",
+      "slatted window blinds",
+      "polished wood floor",
+      "golden light bars",
+      "cool morning shade",
+      "crisp contrast",
+      "floating dust motes",
+      "fresh mood",
+      "quiet awakening",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
     "negativeTokens": [
       "armor",
       "sword",
       "castle"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -75,6 +84,41 @@
       "ahoge",
       "fate/stay_night"
     ],
-    "animaCaption": "Captured from a soft slightly low three-quarter angle beside the sunlit apartment bed, Artoria stretches with raised arms in an unbuttoned oversized white shirt parted open topless, one leg folded on the mattress and the other reaching the floor in warm morning curtain glow."
+    "animaCaption": "She sits quietly along the edge of a morning bed, resting both palms on the mattress while gazing off-camera toward sunlit blinds. A compact nightstand carries an alarm clock, a water glass, and a neat cloth. Rumpled cotton sheets and a bedside book add authentic early-morning clutter. A simple plaster wall and doorway frame the left, while bright slatted blinds paint golden stripes across the right floor. Warm fresh sunrise cuts sharply through cool morning shadows as tiny dust particles float lazily, shot from a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden nightstand holding alarm clock and glass of water",
+        "bbox": [
+          0.54,
+          0.08,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "tall slatted window blinds glowing with bright morning sun",
+        "bbox": [
+          0.08,
+          0.72,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "polished wood floor striped with golden sunlight bars",
+        "bbox": [
+          0.76,
+          0.24,
+          0.96,
+          0.84
+        ]
+      }
+    ]
   }
 }

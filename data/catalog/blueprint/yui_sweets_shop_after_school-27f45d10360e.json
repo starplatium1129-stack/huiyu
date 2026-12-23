@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yui_sweets_shop_after_school",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 355,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "yui_sweets_shop_after_school",
     "title": "由比滨结衣 · 放学后的甜品店",
@@ -13,11 +13,11 @@
     "outfitId": "sobu_uniform",
     "adult": false,
     "description": "放学后的咖啡馆里，结衣捧着草莓奶油可丽饼，开心地咬下一口。柔和的灯光映着她泛红的脸颊，笑意怎么也藏不住——「这家的可丽饼真的很好吃！下次放学以后，我们也一起来吧。」",
-    "location": "商店街甜品店",
-    "action": "捧着草莓奶油可丽饼品尝，开心地微笑",
+    "location": "午后阳光暖洋洋的商店街甜品店露台小桌",
+    "action": "坐在遮阳伞下的小圆桌旁，双手捧着满满草莓奶油的可丽饼准备品尝，脸上绽放甜美灿烂的笑容",
     "timeOfDay": "afternoon",
     "lighting": "window_light",
-    "camera": "three quarter view, medium shot",
+    "camera": "cheerful sunlit outdoor cafe framing across the crepe wrap toward lively warm shopping-street awnings",
     "mood": "明媚欢欣",
     "sceneTags": [
       "dessert_shop",
@@ -30,32 +30,80 @@
       "sweets",
       "afternoon"
     ],
-    "promptProse": "Seated at a cozy shopping-street sweets cafe after school in her Sobu High School blazer and pink cardigan, Yui cradles a freshly folded strawberry-and-whipped-cream crepe in both hands. Taking a delighted bite with softly flushed cheeks, she beams across the wooden table with unmistakable after-school cheer. Warm afternoon sunlight through the cafe window brightens the sliced strawberries, cream swirls, and her lively smile.",
+    "promptProse": "Along a cheerful afternoon shopping street just beside a cozy dessert parlor terrace, warm sunlight slips warmly beneath striped canvas umbrellas onto neat round cafe tables. Seated eagerly on a slender painted wire chair, she cradles a tall paper-wrapped crepe overflowing with fresh ruby strawberries and fluffy whipped cream in both hands. Her eyes crinkle sweetly into an exuberant joyful smile just before taking her very first delighted bite. Warm storefront glass, chalkboard dessert menus, and potted flower boxes frame the lively pedestrian alley receding smoothly into golden afternoon haze. The bright outdoor framing bursts with after-school sweetness, approachable warmth, and sparkling sunny optimism.",
     "promptTokens": [
-      "sitting",
-      "holding food",
-      "crepe",
-      "strawberry",
-      "whipped cream",
-      "eating",
-      "happy smile",
-      "blush",
-      "cafe",
-      "table",
-      "indoors",
-      "afternoon",
-      "window light",
-      "three quarter view",
-      "medium shot"
+      "street sweets shop",
+      "outdoor cafe terrace",
+      "round terrace table",
+      "strawberry cream crepe",
+      "paper crepe wrap",
+      "striped canvas umbrella",
+      "chalkboard menu",
+      "potted flower boxes",
+      "shopping street alley",
+      "warm afternoon sun",
+      "painted wire chair",
+      "seated eager pose",
+      "holding crepe",
+      "radiant sweet smile",
+      "off-camera gaze",
+      "after school joy",
+      "appetizing whipped cream",
+      "ruby strawberries",
+      "golden sidewalk light",
+      "lively atmosphere",
+      "crisp daylight",
+      "cheerful wide framing",
+      "shallow depth of field",
+      "soft storefront bokeh",
+      "vibrant warm palette",
+      "detailed streetscape",
+      "photo background",
+      "1girl"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Seated at the wooden cafe table in her school uniform and pink cardigan, Yui holds a strawberry-and-cream crepe with both hands and takes a happy bite with flushed cheeks. Warm afternoon window light brightens her cheerful smile and the dessert.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits cheerfully at a sunlit outdoor round table outside a charming neighborhood sweets shop on a warm afternoon. Holding a fluffy strawberry whipped-cream crepe lovingly in both hands, she beams with a radiant joyful smile filled with excitement. Crisp striped awnings, chalkboard menus, and blooming window planters line the cozy shopping street blurring gently behind her. Golden daylight dances across chilled drink tumblers and smooth tiled sidewalk edges beneath her chair. The bright candid shot captures sweet after-school happiness, appetizing dessert detail, and carefree warm charm.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "strawberry crepe",
+        "bbox": [
+          0.42,
+          0.4,
+          0.64,
+          0.58
+        ]
+      },
+      {
+        "caption": "round cafe table",
+        "bbox": [
+          0.62,
+          0.2,
+          0.96,
+          0.86
+        ]
+      },
+      {
+        "caption": "chalkboard menu",
+        "bbox": [
+          0.2,
+          0.72,
+          0.62,
+          0.94
+        ]
+      }
+    ]
   }
 }

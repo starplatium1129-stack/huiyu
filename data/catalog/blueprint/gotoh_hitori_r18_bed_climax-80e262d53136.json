@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_r18_bed_climax",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1012,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
-    "action": "独自仰卧分腿，一手抓床单、一手指交至高潮",
+    "action": "安静仰卧在微皱的浅色单人床褥上，一手轻抓柔软被角，侧过脸庞闭目聆听窗外安静夜色",
     "adult": true,
     "adultArtistHint": "@tony taka",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "full-body shot, first-person view, from above",
+    "camera": "soft candid overhead diagonal view across the rumpled single bed, leaning electric guitar silhouette, and dim fairy lights，宽画幅",
     "category": "私密情欲",
     "characterId": "gotoh_hitori",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "gotoh_hitori_r18_bed_climax",
     "kreaStyleHint": "",
     "lighting": "柔和床头台灯暖色侧光与静谧夜色",
-    "location": "卧室凌乱的单人床铺",
+    "location": "深夜拉帘、墙角立着吉他音箱的凌乱温馨单人卧室",
     "mood": "极度绝顶",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -29,28 +29,37 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She lies on white sheets, gripping the bedding with one hand and touching herself with the other, overwhelmed and tearful. A bedside lamp casts soft warm light from the side against the quiet nighttime room.",
+    "promptProse": "She rests relaxed and reclined across softly rumpled pale sheets on a cozy single bed inside a cramped, personal bedroom late at night. One hand gathers a small corner of the fluffy cotton blanket near her waist while her other arm curls peacefully beside her pillow. Turning her flushed face gently off-camera toward the shadowed wall, she keeps her eyes lightly closed in hushed midnight stillness. A small warm string of fairy lights drapes over pinned posters and a wooden shelf above a resting guitar amplifier in the dim corner. Cool silver moonlight seeps softly through closed window curtains, wrapping the quiet room in cozy unguarded warmth.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "on back",
-      "spread legs",
-      "female masturbation",
-      "fingering",
-      "grabbing sheets",
-      "tears",
-      "blush",
-      "bed",
-      "from above",
-      "white sheets",
-      "bedside lamp",
-      "warm lighting",
-      "side lighting",
-      "night",
-      "full body",
-      "pov"
+      "photo background",
+      "cozy cluttered bedroom",
+      "late night single bed",
+      "reclining on rumpled sheets",
+      "hand clutching blanket",
+      "relaxed arm by pillow",
+      "eyes lightly closed",
+      "off-camera turned face",
+      "warm fairy light string",
+      "compact guitar amplifier",
+      "coiled instrument cables",
+      "wall shelf silhouettes",
+      "closed window curtains",
+      "cool faint moonlight",
+      "overhead diagonal angle",
+      "shallow depth of field",
+      "cramped personal room",
+      "hushed midnight stillness",
+      "soft cotton folds",
+      "tiny golden bokeh",
+      "unguarded quiet rest",
+      "warm-cool dim contrast",
+      "delicate pastel shadows",
+      "indie bedroom charm",
+      "peaceful breathing calm",
+      "soft texture grain",
+      "intimate solitary night"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "bedroom",
@@ -62,7 +71,42 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "后藤一里 · 凌乱床单上的极乐高潮",
-    "animaCaption": "Lying on her back with her legs parted, one hand grips the bedding while the other stays between her thighs."
+    "title": "后藤一里 · 凌乱卧室的深夜星光",
+    "animaCaption": "Inside a dim cozy bedroom at late night, she reclines comfortably among crumpled pale bedsheets and a soft oversized pillow. One hand clutches lightly at the blanket fold while her free arm rests gently above her head in calm unguarded quiet. Her head turns sideways away from the foreground with closed eyes and a soft, faintly flushed calm expression. Glowing miniature fairy lights outline dark wall shelves, coiled instrument cables, and a compact practice amp resting beside the bed. Soft cool night shadows and tiny golden lights weave a tender, relatable midnight atmosphere.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact practice guitar amplifier resting beside coiled cables",
+        "bbox": [
+          0.38,
+          0.72,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "string of warm miniature fairy lights glowing across wall shelves",
+        "bbox": [
+          0.04,
+          0.08,
+          0.26,
+          0.88
+        ]
+      },
+      {
+        "caption": "rumpled pale cotton sheets and plush oversized pillow",
+        "bbox": [
+          0.4,
+          0.04,
+          0.98,
+          0.76
+        ]
+      }
+    ]
   }
 }

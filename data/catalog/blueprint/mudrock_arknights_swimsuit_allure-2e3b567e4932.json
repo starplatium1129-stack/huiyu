@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3237,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mudrock_arknights_swimsuit_allure",
     "characterId": "mudrock_arknights",
-    "title": "泥岩 · 晒暖巨石上拂去脚踝砂砾的宁静休憩",
+    "title": "泥岩 · 晒暖巨石上的海风小憩",
     "category": "夏日海滩",
-    "action": "坐在海风吹拂的巨型平坦花岗岩暖石上，俯身用湿毛巾轻轻擦拭小腿上的白沙，神态恬淡柔和",
-    "location": "烈阳晒透的热带海角花岗岩礁石滩",
+    "action": "坐在海风轻拂的平坦花岗岩暖石上，俯身轻轻拂去脚踝白沙，神态恬淡柔和",
+    "location": "阳光晒透的热带海角花岗岩礁石滩",
     "timeOfDay": "午后艳阳",
     "lighting": "午后阳光将厚重的岩石晒得滚烫，明亮的白光在纯白短发与灰白泳装上投下立体清晰的柔和阴影",
-    "camera": "medium full shot, side angle, grounded and warm earth tones, peaceful domestic scale",
+    "camera": "gentle side three-quarter framing, warm tropical afternoon light",
     "mood": "卸下重甲后的质朴安详、宁静温柔与大地的庇佑",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "脱下了沉重的外骨骼装甲，阳光毫无阻碍地洒在白皙无暇的雪肌上。泥岩曲起修长双腿坐在被晒得温热的平坦巨石表面，双手捏着湿润棉巾仔细擦掉脚踝沾上的细沙。恶魔般的双角在阳光下温润如玉，她察觉到你的脚步，抬起赤红双眸，露出极其罕见而温婉的微笑——「阳光很暖，像沃伦姆德难得晴朗的秋天……没有风暴，也没有战斗。博士，这一刻的平静，就是泥岩最想守护的事物。」",
     "outfitId": "basalt_wrap_bandeau_swimsuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -40,24 +40,72 @@
       "warm_sunlight"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "white hair",
-      "horns",
-      "slate gray wrap bikini",
-      "sitting on warm rock",
-      "wiping sand off legs with towel",
-      "warm sunlight",
-      "sunny coastal rocks",
-      "gentle peaceful smile",
-      "bare shoulders",
-      "depth of field",
-      "cinematic lighting"
+      "tropical granite rocks",
+      "sun warmed boulder",
+      "coastal cove",
+      "seated pose",
+      "leaning forward",
+      "brushing white sand",
+      "gentle fingertips",
+      "lowered gaze",
+      "serene expression",
+      "turquoise cove water",
+      "rippling sea",
+      "afternoon sunshine",
+      "pale stone texture",
+      "salt bleached driftwood",
+      "coastal grass",
+      "clear azure sky",
+      "sea breeze",
+      "tranquil warmth",
+      "unguarded peace",
+      "side framing",
+      "three quarter composition",
+      "bright natural light",
+      "soft rock shadows",
+      "crisp sand grains",
+      "relaxing moment",
+      "shallow depth"
     ],
     "negativeTokens": [],
-    "promptProse": "Mudrock from Arknights sits serenely upon a sun-warmed boulder in her textured slate-gray wrap bikini, gently brushing sand from her ankles with a small towel, her crimson eyes softening in warm midday light.",
-    "animaCaption": "Warm coastal breezes caress her alabaster skin as she savors peaceful sunlit respite free from heavy armor.",
+    "promptProse": "Seated comfortably across a broad sun-warmed slab of pale granite rock overlooking a breezy tropical cove, she folds one knee smoothly toward her chest. Bending forward unhurriedly, her fingertips gently brush fine clinging grains of white sand off her ankle with quiet care. Her calm eyes remain softly lowered toward her work, carrying a serene, unguarded expression free of hurry. Sparkling turquoise cove water ripples gently below smooth mossy boulders, glistening under vibrant afternoon sunshine. Salt-bleached driftwood and wispy coastal grass soften the upper edge beneath a clear azure sky.",
+    "animaCaption": "She sits quietly on a flat sun-warmed granite boulder overlooking a peaceful tropical cove. Leaning forward smoothly, she brushes pale dry grains of sand from her ankle with gentle, relaxed fingertips. Her lowered gaze holds a soft, serene expression warmed by steady afternoon sunlight and gentle sea wind. Luminous turquoise water ripples past smooth coastal stones and salt-bleached driftwood scattered below the rocky ledge. The side three-quarter framing celebrates tranquil warmth, pale stone textures, and unhurried coastal peace.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "broad flat sun-warmed granite coastal boulder",
+        "bbox": [
+          0.46,
+          0.04,
+          0.98,
+          0.92
+        ]
+      },
+      {
+        "caption": "sparkling turquoise tropical cove water below rocks",
+        "bbox": [
+          0.16,
+          0.56,
+          0.54,
+          1
+        ]
+      },
+      {
+        "caption": "salt-bleached driftwood and coastal grass tufts",
+        "bbox": [
+          0.36,
+          0,
+          0.64,
+          0.26
+        ]
+      }
+    ]
   }
 }

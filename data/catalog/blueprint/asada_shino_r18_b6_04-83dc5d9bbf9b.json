@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_r18_b6_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1386,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:56:58.339361800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "asada_shino_r18_b6_04",
-    "title": "朝田诗乃 · 抱紧模型枪床褥深处的安全感宣泄",
+    "title": "朝田诗乃 · 深夜床褥间的安静依偎",
     "category": "私密自持",
     "characterId": "asada_shino",
     "description": "将用来做脱敏治疗的模型手枪紧紧搂在胸前。诗乃完全赤裸地仰躺在单人床上，灰棕色中长发散乱。手指在滚烫泥泞的私处深处疯狂抽送，身体随着剧烈的快感一阵阵挺起，眼角流出战胜恐惧后的幸福泪水——「桐人……是你拯救了我……现在换我……把整颗心都交给你……哈啊……」",
-    "location": "诗乃卧室小床·深夜",
-    "action": "仰卧小床抱模型手枪全裸自抚抽送，长腿分开展露湿润，眼泛泪光绝顶高潮",
+    "location": "安静卧室小床·深夜",
+    "action": "侧卧在微皱棉被中，手指轻搭床边折起的小型金属模型模型旁，偏头凝望夜色窗帘寻求安稳",
     "timeOfDay": "night",
     "lighting": "silver_moonlight",
-    "camera": "three-quarter view, cowboy shot",
+    "camera": "intimate low side framing, cool moonlight through curtains",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
@@ -30,30 +30,41 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "Lying on her back across the narrow moonlit bed, Sinon keeps a model handgun resting on the wooden nightstand while holding one hand softly over her heart under cool light through the curtains.",
+    "promptProse": "Reclining quietly on her side across a soft rumpled mattress inside a small silent bedroom late at night, she curls loosely into the folded layers of a pale cotton duvet. One relaxed hand rests gently beside a compact matte-metal display model sitting safely on the nightstand corner, grounding her in calm familiarity. Turning her face sideways toward sheer fluttering curtains, she wears a quiet, comforted expression as pale moonlight slips softly across her brow. Cool indigo shadows fill the narrow space around stacked paperbacks, a turned-off bedside lamp, and neat shelf edges. A faint blue glow from the quiet street outside renders the intimate midnight room serene, hushed, and deeply protective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bedroom",
-      "nude",
-      "lying",
-      "on back",
-      "bed",
-      "handgun on nightstand",
-      "nightstand",
-      "tears",
-      "moonlight",
-      "hand on chest",
-      "curtains",
-      "three-quarter view",
-      "cowboy shot"
+      "photo background",
+      "quiet bedroom",
+      "rumpled cotton duvet",
+      "single bed",
+      "reclining side pose",
+      "relaxed hand",
+      "sideways gaze",
+      "comforted expression",
+      "sheer curtains",
+      "pale moonlight",
+      "wooden nightstand",
+      "matte metal model",
+      "stacked paperbacks",
+      "unlit bedside lamp",
+      "indigo shadows",
+      "midnight stillness",
+      "soft fabric folds",
+      "protective mood",
+      "cool blue palette",
+      "window glow",
+      "low side framing",
+      "intimate atmosphere",
+      "shallow depth",
+      "tactile bedding",
+      "peaceful silence",
+      "soft rim light"
     ],
     "negativeTokens": [
       "gun on body",
       "gun between legs",
       "gun near crotch"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -70,7 +81,42 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back on the moonlit bed with a model handgun resting safely aside on the nightstand, Sinon keeps one hand over her chest with misty eyes.",
-    "compositionIntent": "single"
+    "animaCaption": "She curls softly on her side atop a rumpled duvet inside a quiet bedroom late at night. One hand rests lightly near a bedside table holding a small matte-metal display model and neat stack of books. Gazing sideways toward pale moonlight filtering through sheer curtains, she holds a gentle, comforted expression seeking quiet calm. Deep indigo shadows envelop the unlit desk lamp, timber headboard, and plain wall behind the bed. The low intimate framing evokes hush, softness, and reassuring late-night stillness.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.16,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "soft single bed with rumpled pale cotton duvet",
+        "bbox": [
+          0.34,
+          0.02,
+          0.98,
+          0.84
+        ]
+      },
+      {
+        "caption": "sheer bedroom curtains glowing softly with moonlight",
+        "bbox": [
+          0,
+          0.66,
+          0.56,
+          1
+        ]
+      },
+      {
+        "caption": "wooden nightstand holding stacked books and unlit lamp",
+        "bbox": [
+          0.42,
+          0.72,
+          0.86,
+          0.98
+        ]
+      }
+    ]
   }
 }

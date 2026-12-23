@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_guitar_strings",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2967,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_guitar_strings",
     "characterId": "wakaba_mutsumi_arknights",
@@ -12,11 +12,11 @@
     "title": "若叶睦 · 换好的一根弦",
     "category": "泰拉日常",
     "description": "换好琴弦后，她轻拨了几下，低头听音准。确认没有问题，睦才把调音器收回琴盒。",
-    "location": "排练室",
-    "action": "坐着检查吉他的琴弦",
+    "location": "午后安静的木地板排练室",
+    "action": "坐于折叠椅上微倾身体，指尖轻拨刚换好的亮银琴弦检查音准，神情安静垂眸",
     "timeOfDay": "下午",
     "lighting": "排练室柔光",
-    "camera": "slightly high angle, three-quarter view, medium shot",
+    "camera": "wide quiet afternoon studio shot framing the folding chair, guitar neck, tuner clip, and sunlit wall",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -28,29 +28,80 @@
       "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Framed from a steady slightly high three-quarter angle inside a music rehearsal studio, Mutsumi sits on a folding chair with her electric guitar across her lap, clipping excess nickel string wire with small cutters. Her open velvet case, string packets, and clip-on tuner rest near the amplifiers in soft studio light.",
-    "animaCaption": "Viewed from a focused slightly high three-quarter angle in a quiet rehearsal room, Mutsumi rests her electric guitar across her knees and trims a newly wound string with wire cutters beside her open velvet-lined case.",
+    "promptProse": "She sits quietly upright on a dark metal folding chair inside a tidy afternoon rehearsal room filled with soft indirect daylight. Resting an acoustic-electric guitar gently across her knee, she lightly plucks a newly strung gleaming silver wire with her thumb while listening to the faint sustained ring. A tiny clip-on tuner rests securely on the headstock alongside a small brass wire cutter and coiled extra string packet sitting on the wooden stool beside her. Muted acoustic panels and a pale plaster wall absorb gentle warm light filtering down from high frosted windows. Her composed, unhurried downward gaze rests steadily on the neat tuning pegs in tranquil focus.",
+    "animaCaption": "Seated calmly on a folding chair inside a hushed afternoon practice room, she bends slightly over a freshly restrung guitar. Her fingertip gently tests a gleaming new silver string while checking the silent response of the clip-on headstock tuner. Small wire cutters and spare string envelopes sit neatly upon a side stool in soft natural light. Pale walls and dark acoustic foam absorb the quiet warmth filtering through high frosted panes. Her serene downward gaze captures patient craftsmanship and quiet musical poise.",
     "promptTokens": [
-      "sitting on chair",
-      "electric guitar on lap",
-      "holding string cutters",
-      "clipping guitar string",
-      "open guitar case",
-      "guitar tuner",
-      "guitar pick",
-      "music rehearsal studio",
-      "soft studio lighting",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "rehearsal room",
+      "afternoon daylight",
+      "folding chair",
+      "seated upright",
+      "guitar across knee",
+      "newly strung silver string",
+      "plucking string",
+      "clip-on tuner",
+      "headstock tuning pegs",
+      "wire cutters",
+      "spare string packet",
+      "wooden side stool",
+      "acoustic foam panels",
+      "frosted high windows",
+      "soft indirect light",
+      "downward gaze",
+      "composed serenity",
+      "wide studio shot",
+      "shallow depth of field",
+      "patient craft",
+      "quiet afternoon",
+      "clean neutral palette",
+      "gentle shadows",
+      "warm wood grain",
+      "musical poise",
+      "minimalist space",
+      "calm atmosphere",
+      "subtle rim light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "guitar and tuner",
+        "bbox": [
+          0.44,
+          0.3,
+          0.78,
+          0.68
+        ]
+      },
+      {
+        "caption": "side stool with tools",
+        "bbox": [
+          0.58,
+          0.7,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "frosted window",
+        "bbox": [
+          0.08,
+          0.06,
+          0.48,
+          0.3
+        ]
+      }
+    ]
   }
 }

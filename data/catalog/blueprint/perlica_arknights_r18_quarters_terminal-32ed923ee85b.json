@@ -1,49 +1,63 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_r18_quarters_terminal",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 722,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐在床沿，制服领扣松开，一手轻抚耳侧发丝，转向画面外同伴。",
+    "action": "安静坐在铺着深色床单的窄床边沿，一手轻扶床沿微凉的金属边框，另一手抬起轻拢耳侧发丝，侧首凝视悬浮在一旁的淡青色全息终端数据。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "微低斜侧构图，借全息数据微光营造安静私密的夜间舱室氛围。",
     "category": "成人",
     "characterId": "perlica_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜安静的指挥官舱室内，解开制服全部领扣的佩丽卡坐在床沿，修长笔直的美腿在微弱的终端蓝光下散发着知性而性感的魅力。她抬手轻抚发丝低语——「所有开拓日志与指令均已归档……管理员，现在已经没有任何人能打扰我们的私人汇报了。」",
+    "description": "安静的夜间私人舱室里，终端屏幕投射出柔和的淡青光线，她坐在窄床边缘轻拢耳侧碎发，目光专注地落在滚动的数据面板上。",
     "id": "perlica_arknights_r18_quarters_terminal",
     "kreaStyleHint": "",
-    "lighting": "screen glow and dim lamp",
-    "location": "终末地私人舱室",
-    "mood": "卸下严谨",
+    "lighting": "全息终端的清冷淡青光晕映亮她的侧脸与指尖，与床头低矮暖琥珀阅读灯形成科技与居家的柔和反差。",
+    "location": "科幻私人舱室终端床沿",
+    "mood": "静谧科技、夜间专注、柔和私密、微凉安宁",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "greenhouse_facility_uniform",
-    "promptProse": "Perlica sits on the bunk edge in her open white jacket, shirt and charcoal trousers, smoothing her hair as she turns toward the off-frame Administrator. Blue terminal light balances the dim cabin lamp.",
+    "promptProse": "She sits on the edge of a recessed berth in sci-fi quarters at night, bracing one hand athe brushed alloy bed rail the other tucking hair behind her ear, her focused gaze angled toward a floating pale cyan data terminal. The wall-mounted desk beside the bed holds an insulated tumbler, a closed metallic clipboard, and a docking pad glowing with steady amber indicator lights. Clutter stays restrained, including a coiled fiber cable resting beside the pillow, a folded corner of quilted bedding, and a magnetic stylus clipped to the terminal frame. On the left vertical bulkhead ribbing frames recessed ventilation louvers, while on the right a dark viewport reflects quiet interior gagainst faint orbital starlight, and shadow panels recede athe rear wall. Cool translucent cyan terminal luminescence contrasts warm amber bedside highlights as fine dust floats in the beam, from a candid angle.",
     "promptTokens": [
-      "cyan piping",
-      "adult",
-      "open white cropped jacket",
-      "open work shirt",
-      "charcoal pants",
-      "sitting on bed edge",
-      "touching hair",
-      "terminal",
-      "night",
-      "sitting on bunk",
-      "smoothing hair",
-      "turning",
-      "terminal light",
-      "cabin lamp"
+      "sci-fi private quarters",
+      "sitting on bunk edge",
+      "resting on metal rail",
+      "off-camera gaze",
+      "tucking hair behind ear",
+      "looking at hologram",
+      "pale cyan data terminal",
+      "floating screen glow",
+      "wall-mounted cabin desk",
+      "insulated tumbler",
+      "metallic clipboard",
+      "amber docking pad",
+      "coiled fiber cable",
+      "dark quilted bedding",
+      "magnetic stylus",
+      "vertical bulkhead ribbing",
+      "ventilation louvers",
+      "narrow orbital viewport",
+      "faint starlight reflection",
+      "matte shadow panels",
+      "cool cyan luminescence",
+      "warm amber bedside light",
+      "warm cool contrast",
+      "quiet night focus",
+      "candid low angle",
+      "three-quarter view",
+      "shallow depth of field",
+      "cinematic sci-fi lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "quarters",
@@ -53,7 +67,42 @@
       "uniform"
     ],
     "timeOfDay": "夜晚",
-    "title": "佩丽卡 · 舱室终端",
-    "animaCaption": "She turns toward the off-frame Administrator while smoothing her hair."
+    "title": "佩丽卡 · 舱室终端的夜色微光",
+    "animaCaption": "She sits on the edge of a recessed sci-fi bunk at night, resting one hand on the metal rail while tucking hair behind her ear and gazing at a glowing cyan terminal. The wall desk holds an insulated tumbler, a metallic clipboard, and an amber docking pad. Clutter includes a coiled fiber cable, dark quilted bedding, and a magnetic stylus. Bulkhead ribbing stands left, a dark viewport reflects starlight right, and matte panels enclose the background. Cool cyan glow contrasts warm amber accents in a candid low angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing pale cyan floating data terminal",
+        "bbox": [
+          0.14,
+          0.6,
+          0.56,
+          0.94
+        ]
+      },
+      {
+        "caption": "wall desk with tumbler and amber docking pad",
+        "bbox": [
+          0.56,
+          0.62,
+          0.9,
+          0.95
+        ]
+      },
+      {
+        "caption": "bulkhead ribbing and recessed louvers",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      }
+    ]
   }
 }

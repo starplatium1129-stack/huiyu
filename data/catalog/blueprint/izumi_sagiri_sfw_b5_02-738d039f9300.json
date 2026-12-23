@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1524,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_02",
-    "title": "和泉纱雾 · 直播开场前的招呼练习",
+    "title": "和泉纱雾 · 绘图桌前的挥手练习",
     "category": "日常生活",
     "characterId": "izumi_sagiri",
     "outfitId": "sfw_refined_daily",
-    "description": "纱雾穿薄荷绿抓绒连帽衫和藏蓝家居长裤，坐在绘图桌前朝小摄像头练习挥手。小熊玩偶稳稳坐在键盘旁，她看见自己招呼得太认真，忍不住低头笑了；画板与台灯一起组成明亮的工作角落。",
-    "location": "卧室绘图桌",
-    "action": "朝桌上摄像头练习挥手，被自己的认真模样逗笑。",
+    "description": "傍晚灯光暖融的卧室绘图桌前，她窝在人体工学椅里对着桌上摆件轻轻挥手练习打招呼，被自己的认真逗笑。",
+    "location": "摆满画材与显示器的温馨卧室绘图桌",
+    "action": "坐在转椅上微微前倾，举起右手轻轻挥动练习问好，视线落在绘图板旁的小摆件上腼腆发笑。",
     "timeOfDay": "evening",
-    "lighting": "soft frontal desk light",
-    "camera": "slightly high angle, webcam pov, three-quarter medium shot",
-    "mood": "自然日常、细腻表情",
+    "lighting": "显示器冷白柔光与桌面暖黄台灯交织映亮脸颊，窗外渐入安静暮蓝",
+    "camera": "斜侧微低机位，透过数位屏边缘与笔筒构建丰富前景",
+    "mood": "可爱、腼腆、充满创作气息的居家日常",
     "sceneTags": [
       "sitting_at_desk",
       "waving",
@@ -29,23 +29,39 @@
       "pov",
       "medium_shot"
     ],
-    "promptProse": "Framed from a slightly elevated webcam POV above her drawing desk, Sagiri lifts one hand toward the lens and laughs at her own earnest opening greeting. Warm desk-lamp light illuminates her face, keyboard, and the bear plush sitting beside her tablet.",
+    "promptProse": "She sits curled forward in a padded desk chair beside a cluttered illustration workstation, raising one hand in a shy wave toward a desk mascot near the monitor. A wide slanted drawing tablet with its stylus lying across the edge, an articulated warm desk lamp, and a small matte-white ceramic mug anchor the lively desktop. Marker cups, crumpled drafts, sticky notes, and a tiny plant bring creative clutter. On the left dark patterned curtains hang beside stacked art reference books, on the right corkboards pinned with pastel color swatches line the wall, and in the background a neat bed bathed in soft twilight shadow completes the room. Cool screen glow contrasts gently with warm amber lamp spill as tiny dust motes float steadily above the workspace, framed from a candid angled view.",
     "promptTokens": [
-      "waving",
-      "webcam pov",
-      "stuffed bear",
-      "desk",
-      "sitting",
-      "laughing",
-      "keyboard",
+      "sitting in desk chair",
+      "waving one hand",
+      "shy playful smile",
+      "looking sideways",
+      "off-camera gaze",
+      "bedroom workstation",
       "drawing tablet",
-      "desk lamp",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "digital stylus",
+      "glowing computer monitor",
+      "articulated desk lamp",
+      "ceramic coffee mug",
+      "colored marker cups",
+      "crumpled sketch drafts",
+      "sticky notes",
+      "tiny potted plant",
+      "stacked art books",
+      "patterned curtains",
+      "pinned corkboard",
+      "color swatch cards",
+      "evening room light",
+      "cool screen glow",
+      "warm amber lamp",
+      "soft room shadows",
+      "cozy creative mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seen from a slightly high webcam POV at her desk, Sagiri raises one hand to practice her stream greeting with a bright laugh beside her bear plush and keyboard."
+    "animaCaption": "She sits forward in a desk chair at an illustration workstation, raising one hand in a shy practice wave toward a small mascot near the monitor. A slanted drawing tablet with a stylus, warm desk lamp, and white mug anchor the desk. Marker cups, crumpled drafts, sticky notes, and a tiny desk plant add creative clutter. Curtains and art books sit left, a swatch-pinned corkboard lines the right wall, and a dim bed rests behind. Cool monitor light meets warm amber lamp glow from a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "slanted drawing tablet with stylus and overflowing marker cups on the foreground desk",
+        "bbox": [
+          0.58,
+          0.04,
+          0.92,
+          0.34
+        ]
+      },
+      {
+        "caption": "glowing desktop monitor edged with colorful sticky notes on the left",
+        "bbox": [
+          0.18,
+          0.02,
+          0.6,
+          0.26
+        ]
+      },
+      {
+        "caption": "corkboard pinned with pastel color swatches and sketches on the right wall",
+        "bbox": [
+          0.1,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

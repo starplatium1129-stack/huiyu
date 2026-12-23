@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_mirror_wing_preen",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19146,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-20T18:13:29.843821700+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "remielle_dan_mirror_wing_preen",
     "characterId": "remielle_dan",
     "title": "蕾米埃尔·丹 · 暖灯梳妆镜前的理羽低笑",
     "category": "私密内衣",
-    "action": "身着半透星紫真丝睡裙立于雕花暖灯镜前轻拂羽梢，撞见镜中你的视线时微红着耳尖狡黠一笑",
+    "action": "侧坐在雕花梳妆台圆凳上，一手轻理身侧柔羽羽梢，微红着耳尖对镜面折射出的柔暖灯光狡黠轻笑。",
     "location": "铺着厚绒地毯与柔暖壁灯的私密卧房梳妆镜前",
     "timeOfDay": "夜晚",
     "lighting": "梳妆镜一圈暖金微光穿透半透真丝睡裙轮廓，勾勒洁白羽翼纹理与柔润肩背曲线",
-    "camera": "medium shot, three-quarter view beside warm bulb-lit vanity",
+    "camera": "elegant horizontal framing angled past the carved vanity mirror, capturing layered reflection and warm wall sconces",
     "mood": "慵懒亲密、褪去防备后罕见流露柔软与微撩戏谑的夜晚独处",
     "adult": false,
     "sampleRating": "R15",
@@ -23,7 +23,7 @@
     "animaStyleHint": "vn_event_cg",
     "description": "卧房梳妆镜四周亮起温暖的琥珀小灯，半透星紫真丝睡裙的细肩带顺着白皙肩头轻轻滑落。正抬手细心梳理洁白羽翼边缘的蕾米埃尔·丹，在镜面中倏然撞见推门而入的你。她精灵尖耳微微染上一抹淡粉，却丝毫不慌，反而借着镜中倒影冲你挑起眉梢低笑——「偷看一位淑女整理羽毛，可是要付出代价的哦……比如，过来帮我系好肩带？」",
     "outfitId": "silk_angel_negligee",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,22 +37,32 @@
       "r15"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "intimate bedroom vanity area",
-      "warm golden vanity bulbs blurred in background",
-      "standing beside wooden dressing table",
-      "white feathered wings symmetrically attached to back",
-      "one hand lightly smoothing white wing feathers",
-      "straps slipping slightly off shoulder",
-      "looking over shoulder at viewer",
-      "sly teasing smile",
-      "soft rosy blush on pointy ears",
-      "warm golden vanity glow",
-      "delicate backlit sheer silk",
-      "medium shot",
-      "three-quarter view",
-      "shallow depth of field"
+      "plush luxury bedroom",
+      "warm wall sconce lighting",
+      "seated on vanity stool",
+      "smoothing wing feather tips",
+      "hand on marble tabletop",
+      "playful gentle smile",
+      "softly flushed ears",
+      "off-camera gaze",
+      "gazing at mirror reflection",
+      "ornate carved vanity mirror",
+      "beveled glass reflections",
+      "cut crystal perfume bottles",
+      "small brass vanity tray",
+      "thick plush carpet",
+      "velvet cushion trim",
+      "golden ambient sconces",
+      "velvety deep shadows",
+      "whimsical serene ritual",
+      "elegant horizontal framing",
+      "shallow depth of field",
+      "soft feather texture",
+      "polished marble grain",
+      "intimate evening warmth",
+      "rich gilded details",
+      "calm cozy luxury",
+      "gentle bokeh highlights"
     ],
     "negativeTokens": [
       "swords",
@@ -63,10 +73,45 @@
       "duplicate face",
       "disconnected wings"
     ],
-    "promptProse": "Composed as an intimate medium three-quarter shot beside a warm bulb-lit wooden vanity at night, Remielle Dan stands in her gossamer lavender silk slip with her symmetrical white feathered wings attached cleanly to her back, lightly smoothing one wing feather while glancing back at the viewer with a sly teasing smile and faintly flushed pointed ears. The vanity mirror stays softly out of focus behind her with no reflected face.",
-    "animaCaption": "In an intimate medium three-quarter shot beside a warm bulb-lit vanity at night, she stands in a sheer lavender silk slip with white feathered wings attached to her back, lightly smoothing a wing tip and smiling teasingly over her shoulder at the viewer.",
+    "promptProse": "She perches gracefully sideways upon a cushioned round stool in front of an ornate carved vanity mirror inside a plush candlelit bedroom at night. One slender hand brushes gently down the soft tips of her delicate wing feathers while her other palm rests on the polished marble tabletop. With faintly reddened ear tips and a playful curving smile, her eyes linger off-camera upon the golden sconce reflections shimmering in the glass. Cut crystal perfume bottles, brass hair combs, and velvet cushion trim scatter gently across the vanity surface above deep plush carpeting. Soft amber wall lamps wrap the quiet dressing corner in velvety shadows, giving the intimate ritual a whimsical, luxurious glow.",
+    "animaCaption": "She sits poised sideways on a velvet stool before a carved vanity mirror in a warmly lit bedroom. Her fingertips carefully smooth soft wing feather tips while a mischievous smile brightens her slightly flushed cheeks. She directs a playful glance off-camera toward warm glowing sconces reflected deep within the beveled glass. Crystal fragrance bottles, small brass trays, and soft plush carpet frame the intimate dressing corner. Honeyed wall-lamp light weaves through gilded wood carvings, creating a hushed, luxurious evening stillness.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate carved vanity mirror",
+        "bbox": [
+          0.04,
+          0.06,
+          0.82,
+          0.42
+        ]
+      },
+      {
+        "caption": "marble vanity tabletop",
+        "bbox": [
+          0.6,
+          0.04,
+          0.94,
+          0.48
+        ]
+      },
+      {
+        "caption": "soft wall sconce lamp",
+        "bbox": [
+          0.1,
+          0.72,
+          0.42,
+          0.92
+        ]
+      }
+    ]
   }
 }

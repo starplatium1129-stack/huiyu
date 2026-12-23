@@ -1,57 +1,62 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_abandoned_classroom",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 858,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐桌沿抬起一条腿，用双手收紧大腿绷带。",
+    "action": "坐在宽大的旧木桌边缘微微前倾，双手细致卷好一卷干净绷带，目光沉静落在桌角的医药铁盒上。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "three-quarter side angle with dramatic sunset rim light, slightly high view across desk, medium shot",
+    "camera": "略低斜侧近景，借前景旧木桌与窗棂投影增强寂静氛围",
     "category": "成人私密",
     "characterId": "sorasaki_hina",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "巡逻后的行动室里，成年日奈坐在加固桌上，松开的衬衣搭在肩侧，双手为抬起的大腿缠紧绷带；医疗箱放在身旁，夕光从破窗照入。",
+    "description": "黄昏斜阳透入的废弃私人工作室里，她坐在旧木桌沿微低着头，专注整理手边摊开的干净纱布与医药盒。",
     "id": "sorasaki_hina_abandoned_classroom",
     "kreaStyleHint": "",
-    "lighting": "夕光透过破窗",
-    "location": "歌赫娜废弃私人工作室",
-    "mood": "脆弱又危险",
+    "lighting": "浓厚橘红色夕照穿过积灰玻璃窗斜扫桌面，残旧墙角沉入深紫蓝阴影",
+    "location": "晚霞洒落、略显斑驳的废弃私人工作室",
+    "mood": "冷峻、安静、黄昏独处时的沉着与克制",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "patrol_shirt_stockings",
-    "promptProse": "Viewed from a slightly elevated three-quarter side angle across the operations room desk, Hina sits with her shirt parted and tightens a bandage around her raised stockinged thigh beside the open medical kit as sunset light slices through the broken window.",
+    "promptProse": "She sits quietly along the sturdy corner of a scratched wooden worktable inside a deserted studio room, lowering her calm focused gaze as both hands carefully roll a neat strip of clean white gauze. A dented metal first-aid box resting open beside her, an amber antiseptic bottle, and folded gauze packets anchor the tabletop. Fine layers of dust, peeling plaster flakes, a scattered pair of medical scissors, and faint water stains along the grain add authentic abandoned texture. On the left tall dusty casement windows spill blazing amber sunset rays diagonally across empty floorboards, on the right stacked wooden crates rest beneath blank pinned boards, and in the background a leaning easel waits quietly in deep twilight gloom. Fiery sunset orange contrasts sharply with cold indigo shadows as tiny dust particles dance slowly in the slanted sunbeams, captured from a candid angled view.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "open shirt",
-      "topless",
-      "black stockings",
-      "knee up",
-      "bandage",
-      "medical kit",
-      "desk",
-      "operations room",
-      "sunset",
-      "white shirt",
-      "black cuffs",
-      "both hands on bandage",
-      "broken window",
-      "side lighting",
-      "medium shot",
-      "from side",
-      "three-quarter view",
-      "slightly high angle",
-      "depth of field"
+      "sitting on table edge",
+      "rolling white gauze",
+      "looking downward",
+      "off-camera gaze",
+      "calm focused expression",
+      "abandoned studio room",
+      "scratched wooden table",
+      "open first-aid box",
+      "amber antiseptic bottle",
+      "medical scissors",
+      "folded gauze packets",
+      "dusty floor layers",
+      "peeling plaster flakes",
+      "tall dusty windows",
+      "stacked wooden crates",
+      "blank pinned boards",
+      "leaning wooden easel",
+      "golden sunset dusk",
+      "blazing amber beams",
+      "cold indigo shadows",
+      "dancing dust particles",
+      "quiet stoic mood",
+      "cinematic indoor",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "private_studio",
@@ -65,7 +70,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "黄昏",
-    "title": "空崎日奈 · 废弃私人工作室里的包扎时刻",
-    "animaCaption": "Viewed from a slightly elevated three-quarter side angle across the reinforced desk, both hands tighten a bandage around her raised thigh beside the medical kit."
+    "title": "空崎日奈 · 废弃工作室的安静整理",
+    "animaCaption": "She sits quietly on the corner of a scratched wooden worktable, looking down calmly while neatly rolling a strip of white gauze. An open metal first-aid box, amber antiseptic bottle, and folded gauze packets sit nearby. Dust layers, plaster flakes, scissors, and wood stains emphasize the abandoned studio mood. Dusty tall windows pour amber sunset beams from the left, wooden crates stack right, and a leaning easel fades into background shadow. Blazing orange rays contrast with cold indigo shadows and dancing dust from a candid angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open dented metal first-aid box with amber bottle on the wooden worktable",
+        "bbox": [
+          0.56,
+          0.62,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall dusty casement windows streaming blazing sunset rays from the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "stacked wooden crates and leaning easel resting in twilight shadow on the right",
+        "bbox": [
+          0.12,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

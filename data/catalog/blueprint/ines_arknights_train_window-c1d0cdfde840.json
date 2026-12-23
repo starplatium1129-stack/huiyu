@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_train_window",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2868,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "ines_arknights_train_window",
     "characterId": "ines_arknights",
     "outfitId": "train_trench",
-    "title": "伊内丝 · 窗外的慢车",
+    "title": "伊内丝 · 慢车窗外的旷野",
     "category": "泰拉日常",
-    "description": "列车开得很慢，她把随身包放到脚边。窗外的田地一块接着一块退去，伊内丝难得没有催促时间。",
-    "location": "列车车厢",
-    "action": "坐在窗边望向田野",
+    "description": "白日晃动的旧式慢速列车车厢里，她靠在深绿皮质座椅窗边托腮远眺，窗外大片金色田野与电线杆缓缓掠过。",
+    "location": "铺设木纹小桌板、光线通透的怀旧列车车厢",
+    "action": "坐于靠窗深色座椅单手托腮，沉静望向车窗外飞快后退的旷野田地与远山",
     "timeOfDay": "白日",
-    "lighting": "列车侧窗日光",
-    "camera": "中景，窗外景色掠过",
-    "mood": "放松",
+    "lighting": "明亮白昼日光从车窗斜射进入，在桌面与过道留下移动的明暗光斑",
+    "camera": "斜侧角近景抓拍，前景窗台纸杯与玻璃反光交叠",
+    "mood": "冷静悠远、旅途沉思",
     "sceneTags": [
       "sitting",
       "train interior",
@@ -26,26 +26,82 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Sitting beside the window of a slow countryside train carriage, Ines rests her cheek against the clear glass pane as she looks out at passing green fields and utility poles under soft afternoon window light.",
-    "animaCaption": "Seated beside the window of a slow countryside train, she rests her cheek lightly against the cool glass and gazes out at passing green fields and utility poles. Soft afternoon window light diffuses across her quiet profile.",
+    "promptProse": "Sitting relaxed in the dark green window seat of the quiet passenger carriage, she rests her chin softly against one curled palm and gazes outward across rolling fields drifting past the glass. The narrow wooden fold-down tray beside her supports a paper coffee cup, a small folded route map, and a dark metallic lighter. Subtle travel clutter includes a worn canvas satchel tucked beside the radiator rail, a crumpled ticket stub, and a brass curtain hook glinting faintly. To the left, panoramic golden meadows and distant blue ridges glide past blurred power poles, while empty rows of upholstered seats retreat down the shaded carriage aisle on the right background. Crisp afternoon window glare meets cool cabin shadows as subtle motion blurs the scenery in a candid angled shot.",
+    "animaCaption": "She sits quietly in the window seat of the slow train carriage, resting her chin on her hand as she watches open countryside drift past. A narrow wooden tray table holds a paper coffee cup, folded route map, and dark metal lighter. A canvas satchel near the wall rail, crumpled ticket stub, and brass curtain hook add lived-in travel texture. Rolling golden fields pass outside the left window while empty green seats recede down the shaded aisle to the right. Bright sunlight contrasts with cool interior shade as scenery blurs gently past in a candid angled frame.",
     "promptTokens": [
-      "sitting by window",
-      "cheek on glass",
-      "train window",
-      "train interior",
-      "passing countryside",
-      "afternoon",
-      "window light",
-      "soft diffuse lighting",
-      "medium shot"
+      "vintage train carriage",
+      "sitting by train window",
+      "off-camera gaze",
+      "looking out at fields",
+      "chin resting on hand",
+      "dark green window seat",
+      "wooden fold-down tray",
+      "paper coffee cup",
+      "folded route map",
+      "dark metal lighter",
+      "crumpled ticket stub",
+      "worn canvas satchel",
+      "brass curtain hook",
+      "golden rolling meadows",
+      "distant blue ridges",
+      "motion-blurred scenery",
+      "receding carriage aisle",
+      "bright daylight glare",
+      "cool cabin shadows",
+      "window glass reflections",
+      "contemplative calm mood",
+      "solitary journey atmosphere",
+      "candid angled framing",
+      "shallow depth of field",
+      "authentic travel clutter",
+      "weathered wood and metal",
+      "quiet afternoon travel",
+      "cinematic composition",
+      "soft motion blur",
+      "daytime"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "narrow wooden tray holding paper coffee cup, folded route map, and ticket stub",
+        "bbox": [
+          0.56,
+          0.34,
+          0.84,
+          0.62
+        ]
+      },
+      {
+        "caption": "motion-blurred golden fields and distant hills framed by the train window",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.34
+        ]
+      },
+      {
+        "caption": "empty green upholstered seats receding down the shaded train aisle",
+        "bbox": [
+          0.14,
+          0.66,
+          0.82,
+          0.96
+        ]
+      }
+    ]
   }
 }

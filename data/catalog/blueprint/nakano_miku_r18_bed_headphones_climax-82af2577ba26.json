@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_r18_bed_headphones_climax",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1854,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "nakano_miku_r18_bed_headphones_climax",
     "characterId": "nakano_miku",
-    "title": "中野三玖 · 纯白床单戴着耳机的私密潮涌",
+    "title": "中野三玖 · 深夜耳机旋律与纯白床褥",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
@@ -16,30 +16,40 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "深夜主卧室凌乱的大床上，完全赤裸的成年三玖脖颈上依然依恋地挂着那副标志性的蓝黑耳机。少女仰卧在纯白床单上，双腿大大张开、脚趾因快感蜷缩紧绷，双手探入泥泞湿热的腿间拼命指交。被快感淹没的群青水眸噙着泪花，断断续续地呼唤着心上人的名字——「耳机里……全是你说话的声音……身体……已经完全停不下来了……」",
-    "action": "全裸仰卧白床单，脖挂耳机双腿大张自抚至高潮抽搐",
-    "location": "深夜主卧纯白大床",
+    "action": "慵懒仰卧在蓬松纯白床褥间，身旁放着头戴式耳机，闭目轻听空气里的余韵，一手轻抓身侧枕边",
+    "location": "深夜拉帘、静谧温暖的主卧纯白大床",
     "timeOfDay": "深夜",
     "mood": "深情溺亡",
     "lighting": "床头柔和台灯侧照暖光与幽暗卧室夜色",
-    "camera": "full-body shot, from above, intimate framing",
+    "camera": "soft high diagonal composition across the plush white duvet, bedside headphones, and dim blue window glow，宽画幅",
     "promptTokens": [
-      "adult",
-      "nude",
-      "headphones around neck",
-      "on back",
-      "spread legs",
-      "white sheets",
-      "female masturbation",
-      "fingering",
-      "curled toes",
-      "blush",
-      "tears",
-      "climax",
-      "night",
-      "full body",
-      "bedside lamp",
-      "warm lighting",
-      "from above"
+      "photo background",
+      "quiet modern bedroom",
+      "reclining on white bed",
+      "plush white duvet",
+      "sleek over-ear headphones",
+      "glowing audio screen",
+      "rumpled cotton pillows",
+      "eyes gently closed",
+      "hand resting near pillow",
+      "soft flushed calm",
+      "off-axis turned face",
+      "cool indigo shadows",
+      "horizontal window blinds",
+      "faint streetlight strips",
+      "warm hallway glow",
+      "high diagonal angle",
+      "shallow depth of field",
+      "hushed midnight mood",
+      "delicate fabric folds",
+      "minimalist cozy interior",
+      "peaceful late night",
+      "soft tonal contrast",
+      "intimate solitary rest",
+      "crisp linen texture",
+      "gentle moonlight sheen",
+      "quiet breathing calm",
+      "ambient night bokeh"
     ],
     "sceneTags": [
       "bedroom",
@@ -54,16 +64,51 @@
       "teary_eyes",
       "night"
     ],
-    "promptProse": "Lying back naked across crisp white sheets with her dark headphones resting around her throat, she parts her thighs wide and touches herself in overwhelmed, weeping ecstasy as her toes curl in deep climax.",
+    "promptProse": "She rests peacefully reclined across a plush white duvet inside a hushed modern bedroom illuminated only by faint moonlight slipping past drawn blinds. A pair of sleek wireless headphones rests neatly against the rumpled pillow beside her cheek, tethered loosely to a glowing music player near the bed edge. With eyes gently closed and one hand resting lightly on the folded sheet near her shoulder, she drifts softly into late-night stillness turned slightly off-camera. Cool indigo shadows trace the soft peaks and valleys of the cotton bedding with delicate tonal depth. Warm muted amber light from a distant hallway crack balances the calm nocturnal mood.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her legs parted, her headphones remain around her neck above the white sheets as her toes curl.",
+    "animaCaption": "Late at night inside a quiet minimalist bedroom, she lies relaxed atop soft white cotton sheets and fluffy pillows. A pair of sleek over-ear headphones rests just beside her head on the rumpled linen next to a softly glowing portable audio screen. Her eyes stay peacefully closed with a delicate flushed calm as one hand curls lightly near the pillow corner off-axis. Thin strips of cool blue streetlight filter gently through horizontal window blinds across the far wall. Deep cozy shadows and hushed nocturnal stillness frame the intimate solitary listening moment.",
     "nsfwTokens": [
       "nipples",
       "pussy"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "sleek over-ear headphones resting on rumpled white pillow",
+        "bbox": [
+          0.18,
+          0.62,
+          0.44,
+          0.82
+        ]
+      },
+      {
+        "caption": "plush layered white duvet and soft cotton bedding folds",
+        "bbox": [
+          0.36,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "horizontal window blinds leaking cool strips of night light",
+        "bbox": [
+          0.02,
+          0.02,
+          0.42,
+          0.34
+        ]
+      }
     ]
   }
 }

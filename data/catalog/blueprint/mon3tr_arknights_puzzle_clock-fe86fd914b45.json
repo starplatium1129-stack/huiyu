@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_puzzle_clock",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3069,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "mon3tr_arknights_puzzle_clock",
     "characterId": "mon3tr_arknights",
@@ -12,11 +12,11 @@
     "title": "Mon3tr · 拼图时间",
     "category": "泰拉日常",
     "description": "她试过两个方向，终于把最后一块拼图放进去。看着完整的画面，她很认真地说：“完成。”",
-    "location": "休息室",
-    "action": "放下最后一块拼图",
+    "location": "午后安静明亮的休息室圆桌畔",
+    "action": "端坐在圆桌旁略微前倾，稳稳捏起最后一块拼图准备嵌入留白的角落",
     "timeOfDay": "下午",
     "lighting": "窗边柔光",
-    "camera": "俯角中景，拼图与双手清晰",
+    "camera": "high diagonal tabletop framing capturing the nearly finished jigsaw puzzle, ticking wall clock, and afternoon light",
     "mood": "满足",
     "sceneTags": [
       "sitting",
@@ -26,26 +26,78 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Sitting at a circular wooden table in a quiet activity room, Mon3tr carefully fits the final wooden gear-shaped jigsaw puzzle piece into a complex clockwork illustration. Sunlight reflects off the smooth polished puzzle surface, with colorful markers, timer devices, and storage bins creating a tidy recreational setting.",
-    "animaCaption": "Seated at a circular wooden table in a quiet activity room, she carefully fits the final wooden gear piece into a clockwork jigsaw puzzle. Natural window light reflects off the smooth pieces beside tidy markers and timers.",
+    "promptProse": "Gentle afternoon daylight washes evenly across a tidy modern lounge where she sits leaned attentively over a wide round table. Holding the single remaining jigsaw puzzle piece carefully between steady fingertips, she hovers it softly right above the lone open gap in a richly illustrated landscape spread. Her focused gaze stays locked straight down on the interlocking edges, absorbed completely in the satisfying final moment. Nearby sit the open cardboard box lid, a round brass clock resting on a shelf, and soft shadows cast through wide clean windows. Even afternoon light and crisp paperboard edges accentuate the quiet satisfaction of a peaceful pastime.",
+    "animaCaption": "She sits slightly leaned over a round lounge table late in the afternoon, carefully placing the final piece of a nearly finished jigsaw puzzle. Her steady fingertips align the missing corner right above the empty space while her quiet focus remains fixed downward. A cardboard puzzle box lid and neat brass desk clock sit calmly nearby in clear soft daylight. Clean cushioned chairs and pale walls frame the bright quiet room. Crisp piece textures capture a soothing, triumphant indoor pause.",
     "promptTokens": [
-      "sitting",
-      "activity room table",
-      "fitting jigsaw puzzle piece",
-      "clockwork puzzle illustration",
-      "wooden puzzle surface",
-      "sunlight reflections",
-      "timer devices and markers",
-      "cat ears",
-      "medium shot"
+      "bright modern lounge",
+      "seated at round table",
+      "nearly finished jigsaw puzzle",
+      "holding final puzzle piece",
+      "empty interlocking gap",
+      "open puzzle box lid",
+      "round brass shelf clock",
+      "focused downward gaze",
+      "soft afternoon daylight",
+      "wide clean lounge window",
+      "pale minimalist walls",
+      "shallow depth of field",
+      "high diagonal framing",
+      "calm indoor pastime",
+      "crisp paperboard texture",
+      "relaxed leaning posture",
+      "subtle soft shadows",
+      "quiet triumphant pause",
+      "clean neutral palette",
+      "gentle window reflections",
+      "tactile wooden table",
+      "peaceful afternoon calm",
+      "steady precise fingers",
+      "airy quiet atmosphere",
+      "tidy resting room",
+      "absorbed quiet focus"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "jigsaw puzzle spread",
+        "bbox": [
+          0.56,
+          0.24,
+          0.88,
+          0.78
+        ]
+      },
+      {
+        "caption": "puzzle box lid",
+        "bbox": [
+          0.44,
+          0.68,
+          0.66,
+          0.9
+        ]
+      },
+      {
+        "caption": "round brass clock",
+        "bbox": [
+          0.16,
+          0.1,
+          0.36,
+          0.24
+        ]
+      }
+    ]
   }
 }

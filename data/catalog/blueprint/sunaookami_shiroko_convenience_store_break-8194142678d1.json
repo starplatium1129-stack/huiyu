@@ -1,44 +1,59 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_convenience_store_break",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2125,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "sunaookami_shiroko_convenience_store_break",
     "characterId": "sunaookami_shiroko",
     "outfitId": "road_bike_cycling_suit",
-    "title": "砂狼白子 · 便利店门前的运动饮料小憩",
+    "title": "砂狼白子 · 便利店路沿的饮料小憩",
     "category": "日常相处",
-    "description": "烈日下街角静谧的便利店门前，白子的公路车斜靠在一旁。她单膝屈起坐在路肩水泥台阶上，额角渗出晶莹的汗珠，双手握着冰镇运动饮料罐贴在微热的脸颊上降温。她转动淡蓝眼眸静静注视着身旁的老师，眼神沉静而充满信任。",
-    "recommendedSize": "832x1216",
-    "location": "outside suburban convenience store sidewalk curb",
-    "action": "她转动淡蓝眼眸静静注视着身旁的老师，眼神沉静而充满信任",
+    "description": "白日微风轻拂的郊外便利店门前，她安静坐在干净的水泥路沿石上，单手握着冰凉运动饮料瓶，侧目望向静谧街景。",
+    "recommendedSize": "1536x960",
+    "location": "白日晴朗、停有单车的郊外便利店门前人行道",
+    "action": "屈膝坐于便利店门前水泥路沿石上，单手握住凝结水珠的蓝色运动饮料瓶远望安静街道",
     "timeOfDay": "day",
-    "lighting": "bright midsummer sunlight with sharp cool shade under store awning",
-    "camera": "high-angle three-quarter curb view looking down as she presses cold drink to cheek, looking up, medium shot",
-    "mood": "宁静祥和",
-    "promptProse": "Seen from a casual high-angle three-quarter perspective beside the convenience-store curb after cycling, Sunaookami Shiroko presses a cold sports drink against her flushed cheek and looks up with calm, gentle cyan-blue eyes in afternoon sunlight.",
+    "lighting": "明朗通透的白昼日光在屋檐投下清爽蓝灰阴影",
+    "camera": "斜侧角低机位街拍，前景金属车把与饮料罐边缘虚化",
+    "mood": "沉静悠然、日常清爽",
+    "promptProse": "Sitting calmly atop the sunlit concrete sidewalk curb outside the quiet suburban convenience store, she rests one forearm lazily across her knee while gripping a chilled blue sports drink and gazing off down the empty street. Her silver bicycle leans neatly against the glass storefront beside a small crinkled plastic bag holding a foil-wrapped rice ball. Everyday street clutter includes faint painted crosswalk stripes, a stray vending-machine receipt pinned beneath the bottle, and a potted green shrub near the automatic door. To the left, bright glass windows display neat rows of snacks under soft fluorescent tubes, while power lines and hazy blue afternoon sky stretch quietly above low houses on the right background. Clear midday sunshine contrasts with cool building overhang shade in a candid angled shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting on curb",
-      "outside convenience store",
-      "pressing cold drink can to cheek",
-      "light sweat",
-      "calm gentle eyes",
-      "day",
-      "sunlight",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "looking up",
-      "medium shot",
-      "depth of field"
+      "suburban convenience store",
+      "photo background",
+      "sitting on sidewalk curb",
+      "off-camera gaze",
+      "looking down quiet street",
+      "chilled blue sports drink",
+      "silver parked bicycle",
+      "wrapped rice ball",
+      "small plastic store bag",
+      "concrete curbstone",
+      "storefront glass window",
+      "rows of indoor snacks",
+      "automatic sliding door",
+      "potted green shrub",
+      "crosswalk stripes",
+      "overhead power lines",
+      "low suburban rooftops",
+      "hazy blue daytime sky",
+      "bright midday sunlight",
+      "cool awning shade",
+      "calm restful mood",
+      "refreshing daily break",
+      "candid angled framing",
+      "low street perspective",
+      "shallow depth of field",
+      "authentic Japanese street",
+      "crisp natural lighting",
+      "quiet urban slice-of-life",
+      "outdoors",
+      "daytime"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seen from a casual high-angle three-quarter view above the convenience-store curb, Shiroko presses a chilled sports drink to her flushed cheek and looks up calmly.",
+    "animaCaption": "She sits calmly on the concrete sidewalk curb outside a quiet convenience store, holding a chilled blue sports drink while gazing down the peaceful suburban street. Her silver bicycle rests nearby against the storefront glass beside a small bag holding a wrapped rice ball. Painted crosswalk lines, a stray paper receipt, and a potted shrub add grounded everyday street clutter. Store windows glow faintly behind rows of goods on the left while low rooftops and power lines stretch beneath hazy blue sky on the right. Bright midday sunlight balances crisp awning shade in a candid angled frame.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -53,6 +68,41 @@
       "high_angle",
       "looking_up",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver bicycle leaning neatly against convenience store glass storefront",
+        "bbox": [
+          0.36,
+          0.04,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "chilled blue sports drink bottle and wrapped rice ball beside paper receipt",
+        "bbox": [
+          0.58,
+          0.62,
+          0.84,
+          0.8
+        ]
+      },
+      {
+        "caption": "low suburban rooftops and utility power lines under hazy blue daytime sky",
+        "bbox": [
+          0.06,
+          0.62,
+          0.42,
+          0.96
+        ]
+      }
     ]
   }
 }

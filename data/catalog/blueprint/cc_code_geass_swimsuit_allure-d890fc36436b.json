@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_code_geass_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3302,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "cc_code_geass_swimsuit_allure",
     "characterId": "cc_code_geass",
@@ -14,21 +14,21 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "C.C. · 私人海岛岩洞阴凉处的披萨小憩",
-    "action": "横卧在铺着丝质软垫的阴凉岩石榻上，单手托腮咬着一块奶酪拉丝的冰镇海鲜薄饼，神情慵懒莫测",
-    "location": "俯瞰深蓝海峡的天然海蚀岩拱阴凉避暑处",
+    "title": "C.C. · 海岛岩拱阴凉处的午后小憩",
+    "action": "斜倚在岩洞阴凉处的软垫石榻上，一手托腮，一手捏着薄饼一角，目光越过浪花望向深蓝海峡。",
+    "location": "俯瞰深蓝海峡的天然海蚀岩拱阴凉处",
     "timeOfDay": "午后",
-    "lighting": "烈日被巨大海蚀岩拱遮挡，洞内光线幽凉温润，洞口外波光粼粼的海峡投射进晃动的水波光纹",
-    "camera": "languid low-angle three-quarter sea-cave angle looking past shaded rock arch and shimmering water caustics onto reclining emerald monokini, medium shot",
-    "mood": "慵懒惬意、超脱凡尘的从容与隐秘的依恋",
-    "description": "洞穴外的海面烈日灼人，岩拱之下却吹着凉爽的穿堂海风。C.C.侧卧在冰丝坐垫上，翠绿的长发如流水般散在石台上，白皙双腿交叠，指尖慢条斯理地撕开一块刚出炉的海鲜披萨。她咽下芝士，金色眼眸戏谑地望向你——「无论走过多少个世纪，夏天躲在阴凉里吃热腾腾的食物，依然是无可挑剔的享受。喂，别光站着……递给我就必须负责到底，拿饮料过来。」",
+    "lighting": "岩拱外炙热阳光把海水照成宝石蓝，岩洞内保持通透清凉的反射天光与波纹光斑",
+    "camera": "岩洞深处向外斜角取景，用天然石壁作为前景暗框，凸显深海与慵懒侧影",
+    "mood": "慵懒、莫测、避世海岛的惬意时光",
+    "description": "午后海风清凉的天然海蚀岩拱下，她慵懒斜靠在铺设软垫的石榻上，单手托腮静望海面，手边放着一块香气四溢的薄饼。",
     "sceneTags": [
       "sea_cave",
       "rock_arch",
@@ -44,23 +44,71 @@
       "depth_of_field"
     ],
     "promptTokens": [
+      "reclining",
+      "cushioned stone ledge",
       "sea cave",
-      "lying",
-      "on side",
-      "cushions",
-      "emerald green monokini",
-      "plunging neckline",
-      "eating",
-      "pizza",
-      "teasing smile",
-      "ocean background",
+      "coastal arch",
+      "looking away",
+      "off-camera gaze",
+      "chin on palm",
+      "flatbread slice",
+      "woven mat",
+      "chilled pitcher",
+      "ceramic plate",
+      "limestone walls",
+      "pebbles",
+      "palm leaf",
+      "turquoise surf",
+      "bright horizon",
+      "distant islets",
+      "cave shadow",
       "water caustics",
-      "soft reflected light",
-      "low angle",
-      "three-quarter view",
-      "medium shot"
+      "bounce light",
+      "cool warm contrast",
+      "lazy mood",
+      "enigmatic calm",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic daylight",
+      "serene island"
     ],
-    "promptProse": "Captured from a languid low-angle three-quarter perspective inside a shaded coastal rock arch, C.C. reclines on cushions in her emerald plunging monokini nibbling a slice of pizza with an amused timeless gaze as turquoise water caustics dance overhead.",
-    "animaCaption": "Reclining on cushions inside the shaded sea-cave arch in her emerald plunging monokini, she nibbles a pizza slice with an amused golden gaze. Shimmering water caustics ripple across the cool rock ceiling above."
+    "promptProse": "Reclining lazily along a cushioned stone ledge tucked inside the shaded sea arch, she gazes off-camera toward sparkling azure water beyond the cave mouth while propping her chin on one palm and holding a warm wedge of flatbread near her lap. Beside her on a low woven mat sit a frosted pitcher of chilled citrus water, a ceramic serving plate, and a tiny wooden shaker. Scattered rock pebbles, damp sea-salt flecks, and a stray dried palm leaf add unforced coastal texture along the floor. Rugged limestone walls etched by tidewater curve along the left foreground, sunlit turquoise surf breaks sharply on the right, and distant rocky islets float along the bright horizon background. Cool cave shadows balance dazzling turquoise bounce light as gentle ripples dance across the rock ceiling in a diagonal candid frame.",
+    "animaCaption": "Reclining against a cushioned stone ledge beneath a cool sea arch, she looks off-camera across bright azure water with her chin resting lazily on one palm beside a flatbread slice. A chilled glass pitcher, ceramic plate, and woven mat rest nearby. Pebbles, sea salt marks, and a dried leaf texture the rocky floor. Rough limestone curves left, sunlit surf splashes brightly right, and distant islets dot the horizon behind. Cool cave shadows meet glowing water bounce light inside a diagonal candid shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "rugged limestone cave walls curving into shade",
+        "bbox": [
+          0.02,
+          0.02,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit turquoise surf and distant rocky islets",
+        "bbox": [
+          0.16,
+          0.64,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "a frosted pitcher and ceramic plate on a woven mat",
+        "bbox": [
+          0.62,
+          0.44,
+          0.9,
+          0.68
+        ]
+      }
+    ]
   }
 }

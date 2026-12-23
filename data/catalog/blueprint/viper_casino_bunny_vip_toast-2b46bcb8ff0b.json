@@ -1,41 +1,58 @@
 {
   "kind": "blueprint",
   "id": "viper_casino_bunny_vip_toast",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2168,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "viper_casino_bunny_vip_toast",
     "characterId": "viper_nikke",
     "outfitId": "toxic_rabbit_velvet_bunny",
-    "title": "毒蛇 · 豪奢贵宾厅的兔女郎调情",
+    "title": "毒蛇 · 豪奢贵宾厅的微醺调侃",
     "category": "浪漫约会",
     "description": "仅有两人包场的贵宾博彩沙龙内，身着黑漆皮兔女郎连体衣的毒蛇轻靠在轮盘桌沿。她单手支着下巴，微偏粉色卷发，朝着专属的你俏皮地吹出一个飞吻。",
-    "recommendedSize": "832x1216",
-    "location": "opulent private VIP casino lounge with chandeliers",
-    "action": "轻靠在轮盘桌沿，单手支着下巴，微偏粉色卷发，朝着专属的你俏皮地吹出一个飞吻",
+    "recommendedSize": "1536x960",
+    "location": "吊灯璀璨的私人贵宾沙龙轮盘桌畔",
+    "action": "斜倚绿色呢绒轮盘桌沿单手托腮，唇角微勾望向对面摇曳的烛光酒杯",
     "timeOfDay": "night",
     "lighting": "rich golden crystal chandelier light reflecting off polished marble and green velvet",
-    "camera": "low angle, three-quarter view, cowboy shot",
+    "camera": "rich low-angle three-quarter shot sweeping across the velvet VIP lounge",
     "mood": "俏皮与柔媚",
-    "promptProse": "Captured from a dramatic low three-quarter angle by a gilded VIP roulette table beneath glittering crystal chandeliers, Viper arches gracefully across the table edge in her sleek black velvet bunny suit. Warm golden casino light gleams along her curves as she blows an irresistibly affectionate kiss.",
+    "promptProse": "In a dimly lit private lounge crowned by crystal chandeliers, she leans smoothly along the mahogany rim of a green felt roulette table. One elbow props her chin thoughtfully while her other fingers slide across scattered stacks of glossy ivory and crimson chips. She directs a teasing, sidelong smile off-camera toward a sparkling coupe glass shimmering beside the brass wheel. Warm amber chandelier glints catch dark tufted leather booths, brass rails, and rich burgundy wall paneling framing the quiet room. Deep velvet shadows and crisp metallic highlights evoke decadent late-night allure without clutter.",
     "promptTokens": [
-      "casino",
-      "roulette table",
-      "black bunny suit",
+      "1girl",
+      "solo",
       "leaning on table",
-      "blowing kiss",
-      "seductive smile",
-      "luxury decor",
-      "chandelier",
-      "warm lighting",
-      "low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "resting chin on hand",
+      "playful smile",
+      "off-camera gaze",
+      "vip lounge",
+      "roulette table",
+      "green felt",
+      "mahogany rim",
+      "stacked chips",
+      "brass wheel",
+      "crystal chandelier",
+      "amber glints",
+      "coupe glass",
+      "burgundy paneling",
+      "leather booth",
+      "night atmosphere",
+      "warm gold light",
+      "velvet shadows",
+      "rich contrast",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "glamorous mood",
+      "intimate corner",
+      "polished reflections",
+      "decadent interior",
+      "cinematic glow",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a glamorous low three-quarter angle beside an opulent VIP roulette table beneath crystal chandeliers, Viper leans forward in her sleek black velvet bunny suit and blows a teasing kiss.",
+    "animaCaption": "She leans sideways along the polished mahogany edge of a green felt roulette table in an opulent private night lounge. Resting her chin playfully on one hand, she watches off-camera with a mischievous smile as her fingertips toy with stacked chips. Crystal chandeliers overhead cast golden glints across the brass spinning wheel and a nearby sparkling coupe glass. Deep burgundy paneling and dark leather booths melt softly into velvety shadows behind her silhouette. A low-angle three-quarter framing builds lavish atmosphere and playful evening tension.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -49,6 +66,41 @@
       "low_angle",
       "three_quarter_view",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.26,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "mahogany and green felt roulette table with brass wheel",
+        "bbox": [
+          0.56,
+          0.02,
+          0.99,
+          0.98
+        ]
+      },
+      {
+        "caption": "stacked glossy ivory and crimson lounge chips",
+        "bbox": [
+          0.64,
+          0.56,
+          0.84,
+          0.78
+        ]
+      },
+      {
+        "caption": "glowing crystal chandelier overhead casting amber light",
+        "bbox": [
+          0,
+          0.34,
+          0.26,
+          0.8
+        ]
+      }
     ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_01",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 283,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_01",
-    "title": "克洛伊 · 爱因兹贝伦家的早餐战争",
+    "title": "克洛伊 · 早餐桌上的煎蛋争夺战",
     "category": "日常生活",
     "characterId": "chloe_von_einzbern",
     "outfitId": "sfw_home",
-    "description": "餐桌前，她伸长筷子抢走伊莉雅盘子里的煎蛋，动作快得只剩残影；被瞪之后露出得意的小恶魔笑，却把自已盘子里的培根默默分了过去——争归争，照顾归照顾。",
-    "location": "爱因兹贝伦家早餐桌",
-    "action": "餐桌前，她伸长筷子抢走伊莉雅盘子里的煎蛋，动作快得只剩残影",
+    "description": "明媚欢快的清晨餐厅里，阳光洒满长餐桌，她狡黠地倾身伸长木筷精准夹走盘里的金黄煎蛋，脸上满是得逞的小坏笑。",
+    "location": "明媚清晨西式家庭早餐桌",
+    "action": "坐在清晨阳光通透的宽大木餐椅上大幅前倾，一手轻撑桌沿借力，另一手握着木筷迅速夹起一块冒热气的金黄煎蛋，笑眯眯低头盯着盘中战利品。",
     "timeOfDay": "清晨",
-    "lighting": "morning_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "清亮清晨斜阳透过大窗洒满白桌布与玻璃果汁杯，室内亮堂通透充满活力。",
+    "camera": "略高斜侧角度，突出桌面上丰富的早餐细节与她灵动顽皮的瞬间动作。",
+    "mood": "清晨欢乐、顽皮得意、元气满满、家庭烟火",
     "sceneTags": [
       "breakfast_table",
       "chopsticks",
@@ -30,22 +30,39 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "She lifts the fried egg from Illya's plate with her chopsticks; the bacon she has shared lies on Illya's side of the table. Illya remains outside the frame as morning light crosses the dishes.",
+    "promptProse": "She leans mischievously across a sunlit family breakfast table, bracing one palm near her ceramic mug while deftly lifting a golden fried egg with wooden chopsticks from a neighboring plate, her playful victorious smile sparkling down at the prize. The linen tablecloth holds tall glasses of orange juice, a wire toast rack stacked with crisp slices, and a porcelain strawberry jam jar. Clutter brings morning warmth, including toast crumbs beside a plate, a folded butter wrapper next to a knife, and a small carafe of warm milk. Leaded glass windows glow with garden light on the left, a dark wood sideboard displays silver tea service on the right, and cream wallpaper brightens the room behind her. Crisp morning sunbeams glint off glassware with curling toast steam, from a candid elevated angle.",
     "promptTokens": [
-      "kitchen",
-      "chopsticks",
-      "fried egg",
-      "bacon",
-      "breakfast",
-      "holding chopsticks",
-      "sharing food",
-      "plate",
-      "mischievous smile",
-      "morning light",
-      "medium shot"
+      "bright breakfast dining room",
+      "sunlit wooden table",
+      "leaning mischievously forward",
+      "off-camera gaze",
+      "snatching fried egg",
+      "wooden chopsticks",
+      "golden fried egg",
+      "playful victorious smile",
+      "crisp linen tablecloth",
+      "glasses of orange juice",
+      "wire toast rack",
+      "strawberry jam jar",
+      "scattered toast crumbs",
+      "butter wrapper",
+      "warmed milk carafe",
+      "leaded glass windows",
+      "garden morning light",
+      "sheer window curtains",
+      "classic wood sideboard",
+      "silver tea service",
+      "cream dining wallpaper",
+      "crisp morning sunbeams",
+      "soft cool shadows",
+      "curling toast steam",
+      "cheerful lively mood",
+      "candid elevated angle",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +71,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She lifts the egg from her offscreen companion's plate, with the shared bacon on the opposite side."
+    "animaCaption": "She leans mischievously across a sunlit family breakfast table, bracing one palm near her mug while deftly snatching a golden fried egg with chopsticks and smiling down in playful victory. The tablecloth holds orange juice, a toast rack, and strawberry jam. Clutter includes toast crumbs, a butter wrapper, and a milk carafe. Leaded glass windows glow left, a classic sideboard sits right, and cream wallpaper brightens the background. Crisp morning rays glint across glass tableware with curling toast steam in a candid elevated shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "breakfast table with toast juice and fried egg",
+        "bbox": [
+          0.54,
+          0.14,
+          0.92,
+          0.82
+        ]
+      },
+      {
+        "caption": "tall sunlit leaded glass windows",
+        "bbox": [
+          0.06,
+          0.02,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "classic wood sideboard with silver tea service",
+        "bbox": [
+          0.12,
+          0.72,
+          0.68,
+          0.97
+        ]
+      }
+    ]
   }
 }

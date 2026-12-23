@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_10",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1528,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_10",
     "title": "和泉纱雾 · 新年参拜的许愿",
@@ -12,11 +12,11 @@
     "characterId": "izumi_sagiri",
     "outfitId": "sfw_winter",
     "description": "冬装大衣围巾，她在神社绘马上认真写下「今年也要画出更好的画」，挂上去时垫着脚努力够高处；呼出的白气与晨光里，她的表情是罕见的、毫无阴霾的笑。",
-    "location": "新年神社绘马架",
-    "action": "踮脚把画着心愿的绘马挂高，迎着晨光露出笑容。",
+    "location": "新年清晨的神社绘马架",
+    "action": "坐在木质矮阶上探身把画着心愿的绘马挂上低排木架，迎着晨光露出安心笑容",
     "timeOfDay": "清晨",
     "lighting": "morning_light",
-    "camera": "low angle, three-quarter view, medium shot",
+    "camera": "wide crisp morning shot beside the wooden ema plaque rack, soft winter bokeh of cedar trees and vermilion shrine railings behind",
     "mood": "自然日常、细腻表情",
     "sceneTags": [
       "shrine",
@@ -30,24 +30,41 @@
       "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Captured from a soft low three-quarter angle beside the wooden ema rack of a winter shrine, Sagiri rises onto her tiptoes and loops the cord of her wish plaque onto a high hook with both hands. Crisp morning sunlight catches her happy smile and small puff of breath.",
+    "promptProse": "At a tranquil Japanese shrine in the crisp early morning light of New Year, she perches on a low wooden step bench beside the tiered plaque rack. Reaching gently forward with both hands, she ties the braided red cord of a freshly painted wooden wish plaque onto the lower crossbar. A bright, relieved smile lights up her face as she turns her gaze upward toward the neatly swinging plaque catching the pale sunrise. Hundreds of overlapping painted wooden plaques sway faintly in the cold breeze beneath a sloping dark tiled shelter roof. Golden dawn beams break through towering cedar boughs, touching the frosty vermilion railings behind her.",
     "promptTokens": [
-      "ema",
-      "tiptoes",
-      "shrine",
-      "morning",
-      "both hands",
-      "raised arms",
-      "smile",
-      "visible breath",
-      "winter",
-      "morning light",
-      "low angle",
-      "three-quarter view",
-      "medium shot"
+      "japanese shrine",
+      "new year morning",
+      "perched seated",
+      "wooden step bench",
+      "ema plaque rack",
+      "wooden wish plaque",
+      "braided red cord",
+      "painted tablets",
+      "vermilion railings",
+      "cedar trees",
+      "sunrise light",
+      "winter morning",
+      "frosty air",
+      "sloping roof",
+      "dark tiles",
+      "joyful smile",
+      "upward gaze",
+      "reaching hands",
+      "golden glow",
+      "soft bokeh",
+      "wide shot",
+      "crisp atmosphere",
+      "natural light",
+      "traditional architecture",
+      "evergreen pines",
+      "gentle breeze",
+      "hopeful mood",
+      "depth of field",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Shot from a gentle low three-quarter angle at a frosty winter shrine, Sagiri stretches onto tiptoe with both hands raised to hook her wooden ema plaque, smiling through a wisp of white breath in crisp morning light."
+    "animaCaption": "Perched on a low wooden step next to a bustling shrine plaque rack, she carefully loops the cord of her hand-drawn wish plaque onto the beam. Low golden morning sunlight warms her smiling profile as she looks proudly at the swinging wooden tablet. Dense rows of colorful painted plaques hang beside her beneath a weathered cedar roof dusted with crisp winter frost. Distant vermilion torii gates and misty evergreen pines soften naturally into the glowing sunrise background. The fresh New Year morning feels hopeful, delicate, and warmly luminous.",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "ema plaque rack",
+        "bbox": [
+          0.12,
+          0.46,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "wish plaque",
+        "bbox": [
+          0.36,
+          0.5,
+          0.52,
+          0.64
+        ]
+      },
+      {
+        "caption": "wooden step bench",
+        "bbox": [
+          0.72,
+          0.16,
+          0.92,
+          0.48
+        ]
+      }
+    ]
   }
 }

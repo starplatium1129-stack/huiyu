@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_letters",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2379,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "ogiso_setsuna_letters",
     "characterId": "ogiso_setsuna",
@@ -12,48 +12,86 @@
     "title": "小木曾雪菜 · 写给朋友的卡片",
     "category": "朋友",
     "description": "桌上摊着几张空白卡片。雪菜写完一句，拿起其中一张端详，确认字迹没有写错。",
-    "location": "home dining table",
-    "action": "雪菜写完一句，拿起其中一张端详，确认字迹没有写错",
+    "location": "温暖安静的居家餐厅木桌前",
+    "action": "坐于餐桌前写完句子，双手轻持一张贺卡温柔端详确认字迹工整",
     "timeOfDay": "night",
     "lighting": "warm table lamp",
-    "camera": "intimate three-quarter medium shot across lamplit wooden desk with rainy night window behind",
+    "camera": "soft eye-level wide angle over the warm oak dining table, scattered colored pens and cream envelopes catching gentle evening pendant light，宽画幅",
     "mood": "认真",
-    "promptProse": "At a tidy wooden bedroom desk under the cozy golden cone of a desk lamp, Setsuna reads a handwritten letter with blushing cheeks and shining eyes. Colored gel pens, delicate stationery envelopes, and framed school festival photos surround her hands, while soft night rain patters against the darkened window.",
+    "promptProse": "Inside a warm, quiet home dining room late at night, she sits comfortably at an oak table illuminated softly by a hanging fabric pendant lamp. Having just finished writing a heartfelt line, she lifts one cream greeting card gently between both hands to inspect the neat ink lettering carefully. A soft, fond smile warms her expression while her eyes remain focused thoughtfully upon the delicate card surface. Scattered across the tabletop sit colored gel pens, matching folded envelopes, a small roll of floral tape, and a half-empty mug of chamomile tea. Gentle evening shadows wrap the cozy kitchen counter behind her, framing a quiet moment of sincere friendship and care.",
     "promptTokens": [
-      "cozy wooden desk",
-      "sitting",
-      "holding handwritten letter",
-      "reading letter",
-      "soft blushing cheeks",
-      "bright affectionate eyes",
+      "home dining room",
+      "nighttime",
+      "seated at table",
+      "greeting card",
+      "inspecting handwriting",
+      "oak dining table",
+      "hanging pendant lamp",
       "colored gel pens",
-      "stationery envelopes",
-      "framed photos nearby",
-      "night rain on window",
-      "night",
-      "warm desk lamp",
-      "golden pool of light",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "cream envelopes",
+      "floral tape",
+      "ceramic mug",
+      "chamomile tea",
+      "framed wall art",
+      "warm amber light",
+      "soft shadows",
+      "fond smile",
+      "focused gaze",
+      "gentle hands",
+      "eye-level",
+      "wide shot",
+      "cozy interior",
+      "sincere mood",
+      "neat clutter",
+      "domestic warmth",
+      "depth of field",
+      "natural textures",
+      "quiet evening",
+      "thoughtful care",
+      "photo background",
+      "anime illustration"
     ],
-    "animaCaption": "At her tidy wooden bedroom desk, she holds up a handwritten letter to read it closely with softly blushing cheeks and bright eyes. A warm desk lamp pools golden light over gel pens and envelopes while night rain patters on the glass.",
+    "animaCaption": "Seated at a neat wooden dining table beneath warm pendant light, she holds up a freshly written greeting card to double-check her tidy handwriting. Her affectionate, attentive smile glows softly as her eyes examine the neat ink lines carefully against the golden lamp glow. Stacks of pale envelopes, pastel gel pens, decorative stickers, and a warm ceramic mug rest neatly beside her elbows. Dim shadowed cabinets and framed family art recede gently across the cozy modern room behind her chair. The tranquil evening scene radiates warmth, sincerity, and thoughtful devotion.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "sceneTags": [
-      "wooden_desk",
-      "sitting",
-      "handwritten_letter",
-      "stationery",
-      "blushing",
-      "desk_lamp",
-      "night_rain",
-      "warm_lighting",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.18,
+      0.26,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "greeting card",
+        "bbox": [
+          0.44,
+          0.44,
+          0.62,
+          0.6
+        ]
+      },
+      {
+        "caption": "envelopes and pens",
+        "bbox": [
+          0.66,
+          0.14,
+          0.92,
+          0.82
+        ]
+      },
+      {
+        "caption": "pendant lamp",
+        "bbox": [
+          0.02,
+          0.36,
+          0.2,
+          0.64
+        ]
+      }
     ]
   }
 }

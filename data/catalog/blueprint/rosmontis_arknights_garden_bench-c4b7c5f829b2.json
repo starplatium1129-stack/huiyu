@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_garden_bench",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2959,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "rosmontis_arknights_garden_bench",
     "characterId": "rosmontis_arknights",
@@ -12,11 +12,11 @@
     "title": "迷迭香 · 花园里的座位",
     "category": "泰拉日常",
     "description": "长椅旁的树叶一直在响。她安静听了一会儿，把空出来的一边拍了拍，示意你也坐下。",
-    "location": "舰内花园",
-    "action": "在长椅上听风",
+    "location": "午后微风轻拂的舰内温室花园长椅",
+    "action": "安稳坐在洁白木长椅上，双手轻扶座椅边缘，闭目微仰脸庞静听叶片沙沙作响",
     "timeOfDay": "午后",
     "lighting": "树荫散射光",
-    "camera": "中景，长椅与树影同框",
+    "camera": "wide peaceful conservatory framing placing the wooden bench amid lush potted foliage and sunlit glass arches",
     "mood": "放松",
     "sceneTags": [
       "sitting",
@@ -25,27 +25,78 @@
       "dappled light",
       "medium shot"
     ],
-    "promptProse": "Perched on a quiet white-painted wrought-iron bench beneath the lush weeping canopy of an olive tree, Rosmontis pats the empty cushion beside her, looking up with wide, trusting blue eyes. Gentle breezes rustle silver-green leaves above, scattering dappled sunlight over brick garden paths and stone birdbaths.",
-    "animaCaption": "Perched on a white wrought-iron bench beneath a swaying olive tree canopy, she gently pats the empty cushion beside her and looks up with wide, trusting blue eyes. Dappled daylight flickers across the brick garden path.",
+    "promptProse": "Afternoon sunlight floods through soaring glass conservatory arches into a tranquil shipboard garden filled with blooming vines and lush ferns. Seated comfortably along a painted wooden bench with feet tucked lightly below the frame edge, she rests both relaxed palms on the smooth slats beside her hips. Her head tilts softly upward with eyes gently closed, listening peacefully to rustling leaves stirred by gentle ventilation breezes. Mossy stone planters, trailing ivy, and pale sunlit petals drift gracefully across the soft-focus foreground in fresh jade and warm ivory tones. Fresh botanical hues and luminous glass panels brighten the serene quiet pause among lush indoor greenery.",
+    "animaCaption": "She sits peacefully on a painted wooden bench inside a sunlit glass conservatory garden filled with lush greenery. Both palms rest loosely on the bench slats as she tilts her face slightly upward with softly closed eyes to enjoy the gentle breeze. Overhead curved glass panels cast crisp afternoon sunlight through hanging ivy and potted ferns. Mossy stone borders and pale flower beds frame the serene walkway around her. Fresh emerald and warm ivory hues create effortless calm.",
     "promptTokens": [
-      "sitting",
-      "white wrought-iron bench",
-      "weeping olive tree canopy",
-      "patting empty seat",
-      "trusting wide blue eyes",
-      "silver-green leaves rustling",
-      "dappled sunlight",
-      "brick garden path",
-      "stone birdbath",
-      "medium shot"
+      "glass conservatory garden",
+      "seated on wooden bench",
+      "softly closed eyes",
+      "listening to breeze",
+      "soaring glass arches",
+      "hanging green ivy",
+      "potted lush ferns",
+      "mossy stone planters",
+      "pale blooming petals",
+      "sunlit conservatory floor",
+      "upward tranquil face",
+      "painted bench slats",
+      "bright afternoon light",
+      "dappled leafy shadows",
+      "shallow depth of field",
+      "fresh emerald palette",
+      "calm restorative pause",
+      "wide scenic framing",
+      "gentle indoor breeze",
+      "relaxed resting hands",
+      "peaceful botanical refuge",
+      "warm ivory highlights",
+      "airy greenhouse atmosphere",
+      "serene quiet mood",
+      "fine foliage detail",
+      "tranquil sunlit seat"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "painted wooden bench",
+        "bbox": [
+          0.52,
+          0.14,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "hanging green ivy",
+        "bbox": [
+          0.04,
+          0.06,
+          0.34,
+          0.94
+        ]
+      },
+      {
+        "caption": "potted fern planter",
+        "bbox": [
+          0.44,
+          0.72,
+          0.86,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_rain_delivery",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 619,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "趴在窗边木桌上托腮打盹",
-    "camera": "medium close-up, slightly high-angle side three-quarter view beside the rain-streaked window",
+    "action": "安静趴坐在临窗的厚实木桌上，双臂交叠轻垫下巴，半阖双眸打盹，窗外绵绵细雨与模糊霓虹在水珠玻璃上流淌",
+    "camera": "cozy rainy-day table framing colored by cool storm blue and warm bar neon",
     "category": "泰拉日常",
     "characterId": "quillpen_arknights",
     "coverageTags": [
@@ -16,29 +16,45 @@
     "description": "雨水连绵的午后，拉菲艾拉双手托腮趴在休息室的圆木桌上，小脑袋一点一点地打着瞌睡，长长的睫毛在白皙的面颊上投下柔和的阴影。察觉到你在她身上搭了件薄毯，她软糯地哼唧了一声——「唔……好暖和……谢谢博士……」",
     "id": "quillpen_arknights_rain_delivery",
     "lighting": "soft diffused overcast light, reflective rainy window, warm indoor lamp glow",
-    "location": "多索雷斯雨景酒吧",
+    "location": "雨声淅沥的多索雷斯木质酒吧窗边",
     "mood": "宁静慵懒",
     "negativeTokens": [
       "direct sunlight"
     ],
     "outfitId": "sleepy_oversized_loungewear",
-    "promptProse": "Viewed from a tranquil slightly high side three-quarter perspective at the rainy cafe table, La Pluma rests her sleepy cheeks in both palms wrapped in a warm shoulder blanket while cool grey raindrops streak the glass beside her.",
+    "promptProse": "Resting peacefully at a sturdy wooden table beside the rain-drenched window of a quiet waterfront bar, she folds both arms lightly across the worn grain and tucks her chin comfortably upon her wrists. Her eyes droop half-shut in drowsy relaxation, soft breathing stirring a few stray locks as the steady patter of tropical rain fills the dim afternoon room. Blurred pastel cyan and coral neon signs gleam softly through thick streams of raindrops racing down the cool glass pane just beside her cheek. A small empty soda glass with melting ice, a resting napkin coaster, and warm timber booths receding into shadow frame the hushed coastal shelter. Dual cool storm tones and mellow amber bar lamps wrap the lazy rainy interlude in soothing tranquility.",
     "promptTokens": [
-      "blanket",
-      "hands on own cheeks",
-      "sleepy",
-      "table",
-      "rain",
-      "window",
-      "afternoon",
-      "overcast light",
-      "warm lighting",
-      "medium close up",
-      "slightly high angle",
-      "three-quarter view",
-      "side angle"
+      "solo",
+      "1girl",
+      "seated",
+      "head on arms",
+      "folded arms",
+      "drowsy",
+      "half-closed eyes",
+      "relaxed",
+      "peaceful expression",
+      "resting",
+      "waterfront bar",
+      "wooden table",
+      "rainy window",
+      "raindrops",
+      "blurred neon",
+      "melting ice",
+      "soda glass",
+      "paper coaster",
+      "timber booth",
+      "amber lamp",
+      "rainy afternoon",
+      "cool storm blue",
+      "coral neon",
+      "cyan glow",
+      "dual lighting",
+      "lazy mood",
+      "cozy shelter",
+      "fantasy resort",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rain_window",
       "water_drops",
@@ -54,6 +70,41 @@
     "title": "羽毛笔 · 雨窗微困",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a quiet slightly high side three-quarter close-up beside the rain-dotted cafe window, La Pluma dozes at the table propping her cheeks in both palms under a soft blanket draped over her shoulders. Warm indoor lamplight gently contrasts with the cool overcast afternoon rain."
+    "animaCaption": "She rests her chin drowsily on folded arms over a weathered wooden table beside a rain-streaked bar window. Her eyes drift half-closed in gentle sleepy calm as soft rain taps steadily against the glass nearby. Water beads blur distant cyan and coral neon reflections across the gray afternoon coastal street outside. A small melting iced glass, paper coaster, and dimly lit timber booths anchor the quiet cozy interior. Warm amber bar lamps contrast gently against cool stormy blues, creating a wonderfully lazy rainy mood.",
+    "mossCharacterBox": [
+      0.22,
+      0.26,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a rain-streaked bar window blurring distant cyan and coral neon lights",
+        "bbox": [
+          0.04,
+          0.56,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "a weathered wooden tabletop holding a melting iced soda glass and coaster",
+        "bbox": [
+          0.6,
+          0.08,
+          0.96,
+          0.82
+        ]
+      },
+      {
+        "caption": "warm dim amber bar lamps glowing softly over shadowy timber booths",
+        "bbox": [
+          0.08,
+          0.04,
+          0.48,
+          0.34
+        ]
+      }
+    ]
   }
 }

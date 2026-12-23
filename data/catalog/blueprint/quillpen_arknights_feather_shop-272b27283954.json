@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_feather_shop",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 621,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "端着装有碎冰的果味鸡尾酒，将吸管轻轻转向观众，邀请对方品尝。",
-    "camera": "medium close-up, slightly low-angle three-quarter view across the glowing dusk bar counter",
+    "action": "高坐于吧台圆凳上轻托盛有碎冰的果味特调玻璃杯，侧首望着杯中折射的夕阳暖光微微笑着",
+    "camera": "wide warm lounge angle tracing the glossy wooden bar counter and tropical glass wall",
     "category": "泰拉都市",
     "characterId": "quillpen_arknights",
     "description": "吧台柔和的暖光下，拉菲艾拉端着盛满气泡碎冰的高脚玻璃杯，用吸管小口品尝着自己研发的新配方果味鸡尾酒。她满足地弯起嘴角，将吸管递到你的嘴边——「甜甜的……还有点果香。博士快尝一口，这是我最喜欢的新配方！」",
     "id": "quillpen_arknights_feather_shop",
     "lighting": "warm twilight dusk light, soft amber glass reflections, cozy bar backlighting",
-    "location": "多索雷斯酒吧吧台",
+    "location": "滨海风格多索雷斯酒吧木质吧台",
     "mood": "纯真专注",
     "negativeTokens": [
       "empty glass"
     ],
     "outfitId": "classic_bartender_apron",
-    "promptProse": "Viewed from an inviting slightly low three-quarter angle across the glowing bar counter at dusk, La Pluma slides a chilled amber cocktail forward and angles the straw toward the viewer with a gentle, proud bartender's smile.",
+    "promptProse": "Inside an airy coastal resort bar at golden hour, warm tropical sunlight pours through broad panoramic windows onto a polished mahogany counter. She sits perched comfortably on a high cushioned barstool, resting one elbow near a tall frosted glass filled with crushed ice, amber citrus slices, and a slender straw. Her smile lingers quietly as she gazes down at the sparkling prism reflections rippling across the wet tabletop. Backlit rows of colorful glass bottles, hanging woven pendant lamps, and palm silhouettes outside give the open lounge breezy depth. Rich honeyed highlights bounce off condensation droplets, capturing relaxed resort evening charm.",
     "promptTokens": [
-      "cocktail",
-      "drinking straw",
-      "ice",
-      "lemon",
-      "smile",
-      "bar",
-      "dusk",
-      "offering drink",
-      "warm lighting",
-      "three-quarter view",
-      "slightly low angle",
-      "medium close-up"
+      "coastal resort bar",
+      "mahogany counter",
+      "golden hour",
+      "barstool",
+      "perched pose",
+      "tall cocktail glass",
+      "crushed ice",
+      "citrus slice",
+      "slender straw",
+      "condensation droplets",
+      "gentle smile",
+      "downward gaze",
+      "backlit bottle shelf",
+      "woven pendant lamp",
+      "panoramic window",
+      "palm silhouettes",
+      "prismatic reflections",
+      "warm honey light",
+      "wide lounge angle",
+      "breezy atmosphere",
+      "detailed glass",
+      "tropical dusk",
+      "soft shadows",
+      "shallow depth of field",
+      "relaxed mood",
+      "vibrant amber",
+      "clean framing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bar_counter",
       "cocktail_glass",
@@ -48,9 +63,44 @@
       "medium_close_up"
     ],
     "timeOfDay": "黄昏",
-    "title": "羽毛笔 · 特调品尝",
+    "title": "羽毛笔 · 黄昏吧台的特调时光",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a warm slightly low three-quarter perspective across the dusk-lit bar counter, La Pluma extends an iced lemon cocktail and gently turns the straw toward the viewer with a soft smile. Amber bar light glints brightly through ice cubes and citrus beside her fingers."
+    "animaCaption": "Golden sunset fills an open coastal bar with warm shimmering light across a polished wooden counter. She sits relaxed on a tall barstool, gently cradling a tall cocktail glass brimming with crushed ice, citrus slices, and colorful layers. Looking gently downward at the glowing glass rather than outward, she wears a warm easy smile. Backlit bottle shelves, woven pendant lights, and tall palm fronds outside frame the breezy waterfront lounge. Rich amber highlights, crisp ice reflections, and tropical depth establish a joyful dusk mood.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall frosted glass filled with crushed ice and citrus",
+        "bbox": [
+          0.46,
+          0.24,
+          0.72,
+          0.4
+        ]
+      },
+      {
+        "caption": "backlit wooden shelf displaying colorful glass bottles",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.38
+        ]
+      },
+      {
+        "caption": "panoramic window revealing dusk sky and palm silhouettes",
+        "bbox": [
+          0.04,
+          0.68,
+          0.54,
+          0.98
+        ]
+      }
+    ]
   }
 }

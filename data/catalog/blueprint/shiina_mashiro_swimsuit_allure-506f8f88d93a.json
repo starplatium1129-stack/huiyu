@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3323,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "shiina_mashiro_swimsuit_allure",
     "characterId": "shiina_mashiro",
-    "title": "椎名真白 · 沙滩上用指尖描绘大海轮廓的纯真凝视",
+    "title": "椎名真白 · 退潮湿沙上的指尖波浪",
     "category": "夏日海滩",
-    "action": "赤足蹲坐在浅滩被海浪抚平的平整湿沙上，单手托着下巴，另一只手指在湿润沙面上画出一道道波浪线条，仰头注视",
-    "location": "退潮时广阔如画纸般平整的纯白沙滩",
+    "action": "安静蹲坐在被海浪抚平的浅色湿沙上，单手轻托下巴，另一手食指在湿润沙面缓缓画出蜿蜒波纹，专注低头",
+    "location": "退潮后广阔平整如画布的纯白沙滩",
     "timeOfDay": "晴朗清晨",
-    "lighting": "清晨柔和洁净的淡金晨光穿透透薄白衬衣，在未干的细沙画痕上泛起水银般反光，画面纯净得不染纤尘",
-    "camera": "medium shot, low angle, painterly artistic composition, soft watercolor anime style",
-    "mood": "不食烟火的纯净、天才画家的独特世界与无辜依赖",
+    "lighting": "清透柔和的清晨阳光低斜铺满海面，在湿沙水膜上拉出柔和淡金反光",
+    "camera": "极低贴近沙滩的斜向广角构图，突出无垠空旷的诗意",
+    "mood": "纯净空灵、安静入神",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "大海在她的眼中并非风景，而是一盒被打翻的群青与蔚蓝。真白蹲在湿软的平坦沙滩上，宽大的白衬衫松松垮垮地滑下半边肩膀，露出纤细娇嫩的锁骨。她用指尖在沙面上认真画出一串起伏的波浪纹路，然后停下动作，仰起那张宛如精致洋娃娃般面无表情的小脸，赤红色的双眸纯真而专注——「空太，大海的颜色很多……有晴空蓝、钴蓝，还有你的眼睛的颜色。肚子饿了……我要吃年轮蛋糕。」",
+    "description": "晴朗清晨的退潮纯白沙滩上，她安静蹲坐在平整如画纸的湿沙面，用指尖轻轻描绘出层层波浪线条。",
     "outfitId": "gold_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,25 +39,74 @@
       "quiet_beach"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long pale blonde hair",
-      "red eyes",
-      "pure white bikini",
-      "oversized sheer shirt falling off shoulder",
-      "crouching on wet smooth sand",
-      "drawing waves in sand with finger",
-      "innocent vacant gaze",
-      "looking up",
-      "early morning soft light",
-      "pure tranquil beach",
-      "painterly aesthetic",
-      "depth of field"
+      "crouching on wet sand",
+      "tracing wave lines",
+      "resting chin on hand",
+      "off-camera gaze",
+      "looking down at sand",
+      "low tide white beach",
+      "mirror-flat wet sand",
+      "etched sand drawings",
+      "tiny gleaming shells",
+      "smooth white pebble",
+      "drying foam arcs",
+      "bird footprints",
+      "pale turquoise ocean",
+      "horizon mist",
+      "golden dunes",
+      "untouched shoreline",
+      "pastel sunrise glow",
+      "cool sand reflections",
+      "receding tidal water",
+      "gentle morning breeze",
+      "pure quiet mood",
+      "poetic solitude",
+      "low wide angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "minimalist beauty",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Shiina Mashiro crouches innocently on wet morning beach sand in her minimalist white bikini and oversized watercolor shirt, tracing wave shapes in the tide with a wide-eyed, artistic stare.",
-    "animaCaption": "Soft dawn light washes over smooth pale sands as the genius painter explores the infinite hues of the sea.",
+    "promptProse": "She crouches effortlessly atop a wide mirror-flat expanse of damp pale sand at low tide, resting her chin lightly in one hand while tracing graceful curving wave lines across the wet surface with her other fingertip, gazing softly down off-camera. Freshly etched geometric ripples, tiny gleaming sand shells, and a gentle glassy sheet of receding tide anchor the foreground. Minimal beach clutter includes a smooth white pebble resting beside the drawn curve, fine foam wisps drying in thin arcs, and delicate bird footprints leading away. To the left stretches the infinite pale turquoise ocean melting into horizon mist, to the right rolls gentle dry dunes brushed in morning gold, and behind her curves an untouched sparkling shoreline. Soft pastel sunrise rays glow cleanly against cool damp sand reflections as thin tidal water slowly erases the farthest drawn line, framed from a candid low wide angle.",
+    "animaCaption": "She crouches on damp pale sand at low tide, resting her chin in one hand while tracing curving wave lines across the wet surface, gazing down off-camera. Etched sand lines, gleaming shells, and a receding tide film anchor the foreground. A smooth pebble, drying foam arcs, and faint bird footprints add serene detail. Pale turquoise ocean meets mist left, golden dunes rise right, and untouched shoreline curves behind. Pastel sunrise reflects on damp sand as tide softly erases outer lines, shot from a low wide angle.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "etched wave lines in mirror-flat wet sand",
+        "bbox": [
+          0.64,
+          0.44,
+          0.94,
+          0.9
+        ]
+      },
+      {
+        "caption": "pale turquoise ocean melting into mist left",
+        "bbox": [
+          0.16,
+          0.02,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "golden sunlit coastal dunes right",
+        "bbox": [
+          0.18,
+          0.7,
+          0.58,
+          0.96
+        ]
+      }
+    ]
   }
 }

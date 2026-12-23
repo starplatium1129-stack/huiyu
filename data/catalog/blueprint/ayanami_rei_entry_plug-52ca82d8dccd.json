@@ -1,41 +1,56 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_entry_plug",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1009,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "端坐于驾驶舱操纵台前，神情安详宁静",
-    "camera": "immersive slightly low three-quarter cockpit angle through floating LCL refraction and glowing holographic control bars, medium shot",
+    "action": "安静端坐在人体工学驾驶舱座椅上，双手轻扶身侧平滑的控制杆，微微仰面闭目或平视前方缓缓流动的橙红全息数据波形，神色空灵平静。",
+    "camera": "略低斜侧窄角构图，借圆柱形金属舱壁与弧形控制面板营造包裹感与科幻孤寂。",
     "category": "科幻机甲",
     "characterId": "ayanami_rei",
     "coverageTags": [
       "iconic"
     ],
-    "description": "LCL溶液充盈的零号机插入栓驾驶舱内，橙红色的液体折射着控制台全息神经脉冲的幽幽荧光。绫波丽身着纯白战斗服端坐于驾驶座上，双手轻搭操纵杆，浅蓝色的短发在液体中轻轻飘荡，绯红色的眼眸平静而深邃——「思考与脉冲正在同步。如果我倒下了，会有下一个我来代替……但我依然会驾驶零号机。」",
+    "description": "浸在微暖琥珀色液体光影里的圆柱形插入栓驾驶舱安静无声，她端坐在控制台座椅上轻握双杆，神情安详宁静地望着前方流动的投影光幕。",
     "id": "ayanami_rei_entry_plug",
-    "lighting": "LCL橙红光泽与全息控制台冷色荧光",
-    "location": "零号机插入栓驾驶舱内部",
-    "mood": "空灵神性",
+    "lighting": "舱壁环形仪表阵列投射出浓烈而安静的琥珀橙与青白交织微光，在悬浮气泡与金属结构间折射出神秘层次。",
+    "location": "科幻机甲插入栓驾驶舱内部",
+    "mood": "空灵静谧、科技孤寂、深沉安详、梦幻沉思",
     "negativeTokens": [],
     "outfitId": "plugsuit_white",
-    "promptProse": "Viewed from an immersive slightly low three-quarter perspective inside Unit-00’s liquid-filled entry plug, Rei sits calmly with both hands resting on the control sticks where warm orange LCL refraction meets cool holographic interface light.",
+    "promptProse": "She sits serene and centered inside a sculpted curved pilot seat within the cylindrical cockpit of an advanced sci-fi entry plug, her hands resting across twin molded control yokes while her quiet distant gaze observes faint rhythmic waveforms glowing athe wrap-around monitor array ahead. Surrounding the console stand illuminated telemetry gauges, recessed mechanical levers, and readout panels lining the angled armrests. Details fill the chamber, including minuscule translucent air bubbles drifting upward past her temple, fine condensation flecks across curved glass visors, and amber haze diffusing between metallic ribs. On the left ribbed structural bulkheads curve overhead with pulsing cyan status strips, while on the right layered diagnostic displays cast warm golden reflections, and circular hatch geometry seals the dim rear corridor behind her. Luminous orange instrument light balances cool steel-blue bulkhead shadows as small bubbles glide upward, from a candid angle.",
     "promptTokens": [
-      "cockpit",
-      "LCL",
-      "control sticks",
-      "sitting",
-      "medium shot",
-      "hands on controls",
-      "calm expression",
-      "orange lighting",
-      "screen light",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "sci-fi entry plug cockpit",
+      "cylindrical pressurized cabin",
+      "sitting in curved pilot seat",
+      "off-camera gaze",
+      "serene peaceful expression",
+      "hands on control yokes",
+      "wrap-around monitor array",
+      "glowing data waveforms",
+      "illuminated telemetry gauges",
+      "mechanical console levers",
+      "amber readout panels",
+      "drifting air bubbles",
+      "curved visor condensation",
+      "warm amber cabin haze",
+      "ribbed structural bulkheads",
+      "pulsing cyan LED strips",
+      "diagnostic side displays",
+      "sealed circular rear hatch",
+      "luminous orange instrument glow",
+      "cool steel-blue shadows",
+      "warm cool contrast",
+      "rising bubble motion",
+      "ethereal solitary mood",
+      "candid low angle",
+      "curved wide perspective",
+      "shallow depth of field",
+      "cinematic sci-fi lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cockpit",
       "entry_plug",
@@ -50,7 +65,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "白天",
-    "title": "绫波丽 · 插入栓的静谧",
-    "animaCaption": "Viewed from an immersive slightly low three-quarter angle inside Unit-00’s glowing cockpit, orange LCL refraction and cool holographic displays illuminate her poised hands gripping the control sticks."
+    "title": "绫波丽 · 驾驶舱内的静谧微光",
+    "animaCaption": "She sits calmly in a sculpted seat inside a cylindrical sci-fi cockpit, hands resting on twin control yokes while gazing peacefully at glowing waveforms on wrap-around monitors ahead. Illuminated gauges, levers, and amber readout panels line the console. Details include tiny drifting air bubbles, curved visor condensation, and warm amber haze. Ribbed bulkheads pulse cyan left, diagnostic displays glow warm right, and a sealed circular hatch rests behind her. Orange instrument glow contrasts cool steel shadows with rising bubbles in a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "twin control yokes and amber readout console",
+        "bbox": [
+          0.56,
+          0.14,
+          0.94,
+          0.84
+        ]
+      },
+      {
+        "caption": "ribbed bulkhead wall with cyan LED strips",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "sealed circular hatch in dim cockpit rear",
+        "bbox": [
+          0.08,
+          0.68,
+          0.66,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_paper_crane",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3073,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mon3tr_arknights_paper_crane",
     "characterId": "mon3tr_arknights",
     "outfitId": "origami_fold",
-    "title": "Mon3tr · 折纸练习",
+    "title": "Mon3tr · 午后休息室折纸鹤",
     "category": "泰拉日常",
-    "description": "她照着图示折出纸鹤，翅膀有些不对称，便又拿出一张纸练习。",
-    "location": "休息室",
-    "action": "对照图示折纸鹤",
+    "description": "明亮安静的午后休息室里，木桌铺着彩色折纸与图解册子，细小纸鹤已初具雏形。",
+    "location": "采光明亮的午后休息室。",
+    "action": "微弯着身坐在靠背椅上，双手细心抚平彩纸折痕，低头对照摊开的图解页仔细比划。",
     "timeOfDay": "下午",
-    "lighting": "桌面日光",
-    "camera": "中近景，折纸步骤清晰",
-    "mood": "认真",
+    "lighting": "侧窗洒入干净清澈的午后日光，木桌面与浅色折纸呈现柔和明暗。",
+    "camera": "斜侧微俯抓拍，未完成的彩纸鹤与折纸图册居于前景清晰焦点。",
+    "mood": "专注、宁静、治愈",
     "sceneTags": [
       "sitting",
       "folding paper crane",
@@ -26,32 +26,79 @@
       "daylight",
       "medium close-up"
     ],
-    "promptProse": "Sitting at a low metal worktable in a brightly lit recreation room, Mon3tr carefully folds a small origami paper crane, following step-by-step printed diagrams. Colored paper squares, discarded fold attempts, and warm overhead fluorescent light illuminate her focused expression and cat ears.",
-    "animaCaption": "Seated at the recreation room table amid colored origami squares and folding diagrams, she creases a small paper crane with careful fingers. Clear afternoon light from the side highlights her focused gaze and neat folds.",
+    "promptProse": "She sits attentively at a light birch lounge table, pressing crisp creases into a square of pastel origami paper while glancing off-camera toward an open folding guide. Two finished paper cranes, a neatly squared stack of colored sheets, and a small glass of iced tea occupy the midground. Stray paper scraps, a wooden ruler, and a stray gel pen scatter quiet afternoon clutter. A low upholstered bench rests beside a magazine rack on the left, while tall louvered windows on the right filter warm daylight across indoor planters behind her. Bright clean sunlight contrasts gently against cool interior shadows as delicate paper corners flutter slightly, photographed from a candid angled view.",
+    "animaCaption": "She sits focused at a pale wood table, creasing pastel origami paper cleanly while eyeing an open instruction booklet off-camera. Two finished paper cranes, colored square sheets, and a glass of iced tea rest nearby. Tiny paper trimmings, a wooden ruler, and a single pen create gentle clutter. A fabric bench and magazine rack line the left side, while sunlit louvered windows and planters fill the right background. Crisp afternoon sun softens cool indoor shade as lightweight paper shifts faintly, captured from a candid diagonal angle.",
     "promptTokens": [
-      "sitting",
-      "origami",
-      "paper crane",
-      "folding paper",
-      "paper",
-      "table",
-      "indoors",
-      "focused",
-      "cat ears",
-      "afternoon",
-      "window light",
-      "soft lighting",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "sitting at lounge table",
+      "folding origami paper",
+      "off-camera gaze",
+      "looking at guide",
+      "bright lounge room",
+      "afternoon light",
+      "birch wood table",
+      "paper cranes",
+      "pastel origami sheets",
+      "instruction booklet",
+      "glass of iced tea",
+      "paper scraps",
+      "wooden ruler",
+      "gel pen",
+      "magazine rack",
+      "upholstered bench",
+      "louvered windows",
+      "indoor planters",
+      "filtered sunlight",
+      "cool indoor shadows",
+      "quiet focus",
+      "calm mood",
+      "clean composition",
+      "diagonal framing",
+      "candid angle",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "open folding guide and finished pastel paper cranes on table",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.56
+        ]
+      },
+      {
+        "caption": "magazine rack beside upholstered wooden bench",
+        "bbox": [
+          0.22,
+          0.04,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall louvered window filtering afternoon sunlight onto plants",
+        "bbox": [
+          0.08,
+          0.74,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

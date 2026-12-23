@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_wing_rest",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 630,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "仰靠在长椅上享受午后阳光，嘴角带着惬意微笑",
-    "camera": "three quarter view, medium shot",
+    "action": "仰靠在木质公园长椅靠背上惬意舒展，双手放松搭在扶手边沿，嘴角带着明朗笑意仰望穿过树冠的午后阳光。",
+    "camera": "relaxed horizontal framing slightly angled down the park walkway, capturing canopy shade and distant city towers",
     "category": "泰拉都市",
     "characterId": "exusiai_arknights",
     "coverageTags": [
@@ -16,27 +16,40 @@
     "description": "午后阳光洒满公园的木质长椅上，能天使双臂枕在脑后仰靠在椅背上，惬意地享受着暖阳与微风，嘴角噙着无忧无虑的灿烂微笑——「偶尔像这样什么也不思考、只晒晒太阳发呆，感觉灵魂都被充满电了呢。老板，今天就准我放半天假吧！」",
     "id": "exusiai_arknights_wing_rest",
     "lighting": "soft park light",
-    "location": "龙门公园",
+    "location": "树影斑驳的都市高架旁公园长椅",
     "mood": "悠闲惬意",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Sprawled comfortably across a sun-warmed wooden bench in a quiet Lungmen park on a bright afternoon, Exusiai leans back in her hooded Penguin Logistics jacket with both hands clasped behind her head. Closing her eyes with a carefree, beaming grin, she soaks up the warm breeze beneath swaying park foliage. Dappled afternoon sunlight filters through the leafy canopy across her red tie, jacket sleeves, and the slatted bench.",
+    "promptProse": "She leans back comfortably across a slatted wooden park bench beneath a sprawling sunlit canopy in a bustling futuristic garden district. Both arms rest effortlessly along the bench backrest while her eyes squint slightly with a bright, carefree smile angled off-camera into the sparkling leaves overhead. Warm golden sunbeams pierce the dense green foliage, scattering luminous speckles across her hair and the weathered timber slats. Fallen blossoms, a half-empty paper drink cup, and curved iron bench armrests add grounded everyday charm to the seating area. Far beyond the trimmed hedgerows, soft silhouettes of high-rise skybridges shimmer in the airy afternoon heat haze.",
     "promptTokens": [
-      "sitting",
-      "reclining",
-      "hands behind head",
-      "smile",
-      "eyes closed",
-      "bench",
-      "park",
-      "trees",
-      "dappled sunlight",
-      "afternoon",
-      "outdoors",
-      "three quarter view",
-      "medium shot"
+      "urban park walkway",
+      "futuristic city garden",
+      "afternoon dappled sunlight",
+      "leaning back on bench",
+      "relaxed stretched posture",
+      "bright cheerful smile",
+      "off-camera gaze",
+      "gazing into tree canopy",
+      "slatted wooden park bench",
+      "curved iron armrests",
+      "dense green foliage",
+      "sparkling sunbeams",
+      "scattered flower petals",
+      "paved stone path",
+      "trimmed garden hedges",
+      "distant blurred skybridges",
+      "high-rise tower silhouettes",
+      "airy afternoon haze",
+      "warm golden rim light",
+      "lively serene mood",
+      "horizontal angled framing",
+      "shallow depth of field",
+      "natural leaf shadows",
+      "tactile wood slats",
+      "bright crisp colors",
+      "peaceful mid-day break"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "park",
       "bench",
@@ -47,7 +60,33 @@
     ],
     "timeOfDay": "午后",
     "title": "能天使 · 长椅小憩",
-    "animaCaption": "Leaning back across the sun-warmed wooden park bench with both hands clasped behind her head, Exusiai smiles carefree into the afternoon breeze. Dappled sunlight through the overhead trees warms her Penguin Logistics jacket and face.",
-    "compositionIntent": "single"
+    "animaCaption": "She reclines happily against the slatted backrest of a wooden park bench under dappled afternoon trees. Her arms stretch loosely along the curved timber while a cheerful smile brightens her face toward the canopy above. Golden rays slip between thick green leaves, throwing crisp dancing highlights across her hair and the bench boards. A small paper beverage cup and scattered petals sit nearby along the paved garden pathway. Softly blurred elevated walkways and towering urban spires rise beyond the park greenery in warm haze.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "slatted wooden park bench",
+        "bbox": [
+          0.44,
+          0.14,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "sunlit tree canopy overhead",
+        "bbox": [
+          0.02,
+          0.04,
+          0.36,
+          0.96
+        ]
+      }
+    ]
   }
 }

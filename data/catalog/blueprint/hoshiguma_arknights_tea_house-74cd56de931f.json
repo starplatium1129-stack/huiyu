@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_tea_house",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2989,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "hoshiguma_arknights_tea_house",
     "characterId": "hoshiguma_arknights",
@@ -12,11 +12,11 @@
     "title": "星熊 · 茶馆的一局",
     "category": "泰拉日常",
     "description": "棋局拖得比预想久，她端起茶杯，又把棋子放回原处。想好下一步后，星熊抬眼催你别走神。",
-    "location": "茶馆",
-    "action": "坐在棋盘前思考",
+    "location": "古朴雅致的木质茶馆包间，格栅窗外洒入温暖午后日光",
+    "action": "稳稳坐在矮桌前的蒲团上，单手托腮凝神思考木质棋盘上的落子位置，手边瓷杯热气袅袅",
     "timeOfDay": "下午",
     "lighting": "窗边柔光",
-    "camera": "中景，棋盘和茶杯同框",
+    "camera": "three-quarter angled environmental shot looking across the wooden board game table toward sunlit lattice screens",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,28 +26,81 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Inside a traditional Lungmen tea house with carved wooden lattices, Hoshiguma sits thoughtfully at a low square table, poised with a wooden game piece between her fingers above an ongoing board game. Steaming cups of jasmine tea and small ceramic teapots rest beside the board, while diffuse window light filters through bamboo blinds, creating an atmosphere of cozy, strategic rivalry.",
-    "animaCaption": "Seated at a low wooden table in a quiet tea house, she pauses with a game piece poised between her fingers over the board beside steaming jasmine teacups. Diffuse daylight filters through bamboo blinds across her focused face.",
+    "promptProse": "Inside a tranquil wooden tea house during late afternoon, golden light filters softly through delicate shoji lattice screens onto woven tatami mats. She sits comfortably on a thick floor cushion before a low carved table, resting her chin lightly in one hand while studying a wooden strategy board. Smooth black and white game stones are scattered in thoughtful clusters across the grid beside a glazed ceramic teapot and two shallow cups. Thin ribbons of fragrant steam drift upward past painted wall scrolls and dark cedar pillars softened by ambient afternoon haze. The three-quarter framing emphasizes quiet patience, tactile timber textures, and the unhurried rhythm of a peaceful game.",
+    "animaCaption": "She sits on a woven cushion at a low wooden table inside a quiet traditional tea house. Resting her chin thoughtfully against one palm, she studies the black and white stones arranged across a carved strategy board. Warm afternoon sunlight glows through shoji lattice windows, illuminating rising wisps of steam from a ceramic teapot and cups. Dark timber beams, bamboo blinds, and painted hanging scrolls create soft layered depth behind the seating area. The angled three-quarter composition highlights her composed concentration and the serene atmosphere of the room.",
     "promptTokens": [
       "traditional tea house",
-      "sitting at low table",
-      "carved wooden lattice",
-      "board game",
-      "holding wooden game piece",
-      "steaming ceramic teapot",
-      "jasmine tea cups",
+      "wooden interior",
+      "low tea table",
+      "strategy board game",
+      "black white stones",
+      "ceramic teapot",
+      "steaming teacups",
+      "floor cushion",
+      "tatami mats",
+      "shoji lattice windows",
+      "afternoon sunlight",
+      "hanging scroll",
+      "cedar pillars",
+      "seated pose",
+      "chin resting on hand",
+      "thoughtful expression",
+      "in-scene gaze",
+      "rising steam",
+      "warm ambient light",
+      "peaceful atmosphere",
+      "tactile wood grain",
       "bamboo blinds",
-      "diffuse window lighting",
-      "strategic playful focus",
-      "medium shot"
+      "soft shadows",
+      "three-quarter angle",
+      "layered depth",
+      "serene mood",
+      "detailed background",
+      "painterly lighting",
+      "1girl"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "board game table",
+        "bbox": [
+          0.56,
+          0.34,
+          0.92,
+          0.86
+        ]
+      },
+      {
+        "caption": "ceramic teapot",
+        "bbox": [
+          0.44,
+          0.66,
+          0.62,
+          0.82
+        ]
+      },
+      {
+        "caption": "shoji lattice screen",
+        "bbox": [
+          0.06,
+          0.04,
+          0.64,
+          0.46
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lala_sainan_rooftop_invention_chaos",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1230,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "双手高举发光的奇特外星发明道具，制服领口微敞，及踝粉发与爱心尾巴欢快甩动",
-    "camera": "dynamic low angle, cowboy shot, vibrant anime slapstick depth",
+    "action": "兴奋地轻坐在天台水泥护栏矮墙上，双手高举一只发光嗡鸣的奇特外星发明道具，满面灿烂朝向万里晴空",
+    "camera": "bright energetic low wide angle framing the tall rooftop chain-link fence, billowing cumulus clouds, and glowing gadget sparks",
     "category": "发明王女",
     "characterId": "lala_satalin_deviluke",
     "coverageTags": [
@@ -16,24 +16,41 @@
     "description": "彩南高中明媚艳阳下的天台铁丝网前，各种冒烟奇特外星道具散落一地。菈菈身穿彩南水手服制服，领口微敞露出傲人丰满的雪白深沟。她双手高高举起一只刚刚组装完成、闪烁着粉红激光的外星神奇机械道具，极长及踝的泡泡糖粉色秀发在天台强风中如瀑飞扬，头顶呆毛欢快抖动，身后的黑色爱心恶魔尾巴兴奋摇摆——「梨斗快看！这是菈菈刚刚改良好的‘万能换装君DX’哦！只要按下这个按钮——哇啊啊！怎么突然冒烟了啦？！」",
     "id": "lala_sainan_rooftop_invention_chaos",
     "lighting": "万里晴空洒下的透亮夏日强光与机械道具闪烁的荧光粉紫辉光",
-    "location": "彩南高中露天天台铁丝网与水箱旁",
+    "location": "午后晴空万里、高耸铁丝网与水箱环绕的露天天台",
     "mood": "元气欢快",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "Lala raises the glowing invention over her head with both hands. Pink and violet smoke streams away in the rooftop wind, lit from within by the gadget and from above by the clear midday sun.",
+    "promptProse": "She perches excitedly atop the low sunlit concrete ledge running beneath a tall chain-link safety fence on a breezy high school rooftop. Raising a bizarre humming alien contraption high overhead with both hands, she beams gleefully as bright pink and gold sparks fizz harmlessly from its glowing glass coils. Her sparkling joyful gaze turns off-camera toward the billowing white cumulus clouds drifting across a dazzling azure afternoon sky. A weathered rooftop water tower, stacked folding benches, and faint distant town rooftops anchor the vivid open-air vista. Brilliant clear sunlight and sparkling gadget flares wrap the breezy rooftop scene in playful upbeat sci-fi energy.",
     "promptTokens": [
-      "raised arms",
-      "glowing gadget",
-      "smoke",
-      "rooftop",
-      "from below",
-      "both hands",
-      "wind",
-      "sunlight",
-      "colored glow",
-      "cowboy shot"
+      "photo background",
+      "school rooftop daytime",
+      "chain-link safety fence",
+      "perched on concrete ledge",
+      "holding glowing gadget",
+      "weird alien contraption",
+      "iridescent gadget sparks",
+      "joyful beaming grin",
+      "off-camera sky gaze",
+      "billowing cumulus clouds",
+      "dazzling azure sky",
+      "rooftop water tower",
+      "distant town rooftops",
+      "breezy sunny afternoon",
+      "low wide angle",
+      "bright natural sunlight",
+      "crisp mesh shadows",
+      "upbeat playful energy",
+      "glass coil glow",
+      "vivid summer palette",
+      "clean open skyline",
+      "energetic lively pose",
+      "cheerful inventive mood",
+      "floating bright sparks",
+      "warm concrete texture",
+      "radiant daytime clarity",
+      "spirited comedic charm"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "school_rooftop",
       "gadget",
@@ -47,6 +64,41 @@
     ],
     "timeOfDay": "午后",
     "title": "菈菈 · 彩南天台的发明大骚乱",
-    "animaCaption": "Both hands raise the invention as its pink-violet smoke streams into the rooftop wind."
+    "animaCaption": "Perched cheerfully along a concrete rooftop curb beside tall diamond-mesh fencing, she lifts a weird glowing sci-fi gadget triumphantly above her head. Tiny cheerful rings of iridescent sparks and glowing light pulses burst upward from spinning brass and crystal rings around the device. With a huge beaming grin directed off-frame toward the open sky, she radiates carefree inventive excitement. Bright midday sun illuminates a painted rooftop water tower, crisp chain-link shadows, and towering fluffy summer clouds. Crisp azure heavens and warm golden sunlight give the bright school rooftop a lively comedic energy.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.92,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing alien invention gadget emitting pink and gold sparks",
+        "bbox": [
+          0.04,
+          0.34,
+          0.28,
+          0.6
+        ]
+      },
+      {
+        "caption": "tall sunlit rooftop chain-link fence casting diamond shadows",
+        "bbox": [
+          0.02,
+          0.02,
+          0.88,
+          0.98
+        ]
+      },
+      {
+        "caption": "painted weathered rooftop water tower against summer cumulus clouds",
+        "bbox": [
+          0.04,
+          0.72,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

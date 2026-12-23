@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_vehicle_overhaul",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 755,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rossy_arknights_vehicle_overhaul",
     "characterId": "rossy_arknights",
-    "title": "洛茜 · 挑好的小花就是送你的",
+    "title": "洛茜 · 挑好的小花束",
     "description": "洛茜穿红兜帽斗篷与原作白裙，在花店门口把一小束雏菊举向你，脸上是藏不住的开心。狼耳从兜帽开口自然露出，蓬松尾巴弯在身后；另一只手轻轻捏着花束包装。",
     "category": "相伴日常",
-    "location": "街角花店门口",
-    "action": "双手拿着小雏菊花束递向镜头，笑着看你",
+    "location": "阳光明媚的街角花店木质阶梯旁",
+    "action": "屈膝坐在花店门前低矮木梯边缘，双手轻捧扎好的小雏菊花束，微微偏头望着盛开的白色花瓣露齿浅笑",
     "mood": "直接又明亮的喜欢",
     "lighting": "花店门口明亮日光",
     "timeOfDay": "下午",
-    "camera": "bright first-person slightly low three-quarter flower-shop angle with wrapped daisy bouquet held forward in daylight, cowboy shot",
+    "camera": "relaxed three-quarter eye-level shot framing the corner flower stall",
     "outfitId": "standard",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "flower_shop",
       "doorway",
@@ -37,25 +37,75 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "daisies",
-      "flower shop",
-      "cowboy shot",
-      "offering bouquet",
-      "holding wrapping",
-      "delighted smile",
-      "daylight",
-      "pov",
-      "slightly low angle",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "corner flower shop",
+      "wooden step",
+      "seated posture",
+      "white daisy bouquet",
+      "kraft paper wrap",
+      "galvanized buckets",
+      "terracotta pots",
+      "potted ferns",
+      "afternoon sunshine",
+      "warm smile",
+      "sideways gaze",
+      "cobblestone sidewalk",
+      "leafy shadows",
+      "chalkboard sign",
+      "stucco wall",
+      "yellow freesias",
+      "open doorway",
+      "wooden shelving",
+      "fresh petals",
+      "airy composition",
+      "cheerful mood",
+      "soft sunlight",
+      "natural textures",
+      "streetfront stall",
+      "gentle bokeh",
+      "everyday charm",
+      "three-quarter angle"
     ],
-    "promptProse": "Framed from a bright first-person slightly low three-quarter perspective at the sunlit flower-shop doorway, Rossi holds out a paper-wrapped bouquet of daisies with subtle foreshortening and a beaming smile.",
+    "promptProse": "She sits perched on a low wooden step outside a lively corner flower shop bathed in crisp afternoon sunshine. Both hands lift a freshly gathered bundle of white daisies wrapped in brown kraft paper, holding the blooms near her chest as if admiring their fragrance. Turning her head slightly off-center toward the sunlit petals, she shares a bright, warm smile illuminated by reflected warmth from the pale stone wall. Metal buckets overflowing with yellow freesias, potted ferns, and terracotta planters line the wooden shelving beside the doorway, while chalkboard signs lean against the stucco corner. Soft dappled leaf shadows cross the cobblestone sidewalk, grounding the cheerful everyday errand in relaxed open-air charm.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "Framed from a bright first-person slightly low three-quarter doorway angle outside the flower shop, Rossi offers a freshly wrapped bouquet of white daisies forward with a delighted sunlit smile."
+    "animaCaption": "On a sunny afternoon, she rests seated on a low wooden step directly beside a bustling corner florist display. Her hands gently present a small bouquet of crisp white daisies tied with simple twine, keeping her bright smiling gaze turned down toward the flowers. Rows of galvanized flower buckets, overflowing green foliage, and clay pots crowd the warm timber shelves behind her. Gentle diagonal sunlight catches loose petals and paints leafy shadows across the pale sidewalk stones. The balanced horizontal framing keeps the lively streetfront airy and inviting with soft distance depth.",
+    "mossCharacterBox": [
+      0.23,
+      0.33,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "bundle of white daisies wrapped in kraft paper",
+        "bbox": [
+          0.47,
+          0.37,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "galvanized metal buckets filled with fresh blooms",
+        "bbox": [
+          0.48,
+          0.05,
+          0.86,
+          0.31
+        ]
+      },
+      {
+        "caption": "wooden storefront shelving with terracotta planters",
+        "bbox": [
+          0.18,
+          0.7,
+          0.84,
+          0.95
+        ]
+      }
+    ]
   }
 }

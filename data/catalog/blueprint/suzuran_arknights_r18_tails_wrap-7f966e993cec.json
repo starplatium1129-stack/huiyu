@@ -1,53 +1,64 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_r18_tails_wrap",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 643,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "穿居家服侧卧，九尾围在身侧，脸颊轻靠近处手掌。",
+    "action": "侧卧蜷缩在松软床铺一角，指尖轻搭在蓬松抱枕边缘，眼神柔和安静地望向床头微亮的夜灯。",
     "adult": false,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "",
-    "camera": "peaceful slightly high three-quarter bedside angle looking down across moonlit bedding and crescent of nine fluffy tails, medium shot",
+    "camera": "贴近床沿的斜侧低角度，前景软枕轻虚，书桌与绿植退入柔和暗部。",
     "category": "日常生活",
     "characterId": "suzuran_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "铃兰穿奶油黄绒面居家服侧卧在床上，九条尾巴松松围成柔软的弧形。她把脸颊轻靠在近处伸来的手掌，安静听着故事。",
+    "description": "深夜宿舍暖黄小灯微亮，柔软被褥和抱枕整洁温馨，室内弥漫着让人安心的柔和气氛。",
     "id": "suzuran_arknights_r18_tails_wrap",
     "kreaStyleHint": "",
-    "lighting": "moonlight",
-    "location": "罗德岛·铃兰宿舍",
-    "mood": "温和安静",
+    "lighting": "暖白蘑菇小夜灯投出低饱和琥珀光晕，与窗帘缝隙透出的淡蓝月色交融。",
+    "location": "温馨安静的深夜宿舍床铺。",
+    "mood": "柔软、治愈、安宁",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "cozy_fluffy_pajamas",
-    "promptProse": "Framed from a peaceful slightly elevated three-quarter perspective beside the moonlit dormitory bed, Suzuran lies on her side in her cream fleece sleepwear nestling her cheek against a comforting hand beside her pillow as her nine fluffy tails form a quiet crescent.",
+    "promptProse": "She curls peacefully on her side atop a soft quilted bed, resting one cheek near a plush bolster pillow while gazing off-camera toward a glowing mushroom nightlight. A pale wood nightstand holds an open storybook, a small glass tumbler, and a tiny potted succulent. Folded blankets, a loose plush cushion, and soft fabric creases add gentle bedtime clutter. A small bookshelf packed with picture books lines the left wall, while drawn pastel curtains on the right soften cool midnight light entering the quiet room. Warm amber nightlight diffuses smoothly into pale indigo shadows as delicate curtains hang almost motionless, captured from a candid low angled camera.",
     "promptTokens": [
-      "lying",
-      "on side",
-      "on bed",
-      "closed eyes",
-      "gentle smile",
-      "hand on cheek",
-      "pillow",
-      "bedsheet",
-      "window",
-      "bedroom",
-      "indoors",
-      "moonlight",
-      "night",
-      "medium shot",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "reclining on side",
+      "curled on bed",
+      "resting on pillow",
+      "off-camera gaze",
+      "looking at nightlight",
+      "cozy dorm bedroom",
+      "late night stillness",
+      "quilted bed",
+      "plush bolster pillow",
+      "wooden nightstand",
+      "mushroom nightlight",
+      "open storybook",
+      "glass tumbler",
+      "potted succulent",
+      "folded blankets",
+      "low bookshelf",
+      "picture books",
+      "pastel curtains",
+      "moonlight glow",
+      "warm amber light",
+      "indigo night shadows",
+      "gentle contrast",
+      "soothing mood",
+      "peaceful atmosphere",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "cream_pajamas",
@@ -62,9 +73,44 @@
       "three_quarter_view"
     ],
     "timeOfDay": "深夜",
-    "title": "铃兰 · 九尾陪伴",
+    "title": "铃兰 · 深夜宿舍的安稳小憩",
     "styleHint": "",
-    "animaCaption": "Framed from a peaceful slightly elevated three-quarter bedside angle in cool silver moonlight, Suzuran lies on her side in cream fleece sleepwear nestling her cheek against a comforting hand while her nine tails curve gently across the sheets.",
-    "compositionIntent": "single"
+    "animaCaption": "She lies curled gently on a quilted bed, resting her hand beside a plush pillow while looking off-camera at a warm nightlight. A low wooden nightstand holds an open storybook, a water cup, and a tiny succulent. Soft blanket folds and an extra cushion add cozy dorm clutter. A low bookshelf sits along the left wall, while soft pastel drapes on the right hush faint blue moonlight. Warm amber glow blends gently into quiet indigo shadows with calm nocturnal stillness, shot from a candid low angle.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden nightstand holding glowing mushroom nightlight and storybook",
+        "bbox": [
+          0.46,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "low wooden bookshelf filled with colorful picture books",
+        "bbox": [
+          0.16,
+          0.04,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "pastel window curtains softening faint blue moonlight",
+        "bbox": [
+          0.08,
+          0.68,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

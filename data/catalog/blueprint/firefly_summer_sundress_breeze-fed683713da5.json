@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_summer_sundress_breeze",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1870,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "firefly_summer_sundress_breeze",
     "characterId": "firefly_hsr",
@@ -12,27 +12,42 @@
     "category": "假期出行",
     "outfitId": "summer_breeze_sundress",
     "description": "蓝天白云倒映的水岸边，换上海沫绿色清爽吊带裙的流萤单手轻按草帽，赤足踏着微波粼粼的细浪。回眸展颜相视，笑颜如盛夏清风般拂去所有疲惫。",
-    "action": "单手按住草帽在浅水边回眸，另一手轻提裙摆展露欢颜",
-    "location": "明媚水岸沙滩浅水处",
+    "action": "微蹲在清亮浅水沙滩旁轻抚飘过水面的泡沫浪花，发丝随海风轻扬，眉眼弯弯望向闪光海天",
+    "location": "明媚水岸沙滩与清澈浅水边缘",
     "timeOfDay": "正午",
     "mood": "明澈欢快",
     "lighting": "明净透亮的盛夏日光与水波反光",
-    "camera": "low angle, three-quarter view, looking back, full body",
+    "camera": "Bright expansive coastal shot angled across turquoise shallows and sky",
     "promptTokens": [
-      "shallow water",
-      "holding hat",
-      "barefoot",
-      "seafoam sundress",
-      "looking back",
-      "radiant smile",
-      "clear sky",
-      "holding skirt",
-      "walking",
-      "sunlight",
-      "water reflection",
-      "low angle",
-      "three-quarter view",
-      "full body"
+      "1girl",
+      "solo",
+      "crouching",
+      "touching water",
+      "joyful smile",
+      "looking aside",
+      "off-camera gaze",
+      "windswept hair",
+      "sandy beach",
+      "turquoise shallows",
+      "white sea foam",
+      "wet sand",
+      "seashells",
+      "smooth pebbles",
+      "ocean horizon",
+      "azure sky",
+      "cumulus clouds",
+      "midday sun",
+      "glittering water",
+      "coastal breeze",
+      "vibrant palette",
+      "airy atmosphere",
+      "horizontal framing",
+      "shallow depth of field",
+      "fantasy shore",
+      "carefree mood",
+      "crisp sunlight",
+      "sparkling reflections",
+      "summer day"
     ],
     "sceneTags": [
       "beach",
@@ -45,12 +60,47 @@
       "looking_back",
       "full_body"
     ],
-    "promptProse": "Framed from an airy low three-quarter angle against a clear summer sky, Firefly walks barefoot through sparkling shallow waves, pressing her right hand to her straw hat while lightly gathering the hem of her seafoam-green sundress with her left and looking back with a carefree smile.",
+    "promptProse": "Along a radiant sunlit shoreline at midday, she crouches lightly at the water's gentle edge where crystal turquoise shallows wash softly across pale wet sand. Brushing one open palm smoothly over glittering white foam ripples, she glances sideways with a joyful, luminous smile toward the endless sparkling horizon. Clean silver sunlight glints brightly across tiny shells, smooth rounded pebbles, and windswept strands of hair dancing lightly across her cheek. Expansive summer clouds billow lazily above deep azure waters stretching cleanly across the open sunlit bay behind her. Vibrant airy clarity fills every inch of the wide frame, celebrating effortless coastal warmth and radiant carefree peace.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Shot from a breezy low three-quarter full-body angle along the sunlit shoreline, Firefly wades barefoot through shallow surf, steadying her straw hat with one hand and lifting her seafoam sundress hem as she turns back with a bright smile."
+    "animaCaption": "She crouches happily along the sunlit edge of a pale sandy beach where clear turquoise shallows lap gently over tiny pebbles. Resting one fingertip playfully across shimmering white sea foam, she turns her bright, joyful smile sideways out toward the endless glistening ocean horizon. Wind-tossed locks catch crisp midday highlights as soft sea breezes sweep across wet sand and scattered pale shells. Tall sunlit cumulus clouds drift calmly through a vast cerulean sky arching wide above the glittering water. Luminous coastal brilliance and effortless warmth turn the midday shore into a breathtaking, carefree summer memory.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glistening turquoise shallows washing across wet sand",
+        "bbox": [
+          0.64,
+          0.02,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "caption": "scattered pale seashells and smooth beach pebbles",
+        "bbox": [
+          0.76,
+          0.62,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "vast sunlit cumulus clouds over azure horizon",
+        "bbox": [
+          0.02,
+          0.02,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

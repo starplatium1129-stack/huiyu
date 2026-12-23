@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_convenience_snack",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1766,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "si_arknights_convenience_snack",
     "characterId": "si_arknights",
     "title": "祀 · 街边便利店捧着热关东煮",
     "category": "相伴日常",
-    "action": "双手捧纸杯小口吃关东煮",
-    "location": "开拓站便利店窗前",
+    "action": "坐在临街玻璃窗前的高脚凳上，双手轻捧冒着热气的纸杯小口品尝关东煮，侧脸望向窗外闪烁夜色霓虹",
+    "location": "开拓站便利店临窗木质吧台前",
     "timeOfDay": "夜晚",
     "lighting": "便利店玻璃透出的明亮暖光与霓虹街灯",
-    "camera": "medium close-up",
+    "camera": "cozy wide interior-to-window shot balancing glowing street rain lights",
     "mood": "轻松可爱",
     "description": "阵线补给站外的便利店玻璃窗前，街灯明亮。祀双手捧着冒着白气的纸杯，小口咬着热乎乎的萝卜，被热气熏得微微眯起双眼，双颊透着冻红与满足的红晕——「开拓站的关东煮比想象中好吃多了……喂，不准抢我的鱼饼！」",
     "outfitId": "sfw_oversized_hoodie",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -32,26 +32,73 @@
       "winter"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
       "convenience store",
-      "holding paper cup",
-      "both hands",
-      "eating",
-      "oden",
-      "steaming food",
-      "blush",
-      "happy expression",
-      "window reflection",
-      "night",
-      "warm shop light",
-      "upper body",
-      "eye level"
+      "window counter",
+      "wooden stool",
+      "seated posture",
+      "paper snack cup",
+      "rising steam",
+      "late night",
+      "plate-glass window",
+      "distant streetlights",
+      "neon reflections",
+      "wet asphalt",
+      "thoughtful gaze",
+      "warm interior glow",
+      "indigo night outside",
+      "condiment tray",
+      "skewered broth snack",
+      "tidy shelves",
+      "cozy atmosphere",
+      "profile lighting",
+      "frontier outpost",
+      "quiet street",
+      "soft glass reflection",
+      "fluorescent ceiling",
+      "amber contrast",
+      "peaceful pause",
+      "three-quarter framing",
+      "calm expression"
     ],
     "negativeTokens": [],
-    "promptProse": "Clutching a steaming paper cup of warm oden outside the brightly lit shop window, Si takes a small bite with flushed cheeks, her blue eyes curved in blissful contentment.",
-    "animaCaption": "Cradling a steaming paper cup of oden in both hands outside the convenience store window, she takes a warm bite with rosy cheeks and content, squinting eyes. Bright shop light spills onto the chilly night sidewalk.",
+    "promptProse": "She sits comfortably on a round wooden stool at the narrow window counter of an outpost convenience store late at night. Both hands cradle a warm paper cup filled with savory simmering broth and skewered snacks, lifting a bite slowly as thin steam curls near her serene face. Her eyes drift thoughtfully outside through the broad plate-glass window toward distant lantern posts and wet asphalt gleaming beneath neon signage. Inside, gentle fluorescent fixtures wash over stocked shelf edges, ceramic condiment jars, and neatly printed counter trays without harsh glare. The contrast between cozy golden warmth within the glass pane and deep indigo night outside establishes a tranquil, reassuring pause along a quiet frontier street.",
+    "animaCaption": "Late at night, she sits tucked onto a timber stool facing the broad glass storefront of a small convenience shop. Holding a steaming paper snack cup carefully with both hands, she takes a delicate bite while gazing softly outward at passing streetlights. Warm interior lighting glides across her cheek and catches faint wisps of rising vapor against the dark windowpane. Behind her lie tidy rows of snack shelves and simple tiled flooring fading into clean fluorescent stillness. Cool blue street reflections and amber shop glow frame a peaceful evening break.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.89,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming paper cup of warm broth snacks",
+        "bbox": [
+          0.47,
+          0.37,
+          0.61,
+          0.5
+        ]
+      },
+      {
+        "caption": "narrow timber window counter and stool",
+        "bbox": [
+          0.58,
+          0.08,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "broad plate-glass window reflecting night streetlights",
+        "bbox": [
+          0.05,
+          0.04,
+          0.6,
+          0.64
+        ]
+      }
+    ]
   }
 }

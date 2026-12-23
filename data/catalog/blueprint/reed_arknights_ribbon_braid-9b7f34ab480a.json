@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_ribbon_braid",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3091,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.113Z",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "reed_arknights_ribbon_braid",
     "characterId": "reed_arknights",
@@ -12,11 +12,11 @@
     "title": "焰影苇草 · 整理发辫",
     "category": "泰拉日常",
     "description": "一边的发辫松了，她对着镜子重新编好，最后将丝带系在发尾。",
-    "location": "镜前",
-    "action": "给发辫系上丝带",
+    "location": "晨光透入的古朴木框梳妆镜前",
+    "action": "坐在软垫木凳上微倾身体面向镜面，双手轻巧抬至肩侧细细编拢长发尾梢，目光专注落在镜中发辫纹理间。",
     "timeOfDay": "上午",
     "lighting": "镜前自然光",
-    "camera": "中景，镜子与发辫同框",
+    "camera": "angled over-the-shoulder mirror framing capturing soft profile reflections in daylight",
     "mood": "认真",
     "sceneTags": [
       "standing",
@@ -26,27 +26,77 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Standing before an antique wooden dressing table, Reed ties a rich red ribbon around the tip of her neatly woven hair braid. Her focused reflection appears in the tilted oval mirror, flanked by an ornate hairpin dish and cut-glass bottles under clear morning light.",
-    "animaCaption": "Holding the ribbon ends between deft fingers, she ties a neat knot at the base of her braid, checking the symmetry in the mirror's reflection.",
+    "promptProse": "She sits neatly on a carved wooden vanity stool facing an arched mirror beside a sunlit casement window. Both hands lift smoothly near her shoulder to weave and adjust the ends of her long braided hair with practiced patience. Her calm eyes remain fixed softly on the quiet reflection inside the slightly beveled glass rather than the lens. Bright late-morning daylight pours across crisp sheer lace curtains, warming a porcelain brush tray, small glass vase of chamomile, and dark timber grain. Soft cream shadows, golden rim light, and gentle reflections create a tranquil, graceful morning ritual.",
+    "animaCaption": "She sits gently on a carved wooden stool before a sunlit arched mirror, raising both hands near her shoulder. Her fingers neatly weave the loose ends of her long braid while her gaze rests steadily on her reflection. Bright morning light passes through sheer curtains, warming a small glass vase of chamomile and a wooden hairbrush. Pale plaster walls and timber trim catch soft honeyed highlights around the glass frame. Gentle reflections and airy light craft a serene morning routine.",
     "promptTokens": [
-      "standing at vanity",
-      "tying ribbon on braid",
-      "long braided hair",
-      "oval mirror",
-      "dressing table",
-      "hairpins",
-      "perfume bottle",
+      "wooden vanity",
+      "arched mirror",
+      "vanity stool",
+      "seated pose",
+      "braiding hair",
+      "raised hands",
       "mirror reflection",
-      "morning window light",
-      "medium shot"
+      "off-camera gaze",
+      "casement window",
+      "sheer curtains",
+      "chamomile vase",
+      "wooden hairbrush",
+      "morning light",
+      "golden rim light",
+      "beveled glass",
+      "cream shadows",
+      "carved timber",
+      "tranquil ritual",
+      "angled view",
+      "airy interior",
+      "soft bokeh",
+      "graceful mood",
+      "warm ivory",
+      "quiet morning",
+      "fantasy room"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.32,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "arched mirror",
+        "bbox": [
+          0.1,
+          0.14,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "caption": "chamomile vase",
+        "bbox": [
+          0.44,
+          0.66,
+          0.72,
+          0.82
+        ]
+      },
+      {
+        "caption": "wooden vanity",
+        "bbox": [
+          0.66,
+          0.1,
+          0.94,
+          0.9
+        ]
+      }
+    ]
   }
 }

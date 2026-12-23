@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "vivy_sfw_b9_06",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1700,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "vivy_sfw_b9_06",
-    "title": "Vivy · 缝纫与服装保养",
+    "title": "Vivy · 后台缝补与宁静巧手",
     "category": "日常生活",
     "characterId": "vivy",
     "outfitId": "sfw_rest",
     "description": "休息室，她自己缝补演出服的披风边缘，针脚精准得像机器——本来就是机器；但哼着歌缝衣服的样子，比任何人类都更像「生活」。",
-    "location": "后台休息室缝补桌",
-    "action": "休息室，她自己缝补演出服的披风边缘，针脚精准得像机器——本来就是机器",
+    "location": "演出后台休息室木质缝补桌",
+    "action": "安静坐在缝补桌前手执银针细缝红色织物边缘，神情专注沉静",
     "timeOfDay": "傍晚或夜间",
     "lighting": "lamplight",
-    "camera": "quiet three-quarter medium shot across lamplit backstage sewing table",
+    "camera": "clean diagonal backstage angle framing sewing box, mirror, and lights，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "sewing",
@@ -29,28 +29,39 @@
       "lamplight",
       "medium_shot"
     ],
-    "promptProse": "Framed in a quiet three-quarter medium shot inside her private backstage green room at night, Vivy sits on a stool beside an antique sewing machine carefully stitching the embroidered hem of her stage cape spread across her knees, surrounded by thread spools and tailoring shears. A warm gooseneck desk lamp bathes her calm, composed expression in gentle golden light.",
+    "promptProse": "Inside a quiet backstage dressing room between evening performances, she sits upright at a tidy wooden worktable carefully stitching the hem of a folded length of woven crimson fabric. Her slender fingers guide a glinting silver needle with effortless precision as her composed gaze remains fixed strictly on the tiny even stitches. A compartmentalized wooden sewing box, neatly wound silk spools, small iron scissors, and a soft pin cushion line the clean work surface under focused lamp light. Rounded vanity bulbs glow faintly around a broad side mirror in the cool dimly lit background, reflecting soft shadow lines. Crisp stillness and quiet technical dedication infuse the hushed backstage pause with serene dignity.",
     "promptTokens": [
-      "private backstage green room",
-      "sewing table",
-      "vintage sewing machine",
-      "sitting on stool",
-      "stage cape across lap",
-      "holding sewing needle",
-      "mending embroidered hem",
-      "thread spools",
-      "tailoring shears",
-      "looking down",
-      "calm serene expression",
-      "evening",
-      "warm gooseneck desk lamp",
-      "soft intimate shadows",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "backstage dressing room",
+      "quiet evening intermission",
+      "tidy wooden worktable",
+      "seated composed pose",
+      "glinting silver needle",
+      "folded crimson fabric",
+      "precise neat stitching",
+      "calm focused gaze",
+      "off-camera downward gaze",
+      "wooden sewing box",
+      "silk thread spools",
+      "small iron scissors",
+      "soft pin cushion",
+      "focused desk task lamp",
+      "glowing vanity mirror bulbs",
+      "cool dim background",
+      "diagonal backstage angle",
+      "serene disciplined craft",
+      "warm cool contrast",
+      "subtle metallic glint",
+      "clean tidy tabletop",
+      "soft mirror bokeh",
+      "peaceful intermission",
+      "sci-fi singer calm",
+      "natural lamp falloff",
+      "detailed sewing tools",
+      "quiet elegance",
+      "solo composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a quiet three-quarter medium shot in a backstage green room, she sits beside a vintage sewing machine carefully hand-mending her stage cape across her lap under a warm gooseneck work lamp."
+    "animaCaption": "In a quiet backstage dressing room at night, she sits composed at a tidy wooden table carefully sewing the edge of a folded crimson cloth. Her graceful fingers guide a fine silver needle with calm precision while her focused eyes follow each neat stitch. Silk thread spools, compact metal scissors, and an open wooden sewing box sit arranged beneath a glowing task lamp. Softly glowing mirror bulbs blur gently in the cool dimmed background of the calm room. Balanced warm lamp light and poised concentration lend the quiet intermission timeless elegance.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden sewing box",
+        "bbox": [
+          0.56,
+          0.64,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "folded crimson fabric",
+        "bbox": [
+          0.54,
+          0.34,
+          0.78,
+          0.6
+        ]
+      },
+      {
+        "caption": "glowing vanity mirror",
+        "bbox": [
+          0.1,
+          0.06,
+          0.56,
+          0.32
+        ]
+      }
+    ]
   }
 }

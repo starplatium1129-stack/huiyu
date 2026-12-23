@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_r18_rooftop_star",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 745,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
-    "action": "宿舍沙发上仰卧轻拉内裤边缘坏笑",
+    "action": "斜靠在布艺沙发软垫上单手举着亮屏手机，另一手轻搭扶手，唇角扬起惬意坏笑",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot, high angle",
+    "camera": "Relaxed diagonal overhead framing across the sunlit fabric sofa, catching warm dawn rays stretching across the cushion.，宽画幅",
     "category": "成人",
     "characterId": "yvonne_arknights",
     "coverageTags": [
@@ -19,28 +19,42 @@
     "id": "yvonne_arknights_r18_rooftop_star",
     "kreaStyleHint": "",
     "lighting": "宿舍窗户透入的金色晨光照亮布艺沙发，靠垫背侧保留柔和阴影",
-    "location": "基地宿舍布艺沙发",
+    "location": "基地宿舍洒满日出微光的软布艺沙发上",
     "mood": "辣妹私密挑逗",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_underwear",
-    "promptProse": "Yvonne holds her phone in one hand and hooks a finger of the other into her waistband, her tail flicking across the sofa. Golden morning light from the dorm window crosses the fabric sofa, leaving soft shadows behind the cushions.",
+    "promptProse": "She reclines lazily across a wide fabric sofa in a quiet dormitory lounge as early sunrise spills pale gold across the floor. One hand holds a glowing smartphone angled casually above her chest while her free arm drapes loosely across the plush armrest behind her. A playful, teasing smirk tugs at her lips as she scrolls through morning messages without lifting her head from the soft throw pillow. Warm apricot light highlights the textured upholstery, a low coffee table with a half-empty mug, and a potted succulent perched on the windowsill. Airy curtains sway faintly in the crisp dawn breeze, wrapping the scene in unhurried comfort.",
     "promptTokens": [
-      "topless",
-      "white panties",
-      "panty pull",
-      "lying on back",
-      "smartphone",
-      "blush",
-      "sofa",
-      "daylight",
-      "cowboy shot",
-      "from above",
-      "hand on waistband",
-      "sunlight"
+      "1girl",
+      "solo",
+      "reclining",
+      "fabric sofa",
+      "holding smartphone",
+      "throw pillow",
+      "playful smirk",
+      "looking at phone",
+      "dormitory lounge",
+      "sunrise light",
+      "golden rays",
+      "sheer curtains",
+      "wooden coffee table",
+      "ceramic mug",
+      "potted plant",
+      "windowsill",
+      "indoor",
+      "morning",
+      "warm cream palette",
+      "soft shadows",
+      "relaxed mood",
+      "textured upholstery",
+      "shallow focus",
+      "candid angle",
+      "quiet comfort",
+      "airy atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "dorm",
@@ -58,7 +72,42 @@
       "daylight"
     ],
     "timeOfDay": "日出",
-    "title": "伊冯 · 宿舍沙发玩手机仰卧拉扯",
-    "animaCaption": "From above, she lies on her back, one hand holding the phone while a finger of the other hooks the waistband above the sofa."
+    "title": "伊冯 · 晨光宿舍沙发的慵懒滑屏",
+    "animaCaption": "In a cozy dormitory lounge bathed in gentle sunrise, she reclines comfortably along a deep fabric sofa propped against soft pillows. Holding a glowing smartphone lightly with one hand, she wears a cheeky amused smile while her gaze rests casually on the bright screen. Golden dawn shafts streak across textured cushions and illuminate a ceramic mug left on the low wooden table. Sheer pale curtains stir gently beside a windowsill lined with small potted plants. Relaxed morning atmosphere, soft peach and cream lighting, cozy lived-in interior, natural candid diagonal angle.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.84,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep textured fabric sofa piled with soft pillows",
+        "bbox": [
+          0.36,
+          0.08,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "glowing smartphone held casually above the cushion",
+        "bbox": [
+          0.3,
+          0.42,
+          0.44,
+          0.56
+        ]
+      },
+      {
+        "caption": "low wooden coffee table holding a ceramic morning mug",
+        "bbox": [
+          0.72,
+          0.68,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "haruno_izakaya_cheers_smirk",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 374,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "haruno_izakaya_cheers_smirk",
     "title": "雪之下阳乃 · 第一杯还没碰完的笑话",
     "category": "都市日常",
     "characterId": "yukinoshita_haruno",
     "outfitId": "sfw_izakaya_knit",
-    "description": "居酒屋吧台前，阳乃穿墨绿高领毛衣和黑色长裙，举起半杯啤酒正要碰杯，忽然被自己的笑话逗笑。她另一手扶着杯垫，眼角微弯，暖灯照见的是卸下社交礼数后的轻松。",
-    "location": "居酒屋吧台",
-    "action": "举起半杯啤酒，扶着杯垫被自己的笑话逗笑。",
+    "description": "深夜温暖的居酒屋木质吧台前，她斜倚在吧台边轻轻晃动半杯琥珀色啤酒，视线落在酒杯与木杯垫上露出从容浅笑。",
+    "location": "木质居酒屋吧台角落",
+    "action": "坐在高脚吧台凳上并微倾身子倚住台面，指尖轻扶湿润的纸杯垫与半杯啤酒，眼角带着被自己笑话逗乐的淡笑望向杯口。",
     "timeOfDay": "night",
-    "lighting": "warm counter lighting",
-    "camera": "medium shot, environmental portrait",
-    "mood": "成年人的余裕、微醺放纵",
+    "lighting": "头顶纸灯笼洒下浓郁暖橘光，与窗外深蓝街灯和玻璃反光交错。",
+    "camera": "微低角度的斜侧抓拍构图，前景酒杯与吧台纹理自然带出纵深。",
+    "mood": "微醺、轻松、带着成年人特有的俏皮与松弛感。",
     "sceneTags": [
       "izakaya",
       "counter_seat",
@@ -29,20 +29,41 @@
       "warm_counter_light",
       "medium_shot"
     ],
-    "promptProse": "Haruno raises her half-filled beer toward the viewer and laughs at her own joke, her free hand resting on the coaster. Warm counter light shines through the amber beer beside supper.",
+    "promptProse": "She perches on a wooden counter stool inside a cozy neighborhood izakaya, leaning one elbow against the lacquered bar while tilting a half-finished beer mug and looking down toward the foam with an amused smirk. On the dark grain beside her rest a damp paper coaster, a ceramic plate of charred skewers, and a small glass dish of pickled vegetables. bar clutter gathers nearby, including a wooden chopstick holder, a tiny salt shaker, a folded damp linen strip on a tray, and an empty bamboo basket. Left, warm paper lanterns hang over rows of labeled bottles, right, frosted sliding doors glow with street reflections, and in the background the kitchen steam softens dark timber beams. amber lantern light contrasts with cool indigo night outside as thin steam curls upward, in a candid angled over-the-counter perspective.",
     "promptTokens": [
-      "beer mug",
-      "laughing",
-      "counter",
       "izakaya",
-      "warm lighting",
-      "raising glass",
-      "coaster",
-      "supper",
-      "medium shot"
+      "night",
+      "photo background",
+      "wooden bar counter",
+      "perched on stool",
+      "leaning elbow",
+      "off-camera gaze",
+      "amused smirk",
+      "beer mug",
+      "paper coaster",
+      "skewers plate",
+      "pickled vegetables",
+      "chopstick holder",
+      "salt shaker",
+      "paper lantern",
+      "labeled bottles",
+      "frosted glass door",
+      "kitchen steam",
+      "warm amber lighting",
+      "cool night contrast",
+      "glass reflections",
+      "candid angled framing",
+      "shallow depth of field",
+      "relaxed mood",
+      "wood grain texture",
+      "cozy atmosphere",
+      "indoors",
+      "evening drink",
+      "intimate framing",
+      "natural clutter"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +73,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She raises the beer toward the viewer while her free hand rests on the coaster beside supper."
+    "animaCaption": "She perches on a wooden stool at a cozy izakaya counter, leaning one elbow on the lacquered bar while steadying a half-full beer mug and gazing amusedly at the foam. Nearby sit a damp paper coaster, a ceramic dish of skewers, and pickled vegetables. Small clutter like a chopstick holder, a salt shaker, and a bamboo basket dot the counter. Hanging paper lanterns and bottle shelves line the left, frosted doors glow on the right, and drifting kitchen steam fills the background. Warm amber light meets cool night shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.91,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "half-full glass beer mug on a damp paper coaster",
+        "bbox": [
+          0.56,
+          0.42,
+          0.78,
+          0.56
+        ]
+      },
+      {
+        "caption": "ceramic plate of grilled skewers on dark wood counter",
+        "bbox": [
+          0.68,
+          0.62,
+          0.87,
+          0.86
+        ]
+      },
+      {
+        "caption": "glowing warm paper lantern hanging beside bottle shelves",
+        "bbox": [
+          0.1,
+          0.06,
+          0.42,
+          0.25
+        ]
+      }
+    ]
   }
 }

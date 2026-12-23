@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "makima_r18_apartment_bath",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 419,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "makima_r18_apartment_bath",
-    "title": "玛奇玛 · 公寓浴缸",
+    "title": "玛奇玛 · 公寓浴室的静谧水汽",
     "category": "成人",
     "characterId": "makima",
-    "description": "奢华浴室宽大的圆形按摩浴缸内泡沫翻涌，玛奇玛将赤裸的身躯浸在温水中，绯红色的长麻花辫垂在浴缸沿旁。她抬起湿漉漉的玉臂向你招手——「水温刚刚好呢。站在门外发呆可不是一条听话小狗该有的反应……进来，服侍我沐浴。」",
-    "location": "公安配给公寓浴室",
-    "action": "泡在浴缸中",
+    "description": "深夜整洁克制的公寓浴室里，她安静地靠在白色浴缸边缘，目光平淡地落在水面倒影与微微起雾的瓷砖墙上。",
+    "location": "深夜简约公寓的白色瓷砖浴室",
+    "action": "安静地仰靠在温热的公寓浴缸边沿，指尖轻搭在冰凉的釉面瓷沿上，视线不疾不徐地投向半起雾的磨砂小窗。",
     "timeOfDay": "夜晚",
-    "lighting": "warm candlelight and city night view",
-    "camera": "intimate medium shot, waterline view",
-    "mood": "从容掌控",
+    "lighting": "头顶柔和的暖白壁灯穿过薄雾，与窗缝透入的冷灰都市微光交织。",
+    "camera": "略偏侧面的静物式斜角构图，突出秩序感与微雾瓷砖的肌理。",
+    "mood": "冷静、克制、带有无法捉摸的安静压迫感。",
     "sceneTags": [
       "apartment_bathroom",
       "bathtub",
@@ -25,19 +25,40 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Seen at water level, Makima reclines in the bubble bath, beckoning to the off-frame viewer with one arm. Her braid rests on the rim; candlelight crosses the water against city lights.",
+    "promptProse": "She rests against the porcelain backrest of a minimalist apartment bathtub at night, letting one hand linger along the ceramic rim while turning her composed gaze off-camera toward the fogged high window. On the tile shelf beside the tub sit an amber glass bottle of bath oil, a folded linen square, and a sleek steel faucet dripping slowly. domestic details punctuate the calm room, including beaded moisture along the grout lines, a circular drain grate, a subtle watermark ring near the waterline, and steam clinging to the mirror edge. Left, square tiles rise toward a recessed light bar, right, a translucent frosted pane filters dim slate-blue city glow, and behind, a simple glass shower partition softens into mist. Muted warm fixture light contrasts with steel-gray shadows as slow ripples expand across the surface, in a candid angled perspective.",
     "promptTokens": [
-      "nude",
-      "reclining",
-      "beckoning",
-      "bubble bath",
-      "candlelight",
-      "water level view",
-      "braid on rim",
-      "city lights"
+      "apartment bathroom",
+      "night",
+      "photo background",
+      "minimalist bathtub",
+      "reclining pose",
+      "off-camera gaze",
+      "looking at window",
+      "hand on rim",
+      "porcelain tub",
+      "pale square tiles",
+      "amber oil bottle",
+      "steel faucet",
+      "water ripples",
+      "fogged glass window",
+      "light steam",
+      "moisture beads",
+      "recessed wall light",
+      "glass partition",
+      "slate blue night",
+      "warm white glow",
+      "cool gray shadows",
+      "composed expression",
+      "orderly space",
+      "candid angled framing",
+      "quiet solitude",
+      "minimalist interior",
+      "subtle tension",
+      "ceramic reflections",
+      "water sheen"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -48,6 +69,41 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "bath_unclothed",
     "sampleRating": "R15",
-    "animaCaption": "She beckons toward the off-frame viewer from the bath rim."
+    "animaCaption": "She rests calmly against a minimalist apartment bathtub, fingers lingering on the rim while gazing off-camera toward a fogged window. Nearby sit an amber bath oil bottle, a folded linen square, and a dripping steel faucet. Beaded moisture on tile grout, subtle water rings, and misty mirror edges ground the space. Pale tiles glow on the left, frosted glass filters slate-blue light on the right, and a glass partition fades behind her. Warm sconce light meets cool gray shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "amber glass bath oil bottle resting on pale tile shelf",
+        "bbox": [
+          0.54,
+          0.72,
+          0.74,
+          0.86
+        ]
+      },
+      {
+        "caption": "fogged high bathroom window filtering slate-blue night glow",
+        "bbox": [
+          0.1,
+          0.68,
+          0.42,
+          0.94
+        ]
+      },
+      {
+        "caption": "sleek dripping steel faucet and subtle water ripples",
+        "bbox": [
+          0.64,
+          0.08,
+          0.88,
+          0.26
+        ]
+      }
+    ]
   }
 }

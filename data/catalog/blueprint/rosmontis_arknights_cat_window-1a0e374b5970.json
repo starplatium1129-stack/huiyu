@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_cat_window",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2957,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "rosmontis_arknights_cat_window",
     "characterId": "rosmontis_arknights",
@@ -12,11 +12,11 @@
     "title": "迷迭香 · 窗边的来客",
     "category": "泰拉日常",
     "description": "小猫停在窗边不肯走。迷迭香蹲下来，等它自己靠近，再把准备好的水碟往前推了一点。",
-    "location": "休息室窗边",
-    "action": "蹲下看窗边的小猫",
+    "location": "午后阳光洒落的休息室宽阔窗台",
+    "action": "轻手轻脚蹲在窗台下沿，微笑着侧首静静注视蜷在日光里的橘色小猫",
     "timeOfDay": "下午",
     "lighting": "柔和日光",
-    "camera": "中景，人物和小猫同框",
+    "camera": "low sill-level side framing bringing the curled kitten and sunlit window glass into crisp gentle harmony",
     "mood": "好奇",
     "sceneTags": [
       "crouching",
@@ -27,26 +27,78 @@
       "soft daylight",
       "medium shot"
     ],
-    "promptProse": "Crouching gently beside a wide sunlit bay window in the Rhodes Island observation lounge, Rosmontis coaxes a shy calico kitten toward a ceramic water dish. Soft morning light streams through sheer white curtains, casting warm geometric squares across the pale wooden floor and her silver feline ears.",
-    "animaCaption": "Crouching quietly beside the wide sunlit bay window, she holds out a gentle hand to coax a shy calico kitten toward a small ceramic water dish. Soft morning sunlight streams through sheer white curtains onto pale floorboards.",
+    "promptProse": "Bright golden afternoon sun pours across the wide painted ledge of a quiet lounge window overlooking calm swaying rooftops outside. Crouching softly on the carpeted floor beside the sunlit sill, she rests one palm lightly on the edge and tilts her head in gentle delight toward a tiny curled tabby kitten basking peacefully in the warm sunbeam. Her tender attentive gaze stays wholly locked on the sleeping feline, entirely off-camera and quiet so as not to startle it. Soft pale curtains frame the serene, heartwarming domestic moment. Bright gentle sunbeams and calm fur texture craft pure tender warmth along the quiet window sill.",
+    "animaCaption": "She crouches quietly beside a broad sunlit lounge window ledge, resting one hand gently near a small curled kitten sleeping in the sun. Her head tilts sideways with a soft tender smile fixed completely on the little cat. Bright afternoon light fills the window pane and paints crisp pale rectangles across the floor carpet. Airy sheer curtains sway lightly beside potted sill plants in warm ivory tones. Quiet affection and sparkling daylight shape a heartwarming peaceful scene.",
     "promptTokens": [
-      "crouching by bay window",
-      "coaxing calico kitten",
-      "ceramic water dish",
-      "sheer white curtains",
-      "pale wooden floorboards",
-      "soft morning sunlight",
-      "gentle feline ears",
-      "innocent tender expression",
-      "medium shot"
+      "sunlit lounge window sill",
+      "crouching by window edge",
+      "small curled tabby kitten",
+      "sleeping in golden sunbeam",
+      "tender gentle side smile",
+      "watching little kitten",
+      "sheer pale curtains",
+      "wide painted window ledge",
+      "soft carpeted floor",
+      "potted sill plant",
+      "bright afternoon rays",
+      "calm rooftop horizon",
+      "shallow depth of field",
+      "heartwarming quiet moment",
+      "muted ivory and gold",
+      "relaxed crouched posture",
+      "low sill-level framing",
+      "warm glowing dust motes",
+      "peaceful indoor sanctuary",
+      "soft sunlit shadows",
+      "delicate gentle hand",
+      "serene animal encounter",
+      "airy bright atmosphere",
+      "warm cozy tones",
+      "innocent quiet joy",
+      "crisp natural light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.89,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "curled tabby kitten",
+        "bbox": [
+          0.44,
+          0.58,
+          0.66,
+          0.8
+        ]
+      },
+      {
+        "caption": "wide window ledge",
+        "bbox": [
+          0.6,
+          0.12,
+          0.72,
+          0.94
+        ]
+      },
+      {
+        "caption": "sheer pale curtains",
+        "bbox": [
+          0.04,
+          0.76,
+          0.68,
+          0.98
+        ]
+      }
+    ]
   }
 }

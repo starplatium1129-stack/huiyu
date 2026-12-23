@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "amane_garage_repair_tanktop_wrench",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1179,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "amane_garage_repair_tanktop_wrench",
-    "title": "周防天音 · 铁工车库的机油与汗水",
+    "title": "周防天音 · 铁工车库的机油与微光",
     "category": "机能硬核",
     "characterId": "suou_amane",
     "outfitId": "garage_repair_tanktop",
@@ -16,10 +16,10 @@
     ],
     "description": "散落着工具箱与备用轮胎的机车车库内，射灯打在冰冷的发动机金属构件上。天音褪去皮衣外套，仅着一袭紧贴胸膛的深黑工字背心与短热裤。她半跪在机车旁，手里握着沉重的扳手正在调试化油器螺栓。额头渗出的细密汗珠顺着脸颊与锁骨滑落，鼻尖沾着一抹淡淡的黑机油，展现出巾帼不让须眉的硬核机车女郎魅力。",
     "location": "复古工业风私人机车维修车库内",
-    "action": "单膝跪地手持扳手调试机车引擎，紧身背心勾勒丰满胸脯，额头带汗，眼神专注",
+    "action": "单膝跪在水泥地垫上，手持钢制扳手专注调试重型机车引擎侧盖，额角带着细腻汗珠",
     "timeOfDay": "下午",
     "lighting": "高照度暖白工作射灯与金属扳手、发动机的高光反光",
-    "camera": "cowboy shot, from below",
+    "camera": "low-angle three-quarter framing, warm industrial workshop light",
     "mood": "性感专注",
     "sceneTags": [
       "garage",
@@ -32,23 +32,72 @@
       "hair_rings",
       "large_breasts"
     ],
-    "promptProse": "Jacket set aside, she kneels on one knee beside the motorcycle, wrench seated on a carburetor bolt; warm work lights catch engine fins and the oil mark on her nose against dark toolboxes.",
+    "promptProse": "Kneeling on one knee over a rubber service mat beside a hoisted custom motorcycle, she leans forward intently toward the exposed chrome engine block. One steady hand turns a heavy steel wrench against a hex bolt while her other fingers brace lightly against the cool steel frame. Her gaze stays completely fixed on the gleaming gears and copper hoses, brow slightly furrowed with absorbed mechanical concentration and a faint sheen of sweat at her temple. Warm hanging cage lamps cast directional golden pools across brick walls, pegboard tool racks, oil cans, and dusty floorboards. Cool late-afternoon light slips through a high shuttered garage window, cutting sharp rims along metallic surfaces and tire treads.",
     "promptTokens": [
-      "garage",
-      "motorcycle",
-      "kneeling",
-      "wrench",
-      "cowboy shot",
-      "from below",
-      "holding wrench",
-      "one knee",
-      "sweat",
-      "grease",
-      "spotlight",
-      "focused"
+      "photo background",
+      "vintage repair garage",
+      "industrial brick wall",
+      "custom motorcycle",
+      "exposed engine block",
+      "steel wrench",
+      "one knee kneeling",
+      "rubber service mat",
+      "focused downward gaze",
+      "sweat sheen",
+      "pegboard tool rack",
+      "hanging cage lamp",
+      "amber workshop light",
+      "metal oil cans",
+      "tire treads",
+      "shuttered high window",
+      "cool rim light",
+      "copper hoses",
+      "chrome bolts",
+      "authentic clutter",
+      "low angle framing",
+      "three quarter composition",
+      "tactile metal",
+      "determined mood",
+      "deep shadows",
+      "warm industrial tone"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "The wrench sits on a carburetor bolt; an oil mark touches her nose."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She kneels on one knee beside a custom motorcycle inside a vintage industrial repair garage, working carefully on the exposed engine block. Holding a sturdy steel wrench against a bolt, she focuses downward with calm determination and a faint glistening sheen on her brow. Hanging cage lamps cast warm amber highlights over red brick walls, organized pegboard tools, rubber oil mats, and thick tire treads. Pale daylight filters through a high slatted window in the upper corner, balancing the deep oil-stained shadows. The low three-quarter framing emphasizes authentic workshop grit and focused craftsmanship.",
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.9,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "custom motorcycle with exposed chrome engine block",
+        "bbox": [
+          0.28,
+          0.42,
+          0.92,
+          0.96
+        ]
+      },
+      {
+        "caption": "heavy steel wrench tightened against engine bolt",
+        "bbox": [
+          0.44,
+          0.44,
+          0.58,
+          0.62
+        ]
+      },
+      {
+        "caption": "pegboard wall rack lined with workshop tools",
+        "bbox": [
+          0.06,
+          0.04,
+          0.52,
+          0.36
+        ]
+      }
+    ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "shinano_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3445,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "shinano_lingerie_whisper",
     "characterId": "shinano",
     "title": "信浓 · 幻梦天狐的九尾重溟",
     "category": "私密内衣",
-    "action": "慵懒侧卧在铺着深紫织锦的巨大水榻上，九条巨大蓬松的银白狐尾如云海般环绕身侧，修长指尖托腮，半睁的睡眼泛着神秘幽紫星光。",
-    "location": "重樱神木顶端的幻梦神殿，脚下水面上漂浮着发光的睡莲与紫藤花瓣",
+    "action": "慵懒侧卧于深紫织锦水榻，指尖轻托脸颊，银白尾云环绕水面发光睡莲",
+    "location": "重樱神木顶端的幻梦神殿水榻与睡莲池畔",
     "timeOfDay": "永夜幽冥与黎明交接之刻",
     "lighting": "紫藤花散发的荧光紫气与殿顶星图投下的冷月辉光，在九尾与白皙肌体上流动",
-    "camera": "wide shot, low angle, 宏大横幅低角度构图，九条巨大银尾如云雾般铺展填满画面两侧，视觉冲击力极强",
+    "camera": "ethereal elevated three-quarter shot sweeping across the luminous dream shrine",
     "mood": "至高神狐的深邃神性与慵懒妩媚，如同梦境般宏大而摄人心魄",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "重樱神木顶端的幻梦神殿，脚下水面上漂浮着发光的睡莲与紫藤花瓣。慵懒侧卧在铺着深紫织锦的巨大水榻上，九条巨大蓬松的银白狐尾如云海般环绕身侧，修长指尖托腮，半睁的睡眼泛着神秘幽紫星光。 她微微抬眸轻语——“妾身……又在梦境与现世的狭缝中见到了指挥官。若此非幻梦，便请靠近些……温存这片刻虚妄吧。”",
     "outfitId": "wisteria_constellation_open_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,27 +37,75 @@
       "low_angle"
     ],
     "promptTokens": [
-      "wide shot",
-      "low angle",
-      "shrine",
-      "torii",
-      "night",
-      "moonlight",
-      "cool lighting",
+      "1girl",
+      "solo",
       "reclining",
-      "chaise lounge",
-      "water",
-      "sleepy",
-      "floating",
-      "glowing",
-      "flowers",
-      "white silk tube bra",
-      "indoors"
+      "resting cheek on hand",
+      "fox tails",
+      "fluffy tails",
+      "silver white tails",
+      "off-camera gaze",
+      "half-lidded eyes",
+      "dreamy expression",
+      "violet brocade",
+      "floating daybed",
+      "reflective water",
+      "glowing lotus",
+      "wisteria petals",
+      "sacred tree",
+      "indigo twilight",
+      "lilac mist",
+      "lacquered railing",
+      "bioluminescent glow",
+      "mythic shrine",
+      "elevated three-quarter shot",
+      "ethereal atmosphere",
+      "soft reflections",
+      "serene mood",
+      "fantasy landscape",
+      "velvet shadows",
+      "luminous highlights",
+      "expansive composition"
     ],
     "negativeTokens": [],
-    "promptProse": "Shinano lounges sideways on dark purple brocade water couch, wearing a midnight purple translucent wisteria-embroidered open robe. Kitsune fox girl, nine massive majestic silver fox tails spread around like ocean waves, fox ears twitching amidst sleepy purple eyes, floating wisteria and glowing lotus flowers, dreamlike sanctuary.",
-    "animaCaption": "Shinano lounges sideways on dark purple brocade water couch, wearing a midnight purple translucent wisteria-embroidered open robe.",
+    "promptProse": "Reclining languidly across a wide violet brocade daybed floating above a mirror-still shrine pool, she rests her cheek softly against one curved palm. Lush billowing clouds of silver-white fox tails coil smoothly around the platform edges, drifting just above glowing lotus blossoms and scattered wisteria petals. Her half-lidded gaze floats dreamily past the floating petals toward the towering sacred cherry tree arching across a twilight sky of deep indigo and pale lilac. Soft bioluminescent water reflections shimmer upward across her brow, dark lacquered railings, and drifting silk mist. The tranquil dreamscape balances mythic grandeur with hushed, hypnotic repose.",
+    "animaCaption": "She reclines gracefully sideways on a deep violet brocade daybed hovering over a calm reflective shrine pool at twilight. Massive plush silver-white fox tails curl around her resting form like luminous clouds drifting beside glowing water lilies. Resting her cheek lazily against her fingertips, she gazes dreamily off-camera across floating purple wisteria petals. Towering sacred blossoms and indigo night mist frame the dreamlike waters glowing softly with ethereal reflections. An elevated three-quarter composition captures mythic tranquility and velvety nocturnal light.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive plush silver-white fox tails circling the daybed",
+        "bbox": [
+          0.34,
+          0.14,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "glowing lotus blossoms drifting on reflective dark water",
+        "bbox": [
+          0.68,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "floating wisteria petals and dark lacquered shrine railing",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.92
+        ]
+      }
+    ]
   }
 }

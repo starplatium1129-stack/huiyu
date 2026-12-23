@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_r18_b8_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 71,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "futaba_rio_r18_b8_04",
     "title": "双叶理央 · 深夜卧室休息",
     "category": "日常休息",
     "characterId": "futaba_rio",
     "description": "成年理央独自在凌乱的床上休息，床单盖住身体，松开的马尾散在枕边，眼镜放在一旁。她眼中仍有泪光，暖色台灯照着安静的房间。",
-    "location": "理央卧室·深夜",
-    "action": "仰卧休息，床单盖住身体，眼镜放在枕旁",
+    "location": "深夜柔暗灯光下的整洁卧室床榻",
+    "action": "静静仰卧在松软床垫与轻薄被褥间休息，微偏着头凝望床头暖光与枕畔安静搁置的细框镜架",
     "timeOfDay": "night",
     "lighting": "warm desk lamp",
-    "camera": "high angle, medium shot",
+    "camera": "wide gentle side-elevation bedroom shot angled across the crisp pillows, soft quilt folds, and glowing bedside lamp",
     "mood": "独处与安静休息",
     "sceneTags": [
       "adult",
@@ -27,25 +27,40 @@
       "night",
       "lamplight"
     ],
-    "promptProse": "Lying quietly on her back across her rumpled bed at night with her glasses resting beside the pillow, Rio Futaba stays unclothed beneath a pure white linen sheet draped loosely below her bare shoulders and collarbone. Her loosened hair spreads across the pillow in the gentle glow of a warm bedside desk lamp.",
+    "promptProse": "Inside a peaceful bedroom wrapped in deep midnight stillness, she reclines comfortably atop crisp cotton bedding with a lightweight duvet draped softly across her shoulders and torso. Her head settles deeply into a plump white pillow, angled sideways toward the soft amber glow of a shaded bedside lamp and a delicate optical frame resting undisturbed beside the cushion. Her calm, unguarded eyes linger softly in the warm dimness while faint moonlight slips through pleated curtain seams along the opposite wall. A closed hardcover book, a glass water carafe, and tidy wooden shelving fade gently into velvet-dark shadows. Silky bedding folds and balanced warm-versus-cool night illumination cultivate a restful, understated private sanctuary.",
     "promptTokens": [
-      "lying",
-      "on back",
-      "on bed",
-      "pillow",
-      "no glasses",
-      "glasses on bed",
-      "loose hair",
-      "teary eyes",
-      "bedroom",
-      "desk lamp",
-      "warm lighting",
-      "night",
-      "high angle",
-      "medium shot"
+      "1girl",
+      "reclining",
+      "resting in bed",
+      "sideways head",
+      "calm expression",
+      "looking away",
+      "white pillows",
+      "cotton quilt",
+      "bedding folds",
+      "bedside lamp",
+      "amber glow",
+      "nightstand",
+      "water glass",
+      "hardcover book",
+      "curtain seams",
+      "faint moonlight",
+      "cool shadows",
+      "modern bedroom",
+      "midnight",
+      "wooden shelving",
+      "plaster wall",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "soft lighting",
+      "restful mood",
+      "photo background",
+      "warm contrast",
+      "quiet night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "",
@@ -66,7 +81,42 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back across rumpled bedding with her glasses set beside the pillow and her hair fanned loose, she rests nude beneath a white linen sheet slipping across her bare collarbone with glistening eyes. A quiet warm desk lamp softens the dark bedroom.",
-    "compositionIntent": "single"
+    "animaCaption": "Reclining peacefully on a wide bed deep at night, she rests her head against soft white pillows beneath a light draped cotton quilt. Turning gently sideways, her tranquil gaze drifts toward the muted amber glow cast by a fabric bedside lamp and a folded optical frame sitting quietly beside the pillow. Subtle silver moonlight filters past dark window curtains, softening the folds of bedding and surrounding pale plaster walls. A hardcover book and clear water glass rest neatly upon the compact timber nightstand. Calm shadows and warm lamplight create a serene, restorative late-night atmosphere.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.28,
+      0.22,
+      0.8,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "white pillow",
+        "bbox": [
+          0.3,
+          0.14,
+          0.62,
+          0.44
+        ]
+      },
+      {
+        "caption": "bedside lamp",
+        "bbox": [
+          0.1,
+          0.74,
+          0.46,
+          0.92
+        ]
+      },
+      {
+        "caption": "cotton quilt",
+        "bbox": [
+          0.5,
+          0.16,
+          0.94,
+          0.84
+        ]
+      }
+    ]
   }
 }

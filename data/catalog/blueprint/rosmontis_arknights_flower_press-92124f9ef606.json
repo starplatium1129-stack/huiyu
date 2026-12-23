@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_flower_press",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2962,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rosmontis_arknights_flower_press",
     "characterId": "rosmontis_arknights",
@@ -12,11 +12,11 @@
     "title": "迷迭香 · 夹在书页里的花",
     "category": "泰拉日常",
     "description": "她从桌上捡起一朵自然落下的花，小心夹进书页。等它变干，她想把它送给一直照顾花园的人。",
-    "location": "花园桌边",
-    "action": "把落下的花夹进书里",
+    "location": "白日微风轻拂的花园木桌边",
+    "action": "安静坐在石砌花园木桌前轻按摊开的厚书，将一片落花小心夹入纸页，神情纯澈温柔",
     "timeOfDay": "白日",
     "lighting": "花园散射光",
-    "camera": "中近景，花与书页清晰",
+    "camera": "Sunlit garden-table horizontal framing framed by leafy arches",
     "mood": "珍惜",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,90 @@
       "soft daylight",
       "medium close-up"
     ],
-    "promptProse": "Sitting at a weathered cedar table in a lush garden, Rosmontis carefully places a fallen mauve blossom between the pages of an open leather-bound book. Warm afternoon sunlight filters through tree leaves, illuminating her delicate expression, blooming hydrangeas in glass vases, and the open book.",
-    "animaCaption": "Laying a fallen blossom carefully inside an open book at the cedar garden table, she presses it flat to save as a gift. Soft dappled sunlight filters through overhanging leaves onto nearby hydrangea vases.",
+    "promptProse": "During a gentle bright afternoon in a quiet courtyard garden, she sits comfortably on a painted wooden bench beside a sunlit weathered garden table. With her fingertips poised delicately over a thick clothbound book opened flat, she guides a single pale fallen blossom gently between crisp cream pages to preserve its petals. Her calm, innocent gaze stays thoughtfully lowered toward the fragile stem while warm dappled sunlight flickers across her shoulders through leafy boughs overhead. Scattered twigs, tiny wild daisies, and a woven straw basket rest peacefully beside stacked notebooks along the edge of the table. Soft distant greenery glows warmly behind stone garden walls, turning the simple ritual into a delicate celebration of quiet wonder.",
+    "animaCaption": "She sits peacefully at a weathered wooden table inside a quiet sunlit courtyard garden during a breezy afternoon. Lowering her gentle eyes in careful concentration, she places a delicate fallen blossom carefully inside an open hardcover book. Dappled sunlight dances across the thick cream pages, scattered daisies, and a small woven basket resting beside her notebook. Lush green vines and pale climbing roses soften the stone garden walls enclosing the tranquil terrace behind her. Bright natural warmth and gentle drifting shadows lend the quiet moment a pure, storybook serenity.",
     "promptTokens": [
-      "sitting",
-      "garden",
-      "wooden table",
-      "open book",
-      "holding flower",
-      "flower",
-      "hydrangea",
-      "vase",
-      "looking down",
+      "1girl",
+      "solo",
+      "seated",
       "gentle expression",
-      "outdoors",
+      "looking down",
+      "pressing flower",
+      "open book",
+      "pale blossom",
+      "fallen petals",
+      "wooden garden table",
+      "courtyard garden",
       "dappled sunlight",
-      "soft lighting",
-      "upper body",
-      "from above"
+      "leafy canopy",
+      "woven basket",
+      "wild daisies",
+      "stone wall",
+      "climbing vines",
+      "afternoon",
+      "bright daylight",
+      "soft shadows",
+      "pastel greens",
+      "warm breeze",
+      "horizontal framing",
+      "shallow depth of field",
+      "fantasy garden",
+      "storybook mood",
+      "quiet wonder",
+      "natural bokeh",
+      "serene scene"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "thick open hardcover book holding pale blossom",
+        "bbox": [
+          0.6,
+          0.36,
+          0.88,
+          0.68
+        ]
+      },
+      {
+        "caption": "weathered wooden garden table in dappled shade",
+        "bbox": [
+          0.66,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "small woven basket with gathered daisies",
+        "bbox": [
+          0.52,
+          0.7,
+          0.8,
+          0.92
+        ]
+      },
+      {
+        "caption": "sunlit leafy arch and stone garden wall",
+        "bbox": [
+          0.02,
+          0.04,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

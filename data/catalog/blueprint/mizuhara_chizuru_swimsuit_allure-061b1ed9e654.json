@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "mizuhara_chizuru_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3388,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mizuhara_chizuru_swimsuit_allure",
     "characterId": "mizuhara_chizuru",
-    "title": "水原千鹤 · 临海露天餐厅点单间的职业微笑与微嗔",
+    "title": "水原千鹤 · 临海木质露台日落",
     "category": "夏日海滩",
-    "action": "倚在海边木质露台的高脚椅上，单手支着下巴轻咬果汁吸管，另一手轻拂被海风吹散的鬓角发丝",
-    "location": "悬崖海滨悬挑木质景观露台咖啡吧",
+    "action": "优雅地斜倚在临海木质高脚椅上，单手轻支面颊，另一手轻搭玻璃杯沿，侧眼望向落日熔金的海平线。",
+    "location": "傍晚落日下的悬崖海滨木质露台咖啡吧。",
     "timeOfDay": "傍晚落日",
-    "lighting": "熔金夕阳将天边晚霞与深蓝海面染成浓烈橘红，柔和逆光勾勒出优雅身姿与微风拂动的发丝",
-    "camera": "medium shot, three-quarter view, slightly low angle, cinematic golden hour",
-    "mood": "明艳优雅、专业风范与私下卸下心防的亲近",
+    "lighting": "低角度橘红夕照从海面反射而来，在木吧台与玻璃杯壁折射出琥珀光泽。",
+    "camera": "斜侧抓拍视角，前景果汁吸管与小花瓶微虚，壮阔落日海景在后景展开。",
+    "mood": "浪漫、惬意、宁静",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "落日将露台的木桌染得一片暖金。千鹤把亚麻披纱搭在椅背上，焦糖色的高级泳装衬托出无可挑剔的优美体态。她咬着吸管吸了一小口冰镇柠檬汁，在夕阳斜照里放下玻璃杯，似嗔非嗔地看着你——「看在你今天准时到了的份上，这次租借约会的表现勉强给你打八十分。不过……要是下次再对着我的泳装发呆走神，我可是要扣附加服务费的哦。」",
+    "description": "傍晚落日把悬崖海滨露台染成温软橘金，海风轻拂玻璃果汁杯与木质栏杆，远海波光粼粼。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -41,27 +41,74 @@
       "low_angle"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long brown hair",
-      "side braid",
-      "terracotta one-shoulder swimsuit",
-      "sitting at beach terrace bar",
-      "drinking with straw",
-      "sunset ocean background",
-      "golden hour glow",
-      "warm lighting",
-      "stylish elegant smile",
-      "depth of field",
+      "perching on bar stool",
+      "chin on palm",
+      "touching glass rim",
+      "off-camera gaze",
+      "looking at sunset",
+      "cliffside terrace",
+      "sunset beach bar",
+      "teak wooden counter",
+      "chilled citrus glass",
+      "bud vase",
+      "wicker coaster",
+      "paper menu",
+      "water rings",
+      "paper napkin",
+      "wooden pergola",
+      "warm string lights",
+      "amber ocean",
+      "sunset horizon",
+      "twilight clouds",
+      "sea breeze",
+      "golden dusk glow",
+      "turquoise reflections",
+      "romantic mood",
+      "diagonal framing",
+      "candid angle",
+      "shallow depth of field",
       "cinematic lighting",
-      "medium shot",
-      "three-quarter view",
-      "slightly low angle"
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from a slightly low three-quarter angle at a cliffside beach terrace bar at sunset, Mizuhara Chizuru sits gracefully in her terracotta one-shoulder resort swimsuit, sipping a chilled drink through a straw while casting an affectionate, teasing glance against the golden ocean horizon.",
-    "animaCaption": "Framed from a slightly low three-quarter angle at a cliffside beach terrace bar during golden sunset, Chizuru sits in a terracotta one-shoulder swimsuit sipping a drink through a straw. Warm ocean twilight lights her side-braided brown hair and teasing, stylish smile.",
+    "promptProse": "She rests gracefully on a tall wooden bar stool along a cliffside timber terrace, propping her chin on one palm while touching the rim of a chilled citrus glass, her gaze drifting off-camera toward the melting sunset horizon. A small glass bud vase, a wicker coaster, and a printed paper menu sit across the warm teak counter. Tiny water rings, stray cocktail umbrellas, and breezy napkin corners add cheerful seaside clutter. Overhead warm string lights droop softly down the left pergola frame, while vast shimmering amber ocean stretches across distant clouds on the right. Golden sunset glare clashes warmly with cool turquoise twilight reflections as ocean wind gently stirs nearby leaves, shot from a candid diagonal angle.",
+    "animaCaption": "She perches on a wooden bar stool at a cliffside terrace cafe, resting her chin in hand while gazing off-camera across glowing sunset waters. A tiny flower vase, a wicker coaster, and a paper menu stand on the teak bar. Condensation rings and breezy napkins add lively coastal charm. Warm string lights hang from a wooden pergola on the left, while wide amber ocean shines across the right horizon. Rich orange dusk light balances cool blue dusk shade as sea breeze lifts delicate petals, framed from a candid diagonal angle.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "chilled citrus glass and wicker coaster on teak counter",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.44
+        ]
+      },
+      {
+        "caption": "wooden pergola strung with glowing warm cafe lights",
+        "bbox": [
+          0.04,
+          0.04,
+          0.36,
+          0.42
+        ]
+      },
+      {
+        "caption": "shimmering amber ocean stretching beneath sunset horizon",
+        "bbox": [
+          0.14,
+          0.72,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

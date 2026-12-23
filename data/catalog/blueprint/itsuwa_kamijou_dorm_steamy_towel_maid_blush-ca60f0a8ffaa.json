@@ -1,44 +1,56 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_kamijou_dorm_steamy_towel_maid_blush",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2608,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "itsuwa_kamijou_dorm_steamy_towel_maid_blush",
-    "title": "五和 · 上条宿舍的湿毛巾极限害羞",
+    "title": "五和 · 榻榻米小屋的温热茶水",
     "category": "现代日常",
     "outfitId": "devoted_towel_maid_apron",
-    "description": "上条当麻乱糟糟的单身公寓榻榻米上，五和双手毕恭毕敬捧着冒着热气的特制擦拭毛巾，依照天草式长辈的“贤妻指导”服侍当麻，脸蛋早已涨成红番茄，羞得抬不起头。",
-    "location": "cozy cluttered student apartment tatami room with tea table and sliding shoji screens",
-    "action": "双手毕恭毕敬捧出热气毛巾，依循长辈指导害羞服侍，满脸通红",
+    "description": "略显拥挤却温馨的榻榻米宿舍里，她红着脸跪坐在矮木茶几旁，小心翼翼地端起冒热气的木托盘与温热茶盏。",
+    "location": "温馨杂乱的榻榻米宿舍茶几旁",
+    "action": "端正跪坐在铺满草席的矮木茶几前，双手小心捧着盛有热茶与温热布帕的木质托盘，脸颊微红地垂眸专注看着托盘边缘。",
     "timeOfDay": "下午",
-    "lighting": "客厅吸顶灯与毛巾升腾的温热白雾",
-    "camera": "slightly high three-quarter tatami angle looking down at trembling hands and steaming towel, wide medium shot",
-    "mood": "极度纯情",
-    "promptProse": "Captured from a slightly elevated three-quarter perspective across the warm tatami room, Itsuwa kneels formally offering a steaming towel with trembling hands, looking up with a furious scarlet blush from ear to ear.",
+    "lighting": "柔和午后阳光透过障子纸拉门洒满榻榻米，茶盏升起的白雾在暖光中显得格外温柔。",
+    "camera": "微高斜侧构图，呈现满满当当的生活细节与她紧张又认真的姿态。",
+    "mood": "害羞紧张、温馨烟火、日系居家、午后暖意",
+    "promptProse": "She kneels beside a wooden chabudai table in a cluttered tatami room, offering a small lacquered tray with both careful hands holding a steaming clay mug and a folded warm cotton washcloth, her blushing downcast gaze focused on the rising steam. The worn tabletop carries a glazed teapot, a stack of mismatched ceramic saucers, and an open textbook held flat by a rubber eraser. Clutter crowds the corners, including piled manga volumes leaning against the wall, a humming electric kettle beside instant tea packets, and a tangled charging cord near a floor cushion. On the left glowing shoji paper sliding screens diffuse pale afternoon sunlight, while on the right a wooden bookshelf overflows with paperbacks and snack tins, and a folded futon stack anchors the far shadowy wall. Soft diffused daylight illuminates delicate steam wisps against cool recessed shadows, from a candid elevated angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "tatami room",
-      "low tea table",
-      "kneeling formally",
-      "offering hot steaming towel with trembling hands",
-      "extreme scarlet blush",
-      "bashful shy smile",
-      "warm indoor lighting",
-      "rising steam",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "looking up",
-      "wide medium shot",
-      "depth of field"
+      "cozy student tatami room",
+      "kneeling by low table",
+      "chabudai wooden table",
+      "off-camera gaze",
+      "blushing downcast expression",
+      "lacquered serving tray",
+      "steaming clay mug",
+      "warm folded washcloth",
+      "glazed teapot",
+      "mismatched saucers",
+      "open textbook",
+      "rubber eraser",
+      "stacked manga volumes",
+      "electric kettle",
+      "instant tea packets",
+      "tangled charging cord",
+      "floor cushion",
+      "shoji sliding screens",
+      "overflowing bookshelf",
+      "snack tins",
+      "folded futon stack",
+      "rising gentle steam",
+      "diffused afternoon light",
+      "cool recessed shadows",
+      "warm cozy clutter",
+      "candid elevated angle",
+      "shallow depth of field",
+      "photo background"
     ],
-    "animaCaption": "Captured from a slightly elevated three-quarter tatami view looking down past rising towel steam, she kneels formally glancing up with overwhelming bashful devotion.",
+    "animaCaption": "She kneels beside a low wooden table in a cluttered student tatami room, carefully holding a tray with a steaming mug and warm folded washcloth while looking shyly down at the steam. The table holds a glazed teapot, mismatched saucers, and an open textbook. Clutter includes stacked manga, an electric kettle, tea packets, and a tangled cord. Shoji paper screens glow left, an overflowing bookshelf sits right, and a folded futon rests behind her. Soft diffused daylight illuminates steam against cool room shadows in a candid angled shot.",
     "characterId": "itsuwa",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -55,6 +67,41 @@
       "slightly_high_angle",
       "looking_up",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "shoji sliding screens diffusing sunlight",
+        "bbox": [
+          0.06,
+          0.02,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "cluttered wooden table with teapot and textbook",
+        "bbox": [
+          0.56,
+          0.14,
+          0.92,
+          0.64
+        ]
+      },
+      {
+        "caption": "overflowing bookshelf with paperbacks and tins",
+        "bbox": [
+          0.12,
+          0.72,
+          0.74,
+          0.97
+        ]
+      }
     ]
   }
 }

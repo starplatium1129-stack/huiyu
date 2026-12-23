@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3500,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "mitsukasa_ayase_swimsuit_allure",
     "characterId": "mitsukasa_ayase",
-    "title": "三司绫濑 · 浮排更衣后手按胸口的掩饰娇嗔",
+    "title": "三司绫濑 · 晴海浮排的浅笑午后",
     "category": "夏日海滩",
-    "action": "坐在浅水区的粉色心形浮排上，单手悄悄按在胸口抹胸褶皱边缘整理衬垫，察觉视线后强撑完美偶像笑容",
-    "location": "私人度假海滩浅水浮潜游乐区",
+    "action": "稳坐在浅水区飘荡的粉色心形浮排上，单手轻扶浮排边缘稳住平衡，另一手轻抚被海风拂乱的发丝，侧眸浅笑望向粼粼波光。",
+    "location": "私人度假海滩的清澈浅水区",
     "timeOfDay": "初夏午后",
     "lighting": "下午两点的热烈夏阳洒在浅粉浮排上，水面折射出粉晶般粼粼波纹，光线柔和清透",
-    "camera": "playful high-angle three-quarter shot looking down across turquoise water onto heart pool float, medium shot",
+    "camera": "high-angle sunlit coastal framing across crystal-clear shallow turquoise water",
     "mood": "可人娇羞、偶像包袱与暗自慌张的真实反差",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "心形浮排在浅滩水面轻轻打转。绫濑偷偷借着草帽遮挡把抹胸内衬往中间提了提，正确认“防御工事”万无一失时，一抬眼却正好撞上你的视线。她的完美笑容瞬间僵硬了一瞬，脸颊腾起红晕，双手迅速在身前比出可爱手势强行圆场——「啊啦……！你刚才该不会什么都看见了吧？才、才没有什么垫太多浮起来这种事呢！三司绫濑可是货真价实的完美美少女哦！」",
     "outfitId": "crimson_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -41,30 +41,71 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "brown hair",
-      "twintails",
-      "hazel eyes",
-      "coral pink bikini",
-      "frilled bandeau",
-      "sitting on pink heart pool float",
-      "hastily adjusting bikini top",
-      "flustered blush",
-      "forced sweet idol smile",
-      "tropical resort shallows",
-      "summer daylight",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "looking up",
-      "medium shot",
-      "depth of field"
+      "shallow water",
+      "resort beach",
+      "inflatable float",
+      "seated pose",
+      "balancing hand",
+      "brushing hair",
+      "off-camera gaze",
+      "radiant smile",
+      "turquoise ripples",
+      "sandy seabed",
+      "sunlight glints",
+      "distant palms",
+      "white surf",
+      "headland cliffs",
+      "early summer",
+      "bright daylight",
+      "airy blues",
+      "pastel pink",
+      "high-angle view",
+      "crystal water",
+      "sun-drenched",
+      "coastal breeze",
+      "carefree charm",
+      "clean horizon",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from a sparkling high-angle three-quarter perspective looking down across shallow resort water, Mitsukasa Ayase perches atop a pink heart-shaped pool float in her gathered coral-pink bandeau bikini, hastily checking her neckline and glancing up with a flustered blush behind her dazzling idol smile.",
-    "animaCaption": "Seen from a sparkling high-angle three-quarter view looking down over turquoise shallows, she sits flustered on a pink heart float hastily adjusting her coral bandeau while flashing a blushing idol smile upward.",
+    "promptProse": "She sits gracefully on a buoyant pastel pink inflatable float drifting gently across crystal-clear shallow resort water. One hand rests lightly along the curved rim to keep balance while the other lifts softly near her cheek to brush back wind-stirred hair. Her eyes turn playfully sideways toward bright sun ripples dancing across the sandy seabed rather than the lens, paired with a radiant poised smile. Lush distant headland palms, soft white surf lines, and sparkling turquoise shallows surround the float under a bright early-summer sky. Crisp sparkling highlights and airy coastal blues evoke carefree, sun-drenched seaside charm.",
+    "animaCaption": "She sits poised atop a soft pink float drifting gently over crystal-clear shallow turquoise water. One hand steadies the smooth curved rim while the other brushes wind-tousled hair gently back from her cheek. Smiling radiantly, she glances off-camera across bright golden sun ripples dancing over the pale sandy seabed. Distant swaying palms, white shoreline foam, and sunlit headland cliffs frame the calm resort bay. Sparkling daylight and vivid coastal blues create an airy, sun-drenched summer atmosphere.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.32,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "inflatable float",
+        "bbox": [
+          0.44,
+          0.26,
+          0.86,
+          0.72
+        ]
+      },
+      {
+        "caption": "distant palms",
+        "bbox": [
+          0.1,
+          0.04,
+          0.36,
+          0.34
+        ]
+      },
+      {
+        "caption": "sun ripples",
+        "bbox": [
+          0.2,
+          0.66,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

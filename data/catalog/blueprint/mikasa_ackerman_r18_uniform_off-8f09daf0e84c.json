@@ -1,48 +1,58 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_r18_uniform_off",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 989,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "淋浴间百叶窗晨光下敞开军装衬衫擦发回眸",
+    "action": "倚靠在木质隔断墙面旁放松双肩，一手轻拢湿润发尾，目光平静投向透光百叶窗外的晨景。",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot, bright morning sunbeam through blinds, steam and water droplets",
+    "camera": "微低斜侧构图，借木百叶光条与水汽景深营造克制的电影感",
     "category": "成人",
     "characterId": "mikasa_ackerman",
     "coverageTags": [],
-    "description": "清晨训练结束后的淋浴间木隔断旁，三笠穿着敞襟军装衬衫与松开的长裤擦拭湿润黑发，红围巾搭在木栏杆上，晨光穿透百叶窗，水汽与水珠在白皙锁骨、纤细腰肢与饱满胸型上泛着晶莹光泽，回眸浅笑。",
+    "description": "清晨阳光穿透训练营木百叶窗洒下明亮条纹，她倚靠在温润木隔断旁静静擦拭湿漉漉的发梢，侧眸望向窗外微光。",
     "id": "mikasa_ackerman_r18_uniform_off",
     "kreaStyleHint": "",
-    "lighting": "morning sunlight through washroom blinds, reflected softly by the steam",
-    "location": "训练营淋浴间木隔断与百叶窗旁",
-    "mood": "湿身清爽温情",
+    "lighting": "锐利的清晨阳光穿透百叶窗缝隙，在水汽与湿润木板间拉出明暗交错的光栅",
+    "location": "训练营木隔断与百叶窗旁的晨光浴室",
+    "mood": "冷峻安静、晨间苏醒、纯粹克制",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "military_underlayer",
-    "promptProse": "Mikasa towels her hair beside the washroom partition, military shirt open and trousers loose. Her red scarf rests on the rail; blind-cast sunlight crosses the steam as she looks back.",
+    "promptProse": "She leans against a warm planked cedar partition beside tilted wooden window louvers, tilting her chin upward as her steady off-camera gaze follows pale golden morning light filtering through drifting steam toward distant courtyard pines. A small round metal soap dish rests on a narrow wall shelf beside a worn brass wall spigot and a wooden duckboard laid flush over damp slate floor tiles. Fine condensation droplets slide steadily down frosted lower glass, dark moisture streaks trace the plank grain beneath the shelf, and wisps of warm vapor shimmer brightly inside every sunbeam. Parallel cedar divider slats recede along the left edge in rich umber shadow, while the sunlit shuttered window on the right slices bright morning gold across cool muted blue-gray tiled walls. High-contrast sunbeams pierce translucent rising mist as water droplets glint softly, captured from a candid low diagonal angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "open white military shirt",
-      "bare breasts",
-      "loose trousers",
-      "drying hair",
-      "towel held to hair",
-      "red scarf on rail",
-      "wooden partition",
-      "washroom",
-      "morning",
-      "open shirt",
-      "looking over shoulder",
-      "three-quarter view",
-      "blinds light",
-      "steam"
+      "leaning on wooden partition",
+      "off-camera gaze",
+      "looking at sunlit shutters",
+      "tilted wooden louvers",
+      "planked cedar wall",
+      "brass wall spigot",
+      "round metal soap dish",
+      "wooden floor duckboard",
+      "damp slate tiles",
+      "condensation water beads",
+      "dark damp wood grain",
+      "rising warm steam",
+      "shimmering morning mist",
+      "sunbeam light stripes",
+      "cool blue-gray shadows",
+      "rich umber timber",
+      "quiet serene mood",
+      "restrained cinematic calm",
+      "morning awakening vibe",
+      "low diagonal angle",
+      "candid side framing",
+      "shallow depth of field",
+      "volumetric light shafts",
+      "high contrast light",
+      "textured wet wood",
+      "soft vapor haze"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "shower",
@@ -61,7 +71,42 @@
       "daylight"
     ],
     "timeOfDay": "清晨",
-    "title": "三笠 · 训练营阳光淋浴间热气擦拭",
-    "animaCaption": "Her scarf rests on the rail beside the washroom partition."
+    "title": "三笠 · 训练营清晨百叶窗的阳光与水汽",
+    "animaCaption": "She leans peacefully against a cedar partition beside tilted wooden shutters, gazing softly toward bright morning light through drifting steam. A round metal soap dish, brass wall spigot, and wooden duckboard rest along the narrow wet shelf and slate floor. Condensation droplets trail down lower glass, damp streaks darken wood grain, and warm mist sparkles inside sunbeams. Dark cedar planks anchor the left shadow while sunlit louvers slice sharp golden stripes across cool tiled walls right. Crisp sunrise shafts contrast against muted blue shadows as steam rises gently, framed from a candid low side angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tilted wooden window shutters slicing bright golden morning light",
+        "bbox": [
+          0.06,
+          0.64,
+          0.58,
+          0.96
+        ]
+      },
+      {
+        "caption": "narrow wet shelf holding a round metal soap dish and brass spigot",
+        "bbox": [
+          0.46,
+          0.08,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden slatted duckboard resting flush on damp slate floor tiles",
+        "bbox": [
+          0.76,
+          0.52,
+          0.96,
+          0.92
+        ]
+      }
+    ]
   }
 }

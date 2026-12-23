@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_workshop_lecture",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2824,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "eta_shadow_workshop_lecture",
     "characterId": "eta_shadow",
@@ -12,31 +12,47 @@
     "title": "埃塔 · 技术讲座的备课时间",
     "category": "建筑天才",
     "description": "庭园讲堂还没有开门，埃塔独自站在黑板前写下史莱姆材料的公式。写到第三行，她打了个哈欠，用粉笔在旁边补上一条容易忘记的注释。",
-    "recommendedSize": "832x1216",
-    "location": "empty shadow garden lecture hall with a blackboard full of formulas and empty desks",
-    "action": "独自站在黑板前写下史莱姆材料的公式，写到第三行，她打了个哈欠",
+    "recommendedSize": "1536x960",
+    "location": "布满公式黑板与空桌椅的安静讲堂",
+    "action": "坐在讲台高凳边微微仰头打着轻哈欠，粉笔仍捏在指间，身后黑板写满工整推演公式",
     "timeOfDay": "day",
     "lighting": "讲堂窗户透入的明亮日光",
-    "camera": "cowboy shot, low-angle three-quarter view from the empty lecture rows toward the blackboard",
+    "camera": "Wide horizontal lecture-hall perspective angled across chalk-dusted board",
     "mood": "宁静与慵懒",
-    "promptProse": "Seen from a low three-quarter perspective rising from the empty lecture rows toward the chalkboard, Eta stands alone in her lab coat adding a final chalk notation beside sprawling mathematical formulas while fighting back a yawn as bright afternoon window light illuminates drifting chalk dust.",
+    "promptProse": "Inside an empty timber-paneled lecture hall during quiet daylight, she perches sideways on a tall wooden stool beside the broad slate blackboard. Holding a stub of white chalk poised near three crisp lines of arcane material formulas, she tilts her head slightly back in a sleepy, unhurried yawn. High clerestory windows send cool parallel bars of sunlight diagonally across rows of empty sloping desks and swirling trails of chalk dust. Rolled parchment blueprints, brass calipers, and a thick stacked notebook rest neatly along the narrow chalk ledge behind her elbow. Quiet academic hush stretches across the vaulted hall, blending dry scholarly rigor with effortless, charming drowsiness.",
     "promptTokens": [
-      "empty lecture hall",
-      "blackboard",
-      "mathematical formula",
-      "writing on blackboard",
+      "1girl",
+      "solo",
+      "perched",
+      "tall stool",
       "holding chalk",
       "yawning",
+      "sleepy expression",
+      "looking aside",
+      "off-camera gaze",
+      "slate blackboard",
+      "handwritten formulas",
+      "chalk dust",
+      "lecture hall",
       "empty desks",
-      "sunlight",
-      "window light",
-      "bright room",
-      "cowboy shot",
-      "low angle",
-      "three-quarter view"
+      "timber paneling",
+      "clerestory windows",
+      "sunlight beams",
+      "rolled blueprints",
+      "brass calipers",
+      "stacked notebooks",
+      "daytime",
+      "cool daylight",
+      "warm wood",
+      "academic mood",
+      "horizontal framing",
+      "shallow depth of field",
+      "fantasy academy",
+      "quiet room",
+      "soft shadows"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a low three-quarter angle across the empty lecture desks looking toward the blackboard, a sleepy Eta reaches up with chalk to add one final formula while suppressing a yawn. Bright afternoon sunbeams catch floating chalk dust across the dense equations.",
+    "animaCaption": "She perches relaxed on a tall wooden stool right beside a wide slate blackboard inside a quiet empty lecture hall. With a piece of white chalk resting lazily between her fingers, she hides a small sleepy yawn while neat handwritten formulas span the dark green board behind her. Diagonal shafts of cool daylight slice across rows of vacant timber desks and softly hanging chalk dust. Rolled schematics, stacked notebooks, and brass measuring tools crowd the narrow chalk tray at the board edge. Calm shadows settle evenly along the vaulted walls, lending the preparatory hour a charming scholarly serenity.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -52,6 +68,50 @@
       "three_quarter_view",
       "low_angle",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide dark green blackboard covered in white formulas",
+        "bbox": [
+          0.04,
+          0.04,
+          0.68,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall wooden lecture stool beside board",
+        "bbox": [
+          0.54,
+          0.24,
+          0.94,
+          0.52
+        ]
+      },
+      {
+        "caption": "rows of empty sloping timber desks",
+        "bbox": [
+          0.64,
+          0.54,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "rolled blueprints and brass calipers on ledge",
+        "bbox": [
+          0.54,
+          0.62,
+          0.72,
+          0.88
+        ]
+      }
     ]
   }
 }

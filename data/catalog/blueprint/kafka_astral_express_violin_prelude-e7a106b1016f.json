@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "kafka_astral_express_violin_prelude",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1031,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kafka_astral_express_violin_prelude",
-    "title": "卡芙卡 · 空间站虚空小提琴",
+    "title": "卡芙卡 · 空间站回廊的虚空弦音",
     "category": "经典开场",
     "characterId": "kafka",
     "description": "黑塔空间站幽蓝全息回廊之中，反物质军团入侵的警报声回荡在空旷大厅。卡芙卡优雅侧身架起虚空中的无形小提琴，指尖拉动看不见的琴弓，酒红长发在气流中微扬，神情从容自若犹如在指挥一场盛大的交响乐——「听到了吗？这是为艾利欧预见的未来所奏响的序曲。」",
-    "location": "空间站「黑塔」全息控制回廊",
-    "action": "优雅侧身架起虚空中的无形小提琴，单手虚拉琴弓，眼眸低垂神情从容优雅",
+    "location": "漂浮全息星图的空间站控制回廊",
+    "action": "优雅倚坐于金属栏杆沿上微微侧身，双手凌空作轻拉无形小提琴姿态，眼眸低垂神情从容优雅",
     "timeOfDay": "空间站人造光",
     "lighting": "冷蓝全息光幕与头顶科幻环形灯带",
-    "camera": "cowboy shot, dynamic low-angle three-quarter view down the holographic corridor",
+    "camera": "wide sleek sci-fi corridor view bathed in artificial cyan and magenta hologram glow",
     "mood": "神秘优雅",
     "sceneTags": [
       "space_station",
@@ -32,30 +32,79 @@
       "low_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Framed from a dynamic slightly low three-quarter perspective down the glowing Herta Space Station hallway, Kafka mimes a poised violin prelude with eyes half-lowered, blue holograms and overhead ring lights tracing her graceful fingers and tailored coat.",
+    "promptProse": "Along a soaring futuristic control corridor inside an orbital research station, translucent cyan holographic rings revolve quietly across polished white glass flooring. She rests perched effortlessly against a sleek waist-high alloy railing, lifting both graceful hands midair in the poised motion of drawing an invisible violin bow. Her eyes drift serenely half-closed downward, wearing a knowing, unhurried smile beneath cool shimmering data projections. Geometric glass observation bays, distant floating star globes, and sharp recessed LED light tracks recede cleanly into infinite perspective. Crisp artificial violet and icy cyan hues harmonize across the spotless hall for refined surreal elegance.",
     "promptTokens": [
-      "violin pose",
-      "space station",
-      "hologram",
-      "hallway",
-      "cowboy shot",
-      "air violin",
-      "miming",
-      "lowered eyes",
-      "blue light",
-      "ring lights",
-      "dynamic angle",
-      "slightly low angle",
-      "three-quarter view"
+      "space station corridor",
+      "holographic rings",
+      "glossy glass floor",
+      "alloy railing",
+      "perched pose",
+      "mimed violin pose",
+      "graceful hands",
+      "downward gaze",
+      "mysterious smile",
+      "observation bay",
+      "floating star globe",
+      "recessed light tracks",
+      "cyan hologram glow",
+      "magenta accents",
+      "artificial lighting",
+      "wide sci-fi framing",
+      "infinite perspective",
+      "refined elegance",
+      "crisp reflections",
+      "sleek architecture",
+      "shallow depth of field",
+      "surreal calm",
+      "clean linework",
+      "futuristic hall",
+      "cool palette",
+      "composed poise",
+      "detailed tech"
     ],
     "negativeTokens": [
       "visible violin"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_hunter_coat",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Shot from a sleek, dynamic slightly low three-quarter angle in the futuristic Herta Space Station corridor, Kafka raises her left forearm beneath an invisible violin and draws an imaginary bow with her right, eyes calmly lowered. Blue holograms and circular ring lights trace her poised hands and hunter coat."
+    "animaCaption": "Luminous holographic rings float slowly inside a sleek futuristic space station control corridor. She sits perched elegantly along a smooth metallic railing, hands gracefully suspended in the air mimicking the poised stroke of a violin bow. Her gaze drops calmly downward with a composed, mysterious smile illuminated by cool station glow. Clean white glass decks, soaring curved panels, and faint star charts stretch deep into the background perspective. Polished icy cyan and soft magenta light reflections heighten the surreal sci-fi sophistication.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent glowing cyan holographic ring floating overhead",
+        "bbox": [
+          0.02,
+          0.24,
+          0.42,
+          0.78
+        ]
+      },
+      {
+        "caption": "sleek metallic corridor railing running diagonally",
+        "bbox": [
+          0.46,
+          0.04,
+          0.94,
+          0.64
+        ]
+      },
+      {
+        "caption": "curved glass observation bay showing star charts",
+        "bbox": [
+          0.16,
+          0.68,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

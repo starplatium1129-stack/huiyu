@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_r18_mech_seat",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 595,
   "createdAt": null,
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐在机甲驾驶座边缘，工装背心贴身，手持金属扳手，巨蟒尾巴盘旋，爽朗含笑直视观众",
+    "action": "坐在驾驶座边缘轻转手中金属扳手，宽大尾巴自然盘在座侧，目光落在身旁的监控屏上",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, slightly low angle",
+    "camera": "Three-quarter low-angle interior cockpit framing, wide horizontal composition",
     "category": "成人",
     "characterId": "eunectes_arknights",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "eunectes_arknights_r18_mech_seat",
     "kreaStyleHint": "",
     "lighting": "工坊天顶射灯与驾驶舱仪表盘微光",
-    "location": "机甲驾驶舱",
+    "location": "夜间机甲驾驶舱内仪表台旁",
     "mood": "雨林机师的热烈与野性张力",
     "negativeTokens": [
       "from behind",
@@ -30,33 +30,39 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "pilot_coverall",
-    "promptProse": "Eunectes sits in the open mech cockpit facing the viewer, her pilot coverall unzipped down to her waist over a black tank top to reveal her delicate collarbone, cleavage, and navel glistening with sweat; industrial cockpit lights highlight her athletic curves and serpentine tail.",
+    "promptProse": "Inside a dimly lit mecha cockpit at night, she sits relaxed along the edge of the worn pilot seat while rolling a heavy metal wrench slowly between her fingers. Her thick scaled tail curls comfortably beside the steel armrest, and her warm smile turns sideways toward the glowing diagnostic monitor rather than outward. Banks of amber toggle switches, scratched glass gauges, and coiled hydraulic cables frame her closely inside the cramped armored bay. Cool cyan light from the cracked display washes across her cheek and collarbone while warm maintenance lamps spill from above the open canopy hatch. Fine dust motes drift through the quiet cabin air, highlighting scuffed aluminum floor plates and the calm stillness after long mechanical labor.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "Eunectes Arknights",
-      "snake tail",
-      "pilot coverall unzipped to waist",
-      "black tank top",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare midriff",
-      "navel",
-      "sweat sheen",
+      "1girl",
+      "solo",
+      "seated",
+      "leaning forward",
+      "looking aside",
+      "off-camera gaze",
+      "gentle smile",
       "holding wrench",
-      "sitting in mech cockpit",
-      "instrument panel",
-      "cockpit interior",
-      "confident grin",
-      "cowboy shot",
-      "spotlight",
-      "glow"
+      "scaled tail",
+      "mecha cockpit",
+      "pilot seat",
+      "metal console",
+      "glowing monitor",
+      "amber lights",
+      "cyan lighting",
+      "toggle switches",
+      "hydraulic cables",
+      "scratched metal",
+      "armored interior",
+      "open hatch",
+      "night",
+      "warm rim light",
+      "dust motes",
+      "depth of field",
+      "cinematic lighting",
+      "three-quarter view",
+      "atmospheric",
+      "scifi interior",
+      "quiet mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "mech_cockpit",
@@ -69,6 +75,50 @@
     ],
     "timeOfDay": "夜晚",
     "title": "森蚺 · 驾驶座的战后休憩",
-    "animaCaption": "Perched in the mech seat facing the viewer, her unzipped coverall reveals her collarbone, cleavage, and bare midriff glistening with sweat."
+    "animaCaption": "She sits on the edge of a weathered mecha pilot seat inside a dark armored cockpit at night. She holds a metal wrench loosely in both hands while her long scaled tail coils over the seat base, looking sideways at a glowing diagnostic console. Scratched instrument panels, amber switches, and bundled hydraulic hoses fill the tight mechanical interior around her. Cyan monitor glow mixes with warm overhead hatch lighting across the steel walls and her relaxed expression. Subtle dust motes float in the still cabin air, capturing a quiet moment of evening rest after heavy repairs.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered mecha pilot seat with dark cushions",
+        "bbox": [
+          0.42,
+          0.22,
+          0.96,
+          0.64
+        ]
+      },
+      {
+        "caption": "glowing cyan diagnostic monitor on control panel",
+        "bbox": [
+          0.2,
+          0.66,
+          0.6,
+          0.94
+        ]
+      },
+      {
+        "caption": "heavy metal wrench resting in hands",
+        "bbox": [
+          0.5,
+          0.44,
+          0.66,
+          0.6
+        ]
+      },
+      {
+        "caption": "amber toggle switch bank and bundled cables",
+        "bbox": [
+          0.08,
+          0.05,
+          0.56,
+          0.26
+        ]
+      }
+    ]
   }
 }

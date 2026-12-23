@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_garden_shoot",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3086,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.106Z",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "reed_arknights_garden_shoot",
     "characterId": "reed_arknights",
@@ -12,11 +12,11 @@
     "title": "焰影苇草 · 新长出的叶子",
     "category": "泰拉日常",
     "description": "她蹲在花盆旁，发现一片新叶正舒展开来，便把遮住它的落叶轻轻移开。",
-    "location": "花园",
-    "action": "观察新叶",
+    "location": "晨雾轻笼的安静草木花园",
+    "action": "轻轻屈膝蹲在湿润石径旁，指尖小心翼翼拨开微湿土壤上方的一株嫩绿新芽，目光温柔垂落注视叶片上的露珠。",
     "timeOfDay": "清晨",
     "lighting": "晨间柔光",
-    "camera": "中景，花盆与叶片同框",
+    "camera": "low botanical ground-level framing looking past dew-speckled leaves toward the misty greenhouse",
     "mood": "平和",
     "sceneTags": [
       "crouching",
@@ -27,27 +27,77 @@
       "morning light",
       "medium shot"
     ],
-    "promptProse": "Kneeling on the brick path of a country greenhouse, Reed gently brushes away a stray fallen leaf from a terracotta pot to reveal a tender green sprout. A small copper watering can and garden spade rest on the moist earth beneath sparkling morning dew.",
-    "animaCaption": "Crouching beside the flowerpot, she shields the fragile new shoot with one cupped hand, admiring its green leaves in the morning light.",
+    "promptProse": "She crouches gently beside a damp flagstone path inside a dew-drenched morning garden, balanced calmly with one hand braced near the mossy border. Her other fingertips hover tenderly close to a freshly unfurled emerald shoot glistening with clear morning droplets. Her gentle gaze tilts downward to inspect the fragile young leaf rather than looking toward the camera. Pale golden sunrise filters through low mist and glass conservatory arches in the distance, illuminating terracotta pots, lavender borders, and damp dark soil. Cool botanical greens, soft pearly mist, and warm amber dawn light weave a tender, hopeful quiet.",
+    "animaCaption": "She crouches calmly beside a mossy garden stone path, gently steadying her balance near the damp dark soil border. One hand hovers tenderly beside a delicate emerald seedling beaded with bright sparkling morning dew. Her eyes remain lowered in quiet awe toward the sprouting young leaf below her fingertips. Soft sunrise breaks through low garden mist and distant conservatory glass, warming terracotta planters and wild herbs. Lush damp greens, pale fog, and golden morning rays evoke serene renewal.",
     "promptTokens": [
-      "crouching in garden",
-      "pointing at green sprout",
-      "terracotta flowerpot",
-      "dark soil",
-      "gardening trowel",
-      "metal watering can",
-      "greenhouse",
-      "morning sunlight",
-      "dew drops",
-      "medium shot"
+      "misty garden",
+      "flagstone path",
+      "crouching pose",
+      "sprouting seedling",
+      "morning dew",
+      "gentle fingertips",
+      "lowered gaze",
+      "mossy border",
+      "damp soil",
+      "terracotta pots",
+      "conservatory glass",
+      "sunrise mist",
+      "golden dawn",
+      "emerald greens",
+      "wild herbs",
+      "low angle",
+      "botanical mood",
+      "soft fog",
+      "backlit droplets",
+      "hopeful quiet",
+      "natural light",
+      "shallow depth",
+      "rich foliage",
+      "serene morning",
+      "fantasy garden"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "sprouting seedling",
+        "bbox": [
+          0.56,
+          0.48,
+          0.76,
+          0.64
+        ]
+      },
+      {
+        "caption": "terracotta pots",
+        "bbox": [
+          0.4,
+          0.08,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "conservatory glass",
+        "bbox": [
+          0.12,
+          0.66,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

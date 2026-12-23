@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "sachi_dorm_room_shark_pajamas_hug",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1188,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sachi_dorm_room_shark_pajamas_hug",
-    "title": "小岭幸 · 睡前卧房的鲨鱼睡衣私语",
+    "title": "小岭幸 · 睡前卧房的抱枕依恋",
     "category": "可爱居家",
     "characterId": "komine_sachi",
     "outfitId": "shark_pajamas",
@@ -16,10 +16,10 @@
     ],
     "description": "暖色台灯照耀下的少女温馨寝室木地板上，幸换上了宽松可爱的天蓝色鲨鱼连体睡衣。她整个人坐在柔软的羊毛坐垫上，双手紧紧抱着一只比她身体还大的灰色毛绒鲨鱼抱枕。脱下女仆身份的她，粉色短发蓬松微翘，蓝宝石般的双眸流露出少女独有的娇憨与毫无防备的纯真。",
     "location": "女生宿舍卧房地毯与矮茶几旁",
-    "action": "穿着鲨鱼连体睡衣席地而坐紧抱巨型鲨鱼玩偶，下巴搁在玩偶上，眼神娇憨依恋",
+    "action": "席地而坐怀抱巨型软萌毛绒鲨鱼玩偶，下巴轻搁在玩偶背脊上偏头望向暖黄台灯神情安心依赖",
     "timeOfDay": "夜晚",
     "lighting": "床头暖黄色蘑菇台灯柔和的微光与地毯暖色光晕",
-    "camera": "medium close-up, seated eye-level, intimate cozy framing",
+    "camera": "cozy low eye-level framing, soft warm dorm bedside lamp",
     "mood": "可爱治愈",
     "sceneTags": [
       "bedroom",
@@ -31,21 +31,72 @@
       "sitting",
       "pink_hair"
     ],
-    "promptProse": "Sachi settles her chin on the oversized shark plush and holds it close with both arms. The mushroom-shaped bedside lamp casts a small warm pool across the toy and her sleepy blue eyes.",
+    "promptProse": "Seated comfortably on a fluffy cream floor rug beside a low wooden tea table in a snug dormitory bedroom, she hugs a giant plush blue-gray shark pillow tightly against her chest. Resting her chin gently atop the soft stuffed dorsal fin, she relaxes with curled toes tucked beneath her. Her sleepy, affectionate eyes drift sideways toward the soft amber halo of a fabric-shaded bedside lamp resting on a neat bookshelf. Pastel notebooks, a round glass mug of warm milk, and small potted succulents crowd the tidy tabletop beside her. Dim twilight silhouettes linger gently beyond drawn window blinds, keeping the evening alcove endlessly gentle and safe.",
     "promptTokens": [
-      "stuffed shark",
-      "hugging",
-      "sitting on floor",
-      "bedroom",
-      "close-up",
-      "chin on plushie",
-      "hugging plushie",
-      "both arms",
-      "sleepy",
-      "bedside lamp"
+      "photo background",
+      "cozy dorm bedroom",
+      "fluffy cream rug",
+      "giant shark plush",
+      "seated floor pose",
+      "hugging plush pillow",
+      "chin resting",
+      "sleepy affectionate gaze",
+      "sideways smile",
+      "low wooden table",
+      "bedside fabric lamp",
+      "warm amber glow",
+      "mug of milk",
+      "pastel notebooks",
+      "potted succulents",
+      "tidy bookshelf",
+      "drawn window blinds",
+      "bedtime comfort",
+      "gentle evening mood",
+      "low eye level framing",
+      "soft shadows",
+      "tactile plush texture",
+      "safe alcove",
+      "domestic warmth",
+      "shallow depth",
+      "relaxed innocence"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "Both arms hold the shark plush beneath her resting chin."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She sits comfortably on a fluffy rug inside a cozy dorm room, hugging a giant plush shark pillow closely against her chest. Resting her chin warmly atop the soft stuffed back, she looks sideways toward a glowing bedside lamp with a gentle, sleepy smile. Warm amber light washes over a low wooden tea table holding notebooks, a mug of milk, and small succulents. Neat bookshelves and drawn evening window blinds anchor the peaceful shadowed room behind her. The low eye-level framing celebrates bedtime comfort and innocent warmth.",
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "giant plush blue-gray shark pillow hugged tightly",
+        "bbox": [
+          0.42,
+          0.22,
+          0.86,
+          0.62
+        ]
+      },
+      {
+        "caption": "low wooden tea table with notebooks and warm mug",
+        "bbox": [
+          0.6,
+          0.62,
+          0.94,
+          0.98
+        ]
+      },
+      {
+        "caption": "warm fabric-shaded bedside lamp glowing on bookshelf",
+        "bbox": [
+          0.12,
+          0.68,
+          0.44,
+          0.92
+        ]
+      }
+    ]
   }
 }

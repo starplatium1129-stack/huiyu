@@ -1,41 +1,59 @@
 {
   "kind": "blueprint",
   "id": "miyabi_bamboo_forest_snow_standing",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1069,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐在长椅上双手托住怀里撒娇的小猫，深色狐耳向后贴，脸颊泛红",
-    "camera": "medium shot, slightly high-angle three-quarter bench view focusing on her folded ears and lap cat",
+    "action": "坐在木质长椅上身体微僵，双手轻柔托住怀里撒娇的小猫，垂眼盯着猫耳，脸颊微微泛红。",
+    "camera": "斜侧平视微低机位，柔和虚化背景街景与行人道",
     "category": "萌系反差",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
       "daily"
     ],
-    "description": "巡逻间隙幽静的商业街木质长椅上，平日里威严冷傲的对空六课课长，怀里突然轻盈地跳进了一只毛茸茸的圆脸三花流浪猫。面对以太骸兽从不眨眼的拔刀武士，在这一刻却慌乱得手足无措。她双手僵硬地虚托着怀里呼噜呼噜蹭她制服胸口的小猫，双狐耳羞耻后贴，白皙耳廓与脸颊涨得通红。被走过来的你撞见后，她红眸泛起小慌乱，一本正经地强行板起脸辩解——「这、这是针对以太隐蔽生物的近距观察！绝对不是因为觉得它可爱……请不要一直用那种眼神看我！」",
+    "description": "午后树荫下的街边木质长椅上，她坐着双手小心托住蜷在怀里的流浪小猫，神情既慌张又克制。",
     "id": "miyabi_bamboo_forest_snow_standing",
-    "lighting": "午后树影斑驳的柔和阳光洒在蓝灰外套与毛茸茸小猫身上",
-    "location": "新艾利都街头绿荫树下木质长椅上",
-    "mood": "慌乱反差萌",
+    "lighting": "穿过叶隙的午后暖阳斑驳落在长椅与猫毛上，树影层层叠叠",
+    "location": "都市街道绿荫树下的木质长椅旁",
+    "mood": "反差萌、轻快、午后街角的温暖小插曲",
     "negativeTokens": [],
     "outfitId": "section6_uniform",
-    "promptProse": "Captured from an affectionate slightly high three-quarter angle beside the street bench, Miyabi sits stiffly with both hands propping up a calico stray cat nuzzling her uniform lap, her fox ears folding flat in flustered embarrassment under dappled afternoon light.",
+    "promptProse": "She sits stiffly on a weathered wooden park bench beneath a leafy street tree, cradling a fluffy stray cat in both hands while her gaze drops anxiously toward the curling animal in her lap. The slatted bench frame stretches beside a low stone planter holding trimmed shrubs and a dark iron lamppost casting slender shadows along the pavement. A couple of fallen green leaves, a forgotten paper cup, a folded city pamphlet, and a stray dandelion tuft rest near the bench legs on the cracked concrete. To the left a narrow paved sidewalk curves past storefront awnings, to the right a low hedge borders a quiet bicycle lane, and in the background sunlit city facades fade behind dense foliage. Bright dappled afternoon sunlight contrasts with cool leafy shade as light breezes stir the overhead branches, framed from a candid angled side perspective with soft bokeh.",
     "promptTokens": [
-      "calico cat",
-      "sitting",
-      "bench",
-      "blush",
-      "street",
-      "holding cat",
-      "both hands",
-      "folded ears",
+      "sitting on bench",
+      "cradling cat",
+      "looking down at cat",
+      "flustered expression",
+      "soft blush",
+      "off-camera gaze",
+      "wooden park bench",
+      "fluffy stray cat",
+      "street tree canopy",
       "dappled sunlight",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view"
+      "stone planter",
+      "iron lamppost",
+      "fallen leaves",
+      "paper cup",
+      "folded pamphlet",
+      "cracked concrete sidewalk",
+      "storefront awnings",
+      "low green hedge",
+      "bicycle lane",
+      "city street background",
+      "afternoon light",
+      "cool shade contrast",
+      "gentle breeze",
+      "moving foliage",
+      "candid angled framing",
+      "shallow depth of field",
+      "warm playful mood",
+      "slice of life",
+      "soft bokeh",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "park_bench",
       "street",
@@ -49,7 +67,42 @@
       "three_quarter_view"
     ],
     "timeOfDay": "下午",
-    "title": "星见雅 · 街道长椅被毛茸茸流浪猫扑怀的慌张失措",
-    "animaCaption": "Viewed from a slightly high three-quarter angle beside the shaded street bench, Miyabi sits rigidly blushing with both fox ears folded back while carefully cradling a purring calico cat pressed against her uniform lap. Dappled afternoon sunlight warms the unexpected ambush."
+    "title": "星见雅 · 街边长椅的毛绒奇遇",
+    "animaCaption": "She sits slightly tense on a weathered wooden street bench, carefully cradling a fluffy stray cat while gazing down at it with a flustered expression. The slatted bench sits beside a stone planter of green shrubs and a slender iron lamppost. Fallen leaves, a discarded paper cup, and a folded pamphlet rest on the cracked concrete underfoot. A curved sidewalk runs past storefronts on the left, a hedge borders a bike lane on the right, and sunlit buildings sit behind distant trees. Dappled afternoon light plays against cool shade as breezes move the leaves, shot from a candid angled view.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered slatted wooden park bench stretching horizontally beneath the tree",
+        "bbox": [
+          0.56,
+          0.06,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "low stone planter with trimmed green shrubs beside the bench",
+        "bbox": [
+          0.22,
+          0.03,
+          0.64,
+          0.26
+        ]
+      },
+      {
+        "caption": "dark iron lamppost rising along the pavement edge on the right",
+        "bbox": [
+          0.04,
+          0.78,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

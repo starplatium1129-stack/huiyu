@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_kaori_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3475,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kanzaki_kaori_lingerie_whisper",
     "characterId": "kanzaki_kaori",
-    "title": "神裂火织 · 七天七刀擦拭后的正坐反思",
+    "title": "神裂火织 · 深夜静修室的佩刀正坐自省",
     "category": "私密内衣",
-    "action": "端正正坐在榻榻米上，两米长的七天七刀平放在膝前，单手按着刀鞘，神情庄重而充满圣人自律",
-    "location": "英国清教天草式支部静修室榻榻米前",
+    "action": "端正跪坐于榻榻米中央，一手稳稳轻按膝前长刀鞘身，微微垂首沉思。",
+    "location": "烛影摇曳、肃穆清静的木质静修室榻榻米",
     "timeOfDay": "深夜",
-    "lighting": "障子门外伦敦冷冽夜雨的清冷天光，与静室内单支粗白蜡烛的火苗在单肩和风背心上形成明暗反差",
-    "camera": "from below, medium shot",
-    "mood": "庄重虔诚、圣人自律、外表冷艳内心自责的反差",
+    "lighting": "昏黄纸灯与微弱月光交织，在漆面长鞘与榻榻米纹理间拉出冷暖分明的反光",
+    "camera": "侧前方贴地低机位构图，将修长刀鞘作前景对角引导线，突出静谧庄严气场",
+    "mood": "庄重、克制、自律而清澈的深夜冥想",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "伦敦清教宿舍幽静的雨夜。世界不到二十位的圣人之一神裂火织，换上一袭根据其战斗服改良的极简无痕莫代尔单肩背心与开叉单腿瑜伽裤。长达两米的‘七天七刀’平稳横陈在并拢的膝前。她刚刚完成保养，双手端庄按于刀鞘两侧，长达及腰的黑发整齐束于脑后。雨水敲打着屋檐，她低头闭目自省，神情严谨而清圣——「圣人的力量……若不能保护同伴，便只是空虚的诅咒。……今夜的雨很冷，上条当麻他……是否还在为了他人而遍体鳞伤呢？我必须变得更强才行。」",
+    "description": "深夜肃穆的日式静修室里，她端正跪坐在榻榻米上，两米长的细长刀鞘平放在身前地板，一手轻按木鞘，垂目静思。",
     "outfitId": "saint_one_shoulder_modal_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,23 +37,38 @@
       "saint_reflection"
     ],
     "promptTokens": [
-      "sitting",
-      "seiza",
-      "closed eyes",
-      "nodachi",
-      "sword on lap",
-      "hands on scabbard",
-      "serene",
-      "tatami",
-      "rainy window",
-      "candlelight",
-      "night",
-      "from below",
-      "medium shot"
+      "kneeling",
+      "upright posture",
+      "tatami room",
+      "looking down",
+      "off-camera gaze",
+      "long lacquered scabbard",
+      "wiping cloth",
+      "ceramic oil bottle",
+      "wooden tray",
+      "brass candle stand",
+      "wax drips",
+      "shoji screens",
+      "cedar pillars",
+      "altar alcove",
+      "incense smoke",
+      "warm candlelight",
+      "cool moonlight",
+      "high contrast",
+      "quiet discipline",
+      "solemn mood",
+      "night meditation",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic stillness",
+      "japanese dojo",
+      "serene"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from a low eye-level angle inside a quiet London dormitory while night rain patters against the glass, Kaori sits in crisp seiza with eyes closed in calm reflection and her two-meter nodachi laid squarely across her knees.",
-    "animaCaption": "Sitting upright in disciplined seiza on the candlelit dormitory tatami beside a rain-streaked window, she rests both hands solemnly on the scabbard of her long nodachi wearing a seamless white one-shoulder modal tank and asymmetrical lounge pants.",
+    "promptProse": "Kneeling upright in disciplined posture upon tightly woven tatami mats, she lowers her gaze quietly away from the camera toward the long lacquered scabbard resting horizontally across the polished floor before her knees while steadying one palm against its smooth curve. Right beside the scabbard lie a neatly folded wiping cloth, a tiny ceramic oil bottle, and a flat wooden storage tray. Faint chalk dust along the mat seam, a stray wood shaving, and soft candle wax drips around a brass stand ground the ritual stillness. Translucent shoji screens glow dimly blue from moonlight on the left, tall cedar pillars frame the right, and a modest wooden altar alcove disappears silently into deep shadow across the background. Warm flickering candlelight contrasts cool lunar blue as thin incense smoke curls upward inside a low diagonal candid frame.",
+    "animaCaption": "Kneeling upright upon woven tatami mats, she looks down quietly at a long lacquered scabbard laid horizontally before her while resting one hand softly on its surface. A folded wiping cloth, tiny ceramic oil bottle, and wooden tray sit nearby. Subtle mat seam dust, wax drips, and a brass stand add quiet ritual realism. Moonlit shoji screens glow left, cedar pillars anchor the right, and a shadowed altar recedes behind. Flickering candlelight contrasts cool blue moonlight as incense smoke curls upward in a low diagonal candid view.",
     "nsfwTokens": [
       "white tank top",
       "one-shoulder",
@@ -63,6 +78,41 @@
       "loungewear"
     ],
     "nsfwProse": "She wears a minimalist martial loungewear set of a seamless pure-white modal one-shoulder tank top paired with asymmetrical single-legged stretch lounge pants.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a long lacquered scabbard resting horizontally on tatami",
+        "bbox": [
+          0.72,
+          0.08,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "moonlit translucent shoji paper screens",
+        "bbox": [
+          0.04,
+          0.02,
+          0.66,
+          0.24
+        ]
+      },
+      {
+        "caption": "a brass candle stand and ceramic oil bottle on a tray",
+        "bbox": [
+          0.46,
+          0.72,
+          0.74,
+          0.94
+        ]
+      }
+    ]
   }
 }

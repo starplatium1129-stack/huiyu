@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "beta_shadow_tactical_holo_sandbox_briefing",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2537,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "beta_shadow_tactical_holo_sandbox_briefing",
     "title": "贝塔 · 签售会幕后的专属签名私语",
     "category": "暗夜密语",
     "outfitId": "author_dress",
     "description": "盛大新书签售会的后台休息室内，贝塔身着华丽优雅的浅色礼裙坐在梳妆镜台前。手中羽毛笔悬在精装扉页上方，脸颊飞起微醺般的红晕，轻声询问少年想要写下怎样的专属情话。",
-    "location": "cozy private backstage dressing room with vanity mirror and floral bouquets",
-    "action": "端坐在梳妆台前，羽毛笔悬在精装扉页上方，脸颊飞起微醺红晕偷瞄对方",
+    "location": "摆放圆泡梳妆镜与鲜花花束的温馨幕后休息室",
+    "action": "端坐在复古梳妆台前的软凳上，白羽笔尖悬停在摊开的精装扉页上方，双颊泛起微醺红晕羞涩斜睨侧边。",
     "timeOfDay": "afternoon",
     "lighting": "warm dressing table vanity bulbs and golden afternoon window light",
-    "camera": "cowboy shot",
+    "camera": "Over-the-shoulder intimate three-quarter framing framed past glowing vanity bulbs, crisp bouquet petals softening the warm wooden foreground.",
     "mood": "温存与动情",
-    "promptProse": "In a cozy backstage dressing room, silver-haired author Beta sits at a vanity table with quill pen in hand over her new book, blushing intensely with starry adoring eyes.",
+    "promptProse": "Seated neatly on a cushioned vanity stool inside a cozy backstage dressing room filled with fragrant congratulatory flower bouquets, she leans delicately over a hardbound volume resting flat across the wood counter. One slender hand hovers a pristine white feather quill just above the cream title page while tiny droplets of dark ink glisten along the nib. Warm incandescent vanity mirror bulbs trace soft golden halos around her pointed elf ears, delicate silver hair, and blushing cheeks. Her bright sparkling eyes steal a shy playful glance sideways toward the quiet open doorway away from her manuscript. Crisp shadows and pastel ribboned flower boxes soften the intimate celebratory alcove.",
     "promptTokens": [
-      "dressing room",
-      "vanity table",
-      "mirror",
-      "open book",
-      "holding quill",
-      "feather pen",
-      "sitting",
-      "leaning forward",
-      "heavy blush",
-      "starry eyes",
-      "sweet smile",
-      "warm lighting",
-      "window light",
-      "cowboy shot"
+      "backstage dressing room",
+      "afternoon",
+      "vanity desk",
+      "seated on stool",
+      "feather quill",
+      "hardbound book",
+      "open title page",
+      "crystal inkwell",
+      "silver hair",
+      "elf ears",
+      "blushing cheeks",
+      "shy side gaze",
+      "off-camera gaze",
+      "vanity mirror bulbs",
+      "warm golden halos",
+      "flower bouquets",
+      "wooden tabletop",
+      "book stacks",
+      "cozy alcove",
+      "intimate warmth",
+      "over-the-shoulder framing",
+      "three-quarter shot",
+      "shallow depth of field",
+      "soft pastel accents",
+      "gentle shadows",
+      "celebratory mood",
+      "photo background",
+      "anime illustration"
     ],
-    "animaCaption": "Poised with a feather quill over her novel in the backstage dressing room, she blushes with starry-eyed affection.",
+    "animaCaption": "Seated at a warm illuminated vanity desk inside a cozy backstage room, she hovers a white feather quill poised thoughtfully above an open hardbound book. Warm golden mirror bulbs bathe her pale silver hair, pointed elf ears, and gently blushing cheeks in intimate glowing light. Her bright eyes steal a shy playful glance sideways toward the open edge of the room. Lush floral bouquets and crystal inkwells crowd the wooden tabletop beside neat stacks of fresh signed volumes. Over-the-shoulder three-quarter framing captures sweet hushed backstage charm.",
     "characterId": "beta_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "vanity mirror bulbs",
+        "bbox": [
+          0.06,
+          0.1,
+          0.44,
+          0.56
+        ]
+      },
+      {
+        "caption": "open hardbound book",
+        "bbox": [
+          0.6,
+          0.34,
+          0.86,
+          0.66
+        ]
+      },
+      {
+        "caption": "flower bouquet",
+        "bbox": [
+          0.32,
+          0.72,
+          0.78,
+          0.94
+        ]
+      }
+    ]
   }
 }

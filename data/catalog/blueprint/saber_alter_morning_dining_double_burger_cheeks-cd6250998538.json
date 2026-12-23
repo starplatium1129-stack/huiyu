@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_morning_dining_double_burger_cheeks",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 221,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "saber_alter_morning_dining_double_burger_cheeks",
     "title": "黑呆 · 晨间餐桌的双层汉堡鼓腮帮",
     "category": "晨间女友",
     "characterId": "artoria_pendragon_alter",
     "description": "温暖的公寓餐桌前，黑呆脱下了沉重的铠甲，身着宽松的机车卫衣坐在餐椅上。她双手紧紧抓着一个硕大的双层芝士巨无霸汉堡大口咬下，两颊被塞得像小仓鼠一样高高鼓起，嘴角还沾着一滴金黄的浓郁芝士酱。当看到你端着刚炸好的薯条走过来时，她动作瞬间僵住，暗金眼眸圆睁，咽下食物冷冷别过头——「唔……看什么看。暴君的肉体也是需要充足的高热量供给的，快把薯条也交出来。」",
-    "location": "摆满快餐与热可乐的现代公寓木质餐桌前",
-    "action": "穿宽松卫衣坐在餐桌前，双手捧汉堡，刚咬一口后停住并看向端来的薯条",
+    "location": "摆满快餐纸盒与冰镇可乐的现代公寓木质餐桌前",
+    "action": "坐在餐桌木椅上微微前倾，双手认真捧起双层汉堡刚咬下一口，腮帮微鼓，眼神略显专注地瞥向桌旁刚放下的金黄薯条",
     "timeOfDay": "清晨",
     "lighting": "柔和温暖的室内晨曦洒在白皙脸颊上",
-    "camera": "playful first-person slightly high across-table angle looking down at burger held in both hands, puffed cheeks, and incoming fries plate, cowboy shot",
+    "camera": "candid tabletop three-quarter angle across the morning meal spread toward bright sunlit kitchen window blinds",
     "mood": "极品反差萌",
     "sceneTags": [
       "breakfast_table",
@@ -31,28 +31,80 @@
       "slightly_high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Seen from a playful first-person slightly high perspective across the bright breakfast table, Saber Alter grips a double cheeseburger with both hands pausing mid-bite with puffed cheeks as the offscreen viewer slides a plate of golden fries toward her.",
+    "promptProse": "She sits comfortably at a bright modern apartment dining table early in the morning, leaning slightly forward over her breakfast spread. Both hands cradle a hefty double burger wrapped neatly in crisp wax paper, her cheeks softly puffed mid-bite as she pauses thoughtfully. Instead of looking upward, her cool golden eyes flick sideways toward a red cardboard carton filled with freshly crisped golden fries resting beside her elbow. Sweating glass soda cups, crumpled paper napkins, a wooden tray, and bright ceramic coasters scatter naturally across the pale oak surface. Clean morning sunlight streams through tilted window blinds, casting striped warmth over the table and highlighting her calm, unbothered expression.",
     "promptTokens": [
-      "cheeseburger",
+      "1girl",
+      "solo",
+      "seated at table",
+      "holding burger",
       "puffed cheeks",
-      "fries",
-      "cowboy shot",
-      "sitting",
-      "both hands",
-      "morning light",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "eating",
+      "looking sideways",
+      "deadpan expression",
+      "morning",
+      "modern apartment",
+      "wooden dining table",
+      "double burger",
+      "wax paper",
+      "french fries",
+      "cardboard carton",
+      "iced soda cup",
+      "paper napkins",
+      "window blinds",
+      "striped sunlight",
+      "bright morning light",
+      "casual breakfast",
+      "cozy kitchen",
+      "warm wood grain",
+      "candid shot",
+      "tabletop angle",
+      "shallow depth of field",
+      "relaxed mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_breakfast_sweater",
     "coverageTags": [
       "daily",
       "sweet",
       "burger"
     ],
-    "animaCaption": "Seen from a playful first-person slightly high angle across the sunlit morning table, Saber Alter pauses mid-bite with puffed cheeks cradling a double cheeseburger in both hands as a plate of fries slides in."
+    "animaCaption": "At a sunlit wooden dining table in the morning, she sits leaning slightly forward while holding a wrapped double burger with both hands. Her cheeks puff subtly after taking a bite as she glances sideways toward a carton of golden fries resting nearby. Chilled soda cups with droplets of condensation, paper wrappers, and folded napkins cover the casual breakfast table. Bright sunlight filters through slanted window blinds in crisp horizontal bands across the pale oak grain. The cozy modern kitchen interior softens gently behind her calm, deadpan focus.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wrapped double burger held in both hands",
+        "bbox": [
+          0.42,
+          0.38,
+          0.6,
+          0.56
+        ]
+      },
+      {
+        "caption": "golden fries carton and iced soda cup on table",
+        "bbox": [
+          0.6,
+          0.62,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "sunlit kitchen window with slanted blinds",
+        "bbox": [
+          0.04,
+          0.04,
+          0.52,
+          0.36
+        ]
+      }
+    ]
   }
 }

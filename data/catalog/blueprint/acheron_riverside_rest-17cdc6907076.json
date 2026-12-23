@@ -1,47 +1,85 @@
 {
   "kind": "blueprint",
   "id": "acheron_riverside_rest",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2063,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "acheron_riverside_rest",
     "title": "黄泉 · 河岸歇脚",
     "category": "银河旅途",
     "outfitId": "rain_coat",
     "description": "黄泉将刀放在身旁的草地上，坐在河岸看水流绕过石头。风吹动她的外套，她没有急着起身。",
-    "location": "河岸草地",
-    "action": "坐着看水流",
+    "location": "开阔宁静的荒野河岸草地",
+    "action": "屈膝坐在微斜的青草河岸上，单手轻撑身侧草地，静静凝望缓缓流淌的暮色河面。",
     "timeOfDay": "傍晚",
     "lighting": "柔和的傍晚天光",
-    "camera": "from side, medium shot",
+    "camera": "wide serene framing from slightly downstream, balancing the seated silhouette against broad twilight water",
     "mood": "安静",
-    "promptProse": "Acheron sits unhurriedly on the grassy bank of a quiet river at dusk, her long sheathed blade resting flat in the grass beside her hip. She looks out across the stream as clear water curls around smooth dark stones while an evening breeze lifts the hem of her dark violet coat. Gentle sunset light reflects softly off the ripples and traces her side profile against the quiet shore.",
+    "promptProse": "She sits quietly upon a gently sloping grassy riverbank as early evening cools the open expanse. One palm presses lightly into the bent blades of wild grass for steady support while her other arm drapes loosely over her drawn-up knee. Her composed gaze remains directed off-camera across the slow, metallic current drifting toward distant low hills. Smooth river pebbles, swaying reeds, and scattered wildflowers border the curving shoreline along the lower edge of the frame. Fading crimson and slate-violet clouds mirror softly in the moving water, evoking the hush of a solitary pause on a long wandering journey.",
     "promptTokens": [
-      "sitting",
-      "grass",
-      "sheathed",
-      "katana",
-      "river",
-      "riverbank",
-      "rock",
-      "flowing water",
-      "wind",
-      "looking away",
-      "outdoors",
-      "sunset",
-      "from side",
-      "medium shot"
+      "open grassy riverbank",
+      "early evening twilight",
+      "seated on sloping grass",
+      "hand braced on ground",
+      "arm resting on knee",
+      "off-camera gaze",
+      "gazing at river current",
+      "slow flowing river",
+      "metallic water reflections",
+      "swaying tall reeds",
+      "smooth river pebbles",
+      "scattered wildflowers",
+      "distant hazy hills",
+      "muted crimson clouds",
+      "slate violet sky",
+      "soft shoreline curve",
+      "cool evening breeze",
+      "lone wanderer pause",
+      "calm melancholic stillness",
+      "wide panoramic framing",
+      "natural dusk lighting",
+      "layered landscape depth",
+      "grass blade textures",
+      "tranquil twilight mood",
+      "expansive open horizon",
+      "gentle atmospheric fade"
     ],
-    "animaCaption": "Sitting on the grassy riverbank with her sheathed sword laid flat beside her, Acheron watches the current curl around smooth stones. Evening light glints on the flowing water as a gentle breeze stirs her dark coat.",
+    "animaCaption": "She rests seated on a sloping grassy riverbank during a quiet twilight pause. One hand braces lightly against the lush grass while her other arm relaxes across her bent knee. Her serene eyes follow the slow silver currents gliding past off-camera toward hazy distant ridges. Wet river stones, tall swaying reeds, and delicate wild blossoms line the water edge in soft depth. Muted crimson sunset clouds reflect gently across the rippling stream beneath a vast cooling evening sky.",
     "characterId": "acheron",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.85,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "slow flowing twilight river",
+        "bbox": [
+          0.4,
+          0.48,
+          0.95,
+          0.98
+        ]
+      },
+      {
+        "caption": "swaying riverbank reeds",
+        "bbox": [
+          0.42,
+          0.04,
+          0.94,
+          0.3
+        ]
+      }
+    ]
   }
 }

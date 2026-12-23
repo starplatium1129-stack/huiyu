@@ -1,36 +1,50 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_tea_sandwich",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2017,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "shirai_kuroko_daily_tea_sandwich",
     "title": "白井黑子 · 三明治要摆整齐",
     "description": "休息日的小茶桌旁，黑子把三角三明治的尖角朝同一方向摆好。她满意地端详了一眼，才把茶杯放到你这边。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "sitting",
-      "cafe",
-      "tea table",
-      "sandwiches",
-      "arranging food",
+      "corner cafe",
+      "window seat",
+      "woven chair",
+      "seated pose",
+      "triangle sandwich",
+      "porcelain plate",
+      "aligning food",
+      "lowered gaze",
+      "focused poise",
+      "marble table",
       "teacup",
-      "pleased",
-      "window light"
+      "silver spoon",
+      "sugar jar",
+      "trailing ivy",
+      "afternoon sun",
+      "lace shadows",
+      "street bokeh",
+      "honeyed tones",
+      "tidy composition",
+      "diagonal framing",
+      "warm daylight",
+      "charming mood",
+      "clean interior",
+      "crisp reflections",
+      "photo background"
     ],
-    "promptProse": "At a cafe window table, Kuroko wears a navy gingham pinafore over a white puff-sleeved blouse. She aligns small triangular sandwiches on a plate, with a teacup set at the viewer side of the table. Soft daylight lights the tablecloth and her pleased expression.",
-    "animaCaption": "Her fingertips adjust one sandwich on the plate; the teacup rests safely on its saucer.",
-    "camera": "medium shot",
-    "recommendedSize": "1216x832",
+    "promptProse": "She sits primly upright on a woven bistro chair beside a bright corner café window, leaning gently over a small round marble table. Using both fingertips with meticulous care, she rotates a neat triangle sandwich on a pale porcelain plate so every corner aligns symmetrically. Her gaze stays focused downward on the orderly arrangement, lips set in satisfied concentration. Warm mid-afternoon sunlight pours through tall glass panes lined with trailing ivy, sparkling across silver tea spoons, a glass sugar jar, and translucent black tea. Soft street bokeh, crisp lace shadows, and honeyed café tones capture charming everyday poise.",
+    "animaCaption": "She sits upright on a woven chair beside a bright café window, fingers carefully aligning triangle sandwiches on a porcelain plate. Her attentive gaze remains fixed on achieving perfect symmetry across the small marble table. Mid-afternoon sunlight spills through clean glass panes, sparkling on a teacup, silver spoon, and small sugar jar. Potted trailing ivy and gentle street blur sit softly beyond the sunlit window frame. Warm cream tones and crisp shadows evoke refined afternoon routine.",
+    "camera": "tidy tabletop diagonal framing beside the sunny café window and porcelain tea service",
+    "recommendedSize": "1536x960",
     "lighting": "soft cafe daylight",
-    "location": "街角咖啡馆的窗边",
+    "location": "阳光柔和的街角咖啡馆窗边",
     "characterId": "shirai_kuroko",
     "outfitId": "cafe_checks",
-    "action": "调整三角三明治在盘中的方向",
+    "action": "端坐在窗边藤编靠椅上微微前倾，双手指尖极为讲究地微调白瓷盘中三角三明治的角度，目光认真落在对称摆盘上。",
     "timeOfDay": "休息日下午",
     "mood": "讲究的小满足",
     "category": "日常相处",
@@ -50,6 +64,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.32,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "porcelain plate",
+        "bbox": [
+          0.6,
+          0.44,
+          0.78,
+          0.68
+        ]
+      },
+      {
+        "caption": "teacup",
+        "bbox": [
+          0.5,
+          0.68,
+          0.7,
+          0.84
+        ]
+      },
+      {
+        "caption": "cafe window",
+        "bbox": [
+          0.1,
+          0.06,
+          0.66,
+          0.34
+        ]
+      }
     ]
   }
 }

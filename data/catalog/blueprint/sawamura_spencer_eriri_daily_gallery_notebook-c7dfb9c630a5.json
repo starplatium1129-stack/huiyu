@@ -1,39 +1,54 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_daily_gallery_notebook",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2013,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_daily_gallery_notebook",
-    "title": "英梨梨 · 先记住这块颜色",
+    "title": "英梨梨 · 美术馆长椅上的配色速记",
     "description": "展厅长椅上，英梨梨摊开随身速写本，记下刚才那幅画的配色。她没急着画轮廓，只在纸角试了几块颜色。",
     "promptTokens": [
-      "safe",
       "1girl",
       "solo",
-      "sitting",
-      "art gallery",
-      "bench",
-      "sketchbook",
-      "colored pencil",
-      "color swatch",
-      "focused",
-      "soft lighting",
-      "side profile",
-      "three-quarter view",
-      "cowboy shot"
+      "seated on bench",
+      "holding notebook",
+      "wooden pencil",
+      "off-camera gaze",
+      "thoughtful expression",
+      "modern art gallery",
+      "leather bench",
+      "white walls",
+      "framed paintings",
+      "terrazzo floor",
+      "diffused skylight",
+      "minimalist interior",
+      "quiet museum",
+      "clean geometry",
+      "even lighting",
+      "cobalt accents",
+      "ochre accents",
+      "creative focus",
+      "eye-level three-quarter shot",
+      "shallow depth of field",
+      "calm afternoon",
+      "refined palette",
+      "airy space",
+      "crisp detail",
+      "unhurried study",
+      "peaceful atmosphere",
+      "photo background"
     ],
-    "promptProse": "Captured in a composed three-quarter side profile on a wooden museum bench under soft gallery lighting, Eriri wears her camel beret, cream cardigan, and navy midi dress. With her sketchbook open on her knees, she lays down deliberate color swatches in the margin with a colored pencil.",
-    "animaCaption": "Framed in a calm three-quarter side profile on a quiet art gallery bench, Eriri wears her camel beret and cream cardigan while testing tiny colored-pencil swatches in the corner of her lap sketchbook.",
-    "camera": "side profile, three-quarter view, cowboy shot",
-    "recommendedSize": "832x1216",
+    "promptProse": "Seated neatly on a long cream leather bench inside a spacious modern art gallery, she leans gently over a compact spiral notebook balanced across her knee. Her fingers tap a sleek wooden pencil against the open page while her thoughtful eyes flick off-camera toward an abstract canvas glowing along the opposite white wall. Soft diffused skylight spills evenly down terrazzo floors, isolating quiet rectangles of framed color and calm museum shadows. Sparse minimalist geometry lets the delicate curve of her posture and small sketch page stand cleanly in focus. The tranquil afternoon atmosphere celebrates creative curiosity inside hushed architectural clarity.",
+    "animaCaption": "She sits comfortably on a wide cream leather gallery bench, tilting forward slightly with a small open notebook resting on her lap. Pausing with a wooden pencil poised above the margin, she gazes thoughtfully off-camera toward a large colorful canvas across the hall. Even museum skylight bathes smooth white walls and speckled terrazzo flooring in quiet, shadowless brightness. Minimalist framed paintings line the blurred gallery distance with balanced pops of cobalt and ochre. A crisp eye-level three-quarter framing highlights calm observation and refined studio focus.",
+    "camera": "refined eye-level three-quarter shot across the sunlit gallery bench",
+    "recommendedSize": "1536x960",
     "lighting": "soft gallery lighting",
-    "location": "美术馆展厅长椅",
+    "location": "采光通透的现代美术馆展厅皮质长椅",
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "gallery_beret",
-    "action": "坐在展厅长椅上记下几块配色",
+    "action": "坐于展厅长椅微倾翻开小笔记本，执笔专注记下远处墙面画作的几块配色",
     "timeOfDay": "下午",
     "mood": "创作中的思考",
     "category": "日常相处",
@@ -54,6 +69,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open spiral sketch notebook and wooden pencil",
+        "bbox": [
+          0.5,
+          0.4,
+          0.72,
+          0.64
+        ]
+      },
+      {
+        "caption": "long minimalist cream leather gallery bench",
+        "bbox": [
+          0.58,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "large framed abstract painting on bright white gallery wall",
+        "bbox": [
+          0.06,
+          0.66,
+          0.48,
+          0.96
+        ]
+      }
     ]
   }
 }

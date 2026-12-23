@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_sfw_b6_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1590,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "fubuki_one_punch_sfw_b6_02",
-    "title": "吹雪 · 咖啡馆里的行程空白",
+    "title": "吹雪 · 咖啡馆的空白日程",
     "category": "日常生活",
     "characterId": "fubuki_one_punch",
     "outfitId": "sfw_refined_daily",
-    "description": "吹雪穿黑白格纹西装和米白阔腿裤，坐在咖啡馆角落把日程本翻到空白的一页。她将笔平放在杯碟边，双手捧住咖啡，望向窗外时肩膀终于松了一点，像认真给自己留出一个下午。",
-    "location": "咖啡馆角落",
-    "action": "日程本摊在空白页，笔放在杯碟旁，双手捧咖啡看向窗外",
+    "description": "午后安静的街角咖啡馆里，日程本翻停在空白页，她双手捧起温热的拿铁杯，罕见地将思绪放空在窗外流动的街景中。",
+    "location": "街角复古咖啡馆靠窗卡座",
+    "action": "端坐在靠窗的深绿丝绒卡座里，双手合拢捧着温热的陶瓷咖啡杯，目光穿过洁净玻璃窗静静望着街对面缓慢移动的梧桐枝影。",
     "timeOfDay": "afternoon",
-    "lighting": "soft cafe window light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "斜射午后日光透过高窗落满大理石桌面与咖啡奶泡，与卡座内侧的醇厚阴影形成优雅反差。",
+    "camera": "平视微斜侧构图，借窗边绿植前景轻掩营造安静松弛的偷闲感。",
+    "mood": "优雅放空、微苦咖啡香、难得留白、午后时光",
     "sceneTags": [
       "cafe",
       "sitting",
@@ -29,23 +29,39 @@
       "looking_out_window",
       "medium_shot"
     ],
-    "promptProse": "With the planner open to a blank page and the pen resting beside her saucer, she cups the coffee in both hands and looks out; soft window light rests on her relaxed shoulders.",
+    "promptProse": "She sits back in a plush dark green velvet corner booth in a quiet cafe, cradling a warm ceramic latte cup in both poised hands while her unhurried gaze drifts out through the pane toward swaying sycamore leaves across the street. On the veined marble table lies a leather day planner open to a blank page, paired with a resting fountain pen and a small glass carafe of chilled water. Clutter fills the corner, including a small brass sugar bowl, a folded receipt tucked beneath a saucer edge, and a ceramic vase holding a single white tulip. On the left dark timber wainscoting rises toward framed monochrome prints, while on the right sunlit plate glass reflects passing pedestrians, and warm espresso bar shelving blurs behind her. Soft golden afternoon shafts highlight delicate swirling coffee steam against cool booth shadows, from a candid angled view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "planner",
-      "coffee",
-      "cafe",
-      "window",
-      "medium shot",
-      "sitting",
-      "holding cup",
-      "both hands",
-      "looking out window",
-      "window light"
+      "quiet neighborhood cafe",
+      "sitting in velvet booth",
+      "dark green booth",
+      "off-camera gaze",
+      "looking out tall window",
+      "holding ceramic latte cup",
+      "veined marble tabletop",
+      "open blank planner",
+      "resting fountain pen",
+      "glass water carafe",
+      "brass sugar bowl",
+      "folded paper receipt",
+      "single white tulip vase",
+      "dark timber wainscoting",
+      "monochrome framed prints",
+      "sunlit plate glass",
+      "swaying sycamore leaves",
+      "blurred espresso bar",
+      "swirling coffee steam",
+      "golden afternoon shafts",
+      "cool booth shadows",
+      "warm cool contrast",
+      "peaceful unhurried mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "plant leaf foreground",
+      "photo background",
+      "cinematic daylight"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She cups the coffee with both hands beside the blank planner page and resting pen."
+    "animaCaption": "She sits in a dark green velvet cafe booth, cradling a warm latte cup in both hands while gazing out the tall window at swaying sycamore leaves. On the marble table lie a planner opened to a blank page, a fountain pen, and a water carafe. Clutter includes a brass sugar bowl, a folded receipt, and a single tulip vase. Timber wainscoting and prints stand left, sunlit plate glass reflects the street right, and blurred bar shelving sits behind her. Golden afternoon light illuminates coffee steam against cool booth shadows in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open blank planner and latte on marble table",
+        "bbox": [
+          0.56,
+          0.24,
+          0.92,
+          0.72
+        ]
+      },
+      {
+        "caption": "tall sunlit window with sycamore shadows",
+        "bbox": [
+          0.06,
+          0.68,
+          0.64,
+          0.97
+        ]
+      },
+      {
+        "caption": "timber wainscoting with monochrome prints",
+        "bbox": [
+          0.08,
+          0.02,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_sfw_b7_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1637,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "changli_wuthering_sfw_b7_05",
     "title": "长离 · 荷池边的海滨茶席",
     "category": "海滨度假",
     "characterId": "changli_wuthering",
     "outfitId": "sfw_beach",
-    "description": "长离穿着桃红色泳装外搭轻便长衫，斜坐在水边木台给自己斟一杯冷茶；荷叶与海风同时掠过她的长发，她抬眼向镜头举杯，笑意从授课时的端庄变得轻盈。",
-    "location": "Jinzhou coastal lotus garden",
-    "action": "荷池海湾木台边斟冷茶举杯，海风吹动长发与米白外衫",
+    "description": "日间晴朗的今州海滨荷池木台上，她安坐低矮茶席旁缓缓斟茶，微风拂动水面荷叶与温润光影。",
+    "location": "今州海岸荷池木台茶席",
+    "action": "坐于荷池边木台矮茶桌旁执壶斟冷茶，目光平静垂落于茶盏泛起的微澜。",
     "timeOfDay": "日间",
-    "lighting": "warm afternoon light across water and lotus leaves",
-    "camera": "medium shot, horizontal framing",
-    "mood": "长离难得只教自己休息",
+    "lighting": "明亮清透的日间阳光穿过木构花格凉棚，在水面与茶具间洒下柔和反光",
+    "camera": "平视微斜侧构图，透过前景荷叶虚化边缘自然望向茶席",
+    "mood": "雅致闲适、清凉海韵、从容不迫",
     "sceneTags": [
       "swimsuit",
       "peach_swimsuit",
@@ -30,22 +30,39 @@
       "light_smile",
       "afternoon_light"
     ],
-    "promptProse": "With the tea poured, she lifts her glass toward the viewer from her seat on the wooden platform. Sunlight catches the lotus leaves while the breeze moves her long overshirt.",
+    "promptProse": "She sits comfortably at a low carved timber tea table on a coastal lotus pavilion deck, tilting a celadon teapot smoothly as her eyes follow the thin amber stream pouring into a porcelain cup. A bamboo tea tray holds two matching cups, a small glass jar of chilled citrus slices, and a folded linen coaster anchored against the breeze. Fresh water condensation pools beneath the saucer, a fallen pale lotus petal drifts across the dark wood grain, and a brass incense holder releases a faint wisp near the corner. Broad emerald lotus pads and pink blossoms crowd the shallow pond on the left while the right side opens past carved wooden railings toward a sunlit turquoise cove and rocky headland. Crisp daylight reflects upward from shifting ripples against lattice pergola shadows as breeze sways the leaves, framed from a candid diagonal angle.",
     "promptTokens": [
-      "waterfront",
-      "platform",
-      "chilled tea",
-      "lotus",
-      "sitting",
-      "afternoon",
-      "holding glass",
-      "wind",
-      "light smile",
-      "sunlight",
-      "medium shot"
+      "sitting at low tea table",
+      "off-camera gaze",
+      "looking at tea stream",
+      "celadon porcelain teapot",
+      "bamboo tea tray",
+      "porcelain teacups",
+      "glass citrus jar",
+      "fallen lotus petal",
+      "brass incense holder",
+      "thin incense wisp",
+      "coastal lotus pavilion",
+      "carved wooden railing",
+      "emerald lotus pads",
+      "pink lotus blossoms",
+      "turquoise sea cove",
+      "rocky distant headland",
+      "wooden lattice pergola",
+      "bright daytime sunlight",
+      "water caustic reflections",
+      "cool lattice shadows",
+      "gentle sea breeze",
+      "rippling pond surface",
+      "serene refined mood",
+      "candid diagonal angle",
+      "soft foreground foliage",
+      "shallow depth of field",
+      "cinematic composition",
+      "airy coastal atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +72,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "She lifts the poured tea toward the viewer from the wooden platform."
+    "animaCaption": "She sits at a low timber tea table on the lotus deck, watching an amber stream pour from a celadon teapot. A bamboo tray holds porcelain cups, a glass jar of citrus slices, and a folded coaster weighed against wind. Fine condensation rings the saucer, a pale lotus petal rests on wood, and incense curls gently nearby. Lotus pads and pink blooms fill the left pond while the right opens beyond railings to a sunny coastal cove. Bright daylight sparkles off water ripples beneath cool pergola shade as leaves sway, captured from a candid side angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "celadon teapot and bamboo tea tray on a low carved timber table",
+        "bbox": [
+          0.58,
+          0.32,
+          0.86,
+          0.66
+        ]
+      },
+      {
+        "caption": "emerald lotus pads and blooming pink lotus flowers in the pond",
+        "bbox": [
+          0.48,
+          0.02,
+          0.94,
+          0.29
+        ]
+      },
+      {
+        "caption": "sunlit coastal cove beyond the carved wooden pavilion railing",
+        "bbox": [
+          0.18,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

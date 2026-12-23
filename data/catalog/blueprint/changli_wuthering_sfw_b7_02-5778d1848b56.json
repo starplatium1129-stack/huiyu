@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_sfw_b7_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1634,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "changli_wuthering_sfw_b7_02",
     "title": "长离 · 庭院里的授课",
@@ -12,11 +12,11 @@
     "characterId": "changli_wuthering",
     "outfitId": "sfw_garden",
     "description": "庭院石桌，她与今汐对坐授课，一边沏茶一边以眼前事物借题发挥；温柔耐心的语调里藏着层层引导——好老师的课从不让人察觉在被教。",
-    "location": "庭院石桌茶席",
-    "action": "庭院石桌，她与今汐对坐授课，一边沏茶一边以眼前事物借题发挥",
+    "location": "日间日光通透的古风庭院石桌茶席",
+    "action": "两人在庭院石桌前对坐，她一边优雅倾壶沏茶，一边低头望向茶烟与面前摊开的竹简细声讲解",
     "timeOfDay": "日间",
     "lighting": "dappled_light",
-    "camera": "medium shot",
+    "camera": "wide serene courtyard framing angled over the carved stone tea table beneath overhanging maple branches",
     "mood": "自然日常",
     "sceneTags": [
       "garden",
@@ -30,21 +30,40 @@
       "dappled_light",
       "medium_shot"
     ],
-    "promptProse": "Changli sits on the left of the stone table, her long pink hair and rose silk sleeves visible as she tilts the teapot. Jinhsi, with long white hair and pale blue-and-white robes, sits opposite on the right and listens while Changli pours into her cup. Dappled daylight falls between their distinctly placed hands.",
+    "promptProse": "Beneath dappled sunlight filtering through crimson-tipped courtyard maples, two figures sit facing one another across a weathered carved stone tea table. She tilts a delicate clay teapot gracefully, pouring a steaming arc of amber tea into a pale celadon cup while guiding the conversation calmly with her lowered gaze fixed on the tabletop. Her poised counterpart leans slightly forward in attentive silence beside an unfurled bamboo scroll and a shallow porcelain saucer. Raked courtyard gravel, mossy stone lanterns, and sweeping curved timber eaves frame the tranquil sunlit sanctuary behind them. Translucent curls of tea steam glowing against dark garden shade capture the refined harmony of quiet mentorship and afternoon serenity.",
     "promptTokens": [
-      "2girls",
-      "Jinhsi",
-      "tea",
-      "stone table",
-      "garden",
+      "two people",
+      "seated across table",
+      "stone tea table",
       "pouring tea",
-      "teapot",
-      "sitting",
+      "clay teapot",
+      "celadon teacup",
+      "rising steam",
+      "amber tea",
+      "open scroll",
+      "calm expression",
+      "looking down",
+      "courtyard garden",
+      "maple branches",
       "dappled sunlight",
-      "medium shot"
+      "stone lantern",
+      "raked gravel",
+      "curved eaves",
+      "wooden pavilion",
+      "mossy stones",
+      "daytime",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "serene atmosphere",
+      "warm shadows",
+      "refined composition",
+      "traditional architecture",
+      "natural light",
+      "tranquil mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +75,6 @@
     "characterTokens": [
       "Jinhsi"
     ],
-    "animaCaption": "Changli, with long pink hair and rose silk sleeves, pours from the left. White-haired Jinhsi in pale blue-and-white robes listens on the right, with her own cup in front of her."
+    "animaCaption": "Seated across a carved stone table inside a peaceful sunlit courtyard, two companions share an unhurried tea lesson beneath swaying maple leaves. She gracefully pours a thin steaming stream of amber tea from a clay teapot into a delicate celadon cup, watching the rising vapor with calm composure. Her seated listener leans attentively near an open scroll resting along the smooth granite surface. Moss-covered lanterns, pale gravel paths, and curved wooden pavilion eaves enrich the layered traditional garden behind them. Dappled daylight and warm rising steam evoke effortless poise and timeless serenity."
   }
 }

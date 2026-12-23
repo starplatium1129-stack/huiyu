@@ -1,46 +1,85 @@
 {
   "kind": "blueprint",
   "id": "acheron_peach_break",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2059,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "acheron_peach_break",
     "title": "黄泉 · 旅途中的桃子",
     "category": "银河旅途",
     "outfitId": "rain_coat",
     "description": "路边的小店刚打开门。黄泉坐在长凳上，掌心托着一只桃子，低头看它沾着水珠的表皮。",
-    "location": "街边小店长凳",
-    "action": "坐着观察手里的桃子",
+    "location": "阳光清澈的街边小店木质长凳",
+    "action": "安静坐在街边木长凳上，双手捧起一颗熟透的蜜桃仔细端详，柔和晨光洒落在长凳木纹与青石地面上。",
     "timeOfDay": "上午",
     "lighting": "小店檐下柔和日光",
-    "camera": "three quarter view, medium shot",
+    "camera": "calm horizontal framing along the rustic storefront bench, bathed in soft morning street light",
     "mood": "平静",
-    "promptProse": "Seated quietly on a weathered wooden bench outside a small roadside shop that has just opened for the morning, Acheron cradles a fresh peach in her open palm in her long dark violet coat. She bows her head slightly to watch clear water droplets gleaming across the fruit's skin beneath the shaded shop awning. Soft morning sunlight spills along the quiet street behind her, edging her sleeves and the wooden storefront frame.",
+    "promptProse": "She sits quietly upon a weathered wooden bench tucked just beneath the canvas awning of a small corner fruit shop on a crisp morning. Both hands lift a ripe blush-pink peach slightly closer to inspect its velvety skin and faint golden dew drops. Her calm downward gaze stays completely absorbed off-camera in the quiet simplicity of the fresh fruit. Wooden fruit crates, chalk price boards, and smooth stone street paving rest calmly behind the shady timber bench. Bright slant rays of morning sunlight cut softly past the awning edge, illuminating a solitary unhurried pause amid wandering travels.",
     "promptTokens": [
-      "sitting",
-      "bench",
-      "holding fruit",
-      "peach",
-      "water droplets",
-      "looking down",
-      "storefront",
-      "awning",
-      "street",
-      "outdoors",
-      "morning",
-      "three quarter view",
-      "medium shot"
+      "rustic corner storefront",
+      "crisp morning sunlight",
+      "seated on wooden bench",
+      "holding ripe pink peach",
+      "inspecting fresh fruit",
+      "velvety peach skin",
+      "calm downward gaze",
+      "off-camera gaze",
+      "weathered timber bench",
+      "striped canvas awning",
+      "wooden fruit crates",
+      "potted sidewalk plants",
+      "worn stone paving",
+      "quiet empty street",
+      "slanted morning sunbeams",
+      "soft awning shadow",
+      "unhurried quiet pause",
+      "serene solitary mood",
+      "horizontal street framing",
+      "shallow depth of field",
+      "tactile wood grain",
+      "fresh pastel morning hues",
+      "clear airy atmosphere",
+      "grounded everyday scene",
+      "gentle warm contrast",
+      "peaceful wanderer moment"
     ],
-    "animaCaption": "Seated on the wooden bench beneath the shop awning, Acheron holds a dewy peach in her open palm and gazes quietly down at the droplets on its skin. Soft morning daylight warms the quiet storefront and edges her dark coat.",
+    "animaCaption": "She rests seated on a rustic wooden bench beneath the shade of a small quiet storefront awning in morning light. Cradling a ripe pink peach lightly in both hands, she inspects its soft velvety surface with quiet curiosity. Her serene eyes remain lowered off-camera toward the fruit, undisturbed by the hushed street beyond. Timber fruit crates, potted greenery, and worn stone paving form a calm textured backdrop behind her seat. Clear slanted morning sunlight brightens the awning edge and throws gentle shadows across the peaceful sidewalk.",
     "characterId": "acheron",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered storefront bench",
+        "bbox": [
+          0.56,
+          0.1,
+          0.96,
+          0.9
+        ]
+      },
+      {
+        "caption": "wooden fruit crates",
+        "bbox": [
+          0.32,
+          0.7,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

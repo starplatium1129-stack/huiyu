@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_shiiba_tsumugi_sleepwear_window_plush_hug",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19064,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_shiiba_tsumugi_sleepwear_window_plush_hug",
     "characterId": "shiiba_tsumugi",
@@ -12,16 +12,16 @@
     "title": "椎叶紬 · 枕边暖夜的浅杏心事",
     "description": "夜深人静的卧室里，浅杏棉纱睡裙的泡泡袖垂落在手肘间，椎叶紬赤脚蜷坐在松软的床角，怀里紧紧抱住一只奶白色小兔玩偶挡住半张微红的脸。她悄悄把眼眸从玩偶耳朵上方露出来望向你，小声坦白其实一直很喜欢这样能安心做女孩子的夜晚。",
     "location": "柔光低垂的深夜卧室床角棉被间",
-    "action": "赤脚蜷坐床角怀抱小兔玩偶半遮脸庞，眼含柔意偷望",
+    "action": "安静蜷坐在松软温暖的被褥角落，双手紧抱着一只毛茸茸的小兔玩偶半遮脸庞，微偏眸望向窗外静谧夜色，眼含温柔浅意",
     "timeOfDay": "深夜",
     "lighting": "床头暖光小夜灯柔和勾勒领口碎褶与发丝绒光",
-    "camera": "tender slightly high three-quarter bedside close-up peering down as she peeks over cream rabbit plushie",
+    "camera": "soft warm bedroom corner framing wrapped in cozy apricot lamplight",
     "mood": "柔软、害羞、被珍视的安心感",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bed",
       "hugging_plushie",
@@ -38,23 +38,38 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "cozy bed",
+      "solo",
+      "1girl",
       "curled up",
-      "hugging cream rabbit plushie",
-      "peeking over plushie",
-      "soft blush",
-      "warm nightlight",
+      "seated",
+      "bedding",
+      "hugging plush",
+      "rabbit plush",
+      "looking aside",
+      "shy expression",
+      "gentle eyes",
+      "cozy bedroom",
+      "soft quilt",
+      "apricot tones",
+      "plush pillows",
+      "bedside lamp",
+      "night window",
+      "streetlights",
+      "pastel wall",
+      "warm mug",
       "night",
-      "medium close-up",
-      "indoors",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "looking up",
-      "depth of field"
+      "honey glow",
+      "amber light",
+      "soft shadows",
+      "intimate mood",
+      "comforting vibe",
+      "tender atmosphere",
+      "soft textures",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Seen from a tender slightly high three-quarter bedside close-up under a soft amber nightlight, Tsumugi curls barefoot into the sheets in her translucent ruffled apricot cotton-gauze sleep dress, hugging a cream rabbit plushie close and peeking shyly upward.",
-    "animaCaption": "Seen from a tender slightly high three-quarter bedside close-up under amber nightlight, she curls barefoot in her translucent ruffled apricot gauze nightdress hugging a cream rabbit plushie and peeking up with flushed cheeks.",
+    "promptProse": "Curled cozily into the sheltered corner of a soft bed heaped with warm apricot-toned quilts, she draws her knees neatly inward while cradling a fluffy cream rabbit plush toy against her chest. Her cheeks nestle shyly behind the plush ears as faint gentle warmth touches her quiet eyes and relaxed lips. She peeks softly sideways toward faint silver streetlights shimmering outside the bedroom window rather than toward the dimly lit hallway door. A small round bedside lamp casting honey-apricot light across pale wallpaper, folded blankets, and a resting ceramic mug completes the tranquil sanctuary. Tender golden shadows and ultra-soft fabric textures fill the quiet night chamber with sweet, comforting intimacy.",
+    "animaCaption": "She curls peacefully in the corner of a cozy bed surrounded by warm soft apricot-toned blankets late at night. Both arms hug a fluffy cream rabbit plush gently against her chest, partially shielding her shy flushed cheeks. Her gentle eyes glance calmly sideways toward muted streetlights glowing quietly outside the bedroom window. A round honey-lit bedside lamp, plush pillows, and simple pastel wallpaper shape the tender restful interior. Soft amber shadows wrap the quiet bedtime alcove in sweet, comforting intimacy.",
     "negativeTokens": [],
     "nsfwTokens": [
       "translucent apricot nightdress",
@@ -64,6 +79,41 @@
     "nsfwProse": "Soft ruffled double-gauze fabric rests gently over her collarbones and tucked knees in the warm dim light.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.26,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a fluffy cream rabbit plush toy hugged softly against her chest",
+        "bbox": [
+          0.42,
+          0.36,
+          0.72,
+          0.62
+        ]
+      },
+      {
+        "caption": "a small glowing round bedside lamp casting soft honey-apricot warmth",
+        "bbox": [
+          0.18,
+          0.04,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "heaped soft quilted blankets beside a dark streetlight-lit bedroom window",
+        "bbox": [
+          0.06,
+          0.64,
+          0.88,
+          0.98
+        ]
+      }
     ]
   }
 }

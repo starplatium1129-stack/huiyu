@@ -1,46 +1,55 @@
 {
   "kind": "blueprint",
   "id": "alexia_courtyard_bench_coin_toss",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2474,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "alexia_courtyard_bench_coin_toss",
     "characterId": "alexia_midgar",
     "outfitId": "midgar_academy_uniform",
-    "title": "阿蕾克希亚 · 黄昏长椅上的硬币挑衅",
+    "title": "阿蕾克希亚 · 黄昏庭院的银币戏谑",
     "category": "契约日常",
     "description": "落日余晖洒满中庭木长椅，阿蕾克希亚双腿交叠，抛玩着指尖的一枚闪亮银币，微仰下巴带着得意又傲娇的浅笑看着坐在身旁的少年。",
-    "recommendedSize": "832x1216",
-    "location": "academy cobblestone courtyard garden beside flowering rosebushes",
-    "action": "双腿交叠，抛玩着指尖的一枚闪亮银币，微仰下巴带着得意又傲娇的浅笑看着坐在身旁的少年",
+    "recommendedSize": "1536x960",
+    "location": "盛开玫瑰丛旁、晚霞洒满石板路的学院古典庭院",
+    "action": "优雅坐在长椅上轻交双腿，指尖灵巧抛起一枚闪亮银币，微仰下巴带着得意又傲娇的浅笑望向侧方",
     "timeOfDay": "sunset",
     "lighting": "warm radiant dusk glow washing over silver ponytail and sleek legs",
-    "camera": "slightly low tilted three-quarter full-body angle along sunset courtyard bench, coin mid-flip, dutch angle",
+    "camera": "crisp sunset side-angle framing the iron garden bench, blooming rosebushes, and spinning silver coin glint",
     "mood": "傲娇与温存",
-    "promptProse": "Framed from a slightly low, gently tilted three-quarter full-body angle along the sunset courtyard bench, Alexia sits with crossed black-stockinged legs flipping a silver coin upward with a smug, teasing smirk in warm golden light.",
+    "promptProse": "She sits poised with legs crossed comfortably on an ornate wrought-iron bench beside blooming crimson rosebushes inside a quiet cobblestone academy courtyard. Flicking a gleaming silver coin casually into the warm evening air above her slender thumb, she tilts her chin slightly upward with a proud, teasing half-smile. Her sharp crimson gaze drifts off-camera across the sunlit stone plaza rather than straight forward, glinting with playful arrogance. Low golden sunset light streams through arched stone cloisters behind her, catching tiny dust motes and sharp bright sparks on the spinning coin. Deep rose petals and long courtyard shadows weave warm regal elegance across the peaceful late afternoon.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "courtyard",
-      "outdoor bench",
-      "sitting",
-      "crossed black-stockinged legs",
-      "flipping silver coin",
-      "teasing smirk",
-      "soft blush",
-      "sunset",
-      "golden hour",
-      "warm lighting",
-      "slightly low angle",
-      "dutch angle",
-      "three-quarter view",
-      "full body",
-      "depth of field"
+      "academy stone courtyard",
+      "sunset cobblestone plaza",
+      "seated on iron bench",
+      "legs crossed poised",
+      "tossing silver coin",
+      "spinning coin glint",
+      "proud teasing smirk",
+      "off-camera side gaze",
+      "blooming crimson roses",
+      "wrought-iron garden bench",
+      "arched stone cloisters",
+      "golden evening sunlight",
+      "deep violet shadows",
+      "floating dust motes",
+      "side angle perspective",
+      "warm regal atmosphere",
+      "manicured hedge greenery",
+      "crisp specular flash",
+      "playful haughty charm",
+      "quiet courtyard dusk",
+      "shallow depth of field",
+      "textured stone paving",
+      "amber rim lighting",
+      "peaceful late afternoon",
+      "sharp bright highlights",
+      "classic gothic garden"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a slightly low, gently tilted three-quarter full-body angle beside the sunset bench, she crosses her legs and flips a silver coin with a teasing smirk.",
+    "animaCaption": "Perched comfortably along a wrought-iron garden bench inside a tranquil academy courtyard at sunset, she leans lightly back with poised composure. One hand flicks a bright silver coin upward between graceful fingertips, catching a crisp golden flash midair above her knee. Her chin lifts slightly with a cheeky, confident half-smile directed off-frame along the shadowed cobblestone walkway. Lush blooming rosebushes, manicured greenery, and tall arched stone walls bathe in rich amber evening light behind her. Warm sunset highlights and deep violet shadows sharpen the teasing royal atmosphere.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -58,6 +67,41 @@
       "dutch_angle",
       "three_quarter_view",
       "full_body"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "gleaming silver coin spinning bright midair above her thumb",
+        "bbox": [
+          0.22,
+          0.56,
+          0.34,
+          0.66
+        ]
+      },
+      {
+        "caption": "ornate wrought-iron courtyard bench along weathered cobblestones",
+        "bbox": [
+          0.58,
+          0.08,
+          0.96,
+          0.9
+        ]
+      },
+      {
+        "caption": "blooming crimson rosebushes glowing softly in low sunset light",
+        "bbox": [
+          0.28,
+          0.02,
+          0.72,
+          0.28
+        ]
+      }
     ]
   }
 }

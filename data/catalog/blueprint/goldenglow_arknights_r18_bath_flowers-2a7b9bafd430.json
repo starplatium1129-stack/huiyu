@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_r18_bath_flowers",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 603,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "靠在浴缸里，指尖拨弄花瓣",
+    "action": "舒缓靠在温水浴缸边缘，指尖轻拨水面漂浮的淡粉花瓣，半阖双眸享受暖雾",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate overhead",
+    "camera": "Soft elevated angle across the steaming porcelain tub, delicate petals drifting through translucent warm haze.",
     "category": "成人",
     "characterId": "goldenglow_arknights",
     "description": "洒满新鲜玫瑰花瓣的温热浴缸里，苏茜赤身泡在清澈的水中，纤细娇柔的双臂搭在浴缸边沿，湿漉漉的粉色猫耳害羞地紧紧贴在头顶。她红着脸将下巴藏在水面下——「博士……水里漂着好多香香的花瓣呢。能进来……帮苏茜洗头发吗？」",
     "id": "goldenglow_arknights_r18_bath_flowers",
     "kreaStyleHint": "",
     "lighting": "soft candlelit bathroom",
-    "location": "罗德岛干员浴室",
+    "location": "蒸汽氤氲、漂满花瓣的安静瓷砖浴室",
     "mood": "芬芳慵懒",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -25,23 +25,36 @@
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She rests one forearm on the tub rim and stirs the floating rose petals with the fingertips of her other hand, lowering her flushed face near the water. Candlelight glints between the petals and the wet pink folds of her ears.",
+    "promptProse": "She leans back comfortably against the curved edge of a deep porcelain bathtub filled with warm, milky water and floating pastel petals. Soft wisps of rising steam drift lazily across the frosted tile wall while her fingertips trace gentle ripples among scattered pink blooms. With her eyes half-closed in peaceful relaxation, she watches concentric rings radiate softly toward the gleaming brass faucet. Warm sconce light glows warmly through the dense vapor, lending gentle pearly highlights across the tiled alcove and ceramic tray nearby. The tranquil evening bath wraps the quiet room in fragrant serenity and effortless calm.",
     "promptTokens": [
       "1girl",
       "solo",
-      "adult",
-      "nude",
       "reclining",
+      "porcelain bathtub",
+      "floating petals",
       "flower petals",
-      "bath",
-      "steam",
-      "candlelight",
-      "blush",
-      "hand on tub rim",
+      "rippling water",
       "looking down",
-      "from above"
+      "half-closed eyes",
+      "peaceful smile",
+      "rising steam",
+      "warm mist",
+      "cream tile wall",
+      "brass faucet",
+      "wall sconce",
+      "amber glow",
+      "bathroom",
+      "indoor",
+      "night",
+      "serene atmosphere",
+      "pastel palette",
+      "soft lighting",
+      "dreamy haze",
+      "relaxing mood",
+      "water reflections",
+      "shallow focus"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -51,7 +64,42 @@
       "candle"
     ],
     "timeOfDay": "夜晚",
-    "title": "澄闪 · 花瓣浴",
-    "animaCaption": "One forearm rests on the rim while her free fingertips stir the floating rose petals."
+    "title": "澄闪 · 暖雾花瓣浴",
+    "animaCaption": "Inside a serene tiled bathroom filled with curling warm mist, she rests peacefully against the rim of a deep porcelain tub. Pastel flower petals float across the calm milky surface as one slender hand playfully ripples the water. Her serene gaze drifts downward toward the delicate floating blossoms with soft contentment warming her face. Amber wall sconces glow diffusely through thick translucent steam, highlighting glossy cream tiles and a polished brass faucet. Soothing evening spa mood, dreamy haze, soft pastel reflections, tranquil intimate atmosphere.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep porcelain bathtub brimming with warm petal-strewn water",
+        "bbox": [
+          0.46,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "frosted warm wall sconce glowing diffusely through steam",
+        "bbox": [
+          0.06,
+          0.7,
+          0.32,
+          0.88
+        ]
+      },
+      {
+        "caption": "scattered pastel flower petals floating on rippled water",
+        "bbox": [
+          0.64,
+          0.18,
+          0.88,
+          0.62
+        ]
+      }
+    ]
   }
 }

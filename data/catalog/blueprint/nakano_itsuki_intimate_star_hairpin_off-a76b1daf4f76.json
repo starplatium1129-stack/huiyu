@@ -1,43 +1,92 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_intimate_star_hairpin_off",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1975,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_itsuki_intimate_star_hairpin_off",
-    "title": "中野五月 · 梳妆镜前取下星形发夹",
+    "title": "中野五月 · 梳妆镜前的晚间轻解",
     "outfitId": "ruffled_cotton_nightgown",
     "category": "私密温存",
     "description": "深夜闺房梳妆镜前，柔和床头灯晕染四周。五月双手探入发间轻轻取下标志性的星形发夹，丰盈的赤红卷发如瀑倾泻，镜中人眼神缱绻娇柔。",
-    "recommendedSize": "832x1216",
-    "location": "private bedroom vanity mirror",
-    "action": "五月双手探入发间轻轻取下标志性的星形发夹，丰盈的赤红卷发如瀑倾泻，镜中人眼神缱绻娇柔",
+    "recommendedSize": "1536x960",
+    "location": "柔光微暖的私人卧室木质梳妆镜前",
+    "action": "端坐在梳妆凳上双手轻探入发间解开发饰，饱满赤红卷发倾泻肩头，望向镜中自己浅笑",
     "timeOfDay": "night",
     "lighting": "warm golden vanity lamp and soft mirror reflections",
-    "camera": "medium_shot",
+    "camera": "Soft over-the-shoulder vanity mirror composition catching her tender reflected profile and warm amber bulb glow.",
     "mood": "温存与动情",
-    "promptProse": "Sitting before her wooden vanity mirror at night, Nakano Itsuki removes her signature star hairpins wearing an elegant ruffled white cotton nightgown. Her luxuriant wavy red hair cascades freely over her bare collarbones as she looks warmly into the mirror reflection.",
+    "promptProse": "She sits poised on a cushioned wooden stool before a warm-lit bedroom vanity mirror as quiet evening settles over the room. Both hands lift softly into her lush crimson waves, loosening a small metallic star hairclip so thick curls tumble gently past her shoulders. Her reflection in the beveled glass reveals a tender, quietly relaxed smile softened by warm golden tungsten light. Glass perfume bottles, a wooden comb, and a neatly folded ceramic dish rest across the polished tabletop beside her elbow. Soft domestic hush wraps the intimate vanity corner in gentle warmth and understated evening grace.",
     "promptTokens": [
-      "bedroom",
-      "vanity",
-      "mirror",
+      "1girl",
+      "solo",
+      "seated",
+      "vanity stool",
+      "vanity mirror",
+      "adjusting hair",
+      "star hairclip",
+      "crimson curls",
       "reflection",
-      "taking off hairpin",
-      "hands in hair",
-      "loose hair",
-      "soft smile",
-      "heavy blush",
-      "lamp",
-      "warm lighting",
-      "medium close up"
+      "looking at mirror",
+      "gentle smile",
+      "perfume bottles",
+      "wooden comb",
+      "ceramic dish",
+      "amber bulb light",
+      "bedroom",
+      "beveled glass",
+      "evening",
+      "indoor",
+      "intimate mood",
+      "warm honey palette",
+      "soft shadows",
+      "over the shoulder",
+      "shallow focus",
+      "quiet grace",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Removing her star hairpins before the vanity mirror, her thick waves cascade down in warm bedside light.",
+    "animaCaption": "Seated gracefully before a glowing wooden vanity mirror at night, she lifts both hands gently to unfasten a tiny star-shaped hairclip from her thick crimson curls. Her abundant hair cascades softly down her shoulders as she watches her calm, affectionate reflection in the warm beveled glass. Soft amber vanity lights brush across tidy rows of glass perfume bottles, a carved comb, and a ceramic trinket dish. Quiet shadows soften the cozy bedroom corner behind her cushioned stool. Intimate evening atmosphere, warm honey lighting, tender reflective framing, soft realistic textures.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "characterId": "nakano_itsuki"
+    "characterId": "nakano_itsuki",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "beveled wooden vanity mirror illuminated by warm amber bulbs",
+        "bbox": [
+          0.06,
+          0.14,
+          0.68,
+          0.72
+        ]
+      },
+      {
+        "caption": "glass perfume bottles and comb arranged on the vanity table",
+        "bbox": [
+          0.64,
+          0.08,
+          0.9,
+          0.42
+        ]
+      },
+      {
+        "caption": "cushioned wooden vanity stool supporting her seated pose",
+        "bbox": [
+          0.68,
+          0.56,
+          0.98,
+          0.86
+        ]
+      }
+    ]
   }
 }

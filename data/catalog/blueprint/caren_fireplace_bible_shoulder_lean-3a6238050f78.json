@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "caren_fireplace_bible_shoulder_lean",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 213,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "caren_fireplace_bible_shoulder_lean",
-    "title": "卡莲 · 壁炉圣经前的倚肩依偎",
+    "title": "卡莲 · 壁炉圣经前的静谧依偎",
     "category": "温柔陪伴",
     "characterId": "caren_hortensia",
     "description": "深夜火光微跳的教会休息室，柴火噼啪作响。卡莲身穿黑色真丝吊带睡裙坐在厚地毯上，双手合着一本厚重的皮革圣经，身体不知不觉倚靠在你肩头。微弱的火光勾勒出她优美修长的颈项与露背曲线，银白发丝垂在你胸前，呼吸均匀而恬静——「只有在这一刻……我才能忘记世间那些嘈杂的声音，感受到真正的安息。」",
-    "location": "教会后室石砌壁炉前的厚织羊毛地毯上",
-    "action": "合着圣经将头轻倚在视角肩头，火光映照侧颜，嘴角挂着静谧的安心微笑",
+    "location": "深夜炉火噼啪作响的石砌壁炉前厚织羊毛地毯上",
+    "action": "安静跪坐在温暖厚实的羊毛地毯上，合着皮面圣经轻轻抱于胸前，侧首倚向火光微照的扶手椅靠背浅笑",
     "timeOfDay": "深夜",
     "lighting": "石砌壁炉柴火跳跃的暖红光影",
-    "camera": "cowboy shot, eye level, Bible, shoulder contact and stone hearth visible",
+    "camera": "cozy low fireside angle balancing the crackling stone hearth, flickering ember sparks, and quiet leather-bound book",
     "mood": "静谧安息",
     "sceneTags": [
       "fireplace",
@@ -28,29 +28,40 @@
       "gentle_smile",
       "peaceful"
     ],
-    "promptProse": "Seated on the thick rug, she holds the closed Bible on her lap with both hands and rests her head against the clothed shoulder at the frame edge. Firelight reaches the book and nearby chair.",
+    "promptProse": "She rests gently seated on a thick woven wool rug before a crackling stone fireplace inside a hushed classic chapel study late at night. Holding a closed dark leather-bound scripture snugly against her torso, she leans her head sideways gently against the soft padded edge of a quiet fireside armchair. Warm orange hearth light dances delicately across her pale profile and closed eyes, softening her serene, trusting smile turned away from the foreground. Glowing logs crumble softly over iron grates behind her, releasing floating ember sparks into the shadowed chimney flue. Deep midnight stillness envelops dark oak bookshelves and heavy stone masonry beyond the comforting golden pool.",
     "promptTokens": [
-      "short black silk nightgown",
-      "backless dress",
-      "spaghetti straps",
-      "closed Bible",
-      "head on shoulder",
-      "hearth rug",
-      "fireplace",
-      "reading chair",
-      "night",
-      "sitting",
-      "holding book",
-      "both hands",
-      "gentle smile",
-      "firelight",
-      "cowboy shot"
+      "stone hearth fireplace",
+      "thick woven wool rug",
+      "seated leaning on chair",
+      "leather-bound scripture",
+      "head resting sideways",
+      "serene trusting smile",
+      "off-camera ember gaze",
+      "crackling glowing logs",
+      "iron fireplace grate",
+      "floating orange sparks",
+      "dark oak bookshelves",
+      "cushioned armchair edge",
+      "warm flickering firelight",
+      "deep midnight shadows",
+      "low fireside angle",
+      "intimate sanctuary calm",
+      "cozy rustic masonry",
+      "golden amber pool",
+      "quiet late night rest",
+      "soft chiaroscuro light",
+      "woven rug tassels",
+      "peaceful winter warmth",
+      "timeless classic study",
+      "gentle ember bokeh",
+      "still comforting mood",
+      "muted dark backdrop"
     ],
     "negativeTokens": [
       "burning hair",
       "burning clothing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sensual_black_camisole",
     "coverageTags": [
       "healing",
@@ -59,6 +70,41 @@
     ],
     "adult": true,
     "sampleRating": "R15",
-    "animaCaption": "The closed Bible rests on her lap; her head touches the clothed shoulder at the frame edge."
+    "animaCaption": "Beside a glowing stone fireplace in a quiet midnight study, she sits tucked warmly upon a thick patterned wool rug. Both hands cradle a worn leather-bound book closely while she rests her temple peacefully against the soft side of a cushioned armchair. Her tranquil smile and relaxed gaze angle softly off-frame toward dancing golden embers crackling inside the dark iron grate. Warm flickering firelight illuminates smooth stone blocks, woven rug tassels, and dark wood shelving fading into shadow. Deep nocturnal contrast wraps the intimate fireside corner in quiet sanctuary peace.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling stone fireplace filled with glowing orange wooden logs",
+        "bbox": [
+          0.14,
+          0.04,
+          0.8,
+          0.36
+        ]
+      },
+      {
+        "caption": "closed dark leather-bound book cradled gently against her hands",
+        "bbox": [
+          0.46,
+          0.44,
+          0.66,
+          0.62
+        ]
+      },
+      {
+        "caption": "thick patterned wool rug laid before the warm stone hearth",
+        "bbox": [
+          0.68,
+          0.04,
+          0.99,
+          0.96
+        ]
+      }
+    ]
   }
 }

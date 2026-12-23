@@ -1,45 +1,94 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_intimate_living_room_nap",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1976,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_itsuki_intimate_living_room_nap",
     "title": "中野五月 · 暖炉桌边的轻软浅眠",
     "outfitId": "ruffled_cotton_nightgown",
     "category": "私密温存",
     "description": "深夜客厅暖桌散发着融融暖意，做完模拟题的五月抵挡不住困意，将双臂叠在桌面上沉沉睡去。微红的脸颊贴着柔软衣袖，毫无防备地展露甜美睡颜。",
-    "recommendedSize": "832x1216",
-    "location": "warm kotatsu heated table living room",
-    "action": "微红的脸颊贴着柔软衣袖，毫无防备地展露甜美睡颜",
+    "recommendedSize": "1536x960",
+    "location": "夜间灯光暖黄的温馨客厅与低矮暖炉桌旁",
+    "action": "趴伏在暖炉桌柔软的桌面边沿安静小憩，微微发红的脸颊枕着交叉的手臂，闭目沉睡神态恬静安心",
     "timeOfDay": "night",
     "lighting": "dim ambient living room light and warm heater glow",
-    "camera": "close-up",
+    "camera": "gentle low tabletop-level framing across the glowing warm kotatsu surface toward the softened home living room shadows",
     "mood": "宁静祥和",
-    "promptProse": "Fast asleep on a cozy kotatsu table late at night, Nakano Itsuki rests her cheek peacefully on her folded arms. Her long wavy red locks drape across the quilt in the soft golden warmth, displaying an innocent, defenseless sweetness.",
+    "promptProse": "She rests peacefully fast asleep beside a low heated kotatsu table in a quiet living room late at night. Her softly flushed cheek pillows comfortably against her folded forearms resting on the smooth wooden edge of the table. With closed eyes, relaxed brows, and gently parted lips, she breathes evenly in unguarded warmth and calm exhaustion. A ceramic teacup, an open textbook, a small dish holding two mandarin oranges, and a warm pleated quilt tucked beneath the table complete the cozy room. Mellow golden lamp light bathes her hair and the tabletop wood grain while gentle shadows settle over the bookshelves in the background.",
     "promptTokens": [
-      "sitting",
+      "1girl",
+      "solo",
       "sleeping",
       "head on arms",
-      "closed eyes",
-      "light blush",
-      "peaceful",
-      "kotatsu",
-      "living room",
+      "resting on table",
+      "eyes closed",
+      "soft blush",
+      "peaceful expression",
       "night",
-      "dim lighting",
-      "warm lighting",
-      "slightly high angle",
-      "three-quarter view",
-      "close-up"
+      "living room",
+      "kotatsu table",
+      "wooden tabletop",
+      "quilted cover",
+      "open textbook",
+      "ceramic teacup",
+      "mandarin oranges",
+      "floor cushion",
+      "bookshelf background",
+      "warm lamplight",
+      "amber glow",
+      "soft shadows",
+      "cozy home",
+      "low angle",
+      "tabletop view",
+      "quiet intimacy",
+      "shallow depth of field",
+      "warm palette",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Fast asleep at the heated kotatsu, she pillows her flushed cheek on her folded arms with eyes gently shut and hair spilling across the quilt. Dim, warm living-room light wraps the quiet late-night study scene.",
+    "animaCaption": "Late at night in a warm living room, she sleeps peacefully with her softly flushed cheek resting against her folded arms on a low kotatsu table. Her eyes are gently closed and her expression holds complete, unguarded serenity in the quiet evening light. An open textbook, a small ceramic teacup, and a pair of bright mandarin oranges sit nearby on the wooden surface. A thick quilted table cover drapes around the base while soft floor cushions rest across the tatami. Warm amber lamplight glows gently across her hair and softens the darkened home interior behind her.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "characterId": "nakano_itsuki"
+    "characterId": "nakano_itsuki",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.78,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden kotatsu table surface and quilted cover",
+        "bbox": [
+          0.56,
+          0.02,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "caption": "open textbook and ceramic teacup",
+        "bbox": [
+          0.58,
+          0.64,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "small bowl with mandarin oranges",
+        "bbox": [
+          0.62,
+          0.08,
+          0.82,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3220,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "rem_rezero_swimsuit_allure",
     "characterId": "rem_rezero",
-    "title": "雷姆 · 浅海清波中捧起透明玻璃水枪的欢笑相向",
+    "title": "雷姆 · 盛夏浅海清波拾浪",
     "category": "夏日海滩",
-    "action": "涉水站在及腰清澈海水中，双手举起装满清水的透明海豚水枪瞄准镜头，露出毫无保留的明媚灿烂笑容",
-    "location": "阳光明媚、白浪欢跃的热带度假浅海沙洲",
+    "action": "屈膝半蹲在清澈及膝的浅海浪花边，双手捧起晶莹清澈的海水，侧眼望着指缝间折射阳光的细小水花。",
+    "location": "阳光洒满的白浪浅海沙洲。",
     "timeOfDay": "盛夏上午",
-    "lighting": "十点半明朗通透的夏阳照射在纯净青绿的海水中，水下光网跳跃，飞溅的水花在天光下闪闪发亮",
-    "camera": "medium shot, slightly low-angle three-quarter waterline view across the turquoise shallows",
-    "mood": "全心倾注的幸福、炽热纯粹的爱慕与无比灿烂的盛夏活力",
+    "lighting": "盛夏上午清澈烈日照亮翠绿透明的海面，浪花边缘闪耀细碎白金光泽。",
+    "camera": "贴近海面的低角度斜拍，前景跃动水花晶莹清晰，晴空与远岛柔和铺展。",
+    "mood": "明快、清凉、灿烂",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "纯净的浪花在腰间温柔翻卷。雷姆手持蓝白相间的透明水枪，水珠挂在水蓝色的发梢上，宛如镶嵌了碎钻。看着被自己恶作剧水花淋湿的昴，她开心地弯起那双澄澈的天蓝色眼眸，笑容灿烂得比天边的太阳还要夺目——「昴君，投降吧！雷姆已经占领这片浅滩了哦！嘻嘻……只要能像这样一直陪在昴君身边，雷姆的世界就永远都是最明媚的晴天！」",
+    "description": "阳光明媚的热带浅海清澈透亮，白浪轻卷过细腻沙洲，透明玩具在海风里闪闪发光。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -41,24 +41,36 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "wading",
-      "in water",
-      "holding water gun",
-      "aiming at viewer",
-      "splashing",
-      "water drop",
-      "bright smile",
-      "blush",
-      "turquoise ocean",
-      "tropical beach",
-      "morning sunlight",
-      "medium shot",
-      "slightly low angle",
-      "three-quarter view"
+      "kneeling in shallow surf",
+      "cupping seawater",
+      "off-camera gaze",
+      "looking at ripples",
+      "tropical sandbar",
+      "sunny morning beach",
+      "turquoise water",
+      "white foaming waves",
+      "clear plastic beach toy",
+      "seashells",
+      "wet sand",
+      "seaweed wisps",
+      "spray droplets",
+      "distant palm trees",
+      "azure ocean horizon",
+      "cumulus clouds",
+      "bright summer sun",
+      "cool water shimmer",
+      "sparkling reflections",
+      "cheerful mood",
+      "refreshing atmosphere",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from a lively slightly low three-quarter waterline perspective across sunlit turquoise shallows, Rem stands waist-deep in her sky-blue and white ruffled maid swimdress aiming a clear dolphin water gun toward the viewer with an unreserved, beaming smile amid glittering splash droplets.",
-    "animaCaption": "Shot from a sparkling slightly low three-quarter angle just above the turquoise shallows, Rem wades waist-deep in her sky-blue white-ruffled maid swimdress aiming a clear water gun playfully toward the viewer with a bright, blushing laugh. Morning sunshine catches flying water droplets across the tropical sea.",
+    "promptProse": "She kneels lightly in shallow crystal-clear turquoise surf along a sunlit sandbar, cupping sparkling seawater with both palms while gazing off-camera at shimmering ripples breaking across her fingertips. A clear plastic beach toy resting nearby, smooth sun-bleached seashells, and foamy whitewave crests anchor the foreground. Floating bits of pale seaweed, glistening sand ripples, and stray spray droplets scatter natural coastal clutter. Gentle sandy shallows curve toward distant palms along the left horizon, while vast sunlit azure ocean and fluffy cumulus clouds stretch across the right sky behind her. Brilliant morning sunlight flashes off cool translucent waves as foamy surf splashes gently outward, captured from a candid low angled perspective.",
+    "animaCaption": "She kneels softly in shallow turquoise ocean waves, scooping clear water while smiling off-camera at glittering ripples. A transparent water toy, pale seashells, and foaming wave crests decorate the wet sandbar. Tiny seaweed wisps and flying spray droplets add lively coastal detail. A distant palm shoreline curves along the left, while wide sunlit ocean and cumulus clouds fill the bright right sky. Crisp morning sunlight sparkles across cool blue surf as gentle splashes shimmer upward, shot from a candid low angle.",
     "nsfwTokens": [
       "light blue swimdress",
       "white ruffled trim",
@@ -69,6 +81,41 @@
       "wet skin"
     ],
     "nsfwProse": "She wears a sweet sky-blue and white maid-inspired one-piece swimdress with ruffled apron-style front trim and her pink-and-white hair ribbon.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "foaming whitewave crest washing over pale seashells",
+        "bbox": [
+          0.68,
+          0.12,
+          0.94,
+          0.56
+        ]
+      },
+      {
+        "caption": "distant tropical shoreline lined with sunlit palm trees",
+        "bbox": [
+          0.18,
+          0.04,
+          0.44,
+          0.28
+        ]
+      },
+      {
+        "caption": "bright cumulus clouds floating above azure ocean horizon",
+        "bbox": [
+          0.06,
+          0.68,
+          0.34,
+          0.96
+        ]
+      }
+    ]
   }
 }

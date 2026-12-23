@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_r18_kaine_lingerie_cowgirl_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1121,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:21:23.951428600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yorha_2b_r18_kaine_lingerie_cowgirl_straddle",
-    "title": "2B · 凯妮蕾丝战装跨坐骑乘与上下轻摇",
+    "title": "2B · 营地行军榻的静夜休憩",
     "category": "深层欢愉",
     "characterId": "yorha_2b",
     "outfitId": "leotard_kaine",
@@ -16,10 +16,10 @@
     ],
     "description": "成年2B独自跨坐折叠软垫，蓝白战斗内衣松开，一手撑住床褥、一手在腿间自抚，武器与Pod均关闭置于远处。",
     "location": "抵抗军营地帐篷行军榻",
-    "action": "独自跨坐软垫，一手撑床、一手腿间自抚",
+    "action": "独自斜坐于行军榻软垫上，一手撑住榻沿，另一手轻抚额前微垂，目光落向帐外摇曳篝火",
     "timeOfDay": "夜间",
     "lighting": "营火透过帐篷帆布透射的暖橙光晕照亮玉体",
-    "camera": "from below, cowboy shot",
+    "camera": "wide moody camp interior shot looking past canvas tent flaps toward distant flickering firelight and cool forest shadows",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -30,23 +30,40 @@
       "mole_under_mouth",
       "heavy_blush"
     ],
-    "promptProse": "Viewed from a low angle inside a quiet canvas tent lit by warm orange campfire glow, 2B sits astride a folded futon with one hand steadying herself on the cloth while her sword and powered-down Pod rest out of reach behind her.",
+    "promptProse": "She sits quietly perched along the edge of a weathered canvas camp cot inside a shadowed resistance tent during the stillness of night. One palm presses solidly into the quilted mattress for steady balance while her other hand rests gently near her brow in quiet fatigue. Her head angles sideways toward the parted canvas doorway, watching warm campfire sparks drift past dark forest trunks outside. Inside the dim shelter, stacked supply crates, a folded map table, and a hanging brass lantern wash everything in muted sepia shadows. The expansive wide shot juxtaposes rugged military utility with rare fragile quietude, illuminated softly by split amber and moonlight tones.",
     "promptTokens": [
-      "straddling",
-      "futon",
-      "hand on futon",
-      "katana",
-      "tent",
-      "firelight",
-      "warm lighting",
-      "heavy blush",
-      "parted lips",
-      "night",
-      "from below",
-      "cowboy shot"
+      "1girl",
+      "solo",
+      "camp tent",
+      "field cot",
+      "seated",
+      "hand on mattress",
+      "resting hand on brow",
+      "tired calm",
+      "looking sideways",
+      "canvas flaps",
+      "campfire glow",
+      "drifting sparks",
+      "forest night",
+      "brass lantern",
+      "supply crates",
+      "field desk",
+      "muted sepia",
+      "amber highlights",
+      "cool moonlight",
+      "shadows",
+      "wide interior",
+      "cinematic lighting",
+      "post-apocalyptic",
+      "sci-fi camp",
+      "quiet respite",
+      "woven canvas texture",
+      "atmospheric depth",
+      "solitary night",
+      "calm mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -62,7 +79,42 @@
       "masturbation"
     ],
     "nsfwProse": "Her ice-blue floral lace combat leotard is pulled open off her bare chest and shifted aside at the crotch above sheer black thigh-high stockings as her free hand touches herself.",
-    "animaCaption": "Straddling a folded futon inside the firelit camp tent with her sword and powered-down Pod resting behind her, she braces one hand on the bedding while sliding the other past her loosened ice-blue lace leotard between her stockinged thighs.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits resting diagonally along a canvas field cot inside a quiet resistance camp tent, bracing one hand calmly against the quilted pad. Her other hand pauses lightly against her temple as she gazes sideways toward the flickering orange light beyond the open tent flap. A small hanging brass lantern bathes nearby wooden supply crates and a cluttered field desk in soft golden gloom. Outside the canvas doorway, cool misty forest shadows frame rising sparks from a dying nocturnal campfire. The wide horizontal composition pairs atmospheric sci-fi ruin stillness with tender, understated evening rest.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered canvas field cot with quilted pad inside the dim shelter",
+        "bbox": [
+          0.58,
+          0.14,
+          0.94,
+          0.84
+        ]
+      },
+      {
+        "caption": "hanging brass camp lantern radiating warm amber light on wooden poles",
+        "bbox": [
+          0.06,
+          0.18,
+          0.34,
+          0.34
+        ]
+      },
+      {
+        "caption": "parted canvas tent doorway framing distant forest firelight and sparks",
+        "bbox": [
+          0.14,
+          0.68,
+          0.72,
+          0.98
+        ]
+      }
+    ]
   }
 }

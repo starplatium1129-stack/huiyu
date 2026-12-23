@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_r18_greenhouse_night",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 605,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐在温室花丛间，指尖捻着花瓣",
+    "action": "安静坐在玻璃花房繁茂花丛间的圆石凳上，一手轻托下巴，另一手纤细指尖轻轻触碰身边盛开的柔粉花瓣，低头端详着花心上晶莹的露珠。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "略低斜侧近景抓拍，以前景垂落的藤蔓绿叶作天然框景",
     "category": "成人",
     "characterId": "goldenglow_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜万籁俱寂的温室花房深处，赤身坐在厚厚花草间的苏茜指尖轻捻着一片芳香的粉色花瓣，眼波流转满含春意。她柔柔地靠进你的怀里——「夜晚的花香比白天更浓郁呢……博士，今晚就在这片花海里，一直陪着苏茜好不好？」",
+    "description": "静谧的夜晚玻璃温室里飘散着湿润泥土与花瓣清香，她安静坐在花丛间的矮石凳上，指尖轻轻捻起一片垂下的浅色花瓣，眼神柔和安宁。",
     "id": "goldenglow_arknights_r18_greenhouse_night",
     "kreaStyleHint": "",
-    "lighting": "moonlight through glass",
-    "location": "罗德岛花房",
-    "mood": "幽香朦胧",
+    "lighting": "温室顶部暖橘色植物补光灯洒下柔美光晕，窗外深蓝夜空与玻璃水雾增添梦幻清冷感",
+    "location": "夜晚静谧微凉、灯光柔和的玻璃温室花房",
+    "mood": "梦幻温柔、深夜独处花房的治愈与芳香",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,24 +29,36 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Seated among the greenhouse flowers, she turns a pink petal between her fingertips and leans toward the viewer's clothed shoulder at the frame edge. Moonlight through the glass separates her hair and the near blossoms from the dark planting beds.",
+    "promptProse": "She sits gently on a low mossy stone bench nestled amid blooming greenhouse beds at night, delicately touching the petal of a nearby pale blossom with her fingertips while looking down at glistening dew droplets. Nearby rest lush potted ferns spilling over tiered iron racks, a vintage copper watering can resting on damp brick pavers, and warm glass pendant bulbs glowing overhead. Small details include a wooden plant label sticking out of rich dark soil, a small ceramic saucer of pruning twine, and stray fallen petals scattered around the bench legs. To the left, tall arched glass panes shimmer with condensation and distant moonlight; to the right, dense tropical foliage recedes softly into warm amber shadow in the background. Golden hanging lamp glow contrasts cool midnight blue mist outside the glass as tiny water beads gleam faintly on leaves, in a candid angled low-side view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "nude",
-      "sitting",
-      "petal",
-      "leaning",
-      "greenhouse",
-      "flowers",
-      "moonlight",
-      "night",
-      "holding petal",
-      "head on shoulder",
-      "medium shot"
+      "sitting on stone bench",
+      "touching flower petal",
+      "looking down at dew",
+      "off-camera gaze",
+      "night glass greenhouse",
+      "blooming pale blossoms",
+      "potted greenhouse ferns",
+      "tiered iron racks",
+      "copper watering can",
+      "damp brick pavers",
+      "warm pendant bulbs",
+      "wooden plant label",
+      "pruning twine",
+      "fallen flower petals",
+      "arched glass panes",
+      "window condensation",
+      "tropical foliage",
+      "moonlit night haze",
+      "golden lamp glow",
+      "cool midnight blue",
+      "warm cool contrast",
+      "candid angled shot",
+      "low side perspective",
+      "shallow depth of field",
+      "dreamy healing mood",
+      "quiet fragrant night"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "greenhouse",
@@ -56,7 +68,42 @@
       "petals"
     ],
     "timeOfDay": "夜晚",
-    "title": "澄闪 · 花房夜香",
-    "animaCaption": "She turns a petal between her fingertips and leans toward the clothed shoulder at the frame edge."
+    "title": "澄闪 · 深夜温室的花丛微香",
+    "animaCaption": "She sits gently on a mossy stone bench amid night-blooming greenhouse beds, touching a pale blossom petal softly while gazing down at tiny dew droplets. Lush ferns on iron racks, a copper watering can on damp bricks, and warm pendant bulbs frame the scene. A wooden plant label, a saucer of twine, and fallen petals scatter along the bench base. Misted arched glass glows with moonlight left, while dense foliage recedes into amber shadow rightward. Warm lamp glow contrasts cool blue night mist in a candid angled low frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "copper watering can resting on damp brick greenhouse pavers",
+        "bbox": [
+          0.64,
+          0.64,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "tiered iron racks crowded with potted ferns on the left",
+        "bbox": [
+          0.12,
+          0.02,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "warm glass pendant bulb glowing above dense tropical leaves",
+        "bbox": [
+          0.08,
+          0.68,
+          0.32,
+          0.88
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "yumiko_poolside_purple_bikini_sunglasses",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1921,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yumiko_poolside_purple_bikini_sunglasses",
     "characterId": "sakaki_yumiko",
-    "title": "榊由美子 · 美浜夏日泳池畔的紫色比基尼与墨镜",
+    "title": "榊由美子 · 夏日泳池畔的静谧午后",
     "description": "美浜学园被高墙环绕的私人露天泳池边，由美子换上深紫色挂脖比基尼。她单手将墨镜推上额头，坐在遮阳伞下的白色躺椅上翻看精装文库本小说，修长白皙的双腿交叠，对打扰她独处时光的来人投以矜持而微显动摇的锐利目光。",
     "category": "假日漫游",
-    "location": "美浜学园被围墙环抱的隐秘泳池躺椅",
-    "action": "坐在泳池躺椅上推起墨镜，合上书本冷淡注视",
+    "location": "被高墙环抱的隐秘学园泳池阳光躺椅旁",
+    "action": "斜坐在泳池畔宽大的躺椅上，右手轻按着刚合上的精装书本，左手撑在扶手边，侧眸静静望向微光晃动的碧蓝池水",
     "mood": "大小姐的从容",
     "lighting": "烈日遮阳伞边缘明暗分明的纯净光影",
     "timeOfDay": "午后",
-    "camera": "cowboy shot, eye level",
+    "camera": "bright sunlit wide poolside framing with shimmering turquoise water caustics",
     "outfitId": "summer_purple_bikini",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "poolside",
       "bikini",
@@ -31,24 +31,76 @@
       "summer_sun"
     ],
     "promptTokens": [
-      "poolside deck",
-      "summer purple bikini",
-      "dark purple halterneck bikini",
-      "sunglasses on head",
-      "sitting on lounge chair",
-      "legs crossed",
-      "holding novel",
-      "very long black hair",
-      "composed stern gaze",
-      "cowboy shot",
-      "parasol shadow",
-      "glittering blue pool"
+      "solo",
+      "1girl",
+      "reclining",
+      "pool lounger",
+      "relaxed pose",
+      "hand on book",
+      "closed book",
+      "looking aside",
+      "cool expression",
+      "serene mood",
+      "swimming pool",
+      "turquoise water",
+      "water caustics",
+      "tiled edge",
+      "teak wood",
+      "side table",
+      "glass pitcher",
+      "potted palms",
+      "white plaster wall",
+      "courtyard",
+      "summer afternoon",
+      "bright sunlight",
+      "dappled shade",
+      "leaf shadows",
+      "clear sky",
+      "crisp highlights",
+      "quiet luxury",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Perched gracefully on a white pool lounger in her deep purple bikini, she rests an open hardcover book in her lap. Pushing her sunglasses up into her cascading raven-black hair, her cool gaze sharpens with quiet interest.",
-    "animaCaption": "She sits on the pool lounge chair in a purple bikini, resting her novel and looking up.",
+    "promptProse": "Reclined gracefully upon a cushioned teak lounger beside a secluded walled swimming pool, she settles into the dappled afternoon sunlight filtered through overhanging green leaves. Her right palm rests firmly atop a freshly closed hardcover book laid against her lap while her left arm braces casually along the smooth wooden armrest. She turns her composed gaze smoothly sideways toward the sparkling turquoise pool water, an unhurried, coolly serene expression resting on her face. Crystal-clear ripples project dancing white caustic nets over tiled pool walls, flanked by white plaster arches, potted palms, and a chilled glass pitcher resting on a low side table. Bright summer warmth fills the tranquil enclosed courtyard, balancing refreshing water shimmer with crisp leafy shade.",
+    "animaCaption": "She reclines gracefully on a cushioned teak lounger beside a quiet enclosed swimming pool on a bright summer afternoon. One hand rests casually on a closed hardcover book in her lap while her other steadies softly against the wooden armrest. Her cool, serene gaze drifts across the glittering turquoise water rather than back toward the shaded walkway. Sunlight casts dancing caustics across tiled edges beside potted palms and a chilled pitcher on a low table. Leafy shadows and crisp daylight wrap the secluded courtyard in relaxed luxury.",
     "negativeTokens": [],
     "coverageTags": [
       "vacation"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a closed hardcover book resting beneath her hand on the lounger",
+        "bbox": [
+          0.56,
+          0.34,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "caption": "a chilled glass pitcher sitting on a low white poolside side table",
+        "bbox": [
+          0.46,
+          0.04,
+          0.82,
+          0.26
+        ]
+      },
+      {
+        "caption": "sparkling turquoise pool water casting rippling caustic reflections",
+        "bbox": [
+          0.18,
+          0.6,
+          0.94,
+          0.98
+        ]
+      }
     ]
   }
 }

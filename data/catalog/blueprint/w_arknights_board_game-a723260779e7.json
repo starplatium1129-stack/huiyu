@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_board_game",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2937,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "w_arknights_board_game",
     "characterId": "w_arknights",
@@ -12,11 +12,11 @@
     "title": "W / 维什戴尔 · 差一步就赢",
     "category": "泰拉日常",
     "description": "棋盘上只剩最后几步。她慢悠悠移动棋子，看你盯着局面思考，才笑着提醒还有一条路没注意到。",
-    "location": "休息室",
-    "action": "坐在桌前移动棋子",
+    "location": "休息室木桌前",
+    "action": "俯身坐在桌前用指尖轻推木质棋子落格，眉梢微扬露出一抹狡黠从容的笑意",
     "timeOfDay": "下午",
     "lighting": "窗边日光",
-    "camera": "中景，棋盘和手部清晰",
+    "camera": "slightly elevated three-quarter framing angled across the cluttered wooden game table, warm overhead pendant casting crisp pools",
     "mood": "得意",
     "sceneTags": [
       "sitting",
@@ -26,30 +26,79 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Slouched comfortably in a worn leather armchair inside a dimly lit ship lounge, W lazily slides a carved game piece across a wooden strategy board on the table. Sunlight filters through metal industrial louvers, illuminating dust motes, scattered snack wrappers, and a tilted soda can, as she watches the viewer's reaction with playful, scheming amusement.",
-    "animaCaption": "Slouched back in a worn leather armchair, she lazily slides a carved piece across the strategy board while eyeing the viewer with scheming amusement. Sunlight through metal louvers lights up dust motes and snack wrappers.",
+    "promptProse": "Warm pendant light hangs low over a weathered lounge table scarred by years of cups and tactical maps. Leaning forward from a sturdy cushioned armchair, she props one elbow lightly beside the painted cardboard grid while her other fingers slide a dark carved game piece cleanly into the corner square. Her eyes stay locked on the board layout with a sharp, amused smirk, thoroughly enjoying the decisive move. Ceramic coffee mugs, stacked rule cards, and stray wooden dice scatter organically across the worn oak grain. Dark brick arches and dimly lit supply shelves recede quietly into soft evening shadow beyond the golden cone of lamplight.",
+    "animaCaption": "She sits hunched playfully over a worn wooden lounge table illuminated by a low hanging pendant lamp. Her slender fingers nudge a dark carved token smoothly across a checkered strategy board toward the final square. A sly, triumphant smile curves her lips as she studies the cluster of opposing pieces. Scattered wooden dice, folded paper cards, and two ceramic mugs clutter the textured tabletop within arm's reach. Deep warm shadows swallow the quiet brick room beyond, keeping all crisp tension centered around the board.",
     "promptTokens": [
-      "sitting",
-      "slouching",
-      "leather armchair",
-      "lounge table",
-      "strategy board game",
-      "moving game piece",
-      "playful scheming expression",
-      "industrial louvers",
-      "filtered sunlight",
-      "dust motes",
-      "snack wrappers",
-      "metal interior",
-      "medium shot"
+      "lounge room",
+      "hanging pendant lamp",
+      "worn wooden table",
+      "leaning forward",
+      "board game grid",
+      "carved game piece",
+      "wooden dice",
+      "stacked rule cards",
+      "ceramic mugs",
+      "sly smirk",
+      "downward gaze",
+      "amused expression",
+      "warm amber pool",
+      "dark brick wall",
+      "supply shelves",
+      "tactile wood grain",
+      "elevated three-quarter angle",
+      "dramatic shadows",
+      "cozy grit",
+      "casual evening",
+      "lived-in space",
+      "shallow depth of field",
+      "fantasy barracks lounge",
+      "anime illustration",
+      "crisp linework",
+      "rich contrast",
+      "cinematic mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "strategy board game",
+        "bbox": [
+          0.56,
+          0.34,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "hanging pendant lamp",
+        "bbox": [
+          0.02,
+          0.38,
+          0.22,
+          0.64
+        ]
+      },
+      {
+        "caption": "ceramic mug",
+        "bbox": [
+          0.44,
+          0.76,
+          0.62,
+          0.88
+        ]
+      }
+    ]
   }
 }

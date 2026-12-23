@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3369,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "typhon_arknights_swimsuit_allure",
     "characterId": "typhon_arknights",
     "title": "提丰 · 冰海融雪处的猎手警戒",
     "category": "夏日海滩",
-    "action": "踩在巨大的半融浮冰上，双手握着轻量化鱼叉长弓保持猎手半蹲戒备姿态，兽耳竖起警惕周围动静，察觉到你走近后才稍稍放松，尾巴在身后轻轻摇晃",
+    "action": "半蹲于巨大的半融浮冰上，双手握持轻量化长弓保持警戒，侧耳倾听远方风声并望向冰海深处",
     "location": "极北苔原消融汇入冰海的浮冰浅滩",
     "timeOfDay": "清晨",
     "lighting": "极地晨曦的纯净白光与浮冰折射出的剔透淡蓝",
-    "camera": "动感低机位斜角仰拍（low angle, from below, dynamic angle, three-quarter view），浮冰晶莹剔透，猎手身形矫健",
+    "camera": "expansive low-angle arctic landscape shot capturing drifting sea ice, pale glacial horizon, and misty dawn ridges",
     "mood": "警惕矫健、野性纯粹、对同伴的真挚信赖",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "极北冰海消融的清晨浮冰区。提丰穿着萨米猎手兽骨绒边防寒分体泳装，半蹲在晶莹浮冰之上。晨光照亮剔透的冰层，她兽耳敏锐微转，握紧手中的长弓警戒着冰层下方。当确认是你到来后，那双坚毅纯真的眸子里绽开一丝安心的笑意，尾巴在身后欢快摇晃。",
     "outfitId": "sami_pelt_trim_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -41,24 +41,75 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "beast ears",
-      "tail",
-      "fur-trimmed bikini",
-      "ice floe",
-      "hunting bow",
+      "1girl",
+      "solo",
+      "arctic fjord",
+      "floating sea ice",
       "crouching",
-      "arctic sea",
-      "morning light",
+      "hunter stance",
+      "holding recurve bow",
+      "alert ears",
+      "tail balance",
+      "scanning horizon",
+      "looking away",
+      "melting glacier",
+      "fractured ice",
+      "icy ripples",
+      "basalt cliffs",
+      "snowy peaks",
+      "morning mist",
+      "pale cyan light",
+      "silver reflections",
+      "cold air",
       "low angle",
-      "from below",
-      "dynamic angle",
-      "three-quarter view",
-      "cowboy shot"
+      "expansive landscape",
+      "crisp frost texture",
+      "wilderness mood",
+      "arknights style",
+      "fantasy wilderness",
+      "focused tension",
+      "natural daylight",
+      "blue palette"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a dynamic low three-quarter angle beside the icy northern cove at dawn, Typhon crouches with hunter agility on a gleaming sea ice floe in her fur-trimmed earth-and-white bikini, clasping her composite bow as crisp morning light refracts across azure ice.",
-    "animaCaption": "Shot from a crisp dynamic low three-quarter angle rising from the frigid arctic waterline, Typhon crouches alertly atop a translucent drifting ice floe gripping her composite hunting bow in an earth-toned, white-fur-trimmed bikini with bone clasps. Crisp dawn light ignites crystalline azure reflections around her perked ears and focused golden gaze.",
+    "promptProse": "She crouches low upon a broad slab of half-melted sea ice drifting near the rocky rim of a frozen northern fjord at dawn. Both hands steady a sleek recurve bow angled ready toward the icy shallows, her poised muscles balanced carefully across the textured crystalline surface. Her alert ears tilt forward and her tail sways gently behind her as she scans the misty expanse of floating floes away from the shore. Crisp pale cyan light reflects off fractured blue glacial blocks, icy ripples, and snow-dusted basalt cliffs rising sharply along the distant horizon. The sweeping low-angle frame highlights stark arctic clarity, crisp frost textures, and the quiet tension of a solitary northern hunter.",
+    "animaCaption": "She maintains a balanced crouch atop a wide drifting slab of melting sea ice along an arctic fjord shoreline. Holding a lightweight recurve bow steadily across her arms, she watches carefully across the pale blue channel toward foggy horizon peaks. Alert ears twitch slightly above her brow while her slender tail sweeps gently behind her for balance over wet glacial slush. Morning light fractures into cool cyan and silver reflections across bobbing ice floes and jagged dark shoreline rocks. The expansive low-angle frame anchors her focused hunter silhouette inside vast icy wilderness and crisp sub-zero air.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide fractured slab of half-melted sea ice supporting her balanced crouch",
+        "bbox": [
+          0.68,
+          0.08,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "sleek recurve hunting bow gripped steadily across both hands",
+        "bbox": [
+          0.22,
+          0.16,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "mist-shrouded jagged basalt cliffs rising past drifting cyan ice floes",
+        "bbox": [
+          0.06,
+          0.54,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

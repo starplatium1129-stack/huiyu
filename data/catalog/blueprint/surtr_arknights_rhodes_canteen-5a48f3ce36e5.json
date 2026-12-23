@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_rhodes_canteen",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 519,
   "createdAt": null,
-  "updatedAt": "2026-11-08T16:14:52.666436200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "单手托腮，另一手握着小银勺品尝双球冰淇淋",
-    "camera": "medium close-up, eye level, 中近景，神态、小银勺与高脚冰淇淋杯同框",
+    "action": "坐在高脚吧椅上单手托腮，另一手握着小银勺轻舀玻璃杯中双球冰淇淋，神态微慵惬意",
+    "camera": "Relaxed horizontal cafe counter framing in warm afternoon light",
     "category": "泰拉日常",
     "characterId": "surtr_arknights",
     "coverageTags": [
@@ -16,24 +16,43 @@
     "description": "后勤生活区安静的咖啡吧台旁，史尔特尔坐在高脚转椅上，手里拿着一把小银勺，慢慢品尝着高脚玻璃杯里的双球冰淇淋。头顶暖黄色的吊灯倾泻而下，难得的惬意冲淡了平日眉宇间的凌厉。",
     "id": "surtr_arknights_rhodes_canteen",
     "lighting": "吧台正上方复古金属吊灯洒下的暖柔聚光",
-    "location": "罗德岛后勤生活区咖啡吧台",
+    "location": "罗德岛后勤生活区明亮咖啡吧台",
     "mood": "惬意满足",
     "negativeTokens": [],
     "outfitId": "rhodes_canteen_hoodie_shorts",
-    "promptProse": "Sitting comfortably at the polished cafeteria counter on a high stool, Surtr enjoys a tall sundae dish with a small silver spoon. A pendant warm lamp casts a soft spotlight over the dessert and her relaxed, content expression amidst the dim cozy surrounding lounge.",
+    "promptProse": "On a sunlit afternoon inside the sleek metallic canteen lounge, she perches calmly on a high bar stool along the polished light-wood counter. Resting her chin lightly against one propped palm, she lifts a tiny silver spoon smoothly from a frosted glass sundae dish holding two melting scoops of ice cream. Her slightly aloof crimson gaze stays focused on the chilled dessert as pale amber sunlight filters diagonally across overhead steel trusses. Rows of glass jars, espresso machines, and potted trailing vines line the tidy service wall humming softly behind the counter. Clean reflections shimmer along the smooth tabletop, framing an unhurried afternoon break filled with crisp light and quiet comfort.",
     "promptTokens": [
-      "sitting at counter",
-      "holding spoon",
-      "eating ice cream",
-      "ice cream cup",
+      "1girl",
+      "solo",
+      "seated",
       "bar stool",
-      "cafeteria",
-      "ceiling light",
-      "slight smile",
-      "medium close-up",
-      "eye level"
+      "resting chin",
+      "holding spoon",
+      "looking down",
+      "relaxed expression",
+      "silver spoon",
+      "ice cream sundae",
+      "glass dish",
+      "wooden counter",
+      "coffee bar",
+      "espresso machine",
+      "glass jars",
+      "potted plants",
+      "steel trusses",
+      "afternoon sunlight",
+      "scifi lounge",
+      "clean lighting",
+      "soft reflections",
+      "warm wood",
+      "cool metal",
+      "horizontal framing",
+      "shallow depth of field",
+      "peaceful break",
+      "cozy mood",
+      "crisp detail",
+      "daytime"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "sitting_at_counter",
       "holding_spoon",
@@ -48,6 +67,50 @@
     ],
     "timeOfDay": "午后",
     "title": "史尔特尔 · 生活区吧台的银勺甜点",
-    "animaCaption": "Holding a silver spoon at the warm cafeteria counter, she enjoys her ice cream sundae in the cozy overhead lamplight."
+    "animaCaption": "She sits relaxed on a tall stool along a polished wooden counter inside a bright modern sci-fi canteen lounge. Resting her cheek lazily on one palm, she dips a delicate silver spoon into a chilled glass bowl holding two scoops of ice cream. Her quiet gaze stays lowered toward the melting dessert while bright afternoon sunlight streams through high angled windows. An espresso machine, glass canisters, and small trailing plants line the tidy illuminated shelves behind the bar. Warm wood tones blend cleanly with cool metallic framing, creating a breezy, contented break in the middle of the day.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "chilled glass dish with two scoops of ice cream",
+        "bbox": [
+          0.58,
+          0.5,
+          0.78,
+          0.68
+        ]
+      },
+      {
+        "caption": "polished light-wood cafe counter surface",
+        "bbox": [
+          0.68,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "metallic espresso machine and glass canisters",
+        "bbox": [
+          0.22,
+          0.68,
+          0.62,
+          0.94
+        ]
+      },
+      {
+        "caption": "overhead steel truss and sunlit window",
+        "bbox": [
+          0.02,
+          0.06,
+          0.34,
+          0.46
+        ]
+      }
+    ]
   }
 }

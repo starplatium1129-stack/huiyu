@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "iori_gehenna_night_stealth_infiltration",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 928,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "在钢架阴影中单膝蹲伏潜伏，单手扶夜视镜，细长尾巴贴近钢梁",
-    "camera": "cowboy shot, high angle, stealth atmosphere",
+    "action": "在钢架阴影中单膝蹲伏潜伏，一手轻扶战术探测仪侧边，细长尾巴紧贴冷硬钢梁，警惕扫视下方灯火交错的工厂大厅",
+    "camera": "dramatic high-angle steel catwalk perspective descending into glowing factory depths",
     "category": "战术潜行",
     "characterId": "shiromi_iori",
     "coverageTags": [
@@ -20,22 +20,37 @@
     "mood": "冷峻肃杀",
     "negativeTokens": [],
     "outfitId": "tactical_night_ops",
-    "promptProse": "Crouched on an illuminated high steel beam above the industrial facility, she touches the night vision device as bright searchlights and moonlight cast vivid highlights across her suit and tail.",
+    "promptProse": "She crouches low on one knee deep inside the cold shadowed recess of a high suspended steel catwalk overlooking an immense fortress factory hall at midnight. One hand braces firmly against the riveted iron I-beam beside her, while her slender dark tail hugs the chilled metal edge neatly out of sight. Peering cautiously downward through flickering pale security lights and drifting industrial steam, she traces slow sweeping beacon beams crossing distant cargo cranes. Tangled overhead conduits, warning placards, and massive grated walkways layer sharply into deep indigo emptiness illuminated by faint amber safety strips. The tight diagonal framing amplifies dizzying vertical drop, cold steel tension, and quiet tactical alertness.",
     "promptTokens": [
-      "night vision",
-      "kneeling",
-      "steel beam",
-      "searchlight beam",
-      "floodlight",
-      "industrial lighting",
-      "cowboy shot",
-      "from above",
-      "hand on night vision device",
-      "bright moonlight",
-      "catwalk",
-      "rim light"
+      "steel catwalk",
+      "fortress factory",
+      "midnight infiltration",
+      "crouching stealth pose",
+      "riveted iron beam",
+      "thin dark tail",
+      "amber safety strips",
+      "indigo shadows",
+      "searchlight beams",
+      "industrial steam",
+      "overhead conduits",
+      "cargo cranes",
+      "grated metal walkway",
+      "ventilation ducts",
+      "watchful expression",
+      "downward gaze",
+      "high-angle framing",
+      "dramatic depth",
+      "cold metallic sheen",
+      "nocturnal tension",
+      "warning placards",
+      "massive hall scale",
+      "flickering lights",
+      "blue rim light",
+      "sharp edges",
+      "disciplined poise",
+      "hazy industrial air"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "industrial",
       "catwalk",
@@ -51,6 +66,41 @@
     "title": "银镜伊织 · 暗夜要塞潜行突防",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Bright floodlights and moonlight illuminate the steel catwalk as she crouches with one hand touching her monocle."
+    "animaCaption": "High above a nocturnal fortress factory floor, she crouches hidden along a narrow iron catwalk bathed in deep shadow. One palm presses lightly onto riveted steel railing while her thin dark tail aligns quietly along the metal beam behind her. Her sharp focused gaze sweeps downward across glowing yellow warning strips, rising pipes, and slow rotating searchlights piercing hazy air. Rows of colossal gantry cranes, heavy ventilation ducts, and grated steel tiers fade into moody indigo distance far below. High-angle framing delivers crisp metallic sheen, atmospheric tension, and disciplined stealth poise.",
+    "mossCharacterBox": [
+      0.24,
+      0.25,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "riveted steel catwalk railing and grated walkway",
+        "bbox": [
+          0.58,
+          0.04,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "distant cargo cranes and glowing factory searchlights",
+        "bbox": [
+          0.2,
+          0.56,
+          0.78,
+          0.96
+        ]
+      },
+      {
+        "caption": "overhead steel conduits and heavy ventilation ducts",
+        "bbox": [
+          0.02,
+          0.04,
+          0.34,
+          0.76
+        ]
+      }
+    ]
   }
 }

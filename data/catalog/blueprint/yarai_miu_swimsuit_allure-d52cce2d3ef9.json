@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3492,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yarai_miu_swimsuit_allure",
     "characterId": "yarai_miu",
-    "title": "矢来美羽 · 月下海礁的吸血鬼私语",
+    "title": "矢来美羽 · 月下海礁的幽夜私语",
     "category": "夏日海滩",
-    "action": "踩在冰凉的海水中侧身回望，双手撑着半透明黑色蕾丝洋伞遮蔽月光，一头银发在夜风中飘逸，红宝石般的双眸微眯，露出可爱而危险的小虎牙，带着若即若离的妖魅浅笑",
+    "action": "屈膝坐于海浪轻拍的低矮湿礁上，撑开黑蕾丝小伞侧首望向月映海潮",
     "location": "远离人烟的海蚀崖底礁石洞穴入口",
     "timeOfDay": "深夜",
     "lighting": "冷白皎洁月光洒在酒红丝绒泳衣上，反射出幽幽光泽",
-    "camera": "alluring slightly low three-quarter side angle over moonlit coastal seafoam, framing black lace parasol and over-the-shoulder fang tease, cowboy shot",
+    "camera": "atmospheric low-angle three-quarter shot framed inside the moonlit sea cave",
     "mood": "傲娇妖魅、吸血鬼浪漫、危险心跳",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "夜半潮涌的海蚀洞前。矢来美羽身穿暗夜魅影酒红丝绒高叉连身泳装，双手打着蕾丝遮阳黑伞挡住月光。银发在夜风中飞舞，红宝石般的双眸闪烁微光，她微微侧头露出小小的吸血鬼尖牙，戏谑地询问你是否真的有胆量在无人的夜海中陪伴一位真正的吸血鬼。",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -43,25 +43,75 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "vampire fangs",
-      "wine red velvet monokini",
-      "black lace parasol",
-      "silver hair",
-      "red eyes",
-      "midnight sea",
-      "moonlight",
-      "from below",
-      "from side",
-      "slightly low angle",
-      "looking back",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "1girl",
+      "solo",
+      "seated on rock",
+      "holding parasol",
+      "dark lace parasol",
+      "off-camera gaze",
+      "enigmatic smile",
+      "sea cave",
+      "wet boulder",
+      "midnight tide",
+      "shallow ripples",
+      "silver moonlight",
+      "basalt cliff",
+      "ocean horizon",
+      "sea mist",
+      "foamy water",
+      "night breeze",
+      "blue palette",
+      "high contrast",
+      "dramatic shadows",
+      "poetic mood",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "eerie serenity",
+      "moonlit reflection",
+      "coastal cavern",
+      "wet stone texture",
+      "crisp highlights",
+      "quiet night"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from an alluring slightly low three-quarter side perspective above ankle-deep moonlit seafoam at a coastal cavern mouth, Miu Yarai stands in a crisscross-laced wine-red velvet monokini holding a black lace parasol, glancing back over her shoulder with billowing silver hair and a teasing vampire fang.",
-    "animaCaption": "Captured from an alluring slightly low three-quarter side angle above moonlit seafoam at a shadowy coastal cavern, Miu wears a laced wine-red velvet monokini holding a black lace parasol and glancing back over her shoulder with billowing silver hair and a teasing vampire fang.",
+    "promptProse": "Nestled against a smooth wave-washed boulder at the mouth of a quiet sea cave, she sits with ankles brushed by cool shallow tidewater. Both hands hold the slim handle of an open dark lace parasol angled gently behind her shoulder to filter the bright lunar glare. She turns her profile sideways toward the open ocean horizon, revealing a faint, enigmatic smile glinting beneath drifting silver hair. Pale blue moonlight fractures across the wet cavern basalt and foamy midnight ripples swirling around the rocky shore. Stark chiaroscuro between dark cave stone and shimmering sea mist gives the night scene eerie, poetic poise.",
+    "animaCaption": "She sits poised on a smooth wet boulder at the entrance of a secluded sea cave where cool midnight waves lap gently around her. Holding a dark translucent lace parasol angled behind her shoulder, she turns sideways off-camera toward the moonlit horizon. A faint, mischievous smile softens her profile as crisp night wind sweeps across the dark glistening ripples. Silver moonlight illuminates foaming shallows and wet basalt arches carved deeply into the cliffside. The low-angle three-quarter perspective highlights dramatic nocturnal contrast and ethereal sea mist.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open dark translucent lace parasol filtering moonlight",
+        "bbox": [
+          0.06,
+          0.14,
+          0.48,
+          0.68
+        ]
+      },
+      {
+        "caption": "wet basalt sea cave arch along the rocky shore",
+        "bbox": [
+          0,
+          0.66,
+          0.9,
+          0.99
+        ]
+      },
+      {
+        "caption": "shallow foaming tidewater shimmering under moonlight",
+        "bbox": [
+          0.68,
+          0.02,
+          0.99,
+          0.96
+        ]
+      }
+    ]
   }
 }

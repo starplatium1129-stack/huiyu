@@ -1,43 +1,93 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_intimate_morning_oversized_shirt",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2001,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "characterId": "inaba_meguru",
     "outfitId": "morning_white_shirt",
     "id": "inaba_meguru_intimate_morning_oversized_shirt",
-    "title": "因幡巡 · 晨光微曦的落肩白衬衫",
+    "title": "因幡巡 · 晨光微曦的厨房咖啡香",
     "category": "私密温存",
     "description": "清晨刚从浴室走出，巡身上套着明显大了一号的纯白衬衫。宽大的衣领自然滑落在一侧肩头，露出白皙小巧的锁骨。她手拿着毛巾慢慢擦拭着湿漉漉的发梢，迎着厨房飘来的热咖啡香气侧过头，眼眸里漾着纯粹的依恋与微红的耳尖。",
-    "recommendedSize": "832x1216",
-    "location": "quiet sunlit kitchen corridor",
-    "action": "她手拿着毛巾慢慢擦拭着湿漉漉的发梢，迎着厨房飘来的热咖啡香气侧过头",
+    "recommendedSize": "1536x960",
+    "location": "阳光柔和洒入的安静厨房走廊与木质吧台旁",
+    "action": "微倚在厨房木质吧台边，一手轻拢尚带潮气的微湿发梢，迎着飘来的热咖啡香气轻轻侧头闭眼微笑",
     "timeOfDay": "morning",
     "lighting": "bright airy morning daylight",
-    "camera": "cowboy_shot",
+    "camera": "warm sunlit kitchen corridor framing angled past a steaming ceramic mug toward golden morning window light",
     "mood": "温存与动情",
-    "promptProse": "Walking out of the bathroom into the bright morning corridor, Inaba Meguru wears an oversized white collared shirt slipping off one shoulder. She gently rubs her damp orange hair with a towel, blushing cutely as she glances toward the viewer.",
+    "promptProse": "She leans comfortably beside a sunlit wooden kitchen counter inside a quiet apartment early in the morning. One hand lifts softly to gather damp ends of hair near her shoulder while her opposite palm rests warmly beside the edge of the timber countertop. Turning her head sideways toward the gentle curling steam of a freshly poured mug, she closes her eyes partway in a peaceful morning smile. A ceramic coffee dripper, glass carafe, tiled backsplash, and potted kitchen herbs frame the calm domestic corridor. Crisp golden dawn sunlight pours through the kitchen window, illuminating floating steam and warming her profile softly.",
     "promptTokens": [
       "1girl",
       "solo",
-      "towel",
-      "drying hair",
-      "wet hair",
-      "blushing",
-      "morning light",
-      "sunlight",
-      "window light",
-      "hallway",
-      "corridor",
-      "cowboy shot"
+      "leaning on counter",
+      "touching damp hair",
+      "soft smile",
+      "eyes half-closed",
+      "side view",
+      "morning",
+      "quiet kitchen",
+      "wooden countertop",
+      "steaming coffee mug",
+      "coffee dripper",
+      "glass carafe",
+      "tiled backsplash",
+      "potted herbs",
+      "golden sunlight",
+      "rising steam",
+      "warm highlights",
+      "soft shadows",
+      "domestic calm",
+      "cozy atmosphere",
+      "corridor framing",
+      "three-quarter view",
+      "shallow depth of field",
+      "fresh morning mood",
+      "warm palette",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Meguru dries her damp hair with a towel in the morning light.",
+    "animaCaption": "In a quiet sunlit kitchen corridor early in the morning, she leans casually against the warm wooden countertop. One hand lightly touches damp strands of hair near her shoulder as she tilts her head toward a steaming mug of fresh coffee. Her eyes soften into a relaxed, contented smile bathed in the cozy morning aroma. A ceramic pour-over dripper, glass carafe, and small potted herbs rest cleanly along the counter. Bright golden morning rays shine across the tiled wall and trace delicate light along her hair.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden kitchen counter with steaming coffee mug",
+        "bbox": [
+          0.54,
+          0.04,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "ceramic coffee dripper and glass carafe",
+        "bbox": [
+          0.46,
+          0.64,
+          0.72,
+          0.86
+        ]
+      },
+      {
+        "caption": "small potted herbs near sunlit window",
+        "bbox": [
+          0.18,
+          0.72,
+          0.48,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "reze_r18_bathroom_mirror_steam",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 431,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "reze_r18_bathroom_mirror_steam",
-    "title": "蕾塞 · 浴室镜前",
+    "title": "蕾塞 · 浴室雾镜前的指尖水痕",
     "category": "私密写真",
     "characterId": "reze_chainsaw",
     "outfitId": "nsfw_nude",
     "adult": true,
-    "description": "水汽弥漫的浴室里，沐浴完毕的蕾塞赤身站在起雾的镜子前，用纤细的指尖在水雾上画了一颗心。透过镜中模糊的倒影，她看向身后的你，眼眸水光潋滟——「镜子上的这颗心……是画给你的哦。不打算走过来把它擦干净，看清楚现在的我吗？」",
-    "location": "浴室",
-    "action": "站在镜前，指尖划过雾面",
+    "description": "深夜微凉的公寓洗手台旁，她轻倚在瓷质台沿用指尖划开镜面薄雾，水珠在玻璃与昏黄灯光间缓慢滑落。",
+    "location": "深夜微雾的公寓浴室镜前洗手台",
+    "action": "安静地斜倚在浴室洗手台边沿，一手轻扶微凉的大理石台面，另一手指尖缓缓划过起雾的镜面玻璃，目光停留在清晰露出的水痕上。",
     "timeOfDay": "night",
-    "lighting": "warm_bath_light",
-    "camera": "medium shot, rear three-quarter view toward the mirror",
-    "mood": "柔媚诱人",
+    "lighting": "镜顶昏黄暖灯穿过水汽晕开柔光，角落瓷砖保留冷清蓝灰暗部。",
+    "camera": "微斜侧角抓拍构图，利用雾镜里的模糊倒影增强层次与静谧感。",
+    "mood": "柔和、若有所思、带着雨夜般的安静与微凉。",
     "sceneTags": [
       "bathroom",
       "steam",
@@ -29,30 +29,81 @@
       "intimate",
       "night"
     ],
-    "promptProse": "Adult Reze draws a heart in the misted mirror with one hand, gathering her hair in the other. Her partial reflection looks toward the off-frame viewer behind her through steam-diffused light.",
+    "promptProse": "She leans against the edge of a porcelain washbasin in a steamy apartment bathroom at night, bracing one palm on the damp counter while drawing a gentle fingertip across the fogged mirror surface and watching the clear trail form. Arranged along the ceramic ledge sit a frosted glass tumbler holding a wooden toothbrush, a amber soap dispenser, and a white saucer. domestic details enrich the scene, including slow droplets streaking the mirror glass, condensation clinging to metal faucet handles, a stray water puddle near the corner, and damp grout lines along the tiled wall. Left, vertical tiles recede into slate shadow, right, the broad misted mirror reflects blurred warm sconce light, and behind, a frosted shower panel dissolves into vapor. Warm amber fixture glow contrasts delicately with indigo night shadows as beads trickle downward, in a candid angled side perspective.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "wet hair",
-      "looking back",
-      "heart",
-      "fogged mirror",
-      "bathroom",
-      "steam",
-      "drawing heart",
-      "holding hair",
-      "mirror reflection",
-      "warm lighting",
-      "medium shot"
+      "bathroom mirror",
+      "night",
+      "photo background",
+      "steamy room",
+      "leaning on sink",
+      "off-camera gaze",
+      "tracing fogged mirror",
+      "clear water trail",
+      "porcelain washbasin",
+      "glass tumbler",
+      "wooden toothbrush",
+      "amber soap dispenser",
+      "small saucer",
+      "metal faucet",
+      "condensation droplets",
+      "pale vertical tiles",
+      "shower panel",
+      "warm sconce light",
+      "cool slate shadows",
+      "soft vapor",
+      "quiet mood",
+      "candid angled framing",
+      "subtle reflections",
+      "natural clutter",
+      "apartment interior",
+      "rainy night feel",
+      "intimate calm",
+      "shallow depth of field",
+      "pensive moment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "nsfwProse": "",
     "nsfwTokens": [],
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@rella",
     "sampleRating": "R15",
-    "animaCaption": "One hand draws the heart on the misted mirror while the other gathers her wet hair."
+    "animaCaption": "She leans against a porcelain washbasin in a steamy bathroom at night, tracing a fingertip across the fogged mirror while watching the clear streak appear. A glass tumbler, wooden toothbrush, soap dispenser, and small saucer rest along the ledge. Slow droplets, shiny faucet condensation, and damp tile grout add quiet realism. Pale tiles shadow the left, the glowing misted mirror frames the right, and a shower panel fades into vapor behind her. Warm amber light meets cool slate shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "amber soap dispenser and small white saucer on basin ledge",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "frosted glass tumbler holding a wooden toothbrush",
+        "bbox": [
+          0.62,
+          0.08,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "broad fogged bathroom mirror with warm sconce glow",
+        "bbox": [
+          0.09,
+          0.64,
+          0.56,
+          0.95
+        ]
+      }
+    ]
   }
 }

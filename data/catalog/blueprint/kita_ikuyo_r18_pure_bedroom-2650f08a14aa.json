@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_r18_pure_bedroom",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1828,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "kita_ikuyo_r18_pure_bedroom",
     "characterId": "kita_ikuyo",
-    "title": "喜多郁代 · 白床单上的红晕倾心",
+    "title": "喜多郁代 · 午后白床单的羞涩微光",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
@@ -16,25 +16,39 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "纯白柔软的床铺上，褪去一切拘束的成年喜多侧卧分腿，红发散落在白枕头上。平日阳光开朗的少女此刻满面潮红、眼角噙着害羞的泪光，双手抓紧被角欲迎还拒——「一、一直被这样看着……太羞人了啦……但如果是你的话……」",
-    "action": "侧卧在白色床铺上，双手拉着被单遮挡，满脸羞涩娇喘",
+    "action": "侧卧在晒满阳光的蓬松白色床铺上，指尖轻轻捏着柔白被单角，偏过脸颊泛起羞涩浅红微笑",
     "location": "明亮私密主卧室床铺",
     "timeOfDay": "午后",
     "mood": "羞涩娇柔",
     "lighting": "窗帘透过的柔和白光与漫射微光",
-    "camera": "cowboy shot, from above, intimate framing",
+    "camera": "soft elevated side framing, airy sunlit bedroom glow，宽画幅",
     "promptTokens": [
-      "adult",
-      "nude",
-      "lying on bed",
-      "white sheets",
-      "holding blanket",
-      "blush",
-      "teary eyes",
-      "spread legs",
-      "from above",
-      "intimate",
-      "daylight",
-      "blanket at chest"
+      "photo background",
+      "bright sunlit bedroom",
+      "crisp white sheets",
+      "plump linen pillow",
+      "reclining side pose",
+      "shy fingers",
+      "soft blush",
+      "tender smile",
+      "sideways gaze",
+      "sheer lace curtains",
+      "afternoon sunlight",
+      "golden light beams",
+      "hardwood flooring",
+      "cream knit rug",
+      "small daisy vase",
+      "wooden nightstand",
+      "soft linen folds",
+      "airy shadows",
+      "pure warm mood",
+      "luminous glow",
+      "elevated side framing",
+      "domestic sanctuary",
+      "shallow depth",
+      "pastel daylight",
+      "gentle breeze",
+      "serene intimacy"
     ],
     "sceneTags": [
       "bedroom",
@@ -46,16 +60,51 @@
       "shy",
       "covering_breasts"
     ],
-    "promptProse": "She lies on crisp white bedsheets in the soft daylight, clutching the edge of the blanket in front of her bare chest with trembling fingers, her flushed face glowing with sweet bashful desire.",
+    "promptProse": "Reclining gently on her side across a broad sun-warmed mattress covered in crisp white cotton sheets, she tucks one cheek softly near a plump linen pillow. Her slender fingers curl shyly over the folded corner of the lightweight duvet while her posture stays relaxed and naturally curled. Turning her bright gaze sideways toward the sunlit lace curtains, she wears a blushing, tender smile filled with innocent warmth. Bright afternoon sunlight streams diagonally across clean hardwood flooring, a cream knit rug, and a tiny vase holding pale daisies on the nightstand. Luminous airy shadows soften every crisp linen crease into a pure, serene sanctuary.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "From above, she lies on the bed with her legs parted, her fingers holding the blanket edge in front of her chest.",
+    "animaCaption": "She reclines softly on her side across crisp white cotton bedding inside a bright sunlit bedroom. Resting her head near a plump pillow, she lightly gathers the edge of the white duvet with shy fingers while glancing sideways toward glowing curtains. A soft blush warms her smiling face as golden afternoon light pours across rumpled linen folds, pale hardwood floor, and a small bedside daisy vase. Sheer white curtains billow gently against the sunny window frame behind the headboard. The airy elevated framing captures innocent warmth and luminous domestic calm.",
     "nsfwTokens": [
       "nipples",
       "pussy"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.16,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunlit bed covered in crisp white cotton sheets",
+        "bbox": [
+          0.34,
+          0.02,
+          0.98,
+          0.94
+        ]
+      },
+      {
+        "caption": "sheer white bedroom curtains glowing with afternoon sun",
+        "bbox": [
+          0,
+          0.62,
+          0.5,
+          1
+        ]
+      },
+      {
+        "caption": "small bedside vase holding pale white daisies",
+        "bbox": [
+          0.28,
+          0.72,
+          0.52,
+          0.86
+        ]
+      }
     ]
   }
 }

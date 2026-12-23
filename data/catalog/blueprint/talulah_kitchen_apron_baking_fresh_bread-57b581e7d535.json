@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "talulah_kitchen_apron_baking_fresh_bread",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1929,
   "createdAt": "2026-10-25T03:46:32.566833200+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "talulah_kitchen_apron_baking_fresh_bread",
     "characterId": "talulah_arknights",
-    "title": "塔露拉 · 晨间厨房围裙与刚出炉的欧式烤面包",
+    "title": "塔露拉 · 晨间厨房与刚出炉的欧式烤面包",
     "description": "晨光洒满的温馨家庭厨房内，塔露拉在高领毛衣外穿上一件质朴的格纹围裙。双手戴着隔热棉手套，稳稳端出刚从烤箱出炉的金黄香脆欧式黑麦面包，热气腾腾带着诱人麦香。她转过头冲你微微展颜，严谨的神色化作充满人间烟火的温柔。",
     "category": "相伴日常",
-    "location": "温馨木质家庭厨房大理石料理台前",
-    "action": "端着刚烤好的欧包托盘，侧头露出充满烟火气的温柔浅笑",
+    "location": "早晨阳光洒满的温馨木质厨房大理石料理台前",
+    "action": "安静坐在料理台旁的木质高脚凳上，双手稳稳扶着刚出炉的木质面包托盘，侧头看着金黄酥脆的欧包热气腾腾，露出温柔浅笑",
     "mood": "温馨烟火",
     "lighting": "清晨透过百叶窗的明净晨光与烤箱内暖光",
     "timeOfDay": "早晨",
-    "camera": "warm first-person slightly low three-quarter kitchen angle with steaming sourdough bread tray slightly foreshortened forward, cowboy shot",
+    "camera": "warm sunlit horizontal kitchen framing across dusted marble and steaming baked bread",
     "outfitId": "bakery_checkered_apron",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kitchen",
       "marble_counter",
@@ -38,32 +38,75 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "cozy kitchen",
+      "solo",
+      "1girl",
+      "seated",
+      "wooden stool",
+      "holding tray",
+      "fresh bread",
+      "looking down",
+      "gentle smile",
+      "warm expression",
+      "peaceful",
+      "rustic kitchen",
       "marble counter",
-      "casual warm sweater",
-      "plaid kitchen apron",
-      "wearing padded oven mitts",
-      "holding baking tray",
-      "freshly baked crusty bread",
-      "steam rising",
-      "dragon horns",
-      "dragon tail swaying gently",
-      "silver grey hair in low ponytail",
-      "warm gentle smile",
-      "cowboy shot",
-      "bright morning sunlight",
-      "inviting kitchen background",
-      "pov",
-      "slightly low angle",
-      "three-quarter view",
-      "foreshortening",
+      "baking tray",
+      "sourdough loaves",
+      "rising steam",
+      "dusted flour",
+      "rolling pin",
+      "stoneware jars",
+      "dried herbs",
+      "garden window",
+      "morning sunlight",
+      "golden rays",
+      "warm timber",
+      "cozy interior",
+      "hearthside mood",
+      "domestic peace",
+      "fantasy kitchen",
       "depth of field"
     ],
-    "promptProse": "Shot from a warm first-person slightly low three-quarter perspective in the sunlit morning kitchen, Talulah steps from the oven in her checkered apron holding forward a baking tray of steaming golden sourdough bread with a happy, gentle smile.",
-    "animaCaption": "Shot from a warm first-person slightly low three-quarter angle across the sunlit kitchen counter, Talulah holds forward a steaming tray of crusty golden sourdough in padded oven mitts with an affectionate morning smile.",
+    "promptProse": "Seated comfortably on a sturdy timber stool beside a sunlit marble kitchen island in the early morning, she balances a heavy wooden baking tray loaded with golden crusty artisan loaves. Fine delicate wisps of savory steam curl cleanly upward off the scored sourdough crusts, backlit warmly by bright sunrise rays flooding the garden window. Her serene face tilts gently downward toward the fresh bread, softened by a tender, unhurried smile reflecting rare domestic peace. A light dusting of pale flour, a small wooden rolling pin, stoneware jars, and dried herbs hanging from overhead beams enrich the cozy timber kitchen. Mellow honey-toned highlights fill the bustling warmth of the morning corner, capturing quiet comfort and gentle hearthside joy.",
+    "animaCaption": "She sits peacefully on a wooden stool beside a sunlit marble kitchen island cradling a fresh tray of baked loaves. Wisps of fragrant white steam rise gracefully from golden crusty sourdough scored warmly across the top. Her calm gentle smile stays fixed upon the steaming bread rather than turning toward the kitchen doorway. Dusted flour, a timber rolling pin, stoneware jars, and bright garden window light frame the welcoming rustic space. Crisp morning gold wraps the quiet baking ritual in soothing domestic warmth.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wooden tray holding golden crusty sourdough loaves steaming warmly",
+        "bbox": [
+          0.46,
+          0.34,
+          0.76,
+          0.68
+        ]
+      },
+      {
+        "caption": "a flour-dusted marble island lined with stoneware jars and rolling pin",
+        "bbox": [
+          0.62,
+          0.04,
+          0.96,
+          0.42
+        ]
+      },
+      {
+        "caption": "a bright kitchen window streaming morning gold past hanging dried herbs",
+        "bbox": [
+          0.04,
+          0.62,
+          0.56,
+          0.98
+        ]
+      }
     ]
   }
 }

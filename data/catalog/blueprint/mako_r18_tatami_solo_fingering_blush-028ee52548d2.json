@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "mako_r18_tatami_solo_fingering_blush",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1144,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "倚着低矮木扶手，一手撑木边，另一手留在掀起的袍摆内",
+    "action": "屈腿侧坐在铺着柔软坐垫的榻榻米边缘，一手轻扶低矮光滑的漆木扶手，另一手自然搭在折起的信笺上，微微偏头望着障子纸上晃动的竹影。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "three-quarter view, medium shot",
+    "camera": "微低斜侧水平视角，借前景矮几边角虚化增强私密静谧感。",
     "category": "私密探索",
     "characterId": "hitachi_mako",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜和室中，成年茉子倚着低矮木扶手，长袍松开，一腿抬起，一手撑住扶手，月光与暗调台灯光落在榻榻米上。",
+    "description": "深夜微凉的和室里，纸行灯散发柔和暖晕，她斜倚在低矮木扶手旁坐在软垫上，微红着脸静静望着窗外摇曳的竹影。",
     "id": "mako_r18_tatami_solo_fingering_blush",
     "kreaStyleHint": "",
-    "lighting": "窗帘缝隙透射的幽蓝月色与床头暗调台灯暖色交融",
-    "location": "私密卧房被褥边缘坐姿",
-    "mood": "极乐沉沦",
+    "lighting": "角落一盏古朴纸行灯泛出柔和暖黄光晕，与窗外透入的清冷月影在榻榻米上交错成斑。",
+    "location": "深夜和室榻榻米角落",
+    "mood": "深夜心事、含蓄害羞、静谧暖灯、和室幽雅",
     "negativeTokens": [
       "extra hands",
       "extra arms",
@@ -31,26 +31,38 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "private_robe",
-    "promptProse": "Mako reclines against the low armrest, bracing on the wood while fingering herself beneath her lifted robe. Deep blue moonlight through the curtain gap mingles with dim warm bedside lamplight across the tatami.",
+    "promptProse": "She sits angled on a thick floor cushion beside a folded futon in a tatami room, one palm against an armrest the other holding a folded cream letter, her shy flushed gaze resting on bamboo shadows projected across the paper sliding door. On the tray stand a square paper lantern, a teacup holding cooling roasted tea, and a hair ornament placed on silk paper. Clutter stays sparse, including an open poetry pocketbook, a folded paper crane resting near the tray corner, and wax pooling inside a saucer. On the left glowing shoji screens filter faint bluish moonlight through delicate garden silhouettes, while on the right a recessed alcove displays a hanging scroll and vase, and woven reed mats stretch into quiet background darkness. Soft amber lantern gwarms cool indigo moon shadows as faint evening breezes stir the outdoor bamboo, from a candid angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "open long robe",
-      "wide sleeves",
-      "bare breasts",
-      "sitting",
-      "armrest",
-      "tatami",
-      "moonlight",
-      "hand on armrest",
-      "heavy blush",
-      "teary eyes",
-      "lamplight",
-      "three-quarter view",
-      "medium shot"
+      "quiet night tatami room",
+      "sitting on floor cushion",
+      "leaning on wooden armrest",
+      "off-camera gaze",
+      "watching bamboo shadows",
+      "folded cream letter",
+      "square paper lantern",
+      "ceramic teacup",
+      "roasted tea",
+      "wooden hair ornament",
+      "poetry pocketbook",
+      "folded paper crane",
+      "brass saucer",
+      "folded futon edge",
+      "shoji sliding screens",
+      "recessed tokonoma alcove",
+      "narrow hanging scroll",
+      "ceramic flower vase",
+      "woven reed mats",
+      "swaying bamboo silhouettes",
+      "soft amber lantern glow",
+      "cool indigo moonlight",
+      "warm cool contrast",
+      "shy quiet mood",
+      "candid low angle",
+      "three-quarter perspective",
+      "shallow depth of field",
+      "cinematic interior lighting"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "masturbation",
@@ -62,8 +74,43 @@
       "teary_eyes"
     ],
     "timeOfDay": "深夜",
-    "title": "常陆茉子 · 闺房暗夜的私密情愫自抚",
-    "animaCaption": "Seated alone on the tatami leaning against the low wooden armrest with one hand braced on the wood and her other hand beneath the parted hem of her robe, Mako looks toward the viewer with teary blushes.",
-    "compositionIntent": "single"
+    "title": "常陆茉子 · 和室深夜的灯影心事",
+    "animaCaption": "She sits on a floor cushion beside a folded futon in a quiet night tatami room, resting one palm on a low wooden armrest while holding a folded letter and watching swaying bamboo shadows. The tray beside her holds a square paper lantern, a ceramic teacup, and a wooden hair ornament. Clutter includes a poetry pocketbook, a paper crane, and a brass wax saucer. Moonlit shoji screens stand left, an alcove scroll hangs right, and reed mats recede into shadow. Warm lantern light softens cool indigo moonlight from a candid low angle.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing square paper lantern and teacup tray",
+        "bbox": [
+          0.5,
+          0.04,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "shoji screen with swaying bamboo moonlight shadows",
+        "bbox": [
+          0.06,
+          0.64,
+          0.66,
+          0.97
+        ]
+      },
+      {
+        "caption": "tokonoma alcove with hanging scroll and vase",
+        "bbox": [
+          0.06,
+          0.04,
+          0.46,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_r18_b6_02",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1614,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mouri_ran_r18_b6_02",
-    "title": "毛利兰 · 事务所老式瓷砖浴缸的水光湿身独奏",
+    "title": "毛利兰 · 深夜复古瓷砖浴池",
     "category": "水光湿身",
     "characterId": "mouri_ran",
-    "description": "忙完一整天家务后的独自浸泡。小兰坐在冒着热气的浴缸中，一条薄薄的白毛巾湿透搭在饱满健美的双乳间。单手在水中轻抚着自己平坦紧实的小腹，指尖慢慢滑向湿热的大腿根部，眼底泛起对那个大侦探的无尽思念——「新一……那个笨蛋……到底在解决什么案子啊……好想你……」",
-    "location": "毛利家浴室·深夜",
-    "action": "斜坐浴池湿透小毛巾贴胸，单手探入水下自抚健美小腹与密穴，蓝眸噙泪轻喘",
+    "description": "深夜复古浅色瓷砖浴室内热雾缭绕，暖黄壁灯映亮温热池水，窗外隐约透出城市静谧夜色。",
+    "location": "水雾轻柔的老式瓷砖浴室。",
+    "action": "安静斜靠在老式瓷砖浴缸边缘，一手轻搭池沿稳住身姿，另一手指尖轻拂浮起的水纹，低头凝望摇曳灯影。",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "high angle, from above, intimate medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "复古磨砂壁灯洒下暖橘柔光，与小高窗外透出的清冷微蓝夜色交融。",
+    "camera": "斜侧低角度抓拍，水面涟漪与瓷砖纹路作为近景，雾面玻璃退入柔和后景。",
+    "mood": "怀旧、舒缓、安静",
     "sceneTags": [
       "bathtub",
       "steam",
@@ -28,25 +28,37 @@
       "from_above",
       "medium_shot"
     ],
-    "promptProse": "Captured from a steamy high angle looking down into an old-fashioned tiled bathtub after late practice, adult Ran rests against the rim with a water-soaked translucent white towel draped across her breasts as one hand lingers beneath the shimmering bathwater between her thighs.",
+    "promptProse": "She reclines calmly inside a vintage pale-tiled soaking tub filled with steaming warm water, resting one hand gently on the rounded rim while skimming subtle ripples with her other fingertips off-camera. A small plastic rinsing basin, a wooden bath stool, and a bar of white soap sit cleanly on the wet corner ledge. Tiny condensation beads, drifting soap wisps, and aged tile grout lines lend nostalgic residential detail. Softly steamed retro mosaic tiles span the left wall, while a high frosted transom window on the right hints faintly at cool midnight blue skies outside. Warm amber sconce light melts gently through pale cool steam as thin vapor twists steadily upward, captured from a candid low angled camera.",
     "promptTokens": [
-      "adult",
-      "wet towel",
-      "see-through",
-      "masturbation",
-      "hand between legs",
-      "bathtub",
-      "steam",
-      "white towel",
-      "wet skin",
-      "water reflection",
-      "soft lighting",
-      "high angle",
-      "from above",
-      "medium shot"
+      "reclining in bathtub",
+      "hand on tub rim",
+      "skimming ripples",
+      "off-camera gaze",
+      "looking at water",
+      "vintage tiled bathroom",
+      "late night soak",
+      "pale ceramic tiles",
+      "rinsing basin",
+      "wooden bath stool",
+      "white soap bar",
+      "condensation beads",
+      "grout texture",
+      "mosaic wall",
+      "frosted transom window",
+      "midnight sky hint",
+      "warm sconce glow",
+      "cool vapor mist",
+      "gentle contrast",
+      "nostalgic mood",
+      "peaceful relaxation",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -59,6 +71,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Viewed from an intimate high angle through rising bath steam inside the retro tiled bathroom, adult Ran reclines in warm water with a soaked sheer white towel clinging across her chest while her other hand slips beneath the rippling surface between her thighs."
+    "animaCaption": "She relaxes calmly in a vintage tiled soaking tub, steadying one hand on the smooth edge while brushing gentle ripples off-camera. A rinsing basin, a low wooden stool, and simple white soap rest along the ledge. Warm steam droplets and retro tile patterns lend cozy nostalgia. Pale mosaic walls line the left side, while a small frosted upper window reveals faint blue night sky on the right. Soft warm bulb light blends through cool delicate vapor as ripples fan smoothly outward, shot from a candid low angle.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "small plastic rinsing basin and white soap bar on tiled ledge",
+        "bbox": [
+          0.58,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "retro pale mosaic ceramic wall glistening with steam droplets",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "high frosted transom window glowing faintly with cool night sky",
+        "bbox": [
+          0.06,
+          0.68,
+          0.34,
+          0.94
+        ]
+      }
+    ]
   }
 }

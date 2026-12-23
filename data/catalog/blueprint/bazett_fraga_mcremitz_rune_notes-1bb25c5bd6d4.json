@@ -1,41 +1,95 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_rune_notes",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2402,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_rune_notes",
     "characterId": "bazett_fraga_mcremitz",
     "outfitId": "dark_suit",
-    "title": "巴泽特·弗拉加·马克雷米兹 · 写下符文的纸",
+    "title": "巴泽特·弗拉加·马克雷米兹 · 午后书桌的符文手记",
     "category": "魔术准备",
-    "description": "她把一张写满记录的纸放在桌上，正用笔补上最后一个符文。",
-    "location": "quiet desk",
-    "action": "她把一张写满记录的纸放在桌上，正用笔补上最后一个符文",
+    "description": "午后安静的书房里，她坐在木质书桌前微微前倾，握笔在写满笔记的纸页末尾补上最后一个工整符文，神情沉稳专注。",
+    "location": "窗光柔和、摆满古籍的安静书桌前",
+    "action": "前倾坐在书桌木椅上，一手压平写满记录的稿纸，另一手执笔在右下角仔细勾勒符文。",
     "timeOfDay": "afternoon",
-    "lighting": "window light",
-    "camera": "medium shot",
-    "mood": "严谨",
-    "promptProse": "Sitting at a rustic wooden workshop table, Bazett carves careful geometric runes into a polished wooden talisman with a handheld chisel. A brass oil lamp casts clear, warm light across her workspace, illuminating wood shavings and reference sketches.",
+    "lighting": "午后斜射窗光打亮淡黄稿纸与金属笔尖，房间深处保持沉静的暗木色泽",
+    "camera": "斜上方三四分侧拍，突出纸面密密麻麻的手记与符文线条，保留安静备战感",
+    "mood": "沉着、严谨、凝神专注的午后准备",
+    "promptProse": "Leaning attentively forward in a timber desk chair, she fixes her off-camera gaze on a sheet crowded with handwritten annotations while carefully sketching a final sharp rune stroke with her ink pen. Beside the drafting paper rest a squat glass ink bottle, a small brass compass weight, and two weathered leather notebooks tied with twine. Stray ink blots, curled parchment clippings, and a short wooden ruler scattered near her elbow add grounded working clutter. Dark bookshelves packed with clothbound references rise along the left wall, pale daylight spills through leaded glass on the right, and a shadowed hallway door anchors the background. Crisp afternoon window beams contrast deep mahogany tones as fine paper dust drifts gently inside a slightly elevated diagonal candid frame.",
     "promptTokens": [
-      "sitting",
-      "workshop desk",
-      "holding chisel",
-      "wood carving",
-      "oil lamp",
-      "warm lamplight",
-      "parchment on desk",
-      "focused expression",
-      "medium shot"
+      "seated",
+      "leaning forward",
+      "wooden desk",
+      "looking down",
+      "off-camera gaze",
+      "rune notes",
+      "ink pen",
+      "glass ink bottle",
+      "brass weight",
+      "leather notebooks",
+      "ink blots",
+      "parchment clippings",
+      "wooden ruler",
+      "bookshelves",
+      "leaded glass window",
+      "mahogany shadows",
+      "afternoon daylight",
+      "high focus",
+      "disciplined mood",
+      "subtle dust",
+      "scholarly workspace",
+      "slightly elevated angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic lighting",
+      "quiet preparation",
+      "classic study"
     ],
-    "animaCaption": "Seated at a rustic wooden workshop table, she guides a fine chisel across a polished wooden talisman to carve crisp geometric runes. Warm brass oil-lamp light reveals curled wood shavings, parchment sketches, and her focused gaze.",
+    "animaCaption": "Leaning forward at a quiet wooden desk, she focuses intently down on a dense sheet of notes while drawing a final crisp rune with an ink pen. A glass ink bottle, brass weight, and twine-tied notebooks rest nearby. Small ink blots, curled clippings, and a wooden ruler clutter the corner. Full bookshelves stand left, pale daylight pours through leaded glass on the right, and a dim doorway anchors the background. Bright window light contrasts deep wood shadows in a slightly elevated diagonal candid view.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a dense sheet of handwritten rune notes and ink bottle",
+        "bbox": [
+          0.58,
+          0.24,
+          0.9,
+          0.64
+        ]
+      },
+      {
+        "caption": "dark wooden shelves packed with clothbound books",
+        "bbox": [
+          0.04,
+          0.02,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "a leaded glass window admitting soft afternoon sun",
+        "bbox": [
+          0.04,
+          0.68,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

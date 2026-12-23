@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "artoria_burger_shop",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 141,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "artoria_burger_shop",
-    "title": "阿尔托莉雅 · 双手捧稳的双层汉堡",
+    "title": "阿尔托莉雅 · 靠窗卡座的双层汉堡",
     "category": "现代日常",
     "characterId": "artoria_pendragon",
-    "description": "明亮的快餐店里，阿尔托莉雅穿深蓝针织开衫、白色翻领衬衫和裙装坐在桌旁，双手分别托住双层芝士汉堡的两侧，小心张口咬下一口。她的碧绿眼睛专注地看着汉堡，脸颊微微鼓起，金色盘发上的蓝丝带整齐垂落。桌上是素色纸托盘与一杯饮料，大片窗光照亮她满足的神情。",
-    "location": "快餐店靠窗餐桌",
-    "action": "双手托住双层汉堡两侧，微微前倾咬下一口，目光落在食物上。",
+    "description": "白天明净的快餐店靠窗餐桌旁，她双手小心托稳饱满的双层汉堡，目光无比专注地落在面前的热腾腾美食上。",
+    "location": "白天阳光充足的街角快餐店靠窗餐桌",
+    "action": "安静坐在靠窗卡座上，双手认真捧住双层汉堡两侧微微前倾，满怀期待地准备咬下一口。",
     "timeOfDay": "day",
-    "lighting": "soft restaurant window light",
-    "camera": "candid first-person slightly high cafe-table angle framing double cheeseburger held in both hands and pleased puffed cheeks, medium shot",
-    "mood": "反差萌与可爱",
+    "lighting": "明朗的日间自然光穿过整面落地窗洒满桌面，烘烤面包表皮与玻璃杯气泡显得格外鲜活。",
+    "camera": "斜侧贴近卡座桌沿的自然抓拍，窗外明亮街景形成清爽景深。",
+    "mood": "专注、满足、可爱、轻松日间",
     "sceneTags": [
       "fast_food_restaurant",
       "double_cheeseburger",
@@ -35,36 +35,80 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Caught from a cheerful first-person slightly high perspective across the sunlit restaurant table, Artoria leans forward holding a towering double cheeseburger steadily in both hands for a focused, happy bite beside her plain paper tray and drink.",
+    "promptProse": "She sits upright in a sunlit window booth at a casual burger diner, cradling a hearty double burger neatly in both hands while leaning slightly forward with intense off-camera focus fixed solely on her meal. A red plastic tray holding crisp golden fries, a tall frosted soda cup with a striped straw, and a small paper ketchup cup fill the foreground table. Casual diner clutter includes crumpled burger wax paper, a folded paper napkin stack, and tiny salt grains dusted near the tray rim. To the left wide storefront windows look out onto sunny sidewalks, to the right neat laminate booths stretch along tiled walls, and a warm glowing menu board anchors the busy background. Bright daytime skylight hits crisp condensation on the soda glass while slight steam rises from the fries, captured from a candid side booth angle.",
     "promptTokens": [
-      "restaurant",
-      "cheeseburger",
-      "eating",
-      "drink",
-      "medium shot",
-      "holding burger",
-      "both hands",
-      "leaning forward",
-      "puffed cheeks",
-      "looking at food",
-      "sitting at table",
-      "tray",
-      "window light",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "sitting in diner booth",
+      "holding double burger",
+      "off-camera gaze",
+      "focused on food",
+      "casual burger diner",
+      "sunlit window table",
+      "red plastic tray",
+      "golden french fries",
+      "frosted soda cup",
+      "striped straw",
+      "ketchup cup",
+      "wax burger paper",
+      "folded napkins",
+      "salt grains",
+      "storefront glass window",
+      "sunny sidewalk",
+      "laminate booths",
+      "tiled diner wall",
+      "glowing menu board",
+      "bright daytime light",
+      "glass condensation",
+      "rising fry steam",
+      "satisfied eager mood",
+      "candid side angle",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "readable lettering"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Caught from a cheerful first-person slightly high angle across the sunlit fast-food table, Artoria leans in supporting her double cheeseburger carefully with both hands and pleased puffed cheeks."
+    "animaCaption": "She sits in a sunlit diner booth, holding a double burger carefully in both hands while leaning forward with eyes locked on her meal. A red tray carries golden fries, a frosted soda cup, and ketchup. Wax paper, folded napkins, and faint salt grains dot the table. Wide windows face sunny sidewalks left, laminate booths line the right, and a glowing menu board sits behind. Daylight glints off soda condensation above warm fries in a candid side angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "red diner tray with golden fries, soda cup, and ketchup",
+        "bbox": [
+          0.58,
+          0.16,
+          0.92,
+          0.72
+        ]
+      },
+      {
+        "caption": "wide storefront window overlooking bright sidewalk on the left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.6,
+          0.28
+        ]
+      },
+      {
+        "caption": "warmly lit tiled wall and menu board across the rear right",
+        "bbox": [
+          0.14,
+          0.72,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

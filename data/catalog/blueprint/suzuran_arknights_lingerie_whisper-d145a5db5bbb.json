@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3248,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "suzuran_arknights_lingerie_whisper",
     "characterId": "suzuran_arknights",
-    "title": "铃兰 · 九尾微摆的童梦轻抚",
+    "title": "铃兰 · 破晓阳光疗养房的向日葵晨光",
     "category": "私密内衣",
-    "action": "端坐在铺着厚厚羊毛垫的单人沙发里，双手整齐地抱在膝前，九条蓬松如蒲公英的金黄小狐尾在身后乖巧收拢，蓝宝石般的大眼睛纯真温顺地望着博士。",
-    "location": "罗德岛医疗部阳光疗养房，窗台上开满了黄色的向日葵与金盏花",
+    "action": "乖巧端坐在柔软毛垫单人沙发里，双手轻拢膝前，双眼温柔地望向窗台上被晨光照亮的金色花瓣。",
+    "location": "窗台摆满向日葵与金盏花的阳光疗养房",
     "timeOfDay": "晨光如蜜的破晓时分",
-    "lighting": "温润的晨曦从花窗漫射而入，给金黄的发丝与毛茸茸的尾巴镀上一层柔和的光晕",
-    "camera": "gentle slightly high three-quarter sunlit armchair angle beside potted window sunflowers framing modest daisy-trimmed nightgown, medium shot",
-    "mood": "罗德岛之光的绝对纯洁与治愈，如初雪般无暇的小小天使",
+    "lighting": "破晓金暖阳光斜照进花窗，把花瓣与柔软靠垫染出温柔蜜糖色泽",
+    "camera": "沙发斜侧前方平视微低取景，借前景虚化的向日葵叶片烘托纯真暖意",
+    "mood": "纯真、温柔、充满治愈感与破晓希望",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "罗德岛医疗部阳光疗养房，窗台上开满了黄色的向日葵与金盏花。端坐在铺着厚厚羊毛垫的单人沙发里，双手整齐地抱在膝前，九条蓬松如蒲公英的金黄小狐尾在身后乖巧收拢，蓝宝石般的大眼睛纯真温顺地望着博士。 她微微抬眸轻语——“博士……！丽萨今天也有好好喝牛奶哦！今天一整天，都可以陪在博士身边吗？”",
+    "description": "晨光如蜜的破晓阳光疗养房里，她安稳端坐在铺着软垫的单人沙发里，双手轻轻合放在膝前，侧首望向窗台盛开的向日葵。",
     "outfitId": "sunflower_cotton_nightgown",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,23 +40,38 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "sitting",
-      "deep armchair",
-      "wool cushion",
-      "hugging knees",
-      "gentle trusting smile",
-      "potted sunflowers on windowsill",
-      "bright morning sunlight",
-      "warm healing atmosphere",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "seated",
+      "cushioned armchair",
+      "sunlit conservatory",
+      "looking away",
+      "off-camera gaze",
+      "sunflowers",
+      "marigolds",
+      "glass pitcher",
+      "porcelain mug",
+      "dried petals",
+      "round side table",
+      "folded blanket",
+      "flowerpots",
+      "botanical charts",
+      "arched glass panes",
+      "misty sunrise",
+      "honeyed dawn light",
+      "cool corners",
+      "floating pollen",
+      "gentle smile",
+      "pure warmth",
+      "healing mood",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic softness",
+      "serene"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from a gentle slightly elevated three-quarter perspective beside a sunlit convalescent window lined with blooming sunflowers, Suzuran curls politely into a wool-cushioned armchair in her daisy-trimmed pale-yellow cotton nightgown, hugging her knees with a warm trusting smile.",
-    "animaCaption": "Framed from a gentle slightly elevated three-quarter angle beside the sunlit windowsill of blooming sunflowers, Suzuran curls into a wool-cushioned armchair in her pale pastel-yellow double-cotton nightgown edged with crocheted white daisies, clasping her hands before her knees with nine tails gathered calmly behind.",
+    "promptProse": "Seated neatly upon a thick pale cushioned armchair inside the sunlit conservatory room, she turns her serene gentle gaze off-camera toward bright yellow sunflowers blooming along the wide sill while resting both hands quietly together near her lap. Positioned across the small round side table beside her sit a clear glass pitcher of lemon water, a warm porcelain mug, and a tiny painted ceramic dish holding dried petals. Fallen sunflower seeds, faint watering droplets across painted wood, and a softly creased folded blanket lend quiet comfort. Lush flowerpots crowded with marigolds line the sunlit left window, cream plaster walls hold framed botanical charts on the right, and arched glass panes reveal misty golden dawn outside in the background. Soft honeyed sunrise light washes cool indoor corners as fine pollen dust drifts gently inside a low diagonal candid frame.",
+    "animaCaption": "Seated peacefully on a thick cushioned armchair inside a bright conservatory, she gazes gently off-camera toward blooming sunflowers on the sill with her hands resting softly together. A glass pitcher, warm porcelain mug, and small dish of petals sit on the round side table. Scattered seeds, damp wood droplets, and a folded blanket add cozy charm. Potted marigolds crowd the left window, framed charts hang right, and misty sunrise glows beyond arched glass behind. Honeyed morning light floats tiny pollen dust across a low diagonal candid shot.",
     "nsfwTokens": [
       "yellow nightgown",
       "cotton dress",
@@ -66,6 +81,41 @@
       "pajamas"
     ],
     "nsfwProse": "She wears a modest pale-yellow double-layer cotton nightgown trimmed with crocheted white daisies along the neckline and wide ruffled hem, tailored open at the back for her nine tails.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "potted sunflowers and marigolds glowing on a wide sill",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "a round side table with a glass pitcher and warm mug",
+        "bbox": [
+          0.58,
+          0.62,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "arched glass panes glowing softly with misty sunrise",
+        "bbox": [
+          0.04,
+          0.68,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

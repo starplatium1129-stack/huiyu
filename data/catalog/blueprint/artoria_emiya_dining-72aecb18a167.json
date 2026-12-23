@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "artoria_emiya_dining",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 138,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "artoria_emiya_dining",
-    "title": "阿尔托莉雅 · 卫宫家餐桌",
+    "title": "阿尔托莉雅 · 卫宫家晨间暖桌",
     "category": "温馨日常",
     "characterId": "artoria_pendragon",
-    "description": "冬木市卫宫宅温馨的饭厅里，热气腾腾的寿喜烧与刚出锅的白米饭散发着诱人香气。端坐在暖桌前的骑士王两眼放光，头上呆毛欢快地晃动着，端起饭碗认真地看向你——「士郎，今天的饭菜极其美味！如果不介意的话……请务必再为我盛第三碗。」",
-    "location": "卫宫宅和室餐桌",
-    "action": "端坐暖桌前，期待面前冒着热气的美食",
+    "description": "清晨阳光透过拉门洒进和室，她在低矮木桌前安稳落座，目光落在冒着热气的早膳与陶瓷碗碟上。",
+    "location": "日式和室早餐厅，矮木餐桌与塌塌米地板",
+    "action": "端坐在低矮木桌前的坐垫上，双手轻放在桌沿旁，微微前倾注视面前升起白雾的热食与茶碗。",
     "timeOfDay": "早晨",
-    "lighting": "柔和晨光与暖色吊灯",
-    "camera": "warm first-person slightly high across-table angle looking down past steaming dishes as she lifts her rice bowl eagerly, medium shot",
-    "mood": "温馨治愈",
+    "lighting": "柔和晨光穿过纸拉门斜照桌面，暖白蒸汽与木质反光交织出温馨明暗层次。",
+    "camera": "斜侧低机位自然抓拍，前景带出茶碗与餐桌边缘，构图宽松富有生活感。",
+    "mood": "宁静、温暖、期待、居家晨曦",
     "sceneTags": [
       "japanese_room",
       "tatami",
@@ -32,33 +32,79 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "Seen from a warm first-person slightly high perspective across the Emiya dining table, Artoria lifts her ceramic rice bowl eagerly toward the viewer for seconds beside steaming home dishes under morning sun and warm pendant light.",
+    "promptProse": "She kneels neatly on a thick floor cushion beside a low wooden dining table, gazing downward at a steaming ceramic bowl with quiet anticipation. In the foreground, glazed rice bowls, a porcelain teapot, and a small dish of pickled vegetables rest on woven placemats. Everyday table clutter includes wooden chopsticks perched on ceramic rests, a folded paper napkin, and a small soy sauce cruet. To the left sits a sliding paper screen glowing with morning sun, to the right stands a low wooden cabinet with stacked dishes, and the tatami room recedes toward a hallway sliding door in the background. Warm morning daylight rakes diagonally across the table as delicate wisps of steam curl upward, captured from a candid low side angle.",
     "promptTokens": [
-      "dining room",
-      "rice bowl",
-      "sitting",
-      "morning",
-      "medium shot",
-      "holding bowl",
-      "food",
-      "steam",
-      "sunlight",
-      "pendant lamp",
-      "warm lighting",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "kneeling at table",
+      "seated on cushion",
+      "off-camera gaze",
+      "looking down at food",
+      "japanese tatami room",
+      "low wooden table",
+      "morning sunlight",
+      "shoji paper screen",
+      "steaming rice bowl",
+      "porcelain teapot",
+      "ceramic dishes",
+      "pickled vegetables",
+      "wooden chopsticks",
+      "chopstick rest",
+      "woven placemat",
+      "soy sauce cruet",
+      "folded napkin",
+      "rising steam",
+      "wooden cabinet",
+      "soft shadows",
+      "warm morning glow",
+      "candid side angle",
+      "low angle framing",
+      "shallow depth of field",
+      "cozy domestic atmosphere",
+      "serene mood",
+      "photo background"
     ],
     "negativeTokens": [
       "armor"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "emiya_home_knit",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seen from a warm first-person slightly high angle across the sunlit Emiya dining table, Artoria raises her rice bowl eagerly toward you for another serving amidst steaming morning dishes."
+    "animaCaption": "She kneels on a floor cushion at a low wooden dining table, eyes fixed on a steaming ceramic bowl. Porcelain teapots, glazed rice bowls, and small side dishes fill the foreground placemats. Chopstick rests, a folded napkin, and a soy cruet scatter casually across the wood grain. A sunlit paper screen flanks the left, a wooden dish cabinet rests on the right, and a quiet tatami hallway fades behind. Soft morning light cuts through rising steam in a candid low-angle frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "low wooden dining table with steaming ceramic rice bowls and teapot",
+        "bbox": [
+          0.58,
+          0.14,
+          0.94,
+          0.84
+        ]
+      },
+      {
+        "caption": "sunlit sliding paper screen along the left wall",
+        "bbox": [
+          0.12,
+          0.04,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "low wooden cabinet holding stacked dishes on the right",
+        "bbox": [
+          0.22,
+          0.72,
+          0.62,
+          0.95
+        ]
+      }
+    ]
   }
 }

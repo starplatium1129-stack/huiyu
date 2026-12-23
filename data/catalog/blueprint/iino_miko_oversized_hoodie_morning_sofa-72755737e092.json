@@ -1,44 +1,57 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_oversized_hoodie_morning_sofa",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2009,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "iino_miko_oversized_hoodie_morning_sofa",
     "characterId": "iino_miko",
-    "title": "伊井野弥子 · 周末居室的慵懒毛绒时光",
+    "title": "伊井野弥子 · 周末客厅阳光沙发",
     "outfitId": "relaxed_hoodie_roomwear",
     "category": "私密温存",
-    "description": "周末阳光正好的客厅软沙发上，弥子穿着宽大的薰衣草紫连帽衫蜷坐着，鼻梁上架着金丝圆眼镜，两手捧着热牛奶，显得格外娇柔温软。",
-    "recommendedSize": "832x1216",
-    "location": "sunny weekend living room sofa",
-    "action": "周末阳光正好的客厅软沙发上，弥子穿着宽大的薰衣草紫连帽衫蜷坐着，鼻梁上架着金丝圆眼镜",
+    "description": "周末上午阳光透过大窗温柔洒入客厅，米白软沙发松软温暖，茶几上摆着热饮与文集。",
+    "recommendedSize": "1536x960",
+    "location": "周末阳光充沛的温馨客厅沙发。",
+    "action": "屈膝蜷坐在宽松软沙发角落，轻扶鼻梁上的细圆镜框，侧脸安静翻阅摊在膝头的厚实书籍。",
     "timeOfDay": "day",
-    "lighting": "bright cheerful morning sunlight bathing soft cushions",
-    "camera": "high angle, from above, three-quarter view, medium shot",
-    "mood": "宁静祥和",
-    "promptProse": "Framed from a gentle high three-quarter angle beside a sun-drenched couch, Iino Miko tucks her legs up in an oversized fuzzy lavender hoodie and round glasses. Cradling a warm ceramic mug in both hands, she glances upward with a soft, bashful weekend smile.",
+    "lighting": "明亮清新的上午阳光斜穿薄纱窗帘，把客厅地板照出温暖金白反光。",
+    "camera": "斜侧微低抓拍，前景陶瓷马克杯虚化，书架与落地窗铺展在明亮后景。",
+    "mood": "慵懒、明净、悠闲",
+    "promptProse": "She curls comfortably into the corner of a plush cream sofa on a sunny weekend morning, adjusting her round wire glasses lightly while turning her gaze off-camera across an open thick book. A light oak coffee table holds a pastel ceramic mug, a small glass plate with toast crumbs, and a neat coaster. Scattered sticky tabs, a pen, and a folded throw pillow add cozy lived-in clutter. A tidy potted plant and low wooden bookshelf sit along the left wall, while tall sheer-curtained windows on the right bathe the room in radiant morning glare. Crisp warm sunlight contrasts cleanly against soft cool wall shadows as tiny dust specks float lazily overhead, captured from a candid angled camera.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "low twintails",
-      "oversized lavender hoodie",
-      "round glasses",
-      "holding cup",
-      "curled up",
-      "sofa",
-      "sunlight",
-      "smile",
-      "looking up",
-      "high angle",
-      "from above",
-      "three-quarter view",
-      "medium shot"
+      "curling on sofa",
+      "adjusting glasses",
+      "off-camera gaze",
+      "reading open book",
+      "sunny living room",
+      "weekend morning",
+      "cream plush sofa",
+      "oak coffee table",
+      "ceramic mug",
+      "small glass plate",
+      "wooden coaster",
+      "sticky tabs",
+      "gel pen",
+      "throw pillow",
+      "potted plant",
+      "low bookshelf",
+      "sheer curtains",
+      "tall windows",
+      "floating dust specks",
+      "warm sunlight",
+      "cool wall shadows",
+      "airy contrast",
+      "relaxed mood",
+      "cozy stillness",
+      "diagonal framing",
+      "candid angle",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
-    "animaCaption": "Viewed from a cozy high three-quarter angle above a sunlit living room sofa, Miko curls up in an oversized lavender hoodie and round glasses, cradling a warm mug as she looks up with a bashful smile.",
+    "animaCaption": "She curls up inside a soft cream sofa on a bright weekend morning, steadying round glasses while reading an open book off-camera. An oak coffee table holds a ceramic mug, a small snack plate, and a coaster. Stray page tabs, a gel pen, and a rumpled cushion add gentle home clutter. A potted plant and bookshelf fill the left corner, while sunlit sheer curtains brighten the tall right windows. Warm morning beams balance clean cool wall shade as fine dust drifts softly in air, shot from a candid diagonal angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -52,6 +65,41 @@
       "high_angle",
       "from_above",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "light oak coffee table with ceramic mug and snack plate",
+        "bbox": [
+          0.62,
+          0.14,
+          0.92,
+          0.62
+        ]
+      },
+      {
+        "caption": "potted green plant beside low wooden bookshelf",
+        "bbox": [
+          0.16,
+          0.04,
+          0.7,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall sheer-curtained window glowing with bright morning sun",
+        "bbox": [
+          0.08,
+          0.72,
+          0.76,
+          0.96
+        ]
+      }
     ]
   }
 }

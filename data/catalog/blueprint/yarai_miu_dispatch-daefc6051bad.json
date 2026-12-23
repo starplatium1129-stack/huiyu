@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_dispatch",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2391,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yarai_miu_dispatch",
     "characterId": "yarai_miu",
@@ -12,30 +12,45 @@
     "title": "矢来美羽 · 值班台的电话",
     "category": "工作",
     "description": "值班电话响起时，美羽把记录本翻到空白页，一边接听一边准备记下地点。",
-    "location": "security office",
-    "action": "值班电话响起时，美羽把记录本翻到空白页，一边接听一边准备记下地点",
+    "location": "夜间明亮整洁的安保值班室内办公桌前",
+    "action": "端坐值班台转椅上，一手握着黑色座机听筒贴耳倾听，另一手翻开空白值班记录本握笔准备记下时间地点，神情认真专注",
     "timeOfDay": "night",
     "lighting": "海上特区警备值班室暖黄台灯与监控屏幕幽蓝微光",
-    "camera": "crisp over-the-shoulder three-quarter dispatch-console angle past glowing status screens as she adjusts headset mic, medium close-up",
+    "camera": "eye-level three-quarter interior desk shot framed by nighttime security monitors",
     "mood": "认真",
-    "promptProse": "Shot from a crisp over-the-shoulder three-quarter perspective beside her multi-monitor security console, Miu adjusts her headset microphone while scanning live status reports with alert, poised focus under clean station lighting.",
+    "promptProse": "She sits attentively at a cluttered wooden dispatch desk inside a quiet security office late at night beneath cool overhead panels. One hand presses a black corded landline receiver steadily to her ear, while her opposite hand opens a lined logbook flat across the blotter holding a ballpoint pen poised above a blank page. Her focused eyes glance down intently toward the ruled sheet, fully absorbed in noting incoming details with calm reliability. Low-glowing CCTV monitors cast muted pale blue reflections across metal file cabinets, coiled telephone cords, and a ceramic coffee mug steaming softly beside a desk lamp. Dark exterior courtyard windows hold faint amber streetlight bokeh, grounding the earnest night-shift atmosphere cleanly.",
     "promptTokens": [
-      "security dispatch station",
-      "multi-monitor console",
-      "sitting",
-      "adjusting headset microphone",
-      "scanning glowing status reports",
-      "control panels and desk notes",
-      "clean indoor lighting",
-      "alert composed expression",
-      "over-the-shoulder",
-      "three-quarter view",
-      "medium close-up",
-      "depth of field"
+      "security office",
+      "dispatch desk",
+      "seated at desk",
+      "corded landline phone",
+      "open lined logbook",
+      "ballpoint pen",
+      "focused expression",
+      "downward gaze",
+      "cctv monitors",
+      "gooseneck desk lamp",
+      "warm amber pool",
+      "pale blue screen glow",
+      "metal file cabinets",
+      "ceramic coffee mug",
+      "coiled phone cord",
+      "night shift mood",
+      "dark courtyard window",
+      "streetlight bokeh",
+      "stacked clipboards",
+      "quiet interior",
+      "earnest reliability",
+      "three-quarter framing",
+      "cool overhead light",
+      "tidy workspace",
+      "subtle screen glare",
+      "calm concentration",
+      "photo background"
     ],
-    "animaCaption": "Shot from a crisp over-the-shoulder three-quarter angle past glowing dispatch monitors, Miu raises one hand to her headset microphone while scanning status reports with composed alertness.",
+    "animaCaption": "Late at night inside a tidy security office, she sits alert at a wide dispatch desk answering an incoming call. Pressing a dark corded telephone handset to her ear, she leans slightly forward with a pen poised neatly over an open lined logbook. Her calm serious gaze remains fixed on the fresh page, ready to record every reported detail swiftly. Surrounding desktop monitors emit pale blue light across stacked clipboards, steel filing drawers, and a warm glowing gooseneck lamp. Balanced horizontal framing contrasts quiet desk warmth against dark nocturnal window reflections.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -51,6 +66,41 @@
       "over_the_shoulder",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.9,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "open lined dispatch logbook and ballpoint pen",
+        "bbox": [
+          0.6,
+          0.37,
+          0.8,
+          0.62
+        ]
+      },
+      {
+        "caption": "black corded landline phone unit and desk lamp",
+        "bbox": [
+          0.36,
+          0.06,
+          0.78,
+          0.29
+        ]
+      },
+      {
+        "caption": "low-glowing security monitors along rear desk shelf",
+        "bbox": [
+          0.14,
+          0.69,
+          0.56,
+          0.95
+        ]
+      }
     ]
   }
 }

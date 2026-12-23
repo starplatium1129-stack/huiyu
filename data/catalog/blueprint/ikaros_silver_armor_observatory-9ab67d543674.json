@@ -1,41 +1,54 @@
 {
   "kind": "blueprint",
   "id": "ikaros_silver_armor_observatory",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3940,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "ikaros_silver_armor_observatory",
     "characterId": "ikaros",
     "outfitId": "apollon_battle",
-    "title": "伊卡洛斯 · 屋顶望远镜的第一颗星",
+    "title": "伊卡洛斯 · 屋顶观测台的第一颗星",
     "category": "奇幻日常",
-    "description": "薄暮过去，伊卡洛斯才把目镜往下调了一格。她穿着银色战甲，左眼的护目片露在侧光里，右手慢慢转动焦轮。屋顶风很小，她把翅膀拢起，免得擦到脚架。",
-    "location": "屋顶观测台",
-    "action": "低头对准目镜，右手轻转焦轮",
+    "description": "夜幕初降的屋顶观测台上，她半蹲俯身靠在金属三脚架旁，细心转动望远镜调焦轮，静静迎向初升的繁星。",
+    "location": "晚霞余韵未散的开阔屋顶天文观测台",
+    "action": "半蹲于观测台地坪微微俯身凑近望远镜目镜，右手轻稳转动金属焦轮，全神贯注仰望夜空星芒。",
     "timeOfDay": "夜幕初降",
-    "lighting": "余晖照在银甲边缘，仪表轻光",
-    "camera": "crisp three-quarter front-side rooftop angle keeping left-eye combat visor, telescope eyepiece, and twilight horizon clear, medium shot",
-    "mood": "静谧",
+    "lighting": "天际最后一抹紫橘暮光与深邃靛蓝夜幕交织，地面警示灯泛着微弱暖红光晕",
+    "camera": "微低斜侧视角，沿望远镜筒斜向延伸至广阔星空",
+    "mood": "静谧、辽阔、带着奇幻诗意的星空初逢",
     "promptTokens": [
-      "solo",
+      "kneeling beside telescope",
+      "adjusting focus knob",
+      "leaning toward eyepiece",
+      "looking upward",
+      "off-camera gaze",
+      "serene quiet expression",
       "rooftop observatory",
-      "leaning forward toward tripod telescope",
-      "turning focus wheel",
-      "silver armor",
-      "left-eye combat visor visible",
-      "folded wings",
-      "last strip of twilight",
-      "night sky",
-      "from side",
-      "three-quarter view",
-      "looking down",
-      "medium shot",
-      "depth of field"
+      "refractor telescope",
+      "wooden tripod",
+      "folding camp stool",
+      "open star atlas",
+      "red-filtered flashlight",
+      "brass lens caps",
+      "magnetic compass",
+      "concrete parapet",
+      "rooftop guardrail",
+      "misty mountain ridge",
+      "silhouetted roof vents",
+      "twilight dusk sky",
+      "early night stars",
+      "indigo violet horizon",
+      "faint red glow",
+      "cool ambient contrast",
+      "gentle night breeze",
+      "poetic sci-fi mood",
+      "candid angled framing",
+      "shallow depth of field"
     ],
-    "promptProse": "Captured from a crisp three-quarter front-side rooftop angle at dusk, Ikaros leans over a tripod telescope in silver armor turning the focus wheel with one hand while her left-eye combat visor stays clear beside the eyepiece and twilight rims her breastplate.",
-    "animaCaption": "Captured from a crisp three-quarter front-side rooftop angle in fading twilight, Ikaros leans to the tripod telescope turning the focus wheel with her left-eye visor glinting clear beside the eyepiece.",
+    "promptProse": "She kneels gently beside a tall brass-and-steel refractor telescope mounted on a wooden tripod across a rooftop observatory deck, leaning quietly toward the eyepiece turning the focus knob with a serene off-camera gaze skyward. A folding stool, clipped star atlas, and dim red flashlight ground the deck. A compass dial, scattered brass lens caps, a rolled cloth wipe, and faint scuff marks along the concrete parapet enrich the foreground texture. On the left a sturdy rooftop guardrail overlooks misty distant mountain ridges, on the right low domed ventilation units sit silhouetted against early stars, and in the background a twilight horizon blends deep indigo into fading violet-amber dusk. Cool starlight and residual dusk glow contrast softly with faint red lamp reflections as drifting night breeze stirs nearby antennas, shot from a candid angled view.",
+    "animaCaption": "She kneels beside a tall refractor telescope on a rooftop deck, leaning gently toward the eyepiece while adjusting the focus knob skyward. A folding stool, clipped star atlas, and dim red flashlight sit neatly nearby. Lens caps, a brass compass, wiping cloth, and concrete scuffs add realistic detail. A guardrail overlooks misty ridges on the left, dark roof vents sit on the right, and fading dusk blends into starry indigo sky behind. Cool twilight contrasts with soft red flashlight glow from a candid angled perspective.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -46,7 +59,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "telescope",
@@ -58,6 +71,41 @@
       "from_side",
       "three_quarter_view",
       "looking_down"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brass-and-steel refractor telescope mounted on a wooden tripod on the left",
+        "bbox": [
+          0.08,
+          0.04,
+          0.88,
+          0.38
+        ]
+      },
+      {
+        "caption": "open star atlas and dim red-filtered flashlight resting on the low parapet ledge",
+        "bbox": [
+          0.64,
+          0.66,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "indigo starry twilight sky stretching across the upper distant mountain horizon",
+        "bbox": [
+          0.04,
+          0.36,
+          0.36,
+          0.96
+        ]
+      }
     ]
   }
 }

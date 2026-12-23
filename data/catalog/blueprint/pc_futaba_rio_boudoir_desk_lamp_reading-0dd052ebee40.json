@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_futaba_rio_boudoir_desk_lamp_reading",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19025,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_futaba_rio_boudoir_desk_lamp_reading",
     "characterId": "futaba_rio",
     "outfitId": "nsfw_boudoir",
     "title": "双叶理央 · 暖灯书桌旁的深夜静思",
     "description": "深夜房间的书桌台灯投下一圈柔和暖光，理央卸下白大褂与发夹，披散长发侧坐在床尾矮凳上，手里仍捏着一本翻开的天体物理笔记。几何黑蕾丝束腰勾勒出克制而惊艳的轮廓，她推了推眼镜冷静地吐出一句玩笑，耳垂却悄悄透着红。",
-    "location": "亮着黄铜护眼台灯的深夜少女卧室",
-    "action": "侧坐床尾矮凳翻阅笔记，轻推眼镜抬眼淡然注视",
+    "location": "亮着黄铜护眼台灯的深夜少女卧室，木书桌旁陈列整齐书册",
+    "action": "侧坐在书桌边的木质矮凳上轻翻摊开的笔记本，指尖停在页角抬眼望向灯光边缘沉思",
     "timeOfDay": "深夜",
     "lighting": "书桌暖黄台灯侧打，形成细腻明暗层次",
-    "camera": "四分之三中景，书桌笔记与床角柔光入画",
+    "camera": "quiet moody interior shot across the bedroom desk framing warm brass lamp glow against cool night shadows",
     "mood": "理智外表下的反差诱惑、静谧亲密",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "desk_lamp",
@@ -33,19 +33,37 @@
       "warm_lighting"
     ],
     "promptTokens": [
-      "bedroom",
-      "warm desk lamp",
-      "sitting on stool",
-      "crossed legs",
-      "holding open notebook",
-      "adjusting glasses",
-      "subtle blush",
-      "night",
-      "chiaroscuro lighting",
-      "medium shot"
+      "cozy midnight bedroom",
+      "brass desk lamp",
+      "golden light pool",
+      "oak study desk",
+      "open graph notebook",
+      "stack of textbooks",
+      "ceramic mug",
+      "wooden pencils",
+      "low wooden stool",
+      "closed curtains",
+      "cool indigo shadows",
+      "bookshelf background",
+      "seated sideways",
+      "turning notebook page",
+      "thoughtful expression",
+      "off-camera gaze",
+      "quiet introspection",
+      "late night stillness",
+      "warm cool contrast",
+      "tactile paper",
+      "serene solitude",
+      "moody wide framing",
+      "shallow depth of field",
+      "soft lamp reflections",
+      "detailed interior",
+      "calm atmosphere",
+      "photo background",
+      "1girl"
     ],
-    "promptProse": "Under the focused warm cone of a brass desk lamp late at night, Rio Futaba sits with crossed legs on a low bedroom stool, an open physics notebook resting on one knee. She nudges her glasses up with one finger and meets the viewer's gaze calmly, though a faint blush warms her ears against the structured black lace corset and sheer stockings.",
-    "animaCaption": "Lit by a warm desk lamp, she sits cross-legged with an open notebook and adjusts her glasses while faintly blushing.",
+    "promptProse": "Inside a hushed bedroom long after midnight, a vintage brass desk lamp throws a rich golden pool across neat stacks of science journals and open graph notebooks. Seated sideways on a simple low wooden stool beside the desk edge, she rests one open page across her hand while turning the paper slowly. Cool indigo moonlight edges faintly past dark window curtains behind her, balancing the cozy amber circle glowing over pencils, bookmarks, and a ceramic mug. Her gaze lifts quietly toward the soft shadow beyond the lamp shade in calm, introspective late-night focus. The intimate wide framing celebrates quiet studious solitude, tactile paper warmth, and gentle nocturnal serenity.",
+    "animaCaption": "She sits sideways on a low wooden stool in a darkened bedroom lit softly by a warm brass desk lamp past midnight. Holding an open notebook delicately across her hands, she pauses mid-page with a thoughtful serene gaze toward the dimly lit wall. Neat stacks of textbooks, wooden pencils, and a matte ceramic mug gather within the soft golden pool of light on the oak desk. Deep indigo night shadows hug closed bedroom curtains and quiet framed bookshelves in the background. The moody wide framing captures hushed nocturnal introspection, warm-cool lighting harmony, and peaceful studious calm.",
     "negativeTokens": [],
     "nsfwTokens": [
       "black lace corset",
@@ -56,6 +74,41 @@
     "nsfwProse": "Geometric black lace straps and a fitted corset emphasize her curves above sheer black stockings and bare feet.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass desk lamp",
+        "bbox": [
+          0.24,
+          0.62,
+          0.6,
+          0.86
+        ]
+      },
+      {
+        "caption": "study desk",
+        "bbox": [
+          0.56,
+          0.44,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "notebook",
+        "bbox": [
+          0.48,
+          0.34,
+          0.66,
+          0.56
+        ]
+      }
     ]
   }
 }

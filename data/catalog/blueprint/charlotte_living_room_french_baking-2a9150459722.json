@@ -1,39 +1,54 @@
 {
   "kind": "blueprint",
   "id": "charlotte_living_room_french_baking",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2179,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "charlotte_living_room_french_baking",
     "characterId": "charlotte_dunois",
     "outfitId": "cozy_french_apron",
-    "title": "夏洛特 · 温暖厨房的法式甜点投喂",
+    "title": "夏洛特 · 暖阳厨房的法式甜点时刻",
     "category": "日常约会",
     "description": "弥漫着黄油与香草香气的厨房内，刚出炉的羊角面包金黄酥脆。夏洛特系着浅黄围裙，用白皙的手指轻轻擦去你鼻尖的面粉，眉眼弯弯地发出轻快笑声。",
-    "recommendedSize": "832x1216",
-    "location": "warm sun-drenched home kitchen",
-    "action": "系着浅黄围裙，用白皙的手指轻轻擦去你鼻尖的面粉，眉眼弯弯地发出轻快笑声",
+    "recommendedSize": "1536x960",
+    "location": "洒满午后阳光的温暖家庭厨房",
+    "action": "坐在木质餐厨岛台边的小凳上微微前倾，一手轻扶撒有细面粉的烤盘，另一手轻点桌边刚出炉的法式甜点笑意温婉。",
     "timeOfDay": "afternoon",
     "lighting": "cozy warm ambient kitchen lighting mixed with soft afternoon daylight",
-    "camera": "over-the-shoulder angle, three-quarter view, medium shot",
+    "camera": "warm side-angle view across the flour-dusted baking table with soft foreground bokeh",
     "mood": "温存与俏皮",
-    "promptProse": "Captured from a close over-the-shoulder three-quarter angle in a cozy sunlit kitchen, Charlotte Dunois wears her soft cotton baking apron beside a tray of golden croissants. She laughs tenderly as she reaches forward to wipe a speck of flour away in warm morning light.",
+    "promptProse": "She leans gently forward while seated on a pale oak stool beside a sun-drenched home kitchen island, resting one palm near a dusted marble pastry board. With her other hand, she lifts a delicate golden pastry from the cooling rack, eyes smiling warmly toward the tray rather than the camera. Rich afternoon sunshine pours across a wooden garden window, catching tiny drifting motes of baking flour and painting honey-gold highlights along her hair. Copper mixing bowls, scattered berries, a glass pitcher of milk, and warm ceramic plates crowd the inviting table. Soft sunlit grain and cream shadows build a tender, cozy baking scene.",
     "promptTokens": [
-      "kitchen",
-      "apron",
-      "baking",
-      "croissant",
-      "gentle smile",
+      "home kitchen",
+      "afternoon sun",
+      "oak stool",
+      "seated pose",
+      "leaning forward",
+      "pastry board",
       "flour dust",
-      "warm lighting",
-      "over-the-shoulder",
-      "three-quarter view",
-      "medium shot"
+      "golden pastries",
+      "wire cooling rack",
+      "off-camera gaze",
+      "warm smile",
+      "copper bowl",
+      "milk pitcher",
+      "fresh berries",
+      "ceramic plates",
+      "garden window",
+      "sunbeams",
+      "honey gold",
+      "cream palette",
+      "cozy baking",
+      "shallow depth",
+      "side angle",
+      "gentle warmth",
+      "soft shadows",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from an intimate over-the-shoulder three-quarter angle in a sunlit kitchen, Charlotte laughs tenderly in her baking apron beside fresh croissants as she reaches to dab a smudge of flour.",
+    "animaCaption": "She sits on an oak stool beside a sunlit kitchen island, leaning toward a flour-dusted marble pastry board. One hand rests lightly near the board while the other gestures toward fresh golden pastries on a wire rack. Warm afternoon sunlight floods through the garden window, illuminating floating flour dust and copper mixing bowls. Small bowls of berries, a glass milk pitcher, and ceramic plates fill the cozy workspace. Soft golden highlights and creamy tones evoke tender domestic warmth.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -47,6 +62,41 @@
       "over_the_shoulder",
       "three_quarter_view",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "pastry rack",
+        "bbox": [
+          0.6,
+          0.46,
+          0.82,
+          0.78
+        ]
+      },
+      {
+        "caption": "copper bowl",
+        "bbox": [
+          0.5,
+          0.1,
+          0.76,
+          0.28
+        ]
+      },
+      {
+        "caption": "garden window",
+        "bbox": [
+          0.1,
+          0.68,
+          0.48,
+          0.96
+        ]
+      }
     ]
   }
 }

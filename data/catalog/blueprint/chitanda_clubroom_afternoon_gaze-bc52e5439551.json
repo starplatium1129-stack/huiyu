@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chitanda_clubroom_afternoon_gaze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1481,
   "createdAt": null,
-  "updatedAt": "2026-11-22T01:48:55.068887900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "chitanda_clubroom_afternoon_gaze",
     "title": "千反田爱瑠 · 文集装订的最后一道线",
@@ -12,11 +12,11 @@
     "characterId": "chitanda_eru",
     "outfitId": "sfw_refined_daily",
     "description": "周末整理古典部文集，爱瑠穿淡紫衬衫和藏蓝背带长裙坐在活动室桌边。一手压住书脊，另一手将松开的装订线轻轻拉直；她停下来检查针脚，紫色双眼因发现不齐的一处而认真睁大。",
-    "location": "古典部活动室工作桌",
-    "action": "一手压书脊，一手拉直装订线，认真检查错位针脚。",
+    "location": "午后阳光斜照的古典部木质活动室工作桌",
+    "action": "端坐在工作桌前俯身低头，一手稳稳压住泛黄文集的书脊，一手捏紧蜡线细细检查针脚是否错位。",
     "timeOfDay": "afternoon",
     "lighting": "soft window light",
-    "camera": "three quarter view, medium shot",
+    "camera": "Side-angle waist-up framing across the cluttered wooden worktable, softly blurred sunlit bookshelves in the background, crisp focus on her hands and the open anthology spine.",
     "mood": "名门千金的宁静相伴",
     "sceneTags": [
       "sitting_at_table",
@@ -31,26 +31,39 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "At the old Classical Literature Club worktable, Chitanda sits on a wooden chair and presses the anthology flat beside its stitched spine. Her other hand pinches the short end of the binding thread close to one empty hole. Her violet eyes widen as she notices the uneven stitch. A spool, a spare needle and a ruler lie on the near edge among squared paper offcuts. Afternoon window light falls across the book and the pinched fold of her rolled lilac cuff. The club's glass-front cabinet and the remaining anthologies sit deeper in the room.",
+    "promptProse": "Seated at a scratched wooden worktable inside an old literary clubroom, she leans forward intently over a thick stack of freshly bound anthology pages. One hand presses firmly down along the exposed paper spine while her other fingers pull a taut length of waxed binding thread straight through the punched holes. Her dark eyes stay lowered with quiet concentration, inspecting every tiny stitch for alignment under the warm slant of late afternoon sunlight. Scattered brass binder clips, a wooden ruler, paper scraps, and ceramic mugs crowd the worn tabletop beside open reference notebooks. Golden dust motes float steadily through tall window beams, casting long gentle shadows across stacked volumes lining the aged walls.",
     "promptTokens": [
-      "sitting",
-      "chair",
-      "wooden table",
-      "book",
-      "thread",
-      "needle",
-      "paper stack",
-      "ruler",
-      "looking down",
-      "wide-eyed",
-      "window",
-      "sunbeam",
-      "school",
-      "three quarter view",
-      "medium shot"
+      "clubroom interior",
+      "afternoon sunlight",
+      "wooden worktable",
+      "seated pose",
+      "leaning forward",
+      "bookbinding",
+      "exposed book spine",
+      "waxed thread",
+      "stack of papers",
+      "downward gaze",
+      "focused expression",
+      "brass binder clips",
+      "wooden ruler",
+      "paper scraps",
+      "ceramic mug",
+      "open notebooks",
+      "tall bookshelves",
+      "dust motes",
+      "sunbeams",
+      "long shadows",
+      "warm palette",
+      "nostalgic mood",
+      "side-angle waist-up",
+      "shallow depth of field",
+      "natural window light",
+      "aged wood grain",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The open anthology lies flat on the table under her left palm. Her other hand draws one short length of thread just above the binding hole, and her gaze follows the stitches."
+    "animaCaption": "Seated at a worn wooden clubroom table, she leans forward to bind a thick paper anthology during a quiet afternoon. One hand steadies the exposed book spine while the other pulls waxed thread taut to check each stitch for alignment. Her eyes remain focused downward on the crisp paper edge in golden window light. Brass binder clips, a wooden ruler, paper offcuts, and open notebooks clutter the desk beside towering bookshelves. Dust motes drift through warm sunbeams in side-angle waist-up framing.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "anthology stack",
+        "bbox": [
+          0.56,
+          0.36,
+          0.82,
+          0.68
+        ]
+      },
+      {
+        "caption": "wooden ruler",
+        "bbox": [
+          0.68,
+          0.12,
+          0.84,
+          0.38
+        ]
+      },
+      {
+        "caption": "tall bookshelves",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.34
+        ]
+      }
+    ]
   }
 }

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_snowy_ruins_coffee_can_share",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 225,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "saber_alter_snowy_ruins_coffee_can_share",
-    "title": "黑呆 · 寒风断壁的热咖啡分享",
+    "title": "黑呆 · 寒风断壁的热咖啡",
     "category": "风雪温存",
     "characterId": "artoria_pendragon_alter",
     "description": "大雪纷飞的断壁残垣下，黑呆身披厚重的黑色大风衣，金发发髻在风雪中微颤。她手里握着两罐刚从自动售货机买来的滚烫罐装黑咖啡，将其中一罐重重地按进你的手心。暗金色的双眸微斜，傲慢中透着独属于暴君的霸道关怀——「拿着。如果因为寒冷而冻死在我的面前，那不仅是对我的侮辱，更是不可饶恕的死罪。」",
-    "location": "自动售货机旁的断壁避雪处",
-    "action": "在残墙下避雪，两手各持一罐热咖啡，将其中一罐递向同行者",
+    "location": "冬日雪夜自动售货机旁的残破断壁避雪处",
+    "action": "屈膝靠坐在积雪覆盖的断壁下方避风，双手各握一罐冒着微热白气的易拉罐热咖啡，低垂眼眸静静凝视着掌间升腾的热雾",
     "timeOfDay": "冬日雪夜",
     "lighting": "自动售货机投射出的明亮白光与暴雪倒影",
-    "camera": "atmospheric slightly low three-quarter angle beneath snowy ruined wall with warm coffee can offered forward in vending-machine glow, cowboy shot",
+    "camera": "wide nocturnal winter framing lit by the cool glow of an adjacent vending machine",
     "mood": "傲慢体贴",
     "sceneTags": [
       "snowy_ruins",
@@ -31,32 +31,82 @@
       "slightly_low_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Framed from a quiet slightly low three-quarter perspective beneath a snow-dusted ruined wall, Saber Alter cradles a sealed hot coffee can in each hand extending one toward the viewer as warm vending-machine glow cuts through snowy twilight.",
+    "promptProse": "Sheltered beneath a crumbling stone wall on a freezing winter night, she sits tucked neatly on an overturned wooden crate out of the biting wind. Each hand cradles a warm aluminum coffee can, wisps of delicate white steam curling upward from the metallic lids into the frosty air. Her head angles downward in quiet contemplation, eyes focused calmly on the comforting warmth radiating across her fingertips rather than the darkened street beyond. Just beside the broken masonry, a snow-dusted vending machine casts a cool pale-cyan rectangle across thick drifts and swirling snowflakes. The gentle interplay of icy blue street glow and the warm amber tin labels lends the desolate ruin an understated, quiet tenderness.",
     "promptTokens": [
-      "coffee can",
-      "snow",
+      "solo",
+      "1girl",
+      "seated",
+      "sheltering",
+      "leaning back",
+      "holding cans",
+      "canned coffee",
+      "steam",
+      "looking down",
+      "calm expression",
+      "winter night",
+      "falling snow",
+      "snowdrifts",
+      "ruined wall",
+      "broken masonry",
+      "wooden crate",
       "vending machine",
-      "hair bun",
-      "cowboy shot",
-      "offering can",
-      "visible breath",
-      "vending light",
-      "pov",
-      "slightly low angle",
-      "three-quarter view",
-      "foreshortening",
+      "cool blue glow",
+      "frost",
+      "cold air",
+      "urban ruins",
+      "nocturnal lighting",
+      "dual light tones",
+      "soft bokeh",
+      "snowflakes",
+      "quiet atmosphere",
+      "fantasy winter",
       "depth of field"
     ],
     "negativeTokens": [
       "readable labels"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_winter_coffee",
     "coverageTags": [
       "date",
       "winter",
       "coffee"
     ],
-    "animaCaption": "Framed from a quiet slightly low three-quarter shelter angle in glowing vending-machine light against drifting snow, she holds a hot coffee can in each gloved hand extending one toward you through pale winter breath."
+    "animaCaption": "She sits sheltered against a crumbling snowy brick wall during a quiet winter night, holding two warm canned coffees. Thin wisps of white steam drift slowly upward from the warm tins into the crisp freezing darkness. Her gaze lowers thoughtfully toward the steaming cans, her composed expression softened slightly by the gentle heat. A glowing vending machine beside the broken masonry lights thick falling snow and frosted concrete rubble in pale blue. Cool nocturnal shadows wrap the quiet alcove in calm, austere serenity.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a snow-dusted glowing vending machine illuminating the icy alleyway",
+        "bbox": [
+          0.12,
+          0.04,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "a pair of warm coffee cans emitting thin curls of white steam",
+        "bbox": [
+          0.5,
+          0.44,
+          0.66,
+          0.62
+        ]
+      },
+      {
+        "caption": "crumbling stone masonry piled thickly with freshly fallen snow",
+        "bbox": [
+          0.06,
+          0.62,
+          0.92,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "yami_boyfriend_shirt_stoic_blush",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1771,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "yami_boyfriend_shirt_stoic_blush",
-    "title": "金色暗影 · 晨光窗台的白衬衫与微红面颊",
+    "title": "金色暗影 · 晨光窗台的静默与微红",
     "characterId": "golden_darkness",
     "outfitId": "boyfriend_shirt_lingerie",
     "adult": false,
     "category": "展会纪念",
-    "action": "双手抱膝坐在窗台阳光下，宽大白衬衫半裹在前身，金发化拳垂在身侧，面无表情却耳尖泛红",
-    "camera": "medium shot, eye-level, soft depth of field",
+    "action": "双手抱膝安静坐在阳光洒满的凸窗台上，面容沉静却耳尖微红，目光淡然望向窗外微风",
+    "camera": "bright side-lit bay window framing emphasizing clean morning rays, cream cushions, and calm profile",
     "lighting": "明净晨光穿过透明玻璃窗倾泻在窗台，金发与衬衫泛起清澈高光",
     "location": "洒满温暖晨曦的起居室木质凸窗台",
     "mood": "清冷娇羞",
     "timeOfDay": "早晨",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "living_room",
       "window_sill",
@@ -36,28 +36,72 @@
     ],
     "description": "清晨安静的客厅里，小暗双膝微蜷坐在宽阔的木质窗台上。宽大松垮的男士白衬衫被她紧紧护在胸前，露出一侧白皙精巧的肩头。身旁一缕金发化作拳头微微垂下，赤足踩在窗台软垫上，迎着晨光望向你，虽维持着冷淡神情，两颊却透出难以掩饰的淡粉红晕。",
     "promptTokens": [
-      "living room",
-      "window sill",
-      "sitting",
-      "knees to chest",
-      "bare shoulders",
-      "barefoot",
-      "floor length hair",
-      "hair intakes",
-      "soft blush",
-      "kuudere",
-      "morning light",
-      "lens flare",
-      "soft shadows",
-      "holding shirt",
-      "hair fist",
-      "blushing ears",
-      "medium shot"
+      "photo background",
+      "sunlit wooden bay window",
+      "seated hugging knees",
+      "stoic calm expression",
+      "faint rosy ear blush",
+      "bright morning sunlight",
+      "pale oak window frame",
+      "cream alcove cushions",
+      "ceramic morning mug",
+      "swaying green treetops",
+      "sheer window reflections",
+      "outward quiet gaze",
+      "floating morning dust motes",
+      "shallow depth of field",
+      "realistic living room",
+      "clean crisp daylight",
+      "gentle golden rim light",
+      "quiet introverted poise",
+      "side window framing",
+      "muted ivory and gold",
+      "warm wood grain sill",
+      "peaceful dawn stillness",
+      "soft morning shadows",
+      "airy domestic sanctuary",
+      "tender subtle contrast",
+      "calm bright morning"
     ],
-    "promptProse": "Seated on the sunny wooden windowsill with her knees drawn up, Yami holds an oversized white dress shirt closely across her chest. While her long golden hair partially shapes into a protective fist beside her, her ruby-red eyes gaze forward with a faintly blushing, stoic expression.",
+    "promptProse": "Clear golden morning sunlight fills a quiet living room bay window lined with neat pale cushions and pale oak framing. Seated compactly with both arms wrapped calmly around her drawn-up knees, she rests her back gently against the paneled alcove wall while a faint rosy blush warms her ears and cheeks. Her composed, stoic gaze drifts silently outward through sheer pane reflections toward bright leafy treetops swaying in the breeze, never glancing at the camera. A small ceramic mug rests beside her knee as radiant dust motes shimmer softly in the dawn light. Pure morning light and crisp oak framing soften quiet reserve with gentle, understated dawn warmth.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She draws her knees up and holds the shirt across her chest while a protective hair fist rests beside her."
+    "animaCaption": "She sits neatly on a sunlit wooden bay window seat with her arms wrapped calmly around her knees. Resting lightly against the pale oak frame, she keeps a serene stoic expression softened only by a delicate hint of rosy blush. Bright morning sun pours across clean cream cushions and a small ceramic mug placed nearby. Her quiet eyes look calmly outward through the glass toward sunlit treetops outside. Clean morning shadows and crisp golden light lend effortless quiet warmth.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bay window seat",
+        "bbox": [
+          0.56,
+          0.08,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "sunlit window glass",
+        "bbox": [
+          0.06,
+          0.54,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "ceramic morning mug",
+        "bbox": [
+          0.58,
+          0.16,
+          0.72,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yui_r18_sofa_morning_hoodie",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 353,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yui_r18_sofa_morning_hoodie",
     "characterId": "yuigahama_yui",
-    "title": "由比滨结衣 · 晨光厨房的笨拙早餐",
-    "description": "二十岁以上成年后的结衣端着煎坏的早餐回到客厅，独自蜷坐在晨光沙发里。珊瑚粉宽大连帽衫前襟敞开，一腿屈起藏在下摆中；盘边融化的黄油滴到大腿内侧，她红着脸用两根手指擦去，丰满胸线随慌乱呼吸起伏。她把焦边煎蛋藏到盘底小声保证——「焦掉的我会负责……这个意外也会自己收拾，不许笑。」",
+    "title": "由比滨结衣 · 晨光沙发的笨拙早餐",
+    "description": "明媚清晨的居家客厅内，她抱膝蜷坐在布艺沙发上小心托着早餐盘，偏头望向阳光洒亮的木质茶几。",
     "outfitId": "dog_pajamas",
     "sceneTags": [
       "kitchen",
@@ -20,24 +20,36 @@
       "frying_pan",
       "dog_ears"
     ],
-    "promptProse": "Yui steadies the breakfast plate with one hand and wipes butter from her inner thigh with the other, curled on the sunlit sofa in her open coral hoodie.",
+    "promptProse": "She curls sideways on a plush fabric living room sofa, carefully balancing a ceramic breakfast plate with both hands while peering off-camera toward a tilted butter knife on the coffee table edge. A golden slice of toast, a tiny glass dish of melting butter, and a steaming mug of cocoa sit in the foreground. Casual morning clutter includes crumpled paper napkins, a stray bread crumb trail on the cushion, and a television remote tucked beside a checkered throw. To the left hang sheer white curtains glowing in strong morning light, to the right stretches a potted indoor fig tree, and behind her fades a tidy dining corner. Bright sunbeams cut across soft indoor shadows as steam curls upward from the cocoa, captured from a candid low three-quarter angle.",
     "promptTokens": [
-      "adult",
-      "open coral hoodie",
-      "topless",
-      "knee up",
-      "embarrassed",
-      "eggs",
-      "plate",
-      "sofa",
-      "morning",
-      "puppy patch",
-      "cream hood lining",
-      "curled up",
-      "holding plate",
-      "wiping thigh",
-      "window light",
-      "medium shot"
+      "curling on sofa",
+      "holding breakfast plate",
+      "off-camera gaze",
+      "looking at table",
+      "sunny living room",
+      "plush fabric couch",
+      "morning breakfast",
+      "golden toast",
+      "melting butter dish",
+      "steaming cocoa mug",
+      "crumpled paper napkins",
+      "bread crumbs",
+      "checkered throw",
+      "tv remote",
+      "sheer white curtains",
+      "potted fig tree",
+      "dining corner",
+      "bright morning sunbeams",
+      "soft indoor shadows",
+      "rising steam",
+      "cozy domestic mood",
+      "cheerful warmth",
+      "low angle",
+      "three-quarter candid framing",
+      "depth of field",
+      "airy lighting",
+      "lived-in home",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -46,16 +58,51 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "由比滨家客厅沙发",
-    "action": "蜷坐晨光沙发，连帽衫敞开，一手端早餐盘、一手擦去大腿内侧融化黄油",
+    "location": "阳光满溢的客厅布艺沙发",
+    "action": "蜷坐在柔软布艺沙发角落，双手端稳盛着烤土司与果酱的瓷盘，低头微微鼓腮查看滑落桌边的黄油刀",
     "timeOfDay": "清晨",
-    "lighting": "warm morning window light across the sofa cushions",
-    "camera": "medium shot",
-    "mood": "笨拙温馨",
-    "recommendedSize": "1152x1536",
+    "lighting": "清透金黄晨光透过薄纱窗帘铺满沙发靠垫与茶几表面",
+    "camera": "斜侧微低视角构图，烘托慵懒温暖的晨间生活气息",
+    "mood": "憨厚可爱、轻松暖意",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
-    "animaCaption": "One hand steadies the breakfast plate while the other wipes the melted butter from her thigh."
+    "animaCaption": "She curls sideways on a plush fabric sofa, balancing a ceramic breakfast plate while glancing off-camera at a tilted butter knife. Golden toast, melting butter in a glass dish, and steaming cocoa anchor the foreground. Crumpled napkins, stray crumbs, and a remote near a checkered throw add clutter. Bright sheer curtains glow left, a potted fig tree sits right, and a dining corner fades behind. Morning sunbeams cross soft shadows as delicate steam rises, framed from a low three-quarter angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing sheer white curtains left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "breakfast toast plate and cocoa mug",
+        "bbox": [
+          0.58,
+          0.56,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "potted indoor fig tree on the right",
+        "bbox": [
+          0.12,
+          0.72,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

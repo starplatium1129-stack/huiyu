@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "iroha_shopping_hairband_mirror",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 362,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:25:47.195552800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "iroha_shopping_hairband_mirror",
-    "title": "一色彩羽 · 商业街试戴发饰的镜前戏谑",
+    "title": "一色彩羽 · 精品店镜前的午后小憩",
     "category": "街头约会",
     "characterId": "isshiki_iroha",
     "outfitId": "casual_shopping_date",
-    "description": "周末逛街约会。彩羽穿着松垮粉红毛衣露出一侧香肩，头上戴着刚挑的猫耳毛绒发箍。她双手托腮靠在饰品店镜子前朝你眨眼放电，小恶魔魅力拉满，引得周围路人频频侧目。",
-    "location": "商场精品首饰店镜前",
-    "action": "试戴猫耳发箍双手托腮朝镜中眨眼放电，露肩毛衣娇艳可爱",
+    "description": "周末午后的商场精品饰品店内，她坐在高脚圆凳上轻托下巴，望着镜中微亮的陈列架与光斑。",
+    "location": "商场精品饰品店镜前木台",
+    "action": "斜坐在镜前高脚圆凳上，单手托腮望向镜侧陈列盒，另一手轻拨镜台上的小绒布托盘",
     "timeOfDay": "周末午后",
-    "lighting": "首饰店明亮暖白的环形灯与镜面反射",
-    "camera": "medium shot, front view, eye level",
-    "mood": "约会心机、绝对可爱",
+    "lighting": "暖色射灯从上方斜洒，镜面折射出柔亮高光与浅淡倒影",
+    "camera": "越肩斜角构图，焦点落在镜面侧影与台面陈列物",
+    "mood": "轻松俏皮、午后慵懒",
     "sceneTags": [
       "shopping",
       "accessories",
@@ -31,22 +31,37 @@
       "off_shoulder",
       "cute"
     ],
-    "promptProse": "Inside a warmly lit shopping boutique, Iroha tries on a cute cat-ear headband and winks playfully directly toward the viewer with both hands resting against her blushing cheeks.",
+    "promptProse": "She perches sideways on a cushioned round stool at a boutique vanity counter, resting her chin in one palm while turning her gaze off-camera toward a velvet display tray on the mirror ledge. A tall brass-framed mirror, a ceramic trinket dish, and a small glass perfume tester sit in the foreground along the glossy countertop. Beside them lie folded paper price tags, a curled shopping receipt, and a stray pastel gift bag handle peeking from under the tray. On the left rise tiered acrylic jewelry shelves, on the right hangs a soft display curtain, and behind her stretches the blurred sunlit mall corridor. Warm overhead spotlights cast crisp rim highlights across her hair as tiny dust motes drift in the reflection, framed from a candid over-the-shoulder diagonal angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "shopping mall",
-      "boutique",
-      "front view",
-      "cat ear headband",
-      "hands on cheeks",
-      "winking",
-      "playful smile",
-      "blush",
-      "store lighting",
-      "warm lighting",
-      "medium shot",
-      "eye level"
+      "perching on stool",
+      "resting chin on hand",
+      "off-camera gaze",
+      "looking aside",
+      "boutique interior",
+      "vanity counter",
+      "brass-framed mirror",
+      "velvet display tray",
+      "ceramic trinket dish",
+      "perfume bottle",
+      "price tags",
+      "shopping receipt",
+      "acrylic shelves",
+      "display curtain",
+      "sunlit mall corridor",
+      "depth of field",
+      "warm overhead spotlights",
+      "mirror reflection",
+      "soft rim light",
+      "dust motes",
+      "candid angle",
+      "over-the-shoulder angle",
+      "diagonal composition",
+      "afternoon atmosphere",
+      "playful mood",
+      "calm indoor lighting",
+      "wooden countertop",
+      "cinematic framing",
+      "photo background"
     ],
     "negativeTokens": [
       "mirror",
@@ -54,7 +69,7 @@
       "2girls",
       "clone"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -64,7 +79,42 @@
       "date"
     ],
     "allowRepeatedSubject": true,
-    "animaCaption": "Standing in the warmly lit boutique facing the viewer, Iroha wears a cute cat-ear headband and winks playfully with both palms resting lightly against her blushing cheeks.",
-    "compositionIntent": "single"
+    "animaCaption": "She perches sideways on a cushioned stool before a boutique vanity counter, resting her chin in one palm and glancing off-camera at a velvet tray. A brass-framed mirror, ceramic trinket dish, and glass tester bottle anchor the foreground surface. Scattered price tags, a curled receipt, and a small shopping bag edge add everyday clutter. Tiered display shelves line the left, a soft curtain frames the right, and a sunlit mall corridor blurs behind. Warm spotlights shimmer across the mirror glass as dust motes drift, captured from an over-the-shoulder diagonal angle.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brass-framed boutique mirror on the vanity",
+        "bbox": [
+          0.1,
+          0.56,
+          0.68,
+          0.92
+        ]
+      },
+      {
+        "caption": "velvet display tray with trinket dish",
+        "bbox": [
+          0.64,
+          0.48,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "tiered acrylic display shelves on the left",
+        "bbox": [
+          0.14,
+          0.03,
+          0.72,
+          0.24
+        ]
+      }
+    ]
   }
 }

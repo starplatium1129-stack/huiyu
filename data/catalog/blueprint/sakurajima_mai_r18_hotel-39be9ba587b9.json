@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_r18_hotel",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 45,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sakurajima_mai_r18_hotel",
-    "title": "樱岛麻衣 · 酒店私密·兔女郎的半解时刻",
+    "title": "樱岛麻衣 · 海景套房的深夜微醺",
     "category": "成人",
     "characterId": "sakurajima_mai",
     "description": "二十岁以上成年后的麻衣结束夜间拍摄，独自在海景酒店套房卸下黑丝绒兔女郎装。侧拉链停在腰际，她坐在床沿将一侧罩杯向下拨开，黑丝长腿交叠后又缓慢分开；城市灯海映在窗上，她红着脸仍保持女演员般的镇定——「镜头已经关了……现在只准记住真正的我，笨蛋。」",
-    "location": "高级海景酒店套房",
-    "action": "坐在柔软的大床边缘，兔女郎连体衣拉链微解，黑丝包裹的双腿自然交叠，眼神娇羞迷离",
+    "location": "高级海景酒店套房大床边缘",
+    "action": "优雅坐在柔软大床边缘双腿自然斜叠，一手轻撑床垫另一手轻晃酒杯偏头望向落地窗海面夜景",
     "timeOfDay": "深夜",
     "lighting": "床头暖色壁灯与窗外月光交织，柔和漫反射勾勒曼妙身材",
-    "camera": "cowboy shot, three-quarter view",
+    "camera": "intimate elevated side framing, moody amber lamp and blue sea night",
     "mood": "妩媚诱人",
     "sceneTags": [
       "hotel_bedroom",
@@ -24,22 +24,37 @@
       "soft_lighting",
       "sheer_tights"
     ],
-    "promptProse": "Adult Mai sits with crossed legs on the hotel bed, lowering one cup of her unzipped bunny suit with one hand, the other supporting her. Warm wall light meets moonlight from the window.",
+    "promptProse": "Seated with poised elegance along the cushioned edge of a king-size bed in a quiet oceanfront hotel suite, she crosses her legs naturally sideways while bracing one palm gently on the crisp ivory duvet. Her free hand tilts a delicate crystal stemware glass holding pale amber liquid beside a soft golden reflection. Turning her head gracefully to the side toward towering floor-to-ceiling windows, she gazes across shimmering moonlit sea swells with a calm, teasing half-smile. Warm low light from a minimalist bedside sconce balances cool sapphire reflections drifting in from the distant coastline. Plush dark curtains, polished walnut paneling, and hushed midnight stillness wrap the suite in refined allure.",
     "promptTokens": [
-      "black velvet bunny suit",
-      "black fishnet pantyhose",
-      "sitting",
-      "bed",
-      "hotel",
-      "city lights",
-      "breast slip",
-      "cowboy shot",
+      "photo background",
+      "oceanfront hotel suite",
+      "king size bed",
+      "crisp ivory duvet",
+      "seated edge pose",
       "crossed legs",
-      "moonlight",
-      "warm lighting"
+      "crystal wine glass",
+      "palm on mattress",
+      "sideways glance",
+      "teasing half smile",
+      "floor to ceiling window",
+      "moonlit ocean view",
+      "distant coastal lights",
+      "bedside wall sconce",
+      "warm amber glow",
+      "cool sapphire night",
+      "walnut wall panels",
+      "plush carpet",
+      "drawn sheer drapes",
+      "refined luxury",
+      "midnight stillness",
+      "elevated side framing",
+      "balanced contrast",
+      "poised elegance",
+      "shallow depth",
+      "intimate mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "soft lighting, bedroom, sensual, blushing",
@@ -51,6 +66,41 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "One hand supports her on the bed while she sits with crossed legs."
+    "animaCaption": "She sits gracefully along the edge of a plush hotel bed overlooking a moonlit ocean nightscape. Supporting one palm on the crisp ivory duvet, she gently swirls a crystal glass while glancing sideways through expansive floor-to-ceiling windows. Her composed, subtly teasing half-smile catches soft amber warmth from a minimalist bedside lamp against cool sapphire sea light. Sleek walnut wall panels, plush floor carpet, and drawn sheer drapes create refined midnight depth behind her. The elevated side framing blends high-floor tranquility with intimate poised elegance.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "plush king-size hotel bed with crisp ivory duvet",
+        "bbox": [
+          0.44,
+          0.02,
+          0.98,
+          0.72
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling window overlooking moonlit ocean night",
+        "bbox": [
+          0,
+          0.56,
+          0.72,
+          1
+        ]
+      },
+      {
+        "caption": "delicate crystal glass held near bedside warm glow",
+        "bbox": [
+          0.38,
+          0.5,
+          0.56,
+          0.62
+        ]
+      }
+    ]
   }
 }

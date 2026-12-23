@@ -1,40 +1,59 @@
 {
   "kind": "blueprint",
   "id": "mako_hot_spring_peek_clumsy_log_switch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1140,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "从冒烟的替身木桩后慌乱探身，手握苦无遮掩胸口，面红耳赤窘迫大喊",
-    "camera": "medium shot, eye-level comedic framing, dense steam depth",
+    "action": "屈膝蹲伏在冒烟的替身木桩后方，双手轻抓粗糙树皮探出半张脸望向温泉池方向",
+    "camera": "斜侧角偷拍感机位，前景摇曳的温泉白雾与竹叶虚化",
     "category": "搞笑名场面",
     "characterId": "hitachi_mako",
     "coverageTags": [
       "stealth"
     ],
-    "description": "水雾蒸腾的露天天然温泉浴池边，圆木替身桩正冒着青烟。茉子手忙脚乱地从假山岩石后探出半个身子，紧身忍者服因为水汽浸润半贴在丰满娇躯上。她一手握着苦无，一手护在胸前，脸蛋红透得像煮熟的龙虾，猫嘴窘迫地大喊——「才、才没有借着潜行侦察偷看呢！在下是正经在执行警卫任务！木桩……木桩只是意外发动啦！」",
+    "description": "傍晚热气缭绕的山野露天温泉假山后，她慌忙蹲伏在冒着白烟的木桩后方，双手抱紧木桩边沿偷瞄水面，满脸窘迫泛红。",
     "id": "mako_hot_spring_peek_clumsy_log_switch",
-    "lighting": "温泉水雾中灯笼透出的暖黄柔光与暮色天光",
-    "location": "山野露天温泉热气腾腾假山后",
-    "mood": "反差娇羞",
+    "lighting": "暮色蓝调空气与石灯笼温暖橘光穿过浓密水蒸气",
+    "location": "傍晚山野热气腾腾的露天温泉假山与竹篱边",
+    "mood": "慌张俏皮、搞笑生动",
     "negativeTokens": [],
     "outfitId": "ninja_suit",
-    "promptProse": "Mako peers around the smoking substitution log with a kunai held low in her left hand and her right hand against her chest. Warm lantern light catches her embarrassed face through the bath steam.",
+    "promptProse": "Crouching clumsily behind a steaming mossy wooden decoy log wedged near the warm spring rocks, she grips the rough bark tightly and peeks sideways toward the misty pool surface. A small cedar bucket holding a folded paper charm and a wooden ladle rest tipped slightly over wet river stones beside the mossy stone edge. Scattered fallen maple leaves, beaded condensation along the bamboo fence, and drifting curls of white smoke add lively clutter to the rocky nook. To the left, glowing stone garden lanterns illuminate swirling vapor over dark mineral water, while tall shadowed pine trunks rise behind the split-bamboo wall on the right. Warm lantern amber fights cool evening blue as dense steam eddies quickly in a candid angled shot.",
     "promptTokens": [
-      "kunai",
-      "log",
-      "smoke",
-      "embarrassed",
-      "hot spring",
-      "steam",
-      "holding kunai",
-      "hand on chest",
-      "blush",
-      "lantern light",
-      "medium shot"
+      "outdoor hot spring",
+      "crouching behind wooden log",
+      "off-camera gaze",
+      "peeking sideways",
+      "steaming decoy log",
+      "rough tree bark",
+      "wet river stones",
+      "cedar wooden bucket",
+      "wooden water ladle",
+      "fallen maple leaves",
+      "bamboo privacy fence",
+      "stone garden lantern",
+      "warm amber glow",
+      "swirling white steam",
+      "dark mineral water",
+      "towering pine trees",
+      "dusk blue lighting",
+      "warm-cool steam contrast",
+      "playful comedic mood",
+      "flustered energy",
+      "drifting smoke motion",
+      "candid angled framing",
+      "shallow depth of field",
+      "lush mountain scenery",
+      "damp moss textures",
+      "rustic traditional atmosphere",
+      "misty bokeh",
+      "foreground bamboo leaves",
+      "evening twilight",
+      "outdoors"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "hot_spring",
       "steam",
@@ -47,7 +66,42 @@
       "ahoge"
     ],
     "timeOfDay": "傍晚",
-    "title": "常陆茉子 · 温泉雾气的替身术自爆",
-    "animaCaption": "Her left hand holds the kunai low while her right rests at her chest beside the smoking log."
+    "title": "常陆茉子 · 露天温泉的烟雾木桩",
+    "animaCaption": "She crouches awkwardly behind a steaming wooden decoy log beside damp hot-spring rocks, gripping the rough bark while peeking sideways toward the misty water. A small cedar bucket, wooden ladle, and wet river stones sit near her feet. Fallen maple leaves, water droplets on the bamboo fence, and drifting smoke fill the cluttered stone alcove. Warm stone lanterns glow across steaming water on the left while dark pine trees climb past the bamboo wall to the right. Golden lantern light mixes with cool dusk blue as curling steam drifts rapidly in a candid angled frame.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming mossy wooden log propped beside damp volcanic hot-spring rocks",
+        "bbox": [
+          0.46,
+          0.14,
+          0.88,
+          0.44
+        ]
+      },
+      {
+        "caption": "cedar wooden bucket and ladle resting next to fallen maple leaves",
+        "bbox": [
+          0.68,
+          0.66,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "glowing stone garden lantern illuminating swirling mist beside bamboo fence",
+        "bbox": [
+          0.16,
+          0.7,
+          0.56,
+          0.94
+        ]
+      }
+    ]
   }
 }

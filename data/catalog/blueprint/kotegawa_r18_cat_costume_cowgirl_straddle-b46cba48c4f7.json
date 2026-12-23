@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_r18_cat_costume_cowgirl_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1265,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:25:49.757873800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "跪坐软垫猫娘皮革连体服抹胸拉链半崩溢乳，双手戴猫爪护胸，猫尾扫过腿间自抚娇喘",
+    "action": "安静地跪坐在铺着厚实软垫的休息室角落，一手轻扶垫面保持平衡，微微偏头望向身旁滚落的小闹钟与窗外夜色。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "from below, medium shot",
+    "camera": "微斜侧低角度构图，借由一排储物柜与软垫线条突出空间的安静私密。",
     "category": "深层欢愉",
     "characterId": "kotegawa_yui",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "私密更衣室厚厚的体操软垫上，唯被迫穿上了那件极度羞耻的猫娘紧身皮革连体服。由于身材过于丰满，胸前的抹胸拉链被沉甸甸的巨乳撑得险些崩开，雪白软肉被紧紧勒出迷人的弧度（flesh squeeze），呼之欲出。头上戴着毛茸茸的黑猫耳发箍，身后一条细长的黑猫尾轻轻扫动。她单膝跪坐在软垫上，双手戴着可爱的猫爪手套捧住胸口，猫尾尖端不经意间拂过自己大腿内侧与湿热秘处。强烈的异样敏感让这位平时严厉的风纪委员整个人瘫软颤抖，小虎牙轻咬红唇，金褐色的双眸泛着动情泪花发出甜软求饶的猫咪娇喘——「呜喵……才没有叫出来……这种衣服……不知羞耻……可是身体停不下来了……哈啊……！」",
+    "description": "深夜安静的运动休息室厚软垫上，她拘谨而轻柔地跪坐休息，微凉的月光穿过高窗在垫面铺出柔和蓝白光斑。",
     "id": "kotegawa_r18_cat_costume_cowgirl_straddle",
     "kreaStyleHint": "r18_sensual_cg",
-    "lighting": "更衣室头顶暖黄柔光打在紧身黑皮革高光与雪白软肉上的强烈视觉反差",
-    "location": "更衣室地毯厚体操软垫上",
-    "mood": "极乐沉沦",
+    "lighting": "角落暖黄应急小灯与高窗透入的冷白月光交错，营造安静清晰的对比。",
+    "location": "深夜微光的运动休息室厚软垫区",
+    "mood": "微羞、克制、在夜晚寂静里渐渐放缓呼吸的安宁。",
     "negativeTokens": [],
     "nsfwProse": "Her tight strapless black leather cat leotard strains open at the front zipper to frame bursting cleavage, paired with a black cat-ear headband, plush paw mittens pressed to her chest, black thigh-high stockings, and a costume tail sweeping between her thighs.",
     "nsfwTokens": [
@@ -35,21 +35,39 @@
       "black thighhighs"
     ],
     "outfitId": "cat_costume",
-    "promptProse": "Seen from a slightly low angle on a cushioned gym mat inside a private dressing room, Yui kneels with parted knees, biting her lip with teary, mortified flush under warm overhead lighting.",
+    "promptProse": "She kneels shyly on a thick padded gym mat resting atop the muted carpet of a quiet locker lounge late at night, resting one hand against the cushioned corner while glancing off-camera toward the cool moonlight filtering through high frosted glass. Nearby on the low wooden bench sit a digital desk clock, a chilled plastic sports bottle, and a neat coiled jump rope. after-hours clutter grounds the room, including faint chalk specks along the mat seam, minor scuffs near the steel bench legs, a discarded paper label, and dust motes lingering in the moonbeam. Left, pale blue shadows sweep across rows of closed vents, right, a warm wall lamp emits an amber glow, and behind, dark recessed doorways settle into silence. Cool moonlight contrasts with sparse warm fixture light, in a candid low angled perspective.",
     "promptTokens": [
-      "kneeling",
-      "spread legs",
-      "hands on chest",
-      "biting lip",
-      "teary eyes",
-      "heavy blush",
-      "dressing room",
-      "gym mat",
-      "warm lighting",
-      "from below",
-      "medium shot"
+      "locker lounge",
+      "night",
+      "photo background",
+      "thick gym mat",
+      "kneeling pose",
+      "off-camera gaze",
+      "looking at window",
+      "hand on cushion",
+      "digital desk clock",
+      "sports bottle",
+      "jump rope",
+      "wooden bench",
+      "high frosted window",
+      "moonlight beam",
+      "small amber lamp",
+      "metal vents",
+      "scuff marks",
+      "chalk specks",
+      "dust motes",
+      "dark doorway",
+      "cool blue shadows",
+      "sparse warm glow",
+      "shy calm",
+      "after-hours silence",
+      "candid low angle",
+      "angled framing",
+      "natural clutter",
+      "intimate space",
+      "muted tones"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_room",
@@ -67,8 +85,43 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "古手川唯 · 更衣室软垫猫娘紧身抹胸拉链半崩与猫尾抚弄破防",
-    "animaCaption": "Kneeling on the thick dressing-room gym mat in a strapless black leather cat leotard with its front zipper strained open over overflowing cleavage, she presses her plush paw mittens against her chest with tearful blush as the costume cat tail brushes between her parted thighs.",
-    "compositionIntent": "single"
+    "title": "古手川唯 · 休息室软垫上的深夜静坐",
+    "animaCaption": "She kneels on a thick padded gym mat in a quiet locker lounge at night, one hand steadying on the cushion while gazing off-camera toward cool moonlight from high frosted glass. A digital clock, sports bottle, and coiled jump rope sit nearby. Faint chalk specks, scuffed bench legs, and drifting dust ground the room. Closed vents sit in shadow on the left, a small amber lamp glows on the right, and dark doorways recede behind her. Moonlight meets warm wall light in a candid angled shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "digital desk clock and chilled sports bottle on low bench",
+        "bbox": [
+          0.58,
+          0.68,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "high frosted window pouring pale moonlight beam into lounge",
+        "bbox": [
+          0.09,
+          0.04,
+          0.44,
+          0.26
+        ]
+      },
+      {
+        "caption": "neat coiled jump rope resting beside thick padded mat edge",
+        "bbox": [
+          0.74,
+          0.08,
+          0.92,
+          0.3
+        ]
+      }
+    ]
   }
 }

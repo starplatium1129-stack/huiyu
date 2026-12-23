@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_scholar_study",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 745,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_scholar_study",
     "characterId": "zhuang_fangyi_arknights",
-    "title": "庄方宜 · 把周末行程画给你看",
-    "description": "家中书桌前，庄方宜穿青瓷交领与墨蓝长裙，俯身在空白便笺上画简洁的路线草图。她停下笔把纸转向你，另一只手压住纸角，眼里有一起出门的期待。画面不要求可读文字。",
+    "title": "庄方宜 · 午后书桌旁的周末路线手稿",
+    "description": "午后阳光照进安静书房，她坐在书桌前微微侧身，指尖轻点手绘的周末出行草图，眉眼带着温和商量的笑意。",
     "category": "相伴日常",
-    "location": "家中书桌",
-    "action": "将画好的路线草图转向镜头，抬头与你商量",
-    "mood": "安静投入的亲近与期待",
-    "lighting": "书桌侧面的午后窗光",
+    "location": "阳光斜照、文具齐整的居家木质书桌",
+    "action": "端坐在木质书桌转椅上，一手扶住铺平的路线草图纸角，一手握笔轻点标记地点，望向桌面草图。",
+    "mood": "舒朗、细致、充满期待的周末规划感",
+    "lighting": "午后暖阳穿过百叶窗洒在手绘草图与桌面木纹上，阴影柔和通透",
     "timeOfDay": "下午",
-    "camera": "medium shot, slightly high-angle three-quarter desk view overlooking her hand-drawn route map",
+    "camera": "桌侧斜俯视角，将摊开的草图与彩色便签放在前景焦点，呈现自然温馨的规划时刻",
     "outfitId": "yan_scholar_robe",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "desk",
       "paper",
@@ -34,26 +34,78 @@
       "looking_up"
     ],
     "promptTokens": [
-      "drawing",
-      "route map",
+      "seated",
+      "study desk",
+      "photo background",
+      "looking down",
+      "off-camera gaze",
+      "hand-drawn map",
+      "route sketch",
       "pen",
-      "desk",
-      "afternoon",
-      "holding sketch",
-      "holding pen",
-      "looking up",
-      "afternoon light",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view"
+      "marker cup",
+      "brass ruler",
+      "tea tumbler",
+      "sticky tabs",
+      "eraser crumbs",
+      "timetable slips",
+      "stacked books",
+      "slatted blinds",
+      "cork pinboard",
+      "postcards",
+      "afternoon sunlight",
+      "warm paper tone",
+      "soft shadows",
+      "floating dust",
+      "planning mood",
+      "cozy study",
+      "slightly elevated angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "relaxed"
     ],
-    "promptProse": "Framed from an inviting slightly high three-quarter perspective beside her afternoon study desk, Zhuang Fangyi angles a hand-sketched route map toward the viewer, steadying one corner while holding her pen and looking up with an affectionate smile.",
+    "promptProse": "Seated forward in a wooden study chair with her forearm resting along the desk edge, she leans toward a hand-drawn weekend route sketch spread across the blotter while pointing gently at a circled landmark with her pen. Right beside the map lie a ceramic pen cup brimming with colored markers, a compact brass ruler, and a small glass tea tumbler. Curled sticky tabs, eraser crumbs, and two printed train timetable slips clutter the neat workspace corner. Stacked hardcover reference volumes rise neatly along the left edge, warm slatted blinds slant sunlight from the right, and a framed cork pinboard filled with postcard prints hangs softly in the background. Bright afternoon sunbeams illuminate warm paper textures against cool room shadows while dust drifts gently inside a slightly elevated diagonal candid shot.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from a cozy slightly high three-quarter angle beside the sunlit study desk, Zhuang Fangyi pins one corner of her hand-drawn weekend route sketch flat while holding her pen in the other hand. Looking up with a warm smile, she shares the outing plan in slanting afternoon light."
+    "animaCaption": "Sitting forward at a wooden study desk, she looks down at a hand-drawn weekend route sketch while lightly marking a spot with her pen. A ceramic cup of markers, brass ruler, and glass tea tumbler sit next to the sheet. Sticky tabs, eraser crumbs, and timetable slips add authentic desk clutter. Stacked reference books anchor the left, slatted blinds cast light from the right, and a postcard corkboard hangs behind. Golden window light warms paper textures against soft shadows in a slightly elevated diagonal candid view.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a hand-drawn route sketch map with sticky tabs on the desk",
+        "bbox": [
+          0.58,
+          0.24,
+          0.9,
+          0.66
+        ]
+      },
+      {
+        "caption": "stacked hardcover reference books along the desk edge",
+        "bbox": [
+          0.16,
+          0.02,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "slatted window blinds filtering afternoon daylight",
+        "bbox": [
+          0.04,
+          0.7,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

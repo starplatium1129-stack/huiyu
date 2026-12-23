@@ -1,47 +1,58 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_is_academy_locker_room_tie",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2734,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "charlotte_dunois_is_academy_locker_room_tie",
     "characterId": "charlotte_dunois",
     "outfitId": "is_academy_uniform",
-    "title": "夏洛特 · 更衣室百叶窗下的校服心跳",
+    "title": "夏洛特 · 更衣室百叶窗的午后微光",
     "category": "校园高光",
     "description": "IS学园训练场后方安静的更衣室内，夕阳透过百叶窗在更衣柜前拉出条条光影。夏洛特正穿上专属的法式校服，领口系带尚未打好，衬衫微敞露出白皙细腻的肌肤。微汗打湿了她的鬓角，看见进门的身影，平时温柔体贴的少女瞬间手足无措，红着小脸急忙系紧领带，眼中却溢满了心动的小鹿乱撞。",
-    "action": "在更衣室整理法式校服，衬衫微敞微汗湿鬓角，羞涩转头掩住胸口",
-    "recommendedSize": "832x1216",
-    "location": "school locker room with open lockers and wooden benches in afternoon light",
+    "action": "安静坐在木质长凳边缘微偏头理顺鬓角发丝，双颊带浅浅红晕，目光柔和望向斜照的光带",
+    "recommendedSize": "1536x960",
+    "location": "百叶窗透光的校园更衣室与长木凳旁",
     "timeOfDay": "afternoon",
     "lighting": "warm amber sunset light filtering through slatted window blinds",
-    "camera": "over-the-shoulder angle, looking back, cowboy shot",
+    "camera": "Soft afternoon locker-room composition striped with warm shutter shadows",
     "mood": "浪漫温存",
-    "promptProse": "Framed from an over-the-shoulder angle beside an open metal locker in afternoon light, Charlotte Dunois pauses halfway through fastening her academy uniform shirt collar. Warm sunset stripes from the window blinds fall across her exposed collarbone and golden ponytail as she glances back in flustered charm.",
+    "promptProse": "Inside a quiet school locker room during late afternoon, she perches politely on the edge of a warm wooden bench between tall rows of brushed metal lockers. Lifting one slender hand gently to tuck a soft lock of hair behind her ear, she smiles shyly sideways toward parallel golden slats of sunlight crossing the tiled floor. Cool louvered blinds break bright afternoon glare into rhythmic stripes washing over open locker doors, neatly folded sports towels, and pale canvas bags. Faint chalky dust motes drift slowly across the quiet corridor between benches, deepening the hushed nostalgic pause after final classes end. Balanced warm light and soft slate shadows wrap the ordinary room in delicate, unassuming tranquility.",
     "promptTokens": [
       "1girl",
       "solo",
-      "side ponytail",
-      "orange eyes",
-      "school uniform",
-      "shirt",
-      "open collar",
-      "bare shoulders",
-      "collarbone",
-      "locker room",
-      "lockers",
-      "sunset",
-      "window blinds",
-      "heavy blush",
-      "flustered",
-      "over-the-shoulder",
-      "looking back",
-      "cowboy shot"
+      "seated",
+      "wooden bench",
+      "tucking hair",
+      "shy smile",
+      "looking aside",
+      "off-camera gaze",
+      "lightly flushed",
+      "school locker room",
+      "metal lockers",
+      "louvered blinds",
+      "striped sunlight",
+      "afternoon",
+      "dust motes",
+      "canvas gym bag",
+      "tiled floor",
+      "warm light bands",
+      "cool shadows",
+      "nostalgic mood",
+      "quiet hallway",
+      "horizontal framing",
+      "shallow depth of field",
+      "photo background",
+      "soft contrast",
+      "calm sanctuary",
+      "after school",
+      "crisp detail",
+      "gentle warmth"
     ],
     "negativeTokens": [],
-    "animaCaption": "Caught from an over-the-shoulder angle as golden light stripes the locker room through window blinds, Charlotte pauses while buttoning her IS academy shirt collar and looks back with a startled blush.",
+    "animaCaption": "She sits calmly on a polished wooden bench inside a quiet school locker room bathed in striped afternoon sunlight. Lightly tucking a soft strand of hair behind her ear, she turns a shy, gentle smile sideways toward warm light bands sliced by louvered window blinds. Open metal locker doors, neat canvas gym bags, and folded sports linens rest cleanly along the narrow corridor behind her. Floating dust motes shimmer softly through golden shafts stretching smoothly across cool tiled flooring. Peaceful shadows and nostalgic tones turn the empty late-day hallway into a soft, reflective sanctuary.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -55,6 +66,50 @@
       "over_the_shoulder",
       "looking_back",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished wooden locker room bench",
+        "bbox": [
+          0.64,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "rows of brushed metal lockers with open doors",
+        "bbox": [
+          0.06,
+          0.04,
+          0.64,
+          0.34
+        ]
+      },
+      {
+        "caption": "louvered window casting striped afternoon light",
+        "bbox": [
+          0.04,
+          0.68,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "canvas gym bag resting along bench corner",
+        "bbox": [
+          0.56,
+          0.68,
+          0.84,
+          0.9
+        ]
+      }
     ]
   }
 }

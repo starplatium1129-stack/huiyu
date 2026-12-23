@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_salon_balcony_wine_swirl",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2520,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "epsilon_salon_balcony_wine_swirl",
     "characterId": "epsilon_shadow",
@@ -12,36 +12,82 @@
     "title": "厄普西隆 · 名流沙龙的微醺执盏",
     "category": "社交名媛",
     "description": "四越顶级宴会厅的二楼贵宾回廊上。厄普西隆侧身轻倚雕花漆木栏杆，指尖优雅轻摇高脚杯中深红酒液，居高临下俯瞰宴会厅里受四越商会摆布的王都权贵，眼神深邃而冷艳。",
-    "recommendedSize": "832x1216",
-    "location": "luxurious mezzanine VIP balcony adorned with carved balustrades and gilded chandeliers",
-    "action": "侧身轻倚雕花漆木栏杆，指尖优雅轻摇高脚杯中深红酒液",
+    "recommendedSize": "1536x960",
+    "location": "缀满雕花石栏与鎏金吊灯的豪华夹层露台",
+    "action": "侧身轻倚雕花漆木栏杆，指尖优雅轻摇盛满深红酒液的高脚杯，垂眸欣赏杯中光泽",
     "timeOfDay": "night",
     "lighting": "soft chandelier glow casting amber sparkles on silk fabric and gold embroidery",
-    "camera": "cowboy_shot",
+    "camera": "Sophisticated low-angle mezzanine shot capturing glowing gilded chandeliers hanging across the grand hall behind her.",
     "mood": "冷艳优雅",
-    "promptProse": "Epsilon leans against the carved railing of the indoor mezzanine above the grand ballroom, swirling red wine in one hand and looking down with composed confidence. Amber chandelier light catches the silk and gold embroidery while the ballroom extends below her.",
+    "promptProse": "She leans with poised elegance against a carved lacquered balustrade lining an opulent mezzanine balcony overlooking a glittering evening salon. Two delicate fingertips swirl a slender crystal wine glass, sending deep crimson reflections dancing inside the tilted bowl as she gazes down at the liquid. Behind her, soaring gilded chandeliers scatter warm golden radiance across arched marble columns and velvet-draped gallery alcoves. Soft bokeh from distant banquet candles floats gracefully across the deep mahogany shadow planes. The quiet upper terrace exudes refined aristocratic allure, hushed confidence, and gleaming nocturnal grandeur.",
     "promptTokens": [
-      "balcony",
-      "wine glass",
-      "holding glass",
-      "red wine",
-      "swirling glass",
-      "smug",
-      "confident",
-      "cowboy shot",
-      "indoors",
-      "ballroom",
-      "chandelier",
-      "railing",
+      "1girl",
+      "solo",
       "leaning",
+      "carved balustrade",
+      "holding wine glass",
+      "crimson wine",
+      "swirling glass",
       "looking down",
-      "warm lighting"
+      "poised expression",
+      "mezzanine balcony",
+      "gilded chandelier",
+      "marble arches",
+      "grand salon",
+      "velvet drapes",
+      "mahogany paneling",
+      "warm golden light",
+      "candlelight bokeh",
+      "night",
+      "indoor",
+      "elegant atmosphere",
+      "luxury interior",
+      "burgundy palette",
+      "shallow focus",
+      "low angle",
+      "refined mood",
+      "rich shadows"
     ],
     "negativeTokens": [],
-    "animaCaption": "Leaning against the carved mezzanine railing, she swirls her wine above the ballroom and its amber chandeliers.",
+    "animaCaption": "On an elevated VIP balcony framed by carved balustrades, she leans gracefully sideways with one hand holding a crystal goblet of deep crimson wine. Slowly swirling the glass, she watches shimmering amber highlights curl across the dark liquid with a calm, poised expression. Behind her, magnificent gilded chandeliers bathe tall marble arches and dark paneling in rich golden luminosity. Warm unfocused candlelights twinkle far below in the quiet grand hall. Aristocratic elegance, warm gold and burgundy palette, refined bokeh, dramatic low-angle framing.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender crystal wine glass filled with crimson liquid",
+        "bbox": [
+          0.4,
+          0.56,
+          0.58,
+          0.68
+        ]
+      },
+      {
+        "caption": "grand gilded chandelier glowing above the arched hall",
+        "bbox": [
+          0.02,
+          0.06,
+          0.36,
+          0.38
+        ]
+      },
+      {
+        "caption": "carved lacquered balustrade stretching across the balcony",
+        "bbox": [
+          0.58,
+          0.02,
+          0.96,
+          0.96
+        ]
+      }
+    ]
   }
 }

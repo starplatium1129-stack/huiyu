@@ -1,45 +1,57 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_office_sofa_nap_dusk",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2665,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "rikuhachima_aru_office_sofa_nap_dusk",
     "characterId": "rikuhachima_aru",
     "outfitId": "outlaw_waistcoat_shirt",
     "title": "陆八魔阿露 · 事务所沙发的黄昏浅眠",
     "category": "办公日常",
-    "description": "黄昏斜阳洒在便利屋事务所老旧而温馨的皮沙发上。阿露褪去了厚重的羽毛毛领大衣，只穿着修身帅气的深红西装马甲与白衬衫，领带微微松开。她侧卧在沙发上小憩，夕阳将她酒红色的长发染得如晚霞般璀璨。睡梦中嘴角微微翘起，吐露着无防备的安稳与纯粹。",
-    "recommendedSize": "832x1216",
-    "location": "Problem Solver 68 office with vintage sofa at golden sunset",
-    "action": "睡梦中嘴角微微翘起，吐露着无防备的安稳与纯粹",
+    "description": "金红色黄昏斜照的事务所里，她无防备地斜倚在复古皮质沙发上陷入浅眠，嘴角带着一丝安稳的笑意。",
+    "recommendedSize": "1536x960",
+    "location": "晚霞满窗的复古风事务所皮质沙发角落",
+    "action": "斜靠在柔软宽大的复古沙发扶手边闭眼浅眠，双手放松搭在抱枕边缘，唇角微微上扬。",
     "timeOfDay": "sunset",
-    "lighting": "intense warm amber sunset filling the office with nostalgic golden glow",
-    "camera": "quiet slightly high three-quarter side angle across leather office couch, warm sunset blinds, medium shot",
-    "mood": "宁静与幽微",
-    "promptProse": "Viewed from a quiet, slightly elevated three-quarter side angle beside the worn leather couch in the Problem Solver office, Aru naps peacefully with her coat off and tie loosened as golden sunset rays slant through dusty blinds across her serene face.",
+    "lighting": "浓郁金橙色夕阳透过宽窗倾泻满室，复古木家具背面沉入温暖棕褐阴影",
+    "camera": "略低斜侧中近景，柔和虚化前方堆积文件与茶几",
+    "mood": "慵懒、安心、卸下架子后难得的松弛与纯粹",
+    "promptProse": "She rests deeply asleep reclined sideways along a worn vintage sofa, tucking her cheek gently against a plump corduroy pillow while her peaceful closed-eye expression softens into a faint unguarded smile. A scarred mahogany coffee table nearby supports a half-empty porcelain teacup, an overturned brass desk bell, and a neat stack of tied envelopes. Curled sticky notes, a folded newspaper drooping over the armrest edge, scattered paperclips, and a stray fountain pen add lively office clutter. On the left broad paneled windows flood the room with syrupy sunset gold across dusty venetian blinds, on the right an overloaded bookshelf leans beside a tall potted ficus, and in the background a frosted glass office door glows softly with corridor dusk. Rich amber evening beams contrast deeply with cool umber indoor shadows as golden dust floats slowly across the sofa cushion, shot from a candid angled viewpoint.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "suit vest",
-      "white shirt",
-      "loosened necktie",
-      "lying on leather sofa",
-      "office",
-      "dusty blinds",
-      "sunset",
-      "golden hour",
-      "sleeping peacefully",
-      "from side",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "sleeping on sofa",
+      "reclining sideways",
+      "eyes closed",
+      "soft unguarded smile",
+      "resting on pillow",
+      "vintage office interior",
+      "worn leather sofa",
+      "corduroy pillow",
+      "mahogany coffee table",
+      "porcelain teacup",
+      "brass desk bell",
+      "tied envelope stack",
+      "sticky notes",
+      "folded newspaper",
+      "scattered paperclips",
+      "venetian window blinds",
+      "crowded bookshelf",
+      "tall potted ficus",
+      "frosted glass door",
+      "golden sunset dusk",
+      "rich amber sunbeams",
+      "deep umber shadows",
+      "floating dust motes",
+      "peaceful relaxed mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a quiet slightly elevated three-quarter side angle beside the worn office couch, Aru naps peacefully in her waistcoat and loosened tie as golden sunset filters through blinds.",
+    "animaCaption": "She sleeps reclined sideways on a worn vintage sofa, cheek resting against a corduroy pillow with a faint relaxed smile. A mahogany coffee table holds a half-empty teacup, brass bell, and tied envelopes. Sticky notes, a drooping newspaper, paperclips, and a stray pen add casual clutter. Sunlit windows cast golden dust through blinds on the left, a crowded bookshelf and ficus stand right, and a frosted office door glows behind. Amber sunset beams contrast with warm umber shadows and floating dust from a candid angle.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -56,6 +68,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.22,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "mahogany coffee table holding a half-empty teacup and tied envelopes in the foreground",
+        "bbox": [
+          0.64,
+          0.56,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "broad paneled windows spilling golden dusk light through venetian blinds on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "overloaded wooden bookshelf beside a potted ficus plant on the right",
+        "bbox": [
+          0.1,
+          0.7,
+          0.58,
+          0.96
+        ]
+      }
     ]
   }
 }

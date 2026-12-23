@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_bamboo_forest_prank",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 25,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "hu_tao_bamboo_forest_prank",
     "title": "胡桃 · 翠竹幽径捉迷藏",
     "category": "灵动日常",
     "characterId": "hu_tao",
     "description": "轻策庄青翠葱郁的竹林小径上，斑驳的晨光洒在青石板上。胡桃身穿休闲毛衣与百褶短裙，倚在一根粗壮翠竹后探出半边身子，将食指轻抵唇边做出噤声的手势，狡黠的大眼睛里满是想要吓人一跳的俏皮笑意——「嘘——！不要出声！本堂主这次一定要好好吓七七一跳！」",
-    "location": "轻策庄竹林幽径",
-    "action": "倚在粗壮翠竹后探出半边身子，食指轻抵唇边做噤声手势，眼神充满恶作剧笑意",
+    "location": "晨光轻洒的幽静竹林石径",
+    "action": "倚在粗壮翠竹后探出半边身子，食指轻抵唇边做噤声手势，侧眸含笑望向林间小径",
     "timeOfDay": "上午",
     "lighting": "竹叶缝隙漏下的斑驳明亮阳光",
-    "camera": "playful dutch angle, three-quarter view framed by foreground bamboo stalks, cowboy shot",
+    "camera": "Horizontal forest-path framing with layered green bamboo foreground",
     "mood": "俏皮灵动",
     "sceneTags": [
       "bamboo_grove",
@@ -33,31 +33,81 @@
       "foreground",
       "depth_of_field"
     ],
-    "promptProse": "Caught from a playful tilted three-quarter angle framed by softly blurred bamboo stalks in the foreground, she peeks around a thick trunk with one finger at her lips and the other hand braced on the bamboo as dappled morning light hits her mischievous smile.",
+    "promptProse": "Along a quiet morning bamboo path, she leans playfully around the smooth green trunk of a thick bamboo stalk, resting one shoulder against the cool culm. With her index finger lightly pressed against her lips in a hushed gesture, she glances mischievously down the curving stone trail into the dappled mist. Slender bamboo stalks rise in dense overlapping ranks around her, their slender leaves catching bright ribbons of late-morning sunlight. Moss-edged flagstones wind past fallen golden leaves, adding rich earthy texture beneath the towering canopy of fresh emerald green. Soft forest haze lingers between the distant groves, giving the lively moment a bright, airy depth filled with quiet woodland charm.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "leaning against bamboo",
       "peeking",
-      "shushing",
-      "smile",
-      "bamboo forest",
-      "morning",
-      "cowboy shot",
       "finger to lips",
-      "hand on bamboo",
+      "playful smile",
+      "mischievous expression",
+      "looking aside",
+      "off-camera gaze",
+      "bamboo forest",
+      "thick bamboo stalk",
       "stone path",
-      "dappled sunlight",
-      "dutch angle",
-      "three-quarter view",
-      "blurred foreground",
-      "depth of field"
+      "mossy flagstones",
+      "fallen leaves",
+      "morning sunlight",
+      "dappled light",
+      "forest mist",
+      "emerald foliage",
+      "layered depth",
+      "soft bokeh",
+      "natural lighting",
+      "serene path",
+      "outdoor scene",
+      "fantasy woodland",
+      "horizontal framing",
+      "vibrant greens",
+      "airy atmosphere",
+      "tranquil background",
+      "rim light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual_liyue_street",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Caught from a playful tilted three-quarter angle past foreground bamboo stalks, one finger rests at her lips while her other hand braces against the trunk."
+    "animaCaption": "She leans half-hidden behind a thick green bamboo stalk beside a winding stone path in a sunlit forest. Her shoulder rests lightly against the bamboo as she presses one finger near her lips, glancing sideways down the misty trail with a playful grin. Dense layers of tall bamboo culms and crisp green leaves surround her in natural morning shade. Dappled sunlight falls across mossy flagstones and scattered pale leaves along the quiet walkway. Soft blue-green mist drifts between the far trunks, creating bright atmospheric depth across the peaceful bamboo grove.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "thick smooth green bamboo trunk in foreground",
+        "bbox": [
+          0.02,
+          0.22,
+          0.98,
+          0.42
+        ]
+      },
+      {
+        "caption": "moss-edged curving stone path with fallen leaves",
+        "bbox": [
+          0.72,
+          0.06,
+          0.98,
+          0.94
+        ]
+      },
+      {
+        "caption": "dense misty bamboo grove in far background",
+        "bbox": [
+          0.04,
+          0.66,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

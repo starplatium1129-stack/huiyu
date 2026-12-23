@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_sfw_priestess_memorial_lamp",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3246,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "skadi_arknights_sfw_priestess_memorial_lamp",
     "characterId": "skadi_arknights",
@@ -12,11 +12,11 @@
     "title": "斯卡蒂 · 潮声礼堂的第一盏灯",
     "category": "潮汐仪典",
     "description": "礼堂地面的潮水刚退，斯卡蒂赤足跨上第一层石阶，把手中的小灯放到宽阔的台沿。白色礼服的折纹随步子移开，金丝饰片和脚链接住高窗照下的一点晨光。",
-    "location": "潮汐礼堂内的石阶祭台",
-    "action": "赤足跨上石阶，把小灯放到台沿",
+    "location": "清晨微光漫入的潮汐礼堂石阶祭台",
+    "action": "屈膝跪坐在清凉石阶祭台边缘，双手稳稳将点亮的玻璃小灯轻放于石沿，目光望向远方海雾",
     "timeOfDay": "清晨",
     "lighting": "高窗斜下冷色晨光，灯与金丝饰片带一点暖色",
-    "camera": "侧后全身，石阶保留前后关系",
+    "camera": "Tall solemn vertical architectural view ascending stone chapel steps",
     "mood": "专注敬重",
     "sceneTags": [
       "white_dress",
@@ -34,35 +34,83 @@
       "from_behind",
       "full_body"
     ],
-    "promptProse": "Skadi steps barefoot onto a stone dais to set a small lamp on the ledge. Her white floor-length priestess gown falls in sculpted pleats beneath its layered veil. Gold filigree and a delicate ankle chain catch the cool daylight entering high above the damp floor.",
-    "animaCaption": "Her toes settle on the first dry step as one hand steadies the lamp on the stone.",
+    "promptProse": "Inside a towering coastal stone sanctuary at early dawn, she kneels gracefully along the cold slate step beside a weathered memorial altar. With both hands cradling a small brass-framed glass lamp, she sets the steady amber flame smoothly onto the smooth ledge while gazing serenely toward the pale sea mist beyond. High vaulted stone arches rise dramatically above her silhouette, echoing thin ribbons of cool blue morning fog drifting silently through narrow arched openings. Distant surf glimmers softly along the horizon far past tall weathered pillars draped with pale sea salt stains. The tiny golden lantern flame anchors the vast cool cathedral in quiet reverence, devotion, and timeless ocean solitude.",
+    "animaCaption": "She kneels serenely beside a weathered stone altar step inside a towering coastal sanctuary at early dawn. Setting a small glowing brass glass lamp steadily along the cold slate ledge, she turns her calm, solemn gaze out toward misty blue morning waters. Monumental vaulted stone arches and salt-stained pillars soar high overhead, fading softly into pale dawn haze. Slender beams of cool silver sunlight slice quietly down between the tall columns toward the damp floor tiles. The warm golden candlelight contrasts deeply with the vast cool stone hall, evoking hushed reverence and oceanic peace.",
     "promptTokens": [
       "1girl",
       "solo",
-      "white dress",
-      "long dress",
-      "veil",
-      "anklet",
-      "barefoot",
-      "walking",
-      "holding",
-      "lamp",
-      "stairs",
-      "stone floor",
-      "window",
-      "dawn",
-      "from behind",
-      "full body"
+      "kneeling",
+      "placing lamp",
+      "looking aside",
+      "off-camera gaze",
+      "solemn expression",
+      "small glass lamp",
+      "warm flame",
+      "stone altar",
+      "slate steps",
+      "coastal sanctuary",
+      "vaulted arches",
+      "tall pillars",
+      "sea mist",
+      "early dawn",
+      "cool blue fog",
+      "silver sunlight",
+      "amber glow",
+      "vertical architecture",
+      "grand scale",
+      "ocean horizon",
+      "damp stone",
+      "quiet reverence",
+      "fantasy cathedral",
+      "dramatic depth",
+      "soft shadows",
+      "serene solitude",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.46,
+      0.24,
+      0.9,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "small glowing brass glass lamp on stone ledge",
+        "bbox": [
+          0.64,
+          0.56,
+          0.78,
+          0.74
+        ]
+      },
+      {
+        "caption": "weathered stone altar and ascending slate steps",
+        "bbox": [
+          0.62,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "soaring vaulted stone arches in coastal mist",
+        "bbox": [
+          0.02,
+          0.04,
+          0.52,
+          0.96
+        ]
+      }
     ]
   }
 }

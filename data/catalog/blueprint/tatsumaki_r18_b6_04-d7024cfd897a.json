@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_r18_b6_04",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1602,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
   "data": {
     "id": "tatsumaki_r18_b6_04",
-    "title": "战栗的龙卷 · 顶层防核卧室床单上的绝顶崩坏自持",
+    "title": "战栗的龙卷 · 顶层宅邸的微光夜眠",
     "category": "私密自持",
     "characterId": "tatsumaki",
-    "description": "从来不允许自己露出软弱的最高战力。龙卷浑身赤裸躺在凌乱的大床上，整张床被念动力压得吱呀作响。手指在泥泞不堪的湿穴深处急速抽弄，娇小的身躯剧烈弓起颤抖，眼角溢出傲娇到极致的委屈泪水——「吹雪那家伙都有人保护……为什么我必须要保护所有人……哈啊……我也想要……被狠狠疼爱啊……」",
-    "location": "龙卷专属豪宅大床·深夜",
-    "action": "仰卧床单全裸手指插穴自抚，念力微压床铺，娇小身躯弓起抽泣绝顶",
+    "description": "深夜俯瞰整座城市的顶层极简卧室里，她放松地靠坐在蓬松深色大床上，四周悬浮着几本无意识飘起的书册与微弱碧绿光晕。",
+    "location": "顶层极简卧室全景落地窗旁",
+    "action": "安静蜷靠在极简大床蓬松的深色靠枕间闭目小憩，一手轻搭在温润床头边沿，周围几只水晶杯与薄册因微弱念力轻轻悬停半空。",
     "timeOfDay": "night",
-    "lighting": "床面附近的绿色念动力微光，寝室其余区域保持暗部",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "窗外深蓝夜空与城市细碎金灯勾勒宽大床榻轮廓，几缕微弱碧绿念力萤光漂浮在阴影里。",
+    "camera": "略低广角斜侧视角，突出挑高落地窗与浩瀚夜景下的独处静谧。，宽画幅",
+    "mood": "高处独处、深夜宁静、微弱萤光、松弛疲惫",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,18 +30,39 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "Tatsumaki fingers herself on the bed, green telekinesis pressing the mattress beneath her as tears run down her face. The green glow stays near the bed, leaving the rest of the bedroom dark.",
+    "promptProse": "She rests curled back against plush charcoal pillows atop a wide minimalist platform bed in a penthouse bedroom at night, one relaxed hand tucked beside a bolster while her peaceful half-closed eyes look away toward sprawling city lights far beyond the glass. Near the slate nightstand hover a frosted glass of water and an open paperback suspended by green translucent aura flickers, beside a resting wireless lamp dimmed. Clutter lingers quietly, including a sleek folded throw blanket athe mattress corner, a trinket dish holding hair clips, and soft ripples stirring asheer ceiling-height drapery. On the left towering concrete architectural panels carry minimal recessed strip lighting, while on the right panoramic corner windows reveal endless sparkling metropolitan towers, and deep sky stretches across the background. Cool midnight urban gcontrasts faint emerald luminescence against plush shadowy bedding as suspended motes drift gently, from a candid angle.",
     "promptTokens": [
-      "on back",
-      "green aura",
-      "bed",
-      "crying",
-      "masturbation",
-      "medium shot",
-      "soft lighting"
+      "penthouse minimalist bedroom",
+      "wide platform bed",
+      "curled against charcoal pillows",
+      "off-camera gaze",
+      "half-closed peaceful eyes",
+      "looking at city lights",
+      "slate bedside nightstand",
+      "floating water glass",
+      "hovering open paperback",
+      "faint green aura flickers",
+      "dim wireless lamp",
+      "folded throw blanket",
+      "ceramic trinket dish",
+      "sheer ceiling-height drapery",
+      "concrete architectural panels",
+      "recessed strip lighting",
+      "panoramic corner windows",
+      "sparkling night cityscape",
+      "dark midnight sky",
+      "cool urban glow",
+      "faint emerald luminescence",
+      "warm cool contrast",
+      "floating dust motes",
+      "high-altitude solitude",
+      "candid low angle",
+      "wide angled perspective",
+      "shallow depth of field",
+      "cinematic night lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -59,6 +80,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her legs parted, green telekinesis presses the mattress while its glow stays close to the bed."
+    "animaCaption": "She rests curled against charcoal pillows on a minimalist penthouse bed at night, relaxing peacefully while gazing toward sprawling city lights beyond panoramic windows. Near the slate nightstand hover a water glass and an open book surrounded by faint green aura flickers beside a dim lamp. Clutter includes a folded blanket, hair clips in a dish, and rippling sheer drapery. Concrete panels stand left, panoramic night windows stretch right, and dark sky fills the background. Cool urban glow contrasts faint emerald sparks across deep shadows in a candid low angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating book and glass glowing with faint green aura",
+        "bbox": [
+          0.28,
+          0.04,
+          0.68,
+          0.3
+        ]
+      },
+      {
+        "caption": "panoramic window overlooking sparkling night skyline",
+        "bbox": [
+          0.06,
+          0.62,
+          0.64,
+          0.97
+        ]
+      },
+      {
+        "caption": "minimalist slate nightstand with dimmed lamp",
+        "bbox": [
+          0.58,
+          0.68,
+          0.9,
+          0.95
+        ]
+      }
+    ]
   }
 }

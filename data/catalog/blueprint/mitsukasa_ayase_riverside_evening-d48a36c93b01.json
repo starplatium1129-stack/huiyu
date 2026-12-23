@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_riverside_evening",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2439,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mitsukasa_ayase_riverside_evening",
     "characterId": "mitsukasa_ayase",
@@ -12,31 +12,47 @@
     "title": "三司绫濑 · 回家路上的河风",
     "category": "休息日",
     "description": "活动结束后，绫濑绕到河边走了一段。风吹乱了头发，她抬手拢好，继续沿着空荡的步道往前走。",
-    "location": "riverside path",
-    "action": "风吹乱了头发，她抬手拢好，继续沿着空荡的步道往前走",
+    "location": "傍晚微风拂过的安静河堤步道",
+    "action": "坐在河堤低矮的混凝土护栏上，抬手轻拢被晚风吹乱的长发，侧脸迎着夕阳望向波光粼粼的河面",
     "timeOfDay": "sunset",
     "lighting": "sunset light",
-    "camera": "slightly low three-quarter side walking angle along sunset embankment with bridge silhouette receding, cowboy shot",
+    "camera": "wide horizontal side-profile framing along the glowing riverside embankment",
     "mood": "轻松",
-    "promptProse": "Captured from a breezy slightly low three-quarter side angle along the paved riverside embankment at dusk, Ayase walks leisurely tucking stray windblown hair behind her ear while golden-orange twilight reflects over the river and distant bridge silhouettes.",
+    "promptProse": "Along a quiet riverside embankment bathed in amber dusk, she perches casually on the low concrete railing with one hand resting lightly on the weathered ledge. A steady evening breeze sweeps loose strands of hair across her cheek, prompting her free hand to lift gracefully and tuck them back behind her ear. Her head turns slightly in serene profile, her gaze drifting out across the glittering river surface rather than back along the empty paved path. Amber reflections ripple between dark bridge piers while tall riverside grasses bend gently in the current of cool twilight air. Warm horizon light softens the distant city skyline beneath layered peach and indigo clouds, lending a calm, unhurried rhythm to the end of the day.",
     "promptTokens": [
-      "paved riverside embankment",
-      "walking leisurely outdoors",
-      "wind blowing hair",
-      "tucking hair behind ear",
-      "golden-orange twilight sunset",
-      "shimmering river ripples",
-      "distant bridge silhouette",
-      "early glowing streetlamps",
-      "relaxed peaceful smile",
-      "from side",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "solo",
+      "1girl",
+      "seated",
+      "perched",
+      "concrete railing",
+      "hand in hair",
+      "wind-blown hair",
+      "profile",
+      "looking away",
+      "gentle smile",
+      "riverside",
+      "riverbank",
+      "paved walkway",
+      "flowing river",
+      "water reflection",
+      "distant bridge",
+      "tall grass",
+      "city skyline",
+      "evening breeze",
+      "empty path",
+      "sunset",
+      "dusk",
+      "amber sky",
+      "purple clouds",
+      "golden rim light",
+      "backlighting",
+      "atmospheric perspective",
+      "calm mood",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Captured from a breezy slightly low three-quarter side angle along the sunset embankment, she tucks windblown hair behind her ear while golden twilight shimmers across the river.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She perches on the low concrete railing beside a quiet riverside footpath during golden dusk. As an evening breeze stirs her hair, she raises one hand smoothly to brush stray locks behind her ear while steadying herself with the other. Her gaze drifts serenely toward the shimmering river surface and the distant steel bridge. Wild embankment grasses sway beside the empty asphalt walkway under glowing amber and soft violet clouds. Warm sunset light rims her profile and traces delicate glittering paths across the slow dark water below.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -53,6 +69,41 @@
       "from_side",
       "slightly_low_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low weathered concrete riverside railing lining the embankment",
+        "bbox": [
+          0.56,
+          0.02,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "a glowing river surface reflecting amber dusk clouds beneath a distant bridge",
+        "bbox": [
+          0.28,
+          0.56,
+          0.66,
+          0.98
+        ]
+      },
+      {
+        "caption": "wild embankment grasses swaying along the edge of the paved walkway",
+        "bbox": [
+          0.64,
+          0.02,
+          0.98,
+          0.3
+        ]
+      }
     ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_wedding_supine_devotion",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1405,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "仰卧床榻双膝微屈，黑发铺散枕面，抬头望向近处，泪笑交织",
+    "action": "仰卧在层叠柔软的雪白床榻上，墨黑长发铺散在枕面之间，微微仰头望向飘洒窗影的夜空，笑意温婉微颤。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, from above",
+    "camera": "Gentle high-angle oblique framing gazing softly across sprawling white linen pillows and warm bedside candle halos in deep blue stillness.",
     "category": "成人私密",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -21,27 +21,43 @@
     "id": "kaguya_nsfw_wedding_supine_devotion",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "床头暖灯勾出香汗与泪光的湿润高光",
-    "location": "新婚寝室大床",
+    "location": "洒满银白月光与暖烛微光的新婚寝室大床",
     "mood": "胜负放下、深情沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "nsfw_nude",
-    "promptProse": "Adult Kaguya lies with bent knees and hair spread on the pillow, removed bridal kimono beside the bed. She lifts a tearful smile toward the viewer in lamplight.",
+    "promptProse": "Reclining serenely upward against deep layers of smooth snow-white linen pillows, she lets her glossy jet-black hair fan gracefully outward like ink across pressed cotton folds. Her slender fingers curve lightly against the cool soft mattress beside her waist as her knees draw upward into a relaxed resting contour. Warm amber candlelight from a slender bedside taper softens crisp slate shadows cast by tall mullioned windows revealing a luminous midnight garden outside. Her glistening crimson eyes tilt calmly toward the drifting moonlight tracing delicate pale leaf shadows across the wall. Tender unhurried stillness fills the refined room, framed with gentle poetic delicacy.",
     "promptTokens": [
-      "cowboy shot",
-      "from above",
-      "lying on back",
-      "bent knees",
+      "moonlit bedroom",
+      "midnight",
+      "reclining on bed",
+      "snow-white pillows",
+      "linen folds",
+      "jet-black hair",
       "hair spread out",
-      "looking up",
-      "tears",
-      "happy smile",
-      "bed",
-      "bedside lamp",
-      "warm lighting",
-      "night"
+      "gentle smile",
+      "looking upward",
+      "off-camera gaze",
+      "crimson eyes",
+      "slender hands",
+      "bedside candle",
+      "amber candlelight",
+      "mullioned windows",
+      "leaf shadows",
+      "cool moonlight",
+      "slate-blue shadows",
+      "tender atmosphere",
+      "refined interior",
+      "high-angle oblique",
+      "shallow depth of field",
+      "warm cool contrast",
+      "soft vignette",
+      "peaceful stillness",
+      "poetic mood",
+      "crisp linen texture",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -54,7 +70,7 @@
       "bridal"
     ],
     "timeOfDay": "深夜",
-    "title": "四宫辉夜 · 花嫁初夜的 conceded 誓约",
+    "title": "四宫辉夜 · 星夜新室的静谧誓约",
     "nsfwTokens": [
       "nude",
       "breasts",
@@ -72,6 +88,41 @@
       "red eyes"
     ],
     "identityProseOverride": "Kaguya Shinomiya from Kaguya-sama: Love Is War, with loose black hair, parted bangs, sidelocks, red eyes and gently downturned eye corners",
-    "animaCaption": "Lying completely nude on the bridal bed beside her shed white kimono, she bends and parts her knees with her bare breasts and sex open to view. Warm bedside lamplight glistens on her tears and surrendered smile."
+    "animaCaption": "Reclining serenely across layers of smooth snow-white pillows in a quiet moonlit bedroom, she lets her glossy jet-black hair fan cleanly across pressed linen folds. Slender fingers rest gently against the soft mattress while cool moonlight paints pale leaf shadows across the plaster wall. A slender bedside candle casts warm amber halos that balance the hushed midnight blues outside tall mullioned windows. Her glistening crimson eyes turn gently upward with a soft, deeply moved smile. High-angle oblique framing evokes tender quiet elegance.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.86,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "bedside candle",
+        "bbox": [
+          0.34,
+          0.76,
+          0.64,
+          0.9
+        ]
+      },
+      {
+        "caption": "mullioned window",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "caption": "white linen pillows",
+        "bbox": [
+          0.16,
+          0.18,
+          0.54,
+          0.82
+        ]
+      }
+    ]
   }
 }

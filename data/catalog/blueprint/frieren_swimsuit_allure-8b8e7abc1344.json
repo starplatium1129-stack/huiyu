@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "frieren_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3209,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "frieren_swimsuit_allure",
     "characterId": "frieren",
     "title": "芙莉莲 · 潮退海蚀洞穴前的魔法贝壳收集",
     "category": "夏日海滩",
-    "action": "盘腿坐在一块长满藤壶的平整平礁石上，手里捧着一只微小的螺旋贝壳对着阳光端详，白发双马尾垂在膝上",
-    "location": "千万年浪潮冲刷形成的高大天然海蚀拱门下",
+    "action": "盘腿坐在一块平整的浅色海蚀礁石上，双手小心捧着一只微小的螺旋贝壳对着午后阳光端详，神情安静悠然",
+    "location": "潮水退去的高大天然海蚀拱门礁石上",
     "timeOfDay": "午后",
     "lighting": "穿透海蚀石拱的斜阳形成一道纯净的光路，照亮空中细微的盐雾微粒与古老精灵白发",
-    "camera": "low wide-angle three-quarter shot framing soaring sea arch overhead, depth of field",
+    "camera": "framed wide view peering through a towering sunlit coastal sea arch",
     "mood": "悠远安详、淡泊从容与千百年漫长岁月沉淀的怀念",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海蚀石拱在千万年的海浪里屹立不倒。芙莉莲把亚麻披巾垫在礁石上，盘腿坐着端详掌心一枚普通得不能再普通的白螺旋贝壳，翡翠色眼眸在光线里清澈深邃。听到你踩过潮石的动静，她头也不抬，平静的语调在空旷石拱间回响——「几百年前，辛美尔也在这片海湾捡过同样的贝壳，说要送给镇上的孤儿。……人类的夏天真的很短呢。不过，坐在这里吹着海风看海浪退去，感觉还挺不错的。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -41,27 +41,75 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "1girl",
       "solo",
-      "twintails",
-      "elf ears",
-      "ivory white swimsuit",
-      "linen shawl",
-      "sitting on coastal rock",
-      "examining seashell",
-      "afternoon sea arch",
-      "peaceful serene gaze",
-      "depth of field",
-      "cinematic lighting",
-      "from below",
-      "low angle",
-      "wide angle",
-      "three-quarter view"
+      "1girl",
+      "cross-legged",
+      "seated",
+      "flat rock",
+      "holding seashell",
+      "spiral shell",
+      "looking down",
+      "calm expression",
+      "curious",
+      "sea cave",
+      "natural arch",
+      "limestone cliffs",
+      "barnacles",
+      "tide pools",
+      "turquoise ocean",
+      "gentle surf",
+      "low tide",
+      "sunlit bay",
+      "bounced light",
+      "afternoon sun",
+      "cool cavern shade",
+      "water reflections",
+      "coastal breeze",
+      "crisp daylight",
+      "fantasy coast",
+      "serene atmosphere",
+      "wide framing",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Photographed from a low wide-angle three-quarter perspective that frames the soaring natural sea arch above her, Frieren sits cross-legged upon a wave-sculpted rock in her ivory one-piece and linen shawl, quietly admiring a seashell in the sea breeze.",
-    "animaCaption": "Photographed from a low wide-angle perspective framing the towering sea arch overhead, the ancient elf sits on the coastal rock contemplating a fragile shell.",
+    "promptProse": "Cross-legged upon a flat tide-smoothed boulder beneath the towering stone curve of a natural sea arch, she leans gently forward in tranquil afternoon solitude. Both hands cup a delicate spiral seashell lifted slightly into a diagonal shaft of sunlight, allowing soft pearlescent hues to shimmer across its ridged surface. Her unhurried gaze rests intently on the tiny oceanic treasure, her expression calm and faintly curious as cool sea mist brushes past her cheeks. Weathered limestone walls crusted with tiny barnacles, shallow tide pools gleaming like mirrors, and a bright turquoise ocean bay unfold cleanly outside the cavern opening. Crisp coastal brilliance bounces upward from shimmering ripples onto the shadowed rock ceiling, lending the quiet beach cove timeless magic.",
+    "animaCaption": "She sits cross-legged atop a smooth flat reef rock beneath the soaring arch of a sunlit coastal sea cave. Lifting a tiny spiral seashell carefully in both hands, she studies its glistening pearlescent ridges against warm afternoon sunbeams. Her peaceful, quietly curious expression remains fixed upon the shell while cool salt breezes stir her pale hair. Barnacle-speckled limestone cliffs, glassy shallow tide pools, and sparkling turquoise sea frame the vast rocky opening. Bright bounced water reflections dance softly over the shaded cavern walls, creating an enchanted afternoon calm.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.28,
+      0.3,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tiny pearlescent spiral seashell held carefully into a sunbeam",
+        "bbox": [
+          0.46,
+          0.44,
+          0.6,
+          0.58
+        ]
+      },
+      {
+        "caption": "towering weathered limestone walls forming a natural coastal sea arch",
+        "bbox": [
+          0.02,
+          0.02,
+          0.82,
+          0.4
+        ]
+      },
+      {
+        "caption": "shallow reflective tide pools opening onto a bright turquoise bay",
+        "bbox": [
+          0.26,
+          0.62,
+          0.96,
+          0.98
+        ]
+      }
+    ]
   }
 }

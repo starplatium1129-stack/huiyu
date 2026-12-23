@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc11",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3711,
   "createdAt": "2026-11-18T05:36:32.260654700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐于水镜池边大理石阶，双腿朝观者伸展，赤足点水",
+    "action": "安静坐于水镜池畔光滑的大理石台阶上，双手轻撑身侧石阶，低垂目光注视着水面如银镜般荡漾开的圈圈月光涟漪",
     "adult": false,
-    "animaCaption": "On the steps of a moon temple she sits with her long legs stretched toward the viewer, her bare feet in the foreground adorned with fine golden ankle chains, toes dipping at the edge of the mirror pool as moonlight ripples across the water.",
-    "camera": "全景，正面构图，赤足前景特写",
+    "animaCaption": "She sits quietly along the pale marble steps bordering a vast circular water mirror temple at night. Resting both hands lightly on the cool carved ledge, she watches delicate concentric ripples spread over the dark glassy pool. Her serene gaze turns downward toward the shimmering reflection of the full moon and floating white petals. Tall fluted columns, distant stone arches, and glowing bronze braziers encircle the misty open-air sanctuary. Crisp silvery moonlight bathes every marble surface in luminous, ethereal stillness.",
+    "camera": "symmetrical wide low-angle reflection framing over the moonlit marble water altar",
     "category": "索拉里斯日常",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
@@ -19,35 +19,46 @@
     "description": "满月之夜，尤诺坐于月神殿水镜池边的大理石阶上，双腿朝观者伸展，配着金脚镯与脚趾环的赤足置于前景，一只脚尖轻点水面，涟漪中映着满月。",
     "id": "wuwa_iuno_sc11",
     "lighting": "满月月光与水面倒影的幽蓝光",
-    "location": "七丘月神殿水镜祭坛",
+    "location": "七丘月神殿被银辉笼罩的水镜祭坛",
     "mature": false,
     "mood": "神圣静谧",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "moon_mirror_oracle_gown",
-    "promptProse": "Beneath a full moon, Iuno sits on the marble steps of the moon temple's mirror pool in her white-and-gold oracle gown, legs stretched toward the viewer, her bare feet with golden anklets resting at the water's edge.",
+    "promptProse": "Seated atop pale marble steps ringing an ancient mirror-smooth sanctuary pool, she rests both palms lightly against the cool carved stone edge behind her hips. Her graceful posture leans gently over the edge as concentric silver ripples widen softly across the glassy dark water around her submerged reflection. Her head dips downward in peaceful reverence, gaze fixed serenely upon the shattered reflection of the full moon drifting between floating petals. Fluted classical stone columns, bronze braziers holding low pale flames, and terraced temple arches rise majestically into the starlit mountain night. Luminous silver moonlight saturates the polished marble veins and quiet mist hovering above the altar, crafting an ethereal, timeless monument of stillness.",
     "promptTokens": [
-      "twin tails",
-      "long hair",
-      "gradient hair",
-      "crescent hair ornament",
-      "sitting",
+      "solo",
+      "1girl",
+      "seated",
       "marble steps",
-      "legs extended toward viewer",
-      "barefoot",
-      "feet focus",
-      "soles",
-      "toes",
-      "feet in water",
-      "reflecting pool",
-      "marble colonnade",
+      "leaning lightly",
+      "hands on stone",
+      "looking down",
+      "serene expression",
+      "peaceful mood",
+      "graceful pose",
+      "water altar",
+      "mirror pool",
+      "concentric ripples",
+      "floating petals",
+      "water reflection",
+      "classical temple",
+      "fluted columns",
+      "stone arches",
+      "bronze brazier",
+      "low mist",
       "full moon",
-      "night",
       "moonlight",
-      "gentle smile"
+      "starry sky",
+      "night",
+      "silver highlights",
+      "cool palette",
+      "ethereal atmosphere",
+      "fantasy architecture",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -61,6 +72,41 @@
       "moonlight"
     ],
     "timeOfDay": "夜晚",
-    "title": "尤诺 · 月神水镜祭坛赤足点水"
+    "title": "尤诺 · 月神水镜祭坛的静夜涟漪",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glassy dark sanctuary pool shimmering with lunar ripples and petals",
+        "bbox": [
+          0.58,
+          0.08,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall fluted marble temple columns lit softly by pale moonlight",
+        "bbox": [
+          0.04,
+          0.04,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "an ornate bronze brazier holding a gentle pale flame near the archway",
+        "bbox": [
+          0.22,
+          0.72,
+          0.62,
+          0.94
+        ]
+      }
+    ]
   }
 }

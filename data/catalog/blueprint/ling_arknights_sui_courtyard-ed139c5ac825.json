@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_sui_courtyard",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 650,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
-    "action": "半卧竹榻把玩酒葫芦听雨",
-    "camera": "unhurried three-quarter medium shot under rain-curtained courtyard eaves",
+    "action": "半卧在檐下竹榻上把玩酒葫芦，仰望烟雨庭院静听雨打芭蕉",
+    "camera": "poetic wide veranda angle framing bamboo couch, rain eaves, and pond，宽画幅",
     "category": "泰拉古风",
     "characterId": "ling_arknights",
     "coverageTags": [
@@ -16,33 +16,44 @@
     "description": "大炎旧宅的檐下回廊，令半卧在铺了软垫的竹榻上，宽松的墨灰家居袍半敞，腰间挂着一只青玉酒葫芦。檐外细雨如帘，她晃着杯中的残酒，懒洋洋地哼起不成调的古谣——「雨打芭蕉，最是催眠。博士若无事，不如也躺下歇一歇。」",
     "id": "ling_arknights_sui_courtyard",
     "lighting": "soft diffused overcast light, gentle rain haze, warm indoor lamp glow",
-    "location": "岁府檐下回廊",
+    "location": "岁府檐下回廊竹榻",
     "mood": "宁静慵懒",
     "negativeTokens": [
       "clear sunny weather"
     ],
     "outfitId": "drunkard_loungewear",
-    "promptProse": "Framed in a relaxed three-quarter medium shot along a traditional timber veranda beneath rain-curtained eaves, Ling reclines lazily on a cushioned bamboo daybed with her hair loose, turning a celadon jade gourd in one hand while cradling a wine cup in the other as she listens to the rain. Cool overcast rainlight blends gently with warm indoor lamp glow.",
+    "promptProse": "Beneath the deep curved eaves of a tranquil courtyard corridor on a rainy day, she reclines casually along a cool woven bamboo daybed leaning her elbow on a rounded bolster. Her other hand lazily turns a glossy lacquered wine gourd while her dreamy half-lidded eyes wander serenely out into the silver rain curtain. Steady streams of raindrops bead off carved dark roof tiles, cascading into rippling jade lotus leaves floating across a misty garden pond. Tall wet bamboo stalks and ink-washed distant mountains soften gently into cool slate fog beyond the wooden railing. Warm lantern light under the sheltered timber gallery harmonizes effortlessly with poetic overcast rain stillness.",
     "promptTokens": [
-      "traditional courtyard",
-      "under eaves",
-      "bamboo daybed",
-      "reclining",
-      "hair down",
-      "holding jade gourd",
-      "holding wine cup",
-      "relaxed expression",
-      "looking to the side",
-      "rain",
-      "falling rain",
-      "rainy haze",
-      "soft overcast daylight",
-      "warm indoor lamp",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "traditional wooden corridor",
+      "rainy overcast day",
+      "woven bamboo daybed",
+      "reclining casual pose",
+      "leaning on bolster",
+      "lacquered wine gourd",
+      "dreamy half-lidded eyes",
+      "off-camera rain gaze",
+      "silver rain curtain",
+      "curved dark roof tiles",
+      "dripping rainwater",
+      "rippling lotus pond",
+      "wet bamboo stalks",
+      "misty distant mountains",
+      "ink-wash cool fog",
+      "wooden veranda railing",
+      "warm hanging lantern",
+      "poetic wide angle",
+      "classical leisure mood",
+      "gentle amber shelter",
+      "cool slate rain tones",
+      "serene listening stillness",
+      "tactile bamboo weave",
+      "rippling water circles",
+      "calm atmospheric depth",
+      "fantasy east asian garden",
+      "peaceful solitude",
+      "solo composition"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rain",
       "courtyard",
@@ -54,6 +65,41 @@
     ],
     "timeOfDay": "雨天",
     "title": "令 · 岁府闲居听雨",
-    "animaCaption": "In a three-quarter medium shot under rainy courtyard eaves, she reclines on a bamboo daybed turning a jade gourd in one hand and holding a wine cup in the other amid cool rainlight and warm lamp glow."
+    "animaCaption": "Under the sweeping eaves of a quiet wooden gallery in the rain, she reclines loosely on a bamboo daybed turning a lacquered wine gourd in one hand. Her serene, sleepy gaze drifts toward silver streaks of rain falling across misty garden greenery. Raindrops drip steadily from dark curved roof tiles into rippling lotus leaves on a calm stone pond. Wet bamboo groves and distant foggy peaks fade into soft ink-wash tones beyond the railing. Warm sheltered corridor tones meet cool rainy air for timeless classical leisure.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven bamboo daybed",
+        "bbox": [
+          0.56,
+          0.12,
+          0.92,
+          0.74
+        ]
+      },
+      {
+        "caption": "lacquered wine gourd",
+        "bbox": [
+          0.4,
+          0.44,
+          0.56,
+          0.56
+        ]
+      },
+      {
+        "caption": "rainy lotus pond",
+        "bbox": [
+          0.34,
+          0.68,
+          0.86,
+          0.98
+        ]
+      }
+    ]
   }
 }

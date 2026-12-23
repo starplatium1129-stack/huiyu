@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_swimsuit_pool",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 903,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
-    "action": "披薄纱外套站在池边",
+    "action": "安静坐在泳池边沿低头凝视水面涟漪，指尖轻点池砖陷入沉思",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, slightly low angle",
+    "camera": "architectural wide angle spanning calm turquoise pool and deck，宽画幅",
     "category": "泳装夏日",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
@@ -20,32 +20,45 @@
     "id": "tsukatsuki_rio_swimsuit_pool",
     "kreaStyleHint": "",
     "lighting": "池水反光与夏日阳光",
-    "location": "千年私人泳池",
+    "location": "现代极简私人泳池池畔",
     "mood": "冷艳掌控",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sfw_private_pool_onepiece",
-    "promptProse": "Framed from a slightly low medium angle beside a sunlit private swimming pool on a clear summer day, Rio stands poised at the tiled edge with a sheer cover-up draped over her black one-piece swimsuit, gazing calmly down at the turquoise water with narrowed, calculating crimson eyes. Bright summer sunlight and shimmering pool reflections flicker across her cover-up.",
+    "promptProse": "Along the crisp concrete coping of a minimalist private pool in bright daylight, she sits poised with her knees angled sideways, one hand resting thoughtfully on the cool smooth tile edge. Her composed gaze lingers downward across shimmering geometric water ripples rather than meeting the camera. Clear turquoise water stretches toward a glass-railed terrace and tall pale architectural walls trimmed with sleek dark louvers. Brushed steel pool ladders, folded linen cushions on low deck loungers, and crisp midday shadows divide the sunlit terrace cleanly. Dancing caustic reflections climb softly up the shaded wall, underscoring the serene, analytical calm of the secluded deck.",
     "promptTokens": [
-      "private swimming pool",
-      "poolside",
-      "standing by pool edge",
-      "sheer cover-up",
-      "looking down at water",
-      "narrowed calculating eyes",
-      "subtle composed smile",
-      "summer breeze",
-      "clear turquoise water",
-      "water reflections",
-      "summer daytime",
-      "bright sunlight",
-      "shimmering pool caustics",
-      "medium shot",
-      "slightly low angle",
-      "depth of field"
+      "minimalist private pool",
+      "bright crisp daylight",
+      "smooth concrete coping",
+      "seated poised pose",
+      "hand resting on tile",
+      "composed thoughtful gaze",
+      "off-camera downward gaze",
+      "turquoise pool water",
+      "geometric water ripples",
+      "dancing caustic reflections",
+      "glass-railed terrace",
+      "pale architectural walls",
+      "dark horizontal louvers",
+      "steel pool ladder",
+      "low deck loungers",
+      "sharp midday shadows",
+      "architectural wide angle",
+      "serene analytical calm",
+      "clean negative space",
+      "secluded rooftop deck",
+      "bright bounce light",
+      "cool cyan shadows",
+      "sleek modern lines",
+      "mirror-like water glaze",
+      "minimalist luxury",
+      "crisp surface texture",
+      "quiet stillness",
+      "solo composition",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",
@@ -56,6 +69,41 @@
     ],
     "timeOfDay": "白天",
     "title": "调月莉音 · 私人泳池边的缜密思考",
-    "animaCaption": "From a slightly low medium angle beside a sunlit private pool, she stands at the tiled edge in a sheer cover-up over her swimsuit studying the clear turquoise water as bright summer reflections flicker."
+    "animaCaption": "At a quiet minimalist private pool during crisp daylight, she sits poised along the smooth stone pool edge lost in quiet contemplation. One hand rests lightly against the tile while her calm eyes trace bright rippling patterns across the water. Clean turquoise waves mirror sleek glass railings, pale architectural walls, and slender steel ladders. Sunlit loungers and sharp noon shadows frame the secluded terrace with refined geometric balance. Dancing water caustics ripple gently along shaded concrete, emphasizing cool intellectual tranquility.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "turquoise pool water",
+        "bbox": [
+          0.62,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "low deck lounger",
+        "bbox": [
+          0.36,
+          0.68,
+          0.56,
+          0.94
+        ]
+      },
+      {
+        "caption": "steel pool ladder",
+        "bbox": [
+          0.44,
+          0.1,
+          0.72,
+          0.24
+        ]
+      }
+    ]
   }
 }

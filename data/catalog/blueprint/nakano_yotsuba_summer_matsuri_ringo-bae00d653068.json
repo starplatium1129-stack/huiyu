@@ -1,41 +1,95 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_summer_matsuri_ringo",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1964,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "nakano_yotsuba_summer_matsuri_ringo",
-    "title": "中野四叶 · 夏日祭典的红苹果糖",
+    "title": "中野四叶 · 夏日祭典灯笼巷的苹果糖",
     "outfitId": "yukata_summer_fireworks",
     "category": "节日祭典",
-    "description": "夏日祭典热闹的人潮与红色纸灯笼暖光下，四叶开心地双手捧着晶亮红艳的苹果糖递来，迫不及待地想要与心上人分享这份纯粹的甜蜜。",
-    "recommendedSize": "832x1216",
-    "location": "bustling lantern-lit festival lane",
-    "action": "夏日祭典热闹的人潮与红色纸灯笼暖光下，四叶开心地双手捧着晶亮红艳的苹果糖递来",
+    "description": "夏日祭典热闹温暖的灯笼巷边，她欢快地靠坐在木制摊位矮凳旁，双手捧着晶亮红艳的苹果糖，满脸灿烂笑意望向红灯笼。",
+    "recommendedSize": "1536x960",
+    "location": "挂满红灯笼、暖意熙攘的夏日祭典摊位巷弄",
+    "action": "斜坐在祭典木质摊位侧边的矮凳上，双手稳稳举着插有竹签的红苹果糖，眼含笑意侧首。",
     "timeOfDay": "night",
-    "lighting": "warm glowing red festival lanterns",
-    "camera": "medium_shot",
-    "mood": "节日欢欣",
-    "promptProse": "Dashing happily through a bustling Japanese summer festival illuminated by red paper lanterns, Nakano Yotsuba holds up a bright candy apple. She turns around with sparkling eyes and reaches out to pull the viewer along into the festivities.",
+    "lighting": "成串红色纸灯笼散发炽热暖光，把糖衣苹果折射出晶莹璀璨的红润高光",
+    "camera": "巷弄斜侧方低机位取景，前景虚化木摊檐角与暖光散景，烘托热络夏夜祭典感",
+    "mood": "欢快、灿烂、充满夏夜活力的节日欣喜",
+    "promptProse": "Seated energetically on a low wooden stool tucked beside a bright festival stall edge, she turns her beaming off-camera gaze upward toward warm swaying paper lanterns while cradling a glistening crimson candied apple mounted on a pale bamboo stick with both hands. Perched on the narrow weathered stall counter beside her rest a neat ceramic tray holding three more glossy apples, a stack of waxed paper wrappers, and a tiny wooden coin dish. Stray confetti bits, faint sweet drips along the ledge, and a fluttering cloth banner edge bring lively festival atmosphere. Bright red stall lanterns stretch deeply down the left lane, blurred crowd silhouettes wander gently along the right, and dark cedar eaves vanish beneath an indigo summer sky in the background. Intense warm lantern glow collides against cool night shadows as drifting festival sparks sparkle across a low diagonal candid shot.",
     "promptTokens": [
+      "seated",
+      "low stool",
+      "summer festival",
+      "photo background",
+      "looking away",
+      "off-camera gaze",
+      "candied apple",
+      "bamboo stick",
       "festival stall",
-      "night",
-      "candy apple",
-      "holding food",
-      "offering food",
-      "sparkling eyes",
-      "beaming smile",
-      "paper lantern",
-      "warm lighting",
-      "medium shot"
+      "red paper lanterns",
+      "ceramic tray",
+      "waxed paper",
+      "coin dish",
+      "cloth banner",
+      "confetti bits",
+      "blurred silhouettes",
+      "cedar eaves",
+      "night sky",
+      "warm crimson glow",
+      "indigo shadows",
+      "glossy highlights",
+      "joyful smile",
+      "lively atmosphere",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic bokeh",
+      "festive"
     ],
     "negativeTokens": [],
-    "animaCaption": "Offering her shiny red candy apple under the glowing festival lanterns, her eyes sparkle with excitement.",
+    "animaCaption": "Seated happily on a low stool beside a bright festival stall, she looks off-camera toward glowing paper lanterns while gently holding a glossy crimson candied apple on a bamboo stick. A ceramic tray of apples, waxed paper stacks, and a coin dish sit on the counter edge. Paper confetti, banner edges, and faint drips add vivid matsuri detail. Red lanterns stretch down the left lane, blurred silhouettes pass right, and dark eaves meet night sky behind. Fiery lantern glow contrasts cool night shadows in a low diagonal candid view.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_yotsuba"
+    "characterId": "nakano_yotsuba",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing red paper lanterns strung along wooden stalls",
+        "bbox": [
+          0.02,
+          0.02,
+          0.44,
+          0.3
+        ]
+      },
+      {
+        "caption": "a ceramic tray of glistening crimson candied apples",
+        "bbox": [
+          0.56,
+          0.64,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "blurred evening festival silhouettes passing beneath dark eaves",
+        "bbox": [
+          0.22,
+          0.72,
+          0.74,
+          0.98
+        ]
+      }
+    ]
   }
 }

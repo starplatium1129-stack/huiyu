@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fern_r18_inn_tub_warm",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 126,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "fern_r18_inn_tub_warm",
-    "title": "菲伦 · 雪夜旅店的魔法木桶浴",
+    "title": "菲伦 · 雪夜旅店的温热木桶",
     "category": "私密写真",
     "characterId": "fern_frieren",
     "outfitId": "nsfw_nude",
     "adult": true,
     "description": "风雪夜，旅店的木桶浴池蒸汽氤氲。菲伦把紫色长发盘起来，闭着眼靠在桶沿，脸颊被热水蒸得粉红。桶边的小凳上搁着翻开的魔法书，她一边泡澡一边默念着咒语，火烛在壁龛里轻轻摇晃——「……水温刚刚好。再泡一会儿，就一会儿。」",
-    "location": "雪夜旅店浴室木桶",
-    "action": "闭眼靠在木桶沿，桶边搁着魔法书",
+    "location": "风雪之夜的木质旅店浴室圆木桶旁",
+    "action": "安静坐靠在温热木桶内侧沿上轻闭双眼，桶旁矮凳上搁着一本摊开的厚皮魔法书",
     "timeOfDay": "风雪夜",
     "lighting": "warm candlelight from alcove, rising steam, soft snow-glow from window",
-    "camera": "intimate close shot",
+    "camera": "warm wide interior angle framing the steaming cedar tub and frosted snow window",
     "mood": "宁静慵懒",
     "sceneTags": [
       "bathroom",
@@ -28,25 +28,39 @@
       "snow",
       "magic_book"
     ],
-    "promptProse": "She reclines against the wooden tub with her eyes closed, quietly reciting a spell. The open spellbook rests on a dry stool beside her. Alcove candlelight warms the steam against the cool snowlight at the window.",
+    "promptProse": "Inside a rustic wooden inn bathroom during a howling snowstorm, thick curling steam drifts lazily under the warm glow of a single hanging oil lantern. She rests settled back inside a large round cedar tub up to her shoulders beneath opaque swirling vapor, eyes peacefully closed against the dark wooden rim. A small round stool beside the tub holds an open leather-bound spellbook, a brass candlestick, and a porcelain cup of herbal tea. Frost traces the small leaded windowpane behind her where pale blue snowflakes swirl softly against the night glass. Golden lantern reflections shimmer over the tranquil water surface, filling the sheltered room with deep cozy warmth.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "nude",
-      "reclining",
-      "wooden tub",
-      "magic",
-      "steam",
-      "candlelight",
-      "book on stool",
+      "rustic wooden inn",
+      "cedar tub",
+      "snowstorm night",
+      "rising steam",
+      "opaque vapor",
+      "leaning back",
       "closed eyes",
-      "open book",
-      "stool",
-      "snowlight"
+      "peaceful expression",
+      "hanging oil lantern",
+      "timber stool",
+      "open spellbook",
+      "brass candlestick",
+      "ceramic teacup",
+      "frosted window",
+      "falling snowflakes",
+      "warm wood walls",
+      "golden lantern glow",
+      "cool blue window",
+      "wide interior framing",
+      "cozy warmth",
+      "serene solitude",
+      "water reflections",
+      "detailed wood grain",
+      "fantasy interior",
+      "soft lighting",
+      "atmospheric steam",
+      "gentle shadows",
+      "winter evening"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
@@ -67,6 +81,41 @@
       "sidelocks",
       "purple_eyes"
     ],
-    "animaCaption": "The spellbook stays open on a dry stool beside the tub."
+    "animaCaption": "Soft golden steam rises from a round cedar tub inside a cozy rustic inn during a snowy night. She leans back calmly with eyes gently closed against the smooth wooden tub rim, veiled naturally by drifting white vapor. Beside the tub on a low timber stool rests an open thick spellbook next to a flickering candle and ceramic teacup. A frosted cottage window reveals blue falling snow outside against the dark winter evening. Rich warm timber tones, glowing steam highlights, and quiet solitude create a serene fantasy atmosphere.",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.78,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "large round cedar wooden tub filled with steaming water",
+        "bbox": [
+          0.46,
+          0.14,
+          0.96,
+          0.78
+        ]
+      },
+      {
+        "caption": "low timber stool with open spellbook and brass candle",
+        "bbox": [
+          0.5,
+          0.72,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "frosted leaded window showing drifting night snow",
+        "bbox": [
+          0.06,
+          0.08,
+          0.42,
+          0.34
+        ]
+      }
+    ]
   }
 }

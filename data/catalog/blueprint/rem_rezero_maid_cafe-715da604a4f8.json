@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_maid_cafe",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 436,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "rem_rezero_maid_cafe",
-    "title": "雷姆 · 女仆咖啡厅",
+    "title": "雷姆 · 午后咖啡厅吧台旁的温热手冲",
     "category": "现代日常",
     "characterId": "rem_rezero",
-    "description": "装潢温馨可爱的现代女仆咖啡厅里，雷姆双手端着冒着热气的特调拿铁咖啡，奶泡上已经用巧克力酱画好了一颗小爱心。她向你露出甜美的招牌笑容——「欢迎主人回家！这杯注入了雷姆满满爱意的魔法咖啡，请主人趁热享用哦！」",
-    "location": "现代女仆咖啡厅",
-    "action": "端着咖啡微笑服务",
+    "description": "午后慵懒的咖啡厅吧台前，她倚靠在木质柜台侧边，低头稳稳扶住白瓷咖啡托盘，目光落在缓缓升起的热气上。",
+    "location": "木质吧台与暖灯交织的现代咖啡厅",
+    "action": "轻倚在吧台侧边高脚凳旁，双手稳托盛着白瓷杯与糖罐的圆盘，微微低首确认杯面拉花。",
     "timeOfDay": "午后",
-    "lighting": "明亮暖光",
-    "camera": "medium shot, slightly low-angle three-quarter across-table view at the bright maid cafe",
-    "mood": "温柔元气",
+    "lighting": "柔和午后窗光与吧台上方暖黄吊灯交汇，在深胡桃木桌面拉出细腻高光",
+    "camera": "吧台斜后侧三四分视角，前景留出玻璃甜品柜虚化边角，展现店内纵深",
+    "mood": "温和、体贴、略带午后松弛感",
     "sceneTags": [
       "maid_cafe",
       "tray",
@@ -27,25 +27,40 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "Seen from a welcoming slightly low three-quarter angle across the bright cafe table, Rem holds out a tray with both hands showcasing heart-patterned latte art, warm indoor light glowing softly through the steam beside her sweet smile.",
+    "promptProse": "Leaning lightly against the curved edge of a walnut cafe counter beside a wooden stool, she keeps her gaze angled downward toward the curling steam above a freshly poured latte set on a round serving tray. In the immediate foreground sit a porcelain sugar bowl, a small milk jug, and a ceramic cup patterned with faint foam ripples on its matching saucer. Folded paper coasters, a ballpoint order pen, and a couple of loose coffee beans rest near the edge of the brass tray mat. Along the left stands a chilled glass pastry display gleaming under soft strips, wooden shelves of roasted bean jars fill the right, and sunlit cafe booths recede softly across the background. Warm pendant lights blend with bright afternoon window glare as thin wisps of steam curl upward through a diagonal three-quarter candid frame.",
     "promptTokens": [
-      "tray",
-      "coffee",
-      "heart",
-      "latte art",
-      "smile",
-      "cafe",
-      "warm lighting",
-      "holding tray",
-      "both hands",
-      "steam",
-      "warm light",
-      "medium shot",
+      "leaning against counter",
+      "cafe interior",
+      "photo background",
+      "looking down",
+      "off-camera gaze",
+      "serving tray",
+      "porcelain cup",
+      "latte steam",
+      "sugar bowl",
+      "milk jug",
+      "paper coasters",
+      "order pen",
+      "coffee beans",
+      "walnut counter",
+      "glass pastry display",
+      "bean jars",
+      "wooden shelves",
+      "cafe booths",
+      "afternoon window light",
+      "warm pendant lamps",
+      "rising steam",
+      "cozy atmosphere",
+      "gentle mood",
+      "diagonal framing",
       "three-quarter view",
-      "slightly low angle"
+      "candid shot",
+      "shallow depth of field",
+      "soft bokeh",
+      "cinematic"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "maid_uniform",
@@ -54,6 +69,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a cheerful slightly low three-quarter perspective across the cafe table, Rem presents a wooden tray with both hands bearing a steaming latte topped with a chocolate heart. Warm afternoon cafe light shimmers through rising coffee steam beside her gentle smile."
+    "animaCaption": "Leaning against a walnut cafe counter beside a wooden stool, she looks down at steam rising from a freshly poured latte resting on a round tray. A porcelain sugar bowl, small milk jug, and ceramic cup occupy the counter surface. Paper coasters, an order pen, and stray coffee beans dot the mat edge. A chilled pastry display glows on the left, jars of beans line the right shelves, and empty booths recede behind. Warm pendant lighting meets crisp window light while steam curls upward in a diagonal three-quarter candid view.",
+    "mossCharacterBox": [
+      0.13,
+      0.36,
+      0.9,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "a chilled glass pastry display case with soft lighting",
+        "bbox": [
+          0.36,
+          0.02,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "a porcelain latte cup and milk jug on a round tray",
+        "bbox": [
+          0.54,
+          0.44,
+          0.82,
+          0.68
+        ]
+      },
+      {
+        "caption": "wooden shelves stocked with glass coffee bean jars",
+        "bbox": [
+          0.08,
+          0.72,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

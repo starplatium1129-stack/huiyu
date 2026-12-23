@@ -1,46 +1,97 @@
 {
   "kind": "blueprint",
   "id": "belfast_evening_ribbon",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2075,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "belfast_evening_ribbon",
-    "title": "贝尔法斯特 · 解下发带",
+    "title": "贝尔法斯特 · 梳妆台前的晚间小憩",
     "category": "私密时光",
     "outfitId": "silk_robe",
     "description": "结束一天的工作后，贝尔法斯特换上缎面居家袍，在镜前解开发带。长发落下时，她伸手接住发梢。",
-    "location": "卧室梳妆台",
-    "action": "对镜解开发带",
+    "location": "古典卧室胡桃木梳妆台",
+    "action": "坐在软垫凳上面对梳妆镜轻抚发梢，神色宁静望向镜中暖灯",
     "timeOfDay": "夜晚",
     "lighting": "梳妆台灯光",
-    "camera": "three quarter view, medium shot",
+    "camera": "soft over-shoulder mirror perspective framing vanity lamps and shadows",
     "mood": "松弛",
-    "promptProse": "After finishing her evening duties, Belfast sits at her wooden bedroom dressing table in her belted pale silver-blue satin robe. Facing the framed vanity mirror, she slips a ribbon loose with one hand while catching the falling ends of her hair gracefully with the other. Warm bedside lamplight glows across the polished tabletop, silver brush, and her relaxed reflection.",
+    "promptProse": "Inside a refined dim bedroom late in the evening, she sits poised on a cushioned vanity stool before an ornate walnut dressing table bathed in warm lamplight. Her slender fingers glide gently through the ends of her loose hair as her serene gaze stays absorbed inside the beveled glass reflection rather than facing the camera. Cut-glass perfume bottles, a silver-backed brush, and a small porcelain tray glint warmly beneath twin frosted sconce lamps flanking the frame. Heavy pleated curtains and pale paneled walls fall smoothly into velvet twilight shadows behind her shoulder. Golden amber bounce hugs polished wood moldings, giving the private nighttime ritual an effortless, stately calm.",
     "promptTokens": [
-      "sitting",
-      "mirror",
-      "reflection",
-      "vanity",
-      "adjusting hair",
-      "hair ribbon",
-      "holding hair",
-      "lamp",
-      "warm lighting",
-      "bedroom",
-      "night",
-      "three quarter view",
-      "medium shot"
+      "elegant bedroom vanity",
+      "late evening calm",
+      "walnut dressing table",
+      "cushioned stool",
+      "seated poised pose",
+      "fingers smoothing hair",
+      "beveled wall mirror",
+      "off-camera mirror gaze",
+      "twin frosted sconce lamps",
+      "cut-glass perfume bottles",
+      "silver-backed brush",
+      "porcelain tray",
+      "heavy pleated curtains",
+      "paneled bedroom walls",
+      "velvet twilight shadows",
+      "warm amber bounce",
+      "polished wood moldings",
+      "soft over-shoulder angle",
+      "stately calm ritual",
+      "subtle glass glints",
+      "intimate quiet mood",
+      "refined vintage decor",
+      "balanced soft contrast",
+      "clean tidy tabletop",
+      "natural lamp falloff",
+      "peaceful composure",
+      "detailed interior",
+      "solo composition",
+      "photo background"
     ],
-    "animaCaption": "Seated before her bedroom vanity mirror in her satin robe, Belfast slips her hair ribbon free with one hand and catches the loose ends with the other. Warm vanity lamplight softens the dark room and illuminates her calm reflection.",
+    "animaCaption": "Late in the evening inside a quiet elegant bedroom, she sits poised on a soft stool before an ornate walnut vanity mirror. Her fingers smooth lightly along her hair while her tranquil gaze stays quietly inside the warm mirror reflection. Twin frosted lamps illuminate cut-glass perfume bottles, a silver brush, and a neat porcelain tray on the polished surface. Heavy draped curtains and pale wood paneling recede gently into serene evening shadows. Soft amber lamplight shapes the refined dressing corner with peaceful nighttime composure.",
     "characterId": "belfast_azur",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut vanity mirror",
+        "bbox": [
+          0.08,
+          0.34,
+          0.58,
+          0.78
+        ]
+      },
+      {
+        "caption": "perfume bottles tray",
+        "bbox": [
+          0.58,
+          0.56,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "frosted vanity lamp",
+        "bbox": [
+          0.24,
+          0.18,
+          0.48,
+          0.32
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zero_two_sfw_b6_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1574,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "zero_two_sfw_b6_02",
     "title": "02 · 温室里偷到的一口甜",
@@ -12,11 +12,11 @@
     "characterId": "zero_two",
     "outfitId": "sfw_refined_daily",
     "description": "温室休息时，02 穿白衬衫和橄榄绿背带裤，坐在矮凳上把一小滴蜂蜜抹到面包上。她认真抬高面包看看有没有滴落，确认安全后露出得意笑容，粉发和红色小角被叶影轻轻遮映。",
-    "location": "温室休息凳",
-    "action": "抬高抹好蜂蜜的面包检查滴落，得意一笑。",
+    "location": "晨光洒满的玻璃温室休息凳",
+    "action": "坐于木制长凳上微微前倾，抬高抹好蜂蜜的面包观察缓缓滴落的蜜丝，嘴角扬起得意笑意",
     "timeOfDay": "morning",
     "lighting": "leaf-filtered daylight",
-    "camera": "medium shot, environmental portrait",
+    "camera": "sunlit wide side-three-quarter shot framing the wooden bench and lush glasshouse arches，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "greenhouse",
@@ -29,27 +29,40 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Framed in a warm three-quarter medium shot inside a lush sunlit botanical greenhouse in the morning, Zero Two sits on a low wooden stool lifting a slice of honey-drizzled bread to check for drips with her free hand cupped playfully underneath, flashing a triumphant grin beneath dappled leaf shadows.",
+    "promptProse": "She perches comfortably on a weathered wooden bench inside an airy botanical greenhouse drenched in crisp morning sunlight. Raising a thick slice of toasted bread glistening with golden honey, she watches a slow amber thread curl downward toward a porcelain plate resting beside her. Her cheeks lift in a playful, triumphant smile as her eyes lock brightly onto the shimmering drip against sunlit foliage. Overhead steel ribs and misty glass panels filter beams of warm daylight across potted ferns, trailing vines, and blooming conservatory shrubs. Floating dust motes dance through the quiet humid air, giving the stolen morning treat a vivid, breezy charm.",
     "promptTokens": [
-      "botanical greenhouse",
-      "low wooden stool",
-      "sitting on stool",
-      "raising honeyed bread",
-      "free hand cupped underneath",
+      "glass greenhouse",
+      "morning sunlight",
+      "wooden bench",
+      "perched pose",
+      "honey toast",
       "dripping golden honey",
-      "looking at bread",
-      "triumphant playful grin",
-      "small red horns",
-      "lush greenhouse foliage",
-      "morning",
-      "leaf-filtered morning sunlight",
-      "dappled leaf shadows",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "porcelain plate",
+      "triumphant smile",
+      "upward gaze",
+      "arched steel ribs",
+      "potted ferns",
+      "trailing vines",
+      "sunbeams",
+      "dust motes",
+      "misty glass panels",
+      "stone walkway",
+      "conservatory interior",
+      "bright airy atmosphere",
+      "warm golden highlights",
+      "lush green foliage",
+      "side three-quarter view",
+      "wide framing",
+      "shallow depth of field",
+      "vivid morning glow",
+      "botanical depth",
+      "playful mood",
+      "natural backlight",
+      "humid air",
+      "crisp daylight"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +72,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a warm three-quarter medium shot inside a sunlit morning greenhouse, she sits on a low stool raising honeyed bread with her free hand cupped underneath and a triumphant grin amid dappled leaf shadows."
+    "animaCaption": "Seated on a rustic wooden bench inside a bright glass greenhouse in the morning, she leans forward with cheerful energy. One hand holds up a slice of toast generously drizzled with glossy golden honey, examining the slow amber drip. She gazes intently at the honeyed bread with a delighted, mischievous grin. Sunlight streams through high arched panes onto lush potted ferns, climbing vines, and stone walkway tiles. The wide conservatory framing captures warm golden sparkles, crisp morning air, and airy botanical depth.",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "honey toast",
+        "bbox": [
+          0.24,
+          0.42,
+          0.42,
+          0.58
+        ]
+      },
+      {
+        "caption": "wooden bench",
+        "bbox": [
+          0.62,
+          0.16,
+          0.92,
+          0.86
+        ]
+      },
+      {
+        "caption": "potted ferns",
+        "bbox": [
+          0.2,
+          0.7,
+          0.74,
+          0.96
+        ]
+      }
+    ]
   }
 }

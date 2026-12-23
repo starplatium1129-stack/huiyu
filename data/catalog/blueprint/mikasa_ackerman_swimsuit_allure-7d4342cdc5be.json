@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3188,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mikasa_ackerman_swimsuit_allure",
     "characterId": "mikasa_ackerman",
-    "title": "三笠 · 礁石浪花间拧干发丝的警惕守护",
+    "title": "三笠 · 礁石浪花间的晨曦守望",
     "category": "夏日海滩",
-    "action": "单脚踩在高耸的黑色海蚀礁石上，双手抬起利落地将滴水的黑色短发向后拢顺，眼神敏锐而专注",
-    "location": "波涛汹涌、怪石嶙峋的外海防浪峭壁岩礁区",
+    "action": "单膝稳踩在高耸的黑色海蚀礁石上，抬手向后顺理微湿短发，侧目凝望黎明海面神情敏锐",
+    "location": "波涛汹涌的外海防浪峭壁岩礁区",
     "timeOfDay": "清晨日出",
     "lighting": "一轮红日从海平面喷薄而出，浓烈橙红晨曦投射在被海浪打湿的健美腹肌与岩石纹理上，光影轮廓分明",
-    "camera": "cowboy shot, low angle, dramatic sunrise rim light, heroic athletic composition",
+    "camera": "heroic low-angle wide framing, crisp dawn sea spray",
     "mood": "坚毅专注、健美力量与毫无保留的守护意志",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海风吹卷着白色浪花重重拍打在黑礁上。三笠抬手把湿透的黑色短发利落捋向脑后，线条紧致的腹肌在晨光与海水薄膜下闪耀着坚韧的力量美感。颈间的深红丝带随风翻飞，她微微侧身挡在迎浪的方向，语气冷静坚定——「这里的海浪比内湾湍急得多，别离礁石边缘太近。只要有我在，绝不会让任何风浪卷走你。」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,28 +39,72 @@
       "standing_on_rock"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short black hair",
-      "grey eyes",
-      "scar on cheek",
-      "olive sporty bikini",
-      "red choker",
-      "toned abs",
-      "muscular female",
-      "wet hair",
-      "slicking back hair",
-      "standing on sea rock",
-      "crashing ocean waves",
-      "dramatic sunrise",
-      "orange rim lighting",
-      "intense protective gaze",
-      "depth of field"
+      "coastal rock cliffs",
+      "jagged black reef",
+      "perched kneeling pose",
+      "raised hands",
+      "alert sideways gaze",
+      "focused vigilance",
+      "sunrise ocean horizon",
+      "pale gold dawn",
+      "crashing white breakers",
+      "sea mist spray",
+      "wet granite rock",
+      "indigo cloud bank",
+      "silver blue waves",
+      "maritime wind",
+      "stark silhouettes",
+      "rim lighting",
+      "dramatic seascape",
+      "heroic low framing",
+      "wide coastal view",
+      "raw nature power",
+      "cool shadows",
+      "warm dawn break",
+      "deep ocean scale",
+      "quiet resilience",
+      "crisp texture",
+      "early morning"
     ],
     "negativeTokens": [],
-    "promptProse": "Mikasa Ackerman stands firmly on a jagged ocean rock at sunrise in her olive-green athletic bikini, brushing wet black bangs away from her face with sculpted abdominal muscles glistening in the morning spray.",
-    "animaCaption": "Dramatic dawn light chisels her athletic silhouette as sea foam crashes powerfully against the volcanic stone.",
+    "promptProse": "Perched securely on one knee atop a jagged slab of dark wave-lashed coastal rock, she braces her balance against steady ocean winds. Lifting both hands calmly near her temples, she pushes back damp windblown strands with disciplined, effortless grace. Her sharp, alert eyes sweep sideways across the churning silver-blue horizon where early sunrise pierces low coastal cloud banks. Towering sea cliffs drop into foaming white breakers far below, spraying cool translucent mist along wet granite fissures. Pale gold dawn light rims the dark rock silhouettes, emphasizing quiet vigilance and stark maritime power.",
+    "animaCaption": "She perches steadily on one knee across a steep black sea rock overlooking turbulent sunrise waters. Raising both hands smoothly near her head, she sweeps back damp strands while scanning the glowing ocean horizon with sharp, calm vigilance. Dramatic white waves explode against jagged cliff walls below, sending cool mist gliding past wet stone ridges. Pale gold dawn breaks beneath heavy indigo cloud shelves, etching crisp warm highlights across the dark rocky crags. The heroic low framing highlights resilience, vast sea scale, and quiet strength.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "steep wave-lashed black coastal rock ledge",
+        "bbox": [
+          0.48,
+          0.04,
+          0.98,
+          0.86
+        ]
+      },
+      {
+        "caption": "crashing white ocean breakers throwing translucent mist",
+        "bbox": [
+          0.4,
+          0.54,
+          0.84,
+          1
+        ]
+      },
+      {
+        "caption": "golden sunrise breaking beneath heavy indigo clouds",
+        "bbox": [
+          0,
+          0.42,
+          0.36,
+          1
+        ]
+      }
+    ]
   }
 }

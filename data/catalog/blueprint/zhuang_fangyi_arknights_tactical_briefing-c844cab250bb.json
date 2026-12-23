@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_tactical_briefing",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 743,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_tactical_briefing",
     "characterId": "zhuang_fangyi_arknights",
-    "title": "庄方宜 · 下班后的茶留给你",
-    "description": "下班后在街角茶馆碰面，庄方宜仍穿白绿中式原作衣装。她坐在茶桌一侧，轻轻把一杯温茶推到你面前，抬眼微笑；手边的文件已合上，两份小点心摆在中间。",
+    "title": "庄方宜 · 街角茶馆的傍晚清茶",
+    "description": "傍晚暖风轻拂的街角茶馆双人木桌前，她端坐着双手轻扶白瓷茶盏，将温茶缓缓推向桌对侧，目光柔和落在茶汤上。",
     "category": "相伴日常",
-    "location": "街角茶馆双人茶桌",
-    "action": "将温茶推向镜头，抬眼迎接你",
-    "mood": "下班后卸下紧绷的温柔",
-    "lighting": "茶馆窗边傍晚柔光",
+    "location": "木质格栅采光的街角茶馆双人茶桌",
+    "action": "坐于茶馆方桌前双手轻推白瓷茶杯，微微垂首欣赏水面浮动的嫩绿茶叶，神态从容温和。",
+    "mood": "雅致、温润、下班后难得的松弛与宁静",
+    "lighting": "低斜夕阳透过木质窗棂在桌面铺开暖金光格，室内深处浸入清雅暗影",
     "timeOfDay": "傍晚",
-    "camera": "medium shot, slightly high-angle three-quarter across-table teahouse view",
+    "camera": "微低斜侧视角，借助前景茶盘与蒸汽展现宁静纵深",
     "outfitId": "standard",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "teahouse",
       "table",
@@ -34,21 +34,36 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "tea",
-      "documents",
-      "pastries",
-      "tea shop",
-      "evening",
-      "sitting",
-      "offering tea",
-      "smile",
-      "closed documents",
-      "window light",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view"
+      "sitting at tea table",
+      "sliding teacup",
+      "looking at tea",
+      "off-camera gaze",
+      "gentle serene smile",
+      "quiet street teahouse",
+      "cedar square table",
+      "white porcelain teacup",
+      "bamboo tea tray",
+      "dark clay teapot",
+      "sesame biscuits dish",
+      "brass tea caddy",
+      "wooden tea scoop",
+      "water droplets",
+      "wooden lattice screen",
+      "plaster wall",
+      "framed ink scroll",
+      "warm courtyard lanterns",
+      "late afternoon sunset",
+      "amber light grid",
+      "cool indoor shadows",
+      "delicate rising steam",
+      "refined calm mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic indoor",
+      "slice of life",
+      "photo background"
     ],
-    "promptProse": "Seen from a calm slightly high three-quarter perspective across the teahouse table, Zhuang Fangyi pushes a warm teacup gently toward the viewer with two pastries set between them and neatly closed documents at her elbow in soft evening window light.",
+    "promptProse": "She sits poised beside a square cedar table inside a quiet street-corner teahouse, guiding a white porcelain teacup forward across the wood with her gaze lowered toward the green tea leaves. A bamboo tea tray with fine drainage slats, a dark clay teapot, and a small blue ceramic dish holding sesame biscuits sit arranged in the foreground. A folded paper receipt, a brass tea caddy lid set askew, damp water droplets near the tray rim, and a tiny wooden scoop lend calm authentic texture. On the left carved wooden lattice screens soften the golden glow of evening storefronts, on the right simple plaster walls hang a framed ink scroll, and behind dim lanterns brighten a courtyard path. Rich late-afternoon amber sunlight contrasts cleanly with cool slate shadows as delicate wisps of steam ascend slowly, captured from a candid angled view.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
@@ -56,6 +71,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a serene slightly high three-quarter angle across the evening teahouse table, Zhuang Fangyi slides a warm steaming cup toward the viewer beside two delicate pastries and closed documents. Soft evening window light catches the rising steam and her welcoming smile."
+    "animaCaption": "She sits gracefully at a cedar teahouse table, sliding a white porcelain teacup forward while gazing down at the floating green tea leaves. A slatted bamboo tea tray, dark clay teapot, and dish of sesame biscuits anchor the foreground. A paper receipt, resting caddy lid, tiny scoop, and water droplets add authentic detail. Wooden lattice screens filter sunset light on the left, a plaster wall with an ink scroll lines the right, and warm courtyard lanterns glow behind. Amber sunlight contrasts with cool shadows and curling steam from a candid angled viewpoint.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "slatted bamboo tea tray holding a dark clay teapot and dish of sesame biscuits",
+        "bbox": [
+          0.56,
+          0.58,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "carved wooden lattice screen filtering warm golden dusk light on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "framed minimalist ink scroll hanging on the quiet plaster wall on the right",
+        "bbox": [
+          0.1,
+          0.72,
+          0.48,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "frieren_r18_morning_inn",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 116,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "frieren_r18_morning_inn",
-    "title": "芙莉莲 · 旅店晨光",
+    "title": "芙莉莲 · 旅店清晨的微光静坐",
     "category": "成人",
     "characterId": "frieren",
-    "description": "清晨第一缕阳光透过旅馆木窗洒在凌乱的白床单上，芙莉莲揉着眼睛慢吞吞地从被窝里坐起身，单薄的睡袍滑至腰间露出大片雪肤——「哈啊……天已经亮了吗？菲伦待会儿又要来掀被子了……在那之前，能先给我一个早安吻吗？」",
-    "location": "旅店房间",
-    "action": "晨光里坐在床边",
+    "description": "清晨金辉穿过朴素木格窗洒入旅店房间，她安静坐在床铺边缘微微垂眸发呆，枕边与木桌上残留着旅途间歇的安稳与慵懒。",
+    "location": "清晨阳光洒入的复古木质旅店客房",
+    "action": "安静坐在松软旅店床沿，双手轻轻搭在身侧亚麻床单上，双脚微晃，目光平和地停留在木地板上拉长的晨光光斑上。",
     "timeOfDay": "清晨",
-    "lighting": "soft morning light through the window",
-    "camera": "slightly low three-quarter side view from window edge, intimate medium shot, depth of field",
-    "mood": "慵懒安然",
+    "lighting": "柔和金黄色的清晨斜阳穿过木窗格，在粗织亚麻床单与木板上洒下温暖光斑",
+    "camera": "斜侧微俯近景抓拍，以木床柱与桌上的旧水壶作前景层次",
+    "mood": "恬淡悠远、漫长旅途清晨的平和宁静",
     "sceneTags": [
       "inn_room",
       "bed",
@@ -29,32 +29,37 @@
       "slightly_low_angle",
       "depth_of_field"
     ],
-    "promptProse": "Seen from a soft, slightly low three-quarter angle beside the rumpled bed, she rubs one sleepy eye while her other hand gathers the blanket at her waist as she sits up, with morning window light sweeping across her open nightgown.",
+    "promptProse": "She sits drowsily along the sunlit edge of a rustic inn bed, hands resting beside her hips as her calm pale gaze drifts down toward bright morning patches warming the timber floorboards. Nearby rest a plump unbleached linen pillow, a wooden stool with a pewter pitcher and mug, and a closed leather travel trunk. Small details include a rolled parchment map tied with twine, a brass compass beside a handkerchief, and a tiny wooden hair comb near the tray. To the left, tall shuttered casement windows frame misty village rooftops under golden sunrise; to the right, timber-beamed plaster walls and a plain wall peg fade into the shadowed room background. Soft golden morning rays cut across cool indoor timber shade as fine dust motes float serenely through the beam, in a candid angled side shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "open nightgown",
-      "topless",
-      "sitting",
-      "on bed",
-      "knees up",
-      "rubbing eyes",
-      "morning",
-      "ivory nightgown",
-      "long sleeves",
-      "green cuff piping",
-      "sleepy",
-      "holding blanket",
-      "rumpled sheets",
-      "window light",
-      "from side",
-      "three-quarter view",
-      "slightly low angle",
-      "depth of field"
+      "sitting on inn bed edge",
+      "hands resting beside hips",
+      "drowsy calm expression",
+      "looking down at sunlight",
+      "off-camera gaze",
+      "rustic fantasy inn",
+      "unbleached linen sheets",
+      "wooden bedside stool",
+      "pewter water pitcher",
+      "clay drinking mug",
+      "leather travel trunk",
+      "rolled parchment map",
+      "brass compass",
+      "folded handkerchief",
+      "wooden hair comb",
+      "shuttered casement window",
+      "misty village rooftops",
+      "timber-beamed walls",
+      "golden sunrise rays",
+      "cool indoor shade",
+      "floating dust motes",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "serene timeless mood",
+      "quiet morning rest"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -63,6 +68,41 @@
     "adultArtistHint": "@hiten (hitenkei)",
     "outfitId": "ivory_sleep_gown",
     "sampleRating": "R15",
-    "animaCaption": "Captured from a soft three-quarter window-side angle at bed level, her free hand gathers the blanket at her waist as she sits up rubbing one eye."
+    "animaCaption": "She sits quietly on the sunlit edge of a rustic inn bed, hands resting beside her while gazing calmly down at morning sunbeams on the floorboards. A linen pillow, a wooden stool with a pewter pitcher and clay mug, and a leather travel trunk sit nearby. A rolled parchment map, a brass compass, and a wooden comb add gentle traveler clutter. Shuttered windows frame misty rooftops left, while timber beams and plaster walls fade rightward. Warm golden dawn rays contrast cool room shade in a candid angled side frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bedside stool holding a pewter pitcher and clay mug",
+        "bbox": [
+          0.46,
+          0.68,
+          0.82,
+          0.92
+        ]
+      },
+      {
+        "caption": "shuttered casement window framing misty village sunrise rooftops",
+        "bbox": [
+          0.06,
+          0.03,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "closed leather travel trunk resting near the lower left floor",
+        "bbox": [
+          0.68,
+          0.06,
+          0.92,
+          0.3
+        ]
+      }
+    ]
   }
 }

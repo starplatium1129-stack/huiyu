@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_hospital_solitude",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1012,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "赤足坐在白色病床边，双手静静捧着眼镜",
-    "camera": "delicate slightly high three-quarter bedside angle looking down at bandaged fingers cradling cracked glasses beside moving white curtain, medium shot",
+    "action": "安静端坐在整洁的病床边缘，双手轻轻捧起搁在膝前的细金属框，垂首沉默凝视。",
+    "camera": "门侧斜前方远中距构图，大面积留白凸显极简冷清的空间与微弱晨光",
     "category": "现代日常",
     "characterId": "ayanami_rei",
     "coverageTags": [
       "iconic"
     ],
-    "description": "极简冷清的单人病房内，素白的窗帘被晨风轻轻掀起。身着宽松病服、缠绕着层层医疗绷带的绫波丽赤足坐在床沿，手中静静捧着那副属于碇司令的破损眼镜，眼神空灵而带着一丝难以捉摸的依恋——「疼痛……只是肉体存在的证明。但我心中的那份羁绊，又究竟属于谁呢？」",
+    "description": "黎明微冷的极简病房里，她安静坐在白色床沿，低头双手轻捧着置于掌心的细框旧物，目光安静垂落，窗外泛着淡青天色。",
     "id": "ayanami_rei_hospital_solitude",
-    "lighting": "清晨冷白晨光与柔和微光",
-    "location": "NERV总医院极简病房",
-    "mood": "脆弱孤寂",
+    "lighting": "晨曦未明前的淡青天光斜照进病房，在床单与地胶上拉出极长的安静灰影",
+    "location": "黎明冷调、陈设极简的白色病房",
+    "mood": "孤寂、澄澈、克制而宁静的黎明时刻",
     "negativeTokens": [],
     "outfitId": "hospital_bandages_gown",
-    "promptProse": "Seen from a delicate slightly high three-quarter perspective beside the pale hospital bed, barefoot Rei sits in bandages and eyepatch cradling a pair of damaged glasses in both hands as cool morning light touches the moving white curtain.",
+    "promptProse": "Seated quietly along the crisp edge of a minimalist hospital bed, she lowers her gaze away toward a delicate metal frame resting carefully in both cupped palms while keeping her posture still against the pale room silence. On the rolling tray table immediately beside her sit a plain glass water tumbler, a neat folded cotton gauze roll, and a small white plastic medicine cup. Creased sheets pressed into quiet folds, a pale rubber IV stand wheel peeking underneath, and faint water streaks along the lower pane add stark realism. A tall pale steel curtain track borders the left wall, cold blue dawn light pours from frosted window panes on the right, and a flat unornamented doorway rests faintly in the muted background. Cool cyan twilight contrasts stark white bedding as faint air drifts quietly inside a diagonal candid frame.",
     "promptTokens": [
-      "hospital",
-      "holding broken glasses",
-      "sitting",
-      "morning",
-      "hospital bed",
-      "barefoot",
-      "both hands",
-      "curtains",
-      "morning light",
-      "medium shot",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
+      "seated",
+      "bed edge",
+      "hospital room",
+      "minimalist interior",
+      "photo background",
       "looking down",
-      "depth of field"
+      "off-camera gaze",
+      "cupped hands",
+      "water tumbler",
+      "rolled gauze",
+      "white cup",
+      "tray table",
+      "creased sheets",
+      "curtain track",
+      "frosted window",
+      "dawn light",
+      "pale blue tint",
+      "stark white",
+      "long grey shadows",
+      "quiet solitude",
+      "stillness",
+      "sparse composition",
+      "negative space",
+      "diagonal framing",
+      "candid shot",
+      "shallow depth of field",
+      "cinematic minimalism",
+      "melancholic",
+      "serene"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "hospital_room",
       "white_bed",
@@ -56,7 +70,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "黎明",
-    "title": "绫波丽 · 晨曦病房与苍白绷带",
-    "animaCaption": "Seen from a delicate slightly high three-quarter angle beside the quiet hospital bed, barefoot bandaged Rei sits at the mattress edge cradling broken glasses in both hands as cool morning light drifts past white curtains."
+    "title": "绫波丽 · 黎明极简病房的静默微光",
+    "animaCaption": "Seated softly on the edge of a sparse hospital bed, she gazes down at a delicate metal frame cupped carefully within both hands. A plain water glass, neatly rolled gauze, and a tiny white cup sit on the bedside tray table. Pressed sheet creases, a rolling stand wheel, and faint pane streaks heighten quiet realism. A curtain track borders the left, frosted dawn glass shines cold blue on the right, and a blank doorway recedes behind. Cool early light washes pale shadows across a wide diagonal candid shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a frosted hospital window glowing with cold dawn light",
+        "bbox": [
+          0.06,
+          0.68,
+          0.66,
+          0.98
+        ]
+      },
+      {
+        "caption": "a rolling tray table with a plain glass tumbler",
+        "bbox": [
+          0.54,
+          0.08,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "a pale steel curtain track along the left wall",
+        "bbox": [
+          0.02,
+          0.02,
+          0.78,
+          0.14
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc04",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3204,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "坐于贡多拉丝绒船座俯身指尖轻触水面，温柔浅笑",
+    "action": "优雅坐于铺满深色天鹅绒的贡多拉船座前倾身子，指尖轻柔触碰荡漾的运河水面，眸中倒映水灯微光。",
     "adult": false,
-    "animaCaption": "Seated on the velvet cushions of a gliding gondola at night, she dips her fingertips into the canal water as warm lantern reflections shimmer across the ripples.",
-    "camera": "全身镜头，水面低视角倒影构图",
+    "animaCaption": "Seated across plush dark velvet cushions in a lacquered gondola gliding down a nocturnal stone canal, she leans softly over the curved wooden side. Slender fingertips trail gently across the mirror-dark water, spinning delicate glowing ripples through reflected lantern light. Her soft smile gazes downward toward floating paper water lanterns drifting past carved brass bow lamps. Historic marble facades, stone arches, and glowing balconies frame the winding waterway under calm silver moonlight. Low waterline three-quarter framing captures serene nocturnal elegance and shimmering reflections.",
+    "camera": "Low waterline three-quarter framing drifting beside the lacquered gondola bow, trailing ripples mirroring golden lantern light and arched stone bridges.",
     "category": "索拉里斯日常",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
@@ -19,7 +19,7 @@
     "description": "静谧的拉古那月夜运河上，华丽的黑金贡多拉缓缓滑过石桥，珂莱塔披着珍珠流苏酒红羊绒披肩坐在丝绒船座上，指尖轻触水面波光。",
     "id": "wuwa_carlotta_sc04",
     "lighting": "船头提灯暖黄倒影与水波银色月光",
-    "location": "拉古那月夜运河贡多拉",
+    "location": "灯影波光荡漾的拉古那月夜运河贡多拉船座",
     "mature": false,
     "mood": "静谧浪漫",
     "negativeTokens": [
@@ -29,30 +29,38 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gondola_cashmere_shawl",
-    "promptProse": "Gliding beneath an arched stone bridge along Ragunna's moonlit canal, Carlotta sits in a velvet-cushioned gondola wrapped in a pearl-fringed shawl, trailing her fingers through the lantern-lit water.",
+    "promptProse": "Seated gracefully across the curved dark velvet cushion of a sleek lacquered gondola gliding through a moonlit stone canal, she leans gently over the gilded wooden gunwale. Her slender fingertips dip barely beneath the glassy dark surface, sending luminous concentric ripples shimmering outward across reflected golden lanterns and marble arches. Soft evening wind brushes loose silver-pink hair lightly across her cheek as she watches the dancing water glow with a serene affectionate smile. Carved brass bow lamps burn steadily beside drifting lotus paper lanterns floating smoothly down the historic waterway. Beyond shadowed stone facades and wrought-iron balconies, glowing pale moonlight bathes every rippling canal arc in dreamy quiet romance.",
     "promptTokens": [
-      "long hair",
-      "hair ornament",
-      "earrings",
-      "champagne dress",
-      "silk dress",
-      "shawl",
-      "pearl necklace",
-      "sitting",
-      "gondola",
-      "boat",
-      "reaching down",
-      "touching water",
+      "moonlit canal",
+      "gondola boat",
+      "nighttime",
+      "seated on velvet cushion",
+      "leaning over gunwale",
+      "fingertips touching water",
+      "water ripples",
+      "floating paper lanterns",
+      "brass bow lamp",
+      "downward gaze",
       "gentle smile",
-      "canal",
-      "stone bridge",
-      "glowing lanterns",
-      "water reflections",
-      "night",
-      "warm lighting",
-      "full body"
+      "silver-pink hair",
+      "stone arches",
+      "marble facades",
+      "wrought-iron balconies",
+      "golden reflections",
+      "silver moonlight",
+      "deep indigo water",
+      "lacquered wood",
+      "dreamy atmosphere",
+      "low waterline angle",
+      "three-quarter framing",
+      "shallow depth of field",
+      "warm cool contrast",
+      "historic city",
+      "romantic calm",
+      "shimmering light",
+      "anime illustration"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -67,6 +75,41 @@
       "full body"
     ],
     "timeOfDay": "夜晚",
-    "title": "珂莱塔 · 拉古那夜航贡多拉船头水灯"
+    "title": "珂莱塔 · 拉古那夜航贡多拉船头水灯",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating water lanterns",
+        "bbox": [
+          0.66,
+          0.1,
+          0.9,
+          0.56
+        ]
+      },
+      {
+        "caption": "brass bow lamp",
+        "bbox": [
+          0.34,
+          0.72,
+          0.68,
+          0.9
+        ]
+      },
+      {
+        "caption": "stone canal arch",
+        "bbox": [
+          0.06,
+          0.06,
+          0.44,
+          0.84
+        ]
+      }
+    ]
   }
 }

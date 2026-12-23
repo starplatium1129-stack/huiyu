@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "frieren_park_bench",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 112,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "frieren_park_bench",
-    "title": "芙莉莲 · 公园长椅",
+    "title": "芙莉莲 · 午后公园长椅的浅眠",
     "category": "现代日常",
     "characterId": "frieren",
-    "description": "午后暖阳透过绿荫洒在公园的木质长椅上，芙莉莲将法杖抱在怀里，脑袋一点一点地打着瞌睡，白发在微风中轻轻摇曳。她半睁开睡眼迷蒙的眼睛——「唔……别摇我。早上起太早了，菲伦又不在……就让我再睡一小会儿嘛。」",
-    "location": "城市公园",
-    "action": "在长椅上打盹",
+    "description": "午后温暖的树荫覆满城市公园步道，她舒适地斜靠在木条长椅上打盹，微风轻轻拂落几片嫩绿小叶。",
+    "location": "午后绿意盎然的城市公园树荫长椅",
+    "action": "安静靠坐在公园绿荫下的木质长椅上，双手轻搭膝上闭目打盹，微仰脸庞沐浴着透过树叶洒落的暖阳。",
     "timeOfDay": "午后",
-    "lighting": "树影斑驳的日光",
-    "camera": "slightly low three-quarter side angle, medium shot, dappled leaf shadows, depth of field",
-    "mood": "慵懒静谧",
+    "lighting": "明媚午后阳光被浓密树冠滤成跳动的光斑，轻柔洒在褪色木板与宁静草坪上。",
+    "camera": "沿林荫步道方向的斜侧远景感抓拍，前景树叶虚化带出静谧松弛感。",
+    "mood": "慵懒、悠然、平和、午后林荫",
     "sceneTags": [
       "park_bench",
       "sitting",
@@ -33,31 +33,76 @@
       "slightly_low_angle",
       "depth_of_field"
     ],
-    "promptProse": "Viewed from a slightly low three-quarter side angle along the wooden park bench, she cradles her staff in her arms while dozing off. Moving leaf shadows break the afternoon sunlight across her hair, cardigan, and resting hands.",
+    "promptProse": "She leans back peacefully against the slatted wood of a shaded city park bench, eyes gently closed and face tilted slightly off-camera toward the warm flecks of afternoon sun slipping through high branches. A small worn leather travel satchel, a resting hardcover tome, and a half-empty paper drink cup sit beside her on the plank seat. Quiet afternoon details include drifted dandelion fluff resting along the stone path, tiny dappled shadows rippling across weathered paint, and a stray fallen leaf tucked beside the iron armrest. To the left wide grassy lawns sparkle under bright summer sky, to the right towering plane trees shade a winding paved walkway, and distant city skyline rooftops peek softly through foliage in the background. Golden daylight filters lazily into cool green shadows as wind sways overhead leaves, captured from a candid angled park view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dozing",
-      "staff",
-      "bench",
-      "park",
-      "dappled sunlight",
-      "afternoon",
-      "medium shot",
-      "holding staff",
-      "sitting",
-      "leaf shadows",
-      "from side",
-      "three-quarter view",
-      "slightly low angle",
-      "depth of field"
+      "leaning on park bench",
+      "napping in shade",
+      "closed eyes",
+      "off-camera gaze",
+      "city park walkway",
+      "wooden slatted bench",
+      "iron bench armrest",
+      "worn leather satchel",
+      "hardcover book",
+      "paper drink cup",
+      "dandelion fluff",
+      "fallen green leaf",
+      "stone park path",
+      "towering plane trees",
+      "sunny grassy lawn",
+      "distant skyline rooftops",
+      "afternoon sunlight",
+      "dappled leaf shadows",
+      "cool green shade",
+      "gentle wind motion",
+      "peaceful lazy mood",
+      "timeless calm",
+      "candid angled framing",
+      "foreground leaf bokeh",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Viewed from a slightly low three-quarter angle along the park bench, her arms cradle her staff while she dozes beneath summer leaves."
+    "animaCaption": "She leans back peacefully on a shaded park bench, eyes closed as warm flecks of afternoon sun slip through overhead branches. A worn leather satchel, hardcover book, and paper cup sit beside her. Dandelion fluff, rippling shadows, and a fallen leaf rest near the iron armrest. Bright lawns glow left, plane trees shade a walkway right, and distant rooftops peek through leaves behind. Golden light shifts inside cool green shade in a candid angled shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered wooden park bench with leather satchel and hardcover book",
+        "bbox": [
+          0.56,
+          0.14,
+          0.9,
+          0.78
+        ]
+      },
+      {
+        "caption": "towering plane tree trunk and lush leafy canopy on the right",
+        "bbox": [
+          0.06,
+          0.72,
+          0.82,
+          0.96
+        ]
+      },
+      {
+        "caption": "sunlit grassy park lawn gleaming behind the path on the left",
+        "bbox": [
+          0.12,
+          0.04,
+          0.56,
+          0.3
+        ]
+      }
+    ]
   }
 }

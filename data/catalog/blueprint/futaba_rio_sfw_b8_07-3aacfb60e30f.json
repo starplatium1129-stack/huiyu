@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_sfw_b8_07",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 73,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "futaba_rio_sfw_b8_07",
     "title": "双叶理央 · 夜行列车上的星图",
     "category": "现代日常",
     "characterId": "futaba_rio",
     "outfitId": "sfw_night",
-    "description": "理央穿深色棉服和围巾，坐在夜行列车窗边，展开随身星图，用手指对照窗外海湾上方的一颗亮星。保温杯稳稳放在小桌上，车厢暖灯照亮眼镜后的双眼；座椅、窗框与远处灯火铺满整个横向画面。",
-    "location": "夜行列车明亮座舱",
-    "action": "展开星图指向一处星位，抬眼核对海湾上方的亮星。",
+    "description": "夜间列车的温暖座舱里，她坐在靠窗座位上展开纸质星图，指尖轻点一处星位并抬眼望向车窗外的夜空亮星。",
+    "location": "夜行列车安静明亮的靠窗座舱",
+    "action": "坐在夜行列车靠窗绒面座椅上，双手在小桌板上展开星图，抬眼透过车窗望向海湾上方的璀璨星辰。",
     "timeOfDay": "night",
-    "lighting": "warm overhead reading light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "理性旅途里突然亮起的星光",
+    "lighting": "车厢暖黄壁灯照亮桌面星图，窗外海湾呈深邃蓝黑色，点点星光与倒影交织。",
+    "camera": "斜侧贴近座舱通道的自然抓拍，同时纳入桌面星图与车窗外的海岸星光。",
+    "mood": "知性、静谧、浪漫、深夜旅途",
     "sceneTags": [
       "night_train",
       "window_seat",
@@ -30,23 +30,37 @@
       "detailed_train_interior",
       "medium_shot"
     ],
-    "promptProse": "She keeps one fingertip on the unfolded chart while checking the bright star above the bay through the train window. The overhead reading lamp warms her eyes and the thermos standing securely on the small table.",
+    "promptProse": "She sits beside the wide panoramic window of a moving night train, leaning slightly over a fold-out table to trace a constellation chart while looking out past the glass toward bright stars above the bay. A steaming paper coffee cup, a brass mechanical pencil, and a folded transit ticket rest neatly on the wooden table in the foreground. Small travel clutter includes a soft ear-bud case, a glass reflection of the reading lamp, and a stray bookmark tucked beneath the map edge. To the left sits an empty plush aisle seat, to the right the dark coastal horizon glimmers beyond the window, and warm dimmed train cabins stretch into the background. Amber interior lamp glow contrasts with deep indigo night sky as distant shoreline lights streak gently past, framed from a candid side angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "star chart",
-      "thermos",
-      "train interior",
-      "window",
-      "bay",
-      "night",
-      "medium shot",
-      "finger on chart",
-      "reading lamp",
-      "stars"
+      "sitting by train window",
+      "tracing star chart",
+      "off-camera gaze",
+      "looking out window",
+      "night train cabin",
+      "constellation map",
+      "fold-out table",
+      "paper coffee cup",
+      "mechanical pencil",
+      "transit ticket",
+      "earbud case",
+      "plush seat",
+      "panoramic train window",
+      "window reflection",
+      "starry night sky",
+      "dark coastal bay",
+      "distant shoreline lights",
+      "motion blur outside",
+      "warm reading lamp",
+      "indigo twilight contrast",
+      "dimmed cabin corridor",
+      "quiet travel mood",
+      "thoughtful expression",
+      "candid angled framing",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She compares the chart with the bright star above the bay."
+    "animaCaption": "She sits by a night train window, tracing a star chart on the fold-out table while gazing outside at stars over the bay. A paper coffee cup, mechanical pencil, and transit ticket rest in the foreground. An earbud case, lamp reflection, and bookmark lie near the map edge. An empty plush seat flanks the left, dark coastal waters stretch on the right, and dimmed cabins recede behind. Warm interior light meets indigo night in a candid side view.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open paper star chart, coffee cup, and pencil on the fold-out table",
+        "bbox": [
+          0.56,
+          0.24,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "panoramic train window showing starry night bay on the right",
+        "bbox": [
+          0.1,
+          0.66,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "plush train seat and dimmed cabin aisle on the left",
+        "bbox": [
+          0.16,
+          0.04,
+          0.84,
+          0.32
+        ]
+      }
+    ]
   }
 }

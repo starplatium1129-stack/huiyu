@@ -1,40 +1,54 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_hot_spring_research",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 550,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:41:25.094970500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "蹲在温泉岸边，将温度计探入泉水测量水温",
-    "camera": "from side, medium shot",
+    "action": "蹲坐在湿滑的灰色矿石岸边，稳稳握住玻璃温度计探入冒着热气的浅水区，专注记录水温变化。",
+    "camera": "Low-angle wide shot along the mossy rocky shoreline, early morning sunrays piercing rising vapor behind her crouched profile.",
     "category": "泰拉自然",
     "characterId": "eyjafjalla_arknights",
     "description": "群山环抱的地热温泉岸边，艾雅法拉穿着防水探险服，将精密温度计探入升腾着白色水汽的泉水中。她甩了甩被打湿的袖口开心地向你挥手——「前辈快来看！这里的温泉富含对神经舒缓极其有益的矿物质，考察结束后我们一起泡温泉吧！」",
     "id": "eyjafjalla_arknights_hot_spring_research",
     "lighting": "misty morning light",
-    "location": "泰拉温泉地带",
+    "location": "清晨雾气初散的泰拉山地天然温泉岩岸",
     "mood": "清新好奇",
     "negativeTokens": [],
     "outfitId": "waterproof_explorer",
-    "promptProse": "At a geothermal spring in the mountains of Terra, Eyjafjalla squats on a flat ledge in her moss-green expedition shell, one boot braced against the pale mineral crust at the edge. She steadies the meter in one hand and dips its wired steel probe into the water with the other. Her field notebook lies open on dry rock behind her. Steam curls off the pool in the cool air, and the first light catches the ridges across the water. A view from the side shows her hand, the probe and the fine ripples at its tip against the mountains.",
+    "promptProse": "Crouching carefully along the mossy slate shoreline of a wild mountain hot spring at daybreak, she stabilizes herself with one palm pressed against a dry flat boulder. Her other hand lowers a long glass research thermometer straight into the steaming mineral shallows, watching the rising indicator column with earnest focus. Pale morning sunlight slices diagonally through drifting sheets of vapor, illuminating glistening sulfur deposits, emerald moss cushions, and jagged volcanic ridges overhead. Beside her knee rests an open waterproof field notebook weighted down with a smooth river stone alongside a small sample vial case. Crisp dawn air contrasts vividly against the warm turquoise pool glowing beneath the sunlit mist.",
     "promptTokens": [
-      "squatting",
-      "looking down",
-      "holding thermometer",
-      "water",
-      "ripples",
-      "steam",
-      "onsen",
-      "rock",
-      "open book",
-      "mountain",
-      "outdoors",
-      "morning",
-      "from side",
-      "medium shot"
+      "natural hot spring",
+      "early morning",
+      "crouching pose",
+      "rocky shoreline",
+      "hand on boulder",
+      "glass thermometer",
+      "steaming shallows",
+      "measuring water",
+      "downward gaze",
+      "focused expression",
+      "sheep horns",
+      "field notebook",
+      "sample vials",
+      "sulfur deposits",
+      "emerald moss",
+      "volcanic ridges",
+      "dawn sunbeams",
+      "drifting vapor",
+      "turquoise mineral water",
+      "wet slate rocks",
+      "crisp highland air",
+      "backlit mist",
+      "low-angle wide shot",
+      "environmental storytelling",
+      "warm cool contrast",
+      "wilderness field study",
+      "shallow depth of field",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "hot_spring",
       "steam",
@@ -44,7 +58,42 @@
     ],
     "timeOfDay": "清晨",
     "title": "艾雅法拉 · 温泉考察",
-    "animaCaption": "Squatting on a flat ledge beside the steaming geothermal spring, she lowers a wired thermometer probe straight into the water while fine ripples spread from its tip. Her field notebook lies open on dry rock behind her under soft morning mountain light.",
-    "compositionIntent": "single"
+    "animaCaption": "Crouching carefully along the mossy rocky bank of a mountain hot spring at dawn, she braces one hand against a dry slate boulder. With her other hand, she dips a glass thermometer into the steaming shallow mineral water to measure its temperature. Diagonal morning sunbeams pierce thick vapor clouds, lighting up pale sulfur rims, wet boulders, and distant volcanic slopes. A waterproof field notebook and sample vial case rest nearby beside the water edge. Low-angle wide framing blends scientific curiosity with serene highland morning mist.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass thermometer",
+        "bbox": [
+          0.56,
+          0.56,
+          0.82,
+          0.72
+        ]
+      },
+      {
+        "caption": "field notebook",
+        "bbox": [
+          0.66,
+          0.12,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "steaming rock bank",
+        "bbox": [
+          0.28,
+          0.04,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

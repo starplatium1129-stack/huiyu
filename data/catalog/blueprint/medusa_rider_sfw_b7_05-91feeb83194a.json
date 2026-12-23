@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_sfw_b7_05",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 281,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "medusa_rider_sfw_b7_05",
-    "title": "美杜莎 Rider · 海边长椅的无声读书会",
+    "title": "美杜莎 · 海边长椅的无声读书会",
     "category": "海滨度假",
     "characterId": "medusa_rider",
     "outfitId": "sfw_beach",
-    "description": "美杜莎穿着黑紫泳装与轻薄长罩衫，侧坐在防波堤长椅上读书；她用一只手压住翻页，另一只手把海盐柠檬饮料递向镜头，长发沿着椅背被晚风吹成柔和的弧线。",
-    "location": "quiet seawall at the edge of the sea",
-    "action": "防波堤长椅侧坐读书，递出海盐柠檬饮料，长发沿椅背被晚风吹起",
+    "description": "傍晚微凉海风轻拂安静防波堤，她侧坐在木质海边长椅上专注翻阅小说，身旁放着清凉的海盐柠檬饮品。",
+    "location": "傍晚安静清凉的海边防波堤长椅",
+    "action": "优雅侧坐在防波堤旁的木质长椅上，一手稳稳持着摊开的小说，身旁放着冒着冷气的柠檬饮料，目光宁静落在书页上。",
     "timeOfDay": "傍晚",
-    "lighting": "low evening sun and lavender water reflections",
-    "camera": "medium shot, horizontal framing",
-    "mood": "安静读者的海滨陪伴",
+    "lighting": "低沉金色夕阳照亮波光粼粼的海面，长椅与水泥防波堤被染上一层温柔的紫金色暮辉。",
+    "camera": "沿防波堤延伸方向的斜侧抓拍，广阔晚霞海平面营造宁静悠远的余韵。",
+    "mood": "静谧、优雅、清凉、海滨黄昏",
     "sceneTags": [
       "swimsuit",
       "black_violet_swimsuit",
@@ -30,21 +30,37 @@
       "soft_gaze",
       "evening_light"
     ],
-    "promptProse": "Medusa holds the book on her knee with her left hand, offering the lemon drink with her right. Low evening sunlight catches the glass, with lavender sea reflections on her shaded side as wind lifts her hair.",
+    "promptProse": "She sits gracefully sideways along a quiet wooden bench overlooking a stone seawall at dusk, cradling an open paperback novel steadily in one hand while keeping her calm gaze fixed downward on the pages. A chilled glass bottle of sea-salt lemon soda, a small white ceramic coaster, and a thin ribbon bookmark rest nearby on the slatted bench. Peaceful coastal details include glistening water droplets running down the cold bottle, faint salt mist softening the iron rail, and tiny sunlit pebbles clustered along the concrete base. To the left shimmering twilight waves roll lazily against dark tetrapods, to the right low coastal pines bend softly inland, and apricot-and-violet clouds dissolve into the vast ocean horizon in the background. Warm fading sunset gold cools gently into slate sea blues as evening breeze turns the corner of a page, captured from a candid angled seawall view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "book",
-      "lemon drink",
-      "seawall bench",
-      "sitting",
-      "offering drink",
-      "wind",
-      "evening light",
-      "medium shot"
+      "sitting on seawall bench",
+      "reading paperback novel",
+      "off-camera gaze",
+      "looking down at book",
+      "quiet coastal seawall",
+      "wooden sea bench",
+      "open paperback book",
+      "lemon soda bottle",
+      "ceramic coaster",
+      "ribbon bookmark",
+      "cold condensation drops",
+      "iron seawall railing",
+      "concrete base pebbles",
+      "twilight ocean waves",
+      "coastal pine trees",
+      "apricot violet clouds",
+      "vast sea horizon",
+      "warm fading sunset",
+      "slate blue shadows",
+      "gentle evening breeze",
+      "fluttering page corner",
+      "calm refined mood",
+      "solitary reading hour",
+      "candid angled framing",
+      "wide coastal depth",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +70,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "Her left hand holds the book on her knee; her right offers the lemon drink."
+    "animaCaption": "She sits sideways on a wooden bench by a quiet seawall at dusk, holding an open paperback novel while reading calmly. A chilled lemon soda bottle, ceramic coaster, and bookmark rest nearby. Cold bottle condensation, salt mist, and tiny pebbles dot the concrete edge. Twilight waves roll against rocks left, coastal pines lean right, and violet clouds stretch across the horizon behind. Warm sunset fades into slate blues beside gentle breeze in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "chilled lemon soda bottle and coaster resting on wooden bench",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.38
+        ]
+      },
+      {
+        "caption": "shimmering twilight ocean waves and horizon beyond seawall left",
+        "bbox": [
+          0.12,
+          0.03,
+          0.62,
+          0.32
+        ]
+      },
+      {
+        "caption": "low coastal pine trees leaning in evening breeze on the right",
+        "bbox": [
+          0.14,
+          0.72,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

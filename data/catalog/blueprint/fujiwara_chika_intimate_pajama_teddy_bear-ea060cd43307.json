@@ -1,49 +1,93 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_intimate_pajama_teddy_bear",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2031,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "characterId": "fujiwara_chika",
     "outfitId": "pink_silk_sleepdress",
     "id": "fujiwara_chika_intimate_pajama_teddy_bear",
-    "title": "藤原千花 · 丝绸睡裙的大号毛绒熊抱",
+    "title": "藤原千花 · 软床大熊间的夜晚俏皮",
     "category": "私密温存",
-    "description": "藤原宅邸奢华的闺房大床上，千花换上了一袭粉色真丝吊带睡裙。她怀里紧紧抱着一只几乎和自己一样高的大号泰迪熊，赤着脚丫在被褥间撒娇打滚。看到走近的少年，她笑嘻嘻地把大熊推过去当盾牌，探出半个红扑扑的小脸大声宣告今晚绝不放走对方。",
-    "recommendedSize": "832x1216",
-    "location": "luxurious bedroom bed",
-    "action": "看到走近的少年，她笑嘻嘻地把大熊推过去当盾牌，探出半个红扑扑的小脸大声宣告今晚绝不放走对方",
+    "description": "宽敞温馨的夜间卧室里，她蜷坐在蓬松大床上把巨型毛绒熊抱在怀里，从毛茸茸的熊耳朵后面悄悄探出半张带着笑意的脸。",
+    "recommendedSize": "1536x960",
+    "location": "铺满蓬松被褥的豪华温馨夜间卧室大床",
+    "action": "屈腿坐在铺满软枕的豪华大床中央，双手把大号毛绒熊轻轻抱在胸前挡住半张脸，眉眼弯弯地看向床边跳动的台灯暖光。",
     "timeOfDay": "night",
-    "lighting": "warm fairy lights and bedside chandelier",
-    "camera": "medium_shot",
-    "mood": "温存与俏皮",
-    "promptProse": "Lounging on a grand canopy bed in a blush pink silk slip dress, Fujiwara Chika hugs an enormous fluffy teddy bear. She peeks her rosy face over the plush bear's ear, kicking her bare feet playfully under fairy lights.",
+    "lighting": "床头水晶台灯洒下柔和粉暖光晕，窗外深蓝夜色让室内更显甜美安谧",
+    "camera": "斜侧微俯近景抓拍，以叠放的丝绒靠垫作前景层次",
+    "mood": "天真俏皮、松软甜美、毫无防备的夜晚笑意",
+    "promptProse": "She curls playfully amid plush pillows on a wide cushioned bed, hugging an oversized brown teddy bear snug against her chest while peeking sideways past its fuzzy ear toward the glowing bedside lamp. Core foreground and midground props include a plump quilted duvet piled with cream cushions, an ornate brass nightstand lamp draped in soft light, and a crystal glass of water resting on a coaster. Everyday clutter brings warmth with a half-read magazine splayed open, a decorative hairbrush, and a small pastel ribbon curled carelessly across the blanket fold. To the left, tall draped curtains soften a dark starry window; to the right, a tufted headboard and framed pastel floral art anchor the quiet bedroom background. Warm rosy lamplight contrasts cool midnight blue shadows outside as dust drifts lazily in the beam, captured in a candid angled side perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "black bow",
-      "negligee",
-      "pink dress",
-      "silk",
-      "spaghetti straps",
-      "bare shoulders",
-      "teddy bear",
-      "hugging plushie",
-      "bed",
-      "bedroom",
-      "barefoot",
-      "playful",
-      "medium shot",
-      "lamp",
-      "warm lighting",
-      "soft lighting"
+      "sitting on wide bed",
+      "curled among pillows",
+      "hugging giant teddy bear",
+      "peeking past plush ear",
+      "off-camera gaze",
+      "luxurious bedroom",
+      "quilted duvet",
+      "cream cushions",
+      "brass bedside lamp",
+      "glass of water",
+      "open magazine",
+      "hairbrush",
+      "curled ribbon",
+      "draped curtains",
+      "dark night window",
+      "tufted headboard",
+      "pastel floral prints",
+      "warm rosy lamplight",
+      "cool midnight shadows",
+      "soft cozy glow",
+      "playful gentle smile",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "sweet whimsical mood",
+      "quiet night comfort",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Chika hugging a giant teddy bear on bed in a pink silk slip dress.",
+    "animaCaption": "She curls amid plush pillows on a wide bed, hugging an oversized teddy bear while peeking playfully past its ear toward the glowing lamp. A quilted duvet, cream cushions, a brass bedside lamp, and a glass of water on a coaster fill the foreground. An open magazine, a hairbrush, and a small curled ribbon clutter the blanket fold. Heavy draped curtains frame a dark window on the left, while a tufted headboard and floral prints sit rightward. Warm rosy lamplight contrasts cool night shadows in a candid angled frame.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "oversized brown plush teddy bear held snugly in front of her",
+        "bbox": [
+          0.42,
+          0.36,
+          0.82,
+          0.68
+        ]
+      },
+      {
+        "caption": "brass nightstand lamp casting warm light beside a water glass",
+        "bbox": [
+          0.22,
+          0.04,
+          0.68,
+          0.25
+        ]
+      },
+      {
+        "caption": "heavy draped curtains beside the dark bedroom window",
+        "bbox": [
+          0.1,
+          0.74,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

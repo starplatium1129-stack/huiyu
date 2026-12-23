@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3239,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.823417100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "perlica_arknights_swimsuit_allure",
     "characterId": "perlica_arknights",
-    "title": "佩丽卡 · 礁石营地边整理潜水目镜的利落巡视",
+    "title": "佩丽卡 · 礁石营地边调试潜水目镜",
     "category": "夏日海滩",
-    "action": "单膝跪在沙滩边展开的战术装备箱旁，双手熟练地调试防雾潜水镜的橡胶系带，猫耳微微竖起警惕周围",
-    "location": "未开拓荒原海岸边的终末地临时科考勘探营地",
+    "action": "单膝跪在沙滩战术装备箱旁，双手细致调试潜水目镜橡胶系带，目光专注落在镜片与扣环上。",
+    "location": "未开拓荒原海岸边的临时科考勘探营地",
     "timeOfDay": "上午初阳",
-    "lighting": "塔卫二强烈的双日日光穿透近海薄云，将金属装备箱与灰色潜水服反射出工业质感的锐利光泽",
-    "camera": "medium shot, slightly low angle, tactical hard sci-fi field atmosphere, professional focus",
-    "mood": "冷静干练、一丝不苟与极具信赖感的监督官风范",
+    "lighting": "清朗的上午海面阳光洒下锐利白金光辉，在湿润黑礁石与装备箱上泛起清澈反光",
+    "camera": "略低斜侧构图，借前景展开的硬壳装备箱与远方海浪拉开纵深",
+    "mood": "利落专注、海风凛冽、探索序曲",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "荒原近海的风带着未知的电离气息。佩丽卡身着终末地特制水域作业服，拉链利落地拉至锁骨微下，柔韧的猫尾在身后平稳摆动。她检查完毕潜水目镜的密封圈，抬头看向整装待发的管理员，神色冷静而坚定——「潜水作业装备自检完毕，水下十五米热源信号稳定。管理员，水域环境未探明，请务必保持与我的神经同步链路……任务开始。」",
+    "description": "上午初阳照耀着荒原海岸科考营地，她单膝跪在沙滩展开的装备箱旁，双手专注调试防雾目镜带，神情利落警觉。",
     "outfitId": "endfield_aquatic_suit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -40,27 +40,73 @@
       "sunny_morning"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "perlica \\(arknights: endfield\\)",
-      "light blue hair",
-      "amber eyes",
-      "cat ears",
-      "cat tail",
-      "slate gray tactical swimsuit",
-      "orange accents",
-      "front zip",
-      "adjusting scuba goggles",
-      "kneeling on sand by tactical gear crate",
-      "bright foreign sun",
-      "futuristic exploration camp",
-      "professional gaze",
-      "depth of field"
+      "kneeling on beach sand",
+      "off-camera gaze",
+      "looking at diving goggles",
+      "anti-fog diving goggles",
+      "open survey equipment case",
+      "coiled marker buoy",
+      "waterproof clipboard",
+      "aluminum sample canister",
+      "damp sand latches",
+      "sea spray lens droplets",
+      "jagged volcanic reef",
+      "canvas field tarp",
+      "dark shoreline pebbles",
+      "turquoise ocean swells",
+      "misty coastal cliffs",
+      "crisp morning sunlight",
+      "cool slate rock shadows",
+      "windblown sea foam",
+      "sharp metallic reflections",
+      "focused explorer mood",
+      "fresh coastal energy",
+      "low oblique angle",
+      "candid field framing",
+      "shallow depth of field",
+      "cinematic sci-fi expedition",
+      "open ocean horizon",
+      "textured wet basalt"
     ],
     "negativeTokens": [],
-    "promptProse": "Perlica from Arknights: Endfield kneels beside a tactical supply crate on a rugged coast in her slate-gray and hazard-orange zip swimsuit, meticulously checking diving goggles with an attentive, reliable gaze.",
-    "animaCaption": "Crisp alien sunlight illuminates the industrial field camp as the supervisor prepares for safe deep-water survey.",
+    "promptProse": "She kneels alertly on one knee beside an open rugged survey equipment case resting on firm damp beach sand, tightening the matte rubber band of a pair of anti-fog diving goggles while her focused eyes inspect the clear polycarbonate lens. A coiled yelmarker buoy sits beside a compact waterproof clipboard and a brushed aluminum sample canister anchored against the sea breeze. Pale sand grains cling thickly to the rubberized case latches, droplets of sea spray dot the smooth glass face, and windblown foam flakes drift across shoreline pebbles. Jagged volcanic reef rocks and a tethered canvas field tarp rise along the left shore, while the right background opens onto bright turquoise ocean swells crashing beneath distant misty coastal cliffs. Crisp morning sunlight sharpens metallic highlights against cool slate rock shadows as ocean spray drifts lightly, captured from a candid low oblique angle.",
+    "animaCaption": "She kneels on one knee beside an open survey equipment case on damp sand, carefully adjusting clear anti-fog diving goggles. A coiled marker buoy, waterproof clipboard, and aluminum sample canister sit neatly nearby against the brisk sea breeze. Fine sand clings to dark case latches, sea spray specks mark the glass lens, and white foam edges shore pebbles. Volcanic reef rocks and a staked field tarp anchor the left while bright turquoise waves roll under distant cliffs right. Sharp morning sun glints off hardware against cool rock shadows as spray moves past, shot from a candid low angle.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open rugged survey equipment case with coiled yellow marker buoy on sand",
+        "bbox": [
+          0.58,
+          0.54,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "jagged dark volcanic reef rocks rising along the left shoreline",
+        "bbox": [
+          0.16,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "bright turquoise ocean waves rolling beneath misty distant cliffs",
+        "bbox": [
+          0.14,
+          0.68,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

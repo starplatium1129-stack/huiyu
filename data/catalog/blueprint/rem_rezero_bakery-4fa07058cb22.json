@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_bakery",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 437,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "rem_rezero_bakery",
     "title": "雷姆 · 烘焙坊",
     "category": "现代日常",
     "characterId": "rem_rezero",
     "description": "清晨的街角面包店里，雷姆穿浅蓝麻花针织开衫、象牙白圆领上衣与藏蓝百褶中裙，白蕾丝发饰仍留在短蓝发上。面包篮挂在左前臂，她右手持夹子把一根法棍从木展示架上夹起，准备放入篮里。近处牛皮纸衬垫和篮条清楚可见；身后两层木架分放圆面包与可颂，柜台尽头留出通向烤炉的过道。右侧晨光照亮金黄面包皮和她的手指，夹子与篮条在纸面留下细影，架层之间有较深暗部——「今天的早餐就选这个吧。昴君一定也会喜欢刚出炉的面包。」",
-    "location": "街角面包店木展示架前，柜台尽头过道连向烤炉",
-    "action": "左前臂挂面包篮，右手持夹子夹起一根法棍，准备放进篮中。",
+    "location": "清晨阳光通透的街角面包店木展示架前",
+    "action": "微弯着腰站在木质展示架旁，右手持面包夹轻轻夹起刚出炉的金黄法棍放入藤编面包篮",
     "timeOfDay": "清晨",
     "lighting": "morning window light from the right on bread crusts and fingers; shelf gaps in shade",
-    "camera": "medium shot, slightly high-angle three-quarter aisle view spanning basket, baguette, and bread shelves",
+    "camera": "wide warm bakery aisle perspective looking past stacked golden loaves and timber racks toward the glowing brick oven beyond",
     "mood": "满足治愈",
     "sceneTags": [
       "bakery",
@@ -33,31 +33,81 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Viewed from a warm slightly high three-quarter perspective beside the morning bakery racks, Rem lifts a crusty baguette with right-hand tongs over the basket resting on her left forearm, crisp window light casting fine tong and weave shadows onto the paper liner while wooden shelves of loaves and croissants recede toward the oven.",
+    "promptProse": "Inside an inviting corner bakery fragrant with morning light, she leans gently beside tiered oak display racks loaded with crusty golden boules and croissants. Supporting a woven wicker bread basket along her left forearm, her right hand guides slender stainless-steel tongs to lift a warm baguette cleanly into the lined basket. Her attentive, gentle gaze stays fixed on the flaky golden crust as diagonal sunbeams illuminate drifting specks of fine white flour in the air. Past a neat wooden counter at the end of the aisle, the warm orange mouth of a brick deck oven glows deep inside the kitchen. Rich golden-brown pastry textures and crisp early morning warmth create a wholesome, bustling artisan sanctuary.",
     "promptTokens": [
-      "bread tongs",
+      "1girl",
+      "leaning forward",
+      "metal tongs",
       "baguette",
-      "basket",
-      "bakery",
-      "morning",
-      "holding tongs",
-      "holding basket",
-      "morning light",
-      "wooden shelves",
-      "bread",
-      "oven",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view"
+      "wicker basket",
+      "focused expression",
+      "looking down",
+      "wooden display rack",
+      "artisan bread",
+      "croissants",
+      "golden crust",
+      "flour dust",
+      "morning sunbeams",
+      "bakery interior",
+      "wooden counter",
+      "brick oven glow",
+      "amber warmth",
+      "tiled floor",
+      "early morning",
+      "wide angle",
+      "aisle perspective",
+      "depth of field",
+      "high detail",
+      "appetizing texture",
+      "wholesome mood",
+      "photo background",
+      "natural lighting",
+      "warm palette",
+      "crisp shadows"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_morning_bakery_knit",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a crisp slightly high three-quarter angle down the sunlit morning bakery aisle, Rem uses right-hand tongs to lift a fresh baguette above a kraft-lined basket cradled on her left arm. Window sunlight catches the crisp crust and casts delicate basket-weave shadows while round loaves and croissants line the wooden shelves behind her."
+    "animaCaption": "Leaning softly near a tiered wooden display rack inside a sunlit morning bakery, she uses metal tongs to lift a fresh crusty baguette into a woven wicker basket on her arm. Her earnest, calm gaze stays focused on placing the warm loaf delicately beside flaky golden rolls. Early sunlight pours across rows of artisan bread, illuminating fine dustings of flour and soft shadows down the timber-lined aisle. Far beyond the counter, warm amber light glows faintly from the bakery ovens. Appetizing golden tones and clean natural depth capture an industrious, welcoming morning scene.",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "baguette",
+        "bbox": [
+          0.44,
+          0.44,
+          0.6,
+          0.64
+        ]
+      },
+      {
+        "caption": "wicker basket",
+        "bbox": [
+          0.48,
+          0.24,
+          0.72,
+          0.46
+        ]
+      },
+      {
+        "caption": "display rack",
+        "bbox": [
+          0.16,
+          0.48,
+          0.94,
+          0.96
+        ]
+      }
+    ]
   }
 }

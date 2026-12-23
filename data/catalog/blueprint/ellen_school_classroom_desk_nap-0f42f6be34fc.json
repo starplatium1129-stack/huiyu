@@ -1,44 +1,55 @@
 {
   "kind": "blueprint",
   "id": "ellen_school_classroom_desk_nap",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1054,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "趴在课桌上侧头浅睡，嘴边衔着棒棒糖，鲨鱼尾巴垂在桌边地毯上轻轻晃动",
-    "camera": "medium shot, eye level",
+    "action": "伏坐在靠窗的木质课桌前，双臂交叉垫在脸颊下侧头闭目小憩，窗边微风轻拂桌面摊开的笔记本。",
+    "camera": "贴近桌面高度的斜侧低机位抓拍，透过前景糖果纸与铅笔盒制造松弛感。",
     "category": "日常校园",
     "characterId": "ellen_joe",
     "coverageTags": [
       "daily"
     ],
-    "description": "新艾利都高中女子部的暖洋洋午后，微风吹拂窗帘。艾莲趴在靠窗的课桌上酣睡，黑红挑染的短发散乱在臂弯间，嘴里还衔着未吃完的棒棒糖小棒。那根引人注目的巨大厚重鲨鱼尾巴从课桌侧面垂落，尖端在木质地板上无意识地轻轻拍打，透着令人安心的慵懒少女气息。",
+    "description": "午后暖阳柔和照进高中教室，她趴在靠窗木质课桌上侧头浅睡，嘴角微微放松，窗帘随微风轻轻起伏。",
     "id": "ellen_school_classroom_desk_nap",
-    "lighting": "窗帘缝隙透入的温暖金色斜阳与柔和漫反射",
-    "location": "高中靠窗课桌教室",
-    "mood": "恬静慵懒",
+    "lighting": "明媚柔和的午后阳光透过轻盈白纱窗帘照在桌面与发梢上，在走廊侧留下安静的浅蓝阴影。",
+    "location": "午后阳光柔和的高中靠窗教室课桌",
+    "mood": "慵懒、惬意、安稳、午后小憩",
     "negativeTokens": [],
     "outfitId": "school_uniform",
-    "promptProse": "She sleeps with her head on folded arms at the window desk, a lollipop stick at her lips and her shark tail hanging down its side to the floor. Warm afternoon light filters through the moving curtain.",
+    "promptProse": "She rests peacefully with her head cradled on folded arms across a sunlit wooden classroom desk, eyes gently closed and face turned off-camera toward the warm breeze drifting through the tall window. An open lined notebook, a strawberry lollipop resting on its crinkled wrapper, and a dark canvas pencil pouch sit close in the foreground. Sleepy afternoon clutter includes a clear plastic ruler, a slightly askew eraser, and stray ballpoint pen marks scribbled near the notebook margin. To the left sheer white curtains billow beside bright sliding glass, to the right rows of empty wooden desks quiet the shadowed room, and a dusty chalkboard spans the rear wall in the background. Soft golden sunlight washes diagonally over pale shadows as floating chalk dust drifts slowly in the stillness, captured from a candid low desk angle.",
     "promptTokens": [
-      "classroom",
-      "window",
-      "curtains",
-      "sitting",
-      "desk",
-      "sleeping",
+      "napping on desk",
+      "head on folded arms",
       "closed eyes",
-      "head on arms",
-      "lollipop",
-      "shark tail",
-      "peaceful",
-      "afternoon",
-      "warm sunlight",
-      "eye level",
-      "medium shot"
+      "off-camera gaze",
+      "sunlit classroom",
+      "wooden school desk",
+      "open lined notebook",
+      "strawberry lollipop",
+      "crinkled candy wrapper",
+      "canvas pencil pouch",
+      "clear plastic ruler",
+      "askew eraser",
+      "margin doodles",
+      "sheer white curtains",
+      "sliding glass window",
+      "empty desk rows",
+      "dusty chalkboard",
+      "afternoon sunlight",
+      "billowing curtains",
+      "floating chalk dust",
+      "soft warm shadows",
+      "lazy peaceful mood",
+      "candid low angle",
+      "shallow depth of field",
+      "quiet school afternoon",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "classroom",
       "desk",
@@ -50,7 +61,42 @@
       "peaceful"
     ],
     "timeOfDay": "午后",
-    "title": "艾莲·乔 · 慵懒午后的靠窗打盹",
-    "animaCaption": "Fast asleep with her head on folded arms by the classroom window, she holds a lollipop stick at her lips as her heavy shark tail drapes to the floor. Golden afternoon sunlight streams past swaying curtains."
+    "title": "艾莲 · 慵懒午后的靠窗打盹",
+    "animaCaption": "She naps peacefully with her head on folded arms across a sunlit classroom desk, face turned toward the warm open window. A lined notebook, strawberry lollipop on its wrapper, and canvas pencil pouch fill the foreground. A clear ruler, crooked eraser, and margin doodles scatter across the wood. Billowing white curtains glow left, empty desk rows quiet the right, and a chalkboard spans behind. Soft golden rays drift across chalk dust in a candid low angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "open notebook, lollipop wrapper, and pencil pouch on sunlit desk",
+        "bbox": [
+          0.58,
+          0.14,
+          0.92,
+          0.7
+        ]
+      },
+      {
+        "caption": "tall classroom window with billowing sheer curtains on the left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "empty wooden desks and dusty chalkboard along the rear right",
+        "bbox": [
+          0.16,
+          0.72,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

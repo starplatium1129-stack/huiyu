@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_bike_bell",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3007,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "blemishine_arknights_bike_bell",
     "characterId": "blemishine_arknights",
@@ -12,11 +12,11 @@
     "title": "瑕光 · 自行车铃",
     "category": "泰拉日常",
     "description": "新铃铛终于固定好了。她按了一下，清脆的声音响起来，便兴奋地招呼你过来听。",
-    "location": "院子",
-    "action": "给自行车装铃铛",
+    "location": "阳光明媚的石板庭院自行车旁",
+    "action": "单膝跪蹲在自行车前轮旁，双手灵巧地用螺丝刀将银色车铃固定在车把上",
     "timeOfDay": "白日",
     "lighting": "晴朗日光",
-    "camera": "中景，自行车和工具盒同框",
+    "camera": "wide bright courtyard angle slightly low near the bicycle handlebars, showing sunlit stone paving and garden greenery",
     "mood": "高兴",
     "sceneTags": [
       "standing",
@@ -27,26 +27,81 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "In a sun-dappled courtyard beside brick garden walls, Blemishine crouches beside a vintage bicycle, testing the crisp ping of a newly polished chrome bell with her thumb. An open red metal toolbox rests on the paved stones beside loose bolts, while climbing ivy, flowerbeds, and soft afternoon sunlight create a charming workshop nook.",
-    "animaCaption": "Crouching beside a vintage bicycle on sunlit courtyard stones, she taps a newly mounted chrome bell with her thumb and grins cheerfully. An open red toolbox rests beside loose bolts along the ivy-covered brick wall.",
+    "promptProse": "In a bright open courtyard warmed by crisp midday sun, she crouches beside the front wheel of a touring bicycle propped firmly on its kickstand. Holding a small screwdriver with careful steadiness, she secures a shiny brass-and-steel bell onto the handlebar grip while her focused eyes inspect the bracket alignment. Dappled tree shadows dance over the warm stone flagstones beside an open canvas tool roll spread across the ground. Potted citrus shrubs, climbing ivy along a pale masonry wall, and wooden veranda steps frame the breezy outdoor workspace. Crisp metallic glints on the spokes and bell dome convey an energetic, wholesome afternoon repair project.",
+    "animaCaption": "Crouching carefully beside a parked bicycle inside a sunlit stone courtyard, she leans near the curved handlebars to mount a gleaming metal bell. Her hands steady the mounting clamp and turn a small screwdriver while her earnest gaze checks the tightened screw. Bright daylight filters through overhanging branches, scattering soft leaf shadows across the flagstones and an open canvas tool pouch. Whitewashed garden walls, potted greenery, and a timber porch edge surround the tidy outdoor spot. Vibrant natural colors and metallic specular accents capture a cheerful, hands-on daytime scene.",
     "promptTokens": [
-      "crouching beside bicycle",
-      "installing chrome bicycle bell",
-      "open red toolbox",
-      "paved courtyard stones",
-      "brick garden wall",
-      "climbing ivy and flowers",
+      "1girl",
+      "crouching",
+      "leaning forward",
+      "focused expression",
+      "looking down",
+      "bicycle",
+      "bicycle bell",
+      "handlebars",
+      "screwdriver",
+      "tool roll",
+      "stone courtyard",
+      "flagstones",
+      "kickstand",
+      "metal spokes",
+      "specular glint",
       "dappled sunlight",
-      "excited cheerful smile",
-      "medium shot"
+      "leaf shadows",
+      "garden greenery",
+      "potted plants",
+      "masonry wall",
+      "wooden steps",
+      "bright daytime",
+      "wide angle",
+      "slight low angle",
+      "depth of field",
+      "high detail",
+      "wholesome mood",
+      "warm natural light",
+      "crisp texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "bicycle",
+        "bbox": [
+          0.26,
+          0.36,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "caption": "bicycle bell",
+        "bbox": [
+          0.34,
+          0.44,
+          0.46,
+          0.56
+        ]
+      },
+      {
+        "caption": "tool roll",
+        "bbox": [
+          0.72,
+          0.12,
+          0.92,
+          0.38
+        ]
+      }
+    ]
   }
 }

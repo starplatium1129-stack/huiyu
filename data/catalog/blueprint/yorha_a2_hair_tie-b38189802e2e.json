@@ -1,46 +1,92 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_hair_tie",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2087,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "yorha_a2_hair_tie",
-    "title": "A2 · 整理白发",
+    "title": "A2 · 暮色临时居所的梳理时刻",
     "category": "私密时光",
     "outfitId": "rest_shirt",
     "description": "回到临时住处，A2 坐在矮凳上拢起长发，准备系好再开始修理装备。背后的窗外是安静的废墟。",
-    "location": "临时住处",
-    "action": "坐着将长发拢到身后",
+    "location": "昏黄安静的临时避难住处",
+    "action": "坐在低矮木箱上侧身倚墙，双手抬至脑后将长发仔细拢起，目光安静落在窗外渐暗的废墟天色上。",
     "timeOfDay": "黄昏",
     "lighting": "窗外斜入的夕光",
-    "camera": "medium shot",
+    "camera": "wide interior side view framed past the rusted doorway toward the dusk window",
     "mood": "专注",
-    "promptProse": "Sitting on a weathered steel crate inside an overgrown factory ruin, A2 reaches up with both hands to gather her long silver-white hair into a ponytail. Sunbeams cut through gaps in the collapsed roof, illuminating climbing green vines and concrete pillars around her.",
+    "promptProse": "She sits perched on a weathered supply crate inside a sparse makeshift shelter, torso angled slightly toward a cracked concrete window opening. Both hands lift calmly behind her head to gather her wind-tousled hair, her eyes drifting off-camera toward the fading amber horizon beyond the broken pane. Long sunset rays slant through curling dust and hanging steel cables, illuminating chipped plaster walls and a worn metal table against the corner. A canteen, folded map, and dimmed lantern rest on the floor planks within reach. Muted rust, slate gray, and warm dusk gold shape a solitary, quiet sanctuary.",
     "promptTokens": [
-      "sitting",
-      "crate",
-      "tying hair",
-      "hands up",
-      "long hair",
-      "calm expression",
-      "ruins",
-      "abandoned factory",
-      "vines",
-      "sunset",
-      "sunlight",
-      "warm lighting",
-      "medium shot",
-      "three-quarter view"
+      "makeshift shelter",
+      "supply crate",
+      "seated pose",
+      "side profile",
+      "hands behind head",
+      "gathering hair",
+      "off-camera gaze",
+      "cracked window",
+      "sunset rays",
+      "dust motes",
+      "concrete wall",
+      "rusted pipes",
+      "metal table",
+      "canteen",
+      "lantern",
+      "chipped plaster",
+      "slate gray",
+      "amber dusk",
+      "solitary mood",
+      "post-apocalyptic",
+      "wide interior",
+      "soft rim light",
+      "quiet atmosphere",
+      "long shadows",
+      "weathered wood"
     ],
-    "animaCaption": "Seated on a weathered crate in the overgrown ruins, she lifts both hands to tie back her long silver hair before repairing her gear. Slanting dusk sunlight filters across trailing vines and concrete.",
+    "animaCaption": "She sits on a worn supply crate inside a dim temporary shelter, raising both hands behind her head to gather her hair. Her gaze stays directed out through a cracked concrete window toward the fading sunset sky. Slanting dusk light cuts across floating dust, rusted pipes, and chipped gray plaster walls. A weathered metal table, canteen, and unlit lantern sit calmly near the floorboards. Warm amber sunset tones balance the cool slate shadows for a solitary quiet mood.",
     "characterId": "yorha_a2",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.38,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "cracked window",
+        "bbox": [
+          0.12,
+          0.08,
+          0.62,
+          0.34
+        ]
+      },
+      {
+        "caption": "supply crate",
+        "bbox": [
+          0.62,
+          0.34,
+          0.94,
+          0.72
+        ]
+      },
+      {
+        "caption": "lantern",
+        "bbox": [
+          0.58,
+          0.76,
+          0.82,
+          0.88
+        ]
+      }
+    ]
   }
 }

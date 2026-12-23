@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "elaina_dessert_cafe",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 384,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "elaina_dessert_cafe",
     "title": "伊雷娜 · 现代甜品店",
     "category": "现代日常",
     "characterId": "elaina",
     "description": "阳光照着咖啡馆的小桌，蓬松的松饼叠成高高一摞。伊蕾娜为松饼浇上枫糖浆，拿起餐具准备细细品尝，脸上满是期待与满足——「为了吃遍旅途中遇到的美味甜点，我的旅行可绝对不能停下来呢。」",
-    "location": "甜品店",
-    "action": "为松饼浇上枫糖浆，开心地品尝甜点",
+    "location": "午后阳光温暖的现代甜品店靠窗座位",
+    "action": "坐在软垫座椅上倾身举起玻璃小壶，将金黄枫糖浆缓缓淋在热腾腾的松饼上",
     "timeOfDay": "午后",
     "lighting": "明亮甜暖灯光",
-    "camera": "bright three-quarter medium shot beside sunny cafe window framing golden syrup pour",
+    "camera": "wide cozy cafe table framing slightly elevated to display the golden pancake stack, maple syrup pour, and sunlit street，宽画幅",
     "mood": "俏皮满足",
     "sceneTags": [
       "dessert_cafe",
@@ -25,33 +25,81 @@
       "bright",
       "indoor"
     ],
-    "promptProse": "Framed in a bright three-quarter medium shot at a sunlit cafe table by the window, Elaina sits leaning happily forward to drizzle golden maple syrup over a tall stack of fluffy pancakes, her expression brimming with delight and anticipation. Warm afternoon window sunlight catches the glossy stream of syrup and cozy cafe interior.",
+    "promptProse": "Seated brightly beside a sunlit bay window inside a modern dessert cafe, she leans forward eagerly while tilting a small glass pitcher of amber maple syrup. A glossy golden stream pours gracefully over a tall stack of fluffy browned pancakes topped with a melting pat of butter and fresh berries. Her cheerful eyes track the shimmering glaze with delighted anticipation, lit softly by crisp afternoon sun pouring across the marble tabletop. A porcelain dessert fork, a white teacup, and delicate pastry displays glowing softly behind the glass counter fill out the inviting backdrop. Warm honey tones, airy window highlights, and appetizing crisp textures make the midday indulgence feel joyful and vibrant.",
     "promptTokens": [
-      "dessert cafe",
-      "by window",
-      "wooden table",
-      "sitting",
-      "stack of pancakes",
-      "pouring maple syrup",
-      "holding syrup pitcher",
+      "1girl",
+      "seated",
+      "leaning forward",
+      "pouring syrup",
+      "maple syrup",
+      "glass pitcher",
+      "fluffy pancakes",
+      "melting butter",
+      "fresh berries",
+      "happy expression",
       "looking down",
-      "delighted anticipating smile",
-      "afternoon",
-      "warm sunlit window",
-      "golden syrup glow",
-      "bright cozy lighting",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "marble table",
+      "ceramic plate",
+      "dessert fork",
+      "white teacup",
+      "bay window",
+      "modern dessert cafe",
+      "sunlit interior",
+      "glass display counter",
+      "soft bokeh",
+      "warm honey tones",
+      "wide angle",
+      "slight high angle",
+      "depth of field",
+      "high detail",
+      "appetizing texture",
+      "bright afternoon",
+      "photo background",
+      "cheerful mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "dreamy_pastel",
     "animaStyleHint": "dreamy_pastel",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a bright three-quarter medium shot by a sunlit cafe window, she sits pouring golden maple syrup over a tall stack of pancakes with a delighted smile in warm afternoon light."
+    "animaCaption": "Sitting in a bright modern dessert cafe near a wide sunny window, she leans over a marble table pouring golden maple syrup from a small glass pitcher. The glossy syrup cascades down a warm stack of fluffy pancakes crowned with butter and bright berries. Her delighted gaze watches the sweet stream settle while soft sunlight catches sparkling highlights across the ceramic plate and silver fork. A delicate teacup, potted tabletop bloom, and warm glass display counters recede gently into the background bokeh. Crisp appetizing textures and golden lighting capture a joyful afternoon treat.",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "pancake stack",
+        "bbox": [
+          0.56,
+          0.4,
+          0.82,
+          0.66
+        ]
+      },
+      {
+        "caption": "glass pitcher",
+        "bbox": [
+          0.34,
+          0.48,
+          0.52,
+          0.62
+        ]
+      },
+      {
+        "caption": "marble table",
+        "bbox": [
+          0.62,
+          0.14,
+          0.96,
+          0.92
+        ]
+      }
+    ]
   }
 }

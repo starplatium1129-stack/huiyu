@@ -1,44 +1,59 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_training_range",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 560,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "端坐于战术展开的轮椅上，手抚长管重型狙击铳，目光沉着锐利",
-    "camera": "medium shot, low angle, mounted rifle and wheelchair supports visible",
+    "action": "沉稳端坐于轮椅上，一手轻搭扶手，一手细抚膝前长管器械导轨，远眺前方靶道。",
+    "camera": "侧前方略低角度取景，突出轮椅机械细节、长管线条与远方纵深靶道",
     "category": "泰拉日常",
     "characterId": "lemuen_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "战术射击靶场内，蕾缪安端坐于展开战术支架的特制轮椅上，纤细的手指沉稳地抚过长管重型狙击铳的枪机，目光瞬间变得极其锐利——「即便身处轮椅之上，在两千米外的距离内，我的子弹也绝对不会允许任何威胁靠近你半步。」",
+    "description": "晴朗明亮的露天靶场里，她安稳端坐在展开的战术轮椅上，双手轻抚膝前长管器械的冰凉金属表面，目光冷静望向远方标靶。",
     "id": "lemuen_arknights_training_range",
-    "lighting": "harsh daylight",
-    "location": "拉特兰靶场",
-    "mood": "飒爽干练",
+    "lighting": "明亮天光穿过半遮蔽顶棚，在金属地面与长管反射出清冽银白高光",
+    "location": "阳光通透、秩序井然的拉特兰室外靶场",
+    "mood": "冷静、果决、平和中透出专业锐气",
     "negativeTokens": [
       "readable ballistic values"
     ],
     "outfitId": "standard",
-    "promptProse": "Lemuen rests her hand on the bolt of the long sniper rifle mounted beside her tactical wheelchair, its stabilizing supports unfolded against the ground. Harsh daylight draws a bright edge along the barrel as she studies the range.",
+    "promptProse": "Seated steadily in an unfolded sleek wheelchair stationed behind the firing lane bench, she turns her calm off-camera gaze straight downrange toward distant target boards while resting one hand softly along the cool rail of a long precision instrument laid across her lap support. Perched on the narrow metal lane shelf sit a padded spotting scope, a small brass box of calibration tools, and a folded paper range chart. Stray metallic casings, chalk tally smudges, and a tiny cloth patch clutter the edge of the concrete slab. Sunlit concrete divider stalls run evenly along the left side, rolled canvas shade panels hang across the right, and distant arched belltowers shimmer faintly beneath bright cumulus clouds in the background. Clear afternoon sunlight carves crisp shadows against cool steel reflections as breeze lifts stray chalk dust in a low diagonal candid shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "seated",
       "wheelchair",
-      "sniper rifle",
-      "ballistic display",
-      "firing range",
-      "from below",
-      "hand on bolt",
-      "mounted rifle",
-      "stabilizing supports",
-      "focused",
-      "sunlight",
-      "medium shot"
+      "outdoor range",
+      "looking away",
+      "off-camera gaze",
+      "long precision instrument",
+      "spotting scope",
+      "tool box",
+      "range chart",
+      "metal shelf",
+      "concrete slab",
+      "chalk smudges",
+      "stall dividers",
+      "canvas shade",
+      "distant target boards",
+      "arched belltowers",
+      "cumulus clouds",
+      "crisp daylight",
+      "steel reflections",
+      "clear shadows",
+      "focused calm",
+      "disciplined mood",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic clarity",
+      "serene"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "shooting_range",
       "sniper_rifle",
@@ -48,7 +63,42 @@
       "wheelchair"
     ],
     "timeOfDay": "白天",
-    "title": "蕾缪安 · 靶场",
-    "animaCaption": "Her hand rests on the rifle bolt beside the wheelchair's unfolded stabilizing supports."
+    "title": "蕾缪安 · 午后靶场的沉着整备",
+    "animaCaption": "Seated calmly in a sleek wheelchair at a firing lane, she gazes downrange toward distant target boards while lightly touching the cool rail of a long precision instrument. A spotting scope, small tool box, and folded range chart rest on the metal shelf. Faint chalk smudges, small casings, and a cloth patch dot the concrete edge. Concrete stall dividers line the left, rolled canvas panels border the right, and arched belltowers rise behind. Crisp daylight cuts cool steel shadows as fine dust drifts through a low diagonal candid frame.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a sleek metal spotting scope and tool box on a shelf",
+        "bbox": [
+          0.54,
+          0.04,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit concrete firing lane dividers",
+        "bbox": [
+          0.04,
+          0.02,
+          0.6,
+          0.24
+        ]
+      },
+      {
+        "caption": "distant target boards beneath arched belltowers",
+        "bbox": [
+          0.1,
+          0.66,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_costume_pumpkin",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3008,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "blemishine_arknights_costume_pumpkin",
     "characterId": "blemishine_arknights",
@@ -12,11 +12,11 @@
     "title": "瑕光 · 小南瓜灯",
     "category": "泰拉日常",
     "description": "她给南瓜灯贴上最后一颗纸星星，发现贴到了背面，便把灯转过来展示。",
-    "location": "活动室",
-    "action": "在南瓜灯上贴纸星星",
+    "location": "傍晚暖光映照的活动室木桌前",
+    "action": "坐于活动室木椅上身体微倾，小心翼翼地把金色纸星星贴在桌面小南瓜灯侧面",
     "timeOfDay": "傍晚",
     "lighting": "灯笼暖光",
-    "camera": "中景，南瓜灯位于前景",
+    "camera": "wide three-quarter tabletop shot angled across the craft table toward sunlit evening windows",
     "mood": "开心",
     "sceneTags": [
       "sitting",
@@ -26,27 +26,80 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Inside a lively community activity room decorated for autumn, Blemishine sits cross-legged beside a glowing carved pumpkin lantern, carefully affixing gold foil paper stars to its rind. Strings of autumn leaves and paper bunting hang overhead, bathed in warm festive lamplight that casts playful pumpkin-face shadows across the wooden floor.",
-    "animaCaption": "Sitting cross-legged on the wooden floor beside a glowing carved pumpkin lantern, she presses gold paper stars carefully onto its rind. Warm festive lamplight casts playful shadows beneath hanging autumn bunting.",
+    "promptProse": "She sits leaning gently forward at a wide wooden craft table inside a cozy activity room bathed in late-afternoon amber light. Using both fingertips with careful precision, she presses a small golden paper star onto the smooth curved flank of a glowing miniature pumpkin lantern. Scattered sheets of colored craft paper, blunt scissors, glue pots, and extra paper stars fan neatly across the scratched tabletop. Long golden sunset beams slant through tall curtained windows behind her, warming terracotta shelves and handwritten pinboards. Her bright, focused gaze rests lovingly on the tiny handmade decoration taking shape under her hands.",
+    "animaCaption": "Seated at a wooden table inside a warm evening activity room, she leans close over a handmade autumn craft. Her fingers carefully adhere a tiny gold paper star onto the side of a small carved pumpkin lantern. Colorful origami strips, scissors, and stray star cutouts lie scattered across the sunlit desk surface. Amber sunset rays pour through nearby windows, illuminating cluttered wooden shelves and gentle room dust. She looks down at the pumpkin with a cheerful, absorbed smile in wide three-quarter framing.",
     "promptTokens": [
-      "sitting cross-legged",
-      "carved pumpkin lantern",
-      "applying paper stars",
-      "autumn activity room",
-      "paper bunting and leaves",
-      "warm festive lighting",
-      "carved face shadows",
-      "wooden floorboards",
-      "playful creative mood",
-      "medium shot"
+      "activity room",
+      "wooden craft table",
+      "seated pose",
+      "leaning forward",
+      "miniature pumpkin lantern",
+      "gold paper star",
+      "craft supplies",
+      "colored paper sheets",
+      "scissors",
+      "glue jar",
+      "amber sunset light",
+      "long window beams",
+      "tall curtained windows",
+      "wooden shelves",
+      "pinboard",
+      "focused smile",
+      "downward gaze",
+      "warm autumn mood",
+      "wide three-quarter shot",
+      "tabletop composition",
+      "soft dust motes",
+      "cozy interior",
+      "gentle shadows",
+      "rich orange tones",
+      "handmade charm",
+      "shallow depth of field",
+      "peaceful evening",
+      "warm highlights"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "pumpkin lantern",
+        "bbox": [
+          0.54,
+          0.5,
+          0.8,
+          0.72
+        ]
+      },
+      {
+        "caption": "craft papers",
+        "bbox": [
+          0.68,
+          0.14,
+          0.92,
+          0.48
+        ]
+      },
+      {
+        "caption": "sunlit window",
+        "bbox": [
+          0.08,
+          0.72,
+          0.6,
+          0.96
+        ]
+      }
+    ]
   }
 }

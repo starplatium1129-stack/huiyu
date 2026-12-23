@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_r18_fur_tent_pure_nude",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 704,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "typhon_arknights_r18_fur_tent_pure_nude",
     "characterId": "typhon_arknights",
-    "title": "提丰 · 兽皮营帐野性纯白",
+    "title": "提丰 · 兽皮营帐里的暖炉雪夜",
     "description": "雪地厚实兽皮绒毯上完全赤裸，黑角微颤，纯洁无瑕的健美猎手胴体与娇红乳晕尽显野性纯真，在篝火下宛如雪原鹿女。",
     "category": "成人",
-    "location": "萨米猎人便携保暖兽皮穹帐",
-    "action": "雪地厚实兽皮绒毯上完全赤裸，黑角微颤，纯洁无瑕的健美猎手胴体与娇红乳晕尽显野性纯真",
+    "location": "萨米猎人厚实毛皮铺地的保暖穹顶营帐内",
+    "action": "盘坐在厚实兽皮绒毯上轻拢双手烤火，黑色双角映着炉火微光，眼神清澈纯真望向火焰",
     "mood": "野性圣洁",
     "lighting": "帐篷内炉火与提灯洒下的蜜金光辉",
     "timeOfDay": "夜晚",
-    "camera": "full body, high-angle three-quarter view from above over the hearth-lit white fur pelts",
+    "camera": "Warm low tent-interior angle looking past flickering brazier embers toward thick fur tapestries and falling snow outside.",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "tent",
       "fur_rug",
@@ -32,23 +32,34 @@
       "full_body"
     ],
     "promptTokens": [
-      "adult",
       "1girl",
       "solo",
-      "nude",
-      "on side",
-      "stretching",
+      "seated",
+      "cross-legged",
       "fur rug",
-      "yurt",
-      "firelight",
-      "full body",
-      "hair spread out",
-      "lantern light",
-      "high angle",
-      "from above",
-      "three-quarter view"
+      "iron brazier",
+      "warming hands",
+      "curved horns",
+      "innocent gaze",
+      "looking at fire",
+      "hunter tent",
+      "timber poles",
+      "wooden charms",
+      "woven tapestry",
+      "rising sparks",
+      "snow outside",
+      "amber firelight",
+      "blue twilight",
+      "color contrast",
+      "winter night",
+      "indoor",
+      "cozy shelter",
+      "rustic textures",
+      "warm shadows",
+      "calm mood",
+      "wilderness"
     ],
-    "promptProse": "Captured from an elevated high three-quarter full-body angle inside the cozy heated yurt, adult Typhon stretches completely nude on her side across plush white pelts, her long purple hair spilled across the fur as warm firelight glows over her bare skin.",
+    "promptProse": "She sits cross-legged atop thick woven wool and soft fur rugs inside a cozy domed hunter tent nestled deep within snowy northern pines. Holding both hands gently toward the crackling warmth of a low iron brazier, she watches drifting orange sparks rise toward the smoke flap with clear, innocent wonder. Warm amber firelight dances brightly across her dark curved horns and throws textured shadows along timber tent poles hung with carved wooden charms. Through a slight gap beside the tied entrance flap, pale blue twilight sparkles over drifting snowflakes piling outside. The sheltered wilderness haven feels primal, comforting, and glowing with crisp winter intimacy.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -61,6 +72,41 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "Viewed from a warm high three-quarter full-body angle looking down across thick white fur pelts inside the heated hunting yurt, adult Typhon stretches completely nude on her side with purple hair fanning across the rug. Amber hearth firelight and lantern glow trace her bare curves, nipples, and relaxed wild grace."
+    "animaCaption": "Inside a warm northern hunter tent carpeted with thick woven hides and soft rugs, she sits peacefully near a glowing iron brazier. Extending both palms toward gentle flickering embers, she gazes serenely into warm golden sparks while firelight dances along her curved dark horns. Timber ribs, hanging wooden charms, and heavy layered hides curve overhead, shielding her from icy blue snow visible past the half-tied doorway. Cozy amber radiance contrasts vividly against deep arctic night outside. Wilderness shelter warmth, pure calm mood, rich rustic textures, intimate firelit framing.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing iron brazier crackling with warm orange embers",
+        "bbox": [
+          0.56,
+          0.08,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "curved timber tent poles draped with thick layered hides",
+        "bbox": [
+          0.02,
+          0.02,
+          0.52,
+          0.96
+        ]
+      },
+      {
+        "caption": "half-tied tent flap revealing pale snowy arctic twilight",
+        "bbox": [
+          0.2,
+          0.72,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

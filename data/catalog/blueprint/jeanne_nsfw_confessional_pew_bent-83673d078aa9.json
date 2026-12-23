@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "jeanne_nsfw_confessional_pew_bent",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 238,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "jeanne_nsfw_confessional_pew_bent",
-    "title": "圣女贞德 · 告解室长椅的静默祷告",
+    "title": "圣女贞德 · 彩窗下的静默祈祷",
     "category": "单人成人",
     "characterId": "jeanne_d_arc",
-    "description": "黄昏时分幽静肃穆的古老大教堂内，绚丽的彩色玻璃窗将落日金晖裁成斑驳的花瓣，洒在深色橡木长椅上。贞德褪去了战袍与铠甲，身着一件素净优雅的无甲纯白祈祷长裙，端坐在告解室外的木椅上。银白色的神圣圣剑斜靠在椅角，她双手交叠安放在膝头，灿金色的发丝在夕照下流淌着神圣的辉光。听到长廊尽头的脚步声，她微微回首，纯净的紫罗兰眼眸带着温柔与治愈的安抚，轻声向你致意。",
-    "location": "教堂告解室跪凳前",
-    "action": "端坐于教堂橡木长椅，素白无甲祈祷长裙，金发在夕光彩窗下流光溢彩，紫眸温柔凝望观众",
+    "description": "深夜幽静的古典教堂内，她端坐在厚重橡木长椅上双手十指轻扣，安静垂首望向彩窗投下的斑斓光影。",
+    "location": "彩绘玻璃窗透光的古典教堂橡木长椅前",
+    "action": "端坐于光滑的橡木祈祷长椅上，双手轻叠在身前木栏边缘，静默低眉望向地上流淌的彩窗光斑。",
     "timeOfDay": "深夜",
-    "lighting": "彩色玻璃窗透入的斑驳夕阳金色天光",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, eye level",
-    "mood": "神圣大教堂的静默庄严与至善抚慰",
+    "lighting": "幽蓝月光穿透高耸彩色玻璃洒下红蓝金斑斓光束，圣坛远处烛光摇曳泛暖",
+    "camera": "微低斜侧视角，沿一排排长椅拉出庄重纵深",
+    "mood": "神圣、肃穆、深夜独处祈祷时的安详纯净",
     "sceneTags": [
       "church",
       "cathedral",
@@ -27,37 +27,43 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "Jeanne kneels at the wooden pew facing the viewer in her unarmored blue gown, hands clasped around a rosary as her delicate collarbone and shoulders catch the ethereal light of stained glass; her pious violet eyes look forward with heartfelt devotion.",
+    "promptProse": "She sits serenely on a dark polished oak church pew inside a quiet vaulted sanctuary, folding her hands on the wooden rail while gazing down at colored light across the stone floor. A small weathered hymnal bound in dark leather, a slim brass bookmark ribbon, and flickering beeswax votive candles on an iron stand anchor the aisle. Faint wax drips along the stone base, subtle wood-grain scuffs, a stray dried olive sprig, and worn velvet kneeling cushions add solemn authenticity. On the left soaring stained-glass lancets spill rich sapphire and amber shafts across flagstones, on the right carved confessional woodwork fades into velvety gloom, and in the background distant altar tapers glow softly beneath towering Gothic arches. Cool nocturnal stained-glass light contrasts richly with warm trembling candlelight as thin wisps of incense smoke drift quietly upward, shot from a candid angled perspective.",
     "nsfwProse": "",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "Jeanne d Arc",
-      "blonde braid",
-      "unarmored blue dress",
-      "open neckline",
-      "delicate collarbone",
-      "bare shoulders",
-      "subtle cleavage",
-      "bare arms",
-      "kneeling on wooden prayer bench",
-      "hands clasped in prayer",
-      "holding rosary beads",
-      "tearful pious gaze",
-      "soft blush",
-      "confessional booth",
-      "stained glass window",
-      "divine light beams",
-      "medium shot"
+      "sitting on church pew",
+      "folded hands",
+      "looking downward",
+      "off-camera gaze",
+      "serene peaceful expression",
+      "gothic cathedral interior",
+      "oak wooden pew",
+      "leather-bound hymnal",
+      "brass ribbon bookmark",
+      "iron candle stand",
+      "flickering votive candles",
+      "velvet kneeling cushion",
+      "flagstone floor",
+      "wax drips",
+      "stained-glass windows",
+      "sapphire amber light rays",
+      "carved dark woodwork",
+      "towering gothic arches",
+      "distant altar candles",
+      "quiet late night",
+      "warm candlelight contrast",
+      "cool stained-glass glow",
+      "drifting incense smoke",
+      "solemn sacred mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic fantasy"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -66,8 +72,43 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Kneeling in the confessional pew facing the viewer, her open blue gown reveals her collarbone and shoulders in stained-glass light.",
+    "animaCaption": "She sits calmly on a dark oak church pew, folding her hands lightly along the wooden rail while lowering her gaze toward pools of colored light. A leather hymnal, brass bookmark, and iron stand of flickering votive candles anchor the aisle. Wax drips, scuffed wood grain, and worn velvet kneelers enrich the quiet sanctuary. Stained-glass windows pour sapphire and amber rays on the left, carved woodwork recedes right, and distant altar candles shine under Gothic arches behind. Cool window glow meets warm candlelight and rising incense wisps from a candid angle.",
     "nsfwTokens": [],
-    "adultArtistHint": ""
+    "adultArtistHint": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "iron stand holding flickering beeswax votive candles along the left aisle",
+        "bbox": [
+          0.42,
+          0.04,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "soaring stained-glass lancet windows casting glowing sapphire and amber light beams",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.34
+        ]
+      },
+      {
+        "caption": "weathered leather hymnal resting along the polished oak pew on the right",
+        "bbox": [
+          0.58,
+          0.66,
+          0.88,
+          0.94
+        ]
+      }
+    ]
   }
 }

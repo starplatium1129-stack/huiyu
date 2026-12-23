@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_arihara_nanami_bikini_pier_foot_splash",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19021,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_arihara_nanami_bikini_pier_foot_splash",
     "characterId": "arihara_nanami",
     "outfitId": "silver_summer_bikini",
-    "title": "在原七海 · 防波堤阶梯的戏水小歇",
+    "title": "在原七海 · 防波堤石阶的戏水小歇",
     "description": "退潮后的海滨石阶浸着凉爽的浅浪，七海把草帽反扣在身旁石阶上，双脚轻晃踢起一串晶莹水花。她歪过头望向身侧的同伴，发梢沾着细碎海风，眼里闪着难得毫无顾忌的假日雀跃。",
-    "location": "海风轻拂的石砌防波堤下水阶梯",
-    "action": "坐在石阶上晃动双脚激起水花，偏头俏皮微笑",
+    "location": "清爽上午海风轻拂的石砌防波堤下水阶梯",
+    "action": "坐在湿润的石砌下水台阶上，双手轻撑身侧石面，双脚轻晃激起晶莹水花，偏头望向闪闪发光的湛蓝海面浅笑",
     "timeOfDay": "清爽上午",
     "lighting": "清亮海面反光与微风拂面的通透自然光",
-    "camera": "dynamic slightly high three-quarter side full-body angle down stone seawall steps capturing arcing sea splash",
+    "camera": "bright low diagonal seaside angle skimming across sparkling splashes along weathered stone pier steps",
     "mood": "轻快、清爽、自在舒展",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "seaside_steps",
       "splashing_water",
@@ -37,28 +37,77 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "stone seawall steps",
-      "sitting",
-      "splashing water with feet",
-      "barefoot",
-      "ocean",
-      "straw hat beside her",
+      "1girl",
+      "solo",
+      "seated on steps",
+      "hands on stone",
+      "kicking water",
+      "water splashes",
       "playful smile",
-      "morning sunlight",
-      "full body",
-      "outdoors",
-      "from side",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "side view",
+      "looking at water",
+      "morning",
+      "summer day",
+      "stone breakwater",
+      "pier steps",
+      "clear seawater",
+      "turquoise water",
+      "white spray",
+      "mossy stone",
+      "distant sailboats",
+      "harbor buoy",
+      "bright sunlight",
+      "water sparkles",
+      "cool shadows",
+      "breezy atmosphere",
+      "low angle",
+      "diagonal framing",
+      "joyful mood",
+      "crisp detail",
+      "photo background"
     ],
-    "promptProse": "Viewed from a crisp slightly high three-quarter side full-body angle along sun-warmed stone seawall steps descending into clear shallows, Nanami kicks her bare feet playfully to arc sparkling water droplets into the morning sun with her straw hat resting nearby.",
-    "animaCaption": "Viewed from a crisp slightly high three-quarter side full-body angle down the stone seawall steps, she sits barefoot beside her straw hat kicking bright droplets across clear morning shallows.",
+    "promptProse": "She sits playfully on the lower weathered steps of a stone breakwater pier descending into clear sunlit seawater during a crisp morning. Both hands rest flat against the warm rough stone behind her while her swinging feet kick up bright arcs of glittering white splashes across the surface. Tilting her head gently sideways, she watches the rippling droplets catch the sunshine with a lively, mischievous smile. Moss-rimmed lower stone treads, distant white sailboats, bright floating harbor buoys, and gentle coastal waves stretch outward into crisp blue air. Brilliant morning sunlight flashes off the flying spray and paints cool transparent aqua shadows beneath the water.",
+    "animaCaption": "On a crisp sunny morning, she sits casually on the stone steps of a quiet harbor breakwater dipping her feet into clear blue water. Her hands brace lightly on the warm stone behind her as playful splashes leap upward in sparkling arcs. She tilts her head slightly sideways with a bright, cheerful smile watching the dancing water spray. Weathered granite treads, distant white sailboats, and calm harbor waves frame the open coastal horizon. Bright morning sunlight illuminates the crystal droplets and shimmering turquoise reflections.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered stone breakwater steps descending into sea",
+        "bbox": [
+          0.46,
+          0.04,
+          0.96,
+          0.72
+        ]
+      },
+      {
+        "caption": "glittering white water splashes on turquoise surface",
+        "bbox": [
+          0.64,
+          0.28,
+          0.98,
+          0.94
+        ]
+      },
+      {
+        "caption": "distant sailboats across bright morning bay",
+        "bbox": [
+          0.06,
+          0.44,
+          0.4,
+          0.98
+        ]
+      }
     ]
   }
 }

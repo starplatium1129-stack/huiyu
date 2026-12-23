@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "talulah_r18_snowfield_cabin_bed_intimacy",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1937,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "talulah_r18_snowfield_cabin_bed_intimacy",
     "characterId": "talulah_arknights",
@@ -12,13 +12,13 @@
     "description": "暴风雪呼啸的雪原避难木屋内，厚木大床上被褥凌乱。塔露拉不着一物侧卧在松软枕间，一手抱住被角遮在胸前，全身肌肤泛着运动后的健康微汗与绯红。她紧贴在你的胸膛前轻声喘息，龙角轻轻抵在你的颊边，在与世隔绝的静夜中享受最纯粹的彼此依偎。",
     "category": "成人",
     "location": "雪原猎人避难木屋厚重双人床",
-    "action": "侧卧软枕相依，身躯微汗相贴，龙角轻碰颊侧，深情凝视",
+    "action": "侧卧于温暖厚枕与毛毯之间，双臂轻环靠枕，微合眼眸静享炉火暖意与窗外飞雪",
     "mood": "极致依赖",
     "lighting": "床头一盏微弱煤油灯的温暖黄光与窗外冷蓝暴风雪",
     "timeOfDay": "深夜",
-    "camera": "intimate slightly high three-quarter bedside close angle in warm kerosene lamplight over tangled cabin quilt and frosty window, cowboy shot",
+    "camera": "wide cozy log-cabin interior shot framing heavy timber bed, crackling stone hearth, and frost-rimmed snowy night window",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -36,30 +36,38 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "cabin bedroom",
-      "wooden bed",
-      "disheveled sheets",
-      "nude",
+      "1girl",
+      "solo",
+      "log cabin",
+      "timber bed",
       "lying on side",
-      "clutching pillow",
-      "bare shoulders",
-      "collarbone",
-      "glistening sweat",
-      "crimson blush",
-      "dragon horns touching viewer's cheek",
-      "dragon tail entwined in blankets",
-      "soft golden eyes",
-      "parted lips",
-      "cowboy shot",
-      "warm kerosene lamp glow",
-      "frosty window background",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "wool quilts",
+      "hugging pillow",
+      "peaceful eyes",
+      "resting",
+      "stone hearth",
+      "crackling firelight",
+      "firewood basket",
+      "pine log walls",
+      "frosted window",
+      "falling snow",
+      "winter night",
+      "evergreen trees",
+      "amber firelight",
+      "deep blue snow",
+      "warm refuge",
+      "wide shot",
+      "cozy shelter",
+      "intimate warmth",
+      "warm cool contrast",
+      "tactile bedding",
+      "quiet relief",
+      "fantasy cabin",
+      "soft shadows",
+      "serene night"
     ],
-    "promptProse": "Captured from an intimate slightly high three-quarter perspective over the wooden cabin bed on a snowy night, nude Talulah lies close amid disheveled blankets with glistening flushed skin and parted lips as amber kerosene lamplight traces her dragon horns against the frosty window.",
-    "animaCaption": "Captured from an intimate slightly high three-quarter angle beside the lamplit wooden cabin bed, nude Talulah lies tangled in heavy sheets with glistening flushed skin, resting her dragon horns gently against your cheek in warm kerosene light.",
+    "promptProse": "She rests deeply on her side amid thick woolen blankets and plush stacked pillows on a sturdy timber bed inside a remote mountain cabin. Her arms curl peacefully around an oversized bolster pillow tucked close against her chest while her curved horns catch warm amber firelight. With eyes gently half-closed in exhausted relief, she drifts peacefully toward sleep facing the crackling glow of a rough stone hearth. Across the small log room, heavy frost coats tiny paned windows framing silent falling snow outside against a deep blue winter night. The expansive wide framing juxtaposes crisp sub-zero wilderness outside with tender firelit refuge and enveloping nocturnal warmth.",
+    "animaCaption": "She lies comfortably on her side nestled inside heavy wool quilts on a rustic log-cabin bed during a quiet blizzard night. Cradling a soft bolster pillow warmly in her arms, she breathes slowly with relaxed peaceful eyes bathed in golden fireplace light. Nearby, a rough stone hearth crackles softly, casting dancing amber highlights across notched pine logs and stacked firewood baskets. Frosted window panes glimmer softly behind her, revealing silent drifting snowflakes falling past towering dark evergreens outside. Composed widely inside the shelter, the cozy winter scene weaves roaring hearth warmth through deep serene arctic night.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -70,6 +78,41 @@
       "nipples",
       "pussy"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.2,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "sturdy timber cabin bed piled with thick wool quilts and soft pillows",
+        "bbox": [
+          0.44,
+          0.04,
+          0.96,
+          0.78
+        ]
+      },
+      {
+        "caption": "rough stone fireplace hearth crackling with glowing amber winter flames",
+        "bbox": [
+          0.24,
+          0.72,
+          0.78,
+          0.96
+        ]
+      },
+      {
+        "caption": "frost-rimmed cabin window framing quiet falling snow and dark pines",
+        "bbox": [
+          0.04,
+          0.06,
+          0.42,
+          0.36
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_cafe",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 6,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "raiden_shogun_cafe",
-    "title": "雷电将军 · 午后咖啡馆",
+    "title": "雷电将军 · 午后咖啡馆抹茶拿铁",
     "category": "现代日常",
     "characterId": "raiden_shogun",
-    "description": "临窗木桌上，抹茶拿铁的叶形奶泡旁放着小碟和匙，紫藤色针织开衫配象牙白上衣的雷电影一手扶住杯耳，另一手将细玻璃吸管停在唇边，尝到甜味后微微弯起眼睛。桌缘露出折好的布巾，身后低矮木隔架摆着瓷杯，隔架尽头能看见咖啡吧台；窗外遮篷与街角立面形成更远一层。午后日光从她左侧穿过窗格，照亮颊侧、开衫袖口和杯沿，杯碟在桌面留下相接的柔影，室内一侧保持温暖的暗部。",
-    "location": "街角咖啡馆临窗木桌，木隔架与吧台在人物后方",
-    "action": "左手轻扶杯耳，右手持细玻璃吸管小口尝抹茶拿铁，坐姿放松。",
+    "description": "午后阳光透入街角咖啡馆，临窗木桌温润整洁，后方木隔架与吧台静谧有序。",
+    "location": "街角咖啡馆临窗木桌，后方有木隔架与吧台。",
+    "action": "端坐放松在临窗木椅上，一手轻扶陶瓷杯耳，另一手轻捏玻璃吸管细品抹茶拿铁，目光安静望向窗外微光。",
     "timeOfDay": "afternoon",
-    "lighting": "afternoon window light from the left; cup-and-saucer contact shadows on the wooden table",
-    "camera": "relaxed first-person slightly high across-table cafe angle framing matcha latte art, glass straw, and sunlit window side, medium shot",
-    "mood": "松弛安然",
+    "lighting": "柔和明亮的午后日光穿过落地窗，在木桌与碧绿抹茶表面折射出通透光泽。",
+    "camera": "斜侧微低抓拍，前景瓷杯与玻璃吸管清晰细腻，木隔架与吧台柔和虚化。",
+    "mood": "优雅、沉静、惬意",
     "sceneTags": [
       "cafe",
       "window_table",
@@ -37,27 +37,40 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Viewed from a relaxed first-person slightly high perspective across the afternoon cafe table, Ei steadies her ceramic matcha latte mug with her left hand and guides the glass straw to her lips with her right as left-window sunlight highlights the leaf foam art.",
+    "promptProse": "She sits gracefully beside a sunlit window table at a cozy corner cafe, steadying a ceramic handle lightly with one hand while guiding a slender glass straw into a layered matcha latte off-camera. A small round cake plate, a brass teaspoon, and a tiny wooden sugar jar sit neatly across the polished table. A folded paper napkin, a cardboard coaster, and faint sunlit reflections add calm afternoon clutter. Warm timber shelving and a tidy espresso counter recede softly behind her on the left, while tall cafe windows on the right reveal leafy avenue sidewalks glowing gently. Crisp afternoon daylight clashes warmly with soft interior wood shadows as faint ripples stir inside the glass, captured from a candid side angle.",
     "promptTokens": [
-      "matcha latte",
+      "sitting at cafe table",
+      "holding ceramic cup",
       "glass straw",
-      "cup",
-      "smile",
-      "cafe",
-      "window",
-      "afternoon",
-      "holding cup",
-      "latte art",
-      "cup saucer",
-      "window light",
-      "medium shot",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "off-camera gaze",
+      "looking out window",
+      "corner cafe",
+      "afternoon sunlight",
+      "window table",
+      "matcha latte",
+      "small cake plate",
+      "brass teaspoon",
+      "wooden sugar jar",
+      "paper napkin",
+      "coaster",
+      "timber shelving",
+      "espresso bar counter",
+      "tall cafe windows",
+      "leafy sidewalk",
+      "layered green drink",
+      "warm wood shade",
+      "crisp daylight",
+      "gentle contrast",
+      "serene mood",
+      "elegant stillness",
+      "side angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "sfw_wisteria_cafe_knit",
@@ -68,6 +81,41 @@
     "sampleRating": "SFW",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from a relaxed first-person slightly high angle across the sunlit window cafe table, Ei steadies her matcha latte mug with one hand and raises the glass straw toward her lips with a gentle smile."
+    "animaCaption": "She sits composed at a sunny corner cafe table, holding a ceramic cup while sipping matcha latte through a glass straw off-camera. A small dessert plate, a brass spoon, and a wooden sugar pot rest neatly nearby. A folded napkin and simple coaster lend everyday coffee-shop detail. Wooden shelving and the cafe counter sit softly on the left, while bright window glass opens onto leafy sunlit streets on the right. Warm wood shadows balance crisp afternoon glare across the green latte surface, shot from a candid angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "layered matcha latte and small cake plate on wooden table",
+        "bbox": [
+          0.6,
+          0.14,
+          0.9,
+          0.56
+        ]
+      },
+      {
+        "caption": "warm timber shelving behind tidy espresso bar counter",
+        "bbox": [
+          0.1,
+          0.04,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall cafe window overlooking leafy sunlit city sidewalk",
+        "bbox": [
+          0.08,
+          0.72,
+          0.74,
+          0.96
+        ]
+      }
+    ]
   }
 }

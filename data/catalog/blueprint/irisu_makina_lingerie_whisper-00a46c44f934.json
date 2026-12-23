@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "irisu_makina_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3375,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "irisu_makina_lingerie_whisper",
     "characterId": "irisu_makina",
-    "title": "入巢莳菜 · 宽松男士衬衫当睡衣赤足晃荡",
+    "title": "入巢莳菜 · 深夜木梯边的轻快挥手",
     "category": "私密内衣",
-    "action": "穿着宽大下垂的长袖衬衫，光着小脚丫踩在沙发靠背上，张开双臂朝推门进来的你扑过去大喊爸爸",
-    "location": "美滨学园莳菜宿舍房间单人床高脚梯旁",
+    "action": "趴靠在软沙发靠背上朝门边窗光挥手，眼角带着调皮雀跃的笑意",
+    "location": "宿舍单人床高脚梯与软沙发旁",
     "timeOfDay": "深夜",
     "lighting": "美滨学园海风吹动窗帘透进的月光，与室内鹅黄色小夜灯，照耀在宽大白衬衫下纤细幼态的身躯上",
-    "camera": "slightly low angle, three-quarter medium shot",
+    "camera": "wide room angle framing loft bed ladder, sofa back, and desk lamp",
     "mood": "天真依赖、娇憨可爱、毫无防备的亲情依恋",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "美滨学园静谧深夜的莳菜房间。有着天才狙击天赋却在常识上彻底白纸化的入巢莳菜，最喜欢的睡衣就是直接套上雄二宽大肥厚的老旧白色牛津纺衬衫。长长的袖口完全垂过了指尖，下摆直接垂到了膝盖。她像一只小松鼠一样光着脚踩在沙发扶手上晃悠，一看到你进门，整个人立刻开心地张开两只晃晃悠悠的长袖子扑了过来——「爸爸！雄二爸爸！你终于回来了～！莳菜今天有乖乖按照手册保养大狙击枪哦！今晚也要抱着爸爸的胳膊才能睡着～！」",
     "outfitId": "oxford_sleep_shirt",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,23 +39,75 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "oversized white oxford shirt",
-      "sleeves past hands",
-      "barefoot on sofa",
-      "light brown twintails",
-      "blue ribbons",
-      "jumping to hug",
-      "happy smile",
-      "moonlight",
-      "warm nightlight",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot"
+      "snug dormitory room",
+      "late night interior",
+      "fabric sofa backrest",
+      "perched playful pose",
+      "arms open lightly",
+      "mischievous grin",
+      "off-camera gaze",
+      "wooden loft ladder",
+      "elevated bunk bed",
+      "under-bunk study desk",
+      "warm desk lamp",
+      "stacked study books",
+      "small plush mascot",
+      "dark window curtains",
+      "distant campus lights",
+      "cream plaster wall",
+      "warm tungsten glow",
+      "cool night window",
+      "wide room angle",
+      "cozy dorm life",
+      "soft cushion folds",
+      "tidy wood shelving",
+      "gentle bounce light",
+      "relaxed cheerful mood",
+      "inviting shadows",
+      "intimate evening calm",
+      "detailed small room",
+      "solo composition",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from an endearing slightly low three-quarter angle inside her quiet moonlit dorm room, Makina perches barefoot along the sofa backrest in an oversized men's white oxford shirt draping past her fingertips and down to her thighs. Spreading her baggy sleeves wide to pounce into a joyful hug, her blue-ribboned light brown twintails lift with pure childlike adoration.",
-    "animaCaption": "Captured from an affectionate slightly low three-quarter angle in her moonlit dorm room warmed by a soft nightlight, barefoot Makina balances on the sofa back swallowed up in an oversized white oxford shirt with drooping sleeves, spreading her arms wide for a joyful hug.",
+    "promptProse": "Inside a snug dormitory room late at night, she perches playfully on the wide cushioned backrest of a small fabric sofa beside a wooden loft bed ladder. Leaning forward with lively arms wide toward the quiet doorway side, she flashes a mischievous open smile focused off-camera toward the warm hallway light. The tall loft structure frames stacked study guides, a small plush mascot, and a glowing warm desk lamp tucked beneath the upper bunk. Dark blue curtains partially frame a narrow window speckled with distant campus lights and soft rain sheen. Warm tungsten glow bounces across cream plaster walls and tidy wood shelving, creating a cheerful late-night slice of dorm life.",
+    "animaCaption": "Late at night inside a snug dorm room, she perches happily atop a cushioned sofa backrest right next to a wooden loft bed ladder. Her arms open lightly toward the warm hallway side as she flashes a bright playful grin off-camera. Beneath the wooden bunk sit neat shelves of study books, a plush mascot, and a glowing warm desk lamp. A narrow window framed by dark curtains hints at soft campus lights across the quiet night. Gentle tungsten bounce fills the tidy interior with cozy, affectionate calm.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden loft ladder",
+        "bbox": [
+          0.12,
+          0.64,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "fabric sofa",
+        "bbox": [
+          0.54,
+          0.14,
+          0.94,
+          0.66
+        ]
+      },
+      {
+        "caption": "desk lamp",
+        "bbox": [
+          0.3,
+          0.12,
+          0.52,
+          0.28
+        ]
+      }
+    ]
   }
 }

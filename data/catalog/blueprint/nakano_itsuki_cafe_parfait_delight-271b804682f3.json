@@ -1,44 +1,95 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_cafe_parfait_delight",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1973,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "nakano_itsuki_cafe_parfait_delight",
-    "title": "中野五月 · 甜品咖啡厅的巨型芭菲",
+    "title": "中野五月 · 复古咖啡厅卡座的巨型芭菲",
     "outfitId": "winter_wool_coat",
     "category": "特色日常",
-    "description": "华丽典雅的法式甜品店内，巨大的草莓特制芭菲端上木桌。五月双手合十在胸前、双眼闪闪发亮地凝视着甜点，吃货少女的幸福感溢于言表。",
-    "recommendedSize": "832x1216",
-    "location": "vintage cafe booth table",
-    "action": "五月双手合十在胸前、双眼闪闪发亮地凝视着甜点，吃货少女的幸福感溢于言表",
+    "description": "午后暖阳透过临街格窗洒进复古咖啡厅，她端坐在软垫卡座里双手轻合在桌前，双眼发亮地望着面前的巨型芭菲。",
+    "recommendedSize": "1536x960",
+    "location": "复古木质装修的街角甜品咖啡厅卡座",
+    "action": "身体微微前倾坐在红色软垫卡座内，双手合拢轻靠桌沿，满怀期待地凝视高脚玻璃杯里的芭菲。",
     "timeOfDay": "day",
-    "lighting": "warm wooden cafe chandeliers",
-    "camera": "medium_shot",
-    "mood": "明媚欢欣",
-    "promptProse": "Seated in a cozy wooden cafe booth, Nakano Itsuki clasps her hands together with ecstatic sparkling eyes before a massive strawberry and cream dessert parfait. Her ahoge wiggles with sheer excitement, completely breaking her usual dignified composure.",
+    "lighting": "临窗斜射的明亮午后阳光打亮玻璃杯与奶油高光，卡座深处则呈现温暖琥珀色暗部",
+    "camera": "桌侧低位对角线构图，把巨型芭菲放在前景焦点旁，自然带出窗外街景与店内卡座",
+    "mood": "欢快、治愈、充满甜品时光的幸福感",
+    "promptProse": "Seated snugly inside a cushioned vintage cafe booth with her elbows resting on the polished tabletop, she clasps both hands eagerly together while gazing off-camera at a towering dessert parfait in front of her. The tall fluted glass holds layered berry compote, pale cream swirls, and a long brass spoon waiting on a folded paper napkin beside a small menu card. Two half-empty water tumblers, a tiny glass syrup pitcher, and a stray wrapper corner add everyday tabletop clutter. A checkered sunlit window runs along the left wall, dark paneled shelving lined with jars fills the right edge, and warm pendant lamps hang across the cozy cafe background. Bright afternoon sunbeams cut across amber interior shadows as chilled condensation slowly slides down the glass in a low table-side diagonal candid shot.",
     "promptTokens": [
-      "cafe",
-      "table",
-      "giant parfait",
-      "strawberry",
-      "dessert",
+      "seated",
+      "cafe booth",
+      "leaning forward",
       "hands clasped",
-      "praying",
-      "sparkling eyes",
-      "overjoyed",
-      "blush",
-      "chandelier",
-      "warm lighting",
-      "medium shot"
+      "looking at dessert",
+      "off-camera gaze",
+      "tall parfait",
+      "fluted glass",
+      "brass spoon",
+      "paper napkin",
+      "menu card",
+      "water tumblers",
+      "syrup pitcher",
+      "vintage cafe",
+      "photo background",
+      "checkered window",
+      "wood paneling",
+      "pendant lamps",
+      "afternoon sunlight",
+      "amber shadows",
+      "condensation droplets",
+      "warm atmosphere",
+      "joyful mood",
+      "low angle",
+      "diagonal framing",
+      "table-side view",
+      "candid shot",
+      "shallow depth of field",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "Clasping her hands before a towering strawberry parfait, her eyes sparkle with uncontainable foodie joy.",
+    "animaCaption": "Sitting inside a vintage cafe booth with elbows on the polished table, she clasps her hands together while gazing happily at a tall dessert parfait. The fluted glass reveals layered berries and cream beside a brass spoon, folded napkin, and printed menu card. Water tumblers, a small syrup pitcher, and a stray corner of wrapping paper dot the tabletop. A sunlit window spans the left, wood shelves line the right, and glowing pendant lamps dot the background. Warm afternoon light highlights sliding condensation drops on the glass from a low table-side candid angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_itsuki"
+    "characterId": "nakano_itsuki",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a towering layered dessert parfait in a fluted glass",
+        "bbox": [
+          0.34,
+          0.14,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "a sunlit vintage checkered cafe window",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "warm glass pendant lamps hanging from the ceiling",
+        "bbox": [
+          0.04,
+          0.68,
+          0.34,
+          0.94
+        ]
+      }
+    ]
   }
 }

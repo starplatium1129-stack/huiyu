@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "harudera_yuria_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3299,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "harudera_yuria_swimsuit_allure",
     "characterId": "harudera_yuria",
-    "title": "春寺由梨亚 · 临海公路防波石上的点烟海风",
+    "title": "春寺由梨亚 · 临海防波石上的暮风小憩",
     "category": "夏日海滩",
-    "action": "跨坐在海边废弃防波石上，一手挡住海风用打火机点燃细支香烟，修长双腿自然垂落，眼眸透过烟雾俯瞰浪涛",
-    "location": "临海单车道沥青公路旁的乱石防波堤",
+    "action": "斜坐在海岸边的巨大防波石上，单手挡住海风轻轻托着打火机火苗，双腿自然垂落石面，眼神穿过海雾俯瞰浪涛",
+    "location": "临海单车道沥青公路旁的乱石防波堤与海岸线",
     "timeOfDay": "傍晚",
     "lighting": "深红苍凉的落日晚霞照在防波石与沥青路面上，打火机橙红的小火苗在逆光阴影中格外醒目",
-    "camera": "cowboy shot, slightly low-angle three-quarter noir seaside view along the sunset breakwater",
+    "camera": "moody coastal three-quarter shot angled past jagged tetrapods and asphalt highway rails toward rolling dusk surf",
     "mood": "成熟沧桑、洒脱从容与特工难得的片刻放空",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海边的公路空无一人，海浪在十米下的防波石上碎成大片白沫。JB跨坐在冰凉的石块上，单手圈住海风擦着打火机，烟头的暗红火星在渐浓的暮色里明灭。她吐出一口青灰色的烟雾，目光从翻滚的浪尖收回，挑眉看了看气喘吁吁爬上来的你——「怎么，连小鬼都开始学特工搞秘密追踪了？……这里的海风太冷，不适合小孩子吹。不过既然跟上来了，就闭上嘴坐下，陪老太婆看会儿落日吧。」",
     "outfitId": "tactical_halter_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -42,25 +42,72 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "short brown hair",
-      "amber eyes",
-      "black bikini",
-      "open olive linen shirt",
-      "sitting on breakwater rock",
-      "lighting cigarette with hand cupped",
-      "dark golden sunset sky",
-      "ocean waves crashing below",
-      "cool mature expression",
-      "depth of field",
-      "cinematic lighting",
-      "cowboy shot",
-      "slightly low angle",
-      "three-quarter view"
+      "perched on boulder",
+      "cupped hand",
+      "tiny flame",
+      "wind-blown hair",
+      "looking down",
+      "cool expression",
+      "distant gaze",
+      "twilight",
+      "dusk",
+      "coastal road",
+      "breakwater rocks",
+      "concrete tetrapods",
+      "metal guardrail",
+      "seaside grass",
+      "crashing waves",
+      "white surf",
+      "sea spray",
+      "misty horizon",
+      "deep indigo sea",
+      "amber glow",
+      "rim light",
+      "moody atmosphere",
+      "wide shot",
+      "three-quarter view",
+      "melancholic mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from a noir slightly low three-quarter perspective upon a seaside highway breakwater at dusk, Harudera Yuria sits in her dark tactical bikini and open olive shirt shielding a lighter flame from the roaring ocean breeze with seasoned, enigmatic poise.",
-    "animaCaption": "Shot from a hard-boiled slightly low three-quarter angle along the rugged coastal breakwater against a dark golden sunset, Yuria sits on ocean rocks in her black tactical halter bikini and open olive linen shirt cupping one hand to light a cigarette. A tiny orange flame flickers against crashing waves and her cool, worldly gaze.",
+    "promptProse": "She perches casually atop a massive weathered breakwater boulder beside a quiet single-lane coastal road at twilight. One cupped hand shields a tiny golden spark of flame against the gusty evening wind while her posture leans back effortlessly against the rough stone. Her calm, distant eyes look downward past drifting sea spray to watch white surf crash rhythmically against the rocky shore. Angular concrete tetrapods, a faded metal highway guardrail, asphalt cracks, and tufted seaside grass anchor the raw coastal scene. Deep indigo ocean dusk blends with dying amber horizon light, catching warm highlights on her fingers and hair.",
+    "animaCaption": "At twilight beside a quiet coastal highway, she perches casually on a large rough breakwater rock overlooking the crashing surf. She cups one hand gently to shield a tiny warm lighter flame from the brisk ocean breeze. With cool, distant composure, she watches the white waves roll against the jagged rocks far below. Concrete tetrapods, a weathered metal guardrail, and wind-bent coastal grasses edge the quiet lane. Muted violet dusk and faint golden horizon glow rim-light her silhouette against the misty sea.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive weathered breakwater rock boulder",
+        "bbox": [
+          0.58,
+          0.06,
+          0.98,
+          0.88
+        ]
+      },
+      {
+        "caption": "crashing white ocean surf and tetrapods",
+        "bbox": [
+          0.34,
+          0.64,
+          0.94,
+          0.98
+        ]
+      },
+      {
+        "caption": "faded metal coastal highway guardrail",
+        "bbox": [
+          0.46,
+          0,
+          0.72,
+          0.28
+        ]
+      }
+    ]
   }
 }

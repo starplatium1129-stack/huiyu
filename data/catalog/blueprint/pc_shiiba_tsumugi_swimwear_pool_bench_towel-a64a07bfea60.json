@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_shiiba_tsumugi_swimwear_pool_bench_towel",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19065,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "pc_shiiba_tsumugi_swimwear_pool_bench_towel",
     "characterId": "shiiba_tsumugi",
     "outfitId": "azure_summer_bikini",
-    "title": "椎叶紬 · 树荫木椅的擦发午休",
-    "description": "刚游完一轮泳后的树荫长椅边，微风吹来阵阵清凉。椎叶紬身着利落可爱的橄榄绿运动分体水着坐在长椅上，双手举起柔软白毛巾轻轻擦拭沾水的发梢。见你递来冰镇柑橘果汁，她有些不好意思地微微低头道谢，嘴角却藏不住明朗的欢喜。",
-    "location": "树影轻晃的夏日泳池旁木质长椅",
-    "action": "坐于长椅举毛巾擦拭湿发，接过冷饮时微红脸颊浅笑",
+    "title": "椎叶紬 · 树荫木椅的夏日午休",
+    "description": "晴朗午后的泳池旁绿荫轻摇，树影斑驳地洒在温热木质长椅与清透冷饮杯上。",
+    "location": "树影轻晃的夏日泳池旁木质长椅。",
+    "action": "安静坐在树荫下的木长椅上，双手捧着挂满冰凉水珠的玻璃冷饮杯，低眼望着杯壁缓缓滑落的水痕。",
     "timeOfDay": "晴朗午后",
-    "lighting": "树荫下斑驳清亮的夏日午后阳光与水面碎影",
-    "camera": "fresh slightly low three-quarter poolside-bench angle framing dappled leafy shade and shimmering pool behind, medium shot",
-    "mood": "清爽、害羞、自然真诚的夏日惬意",
+    "lighting": "烈日透过繁茂树叶在木椅上筛出明亮碎金光斑，与池边清蓝阴影相映。",
+    "camera": "斜侧低角度抓拍，冷饮玻璃杯与木纹置于近处，碧蓝水面与波光铺展在后。",
+    "mood": "清新、轻快、夏意",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "poolside",
       "drying_hair",
@@ -36,26 +36,75 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "poolside wooden bench",
-      "sitting",
-      "drying wet hair with white towel",
-      "shy happy smile",
-      "dappled tree sunlight",
-      "sparkling pool background",
-      "summer afternoon",
-      "medium shot",
-      "outdoors",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "sitting on wooden bench",
+      "holding cold drink",
+      "off-camera gaze",
+      "looking at condensation",
+      "summer poolside",
+      "shaded bench",
+      "lemon soda glass",
+      "mesh tote bag",
+      "water bottle",
+      "resting sunglasses",
+      "fallen petals",
+      "wet droplets",
+      "leafy tree branches",
+      "turquoise swimming pool",
+      "sunlit concrete",
+      "dappled sunlight",
+      "cool azure shade",
+      "summer breeze",
+      "water ripples",
+      "fresh mood",
+      "relaxed afternoon",
+      "diagonal framing",
+      "candid angle",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
-    "promptProse": "Framed from a fresh slightly low three-quarter perspective beside a leafy shaded poolside bench, Tsumugi pats her damp hair with a fluffy white towel in her dark olive-green athletic tankini, offering a shy happy smile as dappled sunlight flickers over her shoulders.",
-    "animaCaption": "Framed from a fresh slightly low three-quarter angle beside the shaded poolside wooden bench, she pats her damp hair with a white towel and looks over with a shy, bright smile in dappled summer light.",
+    "promptProse": "She sits relaxed along a weathered wooden bench shaded beneath arching summer trees, holding a chilled glass of lemon soda with both hands while looking off-camera at condensation rolling down the rim. A small canvas mesh tote, a clear water bottle, and a pair of resting sunglasses sit cleanly beside her. Scattered fallen petals, damp bench droplets, and a crumpled paper wrapper create lively poolside clutter. Dense leafy branches overhang the upper left edge, while sparkling turquoise pool lanes and bright sunlit concrete recede behind her on the right. Dappled golden afternoon sun clashes cleanly against cool azure tree shade as faint breezes ripple pool water, captured from a candid angled camera.",
+    "animaCaption": "She rests on a shaded wooden bench beside a summer pool, cradling a cold lemon soda while watching condensation off-camera. A mesh tote, a clear water bottle, and resting sunglasses lie beside her. Small fallen petals and wet splashes add breezy poolside clutter. Green tree branches arch down the left side, while shimmering blue pool water brightens the sunny right background. Bright dappled sunlight balances crisp cool shade as light breezes stir the surface ripples, shot from a candid diagonal angle.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "canvas mesh tote and clear water bottle on bench",
+        "bbox": [
+          0.58,
+          0.66,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "dappled green tree branches overhanging wooden bench",
+        "bbox": [
+          0.04,
+          0.04,
+          0.36,
+          0.42
+        ]
+      },
+      {
+        "caption": "sparkling turquoise pool lanes bright in summer sun",
+        "bbox": [
+          0.18,
+          0.72,
+          0.66,
+          0.96
+        ]
+      }
     ]
   }
 }

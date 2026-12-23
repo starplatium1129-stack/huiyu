@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yui_dog_walk_park_morning",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 350,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yui_dog_walk_park_morning",
     "characterId": "yuigahama_yui",
-    "title": "由比滨结衣 · 清晨公园·林荫道旁的明媚笑容",
-    "description": "清晨公园的林荫大道上洒满斑驳树影，结衣牵着欢快小跑的家里的小狗萨布雷。看到迎面走来的你，她兴奋地用力挥舞手臂，元气满满的活力扑面而来——「早上好！竟然能在散步的时候偶遇，今天一定会有超棒的好运气吧！」",
+    "title": "由比滨结衣 · 清晨林荫道的明媚微风",
+    "description": "晨光清透的公园林荫道旁，她轻倚在低矮木栏与花坛边陪着小狗歇息，笑眼盈盈望向阳光穿过树叶的草坪。",
     "outfitId": "dog_pajamas",
     "sceneTags": [
       "park",
@@ -20,35 +20,89 @@
       "cheerful_smile",
       "summer"
     ],
-    "promptProse": "Yui waves to the approaching viewer with her free hand while holding Sable’s leash in the other. Dappled morning light moves across her smile and the dog trotting along the path.",
+    "promptProse": "She perches on a low stone curb beside a sunlit park path in the early morning, holding a slack woven leash as a dog sniffs curious blades of grass near her feet while she smiles brightly off-camera down the tree-lined lane. Resting beside her on the stone edge are a compact canvas treat pouch, a collapsible silicone water bowl, and a stainless thermos bottle. morning details scatter nearby, including glistening dew drops on clover leaves, some fallen cherry blossoms along the asphalt seam, bicycle tracks on damp dirt, and dappled shadows shifting across the curb. Left, lush arching maple branches filter bright gold sunlight, right, a wide meadow glimmers with pale morning mist, and behind, a wooden park footbridge fades into haze. Crisp golden sunrise rays contrast with cool leafy shadows, in a candid angled viewpoint.",
     "promptTokens": [
-      "dog",
-      "leash",
-      "walking",
-      "waving",
-      "laughing",
-      "park",
-      "morning",
-      "holding leash",
+      "morning park",
+      "tree-lined path",
+      "photo background",
+      "perched on curb",
+      "off-camera gaze",
+      "bright smile",
+      "small dog",
+      "slack leash",
+      "treat pouch",
+      "water bowl",
+      "thermos bottle",
+      "dewy clover",
+      "fallen blossoms",
+      "maple branches",
+      "misty meadow",
+      "wooden footbridge",
       "dappled sunlight",
-      "medium shot"
+      "golden morning light",
+      "cool leafy shadows",
+      "morning mist",
+      "fresh air",
+      "lively mood",
+      "candid angled framing",
+      "low angle view",
+      "natural clutter",
+      "warm sunrise",
+      "spring morning",
+      "soft bokeh",
+      "cheerful calm"
     ],
     "negativeTokens": [],
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "清晨公园林荫道",
-    "action": "牵着狗散步，晨光中笑容明媚",
+    "location": "晨光洒满的公园林荫道与木栏边",
+    "action": "半坐在林荫道旁的低矮石栏边缘，一手轻牵着放松的牵引绳陪脚边的小狗嗅闻草叶，偏头望向晨光洒满的林荫小路明媚微笑。",
     "timeOfDay": "morning",
-    "lighting": "soft_morning_light",
-    "camera": "medium_portrait",
-    "mood": "明媚开朗",
-    "recommendedSize": "1152x1536",
+    "lighting": "清透的金色晨光穿透新绿枝叶，在柏油路面绘出细碎明亮的光斑。",
+    "camera": "略偏低角的斜侧抓拍构图，前景草叶与晨雾增添鲜活空气感。",
+    "mood": "元气、清爽、洋溢着清晨独有的明媚与温暖。",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her free hand waves toward the approaching viewer while the other holds the trotting dog's leash."
+    "animaCaption": "She perches on a low stone curb along a morning park path, holding a slack leash for a small dog sniffing the grass while smiling off-camera down the leafy lane. A treat pouch, collapsible water bowl, and thermos rest beside her. Dewy clover, fallen blossoms, and shifting leaf shadows bring the morning alive. Arching branches glow on the left, a misty meadow opens on the right, and a wooden footbridge softens behind her. Golden sunrise light meets cool shade in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "small dog sniffing dewy grass beside the stone curb",
+        "bbox": [
+          0.68,
+          0.58,
+          0.94,
+          0.84
+        ]
+      },
+      {
+        "caption": "stainless thermos bottle and treat pouch on stone ledge",
+        "bbox": [
+          0.58,
+          0.1,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit wooden footbridge across misty park meadow",
+        "bbox": [
+          0.12,
+          0.7,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

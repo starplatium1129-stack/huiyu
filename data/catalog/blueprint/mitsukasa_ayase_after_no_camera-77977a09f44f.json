@@ -1,42 +1,56 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_no_camera",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2499,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_no_camera",
     "characterId": "mitsukasa_ayase",
     "outfitId": "blue_jacket",
-    "title": "三司绫濑 · 镜头关掉以后",
+    "title": "三司绫濑 · 傍晚沙发的松弛时刻",
     "category": "恋爱后日谈",
-    "description": "回到家，绫濑把活动资料放在一边，靠着沙发长长地舒了口气。你问她今天累不累，她点点头，伸手把你拉到身边：“今晚不想当别人眼里的完美小姐。”",
-    "location": "living room sofa",
-    "action": "靠着沙发长长舒气，伸手拉对方到身边",
+    "description": "结束一整天忙碌后的傍晚客厅柔和宁静，她整个人放松地靠在松软布艺沙发里长长舒了口气，目光安静停留在茶几微热的杯盏上。",
+    "location": "傍晚灯光温暖安静的居家客厅沙发",
+    "action": "深陷般斜倚在客厅布艺沙发靠背上，双肩自然垂落，一只手松弛地搭在柔软靠垫边缘，偏头望向昏黄落地灯。",
     "timeOfDay": "evening",
-    "lighting": "warm lamplight",
-    "camera": "intimate first-person slightly high three-quarter sofa angle as she reaches warmly toward viewer, medium shot",
-    "mood": "放松",
-    "promptProse": "Seen from an intimate first-person slightly elevated angle beside their plush living room sofa, Ayase sets aside a stack of work papers and reaches her hand warmly toward her partner with an unguarded tired smile in soft table-lamp glow.",
+    "lighting": "落地灯散发温柔琥珀光晕，与窗外渐渐沉暗的蓝灰色暮色交织出卸下防备的舒适感",
+    "camera": "略低斜侧近景构图，以木质茶几与柔软毛毯营造私密松弛空间",
+    "mood": "松弛安心、卸下疲惫后的温柔静谧",
+    "promptProse": "She sinks back lazily against the plush cushions of a living room fabric sofa, shoulders dropped in a quiet exhale as one arm drapes loosely over a soft pillow and her gaze rests on the glowing floor lamp. Nearby rest a low oak coffee table bearing a ceramic mug of herbal tea, a folded knitted throw draped on the armrest, and a slim glass vase holding two eucalyptus stems. Small details include a misplaced TV remote, a small coaster tucked beside a paperback novel, and a hair tie left resting near the tray. To the left, tall window drapes soften the fading evening sky; to the right, a minimalist wooden bookshelf and framed landscape print recede into the warm background. Amber lamplight contrasts cool slate dusk shadows across fabric folds as gentle steam curls from the mug, in a candid angled side shot.",
     "promptTokens": [
+      "reclining on fabric sofa",
+      "relaxed posture",
+      "arm on soft pillow",
+      "looking at floor lamp",
+      "off-camera gaze",
       "cozy living room",
-      "plush sofa",
-      "sitting relaxed",
-      "reaching hand toward viewer",
-      "set-aside stack of work papers",
-      "warm table lamp glow",
-      "endearing tired smile",
-      "soft shadows",
-      "intimate home atmosphere",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "plush sofa cushions",
+      "oak coffee table",
+      "herbal tea mug",
+      "rising steam",
+      "knitted throw blanket",
+      "eucalyptus stems",
+      "glass vase",
+      "tv remote control",
+      "paperback novel",
+      "hair tie",
+      "window drapes",
+      "wooden bookshelf",
+      "framed landscape print",
+      "warm amber lamplight",
+      "cool dusk shadows",
+      "soft evening light",
+      "candid angled shot",
+      "slight low angle",
+      "shallow depth of field",
+      "calm relieved mood",
+      "quiet domestic vibe",
+      "photo background"
     ],
-    "animaCaption": "Seen from an intimate first-person slightly elevated angle beside the lamplit sofa, she sets aside her work papers and reaches gently toward you with an endearing tired smile.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She relaxes back into a plush fabric sofa, shoulders drooping in a soft exhale with one arm resting on a pillow while looking toward the floor lamp. A low oak coffee table holds a mug of herbal tea, a folded knitted throw, and a glass vase with eucalyptus stems. A remote control, a coaster beside a paperback, and a loose hair tie add homey clutter. Tall drapes soften twilight on the left, while a wooden bookshelf and framed print recede rightward. Warm lamplight contrasts cool slate dusk shadows in a candid angled frame.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -53,6 +67,41 @@
       "pov",
       "slightly_high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "low oak coffee table holding a steaming mug and paperback novel",
+        "bbox": [
+          0.62,
+          0.56,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "glowing fabric floor lamp beside tall twilight window drapes",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "glass vase with eucalyptus stems near the far corner",
+        "bbox": [
+          0.46,
+          0.72,
+          0.66,
+          0.84
+        ]
+      }
     ]
   }
 }

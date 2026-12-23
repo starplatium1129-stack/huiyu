@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_liyue_harbor_rooftop_sunset",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 23,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:32:20.825991500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "hu_tao_liyue_harbor_rooftop_sunset",
     "title": "胡桃 · 飞檐屋顶夕阳赋诗",
     "category": "唯美日常",
     "characterId": "hu_tao",
     "description": "黄昏时分的璃月港，万家灯火如星河般逐渐点亮。胡桃盘腿坐在绯云坡古建飞檐的琉璃瓦屋顶上，双手托着脸颊俯瞰繁华港口与绯红晚霞，摇头晃脑地即兴吟诵着大作打油诗——「大太阳落山红霞飞，小胡桃屋顶看落晖！怎么样？本堂主这首诗是不是极有文采？」",
-    "location": "璃月港绯云坡古建飞檐屋顶",
-    "action": "盘腿坐在琉璃瓦屋脊上，双手托腮俯瞰万家灯火与绯红夕阳，神情灵动惬意",
+    "location": "俯瞰万家灯火与绯红晚霞的璃月港古建飞檐屋顶",
+    "action": "盘腿惬意坐在弯翘的金色琉璃瓦屋脊上，双手托腮俯瞰脚下渐次亮起的港口灯火与绯红夕阳，神情灵动。",
     "timeOfDay": "黄昏日落",
     "lighting": "壮丽绚烂的绯红金黄晚霞与城市初升暖灯",
-    "camera": "full-body shot, high angle, harbor behind the seated figure",
+    "camera": "Sweeping elevated wide shot framing her playful perched silhouette against radiant crimson clouds and glittering terraced harbor rooftops far below.",
     "mood": "诗意灵动",
     "sceneTags": [
       "tiled_roof",
@@ -30,28 +30,79 @@
       "high_angle",
       "full_body"
     ],
-    "promptProse": "Cross-legged on the broad tiled ridge, she props her cheeks in both hands with elbows on her knees; the red-gold sunset warms her face above the harbor's first lights.",
+    "promptProse": "Seated cross-legged effortlessly atop the sweeping golden-tiled ridge of a towering curved harbor rooftop at dusk, she rests both elbows casually near her knees and cups her chin warmly in her palms. Her sparkling playful crimson eyes look outward and down across terraced traditional eaves glowing richly with hundreds of warm red lanterns awakening along winding cobblestone streets. A tiny translucent white spirit-puff hovers amused just beside her upturned shoulder as fiery sunset clouds explode with coral, amber, and deep violet across distant sea cliffs. Swirling evening breeze lifts her long twin-tails lightly along the gleaming dragon-carved roof finials. Cheerful serene charm hovers softly above the dazzling coastal city.",
     "promptTokens": [
-      "cross-legged",
-      "hands on own cheeks",
-      "rooftop",
-      "roof tiles",
-      "harbor",
+      "ancient harbor rooftop",
       "sunset",
-      "full body",
-      "from above",
+      "golden glazed tiles",
+      "seated cross-legged",
+      "cupping chin",
       "elbows on knees",
-      "lantern lights",
-      "playful expression"
+      "downward gaze",
+      "off-camera gaze",
+      "playful expression",
+      "dark hair",
+      "white floating wisp",
+      "ornate roof ridge",
+      "terraced rooftops",
+      "glowing red lanterns",
+      "coastal mountains",
+      "blazing sunset sky",
+      "coral amber clouds",
+      "deep violet dusk",
+      "evening breeze",
+      "city lights awakening",
+      "elevated wide shot",
+      "sweeping panorama",
+      "vivid warm palette",
+      "whimsical charm",
+      "shallow depth of field",
+      "scenic grandeur",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "hanfu_spring_breeze",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both elbows rest on her knees while her hands support her cheeks above the harbor lights."
+    "animaCaption": "Seated cross-legged atop the curved golden-tiled ridge of an ancient harbor rooftop at sunset, she props her chin playfully in both palms overlooking the city. Hundreds of warm glowing red lanterns brighten slowly across terraced tiled eaves lining the bustling bay far below. Fiery coral and violet dusk clouds blaze across jagged coastal mountains as soft evening breeze sweeps her long dark hair sideways. A small whimsical glowing white wisp floats calmly beside her shoulder above ornate ridge carvings. Elevated wide framing unites vivid harbor splendor with carefree youthful spirit.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "glazed tile ridge",
+        "bbox": [
+          0.62,
+          0.04,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "white floating wisp",
+        "bbox": [
+          0.24,
+          0.68,
+          0.42,
+          0.82
+        ]
+      },
+      {
+        "caption": "harbor lanterns below",
+        "bbox": [
+          0.36,
+          0.06,
+          0.62,
+          0.34
+        ]
+      }
+    ]
   }
 }

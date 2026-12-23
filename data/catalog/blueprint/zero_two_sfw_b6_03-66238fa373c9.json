@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "zero_two_sfw_b6_03",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1575,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "zero_two_sfw_b6_03",
     "title": "02 · 绘本的睡前重读",
     "category": "日常生活",
     "characterId": "zero_two",
     "outfitId": "sfw_home",
-    "description": "她的房间，她蜷在床上重读那本破旧的绘本《魔物与王子》，手指轻轻抚过插图；平时闹腾的人此刻安静得像怕吵醒书里的谁。",
-    "location": "卧室绘本角落",
-    "action": "她的房间，她蜷在床上重读那本破旧的绘本《魔物与王子》，手指轻轻抚过插图",
+    "description": "傍晚柔和的台灯点亮安静卧室角落，她舒适地蜷坐在软床垫上，指尖轻轻抚过破旧绘本的插图页面。",
+    "location": "傍晚温暖安静的卧室绘本角落",
+    "action": "蜷坐在铺着厚毯的床角软垫上，双手摊开泛黄旧绘本，指尖轻抚彩绘插图，眼神柔软而沉浸。",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "bedside_lamp",
-    "camera": "horizontal medium shot",
-    "mood": "自然日常",
+    "lighting": "床头暖橘色小台灯在旧书页与织物褶皱上晕开柔和光圈，窗外渐暗的靛蓝暮色带来安静包围感。",
+    "camera": "斜侧贴近床沿的低机位抓拍，透过前景台灯灯罩与抱枕虚影营造私密温馨感。",
+    "mood": "柔软、怀旧、静谧、睡前温存",
     "sceneTags": [
       "picture_book",
       "reading",
@@ -30,19 +30,37 @@
       "night",
       "horizontal_composition"
     ],
-    "promptProse": "Zero Two curls on the bed with the worn picture book open in her lap, tracing the monster and prince illustration with one finger. The bedside lamp warms the creased page and her unusually quiet expression.",
+    "promptProse": "She curls comfortably among plush pillows in the quiet corner of a dim bedroom, leaning gently over a well-worn hardcover picture book while tracing the painted illustrations lightly with her fingertip. A small wooden bedside lamp, a half-empty glass of water, and a folded plaid throw blanket occupy the immediate foreground. Intimate lived-in details include frayed fabric book edges, a soft ribbon bookmark trailing over the sheets, and tiny shadows stretching across crumpled cotton covers. To the left tall dark-curtained windows show twilight deep blue sky, to the right stacked novels lean against a pale painted wall, and softly shadowed bookshelves anchor the cozy background. Warm amber bedside lamplight balances cool evening dusk spilling gently around the curtains, captured from a candid low bedside angle.",
     "promptTokens": [
-      "picture book",
-      "curled up",
-      "bed",
-      "bedside lamp",
-      "reading",
-      "touching page",
-      "quiet expression",
-      "medium shot"
+      "curled on bed",
+      "reading picture book",
+      "off-camera gaze",
+      "tracing illustrations",
+      "cozy dim bedroom",
+      "plush pillows",
+      "worn hardcover book",
+      "wooden bedside lamp",
+      "water glass",
+      "plaid throw blanket",
+      "frayed book edges",
+      "bookmark",
+      "crumpled cotton sheets",
+      "dark-curtained window",
+      "deep twilight blue",
+      "stacked novels",
+      "shadowed bookshelves",
+      "warm amber lamplight",
+      "soft intimate shadows",
+      "nostalgic gentle mood",
+      "quiet bedtime atmosphere",
+      "candid low angle",
+      "foreground pillow bokeh",
+      "shallow depth of field",
+      "relaxed calm posture",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +70,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One finger traces the monster-and-prince illustration in the worn picture book on her lap."
+    "animaCaption": "She curls among plush pillows in a dim bedroom, leaning over a worn hardcover picture book while tracing illustrations with one fingertip. A wooden bedside lamp, water glass, and plaid throw fill the foreground. Frayed book edges, a bookmark, and crumpled cotton sheets add quiet warmth. Curtained dusk windows sit on the left, stacked novels lean on the right, and dark bookshelves fade behind. Warm amber lamplight meets twilight blue in a candid low angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bedside lamp casting warm amber glow on the left",
+        "bbox": [
+          0.24,
+          0.06,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "open worn picture book resting across folded cotton blankets",
+        "bbox": [
+          0.56,
+          0.36,
+          0.88,
+          0.68
+        ]
+      },
+      {
+        "caption": "stacked novels and shadowed bookshelves along the right wall",
+        "bbox": [
+          0.16,
+          0.72,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

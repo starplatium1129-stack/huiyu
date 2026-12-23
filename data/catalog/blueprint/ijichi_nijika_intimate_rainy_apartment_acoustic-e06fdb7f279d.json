@@ -1,53 +1,95 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_intimate_rainy_apartment_acoustic",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2026,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "characterId": "ijichi_nijika",
     "outfitId": "cream_home_tshirt",
     "id": "ijichi_nijika_intimate_rainy_apartment_acoustic",
-    "title": "伊地知虹夏 · 雨夜公寓席地哼唱",
+    "title": "伊地知虹夏 · 雨夜公寓的席地轻哼",
     "category": "私密温存",
-    "description": "暴雨倾盆的周末深夜，下北泽的小小合租公寓里洋溢着安宁。虹夏身着宽松落肩的奶白居家T恤，光着小脚丫席地盘坐在木地板上，怀里抱着把原声木吉他轻轻拨动琴弦。看到少年走过来，她拍了拍身旁的软垫，笑眼弯弯地哼出只属于两人的温柔旋律。",
-    "recommendedSize": "832x1216",
-    "location": "cozy wooden apartment living room",
-    "action": "看到少年走过来，她拍了拍身旁的软垫，笑眼弯弯地哼出只属于两人的温柔旋律",
+    "description": "雨夜温暖的木质公寓客厅里，她盘腿坐在厚软坐垫上轻拍身旁空位，侧首望向放着吉他的角落带着弯弯笑眼轻哼旋律。",
+    "recommendedSize": "1536x960",
+    "location": "雨声滴答的温馨木质公寓客厅",
+    "action": "盘腿坐在铺着织毯的木地板软垫上，一手轻拍身旁靠垫，另一手搭在膝边木吉他边缘柔和微笑。",
     "timeOfDay": "night",
-    "lighting": "gentle warm living room lamp against rainy window",
-    "camera": "medium_shot",
-    "mood": "宁静祥和",
-    "promptProse": "Sitting barefoot on the warm wooden floor of her cozy apartment during a rainy evening, Ijichi Nijika cradles an acoustic guitar in an oversized cream t-shirt. She plucks the strings softly, smiling up at the viewer with an inviting, gentle melody.",
+    "lighting": "角落暖橘落地灯散出柔雾般的光晕，阳台玻璃窗泛起细密雨滴与冷蓝夜色",
+    "camera": "低角度斜侧近景，借前景木吉他与矮茶几营造包裹感",
+    "mood": "温暖、治愈、雨夜音乐相伴的轻松亲密",
+    "promptProse": "She sits cross-legged on a plump floor cushion atop a woven rug in a cozy wooden apartment, resting one hand gently near the smooth curve of a propped acoustic guitar while looking warmly toward the glowing paper lamp off-camera. A low timber coffee table holding two steaming mugs, an open spiral chord notebook, and a resting brass capo anchors the foreground. Scattered guitar picks, a tangled charging cable, crumpled tissue paper, and two extra knitted cushions add authentic lived-in warmth. On the left dark balcony glass glitters with sliding raindrops behind parted curtains, on the right simple wooden shelves display stacked vinyl records and potted vines, and in the background a dim hallway leads toward a warm kitchen glow. Amber floor-lamp radiance contrasts tenderly with deep indigo rainlight as subtle shadows tremble across the floorboards, captured from a candid low-angled viewpoint.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "side ponytail",
-      "ahoge",
-      "oversized t-shirt",
-      "t-shirt",
-      "bare legs",
-      "barefoot",
-      "guitar",
+      "sitting cross-legged",
+      "floor cushion",
+      "hand near guitar",
+      "looking sideways",
+      "off-camera gaze",
+      "warm cheerful smile",
+      "wooden apartment room",
+      "woven area rug",
       "acoustic guitar",
-      "sitting",
-      "floor",
-      "living room",
-      "rain",
-      "window",
-      "sweet smile",
-      "medium shot",
-      "lamp",
-      "warm lighting",
-      "window light",
-      "overcast",
-      "soft lighting"
+      "low coffee table",
+      "steaming ceramic mugs",
+      "chord notebook",
+      "brass capo",
+      "scattered guitar picks",
+      "charging cable",
+      "extra knitted cushions",
+      "rain-speckled window",
+      "parted curtains",
+      "vinyl record shelves",
+      "potted trailing vines",
+      "rainy night",
+      "amber floor lamp",
+      "indigo rainlight",
+      "soft wood shadows",
+      "cozy intimate mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nijika playing acoustic guitar softly on the floor on a rainy night.",
+    "animaCaption": "She sits cross-legged on a floor cushion over a woven rug, resting one hand near an acoustic guitar while glancing warmly toward a soft lamp. A low coffee table supports steaming mugs, an open chord notebook, and a brass capo. Guitar picks, a coiled cable, crumpled tissues, and extra cushions lend lived-in charm. Rain-speckled balcony glass marks the left, vinyl shelves and vines line the right, and a glowing hallway recedes behind. Amber lamplight contrasts with deep blue rainlight from a candid low-angled shot.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden acoustic guitar propped beside a plush cushion on the right",
+        "bbox": [
+          0.36,
+          0.66,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "rain-speckled dark balcony glass door framed by parted curtains on the left",
+        "bbox": [
+          0.06,
+          0.03,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "low wooden coffee table holding steaming mugs and an open chord notebook",
+        "bbox": [
+          0.64,
+          0.06,
+          0.92,
+          0.34
+        ]
+      }
+    ]
   }
 }

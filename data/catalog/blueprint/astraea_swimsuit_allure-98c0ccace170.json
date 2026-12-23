@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3458,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "astraea_swimsuit_allure",
     "characterId": "astraea",
@@ -14,19 +14,19 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "阿斯特蕾亚 · 浅滩摸鱼大作战的大丰收",
-    "action": "双手把巨大的红色海星高高举过头顶，双足泡在浅水里兴奋跳跃，机械羽翼欢快地扇出微风与水雾",
+    "title": "阿斯特蕾亚 · 浅滩海星大丰收",
+    "action": "屈膝跪坐在清澈及踝的珊瑚浅水沙面上，双手欢快地将鲜红大海星高高举过头顶，半透明机械羽翼舒展扇起晶莹水雾",
     "location": "阳光充足的热带珊瑚礁浅水漫滩",
     "timeOfDay": "正午",
     "lighting": "炽烈阳光直接穿透半米深的澄澈水面，在白细沙与贝壳上映射出金灿灿的光网",
-    "camera": "medium full shot, low angle looking up, full of dynamic joy and sun flare",
+    "camera": "bright low-angle coastal framing over sparkling turquoise reef ripples",
     "mood": "天真单纯、天然元气与笨蛋天使的纯粹快乐",
     "description": "浅滩的水刚没过脚踝，五彩斑斓的热带鱼群在珊瑚石间穿梭。阿斯特蕾亚踩得水花四溅，双手举起刚刚发现的巨大海星，头顶的光环随着兴奋的欢呼剧烈闪烁，背后的洁白翅膀把水面扑腾成一片白雾——「主人！主人快看！我抓到超大号的红色星星了！这个能烤来吃吗？还是说蘸着西瓜汁吃更好呢？快夸奖我吧！」",
     "sceneTags": [
@@ -40,20 +40,70 @@
       "energetic"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twintails",
-      "yellow bikini",
-      "angel wings",
-      "holding starfish above head",
-      "splashing in shallow water",
-      "broad smile",
-      "bright noon sunlight",
-      "coral beach",
-      "depth of field",
-      "cinematic lighting"
+      "tropical lagoon",
+      "shallow turquoise water",
+      "kneeling in water",
+      "giant red starfish",
+      "raised arms",
+      "translucent mechanical wings",
+      "water spray mist",
+      "midday sunshine",
+      "coral sand",
+      "joyful laugh",
+      "upward gaze",
+      "falling droplets",
+      "white sea foam",
+      "azure horizon",
+      "distant green cliffs",
+      "bright blue sky",
+      "cumulus clouds",
+      "limestone outcrops",
+      "sunlight caustics",
+      "crystal clear tide",
+      "summer atmosphere",
+      "prismatic highlights",
+      "playful energy",
+      "wide coastal framing",
+      "vibrant daylight",
+      "open sky",
+      "luminous ripples"
     ],
-    "promptProse": "Astraea leaps with boundless joy through the sun-drenched shallow reef in her ruffled yellow bikini, triumphantly hoisting a giant starfish over her head as her white wings scatter sparkling droplets.",
-    "animaCaption": "Blazing midday sunshine explodes through crystal reef waters as the cheerful battle-angel shows off her ocean prize."
+    "promptProse": "She kneels buoyantly on pale submerged coral sand inside a crystal-clear tropical lagoon glistening under high midday sun. Both arms lift a huge vivid crimson starfish joyfully overhead, glittering saltwater droplets falling smoothly across the bright sky and catching prismatic arcs. Her translucent mechanical wings spread wide behind her shoulders, gently rippling the shallow turquoise tide into sparkling mist and swirling white foam. Looking up triumphantly toward the bright red sea creature with a radiant open laugh, she brings infectious summer energy to the serene cove. Smooth limestone outcrops, lush distant palm ridges, and layered azure horizons stretch crisply beyond the shimmering water surface.",
+    "animaCaption": "Under brilliant noon sunshine, she kneels happily in clear ankle-deep lagoon water over pale coral sand. Raising a large bright red starfish high above her head with both hands, she beams upward at her treasure as sparkling droplets rain around her. Her sleek translucent wings fan smoothly outward behind her, whipping fine misty spray off the vivid turquoise shallows. Rolling white foam, sunny reef shadows, and distant green island cliffs line the bright open horizon. Crisp wide coastal framing celebrates playful wonder, luminous spray, and radiant summer clarity.",
+    "mossCharacterBox": [
+      0.22,
+      0.31,
+      0.9,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "giant bright crimson starfish lifted overhead",
+        "bbox": [
+          0.06,
+          0.39,
+          0.25,
+          0.61
+        ]
+      },
+      {
+        "caption": "translucent mechanical wings fanning sparkling water spray",
+        "bbox": [
+          0.24,
+          0.14,
+          0.62,
+          0.86
+        ]
+      },
+      {
+        "caption": "crystal turquoise reef shallows with sunlight caustics",
+        "bbox": [
+          0.7,
+          0.03,
+          0.98,
+          0.97
+        ]
+      }
+    ]
   }
 }

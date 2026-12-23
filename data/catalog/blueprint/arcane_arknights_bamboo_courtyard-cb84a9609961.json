@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_bamboo_courtyard",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19097,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "arcane_arknights_bamboo_courtyard",
     "characterId": "arcane_arknights",
     "title": "诀 · 晚风竹院回廊灯下小驻",
     "category": "相伴日常",
-    "action": "轻倚竹院木栏在暖灯晚风中回首浅笑",
+    "action": "轻倚在暖灯照耀的木质回廊栏杆边，晚风拂过摇曳竹影，回首展露浅淡温柔笑意",
     "location": "武陵竹影庭院回廊",
     "timeOfDay": "夜晚",
     "lighting": "廊下纸灯笼柔暖微光与清凉月色",
-    "camera": "cowboy shot",
+    "camera": "serene side-angled wide framing, warm lantern light and bamboo mist",
     "mood": "典雅温润",
     "description": "雅集散场后，晚风拂过院外成片修竹发出沙沙轻响。换上月白青竹改良旗袍的李织烟停步在木质回廊栏杆边，青色轻纱披肩随风滑过手肘。平日总显得疏离克制的队长此刻眼神温润，轻轻朝你抬手——「夜风正好，陪我多站片刻吧。」",
     "outfitId": "ink_bamboo_qipao",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily",
       "formal"
@@ -32,20 +32,72 @@
       "elegant"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "leaning on wooden railing",
-      "looking back at viewer",
-      "gentle graceful smile",
-      "traditional wooden corridor",
-      "bamboo courtyard at night",
-      "warm paper lanterns",
-      "soft moonlight",
-      "gentle breeze"
+      "bamboo courtyard corridor",
+      "carved timber pillar",
+      "wooden railing",
+      "leaning shoulder pose",
+      "resting fingertips",
+      "over shoulder smile",
+      "serene poise",
+      "hanging paper lanterns",
+      "sweeping dark eaves",
+      "swaying bamboo stalks",
+      "misty night garden",
+      "mossy flagstones",
+      "lacy ink shadows",
+      "warm amber glow",
+      "cool indigo night",
+      "evening breeze",
+      "weathered floorboards",
+      "curving corridor",
+      "timeless serenity",
+      "side angled framing",
+      "wide view",
+      "balanced light contrast",
+      "nocturnal stillness",
+      "quiet elegance",
+      "tactile wood",
+      "shallow depth"
     ],
     "negativeTokens": [],
-    "promptProse": "Resting lightly against a dark wooden corridor railing beside a moonlit bamboo courtyard, Arcane wears a moon-white silk qipao and sheer celadon shawl, turning toward the viewer in the soft glow of paper lanterns.",
-    "animaCaption": "She rests lightly by the wooden corridor railing with warm lanterns and moonlit bamboo behind her, offering a graceful quiet smile.",
+    "promptProse": "Leaning lightly sideways with one shoulder against a carved timber pillar along a quiet bamboo courtyard corridor, she lets her fingertips rest softly on the worn wooden railing. Turning her face back over her shoulder toward glowing paper lanterns hung under dark sweeping eaves, she smiles faintly with calm, unhurried poise. Tall emerald bamboo stalks sway smoothly across a misty courtyard garden, projecting crisp lacy ink shadows over wet mossy flagstones. Warm amber lantern light melts softly into cool indigo night air humming with gentle breeze. The tranquil architectural composition wraps her quiet pause in timeless Eastern serenity.",
+    "animaCaption": "She leans gently against a carved timber pillar beside the railing of a quiet bamboo-courtyard veranda at night. Looking back sideways toward warm paper lanterns dangling beneath sweeping dark eaves, she offers a serene, delicate smile. Tall misty bamboo stalks whisper softly across mossy flagstones bathed in cool indigo evening light and dancing lantern shadows. Warm pools of amber glow soften the weathered wooden floorboards along the curving corridor. The side-angled wide framing balances crisp courtyard depth with peaceful nocturnal stillness.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved timber corridor pillar and wooden railing",
+        "bbox": [
+          0.02,
+          0.04,
+          0.92,
+          0.34
+        ]
+      },
+      {
+        "caption": "hanging warm paper lanterns under sweeping dark eaves",
+        "bbox": [
+          0.02,
+          0.36,
+          0.3,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall swaying bamboo stalks in misty night courtyard",
+        "bbox": [
+          0.16,
+          0.56,
+          0.82,
+          1
+        ]
+      }
+    ]
   }
 }

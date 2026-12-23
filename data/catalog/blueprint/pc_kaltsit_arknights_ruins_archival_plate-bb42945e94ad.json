@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_kaltsit_arknights_ruins_archival_plate",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3924,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_kaltsit_arknights_ruins_archival_plate",
     "characterId": "kaltsit_arknights",
@@ -12,26 +12,43 @@
     "title": "凯尔希 · 遗址灯下的一行旧字",
     "category": "前线日常",
     "description": "凯尔希顺着检修道的残墙走到一块翻倒的合金铭牌前。她蹲下打亮铭牌，用软刷沿着还看得见的字槽扫走浮灰。灰黑战术夹克的磨边和沾上尘土的战靴落在同一束冷光里。",
-    "location": "前文明遗址的混凝土检修道",
-    "action": "蹲在铁铭牌前用手电照亮锈痕，另一只手用刷子扫开浮灰。",
+    "location": "前文明遗址潮湿斑驳的混凝土检修道",
+    "action": "单膝蹲伏在腐蚀生锈的金属铭牌前，一手握着冷光手电照亮锈痕刻字，另一只手用细软毛刷轻缓扫开表面积年浮灰",
     "timeOfDay": "午后",
     "lighting": "flashlight and overcast daylight",
-    "camera": "full body, from below",
+    "camera": "focused low archival investigation angle illuminated by stark flashlight beam in dim concrete ruins",
     "mood": "严谨",
     "promptTokens": [
-      "ruins",
-      "squatting",
-      "flashlight",
-      "holding flashlight",
-      "paintbrush",
-      "looking down",
-      "debris",
-      "full body",
-      "spotlight",
-      "from below"
+      "ancient concrete ruins",
+      "service corridor",
+      "crouching investigation",
+      "iron archival plaque",
+      "engraved rusty text",
+      "compact white flashlight",
+      "stark light cone",
+      "wooden bristle brush",
+      "sweeping loose dust",
+      "cracked masonry wall",
+      "exposed rebar",
+      "rusted utility pipes",
+      "damp floor puddles",
+      "analytical composure",
+      "focused downward gaze",
+      "forgotten civilization",
+      "high fractured skylight",
+      "dusty light shafts",
+      "weathered decay",
+      "tactile concrete grain",
+      "archaeological stillness",
+      "cool slate palette",
+      "low documentary angle",
+      "dramatic beam contrast",
+      "patient precision",
+      "hazy quiet air",
+      "sci-fi ruins"
     ],
-    "promptProse": "Crouching beside a broken wall, she lights a corroded metal plate with a flashlight and brushes dust from its engraved grooves. The beam reveals the first intact line of the inscription.",
-    "animaCaption": "Her flashlight remains fixed on the inscription while she brushes the dust away.",
+    "promptProse": "She crouches attentively on one knee beside a damp weathered concrete wall deep inside the dim service corridor of an ancient ruined civilization facility during quiet afternoon. One steady hand aims a crisp white flashlight cone directly across a heavily oxidized iron archival nameplate bolted neatly to cracked masonry. Her opposite hand sweeps a delicate soft-bristle brush smoothly over caked gray dust, slowly revealing faint engraved serial typography etched beneath decades of rust. Damp floor puddles reflect the stark luminous cone alongside rusted overhead pipe runs, exposed rebar, and dusty sunlight filtering thinly through high fractured skylights. Grounded documentary framing captures patient scholarly precision, forgotten history, and cool atmospheric stillness.",
+    "animaCaption": "Inside a shadowed concrete maintenance passage of forgotten ruins, she crouches carefully on one knee before a tarnished iron archival plaque. Focusing a bright compact flashlight cleanly onto corroded engraved lettering, she delicately brushes loose gray sediment away with a fine wooden-handled brush. Her composed analytical eyes examine every uncovered character closely, absorbed entirely in quiet historical documentation. Peeling concrete walls, rusted utility pipes, and dim puddles reflect stark beam glare against cool misty daylight drifting from overhead ceiling cracks. Grounded low framing conveys quiet rigor, tactile weathered decay, and compelling archaeological calm.",
     "sceneTags": [
       "ruins",
       "squatting",
@@ -51,6 +68,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.23,
+      0.3,
+      0.9,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "rusted iron archival plaque illuminated by flashlight beam",
+        "bbox": [
+          0.44,
+          0.56,
+          0.72,
+          0.88
+        ]
+      },
+      {
+        "caption": "compact flashlight and delicate wooden dusting brush",
+        "bbox": [
+          0.51,
+          0.43,
+          0.66,
+          0.6
+        ]
+      },
+      {
+        "caption": "cracked concrete corridor wall with rusted overhead pipes",
+        "bbox": [
+          0.04,
+          0.04,
+          0.58,
+          0.38
+        ]
+      }
+    ]
   }
 }

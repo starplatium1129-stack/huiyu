@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1535,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_03",
-    "title": "和泉纱雾 · 埃罗芒阿面具卡壳的更衣受力事故",
+    "title": "和泉纱雾 · 数位屏前的深夜赶稿",
     "category": "更衣事故",
     "characterId": "izumi_sagiri",
-    "description": "为了直播准备戴上标志性面具时，面具带子和后背睡裙的带子缠死在一起。纱雾双手撑在画桌上，身体被迫塌腰翘起，睡裙被拉扯得高高掀起，露出一览无余的娇小雪臀与湿漉漉的内裤边缘。她拼命挣扎回头，又羞又急——「呜哇哇！快解开！开播还有一分钟……哥哥你眼睛到底在往哪里看啦！」",
-    "location": "数位屏前·网络直播前夕",
-    "action": "撑数位板塌腰回眸双手扯面具带，睡裙掀至腰际露雪臀，羞哭踢腿挣扎",
+    "description": "深夜泛着蓝光的室内书桌前，她坐在人体工学转椅上微俯身撑住数位板边缘，蹙眉盯着屏幕上还未完成的线稿与调色盘。",
+    "location": "夜间荧光闪烁的现代卧室数位绘图工作台",
+    "action": "坐在书桌转椅上单肘撑住数位板边框，偏头微蹙眉梢看着屏幕发光的绘图画布",
     "timeOfDay": "night",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "medium shot, horizontal framing",
-    "mood": "意外失控与羞赧",
+    "lighting": "数位屏散发清冷青白主光，与桌面暖橘小台灯形成冷暖交错",
+    "camera": "斜侧角低景深抓拍，前景彩笔筒与马克杯边缘自然虚化",
+    "mood": "焦急专注、深夜独处",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,27 +30,41 @@
       "entangled",
       "clothes_pull"
     ],
-    "promptProse": "Adult Sagiri braces both hands on her drawing desk after the mask straps catch in the back of her nightgown and lift its hem. She looks back as the livestream countdown runs on the screen.",
+    "promptProse": "Sitting curled slightly on a cushioned swivel chair before the cluttered desk, she leans forward with one elbow braced near the glowing drawing display and stares down anxiously at her unfinished canvas. Her free hand grips a slender stylus hovering above the screen while a compact macro keypad and ceramic pen cup sit beside the tilted stand. Nearby clutter includes a half-empty carton of juice, crumpled sticky notes, and a small framed cat illustration leaning against the desk shelf. To the left, bright cyan monitor light illuminates stacked sketchbooks across the corner wall, while shaded bookshelves and dark drawn curtains fill the quiet right background. Cool screen luminescence contrasts with a faint warm desk lamp as faint cooling-fan motion stirs a hanging paper charm in a candid angled shot.",
     "promptTokens": [
-      "adult",
-      "bedroom",
-      "drawing desk",
-      "drawing tablet",
-      "frilled nightgown",
-      "mask",
-      "tangled straps",
-      "skirt lift",
-      "white panties",
-      "bent over",
-      "looking back",
-      "tears",
-      "medium shot",
-      "hands on desk",
-      "livestream countdown",
-      "warm lighting"
+      "modern artist bedroom",
+      "photo background",
+      "sitting on swivel chair",
+      "off-camera gaze",
+      "looking at drawing screen",
+      "glowing pen display",
+      "digital stylus",
+      "compact macro keypad",
+      "ceramic pen cup",
+      "stacked sketchbooks",
+      "juice carton",
+      "crumpled sticky notes",
+      "framed cat illustration",
+      "desk clutter",
+      "shaded bookshelf",
+      "dark closed curtains",
+      "cyan monitor luminescence",
+      "warm small desk lamp",
+      "cool-warm lighting contrast",
+      "late night workspace",
+      "focused anxious mood",
+      "solitary creative atmosphere",
+      "candid angled framing",
+      "shallow depth of field",
+      "authentic messy desk",
+      "subtle screen reflections",
+      "quiet room ambience",
+      "crisp digital highlights",
+      "indoors",
+      "night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -63,6 +77,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "The caught mask straps lift the nightgown hem as she braces on the desk beside the countdown screen."
+    "animaCaption": "She sits slightly hunched on a swivel chair at the drawing desk, bracing one elbow beside the glowing pen display while focusing intently on her digital canvas. A stylus rests lightly in her other hand near a compact keypad and ceramic pen cup. A juice carton, crumpled sticky notes, and small framed illustration scatter across the desk surface. Bright cyan display light washes stacked sketchbooks on the left while shadowed shelves and closed curtains anchor the right background. Cool monitor glow clashes with a soft warm desk lamp in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing digital pen display angled on desk stand with compact keypad",
+        "bbox": [
+          0.36,
+          0.56,
+          0.78,
+          0.92
+        ]
+      },
+      {
+        "caption": "ceramic pen cup, juice carton, and crumpled sticky notes on cluttered desk",
+        "bbox": [
+          0.58,
+          0.08,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "dark closed window curtains and shadowy wooden bookshelf in background",
+        "bbox": [
+          0.06,
+          0.66,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

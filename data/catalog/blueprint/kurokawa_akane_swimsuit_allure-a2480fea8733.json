@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3274,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kurokawa_akane_swimsuit_allure",
     "characterId": "kurokawa_akane",
-    "title": "黑川茜 · 黄昏退潮水镜上的角色侧写记录",
+    "title": "黑川茜 · 退潮水镜上的角色速写",
     "category": "夏日海滩",
-    "action": "立于平滑如镜的退潮湿沙水滩中央，手中拿着小巧的灵感速记本，双眸泛起璀璨星光，神情全神贯注",
-    "location": "无边无际、倒映着整片天空晚霞的平整海滨水镜退潮沙滩",
+    "action": "屈膝跪坐在如镜面般平滑的退潮浅水沙滩上，双手轻捧打开的小巧速记本与铅笔，双眸闪耀星光专注凝视海面晚霞倒影",
+    "location": "倒映着整片天空晚霞的平整退潮水镜沙滩",
     "timeOfDay": "傍晚黄昏",
     "lighting": "天空与地面水镜融为一体的梦幻粉紫与深金晚霞，在身姿周围形成如油画般无边界的空灵光环",
-    "camera": "full shot, eye level, artistic atmospheric cinema, breathtaking symmetrical reflection",
+    "camera": "wide serene reflection composition stretching toward glowing pastel twilight",
     "mood": "入戏极深的敏锐沉浸、深情专注与令人惊叹的天才感知力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "退潮后的沙滩薄薄覆着一层海水，将整座天空的晚霞倒映得毫无瑕疵。茜赤足立在天地相接的镜面中心，海风把群青色的泳巾吹得如流云般舒展。她合上记满角色心理分析的素描本，双眼中流转着如同舞台星光般的耀眼微芒，转过头深情地凝视向你——「在这片与世隔绝的海边，我终于能够彻底理清那个角色的所有情感回路了。阿库亚……不，现在的你，想要在这个剧本里，看到一个怎样的我呢？」",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,24 +37,73 @@
       "intense_gaze"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "medium blue hair",
-      "purple eyes",
-      "star in eyes",
-      "gradient blue bikini",
-      "holding small notebook",
-      "standing on reflective water mirror beach",
-      "symmetrical sunset reflection",
-      "breathtaking twilight sky",
-      "deeply focused artistic gaze",
-      "depth of field",
-      "cinematic lighting"
+      "mirror-flat beach",
+      "ebb tide reflection",
+      "kneeling in shallow water",
+      "open spiral notebook",
+      "graphite pencil",
+      "pastel sunset sky",
+      "rose and violet clouds",
+      "tangerine horizon",
+      "concentric water ripples",
+      "reflective stillness",
+      "focused gaze",
+      "artistic contemplation",
+      "minimalist horizon",
+      "twilight glow",
+      "wet sand sheen",
+      "open air space",
+      "serene dusk mood",
+      "soft cloud gradient",
+      "wide scenic framing",
+      "calm twilight reflections",
+      "subtle silhouette rim",
+      "peaceful atmosphere",
+      "delicate light bounce",
+      "natural color harmony",
+      "poetic simplicity",
+      "evening sea breeze",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Kurokawa Akane stands poised in the center of a mirror-like tidal flat reflecting the vivid purple dusk in her ultramarine gradient bikini, clutching her script notes with starry, luminous eyes.",
-    "animaCaption": "A flawless mirror of sunset water reflects her starry gaze as the method actress finds pure emotional resonance.",
+    "promptProse": "She kneels quietly atop ultra-thin mirror-like retreating water spread smoothly across a flat coastal beach glowing with vivid sunset hues. Both hands balance a small spiral-bound notebook and sharpened pencil near her lap, pausing mid-sketch to absorb every nuance of light and mood. Her luminous focused gaze drifts calmly outward across the endless reflected horizon where rose, violet, and tangerine clouds melt seamlessly into wet sand. Gentle concentric ripples widen faintly around her knees, slicing thin dark silver rings through the flawless twilight sky below. Minimalist horizon balance and generous open air evoke quiet artistic contemplation, theatrical sensitivity, and breathtaking sunset stillness.",
+    "animaCaption": "During glowing dusk at a mirror-flat ebb-tide beach, she kneels calmly in whisper-thin water mirroring the entire pastel sky. Holding a compact open notebook and slim pencil in both hands, she pauses quietly while studying shifting rose and violet reflections across the smooth surface. Her focused expressive eyes absorb the tranquil vista rather than turning outward, filled with delicate creative spark. Faint circular ripples shimmer around her knees against sweeping bands of amber twilight fading smoothly into cool dusk. Expansive minimalist framing turns water and sky into one quiet reflective stage.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.36,
+      0.34,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "small open spiral notebook and pencil",
+        "bbox": [
+          0.58,
+          0.42,
+          0.72,
+          0.59
+        ]
+      },
+      {
+        "caption": "mirror-smooth ebb tide water reflecting sunset clouds",
+        "bbox": [
+          0.54,
+          0.03,
+          0.98,
+          0.97
+        ]
+      },
+      {
+        "caption": "glowing rose and tangerine twilight cloud deck",
+        "bbox": [
+          0.03,
+          0.04,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

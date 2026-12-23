@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_convenience_store_haagen_dazs_date",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1342,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "单手拿着冰淇淋盒，另一手执小勺微红着脸递向视角，眼神别扭又可爱",
-    "camera": "first-person slightly low three-quarter night street angle outside convenience store with foreshortened strawberry ice-cream spoon, cowboy shot",
+    "action": "坐在便利店门外木质长椅上，单手托着冰淇淋小盒，另一手握着小勺微红着脸侧眸望向夜街",
+    "camera": "wide candid night street framing showing the glowing storefront glass, outdoor wooden bench, and damp asphalt reflections",
     "category": "街头约会",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -22,26 +22,39 @@
     "mood": "反差纯情",
     "negativeTokens": [],
     "outfitId": "winter_white_knit_coat",
-    "promptProse": "Seen from a cozy first-person slightly low three-quarter angle outside a brightly lit convenience store at night, Shiki cradles a strawberry ice-cream cup in one hand and extends a spoonful forward toward the viewer with a subtle shy smile under warm window glow.",
+    "promptProse": "She sits quietly along a weathered wooden bench tucked just beneath the bright glowing overhang of a neighborhood convenience store on a humid summer night. One hand cradles a chilled mini tub of strawberry ice cream while her other fingers balance a tiny plastic spoon paused thoughtfully beside her lips. A faint reluctant blush softens her cool profile as she turns her gaze slightly sideways toward flickering streetlights and empty asphalt beyond. Bright fluorescent window glare illuminates colorful magazine racks inside, casting long warm-and-cyan reflections across potted plants and sidewalk curbs. The candid wide composition balances everyday nocturnal realism with understated shy tenderness and crisp summer-night atmosphere.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "convenience store",
+      "outdoor wooden bench",
+      "seated",
       "ice cream cup",
-      "spoon",
-      "convenience store glass",
-      "night",
-      "holding ice cream",
-      "offering spoonful toward viewer",
-      "subtle blush",
-      "shy smile",
-      "street lantern",
-      "warm window light",
-      "pov",
-      "slightly low angle",
-      "three-quarter view",
-      "foreshortening",
-      "cowboy shot",
-      "depth of field"
+      "tiny spoon",
+      "faint blush",
+      "cool shy expression",
+      "looking sideways",
+      "glowing storefront",
+      "fluorescent window",
+      "summer night",
+      "damp asphalt",
+      "sodium streetlights",
+      "vending machine",
+      "parked bicycle",
+      "sidewalk curb",
+      "warm cyan contrast",
+      "night reflections",
+      "wide shot",
+      "bench level",
+      "candid realism",
+      "quiet street",
+      "slice of life",
+      "soft bokeh",
+      "intimate mood",
+      "urban night",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "convenience_store",
       "street_corner",
@@ -60,6 +73,41 @@
     ],
     "timeOfDay": "夏夜",
     "title": "两仪式 · 便利店门前的草莓冰淇淋",
-    "animaCaption": "Seen from a cozy first-person slightly low three-quarter angle outside the glowing convenience store, she holds her strawberry ice-cream cup and extends a foreshortened spoonful with a subtle shy blush."
+    "animaCaption": "She perches calmly on an outdoor wooden bench outside a softly humming convenience store illuminated against the dark summer street. Holding a compact strawberry ice cream cup steadily in one hand, she turns slightly away with a tiny spoon lifted and a faint shy flush on her cheeks. Warm interior fluorescent light floods through wide glass panes, gilding the rough wood slats and damp curb tiles outside. Farther down the silent road, sodium streetlights cast soft golden halos past vending machines and quiet parked bicycles. Framed widely at bench level, the understated street slice-of-life scene glows with intimate late-night authenticity.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact chilled strawberry ice cream cup held with a tiny plastic spoon",
+        "bbox": [
+          0.46,
+          0.44,
+          0.62,
+          0.58
+        ]
+      },
+      {
+        "caption": "brightly lit convenience store glass storefront glowing onto the sidewalk",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.56
+        ]
+      },
+      {
+        "caption": "weathered outdoor wooden bench illuminated by fluorescent window reflections",
+        "bbox": [
+          0.58,
+          0.14,
+          0.94,
+          0.84
+        ]
+      }
+    ]
   }
 }

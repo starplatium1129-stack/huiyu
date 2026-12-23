@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_sfw_b7_04",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 35,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yae_miko_sfw_b7_04",
-    "title": "八重神子 · 神樱月下的宫司花嫁",
+    "title": "八重神子 · 神樱月下的宫司花约",
     "category": "圣洁花嫁",
     "characterId": "yae_miko",
     "outfitId": "sfw_bridal",
     "description": "八重神子穿着红白相间的花嫁和装，粉色长发沿着头纱落下，手中捧花像一册新书；她回眸时笑意从编辑部的戏谑变成神明才有的从容温柔。",
-    "location": "Grand Narukami Shrine sakura path",
-    "action": "神樱参道捧书卷般的花束回眸，戏谑笑意变成从容温柔",
+    "location": "暮色降临、落樱纷飞的古老山巅神社石阶参道",
+    "action": "优雅倚坐在石灯笼旁的阶梯边，双手怀抱如卷轴般精致的花束，回首微垂眼眸带着从容温柔的笑意",
     "timeOfDay": "黄昏",
     "lighting": "pink twilight under lanterns and falling petals",
-    "camera": "cowboy shot, vertical framing, bouquet and shrine path visible",
+    "camera": "enchanting side three-quarter frame along the ascending sakura stone path lined with glowing vermilion lanterns",
     "mood": "狐狸宫司的神性花嫁",
     "sceneTags": [
       "wedding_dress",
@@ -29,21 +29,37 @@
       "divine_smile",
       "twilight"
     ],
-    "promptProse": "Yae Miko turns on the shrine path with the bouquet held in both hands like an open book. Lantern light warms the edge of her veil beneath the pink twilight and falling sakura petals.",
+    "promptProse": "She rests poised along the broad mossy stone steps of an ancient hilltop shrine path beneath towering blooming sakura boughs at twilight. Both hands cradle a slender wrapped bouquet shaped delicately like an unfurled ceremonial scroll, its pale petals echoing the swirling dusk blossoms overhead. Turning gracefully off-camera toward the glowing lantern line ascending the hill, she replaces any teasing grin with a serene, tender smile. Warm amber flames flicker inside weathered stone lanterns, gilding floating pink petals against deep violet evening skies. Sacred vermilion shrine gates recede softly uphill through cool mountain mist, completing the poetic twilight vow.",
     "promptTokens": [
-      "bouquet",
-      "sakura",
-      "lantern",
-      "twilight",
-      "cowboy shot",
-      "holding bouquet",
-      "both hands",
-      "looking back",
-      "gentle smile",
-      "lantern light"
+      "ancient hilltop shrine",
+      "blooming sakura canopy",
+      "perched on stone steps",
+      "scroll-like flower bouquet",
+      "cradling pale blossoms",
+      "swirling pink petals",
+      "tender gentle smile",
+      "off-camera side gaze",
+      "glowing stone lanterns",
+      "vermilion shrine gate",
+      "twilight violet sky",
+      "mossy staircase grain",
+      "warm amber flames",
+      "cool mountain mist",
+      "ascending shrine path",
+      "three-quarter side view",
+      "poetic dusk atmosphere",
+      "gnarled cherry branches",
+      "serene sacred mood",
+      "warm-cool light contrast",
+      "floating blossom shower",
+      "timeless sanctuary calm",
+      "soft horizon glow",
+      "rich atmospheric depth",
+      "delicate dusk lighting",
+      "enchanting twilight scene"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +69,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Both hands hold the bouquet like an open book as she turns beneath the twilight lanterns."
+    "animaCaption": "Perched calmly on the mossy stone steps of a sacred hilltop shrine path at dusk, she cradles a delicate scroll-like bouquet of pale blossoms in both hands. Towering gnarled sakura branches arch overhead, releasing slow swirling showers of pink petals through cool twilight air. Her poised gaze turns gracefully away toward the glowing stone lanterns ascending the hill, softened by a tender genuine smile. Amber lantern pools illuminate textured stone stairs and distant vermilion shrine arches veiled in soft mountain haze. Violet dusk skies mingle seamlessly with warm golden light across the serene timeless pathway.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender scroll-like bouquet of pale blossoms held in both hands",
+        "bbox": [
+          0.46,
+          0.44,
+          0.68,
+          0.66
+        ]
+      },
+      {
+        "caption": "weathered stone shrine lantern glowing warmly with amber flame",
+        "bbox": [
+          0.26,
+          0.04,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "blooming sakura branches releasing drifting pink twilight petals",
+        "bbox": [
+          0.02,
+          0.14,
+          0.36,
+          0.96
+        ]
+      }
+    ]
   }
 }

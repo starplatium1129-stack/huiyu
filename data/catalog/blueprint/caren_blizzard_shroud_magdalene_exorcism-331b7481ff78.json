@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "caren_blizzard_shroud_magdalene_exorcism",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 209,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "caren_blizzard_shroud_magdalene_exorcism",
-    "title": "卡莲 · 暴雪教会的抹大拉圣骸布",
+    "title": "卡莲 · 暴雪教会的赤红圣骸布",
     "category": "身份高光",
     "characterId": "caren_hortensia",
     "description": "寒风呼啸的深夜荒原教会前，漫天暴风雪狂乱席卷。卡莲身穿无裙下摆的特殊黑白祭服，修长白皙的双腿在严寒中毫不退缩。她单臂轻挥，泛着金色辉光的赤红「抹大拉圣骸布」在风雪中暴涨翻飞缠绕，琥珀色眼眸冰冷俯瞰被束缚的魔物——「在神圣的真理面前，一切伪装与污秽皆无所遁形。」",
-    "location": "暴风雪覆盖的冬木郊外静谧老教会前",
-    "action": "单手挥舞赤红抹大拉圣骸布翻涌如赤练，祭袍在风雪中飞扬，琥珀色眼眸冷傲清冽",
+    "location": "暴风雪呼啸的冬木郊外静谧古老石砌教会前",
+    "action": "半跪在被深雪覆盖的教会石阶前稳住重心，单手挥舞翻涌如赤焰的长条红布，金眸清冽直望风雪深处。",
     "timeOfDay": "暴雪深夜",
     "lighting": "抹大拉圣骸布炽烈的金红微光与白雪反光",
-    "camera": "cowboy shot, low angle, dramatic blizzard perspective",
+    "camera": "Expansive dynamic low-angle wide shot contrasting slashing scarlet silk trails sharply against swirling icy blue blizzard winds and gothic steeples.",
     "mood": "神圣冷冽",
     "sceneTags": [
       "snow",
@@ -28,32 +28,41 @@
       "yellow_eyes",
       "cold_gaze"
     ],
-    "promptProse": "She guides the glowing red Shroud across the foreground from the snowy steps to bind the creature below her. Its gold-red light reaches her hand and the church doorway.",
+    "promptProse": "Dropping agilely onto one knee across deep snow-drifted stone steps outside a weathered rural church during a fierce midnight blizzard, she anchors her balance decisively against roaring mountain gales. One outstretched arm sweeps a monumental banner of crimson ceremonial cloth sweeping dramatically upward like swirling fire across the roaring whiteout. Wind blasts shimmering silver hair wildly across her poised cheeks as icy amber eyes narrow sternly off into the dark swirling forest edge. Pale lantern glow from high arched church windows softens billowing snow clouds clinging densely to ancient stone crosses and gnarled bare pines. Stark red-and-blue contrast amplifies dramatic mythic majesty.",
     "promptTokens": [
-      "black and white clerical vestments",
-      "gold embroidery",
-      "no skirt",
-      "detached sleeves",
-      "white cross collar",
-      "black thighhighs",
-      "Gothic church",
-      "snow",
-      "Shroud of Magdalene",
-      "raised hand",
-      "blizzard",
-      "night",
-      "church steps",
-      "glowing cloth",
-      "red glow",
-      "wind",
-      "cowboy shot",
-      "from below"
+      "snowy old church",
+      "midnight blizzard",
+      "kneeling on stone steps",
+      "deep snowdrifts",
+      "crimson cloth arc",
+      "sweeping motion",
+      "silver hair",
+      "windswept hair",
+      "cool amber eyes",
+      "off-camera gaze",
+      "stern expression",
+      "swirling snowstorm",
+      "icy blue shadows",
+      "arched chapel windows",
+      "faint warm glow",
+      "bare pine trees",
+      "stone cross",
+      "gothic steeple",
+      "dramatic red contrast",
+      "howling gale",
+      "low-angle wide shot",
+      "dynamic diagonal",
+      "crisp motion blur",
+      "sacred tension",
+      "mythic atmosphere",
+      "sharp snowflakes",
+      "anime illustration"
     ],
     "negativeTokens": [
       "fire",
       "flames"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_exorcist_habit",
     "coverageTags": [
       "iconic",
@@ -61,6 +70,41 @@
     ],
     "adult": true,
     "sampleRating": "All",
-    "animaCaption": "The Shroud crosses the foreground from her raised hand toward the creature below the steps."
+    "animaCaption": "Kneeling solidly on snow-drifted stone steps before a remote gothic church in a raging midnight blizzard, she sweeps a long crimson ceremonial shroud wildly through the air. Billowing scarlet arcs cut dramatically across howling icy-blue snowstorms like burning flame against whiteout darkness. Her long pale hair whips sharply behind her as cool amber eyes focus fiercely toward the distant storm-choked trees. Faint warm light glows inside narrow arched chapel windows framed by heavy snow-laden pines. Low-angle wide framing heightens stark crimson contrast and fierce sacred poise.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "crimson shroud arc",
+        "bbox": [
+          0.08,
+          0.06,
+          0.56,
+          0.92
+        ]
+      },
+      {
+        "caption": "old church facade",
+        "bbox": [
+          0.04,
+          0.58,
+          0.52,
+          0.96
+        ]
+      },
+      {
+        "caption": "snow-covered steps",
+        "bbox": [
+          0.66,
+          0.04,
+          0.96,
+          0.96
+        ]
+      }
+    ]
   }
 }

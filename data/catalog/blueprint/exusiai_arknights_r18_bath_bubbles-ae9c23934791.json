@@ -1,49 +1,62 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_bath_bubbles",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 633,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "趴在浴缸边，指尖戳着泡泡",
+    "action": "放松伏在装满丰盈泡沫的白色陶瓷浴缸边沿，一手垫在缸沿下巴旁，另一手伸出指尖轻轻戳破一颗闪烁彩光的肥皂泡泡，笑眯眯望着四散飘浮的彩虹水膜。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "side view, medium shot, horizontal framing",
+    "camera": "略高斜侧角度，突出蓬松泡泡层次、彩虹反光与轻松俏皮的居家氛围。",
     "category": "成人",
     "characterId": "exusiai_arknights",
-    "description": "装满丰富泡沫的宽大浴缸里，能天使整个人趴在浴缸沿旁，指尖欢快地戳破一个又一个飞起的七彩肥皂泡。白皙滑腻的香肩在水雾中泛着红晕——「老板快来看！这个泡泡吹得超级大！……一个人洗澡好无聊啊，要不要进来和我一起打水仗？」",
+    "description": "热闹温馨的安全屋浴室夜晚，浴缸堆满软绵绵的洁白泡沫，她趴在温热缸沿兴致勃勃地戳着飘浮泡泡，脸上满是轻松满足。",
     "id": "exusiai_arknights_r18_bath_bubbles",
     "kreaStyleHint": "",
-    "lighting": "warm bathroom glow",
-    "location": "企鹅物流安全屋浴室",
-    "mood": "俏皮放松",
+    "lighting": "柔和暖黄浴室顶灯与香薰小蜡烛映照五彩肥皂泡光泽，与雾气缭绕的瓷砖暗角形成温柔对比。",
+    "location": "安全屋温馨夜晚泡泡浴缸畔",
+    "mood": "轻松俏皮、泡泡治愈、深夜解压、安全屋暖意",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She rests against the tub rim and reaches up with one fingertip to pop a floating soap bubble, her other forearm supported on the rim. Warm bathroom light shines through the bubbles and steam.",
+    "promptProse": "She rests her forearms happily along the rim of a white porcelain bathtub brimming with towering fluffy soap bubbles inside a cozy safehouse bathroom at night, propping her cheek on one hand while poking a floating iridescent bubble, her cheerful gaze sparkling at the froth. Along the wide tiled ledge sit a yellow rubber duck, a waterproof portable speaker, and a frosted cup of sparkling apple cider. Clutter fills the damp corner, including torn bath bomb wrappers near a soap dish, condensation running down frosted tiles, and a wooden brush beside a sponge. Fogged glass walls reflect warm string bulbs on the left, chrome shelves hold amber bottles on the right, and misty steam drifts beneath the ceiling. Golden sconce light reflects rainbow highlights on bubbles against cool tile shadows, from a candid elevated angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "bubble bath",
-      "wet hair",
-      "soap bubbles",
-      "reaching",
-      "smile",
-      "blush",
-      "bathtub rim",
-      "raised finger",
-      "steam",
-      "warm lighting",
-      "medium shot",
-      "from side"
+      "cozy safehouse bathroom",
+      "deep white bathtub",
+      "towering fluffy soap bubbles",
+      "resting arms on rim",
+      "off-camera gaze",
+      "poking iridescent bubble",
+      "yellow rubber duck",
+      "waterproof portable speaker",
+      "sparkling apple cider",
+      "bath bomb wrappers",
+      "wooden bath brush",
+      "natural bath sponge",
+      "soap dish",
+      "tiled bath ledge",
+      "beaded wall condensation",
+      "fogged glass wall",
+      "glowing string bulbs",
+      "chrome bottle shelf",
+      "amber shampoo bottles",
+      "drifting misty steam",
+      "warm golden sconce light",
+      "rainbow bubble highlights",
+      "cool pale tile shadows",
+      "playful relaxing mood",
+      "candid elevated angle",
+      "shallow depth of field",
+      "photo background",
+      "warm home lighting"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -53,7 +66,42 @@
       "playful"
     ],
     "timeOfDay": "夜晚",
-    "title": "能天使 · 泡泡浴",
-    "animaCaption": "One forearm rests on the rim while a fingertip of her other hand reaches for a floating bubble."
+    "title": "能天使 · 企鹅安全屋的泡泡浴时光",
+    "animaCaption": "She rests her forearms on the rim of a white bathtub brimming with fluffy bubbles in a cozy safehouse bathroom at night, poking a floating iridescent bubble with a cheerful smile. The tiled ledge holds a yellow rubber duck, a waterproof speaker, and sparkling apple cider. Clutter includes bath bomb wrappers, condensation beads, and a wooden brush. Fogged glass reflects string bulbs left, chrome shelves hold bottles right, and misty steam floats overhead. Warm golden light reflects rainbow highlights on bubbles against cool tile shadows in a candid elevated shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "fluffy soap bubbles filling white bathtub",
+        "bbox": [
+          0.58,
+          0.14,
+          0.96,
+          0.82
+        ]
+      },
+      {
+        "caption": "rubber duck speaker and cider on tiled ledge",
+        "bbox": [
+          0.34,
+          0.66,
+          0.72,
+          0.95
+        ]
+      },
+      {
+        "caption": "fogged glass reflecting warm hanging bulbs",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

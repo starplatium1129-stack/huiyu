@@ -1,41 +1,57 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_lost_cat",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2392,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yarai_miu_lost_cat",
     "characterId": "yarai_miu",
     "outfitId": "security_uniform",
-    "title": "矢来美羽 · 自动贩卖机旁的来客",
+    "title": "矢来美羽 · 自动贩卖机旁的夜猫来客",
     "category": "巡逻",
-    "description": "小猫缩在自动贩卖机旁。美羽蹲下来，伸手把它面前翻倒的小纸盒扶正。",
-    "location": "street beside vending machine",
-    "action": "美羽蹲下来，伸手把它面前翻倒的小纸盒扶正",
+    "description": "静谧的夜色街角，自动贩卖机发出柔和白光，她蹲在人行道边细心扶正翻倒的纸箱，目光温和地望向箱旁探头张望的流浪小猫。",
+    "location": "夜间微凉的住宅区街角自动贩卖机旁",
+    "action": "单膝微曲蹲在自动贩卖机旁的柏油路上，伸手将翻倒的小纸盒轻轻扶正，视线柔和地停留在纸盒旁缩着身子的小猫身上。",
     "timeOfDay": "night",
-    "lighting": "vending machine light",
-    "camera": "warm slightly high three-quarter alley angle looking down beside glowing vending machine at crouched pose and small black cat, medium shot",
-    "mood": "耐心",
-    "promptProse": "Viewed from a gentle slightly high three-quarter perspective in a quiet night alley, Miu crouches beside a glowing beverage vending machine extending a caring hand toward a small black cat while colored light glints across the damp pavement.",
+    "lighting": "自动贩卖机冰凉青白灯箱光线照亮人物与纸盒，远景琥珀色路灯增添温暖夜色层次",
+    "camera": "低角度斜侧近景抓拍，贴近地面以突出小猫与纸盒的日常温度",
+    "mood": "温柔安静、夜色治愈、街角偶然相遇的暖意",
+    "promptProse": "She crouches low on the quiet pavement beside a glowing vending machine, steadying a toppled cardboard box with both hands while gazing warmly down at a cautious stray cat curled beside it. Foreground and midground props include a row of illuminated canned drinks behind glass, a narrow blue recycling bin, and a small shallow dish left near the box corner. Everyday clutter scatters across the damp asphalt with a few fallen gingko leaves, a flattened ticket stub, and rainwater shimmering faintly along the curb gutter. To the left, the bright vending machine anchors a concrete wall; to the right, a low residential fence stretches beneath a dark utility pole into the quiet street background. Crisp cyan-white display light contrasts warm amber streetlamps overhead as light breeze stirs the stray leaves, framed from a candid low angled perspective.",
     "promptTokens": [
-      "quiet night alleyway",
-      "glowing beverage vending machine",
-      "crouching down",
-      "extending gentle hand toward small black cat",
-      "colorful vending machine glow",
-      "damp asphalt reflections",
-      "warm tender smile",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "crouching on pavement",
+      "righting cardboard box",
+      "looking down at cat",
+      "off-camera gaze",
+      "stray cat",
+      "night street corner",
+      "glowing vending machine",
+      "illuminated drink cans",
+      "recycling bin",
+      "small dish",
+      "fallen leaves",
+      "damp asphalt",
+      "curb reflections",
+      "concrete wall",
+      "residential fence",
+      "utility pole",
+      "cyan white light",
+      "amber streetlamps",
+      "warm cool night contrast",
+      "gentle breeze",
+      "candid angled shot",
+      "low ground perspective",
+      "shallow depth of field",
+      "quiet healing mood",
+      "slice of life night",
+      "soft bokeh background",
+      "calm atmosphere",
+      "photo background"
     ],
-    "animaCaption": "Viewed from a gentle slightly high three-quarter alley angle in colorful vending-machine light, she crouches over damp asphalt reaching out softly to a small black cat with a tender smile.",
+    "animaCaption": "She crouches on the pavement beside a glowing vending machine, gently righting a fallen cardboard box while watching a stray cat nestled nearby. Illuminated drink cans, a blue recycling bin, and a small shallow dish sit close in the foreground. Fallen leaves, a paper ticket stub, and damp gutter reflections scatter around the curb. The bright vending machine stands along a concrete wall on the left, while a residential fence and utility pole recede along the dark street rightward. Cool white vending light contrasts distant amber streetlamps as leaves drift gently in a candid low angled shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -51,6 +67,41 @@
       "from_above",
       "slightly_high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated vending machine with rows of glowing canned drinks",
+        "bbox": [
+          0.06,
+          0.02,
+          0.8,
+          0.32
+        ]
+      },
+      {
+        "caption": "toppled brown cardboard box and small stray cat on the pavement",
+        "bbox": [
+          0.64,
+          0.62,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "blue recycling bin tucked beside the concrete wall",
+        "bbox": [
+          0.5,
+          0.78,
+          0.82,
+          0.96
+        ]
+      }
     ]
   }
 }

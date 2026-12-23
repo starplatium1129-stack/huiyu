@@ -1,44 +1,96 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_cockpit_pilot_suit_unzip",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2684,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kouzuki_kallen_cockpit_pilot_suit_unzip",
     "characterId": "kouzuki_kallen",
     "outfitId": "guren_ace_pilot_suit",
-    "title": "红月卡莲 · 红莲驾驶舱的战后解扣微汗",
+    "title": "红月卡莲 · 驾驶舱的战后微汗小憩",
     "category": "战斗高光",
     "description": "战斗落幕后的红莲圣天八极式驾驶舱内，微弱的仪表灯光流转。卡莲斜倚在全景驾驶椅上，解开紧身驾驶服胸前的气密拉链，露出吸汗内衬与急促起伏的雪白锁骨。薄汗浸透了她红色的发丝，王牌机师长长舒了一口气，转眸看向通讯屏，眼神中透着刚毅之后的信任与战友间的私密默契。",
-    "recommendedSize": "832x1216",
-    "location": "high-tech mecha cockpit interior with glowing instrument panels",
-    "action": "薄汗浸透了她红色的发丝，王牌机师长长舒了一口气，转眸看向通讯屏",
+    "recommendedSize": "1536x960",
+    "location": "夜间微光闪烁的高科技机甲驾驶舱内部",
+    "action": "微仰靠在包裹式机械驾驶椅上，一手轻搭操控杆旁松了口气，薄汗微濡发丝，转眸平静注视着侧旁闪烁的通讯屏幕",
     "timeOfDay": "night",
     "lighting": "红莲机体驾驶舱全息操作屏明亮绯红与琥珀色指示灯",
-    "camera": "medium_shot",
+    "camera": "tight dramatic sci-fi interior framing wrapped in glowing holographic cockpit instruments",
     "mood": "温存与坚毅",
-    "promptProse": "Reclining in the glowing cockpit of the Guren after an intense sortie, Kallen unzips her form-fitting pilot suit at the chest. Sweat glistens on her collarbones under the holographic instrument glow as she gives a fierce, relieved smile.",
+    "promptProse": "Sunk deeply into the contoured harness seat of a compact mecha cockpit at night, she lets her head rest softly back against the padded headrest with a long, relieved exhale. Fine beads of cooling sweat glisten across her temples and dampen loose strands of hair as one hand slips loosely off the primary control lever onto her thigh. Her weary yet proud gaze shifts sideways toward a glowing amber communication panel displaying subtle waveform telemetry beside her shoulder. Curved bulkhead walls, backlit diagnostic switches, and reflections of crimson HUD graphs illuminate the cramped metallic interior. Rich cyan and amber instrument light carves crisp sci-fi highlights out of deep cockpit shadows, capturing quiet triumph immediately after fierce combat.",
     "promptTokens": [
-      "cockpit",
-      "guren",
-      "pilot suit unzipped",
-      "heavy breathing",
-      "blush",
-      "tactical seat",
-      "illuminated controls",
-      "holographic hud",
-      "ambient red glow",
-      "cockpit interior",
-      "volumetric light"
+      "solo",
+      "1girl",
+      "seated",
+      "leaning back",
+      "pilot seat",
+      "hand on lever",
+      "looking aside",
+      "relieved exhale",
+      "sweat glisten",
+      "damp hair",
+      "mecha cockpit",
+      "control stick",
+      "instrument panel",
+      "glowing buttons",
+      "hud display",
+      "telemetry screen",
+      "metal bulkhead",
+      "curved interior",
+      "night",
+      "neon glow",
+      "cyan light",
+      "amber light",
+      "dramatic shadows",
+      "crisp reflections",
+      "sci-fi tech",
+      "post-battle mood",
+      "intense atmosphere",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Glowing flight consoles and amber indicators cast an intimate radiance over Kallen unzipping her heated pilot suit.",
+    "animaCaption": "She leans back heavily into the cushioned seat of a dimly lit high-tech mecha cockpit after intense battle. Fine sweat glistens faintly along her temple as one hand relaxes loosely beside the dark mechanical control stick. Her focused tired eyes turn calmly sideways toward a glowing amber telemetry display near her shoulder. Rows of illuminated diagnostic buttons, curved steel panels, and crisp cyan HUD reflections crowd the tight cockpit. Dual neon instrument tones cut dramatically through dark shadows, highlighting exhausted quiet relief.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing amber telemetry display and holographic diagnostic screen",
+        "bbox": [
+          0.14,
+          0.62,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "a dark ergonomic control lever lined with backlit cockpit switches",
+        "bbox": [
+          0.56,
+          0.14,
+          0.92,
+          0.44
+        ]
+      },
+      {
+        "caption": "curved metallic cockpit bulkheads glowing with crisp cyan reflections",
+        "bbox": [
+          0.04,
+          0.04,
+          0.68,
+          0.34
+        ]
+      }
+    ]
   }
 }

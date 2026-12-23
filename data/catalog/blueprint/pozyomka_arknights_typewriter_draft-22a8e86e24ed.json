@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_typewriter_draft",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2926,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pozyomka_arknights_typewriter_draft",
     "characterId": "pozyomka_arknights",
@@ -12,11 +12,11 @@
     "title": "鸿雪 · 稿纸上的停顿",
     "category": "泰拉日常",
     "description": "打字机上卷着半页稿纸。鸿雪读完刚写的句子，抽出一张便笺改了几个字，再重新把手放回键盘。",
-    "location": "书房",
-    "action": "坐在打字机前修改稿纸",
+    "location": "清晨静谧的木质书房",
+    "action": "端坐在打字机前双手轻停在按键上方，偏头望向晨光微亮的窗边",
     "timeOfDay": "清晨",
     "lighting": "书房窗边晨光",
-    "camera": "中景，打字机与纸页同框",
+    "camera": "refined side angle across writing desk framing vintage typewriter and light",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,28 +26,80 @@
       "morning light",
       "medium shot"
     ],
-    "promptProse": "Seated beside a tall sunlit study window overlooking snowy pines, Pozyomka pauses with her fingers hovering over the round keys of a vintage mechanical typewriter, deep in inspired thought. A fresh sheet of cotton paper is loaded in the carriage, with crumpled revision balls in a wicker bin, a ticking desk clock, and golden sunlight highlighting her silver-pink hair.",
-    "animaCaption": "Seated beside the tall study window, she pauses in inspired thought with her fingers hovering above the round keys of a vintage typewriter. Golden morning light warms the loaded cotton paper while snowy pines stand outside.",
+    "promptProse": "Inside a hushed wooden study just after sunrise, she sits poised at an antique writing desk with her fingertips resting lightly above the round dark keys of a vintage mechanical typewriter. A crisp cream sheet feeds upright from the carriage roller as her thoughtful gaze drifts off sideways toward glowing pale morning light at the window. Neat stacks of corrected drafts, a brass paperweight, and a cooling ceramic tea mug line the polished oak corner cleanly. Tall bookshelves recessed into timber paneling sit bathed in soft slanted dawn beams speckled with fine floating dust. Calm golden quiet frames the writer's brief pause, celebrating delicate craft and morning clarity.",
+    "animaCaption": "In a serene wooden study at early morning, she sits gracefully before a vintage typewriter with her fingertips hovering paused over dark round keys. A half-typed cream sheet rises cleanly from the roller while her gentle side gaze wanders toward the sunlit window. Neatly stacked manuscript pages, a brass paperweight, and a small tea mug sit ordered along the desk edge. Slanted dawn beams illuminate recessed bookshelves and floating specks of morning dust. Warm quiet glow and fine mechanical detail create a calm, contemplative writer's moment.",
     "promptTokens": [
-      "sitting",
+      "quiet wooden study",
+      "early sunrise light",
+      "antique writing desk",
+      "seated poised pose",
       "vintage mechanical typewriter",
-      "fingers hovering over keys",
-      "cotton paper in carriage",
-      "sunlit study window",
-      "snowy pine trees outside",
-      "crumpled draft papers",
-      "ticking desk clock",
-      "inspired creative pause",
-      "soft daylight",
-      "medium shot"
+      "fingers hovering keys",
+      "cream manuscript sheet",
+      "thoughtful side gaze",
+      "off-camera window gaze",
+      "stacked draft pages",
+      "brass paperweight",
+      "ceramic tea mug",
+      "recessed dark bookshelves",
+      "timber wall paneling",
+      "slanted dawn beams",
+      "floating dust specks",
+      "refined side angle",
+      "contemplative calm mood",
+      "golden morning clarity",
+      "cool shadow depth",
+      "tactile mechanical keys",
+      "polished oak grain",
+      "tidy writer corner",
+      "fantasy cozy study",
+      "natural light bounce",
+      "peaceful brief pause",
+      "detailed workspace",
+      "solo composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage typewriter",
+        "bbox": [
+          0.5,
+          0.44,
+          0.8,
+          0.74
+        ]
+      },
+      {
+        "caption": "stacked draft pages",
+        "bbox": [
+          0.62,
+          0.74,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "sunlit study window",
+        "bbox": [
+          0.08,
+          0.64,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mahiru_nsfw_kitchen_apron_malfunction",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1482,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:13:24.962184700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mahiru_nsfw_kitchen_apron_malfunction",
-    "title": "椎名真昼 · 厨房真空围裙的系带松脱事故",
+    "title": "椎名真昼 · 黄昏厨房的暖汤准备",
     "category": "更衣事故",
     "characterId": "shiina_mahiru",
-    "description": "本以为只是普通的料理时间，围裙后背的细带却不慎滑脱。真昼双手护在料理台上，粉红条纹围裙从胸侧滑落，露出没有内衣束缚的挺拔软肉。她慌忙回眸，眼角含泪——「汤还在煮呢……周、周要是再靠近的话……我真的会生气的哦……」",
-    "location": "厨房料理台·黄昏",
-    "action": "撑料理台塌腰回眸围裙侧滑溢乳，真空围裙带松垂，羞恼咬唇泛泪",
+    "description": "黄昏夕阳洒进的整洁厨房里，她双手轻扶木质料理台微微俯身，低头专注查看小锅里咕嘟冒泡的晚餐清汤。",
+    "location": "黄昏暖光充盈的现代居家厨房料理台",
+    "action": "微倾身体双手轻撑在料理台前缘，垂眼看着砂锅里翻滚的汤汁与飘起的蒸汽，神情温柔专注。",
     "timeOfDay": "sunset",
-    "lighting": "厨房黄昏窗光与炉灶旁的暖色环境光",
-    "camera": "medium shot, horizontal POV",
-    "mood": "唯美动情、私密深情",
+    "lighting": "金色夕照从侧窗倾泻在瓷砖与厨具上，料理台灯带投下柔和暖黄高光",
+    "camera": "斜侧平视近景，借前景砧板与调料罐展现居家生活气息",
+    "mood": "温柔、治愈、黄昏烟火气里的安稳陪伴",
     "sceneTags": [
       "kitchen",
       "counter",
@@ -25,28 +25,40 @@
       "medium_shot",
       "sunset"
     ],
-    "promptProse": "Adult Mahiru braces both palms on the counter and looks back as her apron ties come undone and the fabric slides loose, leaving her bare beneath it beside the simmering stove. Golden-hour window light meets warm ambient light beside the stove.",
+    "promptProse": "She leans forward gently against the polished edge of a tidy wooden kitchen counter, resting both palms near a cutting board while gazing down at a simmering clay pot. A sleek wooden ladle balanced on a resting saucer, two small glass spice jars, and a folded checkered dishcloth anchor the neat preparation space. Sliced green scallions, faucet droplets, a timer dial, and stacked soup bowls lend warmth. On the left tall dusk-lit windows paint warm golden reflections across white wall tiles, on the right dark cabinetry frames a spotless gas range, and in the background a softly lit dining table waits near an open doorway. Rich sunset amber contrasts cleanly with cool slate counter shadows as fragrant wisps of steam curl upward steadily, framed from a candid angled perspective.",
     "nsfwProse": "",
     "promptTokens": [
-      "medium shot",
-      "kitchen",
-      "counter",
-      "warm lighting",
-      "blush",
-      "pink striped apron",
-      "naked apron",
-      "breast slip",
-      "bent over",
-      "looking back",
-      "kitchen counter",
-      "sunset",
-      "hands on counter",
-      "biting lip",
-      "teary eyes",
-      "pov"
+      "leaning on counter",
+      "palms on table",
+      "looking downward",
+      "off-camera gaze",
+      "gentle focused expression",
+      "modern home kitchen",
+      "wooden countertop",
+      "ceramic cutting board",
+      "simmering clay pot",
+      "wooden ladle",
+      "glass spice jars",
+      "checkered dishcloth",
+      "sliced green scallions",
+      "kitchen timer",
+      "stacked soup bowls",
+      "white ceramic tiles",
+      "dusk-lit window",
+      "dark kitchen cabinets",
+      "gas range stove",
+      "dining table background",
+      "sunset golden light",
+      "cool slate shadows",
+      "rising steam wisps",
+      "cozy homey mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -57,6 +69,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "The apron ties come undone above the simmering stove as both palms brace on the counter."
+    "animaCaption": "She leans gently over a tidy wooden kitchen counter, resting both palms near a cutting board while gazing down at a simmering clay pot. A wooden ladle on a saucer, glass spice jars, and folded dishcloth sit along the workspace. Sliced scallions, faucet droplets, a kitchen timer, and stacked soup bowls add natural detail. Dusk windows cast gold across white tiles on the left, cabinets frame the range right, and a dining table waits behind. Sunset amber contrasts with cool shadows and rising steam from a candid angled view.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "simmering clay soup pot with a wooden ladle along the right side of the range",
+        "bbox": [
+          0.54,
+          0.64,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall dusk-lit window reflecting warm sunset light across white wall tiles on the left",
+        "bbox": [
+          0.08,
+          0.02,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "ceramic cutting board with sliced scallions and stacked soup bowls in the left foreground",
+        "bbox": [
+          0.64,
+          0.06,
+          0.92,
+          0.34
+        ]
+      }
+    ]
   }
 }

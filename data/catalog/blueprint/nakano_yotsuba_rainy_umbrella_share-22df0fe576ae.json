@@ -1,43 +1,94 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_rainy_umbrella_share",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1963,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "nakano_yotsuba_rainy_umbrella_share",
-    "title": "中野四叶 · 雨中操场的同伞护送",
+    "title": "中野四叶 · 雨中校门旁的安心浅笑",
     "outfitId": "asahi_high_school_uniform",
     "category": "核心剧情",
     "description": "暴雨倾盆的操场边，四叶双手高高举着雨伞，大半伞面毫不犹豫地倾斜向身边的少年。即便自己的右肩已被雨水打湿，依旧绽开最安心治愈的纯真笑容。",
-    "recommendedSize": "832x1216",
-    "location": "rainy school gate",
-    "action": "即便自己的右肩已被雨水打湿，依旧绽开最安心治愈的纯真笑容",
+    "recommendedSize": "1536x960",
+    "location": "傍晚细雨绵绵的学园铁门与湿润柏油路面旁",
+    "action": "安静坐在校门旁的避雨石阶上，单手稳稳撑着略微倾斜的透明雨伞，迎着微凉晚雨侧头展露治愈明朗的笑容",
     "timeOfDay": "dusk",
     "lighting": "soft overcast rain ambiance, reflective wet pavement",
-    "camera": "cowboy_shot",
+    "camera": "soft rainy dusk framing angled across shimmering wet pavement puddles and glowing school gate lamps",
     "mood": "温柔感动",
-    "promptProse": "Standing outside the school gate under heavy rain, Nakano Yotsuba holds a clear umbrella, tilting it generously over the viewer. Her left shoulder is soaked by rain, but her face glows with selfless, earnest kindness and a sweet reassuring smile.",
+    "promptProse": "She sits cheerfully on a sheltered low stone step beside the iron school gate during a gentle rain shower at dusk. One hand balances the curved handle of a clear plastic umbrella tilted slightly sideways as fine droplets bead densely across the transparent dome. Even with dampness glistening lightly along her shoulder, she turns sideways toward the falling rain with a warm, reassuring, radiant smile. Wrought-iron gate pillars, wet swaying hydrangea bushes, shimmering asphalt puddles, and glowing amber streetlamps fill the atmospheric background. Cool blue twilight rain contrasts tenderly against the golden streetlamp reflections rippling gently across the soaked ground.",
     "promptTokens": [
-      "schoolyard",
-      "rain",
+      "1girl",
+      "solo",
+      "seated on step",
       "holding umbrella",
-      "sharing umbrella",
-      "wet clothes",
-      "wet shoulder",
-      "gentle smile",
-      "caring gaze",
-      "soft blush",
-      "overcast",
-      "daylight",
-      "cowboy shot"
+      "clear umbrella",
+      "bright smile",
+      "reassuring expression",
+      "side view",
+      "dusk",
+      "rainy evening",
+      "school gate",
+      "iron pillars",
+      "wet stone step",
+      "falling rain",
+      "water droplets",
+      "asphalt puddles",
+      "hydrangea bushes",
+      "streetlamp",
+      "amber reflections",
+      "cool blue twilight",
+      "soft bokeh",
+      "damp atmosphere",
+      "wide shot",
+      "three-quarter view",
+      "heartwarming mood",
+      "gentle contrast",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Tilting the umbrella toward the viewer in the pouring rain, she smiles warmly despite her damp shoulder.",
+    "animaCaption": "On a rainy dusk evening beside a school gate, she sits cheerfully on a low stone step holding an open clear umbrella tilted gently sideways. Tiny bright droplets cling across the curved plastic dome as she turns toward the rain with an effortless, radiant smile. Wet iron gateposts, glistening leafy shrubs, and rain-speckled puddles line the quiet street. Warm amber light from an overhead streetlamp reflects smoothly across the dark drenched asphalt. Soft cool blue twilight shadows emphasize the gentle, reassuring warmth of her expression.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_yotsuba"
+    "characterId": "nakano_yotsuba",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear plastic umbrella covered in raindrops",
+        "bbox": [
+          0.06,
+          0.24,
+          0.36,
+          0.78
+        ]
+      },
+      {
+        "caption": "wrought-iron school gate pillar and glowing lamp",
+        "bbox": [
+          0.08,
+          0.04,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "shimmering wet asphalt puddles at dusk",
+        "bbox": [
+          0.68,
+          0,
+          0.98,
+          0.98
+        ]
+      }
+    ]
   }
 }

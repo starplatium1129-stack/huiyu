@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_rainy_storage_room_gaze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 361,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "iroha_rainy_storage_room_gaze",
     "title": "一色彩羽 · 雨天收好的活动横幅",
@@ -12,11 +12,11 @@
     "characterId": "isshiki_iroha",
     "outfitId": "sfw_rain_utility",
     "description": "活动被雨打断，彩羽穿米白防雨外套和灰色工装长裤，坐在器材室矮凳上把湿横幅卷齐。她先皱眉捋顺一处褶皱，听见窗外雷声又稍稍一顿，最后故作镇定地抱好卷成筒的布。",
-    "location": "活动器材室",
-    "action": "捋平湿横幅卷成筒，听见雷声后故作镇定地抱好。",
+    "location": "活动器材室门内",
+    "action": "坐在叠放的塑料收纳箱旁抱紧卷成筒的湿横幅，听见窗外雷声后微微缩肩故作镇定地侧眸望向雨窗",
     "timeOfDay": "afternoon",
     "lighting": "broad soft overhead light",
-    "camera": "medium shot, environmental portrait",
+    "camera": "intimate three-quarter framing inside the dim equipment storage room, cool rainy window light etching crisp damp reflections，宽画幅",
     "mood": "密室心跳、反客为主",
     "sceneTags": [
       "equipment_room",
@@ -29,27 +29,38 @@
       "overhead_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a natural three-quarter medium shot inside a school activity storage room during an afternoon storm, Iroha sits on a low stool hugging a neatly rolled damp event banner across her knees, keeping a composed face right after a rumble of thunder outside the rain-streaked window. Broad overhead room light blends with cool rainy window light.",
+    "promptProse": "Cool slate daylight filters through a high barred transom window streaked thickly with heavy afternoon rain. Seated perched atop a sturdy stacked plastic storage crate inside a cramped school equipment room, she hugs a tightly rolled damp canvas banner firmly across her arms. Her shoulders tense just slightly after a distant rumble of thunder, her wide eyes darting cautiously sideways toward the rattling glass pane while keeping a faintly composed pout. Metal shelving racks crowded with stacked paper boxes, taped poster tubes, and aluminum folding chairs crowd the dim concrete corners around her. Soft silver-blue storm reflections highlight the damp canvas surface, balancing playful unease with quiet rainy-day shelter.",
     "promptTokens": [
-      "school equipment room",
-      "low wooden stool",
-      "stacked gear",
-      "rainy window",
-      "sitting",
-      "hugging rolled banner",
-      "damp fabric roll",
-      "looking to the side",
-      "composed slightly startled expression",
-      "afternoon",
-      "rain",
-      "broad soft overhead light",
-      "cool window rainlight",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "school storage room",
+      "rainy afternoon",
+      "high transom window",
+      "rain streaked glass",
+      "plastic storage crate",
+      "perched seated",
+      "rolled canvas banner",
+      "hugging banner",
+      "cautious sideways gaze",
+      "composed slight pout",
+      "metal shelving racks",
+      "cardboard cartons",
+      "poster tubes",
+      "folding chairs",
+      "cool storm daylight",
+      "concrete wall texture",
+      "dim shadows",
+      "intimate shelter",
+      "three-quarter framing",
+      "shallow depth of field",
+      "damp reflections",
+      "slice of life school",
+      "quiet tension",
+      "anime illustration",
+      "crisp linework",
+      "cool slate palette",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a three-quarter medium shot in a rainy school storage room, she sits on a low stool hugging a rolled damp banner across her knees with a composed expression under soft overhead light and rain-streaked glass."
+    "animaCaption": "She sits perched lightly on a closed storage crate inside a quiet dimly lit school equipment room during a sudden thunderstorm. Both arms cradle a freshly rolled damp canvas banner securely against her torso. Startled slightly by rolling thunder outside, she casts a cautious sideways glance toward rain-streaked high windows while trying to look completely composed. Stacked cardboard cartons, rolled cardboard tubes, and metal shelving racks fill the tight shadowy space around her. Cool stormy daylight wraps clean silver highlights across damp canvas folds and painted concrete walls.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "rolled canvas banner",
+        "bbox": [
+          0.42,
+          0.36,
+          0.72,
+          0.62
+        ]
+      },
+      {
+        "caption": "high transom window",
+        "bbox": [
+          0.06,
+          0.04,
+          0.38,
+          0.32
+        ]
+      },
+      {
+        "caption": "metal shelving rack",
+        "bbox": [
+          0.12,
+          0.7,
+          0.88,
+          0.96
+        ]
+      }
+    ]
   }
 }

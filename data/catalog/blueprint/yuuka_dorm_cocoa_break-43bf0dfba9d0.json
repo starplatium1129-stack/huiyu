@@ -1,43 +1,55 @@
 {
   "kind": "blueprint",
   "id": "yuuka_dorm_cocoa_break",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 946,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "characterId": "hayase_yuuka",
     "outfitId": "pajamas_loungewear",
     "id": "yuuka_dorm_cocoa_break",
-    "title": "优香 · 核账之后的可可",
+    "title": "优香 · 核账之后的温热可可",
     "category": "现代日常",
-    "location": "宿舍的小桌旁",
+    "location": "整洁温馨的学生宿舍小木桌旁",
     "timeOfDay": "夜晚",
-    "mood": "轻松安心",
-    "description": "最后一张收据终于归好类，优香穿着淡蓝色宽松毛衣和居家短裤坐在宿舍小桌旁，红框眼镜下的眉头放松下来。她用双手捧起温热的可可杯，闭上的账本留在桌角——「今天就到这里。喝完这一杯，我也该好好休息了。」",
-    "action": "坐在小桌旁，双手捧着可可杯，闭合的账本放在桌角",
-    "promptProse": "Framed from a quiet, slightly elevated three-quarter side angle beside the dorm desk with the closed budget ledger in the soft foreground, Yuuka lifts a steaming cocoa mug in both hands and relaxes her brow in the warm bedside lamplight.",
+    "mood": "踏实、治愈、忙完繁琐工作后的放松感",
+    "description": "深夜安静的学生宿舍小桌旁，她放松地靠在椅背上双手捧起冒着热气的可可杯，闭合的账本安静躺在桌角。",
+    "action": "坐在宿舍小桌旁双手捧着温热陶瓷杯，微微低头吹散杯口热气，目光落在水面微澜上轻笑。",
+    "promptProse": "She sits comfortably at a compact wooden dorm table after finishing her evening chores, cupping a steaming ceramic mug of hot cocoa with both hands while gazing calmly down into the swirling warmth. A thick closed ledger bound with elastic, a resting scientific calculator, and a glowing articulated desk lamp define the clean foreground arrangement. A tidy pen cup, a small wooden coaster, a stray eraser shaving, and a clipped receipt slip add quiet academic authenticity beside the mug. On the left a dark window frames distant city lights behind sheer curtains, on the right a neatly lined bookshelf stands beside a small potted plant, and in the background a single bed glows dimly in warm residual light. Cozy amber lamp illumination contrasts gently with cool night window hues as faint ribbons of steam rise gracefully, shot from a candid angled perspective.",
     "promptTokens": [
-      "sitting",
-      "dorm room",
-      "table",
-      "holding mug",
-      "both hands",
-      "hot chocolate",
-      "steam",
-      "closed book",
-      "gentle smile",
-      "night",
-      "lamp",
-      "warm lighting",
-      "medium shot",
-      "from side",
-      "high angle",
-      "depth of field"
+      "sitting at desk",
+      "cupping warm mug",
+      "hot cocoa",
+      "looking down",
+      "off-camera gaze",
+      "relaxed satisfied smile",
+      "compact dorm room",
+      "wooden study table",
+      "steaming ceramic mug",
+      "closed ledger book",
+      "scientific calculator",
+      "articulated desk lamp",
+      "pen cup",
+      "wooden coaster",
+      "clipped receipt",
+      "sheer window curtains",
+      "distant city lights",
+      "tidy bookshelf",
+      "small potted plant",
+      "nighttime break",
+      "warm amber lighting",
+      "cool window blue",
+      "rising steam ribbons",
+      "cozy comforting mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "slice of life",
+      "photo background"
     ],
-    "camera": "intimate slightly high three-quarter side angle beside dorm desk lamp, steaming cocoa foreground, medium shot",
-    "lighting": "床头小灯照亮杯口热气的暖光",
-    "recommendedSize": "1152x1536",
+    "camera": "斜侧平视微低机位，柔和虚化后方床铺与书架",
+    "lighting": "暖色护眼台灯照亮桌面杯具与纸页，窗外城市夜景泛起柔和冷蓝微光",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -66,6 +78,41 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a slightly high three-quarter angle beside her dorm table, she cradles a steaming cocoa mug in both hands past the closed ledger. Warm bedside lamplight softens her relaxed brow and quiet smile at night."
+    "animaCaption": "She sits relaxed at a small wooden dorm table, holding a steaming mug of hot cocoa in both hands while looking down at the warm drink. A closed elastic-bound ledger, scientific calculator, and articulated desk lamp rest on the tidy desk. A pen cup, wooden coaster, stray receipt, and small eraser add natural lived-in detail. City lights glow beyond sheer curtains on the left, a bookshelf and small plant stand on the right, and a dim bed recedes behind. Warm amber lamplight contrasts with cool night glass and rising steam from a candid angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "thick closed ledger book resting beside a calculator on the right side of the desk",
+        "bbox": [
+          0.58,
+          0.64,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "articulated desk lamp glowing warmly on the left edge of the wooden table",
+        "bbox": [
+          0.22,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "sheer window curtains softening distant blue city lights in the upper background",
+        "bbox": [
+          0.06,
+          0.14,
+          0.42,
+          0.56
+        ]
+      }
+    ]
   }
 }

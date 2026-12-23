@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_r18_b7_03",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1635,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kuonji_alice_r18_b7_03",
-    "title": "久远寺有珠 · 束胸衣系带被使魔绞紧的更衣事故",
+    "title": "久远寺有珠 · 黄昏镜前的古典梳妆",
     "category": "更衣事故",
     "characterId": "kuonji_alice",
-    "description": "换装时使魔知更鸟罗宾误将复古鲸骨束腰的系带打成了死结。有珠双手反剪在背后撑在梳妆台上，紧绷的束腰将她的纤腰勒到极细，本就可观的胸脯被挤压得几乎爆出衣领，黑色裙裾掀起露出象牙般的修长美腿。她罕见地咬牙回头，满脸通红——「草十郎……不要站在那里发呆……快把罗宾抓走……」",
-    "location": "有珠卧室更衣镜前·黄昏",
-    "action": "双手向后撑住梳妆台，罗宾缠住背后束腰带；回头求助，领口绷紧、裙摆提起。",
+    "description": "黄昏琥珀余晖洒入古雅幽静的欧式卧室，她双手向后撑住暗色木质梳妆台边缘微仰下巴，目光沉静淡然地凝视着镜中流动的暮色光影。",
+    "location": "黄昏余晖洒落的古典洋馆卧室梳妆镜前",
+    "action": "安静斜倚在古董梳妆台边缘，双手向后轻轻撑住光洁台面，微偏过头将视线清冷地投向雕花镜框旁逐渐燃亮的黄铜烛台。",
     "timeOfDay": "黄昏",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "intimate horizontal medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "落日斜阳穿过厚重窗帘缝隙洒在雕花木镜与水晶瓶上，冷青色暗影营造神秘古典感",
+    "camera": "斜侧微俯近景抓拍，借镜面微光与瓶罐剪影打造电影层次",
+    "mood": "冷冽优雅、黄昏洋馆特有的神秘古典韵味",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,24 +30,37 @@
       "clothes_pull",
       "hands_behind_back"
     ],
-    "promptProse": "Adult Alice braces both hands behind her on the vanity while Robin tangles the corset laces at her back. Her neckline is taut and the skirt raised; she turns toward her off-frame companion for help in the fading window light.",
+    "promptProse": "She leans calmly backward against the polished edge of an antique dark walnut vanity inside a quiet Victorian bedroom at dusk, bracing both palms behind her while gazing toward a flickering brass candlestick beside the mirror. Nearby rest a towering ornate gilded mirror catching fading amber sky reflections, delicate faceted crystal perfume bottles arranged neatly, and a slender carved stool draped near the kneehole. Small details include a small tortoiseshell comb, an open leather-bound journal resting flat, and tiny dried rosebuds preserved inside a glass cloche. To the left, tall arched windows draped in heavy velvet admit razor-thin twilight beams; to the right, patterned dark wallpaper and a shadowed bookcase fade quietly into the deep room background. Warm sunset amber flashes across crystal surfaces against cool indigo dusk shadows as candle flame sways silently, in a candid angled side view.",
     "promptTokens": [
-      "black corset dress",
-      "breast slip",
-      "skirt lift",
-      "bent over",
-      "looking back",
-      "bluebird",
-      "vanity",
-      "twilight",
-      "satin",
-      "hands behind back",
-      "tangled laces",
-      "window light",
-      "medium shot"
+      "leaning against vanity",
+      "palms braced on table",
+      "looking at candlestick",
+      "calm aloof expression",
+      "off-camera gaze",
+      "gothic victorian bedroom",
+      "dark walnut vanity",
+      "ornate gilded mirror",
+      "brass candlestick",
+      "flickering candle flame",
+      "crystal perfume bottles",
+      "carved vanity stool",
+      "tortoiseshell comb",
+      "open leather journal",
+      "dried rosebuds cloche",
+      "arched velvet windows",
+      "patterned dark wallpaper",
+      "shadowed bookcase",
+      "warm amber twilight",
+      "cool indigo shadows",
+      "crystal light glints",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "elegant mysterious mood",
+      "quiet dusk manor"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -60,6 +73,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Both hands brace behind her on the vanity as Robin tangles the corset laces and she turns for help."
+    "animaCaption": "She leans back against an antique dark walnut vanity in a Victorian bedroom at dusk, palms braced lightly while gazing coolly toward a brass candlestick beside the mirror. An ornate gilded mirror, faceted crystal bottles, and a carved stool anchor the foreground. A tortoiseshell comb, an open leather journal, and dried rosebuds under glass add classic detail. Velvet-draped arched windows leak twilight left, while patterned wallpaper and a bookcase fade rightward. Warm amber candle flashes contrast cool indigo shadows in a candid angled view.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate gilded vanity mirror catching fading twilight amber",
+        "bbox": [
+          0.06,
+          0.56,
+          0.58,
+          0.9
+        ]
+      },
+      {
+        "caption": "faceted crystal perfume bottles and brass candlestick on vanity",
+        "bbox": [
+          0.56,
+          0.58,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "velvet-draped tall arched window leaking dusk rays left",
+        "bbox": [
+          0.08,
+          0.02,
+          0.66,
+          0.26
+        ]
+      }
+    ]
   }
 }

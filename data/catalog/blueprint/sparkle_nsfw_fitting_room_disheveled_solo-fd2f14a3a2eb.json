@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "sparkle_nsfw_fitting_room_disheveled_solo",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1056,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sparkle_nsfw_fitting_room_disheveled_solo",
-    "title": "花火 · 试衣间和风短裙半褪的微喘自抚",
+    "title": "花火 · 试衣间暖灯下的羞怯微语",
     "category": "更衣事故",
     "characterId": "sparkle_hsr",
     "description": "狭窄的更衣室布帘内，花火原本在试穿改良和风短裙，宽大的衣襟却因系带脱落而滑至双臂两侧。小巧可爱的粉色内衣完全弹开，一对娇嫩白皙的雪乳暴露在镜前，粉红乳头在试衣间微光中轻颤。她单手捂住发烫的脸颊，另一只纤细小手下意识探入黑色蕾丝内裤边缘拨开布料，指尖陷入湿漉漉的花瓣中，透过布帘缝隙看着外面等候的你，咬着嘴唇无声喘息——「呜……明明是那家伙在外面……为什么我下面会湿成这样啊……」",
-    "location": "匹诺康尼精品服装店私密试衣小隔间",
-    "action": "和风短裙半滑落露胸，单手捂脸，另一手探入内裤拨开自抚，咬唇羞耻微喘",
+    "location": "精品服装店柔和暖光私密试衣小隔间",
+    "action": "微倚在木质试衣隔间矮凳旁，单手轻掩绯红脸颊，目光害羞斜望落着暖光的半掩镜面",
     "timeOfDay": "傍晚",
     "lighting": "试衣间头顶暖光小射灯与试衣镜反光",
-    "camera": "cowboy shot, fitting room mirror and curtain gap visible",
+    "camera": "Intimate horizontal boutique mirror-corner framing in warm amber glow",
     "mood": "羞耻自抚",
     "sceneTags": [
       "dressing_room",
@@ -30,22 +30,40 @@
       "heavy_blush",
       "sensual_solo"
     ],
-    "promptProse": "Sparkle covers one flushed cheek with a hand while the other draws her panties aside and touches herself beside the fitting-room mirror, her kimono slipped from her shoulders as she glances at the curtain gap. Warm overhead spotlight and reflected mirror light meet around her.",
+    "promptProse": "Inside a cozy boutique fitting alcove during late afternoon, she perches sideways on a small velvet-topped stool right beside a tall arched mirror. Raising one delicate hand lightly to shield her softly flushed cheek, she glances playfully sideways into the gleaming glass reflection rather than outward. Warm amber bulbs mounted cleanly along the brass mirror frame bathe the quiet corner in soft peach tones and rich velvet shadows. Heavy pleated crimson curtains hang loosely across the doorway behind her, framing neatly piled cream gift boxes and polished wooden floorboards. Subtle playful mischief lingers along her curved lips, turning the quiet curtained nook into an intimate, atmospheric moment of charm.",
     "promptTokens": [
-      "red and black kimono dress",
-      "mirror",
-      "dressing room",
+      "1girl",
+      "solo",
+      "perched",
+      "velvet stool",
+      "hand near cheek",
+      "shy smile",
+      "playful expression",
       "looking aside",
-      "blush",
-      "cowboy shot",
-      "open clothes",
-      "hand on face",
-      "biting lip",
-      "warm lighting",
-      "spotlight"
+      "off-camera gaze",
+      "lightly flushed",
+      "fitting room",
+      "arched mirror",
+      "brass frame",
+      "vanity bulbs",
+      "crimson curtain",
+      "gift boxes",
+      "walnut floor",
+      "boutique interior",
+      "evening",
+      "warm amber glow",
+      "peach light",
+      "velvet shadows",
+      "intimate corner",
+      "horizontal framing",
+      "shallow depth of field",
+      "soft reflections",
+      "theatrical mood",
+      "cozy nook",
+      "crisp detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_kimono_dress",
     "coverageTags": [
       "nsfw",
@@ -63,6 +81,50 @@
       "masturbation",
       "panties aside"
     ],
-    "animaCaption": "She covers one flushed cheek while glancing toward the fitting-room curtain gap."
+    "animaCaption": "She sits perched sideways on a compact velvet stool inside a warm boutique fitting alcove during the evening. Shielding her lightly flushed cheek with one delicate hand, she peeks sideways with a shy, playful grin toward the glowing arched mirror beside her. Soft brass vanity bulbs wash warm golden light over heavy pleated crimson curtains and polished walnut floorboards. Neatly stacked cream gift boxes and a small wooden hook rail rest calmly in the dim velvet corner behind her. Rich shadows and luminous reflections give the hushed alcove an intimate, theatrical charm.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched brass mirror reflecting warm bulbs",
+        "bbox": [
+          0.04,
+          0.64,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "heavy pleated crimson doorway curtain",
+        "bbox": [
+          0.02,
+          0.04,
+          0.96,
+          0.3
+        ]
+      },
+      {
+        "caption": "compact velvet-topped fitting stool",
+        "bbox": [
+          0.64,
+          0.28,
+          0.94,
+          0.64
+        ]
+      },
+      {
+        "caption": "neatly stacked cream boutique gift boxes",
+        "bbox": [
+          0.68,
+          0.68,
+          0.94,
+          0.94
+        ]
+      }
+    ]
   }
 }

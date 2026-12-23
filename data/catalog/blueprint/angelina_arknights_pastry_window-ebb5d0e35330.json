@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_pastry_window",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3078,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-06T14:56:43.025Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "angelina_arknights_pastry_window",
     "characterId": "angelina_arknights",
     "outfitId": "strawberry_knit",
-    "title": "安洁莉娜 · 橱窗里的点心",
+    "title": "安洁莉娜 · 甜品橱窗前的午后驻足",
     "category": "泰拉日常",
-    "description": "她在橱窗前停下，指着一块草莓蛋糕，决定等送完最后一件包裹再回来。",
-    "location": "甜品店外",
-    "action": "看橱窗里的蛋糕",
+    "description": "下午柔和温暖的阳光洒满整洁街角，她轻轻倚靠在法式甜品店明亮的玻璃橱窗外沿，双手微撑台面，眼神闪闪发亮地打量着里面的精致蛋糕。",
+    "location": "下午阳光明媚的街角法式甜品店玻璃橱窗外",
+    "action": "略微俯身倚靠在甜品店外侧的石质窗台边，一手轻扶玻璃框，偏头专注欣赏橱窗内摆放整齐的奶油草莓蛋糕与烤制酥点。",
     "timeOfDay": "下午",
-    "lighting": "店窗暖光",
-    "camera": "中景，蛋糕橱窗与人物同框",
-    "mood": "期待",
+    "lighting": "斜射午后暖阳在玻璃橱窗上折射出淡金光斑，与店内柔和暖黄射灯形成明朗层次",
+    "camera": "斜侧微仰近景抓拍，以玻璃倒影与精致甜点作双重视觉焦点",
+    "mood": "甜蜜期待、午后漫步街角的轻松愉悦",
     "sceneTags": [
       "standing",
       "looking through window",
@@ -26,27 +26,78 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Standing on the sidewalk outside an artisan patisserie, Angelina rests her palms against the clear display glass, admiring an array of strawberry shortcakes and glazed fruit tarts. The warm amber glow of the bakery's interior spills across the brick facade.",
-    "animaCaption": "Peering eagerly through the bakery window at the strawberry tarts, she makes a mental note to return after her deliveries.",
+    "promptProse": "She leans playfully forward against the painted wooden ledge outside a sunlit pastry shop window, bracing her fingertips near the glass frame while gazing at delicate frosted cakes glowing inside the display case. Nearby rest rows of ornate berry tarts and layered cream cakes beneath warm track lights, a compact brass menu chalkboard resting by the sill, and a blooming terracotta planter box bordering the walkway. Small details include a few crisp fallen petals on the stone curb, a faint sunlit reflection of overhead tram wires across the glass, and a neat brick pavement edge. To the left, striped canvas awnings shade an inviting recessed cafe doorway; to the right, calm stone-paved sidewalks stretch past leafy street trees into the sunlit urban background. Radiant golden afternoon light mixes with crisp window reflections against cool awning shade, in a candid angled side shot.",
+    "animaCaption": "She leans forward against the wooden ledge of a pastry shop window, fingertips near the glass while gazing excitedly at frosted cakes glowing inside. Ornate berry tarts, a small brass chalkboard sign, and a blooming terracotta planter frame the display. Fallen petals on the curb, subtle glass reflections of street trees, and brick pavement add real warmth. A striped awning shelters a doorway left, while leafy sidewalks continue rightward. Radiant afternoon gold contrasts cool awning shadows in a candid angled frame.",
     "promptTokens": [
-      "standing outside bakery",
-      "looking through shop window",
-      "hands on glass",
-      "strawberry shortcake",
-      "bakery display",
-      "cakes and tarts",
-      "brick wall",
-      "chalkboard menu",
-      "warm window glow",
-      "medium shot"
+      "leaning against window ledge",
+      "looking through glass",
+      "admiring display cakes",
+      "off-camera gaze",
+      "french pastry shop",
+      "berry tarts display",
+      "layered cream cakes",
+      "warm display spotlights",
+      "brass menu chalkboard",
+      "terracotta planter box",
+      "blooming flowers",
+      "fallen petals",
+      "brick sidewalk pavement",
+      "glass window reflections",
+      "striped canvas awning",
+      "recessed cafe doorway",
+      "leafy street trees",
+      "golden afternoon sunlight",
+      "cool awning shade",
+      "warm inviting mood",
+      "candid angled shot",
+      "three-quarter side view",
+      "shallow depth of field",
+      "sweet curious atmosphere",
+      "urban afternoon vibe",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated pastry display window holding berry tarts and cakes",
+        "bbox": [
+          0.22,
+          0.52,
+          0.78,
+          0.94
+        ]
+      },
+      {
+        "caption": "terracotta planter box overflowing with flowers on the left",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "striped canvas awning overhanging the sunlit cafe doorway",
+        "bbox": [
+          0.06,
+          0.02,
+          0.28,
+          0.36
+        ]
+      }
+    ]
   }
 }

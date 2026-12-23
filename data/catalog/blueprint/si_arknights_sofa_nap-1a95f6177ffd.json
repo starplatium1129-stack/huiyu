@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_sofa_nap",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1767,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "si_arknights_sofa_nap",
     "characterId": "si_arknights",
     "title": "祀 · 雨天窝在沙发抱枕间打盹",
     "category": "相伴日常",
-    "action": "抱枕侧卧沙发伸手轻握指尖",
+    "action": "怀抱柔软抱枕侧卧在宽大布艺沙发上，手指微蜷搭在枕边，望向窗上雨痕神情困倦温柔",
     "location": "基地客厅布艺沙发",
     "timeOfDay": "雨天午后",
     "lighting": "雨幕灰调天光与暖色阅读落地灯",
-    "camera": "cowboy shot",
+    "camera": "gentle low-angle wide framing, cool rainy daylight",
     "mood": "慵懒依赖",
     "description": "窗外淅淅沥沥下着雨，室内静谧安详。祀慵懒地侧躺在布艺沙发深处，怀里抱着软绵绵的抱枕，一头翠绿长发散落在羊毛毯上，修长的龙尾搭在沙发沿轻垂，睡眼朦胧间迷迷糊糊地握住你的手指——「唔……下雨天最适合睡觉了……别走，再陪我躺一会儿……」",
     "outfitId": "sfw_tea_cardigan",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -33,22 +33,72 @@
       "holding_hands"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "lying on sofa",
-      "hugging pillow",
-      "blanket",
-      "rainy day",
-      "window with rain drops",
-      "sleepy",
-      "holding viewer's finger",
-      "messy hair",
-      "soft warm lamp light",
-      "cozy"
+      "fabric sofa",
+      "plump cream cushion",
+      "rainy afternoon",
+      "reclining side pose",
+      "relaxed fingers",
+      "drowsy gaze",
+      "serene expression",
+      "rain streaked window",
+      "silver blue daylight",
+      "woven upholstery",
+      "knit throw blanket",
+      "wooden coffee table",
+      "ceramic teacup",
+      "overcast sky",
+      "cozy living room",
+      "soft shadows",
+      "quiet shelter",
+      "cool palette",
+      "interior depth",
+      "natural light",
+      "low angle framing",
+      "wide composition",
+      "unhurried mood",
+      "damp glass",
+      "soft focus background",
+      "calm interior"
     ],
     "negativeTokens": [],
-    "promptProse": "Curled sideways on the plush sofa with a pillow tucked against her chest, Si blinks sleepily in the dim rainy afternoon light, her hand reaching out to loosely hold the viewer's fingers.",
-    "animaCaption": "She lies curled on the couch holding a pillow, her fingers lightly catching the viewer's hand.",
+    "promptProse": "Curled softly on her side across a wide woven-fabric sofa on a rainy afternoon, she hugs a plump cream cushion close against her chest. One relaxed hand rests loosely over the cushion edge with softly curved fingers, while her legs fold naturally along the plush cushions. Her half-lidded eyes gaze sideways toward a tall window streaked with slow rain droplets, wearing a serene, drowsy expression. Cool silver-blue daylight washes evenly across the sofa fabric, knit throw blanket, and a low wooden coffee table holding a half-empty teacup. Warm indoor stillness contrasts gently with the blurred overcast sky outside the damp glass.",
+    "animaCaption": "She reclines on her side across a wide fabric sofa, cuddling a plump cream cushion during a quiet rainy afternoon. Her relaxed fingers rest along the cushion seam while her sleepy gaze drifts sideways toward rain streaks sliding down a tall window. Soft cool daylight illuminates the woven upholstery, folded knit throw, and a wooden coffee table holding a ceramic teacup. Gentle overcast reflections shimmer across the damp windowpanes behind the couch. The low wide framing captures the cozy, unhurried shelter of the living room.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.16,
+      0.84,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide woven-fabric sofa with plump cream cushions",
+        "bbox": [
+          0.34,
+          0.04,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall window streaked with raindrops against overcast sky",
+        "bbox": [
+          0,
+          0.62,
+          0.56,
+          0.98
+        ]
+      },
+      {
+        "caption": "wooden coffee table holding ceramic teacup",
+        "bbox": [
+          0.74,
+          0.06,
+          0.98,
+          0.42
+        ]
+      }
+    ]
   }
 }

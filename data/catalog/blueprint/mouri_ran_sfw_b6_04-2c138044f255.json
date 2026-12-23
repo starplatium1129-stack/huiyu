@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1606,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_04",
-    "title": "毛利兰 · 樱花道场的温柔花嫁",
+    "title": "毛利兰 · 樱花道场木廊的温柔花束",
     "category": "圣洁花嫁",
     "characterId": "mouri_ran",
     "outfitId": "sfw_bridal",
     "description": "小兰穿着带浅蓝腰带的白色婚纱站在道场木廊，手边放着收好的护具与一束樱花；她先认真把裙摆整理得适合行走，再对镜头露出温暖而有力量的笑。",
-    "location": "old Kyoto dojo veranda",
-    "action": "道场木廊边收好护具整理婚纱，双手捧樱花束露出温暖有力的笑",
+    "location": "落樱轻飘的古朴京都道场木廊边",
+    "action": "坐于阳光温热的道场缘侧木廊上，怀抱粉白樱花束展露温暖明朗的浅笑",
     "timeOfDay": "午后",
     "lighting": "soft spring light through blooming cherry branches",
-    "camera": "slightly low angle, three-quarter view, cowboy shot",
+    "camera": "bright serene three-quarter shot framed along the petal-strewn Kyoto veranda",
     "mood": "柔软与坚韧并存的花嫁",
     "sceneTags": [
       "wedding_dress",
@@ -29,25 +29,41 @@
       "three_quarter_view",
       "cowboy_shot"
     ],
-    "promptProse": "Captured from a romantic slightly low three-quarter angle on the wooden veranda of the sunlit dojo, Ran wears her white bridal gown with blue sash and sheer veil, cradling a cherry-blossom bouquet in both hands beside stacked training pads as dappled spring light filters through drifting petals.",
+    "promptProse": "Seated neatly on the sunlit cedar veranda of an old Kyoto dojo, she cradles a generous bouquet of fresh pink cherry blossom branches against her lap. One hand steadies the twine-wrapped stems while drifting pale petals settle softly across the polished wooden boards beside stacked wooden training frames. Her warm, resolute smile turns sideways and off-camera toward the blooming courtyard garden bathed in crisp afternoon light. Open sliding doors reveal quiet tatami mats and hanging calligraphy scrolls inside the shaded interior behind her shoulder. Soft spring warmth harmonizes traditional timber craftsmanship with lively botanical beauty.",
     "promptTokens": [
-      "wedding dress",
-      "bridal veil",
-      "bouquet",
-      "cherry blossoms",
-      "training pads",
-      "dojo veranda",
-      "spring",
+      "1girl",
+      "solo",
+      "seated on veranda",
       "holding bouquet",
-      "both hands",
+      "cherry blossoms",
+      "off-camera gaze",
       "warm smile",
-      "dappled sunlight",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "kyoto dojo",
+      "cedar veranda",
+      "drifting petals",
+      "spring garden",
+      "sliding doors",
+      "tatami interior",
+      "calligraphy scroll",
+      "afternoon sun",
+      "soft shadows",
+      "pink accents",
+      "warm wood grain",
+      "traditional architecture",
+      "peaceful mood",
+      "three-quarter shot",
+      "shallow depth of field",
+      "lively spring",
+      "clean lighting",
+      "gentle contrast",
+      "serene atmosphere",
+      "botanical detail",
+      "classic japan",
+      "balanced framing",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +73,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Shot from a soft slightly low three-quarter angle along the cherry-blossom-framed dojo veranda, Ran stands in her white wedding dress and lace veil beside resting karate pads, holding a pink sakura bouquet in both hands with a tender spring smile."
+    "animaCaption": "She sits gracefully on the sunlit cedar veranda of a classic Kyoto dojo holding a full bouquet of blooming pink cherry branches. Scattered soft petals drift across the glossy wooden boards beside tidy gear racks tucked along the quiet wall. Her radiant, gentle smile angles off-camera out toward the sunlit spring garden brimming with blossoms. Shaded tatami mats and calm cedar beams open softly behind her through wide sliding doors. A bright three-quarter framing weaves serene Japanese tradition together with fresh spring vitality.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "full bouquet of blooming pink cherry blossom branches",
+        "bbox": [
+          0.42,
+          0.34,
+          0.72,
+          0.62
+        ]
+      },
+      {
+        "caption": "sunlit cedar dojo veranda strewn with fallen petals",
+        "bbox": [
+          0.6,
+          0.02,
+          0.99,
+          0.98
+        ]
+      },
+      {
+        "caption": "open sliding doors showing shaded tatami interior",
+        "bbox": [
+          0.04,
+          0.04,
+          0.58,
+          0.36
+        ]
+      }
+    ]
   }
 }

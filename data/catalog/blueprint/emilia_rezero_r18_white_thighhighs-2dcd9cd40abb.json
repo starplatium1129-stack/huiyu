@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_white_thighhighs",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 451,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "emilia_rezero_r18_white_thighhighs",
-    "title": "爱蜜莉雅 · 白丝与冰晶",
+    "title": "爱蜜莉雅 · 冰晶摇曳的王城寝宫",
     "category": "成人",
     "characterId": "emilia_rezero",
     "description": "成年爱蜜莉雅坐在月光下的帷幔床上，收起一条腿，双手缓缓卷下另一条腿的白色长袜，裸足朝向画面前景。",
-    "location": "王城寝宫",
-    "action": "坐床边收腿，双手卷下另一条腿的长袜。",
+    "location": "月华倾泻的王城安静寝宫大床边",
+    "action": "静坐在松软的床榻边缘，微微收起双腿，一手轻托窗台飞落的微凉冰晶，另一手撑在绣纹床垫上，垂眸露出温柔浅笑",
     "timeOfDay": "夜晚",
     "lighting": "pale moonlight and soft magical glow",
-    "camera": "intimate slightly low three-quarter full-body moonlight angle emphasizing foreshortened bare toes and hands slowly rolling down white thigh-high stocking",
+    "camera": "gentle side-three-quarter framing bathed in cool moonlight and subtle ice sparkles",
     "mood": "圣洁羞赧",
     "sceneTags": [
       "royal_bedroom",
@@ -31,31 +31,40 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "Captured from an intimate slightly low three-quarter full-body perspective beside the moonlit canopy bed, nude adult Emilia sits blushing with one knee drawn close rolling down her white thigh-high stocking with both hands while pointing bare toes forward.",
+    "promptProse": "Sitting quietly on the soft edge of a regal canopy bed inside a serene castle bedchamber, she rests one hand lightly on the embroidered cream duvet to steady her relaxed posture. Her other palm rises gracefully to cradle a tiny translucent frost crystal drifting lazily across the silver beam entering the arched window. She inclines her head delicately downward, a gentle shy smile softening her expression as cool diamond reflections shimmer delicately near her fingertips. Pale silk bed curtains, carved marble bedside sconces, and glistening frost ferns creeping subtly along the windowpane frame the tranquil midnight sanctuary. Ethereal lavender-blue moonlight merges harmoniously with warm distant sconce glow, wrapping the quiet royal chamber in tasteful, tender wonder.",
     "promptTokens": [
-      "1girl",
       "solo",
-      "adult",
-      "nude",
-      "white thighhighs",
-      "sitting",
-      "on bed",
-      "knee up",
-      "removing stockings",
-      "blush",
+      "1girl",
+      "seated",
+      "bed edge",
+      "relaxed pose",
+      "holding ice crystal",
+      "looking down",
+      "gentle smile",
+      "soft blush",
+      "graceful",
+      "royal bedroom",
       "canopy bed",
+      "embroidered duvet",
+      "silk curtains",
+      "arched window",
+      "frost patterns",
+      "floating sparkles",
+      "wall sconce",
+      "carved marble",
+      "night",
       "moonlight",
-      "both hands",
-      "bare toes",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "foreshortening",
-      "full body",
+      "silver blue",
+      "lavender glow",
+      "cool palette",
+      "warm accent",
+      "intimate atmosphere",
+      "fantasy palace",
+      "quiet mood",
       "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -70,6 +79,41 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Captured from an intimate slightly low three-quarter full-body angle in silver canopy-bed moonlight, nude adult Emilia draws one knee up rolling down a white thigh-high stocking with both hands as bare toes point subtly into the foreground."
+    "animaCaption": "She sits softly along the edge of a spacious royal canopy bed illuminated by silver moonlight. Resting one palm lightly against the embroidered mattress, she cradles a delicate floating frost crystal in her other hand. Her gentle shy smile turns downward toward the sparkling ice prism rather than toward the chamber doorway. Sheer lavender drapes, glowing carved sconces, and lacy frost edging the arched window enrich the quiet room. Cool lunar rays balance subtle warm ambient highlights across the serene, intimate castle bedroom.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tiny shimmering frost crystal cradled delicately in her palm",
+        "bbox": [
+          0.38,
+          0.44,
+          0.56,
+          0.62
+        ]
+      },
+      {
+        "caption": "an arched castle window rimmed with silver frost and glowing moonlight",
+        "bbox": [
+          0.04,
+          0.6,
+          0.62,
+          0.98
+        ]
+      },
+      {
+        "caption": "billowing pale bed curtains beside a softly glowing carved wall sconce",
+        "bbox": [
+          0.06,
+          0.04,
+          0.68,
+          0.3
+        ]
+      }
+    ]
   }
 }

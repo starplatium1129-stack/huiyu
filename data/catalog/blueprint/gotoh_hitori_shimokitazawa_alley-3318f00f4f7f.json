@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_shimokitazawa_alley",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1002,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "背着吉他包在街道前行，回首害羞张望",
-    "camera": "full body, slightly low-angle three-quarter view from behind down the Shimokitazawa alley",
+    "action": "抱着软质吉他琴包坐在街巷矮石阶上，微微缩起肩膀偏头望向巷口光影，神态略显腼腆局促",
+    "camera": "candid three-quarter street framing down the narrow tiled alley past vending machines and utility poles",
     "category": "现代日常",
     "characterId": "gotoh_hitori",
     "coverageTags": [
@@ -16,27 +16,42 @@
     "description": "下北泽错落有致的文艺后巷中，涂鸦墙与复古店铺牌匾在午后树影斑驳下交错。波奇酱背着比自己身躯还沉重的黑色吉他包，小心翼翼地沿着路沿石走过，微风吹拂着她粉色的发丝与蓝黄发夹——「去排练室的这条路我已经走过很多次了……但每次心跳还是快得像双踩鼓点一样。」",
     "id": "gotoh_hitori_shimokitazawa_alley",
     "lighting": "午后阳光穿透树叶投下斑驳光斑",
-    "location": "下北泽街头后巷",
+    "location": "下北泽午后安静的砖墙后巷与矮石阶旁",
     "mood": "羞怯小心",
     "negativeTokens": [],
     "outfitId": "pink_tracksuit",
-    "promptProse": "Seen from a slightly low three-quarter perspective following her down a narrow Shimokitazawa backstreet lined with graffiti and small shops, Hitori steadies herself along the curb beneath her bulky guitar case and looks shyly back through dappled afternoon sunlight.",
+    "promptProse": "She sits tucked neatly on a low concrete step inside a narrow back alley during a breezy afternoon. Both arms hug a padded black guitar gig bag resting vertically against her side as her shoulders draw slightly inward in shy comfort. With a faint pink blush and hesitant expression, she turns her head sideways toward the sunlit street corner opening at the far end of the lane. Weathered brick walls, tangled overhead utility wires, stacked plastic crates, a glowing beverage vending machine, and faded concert posters line the quiet passage. Warm late-afternoon sun cuts diagonally across the asphalt, separating the bright opening from cool blue alley shadows.",
     "promptTokens": [
-      "walking",
-      "looking back",
-      "guitar case",
-      "alley",
-      "graffiti",
-      "shop",
+      "1girl",
+      "solo",
+      "seated on step",
+      "hugging guitar case",
+      "shy expression",
+      "looking away",
+      "side glance",
+      "slight blush",
       "afternoon",
-      "full body",
-      "blush",
-      "dappled sunlight",
-      "from behind",
-      "three-quarter view",
-      "slightly low angle"
+      "narrow back alley",
+      "concrete step",
+      "brick wall",
+      "vending machine",
+      "concert posters",
+      "utility poles",
+      "overhead wires",
+      "plastic crates",
+      "potted plants",
+      "parked bicycle",
+      "diagonal sunlight",
+      "deep shade",
+      "warm highlights",
+      "cool shadows",
+      "urban texture",
+      "candid framing",
+      "shallow depth of field",
+      "peaceful mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "shimokitazawa",
       "city_street",
@@ -52,9 +67,44 @@
       "low_angle"
     ],
     "timeOfDay": "午后",
-    "title": "后藤一里 · 下北泽街巷漫步",
+    "title": "后藤一里 · 下北泽街巷石阶上的休憩",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a slightly low three-quarter angle from behind along a graffiti-lined Shimokitazawa alley, Bocchi balances along the curb under the weight of her guitar case and glances shyly back with a light blush. Patchwork afternoon sunlight filters between narrow storefronts."
+    "animaCaption": "In a quiet afternoon back alley, she sits perched on a low concrete step hugging a padded guitar case beside her. Her shoulders curve shyly inward as she glances sideways toward the bright sunlit street opening beyond the lane. Diagonal sunlight slices between brick storefronts, illuminating potted shrubs and weathered wooden crates. A softly humming vending machine, bicycle handlebars, and tangled utility wires fill the dense neighborhood corridor. Warm golden highlights contrast with cool shade across the narrow paved walkway.",
+    "mossCharacterBox": [
+      0.28,
+      0.34,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "padded black guitar gig bag",
+        "bbox": [
+          0.36,
+          0.3,
+          0.86,
+          0.46
+        ]
+      },
+      {
+        "caption": "beverage vending machine against brick wall",
+        "bbox": [
+          0.1,
+          0.72,
+          0.74,
+          0.94
+        ]
+      },
+      {
+        "caption": "stacked crates and potted plants along the alley",
+        "bbox": [
+          0.58,
+          0.04,
+          0.94,
+          0.28
+        ]
+      }
+    ]
   }
 }

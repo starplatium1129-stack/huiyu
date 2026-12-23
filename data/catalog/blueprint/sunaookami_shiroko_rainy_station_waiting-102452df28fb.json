@@ -1,45 +1,58 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_rainy_station_waiting",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2128,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sunaookami_shiroko_rainy_station_waiting",
     "characterId": "sunaookami_shiroko",
     "outfitId": "abydos_desert_windbreaker",
-    "title": "砂狼白子 · 雨夜车站屋檐下的贴近避雨",
+    "title": "砂狼白子 · 雨夜车站屋檐下的安静避雨",
     "category": "私密温存",
     "description": "夜雨淅淅沥沥的郊外无人车站屋檐下，潮湿的水汽与泥土香气在冷风中弥漫。白子的短发梢微微带着湿润水汽，她一言不发地贴在老师身侧，小手悄悄拉紧了老师的衣袖，将自己的狼耳轻轻靠在老师肩头。在这方寸庇护所里，两颗心跳声隔着雨声清晰可闻。",
-    "recommendedSize": "832x1216",
-    "location": "sheltered wooden bench under rainy railway station awning",
-    "action": "在这方寸庇护所里，两颗心跳声隔着雨声清晰可闻",
+    "recommendedSize": "1536x960",
+    "location": "雨夜车站屋檐遮蔽的木质长椅",
+    "action": "安静坐在屋檐下的木质长椅边缘，双手轻轻搭在膝头，侧脸静静凝望屋檐外被站台暖灯照亮的细密雨丝",
     "timeOfDay": "night",
     "lighting": "warm glowing station incandescent bulb reflecting on wet rain puddles",
-    "camera": "close slightly low three-quarter side angle under dripping station eaves at night, warm bokeh",
+    "camera": "quiet cinematic horizontal framing sheltered beneath a rainy nighttime train awning",
     "mood": "温存与宁静",
-    "promptProse": "Framed from a close, slightly low three-quarter angle under the rain-swept station eaves at night, Sunaookami Shiroko clings gently to the viewer’s sleeve, glancing up with damp silver hair and relaxed wolf ears bathed in warm lantern bokeh.",
+    "promptProse": "Sheltered dryly beneath the wide corrugated awning of a quiet suburban railway station at night, she sits composed on a weathered wooden bench with her knees resting neatly together. Both hands rest calmly in her lap as cool damp air carries the rhythmic rushing sound of steady evening rain beating along the steel gutters. Her serene gaze turns peacefully outward toward thick glistening curtains of raindrops illuminated vividly by amber overhead platform lamps. Wet concrete slabs mirror vertical streaks of cool cyan timetable signage and soft red distant railway signals down the empty tracks. Intimate quiet warmth radiates from the dry wooden alcove, offering a gentle contrast to the dark rushing storm beyond the eaves.",
     "promptTokens": [
-      "1girl",
       "solo",
-      "rain",
-      "train station canopy",
-      "damp silver hair",
-      "holding sleeve",
-      "soft blush",
+      "1girl",
+      "seated",
+      "wooden bench",
+      "hands on lap",
+      "profile",
+      "looking away",
+      "calm expression",
+      "serene mood",
+      "quiet waiting",
+      "train station",
+      "awning shelter",
+      "rainy night",
+      "heavy rain",
+      "wet platform",
+      "timetable sign",
+      "railway tracks",
+      "signal light",
+      "amber lamp",
+      "cyan reflection",
       "night",
-      "warm lantern glow",
-      "wet reflections",
-      "slightly low angle",
-      "three-quarter view",
-      "looking up",
-      "close-up",
-      "bokeh",
-      "depth of field"
+      "cool storm tones",
+      "warm shelter light",
+      "puddle reflection",
+      "soft bokeh",
+      "intimate stillness",
+      "melancholic vibe",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a close slightly low three-quarter angle beneath the dripping night station roof, Shiroko clings gently to your sleeve looking up with damp silver hair.",
+    "animaCaption": "She sits quietly on a weathered wooden bench sheltered beneath a rural train station awning on a rainy night. Resting both hands calmly in her lap, she watches glistening curtains of rain cascade past the glowing roof edge. Her serene profile catches soft amber light from overhead fixtures while dark tracks stretch endlessly out into the storm. Slick wet concrete reflects soft cyan schedule boards and distant crimson signal glows across the empty platform. The cozy sheltered stillness contrasts vividly against rushing silver rain outside.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -54,6 +67,41 @@
       "three_quarter_view",
       "looking_up",
       "bokeh"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a weathered wooden station bench tucked cleanly under the dry roof awning",
+        "bbox": [
+          0.58,
+          0.08,
+          0.96,
+          0.8
+        ]
+      },
+      {
+        "caption": "glistening curtains of heavy rain lit by amber platform lamps",
+        "bbox": [
+          0.06,
+          0.56,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "a glowing cyan timetable sign reflecting softly across wet concrete",
+        "bbox": [
+          0.1,
+          0.04,
+          0.52,
+          0.3
+        ]
+      }
     ]
   }
 }

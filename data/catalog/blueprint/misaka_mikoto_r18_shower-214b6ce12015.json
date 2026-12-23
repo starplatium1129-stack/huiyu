@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_r18_shower",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 398,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "裹着白色大浴巾背靠水雾玻璃，单手拿小毛巾擦拭颈侧水珠，眼神微羞又倔强直视观众",
+    "action": "背倚着温热微湿的磨砂玻璃门沿缓缓坐下，指尖轻抹开玻璃上的雾气，侧眼望向水珠滑落的透明轨迹。",
     "adult": true,
     "adultArtistHint": "@jazz_jack",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot, slightly low-angle three-quarter view through rising bathroom shower steam",
+    "camera": "斜侧偏近抓拍视角，水雾玻璃上的手痕与水珠作为前景虚化层次。",
     "category": "成人",
     "characterId": "misaka_mikoto",
-    "description": "高强度训练后的浴室被温暖的水汽完全填满。美琴身裹一条宽大的白色纯棉浴巾，背靠在雾气朦胧的玻璃门旁。湿润的茶色短发垂在泛红的脸颊边，她一手拿小毛巾擦拭着锁骨上的水珠，水汽蒸腾中，细小的蓝白电弧在水滴间轻轻跃动跳跃。她侧目直视着你，带着被撞见时的局促与倔强——「只是刚洗完澡残留的电荷而已……才不是因为紧张呢！」",
+    "description": "深夜公寓浴室内水汽氤氲，暖黄顶灯透过白雾，磨砂玻璃上挂满滑落的水珠。",
     "id": "misaka_mikoto_r18_shower",
     "kreaStyleHint": "",
-    "lighting": "浴室暖调柔光穿透水雾与蓝白电火花",
-    "location": "学园都市研究员私人公寓淋浴间",
-    "mood": "运动出汗沐浴后的健康活力与少女羞涩",
+    "lighting": "柔和暖白浴室壁灯穿行于浓厚水汽之间，在瓷砖与玻璃边缘折射出细腻冷光。",
+    "location": "深夜现代公寓的玻璃淋浴间。",
+    "mood": "静谧、微凉、放松",
     "negativeTokens": [
       "from behind",
       "looking away",
@@ -27,35 +27,36 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_shower_camisole",
-    "promptProse": "Framed from a warm slightly low three-quarter angle through swirling shower steam, Mikoto rests against frosted bathroom glass in a wet sheer white camisole clinging cleanly over her cleavage and glistening shoulders, tiny blue electrical sparks dancing beside her deeply flushed expression.",
+    "promptProse": "She leans comfortably back against a fogged frosted-glass shower partition, sliding a fingertip down the misty pane to reveal a clear line while gazing off-camera at running condensation drops. A recessed tile niche holds two minimalist shampoo bottles, a ceramic soap dish, and a clear rinsing tumbler. Scattered water beads, stray steam rings, and damp grout lines add understated bathroom clutter. Cool slate ceramic tiles run along the left wall, while chrome fixture handles and a frosted skylight hint at dim midnight skies behind her on the right. Soft warm wall-sconce light diffuses gently through thick cool vapor as fresh droplets trickle downward, photographed from a candid side angle.",
     "promptTokens": [
-      "eye contact",
-      "short brown hair",
-      "wet hair strands",
-      "white shower camisole",
-      "wet clothes",
-      "translucent shirt",
-      "see-through",
-      "sheer fabric",
-      "wet skin",
-      "water droplets",
-      "thin shoulder straps",
-      "scoop neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
-      "leaning against frosted shower glass",
-      "steam",
-      "blue electrical sparks",
-      "flustered expression",
-      "heavy blush",
-      "warm bathroom lighting",
-      "medium shot",
-      "slightly low angle",
-      "three-quarter view"
+      "leaning against glass door",
+      "tracing fogged glass",
+      "off-camera gaze",
+      "looking at water drops",
+      "steamy bathroom",
+      "modern apartment shower",
+      "frosted glass partition",
+      "slate ceramic tiles",
+      "recessed tile niche",
+      "minimalist bottles",
+      "ceramic soap dish",
+      "rinsing tumbler",
+      "condensation droplets",
+      "chrome fixtures",
+      "thick steam",
+      "nighttime mood",
+      "warm sconce glow",
+      "cool vapor haze",
+      "soft diffusion",
+      "serene atmosphere",
+      "quiet relaxation",
+      "side angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -69,10 +70,45 @@
       "low_angle"
     ],
     "timeOfDay": "深夜",
-    "title": "御坂美琴 · 淋浴后的蒸汽与电光",
-    "animaCaption": "Seen from a steam-softened slightly low three-quarter angle against frosted shower glass, Mikoto leans back in a soaked, translucent white camisole clinging to her wet skin, showing her bare shoulders, collarbone, and cleavage dotted with water droplets. Faint blue static sparks flicker around her flustered, heavily blushed cheeks under warm bathroom light.",
+    "title": "御坂美琴 · 深夜水雾浴室微光",
+    "animaCaption": "She rests her back against a steamed glass shower door, tracing a narrow clear line while watching rolling droplets off-camera. A recessed wall shelf displays minimalist bottles, a ceramic soap dish, and a rinsing cup. Heavy condensation and glistening tile drops create natural moisture detail. Smooth slate tiles line the left side, while brushed chrome fixtures and dim midnight glass frame the right background. Warm sconce glow diffuses smoothly through cool misty steam as water beads slide downward, shot from a candid side angle.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "recessed tile shelf holding minimalist bottles and ceramic dish",
+        "bbox": [
+          0.28,
+          0.06,
+          0.64,
+          0.24
+        ]
+      },
+      {
+        "caption": "fogged frosted-glass door streaked with dripping water beads",
+        "bbox": [
+          0.1,
+          0.72,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "brushed chrome shower fixture gleaming through soft steam",
+        "bbox": [
+          0.16,
+          0.14,
+          0.44,
+          0.28
+        ]
+      }
     ]
   }
 }

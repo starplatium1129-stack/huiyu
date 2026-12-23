@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_morning_coffee",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2976,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "fiammetta_arknights_morning_coffee",
     "characterId": "fiammetta_arknights",
@@ -12,11 +12,11 @@
     "title": "菲亚梅塔 · 咖啡先放一边",
     "category": "泰拉日常",
     "description": "她刚坐下就发现咖啡太烫，只好先翻开报纸。看到熟悉的名字，菲亚梅塔皱了下眉，又继续往下读。",
-    "location": "街边咖啡馆",
-    "action": "把咖啡放到桌上",
+    "location": "街边露天咖啡馆",
+    "action": "坐在藤编椅上将温热咖啡杯轻放于圆桌边缘，目光略带倦意地望向洒满晨光的街道",
     "timeOfDay": "早晨",
     "lighting": "店窗晨光",
-    "camera": "中景，咖啡与报纸同框",
+    "camera": "relaxed morning three-quarter framing across the iron cafe table, soft dappled leaf shadows stretching across limestone tiles",
     "mood": "放松",
     "sceneTags": [
       "sitting",
@@ -26,25 +26,79 @@
       "morning light",
       "medium shot"
     ],
-    "promptProse": "Seated at a small, bistro-style cafe table during a breezy morning, Fiammetta sets aside her steaming cup of coffee to focus intently on a spread-out newspaper. Bright morning sunlight streams through the window, catching the glossy pages of the paper, the steam rising from her coffee, and the rustic charm of the quiet street-side café background.",
-    "animaCaption": "Seated at a small bistro cafe table, she sets her steaming coffee cup aside and holds an open newspaper with a focused, pensive expression. Bright morning sunlight streams through the window, catching rising steam and crisp pages.",
+    "promptProse": "Morning sunlight filters through overhanging sycamore branches onto a quiet stone sidewalk dotted with wrought-iron cafe tables. Seated comfortably in a woven bistro chair, she sets a heavy ceramic coffee cup cleanly down onto its matching saucer while letting her shoulders ease back against the curved frame. Her gaze shifts aside toward passing bicycles and waking shop shutters down the street rather than looking toward the lens. A folded morning paper, a tiny silver spoon, and a squat glass of cold water catch clean sparkles along the marble tabletop. Dappled green shadows sway softly across the sunlit limestone facade behind her, lending unhurried European calm to the early hour.",
+    "animaCaption": "She sits casually at a small round marble table outside a sunlit sidewalk cafe in early morning. Resting her hand gently beside a newly placed ceramic coffee cup, she turns her head sideways toward the quiet street. A calm, slightly drowsy expression softens her profile while dappled tree shadows dance across her wrist and tabletop. A folded newspaper, a cold water glass, and an empty woven chair sit cleanly framed within crisp morning light. Wrought-iron railings and pale stone shutters stretch softly away down the tranquil waking avenue.",
     "promptTokens": [
-      "cafe bistro table",
-      "sitting",
-      "reading newspaper",
-      "steaming coffee cup",
+      "sidewalk cafe",
+      "round marble table",
+      "woven bistro chair",
+      "seated relaxed",
+      "ceramic coffee cup",
+      "porcelain saucer",
+      "water glass",
+      "folded newspaper",
+      "dappled leaf shadows",
+      "sycamore branches",
       "morning sunlight",
-      "rustic cafe decor",
-      "focused pensive expression",
-      "medium shot"
+      "limestone storefront",
+      "off-camera gaze",
+      "calm drowsy expression",
+      "three-quarter framing",
+      "wrought iron railing",
+      "quiet stone street",
+      "warm cool daylight",
+      "clean shadows",
+      "peaceful morning",
+      "shallow depth of field",
+      "laterano city street",
+      "anime illustration",
+      "crisp linework",
+      "refined palette",
+      "tactile textures",
+      "relaxing mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic coffee cup",
+        "bbox": [
+          0.52,
+          0.5,
+          0.66,
+          0.64
+        ]
+      },
+      {
+        "caption": "round marble table",
+        "bbox": [
+          0.58,
+          0.34,
+          0.9,
+          0.84
+        ]
+      },
+      {
+        "caption": "folded newspaper",
+        "bbox": [
+          0.58,
+          0.68,
+          0.72,
+          0.86
+        ]
+      }
+    ]
   }
 }

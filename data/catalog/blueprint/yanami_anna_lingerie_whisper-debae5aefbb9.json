@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3351,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yanami_anna_lingerie_whisper",
     "characterId": "yanami_anna",
-    "title": "八奈见杏菜 · 失恋冰淇淋与水獭哭泣",
+    "title": "八奈见杏菜 · 傍晚矮桌的冰淇淋时刻",
     "category": "私密内衣",
-    "action": "盘腿坐在榻榻米上，怀里抱着超大桶草莓冰淇淋，大勺子还含在嘴里，眼角挂着大颗假哭的泪珠，水蓝色长发散在肩侧，向你投来讨要安抚的可怜目光。",
-    "location": "温馨的小卧室矮桌前，桌上堆着空泡芙盒、烤肉味薯片袋与纸巾盒",
+    "action": "盘腿坐在草席地垫上的低矮木桌前，怀抱大桶草莓冰淇淋并用嘴轻含金属大勺，水润眼眸微垂望向桌上堆积的空泡芙盒与零食袋。",
+    "location": "傍晚暖光洒落的温馨卧室榻榻米与矮桌前",
     "timeOfDay": "周日傍晚败犬疗伤暴饮暴食时刻",
-    "lighting": "黄昏暮色穿透窗帘，给散落的零食与少女圆润白皙的肩头披上一层橘粉色的暖意",
-    "camera": "medium shot, eye level",
-    "mood": "败犬女主天花板的顶级可爱与治愈吃货属性，好气好笑又极度惹人喜爱",
+    "lighting": "夕阳暖橘余晖透过阳台窗棂斜洒进房间，室内暖白吸顶灯增添生活感与柔和对比",
+    "camera": "略低斜侧近景抓拍，以堆叠零食袋与纸巾盒作前景层次",
+    "mood": "幽默生动、俏皮委屈的居家疗伤日常",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "温馨的小卧室矮桌前，桌上堆着空泡芙盒、烤肉味薯片袋与纸巾盒。盘腿坐在榻榻米上，怀里抱着超大桶草莓冰淇淋，大勺子还含在嘴里，眼角挂着大颗假哭的泪珠，水蓝色长发散在肩侧，向你投来讨要安抚的可怜目光。 她微微抬眸轻语——“温水……呜呜！草莓芭菲只剩最后一口了！失恋的创伤……果然只有烤肉便当才能填补！快去给我买啦！”",
+    "description": "周日傍晚暖光照亮温馨的小卧室，她盘腿坐在榻榻米上怀抱超大桶草莓冰淇淋，嘴里含着大勺子，眼角带着夸张的小委屈望向桌面空零食盒。",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,23 +40,37 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "cross-legged",
-      "holding ice cream",
-      "spoon in mouth",
-      "tears",
-      "puffed cheeks",
-      "pout",
-      "snacks",
+      "sitting cross-legged",
+      "hugging ice cream tub",
+      "holding metal spoon",
+      "looking down at table",
+      "off-camera gaze",
+      "strawberry ice cream",
+      "low wooden table",
+      "tatami floor mat",
+      "empty pastry box",
+      "opened chip bag",
       "tissue box",
-      "low table",
-      "tatami",
-      "warm lighting",
-      "medium shot"
+      "barley tea glass",
+      "melted cream drop",
+      "folded napkins",
+      "sliding balcony door",
+      "wooden bookshelf",
+      "cozy floor cushions",
+      "warm sunset rays",
+      "amber evening glow",
+      "cool interior shadows",
+      "comical pouting mood",
+      "candid angled shot",
+      "low side perspective",
+      "shallow depth of field",
+      "playful cozy atmosphere",
+      "weekend comfort vibe",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Beside a low bedroom table buried under empty pastry boxes and crinkled snack bags under warm lamp light, Anna sits cross-legged hugging a massive tub of strawberry ice cream with comically tearful eyes and a pouty plea for comfort.",
-    "animaCaption": "Sitting cross-legged on her tatami bedroom floor beside a low table piled with empty cream-puff boxes, chip bags, and a tissue box, she hugs a giant tub of strawberry ice cream with a spoon in her mouth and comic tearful cheeks wearing a fluffy powder-pink ruffled cotton camisole and bubble shorts.",
+    "promptProse": "She sits cross-legged on woven tatami beside a low wooden floor table, hugging an oversized tub of strawberry ice cream tightly while biting lightly on a large metal spoon and glancing down at the empty snack wrappers. Nearby rest a crumpled cream-puff bakery box, an opened foil bag of savory chips, and a pastel cardboard tissue box resting within easy reach. Small details include a half-empty glass of barley tea, a tiny stray puddle of melted pink cream, and folded paper napkins tucked beneath a saucer. To the left, low sunset light glows across a sliding balcony glass door; to the right, a small wooden bookshelf and cozy floor cushions recede into the bedroom. Warm amber evening sunbeams contrast cool room shadows across the tatami weave as faint chill mist lifts gently from the ice cream tub, in a candid angled low-side shot.",
+    "animaCaption": "She sits cross-legged on tatami beside a low wooden table, hugging a giant tub of strawberry ice cream with a big spoon tucked in her mouth while looking sadly at empty wrappers. A crumpled cream-puff box, an opened chip bag, and a tissue box crowd the foreground. A barley tea glass, a drop of melted ice cream, and folded napkins clutter the wood. Sunset light glows through the left glass door, while a bookshelf and floor cushions sit rightward. Warm amber rays contrast cool room shadows in a candid angled frame.",
     "nsfwTokens": [
       "pink camisole",
       "ruffles",
@@ -67,6 +81,41 @@
       "loungewear"
     ],
     "nsfwProse": "She wears a cozy powder-pink double-cotton ruffled camisole accented with a pastel ribbon bow and matching gathered bubble bloomer tap shorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "oversized tub of strawberry ice cream hugged in her lap",
+        "bbox": [
+          0.5,
+          0.38,
+          0.82,
+          0.64
+        ]
+      },
+      {
+        "caption": "empty pastry box and opened chip bag resting on the low table",
+        "bbox": [
+          0.6,
+          0.66,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "pastel tissue box and barley tea glass near the left table edge",
+        "bbox": [
+          0.58,
+          0.08,
+          0.84,
+          0.28
+        ]
+      }
+    ]
   }
 }

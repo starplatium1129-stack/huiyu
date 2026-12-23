@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_greenhouse_plant_wonder",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 701,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "typhon_arknights_greenhouse_plant_wonder",
     "characterId": "typhon_arknights",
-    "title": "提丰 · 书店里选下次一起去的地方",
+    "title": "提丰 · 书店旅行图册中的湖畔木屋",
     "description": "周末书店的旅行书架前，提丰穿灰呢短外套与莓紫长裙，抱着一本打开的图册。她用指尖点着湖边木屋的照片，把书页朝你倾斜，眼神询问你愿不愿意一起去。",
     "category": "相伴日常",
-    "location": "城市书店旅行书架前",
-    "action": "抱着打开的图册，指向湖边木屋照片并向你展示",
+    "location": "阳光温馨的城市书店旅行类书架与矮凳旁",
+    "action": "坐在书架旁的木质矮凳上，怀中捧着摊开的旅行图册，指尖轻点一页湖边木屋照片，侧首含笑端详画中风景",
     "mood": "认真规划共同出游的期待",
     "lighting": "书店窗边漫射日光",
     "timeOfDay": "周末下午",
-    "camera": "cowboy shot, slightly high-angle three-quarter bookstore aisle view over the open travel atlas",
+    "camera": "warm aisle-level three-quarter framing along crowded timber bookshelves toward soft afternoon window light",
     "outfitId": "charcoal_city_date",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bookstore",
       "bookshelf",
@@ -34,21 +34,74 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "atlas",
-      "pointing",
-      "bookstore",
-      "cowboy shot",
-      "holding open book",
-      "smile",
-      "window light",
-      "slightly high angle",
-      "three-quarter view"
+      "1girl",
+      "solo",
+      "seated on stool",
+      "holding open atlas",
+      "pointing at page",
+      "warm smile",
+      "looking down",
+      "curious expression",
+      "weekend afternoon",
+      "city bookstore",
+      "travel aisle",
+      "wooden bookshelves",
+      "colorful book spines",
+      "wooden step-stool",
+      "lakeside cabin photo",
+      "rolled maps",
+      "woven basket",
+      "hardwood floor",
+      "afternoon sunlight",
+      "golden glow",
+      "cozy interior",
+      "aisle framing",
+      "three-quarter view",
+      "shallow depth of field",
+      "peaceful mood",
+      "warm palette",
+      "warm lighting"
     ],
-    "promptProse": "Viewed from a warm slightly high three-quarter perspective in a quiet sunlit bookstore aisle, Typhon supports an open travel book on one arm and taps a lakeside-cabin photo, tilting the pages toward the viewer with a bright, inviting smile.",
+    "promptProse": "She sits casually on a low wooden step-stool inside the sunlit travel aisle of a cozy city bookstore on a weekend afternoon. A wide hardcover photo atlas lies open across her arm as her index finger rests thoughtfully beside a photograph of a quiet lakeside cabin. Turning her gaze gently downward to the printed water and pine trees, she wears a bright, expectant smile dreaming of future travels. Floor-to-ceiling timber shelves packed with colorful spines, handwritten category signs, and a woven basket of rolled maps enclose the quiet nook. Soft afternoon sunlight angles through tall front windows, warming the paper pages and filling the narrow aisle with peaceful gold.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from a cozy slightly high three-quarter angle beside sunlit bookstore shelves, Typhon cradles an open travel atlas in one arm and points to a lakeside-cabin photograph with her free hand. Tilting the page toward the viewer, she offers a questioning, eager smile in soft window light."
+    "animaCaption": "On a weekend afternoon in a cozy bookstore aisle, she sits on a low wooden stool holding an open travel photo atlas. Her finger points gently to a photograph of a serene lakeside cabin as she smiles warmly down at the page. Tall wooden bookshelves filled with travel guides and handwritten labels line both sides of the narrow corridor. A rolled map basket rests quietly beside the stool on worn hardwood planks. Golden afternoon sunlight drifts from the storefront, illuminating the open book pages and calming shadows.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open hardcover travel photo atlas",
+        "bbox": [
+          0.46,
+          0.36,
+          0.66,
+          0.62
+        ]
+      },
+      {
+        "caption": "tall timber bookshelves packed with guides",
+        "bbox": [
+          0.02,
+          0.02,
+          0.82,
+          0.3
+        ]
+      },
+      {
+        "caption": "woven basket with rolled maps on wood floor",
+        "bbox": [
+          0.64,
+          0.72,
+          0.94,
+          0.92
+        ]
+      }
+    ]
   }
 }

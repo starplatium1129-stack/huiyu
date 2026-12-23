@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_snow_spring",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 449,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "emilia_rezero_r18_snow_spring",
     "title": "爱蜜莉雅 · 雪中温泉",
     "category": "成人",
     "characterId": "emilia_rezero",
     "description": "飘着鹅毛大雪的山间露天温泉里，爱蜜莉雅整个人泡在滚烫的乳白色泉水中，银白的长发挽在头顶，雪白的肌肤在水汽中泛着醉人的绯红——「雪花落在脸上凉凉的，身体却热得发烫……昴，不要一直站在雪地里，快进来暖和一下吧。」",
-    "location": "雪山温泉",
-    "action": "浸泡在落雪飘散的露天雪温泉中，微捧温水抚过冰肌玉骨",
+    "location": "四周环绕松雪与巨石的露天山间温泉池",
+    "action": "安静浸泡在飘雪的露天温热泉水中，双手轻捧清透温泉水微扬唇角，望向落雪天空",
     "timeOfDay": "白天",
     "lighting": "soft steam and pale winter light",
-    "camera": "steamy slightly high waterline three-quarter angle across milky snow-rimmed hot spring catching translucent wet towel and melting ice crystals, cowboy shot",
+    "camera": "Dreamy winter wide composition contrasting steaming jade-blue hot spring water with thick snow-laden pine branches.",
     "mood": "圣洁羞赧",
     "sceneTags": [
       "open-air_hot_spring",
@@ -29,31 +29,37 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Viewed from a steamy slightly elevated waterline three-quarter perspective across the snowy open-air hot spring, adult Emilia reclines on a submerged stone step in a wet translucent towel gripping the rock while moving her other hand beneath steaming ripples amid falling snow.",
+    "promptProse": "She relaxes chest-deep inside a tranquil outdoor hot spring pool carved from smooth volcanic stones amid a silent snow-blanketed alpine forest. Cradling a gentle handful of warm shimmering spring water in both palms, she gazes softly upward at delicate drifting snowflakes melting gracefully above the rising mist. Billowing curls of luminous white steam drift effortlessly across serene jade-blue water lined with thick pillows of untouched fresh snow. Frost-laden evergreen pine boughs droop peacefully over dark mossy boulders framed against pale winter daylight. Pure ethereal winter serenity radiates between frosty crystal air and enveloping soothing warmth.",
     "promptTokens": [
       "1girl",
       "solo",
-      "adult",
-      "towel",
-      "wet",
-      "see-through",
-      "reclining",
-      "knee up",
+      "soaking",
       "hot spring",
-      "snow",
-      "steam",
-      "hand between legs",
-      "cowboy shot",
-      "hand on rock",
-      "ice crystals",
-      "winter light",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "cupping water",
+      "gentle smile",
+      "looking up",
+      "falling snow",
+      "snowflakes",
+      "rising steam",
+      "white vapor",
+      "volcanic stones",
+      "jade water",
+      "snowy pines",
+      "evergreen branches",
+      "alpine forest",
+      "winter daylight",
+      "outdoor",
+      "daytime",
+      "pure serenity",
+      "fairytale mood",
+      "cool warm contrast",
+      "dreamy haze",
+      "soft lighting",
+      "peaceful winter",
+      "wide framing"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -74,6 +80,41 @@
       "re:zero"
     ],
     "identityProseOverride": "Emilia from Re:Zero, with silver-white hair pinned in a bun, pointed half-elf ears, amethyst eyes and a white flower hair clip.",
-    "animaCaption": "Viewed from a steamy slightly elevated waterline three-quarter angle in the snowy outdoor spring, adult Emilia reclines against the stone edge in a wet see-through bath towel gripping the rock with one hand while slipping the other between her legs beneath melting ripples."
+    "animaCaption": "Soaking peacefully inside a serene outdoor rock-rimmed hot spring surrounded by deep winter snow, she softly cups clear steaming water in both palms. Her calm, joyful gaze lifts gently toward delicate snowflakes drifting slowly through curling white vapor above the mineral pool. Thick cushions of crisp white snow crown dark granite boulders and heavy evergreen pine branches leaning closely over the tranquil water. Pale silver winter sunlight mingles harmoniously with glowing blue-green warmth rising gently off the spring surface. Pure fairytale winter tranquility, cool white and jade contrast, dreamy steam haze, serene outdoor framing.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming jade-blue outdoor hot spring pool rimmed with snow",
+        "bbox": [
+          0.54,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "snow-laden evergreen pine branches overhanging dark boulders",
+        "bbox": [
+          0.02,
+          0.02,
+          0.44,
+          0.44
+        ]
+      },
+      {
+        "caption": "delicate white snowflakes drifting through luminous warm vapor",
+        "bbox": [
+          0.06,
+          0.56,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

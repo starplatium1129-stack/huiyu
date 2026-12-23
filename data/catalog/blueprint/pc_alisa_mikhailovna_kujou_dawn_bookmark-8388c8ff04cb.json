@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_alisa_mikhailovna_kujou_dawn_bookmark",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19000,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_alisa_mikhailovna_kujou_dawn_bookmark",
     "characterId": "alisa_mikhailovna_kujou",
     "outfitId": "oversized_nightshirt",
     "title": "艾莉莎 · 书页里的日出",
     "description": "艾莉莎靠在窗边的椅背上，把读了一半的小说朝窗光挪了挪。书签还搭在手指上，她又向后翻了一页。蓝色丝睡衫的白滚边落到手腕，膝上盖着一条折好的薄毯。",
-    "location": "家中窗边的扶手椅",
-    "action": "坐在椅子上用指尖翻书，膝上覆着薄毯",
+    "location": "清晨阳光斜照的家中窗边扶手椅",
+    "action": "安静坐在柔软扶手椅上，膝上覆着浅色薄毯，用指尖轻轻翻过夹着书签的纸页，目光柔和低垂",
     "timeOfDay": "清晨",
     "lighting": "窗光从桌边缓慢移到书页内侧",
-    "camera": "侧面中景，书和手腕入镜",
+    "camera": "Calm horizontal window-side living-room framing in soft golden dawn",
     "mood": "安静、舍不得合书",
     "category": "日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "sitting",
       "reading_book",
@@ -34,23 +34,87 @@
       "from_side"
     ],
     "promptTokens": [
-      "sitting",
-      "reading book",
-      "holding book",
-      "window",
+      "1girl",
+      "solo",
+      "seated",
       "armchair",
-      "blanket",
-      "indoors",
-      "morning",
-      "from side"
+      "reading",
+      "turning page",
+      "looking down",
+      "gentle expression",
+      "open book",
+      "woven bookmark",
+      "throw blanket",
+      "round side table",
+      "porcelain teacup",
+      "rising steam",
+      "tall window",
+      "houseplants",
+      "dawn sunlight",
+      "sunrise",
+      "golden rays",
+      "hardwood floor",
+      "cozy living room",
+      "pastel shadows",
+      "morning clarity",
+      "horizontal framing",
+      "shallow depth of field",
+      "photo background",
+      "peaceful sanctuary",
+      "warm glow",
+      "quiet morning"
     ],
-    "promptProse": "Alya sits in an armchair by the window with a folded blanket across her lap. A bookmark rests across the fingers of the hand that holds the paperback steady while her other hand turns a page. The morning light catches the white piping along one sleeve.",
-    "animaCaption": "A folded blanket covers her lap while the light reaches the page her fingertip is turning.",
+    "promptProse": "During a quiet radiant sunrise inside a cozy living room, she sits tucked comfortably into a plush upholstered armchair drawn close beside tall glass windows. With a soft knit throw blanket draped smoothly across her lap, she uses one slender fingertip to turn a crisp page marked neatly with a woven silk bookmark. Her calm, rested gaze remains lowered softly over the sunlit print while glowing peach rays spill diagonally across wooden floorboards and hanging houseplants. A steaming white ceramic teacup and tiny brass saucer wait unhurriedly on the round side table beside her padded armrest. Fresh morning serenity floats effortlessly through the tranquil room, greeting the rising day with warmth, clarity, and gentle quiet.",
+    "animaCaption": "She sits comfortably inside a soft cushioned armchair beside tall sunlit windows during a peaceful early morning sunrise. A pale woven throw blanket rests warmly over her lap as her fingertips gently turn a cream book page holding a delicate braided bookmark. Her serene gaze stays lowered softly onto the illuminated text while bright golden rays cross hardwood planks and potted trailing greenery. A small round side table nearby holds a steaming white porcelain teacup gleaming softly in morning light. Clear airy warmth and gentle pastel shadows turn the quiet reading corner into a welcoming dawn sanctuary.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "plush upholstered armchair beside tall window",
+        "bbox": [
+          0.28,
+          0.2,
+          0.94,
+          0.68
+        ]
+      },
+      {
+        "caption": "open book with woven bookmark resting on lap",
+        "bbox": [
+          0.54,
+          0.36,
+          0.74,
+          0.6
+        ]
+      },
+      {
+        "caption": "round side table with steaming white teacup",
+        "bbox": [
+          0.54,
+          0.68,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall sunlit window streaming golden dawn light",
+        "bbox": [
+          0.02,
+          0.04,
+          0.64,
+          0.3
+        ]
+      }
     ]
   }
 }

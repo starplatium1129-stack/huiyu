@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ikaros_r18_tatami_cowgirl_wings_flutter",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1221,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:21:23.951428600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "独自跨坐软垫，一手扶翼根，另一手留在腿间。",
+    "action": "安静跪坐在和室柔软坐垫上，洁白羽翼随晚风轻颤微舒，微垂双眸静看榻榻米上摇曳的灯影",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "from below, cowboy shot",
+    "camera": "Serene tatami-level horizontal composition centered by glowing paper lantern",
     "category": "深层欢愉",
     "characterId": "ikaros",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "ikaros_r18_tatami_cowgirl_wings_flutter",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "和纸灯笼暖光照亮白色羽毛与榻榻米，胸前蓝光在近处衣料上留下冷色反光",
-    "location": "和室榻榻米坐席中央骑乘姿态",
+    "location": "柔光映照的和室榻榻米坐席中央",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her sleeveless white ruffled dress with its small red ribbon is slipped down around her waist, leaving her breasts bare while her free hand touches herself between her thighs.",
@@ -33,22 +33,39 @@
       "masturbation"
     ],
     "outfitId": "angeloid_dress",
-    "promptProse": "Seen from a low angle in a quiet tatami room bordered by shoji screens, Ikaros sits astride a floor cushion steadying her wing root with one hand. Warm paper-lantern glow mingles with a soft blue pulse from her chest across her flushed face and white feathers.",
+    "promptProse": "Inside a tranquil Japanese tatami room late at night, she kneels gracefully upon a plump woven floor cushion at the center of the softly shadowed space. Her expansive white feathered wings spread gently outward, catching pale golden highlights as one delicate hand rests lightly near her resting knee. With her serene gaze lowered quietly toward the trembling amber glow sliding across the smooth rush mats, her calm expression radiates peaceful trust and stillness. A tall paper floor lantern stands silently beside sliding wooden shoji doors framing faint indigo night clouds outside the veranda. Soft floating dust motes hang peacefully through the warm chamber, wrapping the quiet nocturnal moment in gentle ethereal grace.",
     "promptTokens": [
-      "straddling",
-      "cushion",
-      "tatami",
-      "shoji",
-      "blue light",
-      "paper lantern",
-      "warm lighting",
-      "heavy blush",
-      "parted lips",
+      "1girl",
+      "solo",
+      "kneeling",
+      "floor cushion",
+      "white wings",
+      "feathered wings",
+      "calm expression",
+      "looking down",
+      "serene mood",
+      "tatami mats",
+      "japanese room",
+      "paper floor lantern",
+      "warm amber glow",
+      "shoji screens",
+      "midnight shadows",
+      "garden silhouette",
+      "dust motes",
       "night",
-      "from below",
-      "cowboy shot"
+      "soft reflections",
+      "ethereal light",
+      "peaceful stillness",
+      "horizontal framing",
+      "shallow depth of field",
+      "fantasy interior",
+      "minimalist charm",
+      "intimate warmth",
+      "crisp feathers",
+      "quiet sanctuary",
+      "delicate contrast"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl",
@@ -59,8 +76,43 @@
       "angel_wings"
     ],
     "timeOfDay": "深夜",
-    "title": "伊卡洛斯 · 白翼轻颤跨坐骑乘与主动摇曳",
-    "animaCaption": "Sitting astride a tatami floor cushion with her white angeloid dress lowered off her bare chest, she steadies the base of one white wing with one hand and slips the other between her thighs where soft blue core light meets the warm paper lantern.",
-    "compositionIntent": "single"
+    "title": "伊卡洛斯 · 和室软垫上的白翼微光",
+    "animaCaption": "She kneels composed atop a soft central cushion across woven tatami mats inside a hushed Japanese room late at night. Wide white feathered wings open gently behind her shoulders, catching luminous golden light radiating from a tall glowing paper lantern nearby. One hand rests delicately along the edge of her cushion as her serene eyes remain peacefully lowered toward dancing amber floor reflections. Sliding wooden shoji screens reveal calm midnight shadows framing faint pale silhouettes of garden leaves outside. Quiet stillness and warm glowing paper texture infuse the ethereal night chamber with tender harmony.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall glowing paper floor lantern beside cushion",
+        "bbox": [
+          0.22,
+          0.74,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "woven tatami mat floor with plump central cushion",
+        "bbox": [
+          0.64,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "sliding wooden shoji screens in dim background",
+        "bbox": [
+          0.02,
+          0.04,
+          0.64,
+          0.56
+        ]
+      }
+    ]
   }
 }

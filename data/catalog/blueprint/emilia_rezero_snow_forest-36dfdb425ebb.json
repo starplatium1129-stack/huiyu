@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_snow_forest",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 442,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "emilia_rezero_snow_forest",
     "title": "爱蜜莉雅 · 艾利欧尔雪林",
     "category": "奇幻",
     "characterId": "emilia_rezero",
     "description": "艾利欧尔雪林里，爱蜜莉雅换上淡紫羊毛旅行斗篷、象牙白麻花针织长上衣与保暖打底裤，帽兜放下，尖耳和白花发饰仍清楚可见。她停在被雪覆盖的窄径上，双手戴着浅色连指手套，轻握斗篷领口回眸。近处低垂的结冰枝条掠过画面下缘，树根旁积雪留着一小串脚印；中层裸树干沿小径错落排开，远处雪林因空气透视变得浅蓝。右后方冬日阳光穿过树干，勾亮银发、斗篷外缘和冰棱，雪面反光柔和照亮脸颊与衣襟；树影斜跨小径——「虽然大家总因为我的容貌而害怕我……但昴却总是毫无偏见地看着我。真的很谢谢你，昴。」",
-    "location": "艾利欧尔雪林窄径，近处冰枝与树根，中层树干通向浅蓝远林",
-    "action": "在雪径上停步回眸，戴手套的双手轻握斗篷领口，帽兜放下露出尖耳和发饰。",
+    "location": "银装素裹的艾利欧尔雪林窄径",
+    "action": "屈膝蹲坐在积雪厚重的盘根树下，指尖轻抚冰晶垂枝，微偏头回望林间深处泛着浅蓝微光的静谧远林",
     "timeOfDay": "白天",
     "lighting": "winter sun from the back right through bare trunks; snow-reflected fill on face and tunic",
-    "camera": "atmospheric slightly low three-quarter trail angle past foreground icy branches looking back along snowy Elior footprints, cowboy shot",
+    "camera": "wide crisp winter woodland framing looking down a frosted tree-lined path",
     "mood": "清冷圣洁",
     "sceneTags": [
       "Elior_Forest",
@@ -35,29 +35,76 @@
       "blurred_foreground",
       "depth_of_field"
     ],
-    "promptProse": "Framed from an atmospheric slightly low three-quarter perspective past low icy foreground branches along the Elior Forest snow trail, Emilia holds her cloak collar with mittened hands and looks back over her footprints rimmed by pale winter sunlight.",
+    "promptProse": "Crouched peacefully beside gnarled frost-covered tree roots along a narrow woodland path, she steadies her balance lightly with one palm against the powdery snow bank. Her free fingertips reach cautiously outward to brush a slender low branch encrusted with glistening transparent icicles catching pale winter sunlight. She turns her head gracefully toward the receding corridor of pale blue fir trunks, calm wonder shining gently across her serene expression. Crisp snowdrifts blanket the layered forest floor while delicate frost dust floats silently between towering evergreens fading into glacial mist. Pure cerulean sky light filters down through crystalized pine needles, balancing crisp winter chill with quiet fairy-tale serenity.",
     "promptTokens": [
-      "1girl",
       "solo",
-      "looking back",
-      "footprints",
-      "snow",
-      "forest",
-      "sunlight",
-      "cowboy shot",
-      "holding cloak collar",
-      "mittens",
-      "icy branches",
-      "backlighting",
-      "snow reflections",
-      "slightly low angle",
-      "three-quarter view",
-      "blurred foreground",
+      "1girl",
+      "crouching",
+      "tree roots",
+      "touching branch",
+      "looking away",
+      "serene expression",
+      "gentle wonder",
+      "delicate pose",
+      "profile",
+      "snow forest",
+      "winter woodland",
+      "narrow trail",
+      "icicles",
+      "frozen branches",
+      "evergreen trees",
+      "snowdrifts",
+      "frost dust",
+      "glacial mist",
+      "deep woods",
+      "daylight",
+      "cool cerulean",
+      "pale blue",
+      "sparkling ice",
+      "crisp shadows",
+      "atmospheric perspective",
+      "fantasy forest",
+      "tranquil mood",
       "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_snow_travel_cloak",
-    "animaCaption": "Framed from an atmospheric slightly low three-quarter angle past blurred icy branches along the snowy Elior Forest path, Emilia clasps her cloak collar looking back over her footprints in pale winter sun."
+    "animaCaption": "She crouches gently beside snow-laden tree roots along a quiet narrow path deep inside a winter forest. One hand rests lightly on the frosted root while her other touches a delicate branch sparkling with tiny icicles. Her serene gaze drifts gracefully down the misty corridor of towering pale blue trunks stretching into the distance. Fresh powdery snow blankets every ridge as shimmering ice dust floats silently through crisp forest air. Cool cerulean daylight filters through frozen canopies, enveloping the enchanted woodland in peaceful stillness.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender frosted pine branches encrusted with shimmering transparent icicles",
+        "bbox": [
+          0.04,
+          0.04,
+          0.56,
+          0.44
+        ]
+      },
+      {
+        "caption": "gnarled snow-covered tree roots framing the quiet woodland trail",
+        "bbox": [
+          0.62,
+          0.06,
+          0.96,
+          0.66
+        ]
+      },
+      {
+        "caption": "a misty corridor of pale blue evergreens receding deep into the snowy woods",
+        "bbox": [
+          0.06,
+          0.56,
+          0.68,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "kei_boyfriend_hoodie_dorm_floor_switch",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2774,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kei_boyfriend_hoodie_dorm_floor_switch",
     "characterId": "karuizawa_kei",
     "outfitId": "oversized_boyfriend_hoodie_night",
-    "title": "轻井泽惠 · 宿舍地毯宽大卫衣的抱膝游戏私语",
+    "title": "轻井泽惠 · 宿舍地毯的抱膝游戏私语",
     "category": "Classroom of the Elite",
     "description": "深夜安静的女生宿舍内，惠穿着宽大的男友风深灰连帽卫衣，光洁双腿蜷缩在绒毛地毯上，双手握着掌机，抬头时满眼依赖与信赖。",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "location": "温馨私密的单人学生宿舍地毯",
-    "action": "抱膝坐在柔软绒毯上，宽大卫衣下摆遮住短裤，光裸双足蜷缩，抬头展露只给一人的温柔笑容",
+    "action": "抱膝坐在柔软绒毯上，怀里靠着便携游戏机，偏头带着柔和笑意望向床头微光",
     "timeOfDay": "深夜",
     "lighting": "暖色落地灯与掌机屏幕投下的柔和光线，营造独处安全感",
-    "camera": "high-angle close-up looking down onto fluffy dorm rug as she hugs knees and glances up from handheld console",
+    "camera": "gentle elevated wide bedroom frame showing the plush floor rug, low bedding, handheld console, and fairy-light glow",
     "mood": "极度信赖，私密依恋",
-    "promptProse": "Captured from a warm high-angle close-up looking down over the fluffy carpet of her student dorm room, Kei Karuizawa hugs her knees beneath an oversized charcoal boyfriend hoodie with a handheld console in her lap, glancing up with an unguarded, deeply affectionate smile.",
+    "promptProse": "She sits curled comfortably with knees drawn close atop a thick cream-colored shag rug spread beside her bed inside a cozy student dormitory. Her fingers lightly cradle a sleek handheld game console resting against her shins, pause screen glowing with faint pastel light across her chin. Tipping her head softly toward the bedside table, she offers a gentle relaxed smile illuminated by tiny warm fairy lights strung along the wall. Around her rest scattered pastel cushions, a ceramic mug, a charging cable, and soft curtains drawn shut against the quiet blue midnight outside. The cozy elevated perspective captures intimate late-night comfort, plush floor textures, and quiet unhurried warmth.",
     "promptTokens": [
       "1girl",
       "solo",
-      "oversized charcoal boyfriend hoodie",
-      "bare legs",
+      "dormitory room",
+      "plush floor rug",
       "hugging knees",
-      "sitting on fluffy rug",
-      "handheld gaming console",
-      "cozy dorm room",
-      "warm floor lamp",
-      "unguarded trusting smile",
-      "from above",
-      "high angle",
-      "looking up",
-      "medium close-up",
-      "depth of field"
+      "seated on floor",
+      "handheld console",
+      "soft screen glow",
+      "sweet smile",
+      "looking sideways",
+      "fairy lights",
+      "pastel cushions",
+      "bedside table",
+      "ceramic mug",
+      "drawn curtains",
+      "cream shag rug",
+      "warm amber light",
+      "blue night shadows",
+      "elevated angle",
+      "wide framing",
+      "cozy bedroom",
+      "late night gaming",
+      "intimate warmth",
+      "soft bokeh",
+      "tactile fabrics",
+      "quiet comfort",
+      "slice of life",
+      "gentle atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a warm high-angle close-up looking down at the plush dorm rug, Kei hugs her knees under an oversized hoodie and looks up from her handheld game with a soft, trusting smile.",
+    "animaCaption": "She curls up neatly on a plush cream floor rug in a warmly lit dormitory room, hugging her knees comfortably close. Both hands rest around a colorful handheld game console angled gently toward her lap, soft screen light reflecting faintly along her hands. She turns her head sideways with a sweet, quiet smile glowing softly under delicate amber fairy lights overhead. Fluffy throw pillows, a ceramic teacup, and drawn evening curtains complete the snug bedroom corner retreating into gentle shadow. Viewed widely from a slightly raised angle, the peaceful room blends everyday teen coziness with tender nocturnal calm.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -55,6 +69,41 @@
       "high_angle",
       "looking_up",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact handheld game console glowing with soft pastel screen light",
+        "bbox": [
+          0.52,
+          0.44,
+          0.68,
+          0.62
+        ]
+      },
+      {
+        "caption": "plush cream shag rug covered with soft pastel cushions on the floor",
+        "bbox": [
+          0.58,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "delicate warm fairy lights strung softly above the bedside headboard",
+        "bbox": [
+          0.06,
+          0.54,
+          0.4,
+          0.96
+        ]
+      }
     ]
   }
 }

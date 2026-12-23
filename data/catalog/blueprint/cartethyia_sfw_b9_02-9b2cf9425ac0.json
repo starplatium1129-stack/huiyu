@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_sfw_b9_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1646,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:30:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "cartethyia_sfw_b9_02",
     "title": "卡提希娅 · 街角风车的修补",
@@ -12,11 +12,11 @@
     "characterId": "cartethyia",
     "outfitId": "sfw_refined_daily",
     "description": "小镇街角，卡提希娅穿栗色短斗篷坐在石栏边，仔细把折歪的纸风车叶片掰回原位。她举起风车等风吹来，看到它终于转动便开心抬眉，蓝眼与金发辫沐在明亮散射光里。",
-    "location": "小镇石板街角",
-    "action": "修正纸风车叶片，举起来等风吹动。",
+    "location": "清晨微风拂过的小镇石板街角",
+    "action": "坐在石阶上微举修补好的纸风车，仰望清晨天空静待微风吹动叶片",
     "timeOfDay": "morning",
     "lighting": "bright diffuse daylight",
-    "camera": "medium shot, environmental portrait",
+    "camera": "wide morning street-corner composition framing stone steps, flower boxes, and the raised paper pinwheel against crisp sky，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "sitting_on_wall",
@@ -29,27 +29,40 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Framed in a three-quarter medium shot along an old cobblestone town corner, Cartethyia sits beside the low stone railing holding her newly repaired paper pinwheel up into the morning breeze, brightening with a delighted smile as its blades begin to spin. Soft diffuse morning daylight illuminates her expression against the weathered stone street.",
+    "promptProse": "Seated comfortably upon sunlit limestone steps along a quiet European-style town corner, she holds a freshly mended paper pinwheel aloft toward the gentle morning breeze. Her fingers pinch the slim wooden dowel delicately while her hopeful gaze tilts upward, watching the crisp folded vanes flutter slightly against the bright cerulean sky. Golden dawn light rakes across pale cobblestone lanes, terracotta window boxes bursting with white daisies, and wrought-iron street brackets. A small square of spare folded paper and a wooden pin cushion rest neatly beside her hip on the weathered stone stair. Airy morning clarity and playful breeze motion turn the peaceful corner repair into a luminous, joyful vignette.",
     "promptTokens": [
-      "sitting",
-      "stone railing",
-      "cobblestone street",
-      "old town",
+      "1girl",
+      "seated on steps",
       "holding pinwheel",
       "paper pinwheel",
       "looking up",
-      "delighted smile",
-      "gentle breeze",
-      "windblown hair",
-      "morning",
-      "diffuse daylight",
-      "soft shadows",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "gentle smile",
+      "wooden dowel",
+      "folded paper",
+      "limestone steps",
+      "cobblestone street",
+      "flower boxes",
+      "white daisies",
+      "plaster facades",
+      "arched alleyway",
+      "cerulean sky",
+      "morning breeze",
+      "golden dawn light",
+      "crisp shadows",
+      "town corner",
+      "fantasy town",
+      "wide angle",
+      "depth of field",
+      "high detail",
+      "airy atmosphere",
+      "fresh palette",
+      "natural lighting",
+      "warm highlights",
+      "peaceful morning",
+      "light wind"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a three-quarter medium shot beside an old town stone railing, she sits lifting a repaired paper pinwheel into the breeze with a delighted smile under soft diffuse morning daylight."
+    "animaCaption": "Sitting on warm limestone steps at a quiet cobblestone corner, she raises a repaired paper pinwheel lightly into the morning air. Her eyes tilt upward with quiet delight, waiting for the gentle early breeze to spin the neatly folded paper blades. Crisp dawn sunlight paints pale plaster facades, overflowing flower boxes, and arched alleyways with soft golden highlights. Scraps of folded craft paper rest calmly on the weathered stone step beside her. Clear sky blues and gentle breezy light establish a fresh, hopeful fantasy town morning.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "paper pinwheel",
+        "bbox": [
+          0.14,
+          0.5,
+          0.42,
+          0.72
+        ]
+      },
+      {
+        "caption": "limestone steps",
+        "bbox": [
+          0.58,
+          0.08,
+          0.96,
+          0.86
+        ]
+      },
+      {
+        "caption": "flower box",
+        "bbox": [
+          0.34,
+          0.68,
+          0.58,
+          0.94
+        ]
+      }
+    ]
   }
 }

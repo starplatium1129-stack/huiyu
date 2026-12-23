@@ -1,50 +1,57 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_intimate_carpet_stretching",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2014,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "characterId": "hiuchidani_mei",
     "outfitId": "plush_weekend",
     "id": "hiuchidani_mei_intimate_carpet_stretching",
-    "title": "火打谷爱衣 · 地毯拉伸时的目光交缠",
+    "title": "火打谷爱衣 · 地毯拉伸时的慌张偏首",
     "category": "私密温存",
     "description": "居家客厅的软绒地毯上，爱衣正做着柔韧拉伸练习。当少年伸手帮她扶住后背压腿时，爱衣的上衣下摆微扬，露出一截紧致平坦的腰线。四目相对的瞬间，爱衣慌张地偏过头，指尖无意识地抠紧了地毯绒毛，房间里的空气瞬间升温。",
-    "recommendedSize": "832x1216",
-    "location": "cozy living room carpet",
-    "action": "四目相对的瞬间，爱衣慌张地偏过头，指尖无意识地抠紧了地毯绒毛，房间里的空气瞬间升温",
+    "recommendedSize": "1536x960",
+    "location": "暖光柔和的居家客厅厚绒地毯上",
+    "action": "坐于客厅厚绒地毯上屈腿拉伸，慌张偏首移开视线，指尖无意识轻扣蓬松地毯绒毛",
     "timeOfDay": "night",
     "lighting": "soft warm ambient ceiling lights",
-    "camera": "high angle, from above, three-quarter view, medium shot",
+    "camera": "wide low-angle living room shot across the plush rug toward a warm sofa and softly lit floor lamp",
     "mood": "柔媚诱人",
-    "promptProse": "Framed from a gentle high three-quarter angle above a cozy living room carpet, Hiuchidani Mei stretches flexibly in her casual lounge shorts and cropped hoodie. Her hoodie lifts slightly to bare her toned tanned waist as she glances aside and bites her lip with a flustered blush in soft indoor light.",
+    "promptProse": "She sits balanced on a thick cream-colored woven rug in the middle of a cozy modern living room bathed in warm evening light. Midway through a relaxed seated stretch, she hastily turns her face sideways with flustered blush rising across her cheeks. Her fingertips curl nervously into the deep plush fibers of the carpet beside her knee, catching subtle golden edge highlights. Behind her sits a low cushioned sofa draped with folded knit blankets beside a tall floor lamp casting tranquil amber circles over hardwood planks. The hushed living room captures sudden shy tension, soft cozy textures, and warm domestic stillness.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short lavender hair",
-      "green eyes",
-      "tanned skin",
-      "crop top",
-      "hoodie",
-      "shorts",
-      "bare midriff",
-      "navel",
-      "stretching",
-      "carpet",
-      "living room",
-      "flustered",
-      "blushing",
-      "looking away",
-      "warm lighting",
-      "high angle",
-      "from above",
-      "three-quarter view",
-      "medium shot"
+      "cozy living room",
+      "evening interior",
+      "plush cream rug",
+      "seated stretch pose",
+      "fingertips on carpet",
+      "flustered blush",
+      "shy sideways gaze",
+      "warm floor lamp",
+      "padded sofa",
+      "folded throw blanket",
+      "hardwood floorboards",
+      "wooden coffee table",
+      "amber glow",
+      "soft shadow falloff",
+      "intimate tension",
+      "tactile rug texture",
+      "wide low-angle shot",
+      "shallow depth of field",
+      "domestic warmth",
+      "quiet night",
+      "gentle rim light",
+      "relaxed posture",
+      "warm neutral palette",
+      "peaceful atmosphere",
+      "cozy lighting",
+      "soft bokeh background",
+      "indoor stillness",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a warm high three-quarter angle above the living room rug, Mei stretches flexibly in her cropped hoodie and lounge shorts, biting her lip with an adorable flustered blush as her midriff peeks out.",
+    "animaCaption": "Seated gracefully on a plush woven rug inside a dim cozy living room at night, she pauses mid-stretch with sudden bashfulness. Turning her face quickly sideways with warm flushed cheeks, she avoids meeting anyone's gaze across the carpet. Her fingers press gently into the soft rug pile beside her leg in quiet flustered hesitation. A softly glowing floor lamp warms the padded sofa, wooden coffee table, and floorboards behind her. The wide low-angle composition captures intimate evening calm, tactile comfort, and tender shyness.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -57,6 +64,41 @@
       "high_angle",
       "from_above",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "plush cream rug",
+        "bbox": [
+          0.6,
+          0.08,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "floor lamp",
+        "bbox": [
+          0.12,
+          0.76,
+          0.66,
+          0.94
+        ]
+      },
+      {
+        "caption": "living room sofa",
+        "bbox": [
+          0.26,
+          0.06,
+          0.62,
+          0.56
+        ]
+      }
     ]
   }
 }

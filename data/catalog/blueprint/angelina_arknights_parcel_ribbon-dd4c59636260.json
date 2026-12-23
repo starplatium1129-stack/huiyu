@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_parcel_ribbon",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3076,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-06T14:56:43.023Z",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "angelina_arknights_parcel_ribbon",
     "characterId": "angelina_arknights",
     "outfitId": "standard",
-    "title": "安洁莉娜 · 系好的包裹",
+    "title": "安洁莉娜 · 收发室的晨间包裹",
     "category": "泰拉日常",
-    "description": "她检查收件人的名字，把松开的纸绳重新系紧，才将包裹放到待送架上。",
-    "location": "收发室",
-    "action": "给包裹系绳",
+    "description": "上午通透明亮的收发室里，她俯身坐在木质打包台前，细心地为牛皮纸包裹系上结实的麻绳结，眼神专注而轻快。",
+    "location": "上午光线通透、堆满信件包裹的明亮收发室",
+    "action": "坐在收发室木桌前微微前倾，双手灵巧地拉紧缠绕在牛皮纸盒上的粗麻绳打好活结，低头专注核对标签上的地址字迹。",
     "timeOfDay": "上午",
-    "lighting": "明亮室内光",
-    "camera": "中景，包裹和纸绳清晰",
-    "mood": "认真",
+    "lighting": "明亮清透的晨光从高侧玻璃窗斜洒在长木桌上，灰尘在光柱里轻轻浮动",
+    "camera": "斜俯近景抓拍，以麻绳卷筒与邮政印章作前景点缀",
+    "mood": "元气轻快、井井有条的日常工作气息",
     "sceneTags": [
       "standing",
       "tying parcel",
@@ -26,27 +26,79 @@
       "bright light",
       "medium shot"
     ],
-    "promptProse": "At a busy courier sorting station, Angelina secures a thick parcel wrapped in heavy kraft paper with sturdy cross-tied hemp twine. Beside her work counter sit a mechanical brass scale, postage ink stamps, and neatly organized stacks of delivery manifests.",
-    "animaCaption": "Knotted hemp twine pulled taut around the parcel, she affixes a priority destination stamp with swift, practiced efficiency.",
+    "promptProse": "She leans attentively forward from a wooden stool at a busy mailroom sorting table, tying a crisp bow in rough brown twine around a kraft paper parcel while gazing down at the neatly written address tag. Nearby rest a sturdy wooden twine dispenser spool, a dark rubber postage stamp beside its ink pad, and a neat pyramid of awaiting cardboard parcels. Small details include a stray metal scissor pair, curled strips of torn shipping tape, and a small ceramic cup holding colored ballpoint pens. To the left, tall sorting cubbies stuffed with cream envelopes climb the sunlit wall; to the right, a broad frosted glass window brightens the quiet wooden floor receding into the room. Crisp golden morning rays balance soft interior shadows across the kraft paper textures as dust motes drift upward, in a candid angled high-side shot.",
+    "animaCaption": "She leans forward on a wooden stool at a bright mailroom table, tying brown twine neatly around a kraft paper parcel while looking down at the address label. A wooden twine spool, a rubber stamp with its ink pad, and stacked cardboard parcels crowd the midground. Scissors, curled shipping tape, and a cup of pens add lively desk clutter. Envelope sorting cubbies rise left, while a bright frosted window illuminates the room rightward. Crisp morning light balances soft shadows across paper textures in a candid angled frame.",
     "promptTokens": [
-      "standing at sorting counter",
-      "tying package",
-      "postal parcel",
-      "kraft paper package",
-      "hemp twine",
-      "postage scale",
-      "rubber stamps",
-      "mail room",
-      "bright indoor lighting",
-      "medium shot"
+      "sitting on wooden stool",
+      "leaning over sorting table",
+      "tying parcel twine",
+      "looking down at box",
+      "off-camera gaze",
+      "bright mailroom",
+      "kraft paper parcel",
+      "twine dispenser spool",
+      "rubber postage stamp",
+      "ink pad",
+      "stacked cardboard boxes",
+      "metal scissors",
+      "curled shipping tape",
+      "cup of colored pens",
+      "envelope sorting cubbies",
+      "cream envelopes",
+      "frosted glass window",
+      "wooden workbench",
+      "crisp morning sunlight",
+      "floating dust motes",
+      "soft interior shadows",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "cheerful tidy mood",
+      "slice of life morning",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "kraft paper parcel wrapped with brown twine on the table",
+        "bbox": [
+          0.56,
+          0.42,
+          0.82,
+          0.72
+        ]
+      },
+      {
+        "caption": "wooden sorting cubbies overflowing with cream envelopes left",
+        "bbox": [
+          0.1,
+          0.03,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "stacked cardboard parcels and twine spool near right edge",
+        "bbox": [
+          0.46,
+          0.74,
+          0.82,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_workshop_soda_break",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 757,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rossy_arknights_workshop_soda_break",
     "characterId": "rossy_arknights",
-    "title": "洛茜 · 公园里把好喝的汽水分你",
+    "title": "洛茜 · 树荫长凳的汽水小憩",
     "description": "周末公园长凳上，洛茜穿莓红拉链卫衣与百褶裙，把刚拧开的另一瓶汽水递向你。她歪头露出爽朗笑容，自己的饮料放在身旁，空位上没有杂物；树影轻轻落在奶油白帆布鞋上。",
     "category": "相伴日常",
     "location": "城市公园树荫长凳",
-    "action": "坐在长凳一侧，递出新开的汽水瓶",
+    "action": "坐在木质长凳一侧，微偏身把冒着细密水珠的新开汽水瓶轻轻递向一旁，眉眼弯起笑意",
     "mood": "爽朗的分享和邀你坐近",
     "lighting": "树荫下斑驳日光",
     "timeOfDay": "午后",
-    "camera": "inviting first-person slightly high three-quarter park-bench angle showing dappled shade, empty seat beside her, and extended cold soda, cowboy shot",
+    "camera": "eye-level side-angled environmental framing, dappled daylight",
     "outfitId": "pioneer_hoodie",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "park_bench",
       "soda_bottle",
@@ -35,23 +35,73 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "sitting",
-      "soda",
       "park bench",
-      "cowboy shot",
-      "offering soda",
-      "empty seat",
-      "dappled light",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "wooden slats",
+      "cast iron armrest",
+      "glass soda bottle",
+      "cold condensation",
+      "fizzy bubbles",
+      "seated pose",
+      "extended hand",
+      "sideways smile",
+      "tree canopy",
+      "dappled sunlight",
+      "green foliage",
+      "gravel path",
+      "fallen leaves",
+      "shaded clearing",
+      "afternoon light",
+      "park lawn",
+      "soft bokeh",
+      "breezy atmosphere",
+      "relaxed mood",
+      "eye level framing",
+      "side angled composition",
+      "natural daylight",
+      "warm highlights",
+      "outdoor leisure",
+      "shallow depth"
     ],
-    "promptProse": "Captured from an inviting first-person slightly high three-quarter perspective beside the dappled park bench, Rossi leans toward the saved empty seat beside her offering a cold soda bottle with a playful grin.",
+    "promptProse": "Seated comfortably along one end of a slatted wooden park bench beneath broad leafy branches, she angles her torso gently toward the open empty space beside her. One hand holds out a freshly opened glass soda bottle beaded with cold condensation, its pale fizzy glow catching the afternoon sun. Turning her gaze slightly off to the side rather than straight ahead, she grins with bright, relaxed warmth. Dappled golden sunlight dances through rustling green foliage onto the worn gravel path, cast-iron armrests, and scattered fallen leaves. Lush lawn grass and soft-focus park lamps stretch into the calm distance beyond the shaded clearing.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from an inviting first-person slightly high three-quarter angle beside the shaded park bench, Rossi grins tilting her head as she offers an opened soda bottle with an empty seat saved beside her."
+    "animaCaption": "She sits on one side of a slatted wooden park bench tucked beneath a thick canopy of green leaves. Holding out a chilled glass soda bottle covered in sparkling condensation, she angles toward the empty half of the bench with a bright sideways smile. Warm afternoon light filters through swaying branches, scattering dappled highlights across cast-iron bench scrolls, gravel stones, and scattered blades of grass. Distant park hedges and soft sunlit lawn recede peacefully behind the shaded path. The environmental framing captures both her relaxed gesture and the breezy outdoor afternoon setting.",
+    "mossCharacterBox": [
+      0.16,
+      0.22,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "slatted wooden park bench with cast-iron armrests",
+        "bbox": [
+          0.46,
+          0.06,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "chilled glass soda bottle beaded with condensation",
+        "bbox": [
+          0.38,
+          0.52,
+          0.58,
+          0.64
+        ]
+      },
+      {
+        "caption": "sunlit leafy tree canopy overhead",
+        "bbox": [
+          0,
+          0,
+          0.34,
+          1
+        ]
+      }
+    ]
   }
 }

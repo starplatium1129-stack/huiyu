@@ -1,42 +1,55 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_winter_park_bench_thermos_tea_care",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2610,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "itsuwa_winter_park_bench_thermos_tea_care",
-    "title": "五和 · 冬日公园长椅上的热茶斟注",
+    "title": "五和 · 冬日雪园长椅的热茶斟注",
     "category": "现代日常",
     "outfitId": "camel_park_coat_muffler",
     "description": "学园都市被初雪覆盖的街心公园长椅旁，五和双手握着保温壶，小心翼翼地把刚泡好的热红茶倾入杯盖递向身边的你，白雾轻拂脸颊，目光满是纯澈的依恋。",
-    "location": "snowy city park bench beside bare winter trees under gentle overcast afternoon light",
-    "action": "双手握着保温壶，小心翼翼地把刚泡好的热红茶倾入杯盖递向身边的你，白雾轻拂脸颊",
+    "location": "白雪轻覆、落叶乔木静立的冬日公园木质长椅",
+    "action": "安静端坐在长椅一侧，双手稳稳握着保温壶，小心翼翼地把热红茶倾入杯盖中，袅袅白雾轻拂面颊",
     "timeOfDay": "下午",
     "lighting": "冬日雪地漫射天光与茶水升腾白雾",
-    "camera": "slightly high three-quarter benchside angle focusing on steaming thermos pour and gentle gaze, cowboy shot",
+    "camera": "gentle eye-level three-quarter view along the snow-dusted park bench with soft overcast winter bokeh",
     "mood": "柔情脉脉",
-    "promptProse": "Framed from a slightly elevated three-quarter perspective beside the snow-lined park bench, Itsuwa carefully pours steaming tea from her thermos into the cup cap, looking up with soft winter light illuminating the rising mist.",
+    "promptProse": "She sits neatly on a weathered wooden bench inside a tranquil snowy city park under soft overcast afternoon skies. Holding a brushed stainless thermos steadily with both hands, she pours steaming amber black tea carefully into its matching cap resting on the plank beside her. Her gaze concentrates softly downward on the delicate rising stream of heat, framed by a gentle caring smile turned away from the foreground. Delicate curls of white vapor drift upward into the crisp winter air against bare snow-dusted tree branches. Fresh powdery snow blankets the surrounding grass and quiet curved park footpath, lending crisp blue-grey stillness to the cozy moment.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "snowy park",
-      "park bench",
-      "snow on ground",
-      "pouring steaming tea from thermos into cup cap",
-      "rising tea vapor",
-      "caring gentle expression",
-      "subtle blush",
-      "soft winter daylight",
-      "slightly high angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "photo background",
+      "snowy city park",
+      "wooden park bench",
+      "seated leaning forward",
+      "stainless thermos flask",
+      "pouring hot tea",
+      "cup lid container",
+      "rising white steam",
+      "downward attentive gaze",
+      "gentle caring smile",
+      "overcast winter sky",
+      "bare snow-dusted trees",
+      "powdery snow ground",
+      "winding park pathway",
+      "warm amber tea",
+      "crisp winter air",
+      "cool blue-grey palette",
+      "three-quarter side view",
+      "shallow depth of field",
+      "weathered timber slats",
+      "peaceful afternoon calm",
+      "cozy contrast warmth",
+      "soft natural daylight",
+      "delicate vapor curls",
+      "quiet seasonal mood",
+      "blurred background woods",
+      "careful pouring hands"
     ],
-    "animaCaption": "Framed from a slightly elevated three-quarter angle beside the snowy bench, warm tea vapor curls upward as she pours from her thermos with caring eyes.",
+    "animaCaption": "Seated gently on a snow-dusted wooden park bench during a calm winter afternoon, she leans forward slightly in quiet concentration. Both hands tilt a sleek thermos flask to pour fragrant hot black tea into its small cap cup on the bench edge. Soft curling steam rises past her cheek as her attentive gaze focuses downward on the pouring tea off-camera. Bare deciduous trees dusted with fresh snow stand softly blurred along the winding white park pathway behind her. Cool overcast daylight balances the rich warm amber glow of the hot tea and weathered timber slats.",
     "characterId": "itsuwa",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -53,6 +66,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.92,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "brushed stainless thermos flask pouring steaming amber tea",
+        "bbox": [
+          0.44,
+          0.5,
+          0.68,
+          0.72
+        ]
+      },
+      {
+        "caption": "snow-dusted weathered wooden park bench",
+        "bbox": [
+          0.6,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "bare winter tree trunks dusted with fresh white snow",
+        "bbox": [
+          0.02,
+          0.62,
+          0.58,
+          0.96
+        ]
+      }
     ]
   }
 }

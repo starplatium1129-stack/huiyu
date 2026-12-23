@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3215,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "yuzuriha_inori_swimsuit_allure",
     "characterId": "yuzuriha_inori",
     "title": "楪祈 · 梦境之海的金鱼轻舞",
     "category": "夏日海滩",
-    "action": "赤足在如镜的海面上轻盈踩水起舞，两手轻扬带动金鱼尾般的橘粉色薄纱飘带在风中舒展，粉色渐变双马尾飞舞，红玛瑙般的眼眸纯净如歌，宛如从天而降的梦境歌姬",
+    "action": "屈膝坐在浅水沙洲的镜面水泊旁，一手轻点水面激起细碎涟漪，粉色渐变双马尾随海风轻扬，红玛瑙般的眼眸望向远方霞光。",
     "location": "浅水漫布如镜面天空的奇幻沙洲浅海",
     "timeOfDay": "黄昏",
     "lighting": "梦幻晚霞的粉紫与金橙色漫射光，地平线上下浑然一体",
-    "camera": "唯美慢镜头动感中景，飘逸丝带与水面天空倒影融为一体",
+    "camera": "low-angle wide panoramic framing across mirror-like shallow tidewater toward the sunset horizon",
     "mood": "空灵凄美、如梦如幻、纯洁无瑕的梦境歌姬",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "水天相接如梦似幻的落日沙洲。楪祈身着金鱼幻梦渐变珊瑚橘透光浮游泳衣，赤足踏过宛如天空倒影的镜面浅海。橘粉色的飘带薄纱如金鱼尾鳍般在海风中舒展飞扬，粉色长发与红色眼眸在晚霞中熠熠生辉。她轻盈旋身如歌如诉，美得令人屏息，仿佛下一刻就会融入这片金色泡沫。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,29 +37,67 @@
       "ethereal_sunset"
     ],
     "promptTokens": [
-      "dancing",
-      "barefoot",
-      "monokini",
-      "orange swimsuit",
-      "floating ribbon",
-      "shallow water",
-      "water reflection",
-      "wind",
-      "floating hair",
-      "sunset",
-      "golden hour",
-      "soft lighting",
-      "medium shot",
-      "three-quarter view"
+      "mirror-like shallow sea",
+      "fantasy sandbar",
+      "twilight horizon",
+      "seated on shallow water",
+      "fingertips brushing water",
+      "concentric water ripples",
+      "pink gradient twintails",
+      "ruby red eyes",
+      "gazing toward horizon",
+      "off-camera gaze",
+      "drifting sea breeze",
+      "sky reflection on water",
+      "pastel apricot clouds",
+      "deep indigo zenith",
+      "luminous water droplets",
+      "floating light motes",
+      "glassy water surface",
+      "wet sandbar texture",
+      "golden hour dusk",
+      "soft atmospheric haze",
+      "ethereal glow",
+      "low-angle wide framing",
+      "tranquil dreamscape",
+      "crystalline tidal pool",
+      "horizon rim light",
+      "serene poetic mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Inori Yuzuriha dancing barefoot across a glass-smooth tidal sandbar where ocean and sunset sky merge into an ethereal dream of lilac and liquid amber. She is clothed in a diaphanous coral-orange and petal-pink gradient monokini with floating chiffon streamers that flutter like the delicate fins of a goldfish. With her pink gradient pigtails floating in the breeze, her gemstone eyes gaze with breathtaking, melancholic innocence.",
-    "animaCaption": "Dancing barefoot over a glass-smooth tidal sandbar in a coral-pink gradient monokini, she sweeps translucent goldfish-fin ribbons through the sea breeze. Rose-gold sunset light merges sky and water reflections around her.",
+    "promptProse": "She rests seated on a smooth submerged sandbar within a surreal shallow sea that mirrors the painted twilight sky. One hand hovers low to skim the glassy water surface, sending concentric golden ripples across the reflected clouds and fading stars. Her pale pink gradient twintails drift outward in the gentle salt breeze while her ruby-red eyes follow the distant horizon glow off-camera. Translucent orange-pink seafoam droplets and drifting luminous motes hang above the tidal mirror like delicate goldfish fins in mid-motion. Warm apricot dusk transitions into deep indigo overhead, bathing the entire crystalline expanse in dreamlike, hushed wonder.",
+    "animaCaption": "She sits gracefully on a shallow sandbar surrounded by mirror-clear tidal water at dusk. Her fingertips brush the glassy surface, sending thin golden ripples outward across reflections of drifting clouds. Pink gradient twintails float softly on the sea breeze as her ruby eyes gaze toward the distant sunset horizon. Luminous amber droplets and tiny drifting sea sparkles linger above the water in rhythmic arcs. Pastel apricot twilight melts into deep violet sky, creating a serene, otherworldly aquatic reflection.",
     "nsfwTokens": [
       "bare shoulders",
       "bare legs",
       "highleg swimsuit"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.36,
+      0.86,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "mirror-like tidal water ripples",
+        "bbox": [
+          0.52,
+          0.04,
+          0.97,
+          0.96
+        ]
+      },
+      {
+        "caption": "reflected twilight cloud bank",
+        "bbox": [
+          0.04,
+          0.05,
+          0.48,
+          0.95
+        ]
+      }
+    ]
   }
 }

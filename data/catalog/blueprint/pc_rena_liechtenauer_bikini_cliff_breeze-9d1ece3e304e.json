@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_rena_liechtenauer_bikini_cliff_breeze",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19059,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_rena_liechtenauer_bikini_cliff_breeze",
     "characterId": "rena_liechtenauer",
     "outfitId": "royal_filigree_bikini",
-    "title": "蕾娜·莉希特娜瓦 · 晴海礁崖的流金披纱",
+    "title": "蕾娜·莉希特娜瓦 · 晴海礁崖的流金晨风",
     "description": "碧海环绕的岛屿白岩观景台沐浴在通透日光里，蕾娜赤足立于海风轻拂的石台边缘，单手轻拢随风扬起的半透金丝沙龙披纱。象牙白配金线花纹的抹胸泳装在她明媚爽朗的笑颜下宛如异国公主般耀眼，她扬起手臂指向远方划过海平线的白帆。",
     "location": "俯瞰湛蓝岛屿海湾的阳光白岩海岬",
-    "action": "赤足立于海风石台轻扶金纱披巾，爽朗指向远处海面",
+    "action": "斜倚海风白岩礁台远眺湛蓝海湾，抬手轻指天际浮云与帆影",
     "timeOfDay": "晴朗上午",
     "lighting": "通透清亮的海滨直射日光与海面耀眼碎金反光",
-    "camera": "微仰全身，碧海蓝天与飘扬半透金纱撑开画面张力",
+    "camera": "wide scenic three-quarter shot framed along the bright coastal limestone ledge",
     "mood": "明朗、热情、充满异邦阳光活力",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "seaside_cliff",
       "ocean_view",
@@ -33,24 +33,79 @@
       "full_body"
     ],
     "promptTokens": [
-      "sunlit coastal cliff",
-      "turquoise ocean",
-      "pointing toward horizon",
-      "sheer sarong blowing in wind",
-      "barefoot",
-      "bright radiant smile",
-      "clear blue sky",
-      "summer sunlight",
-      "full body",
-      "outdoors"
+      "1girl",
+      "solo",
+      "perched on rock",
+      "leaning on ledge",
+      "pointing at horizon",
+      "off-camera gaze",
+      "bright smile",
+      "clear morning",
+      "coastal cliff",
+      "white limestone",
+      "azure bay",
+      "turquoise water",
+      "distant sailboat",
+      "cumulus clouds",
+      "sea breeze",
+      "coastal grass",
+      "crisp sunlight",
+      "ocean horizon",
+      "whitecaps",
+      "high sky",
+      "scenic landscape",
+      "wide three-quarter shot",
+      "lively expression",
+      "breezy atmosphere",
+      "natural shadows",
+      "bright palette",
+      "coastal geology",
+      "sharp focus",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Standing barefoot on a bright coastal rock overlook above a sparkling turquoise bay, Lena points cheerfully toward a distant sail while sea breeze sweeps her semi-sheer gold sarong outward. Crisp morning light catches the ivory-and-gold filigree borders of her bandeau bikini and her pearl upper-arm cuff.",
-    "animaCaption": "Barefoot on the sunlit coastal overlook, she points toward the horizon as sea breeze billows her sheer gold sarong.",
+    "promptProse": "On a sunlit coastal bluff above an azure bay, she perches sideways against a weathered limestone ledge warmed by the morning sun. One hand braces smoothly on the pale stone while the other lifts to point out toward a distant sailboat and drifting cumulus clouds. Bright sea breeze sweeps across tufts of coastal grass beside her, revealing shimmering turquoise shallows far below the cliffside drop. Crisp high-altitude sunlight defines the craggy white rock faces, silver wave crests, and her open, lively expression directed across the water. The wide coastal perspective balances expansive horizon depth with crisp foreground stone texture.",
+    "animaCaption": "She perches sideways on a bright limestone cliff ledge overlooking a sparkling azure island bay on a clear summer morning. One palm rests firmly on the sun-warmed rock while her free hand points toward a distant sailboat along the ocean horizon. Coastal grass bends in the brisk sea breeze across the foreground boulder beside her. Clear morning sunlight illuminates the white cliff faces, turquoise coves, and crisp drifting clouds over the water. A wide scenic three-quarter angle frames her relaxed off-camera gaze against the sweeping maritime landscape.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered sunlit white limestone cliff ledge",
+        "bbox": [
+          0.56,
+          0.04,
+          0.99,
+          0.72
+        ]
+      },
+      {
+        "caption": "tufts of coastal grass bending in the sea breeze",
+        "bbox": [
+          0.64,
+          0.02,
+          0.94,
+          0.28
+        ]
+      },
+      {
+        "caption": "distant white sailboat on the sparkling azure bay",
+        "bbox": [
+          0.34,
+          0.7,
+          0.48,
+          0.88
+        ]
+      }
     ]
   }
 }

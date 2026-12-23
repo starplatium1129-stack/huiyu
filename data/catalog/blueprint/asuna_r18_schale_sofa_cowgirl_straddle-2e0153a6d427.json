@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "asuna_r18_schale_sofa_cowgirl_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 947,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:21:23.951428600+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "独自跨坐沙发扶手，一手抓靠背、一手腿间自抚",
+    "action": "慵懒跨倚在宽厚真皮沙发扶手边缘，一手轻扶沙发靠背稳住身形，微笑闭目感受夕阳余温与室内静谧",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "from below, cowboy shot",
+    "camera": "warm wide side angle capturing the curved leather sofa, floor-to-ceiling twilight skyline, and soft desk lamp glow",
     "category": "深层欢愉",
     "characterId": "ichinose_asuna",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "asuna_r18_schale_sofa_cowgirl_straddle",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "窗外夕照余晖在流金长发与饱满雪肤上泛起温暖金芒",
-    "location": "夏莱办公室真皮长沙发",
+    "location": "傍晚暮色透过落地玻璃窗洒入的办公室真皮长沙发",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her black maid dress is opened and bunched at her waist, baring her full breasts above sheer black thigh-high stockings while her free hand works between her thighs.",
@@ -34,21 +34,37 @@
       "masturbation"
     ],
     "outfitId": "cleaning_maid",
-    "promptProse": "Seen from a low angle in the quiet sunset-lit office, Asuna sits astride the leather sofa armrest gripping a cushion for balance as amber window light washes across her flushed face and faint glowing halo.",
+    "promptProse": "She leans comfortably sideways across the plush curved armrest of a dark leather sofa inside a sleek high-rise office during warm twilight. One hand rests securely along the tufted sofa backrest while her other hand curls relaxed near her cheek as she tilts her head slightly back. Her eyes rest half-closed with a carefree, contented smile turned off-camera toward the vast glowing dusk horizon beyond floor-to-ceiling glass. Warm amber desk-lamp light spills softly over dark leather grain, a low glass coffee table, and tidy stacked papers. Deep violet sunset hues merge with twinkling distant city lights, filling the quiet office lounge with intimate evening warmth.",
     "promptTokens": [
-      "straddling",
-      "sofa",
-      "holding cushion",
-      "office",
-      "window",
-      "sunset",
-      "warm lighting",
-      "heavy blush",
-      "parted lips",
-      "from below",
-      "cowboy shot"
+      "photo background",
+      "modern high-rise office",
+      "dark leather sofa",
+      "perched on sofa arm",
+      "hand on backrest",
+      "relaxed carefree pose",
+      "contented soft smile",
+      "off-camera skyline gaze",
+      "floor-to-ceiling windows",
+      "violet twilight sunset",
+      "twinkling city lights",
+      "amber desk lamp glow",
+      "glass coffee table",
+      "tufted leather grain",
+      "plush throw cushion",
+      "wide side angle",
+      "intimate evening warmth",
+      "shallow depth of field",
+      "tidy office lounge",
+      "warm-cool contrast",
+      "peaceful dusk pause",
+      "soft panoramic view",
+      "glossy window reflections",
+      "muted twilight shadows",
+      "calm unhurried mood",
+      "golden rim highlights",
+      "sleek contemporary room"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl_position",
@@ -61,8 +77,43 @@
       "smile"
     ],
     "timeOfDay": "傍晚",
-    "title": "一之濑明日奈 · 夏莱沙发跨坐骑乘与欢悦起伏",
-    "animaCaption": "Straddling the leather office sofa arm with her combat maid dress unfastened and gathered at her waist to bare her chest, she grips a back cushion with one hand while sliding the other between her stockinged thighs in the warm sunset glow.",
-    "compositionIntent": "single"
+    "title": "一之濑明日奈 · 傍晚办公长椅的慵懒倚靠",
+    "animaCaption": "Late in the afternoon inside a modern high-rise office lounge, she perches relaxed along the padded edge of a wide dark leather sofa. One hand grips the smooth tufted backrest for balance while her other arm rests lazily against a plush throw cushion. Head angled gently back with a serene, faintly flushed smile, she looks softly off-frame toward the glowing evening skyline. Tall panoramic windows flood the tidy room with rich amber and violet dusk light sparkling over distant city towers. Warm low table lighting enhances supple leather textures for a cozy, unhurried twilight mood.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide dark tufted leather sofa with plush throw cushion",
+        "bbox": [
+          0.46,
+          0.08,
+          0.98,
+          0.92
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling office window revealing glowing city dusk skyline",
+        "bbox": [
+          0.02,
+          0.04,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "low glass coffee table catching warm twilight lamp reflections",
+        "bbox": [
+          0.76,
+          0.58,
+          0.98,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,46 +1,59 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_intimate_art_room_pencil_gaze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2033,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "school_blazer",
     "id": "sawamura_spencer_eriri_intimate_art_room_pencil_gaze",
-    "title": "英梨梨 · 夕阳画室里咬铅笔的回眸",
+    "title": "英梨梨 · 夕阳画室里轻咬铅笔的回眸",
     "category": "私密温存",
     "description": "放学后的美术活动室内，晚霞如火般穿透落地窗洒满画架。英梨梨嘴里轻轻咬着2B绘图铅笔的末端，金色的双马尾在夕照下泛着璀璨的金辉。当听到脚步声回过头来，看到少年的瞬间，少女标志性的小虎牙若隐若现，整张脸腾地红透，结结巴巴地呵斥对方不许偷看画布。",
-    "recommendedSize": "832x1216",
-    "location": "golden sunset art studio room",
-    "action": "嘴里轻咬铅笔末端，听到脚步声猛然回头，耳尖羞红慌忙遮挡画纸",
+    "recommendedSize": "1536x960",
+    "location": "金红夕照倾洒的静谧美术画室窗前",
+    "action": "伏在绘满草图的木桌前轻咬木质铅笔末端，听闻动静仓促偏头护住画纸",
     "timeOfDay": "sunset",
     "lighting": "blazing golden hour sunset flooding through tall windows",
-    "camera": "over-the-shoulder angle, looking back, cowboy shot",
+    "camera": "warm over-the-table three-quarter shot framed beside the glowing studio window",
     "mood": "傲娇与温存",
-    "promptProse": "Framed from a dramatic over-the-shoulder angle beside her canvas easel in a sunset-drenched school art room, Eriri Spencer Sawamura turns abruptly with a drawing pencil caught between her lips. Golden-hour rays rim her long blonde twintails as her blue eyes flash in deeply flustered tsundere indignation.",
+    "promptProse": "Seated at a cluttered timber drawing desk bathed in molten sunset light, she crouches slightly forward with her forearms curled defensively around a fresh sketch sheet. The blunt end of a yellow graphite pencil rests loosely between her teeth while her startled eyes dart off-camera toward the doorway. Bright crimson blush spreads across her cheeks against translucent backlit dust motes drifting across the sunlit art room. Glass jars of brushes, crumpled draft paper, and a leaning wooden easel crowd the warm amber tabletop behind her shoulder. Long amber shadows stretch diagonally across the floorboards, turning a candid interruption into a lively, charming moment.",
     "promptTokens": [
       "1girl",
       "solo",
-      "twintails",
-      "fang",
-      "school uniform",
-      "easel",
-      "canvas",
-      "pencil",
-      "biting pencil",
-      "art room",
-      "sunset",
-      "golden hour",
-      "heavy blush",
-      "tsundere",
-      "over-the-shoulder",
-      "looking back",
-      "cowboy shot"
+      "seated at desk",
+      "leaning forward",
+      "pencil in mouth",
+      "guarding sketch",
+      "off-camera gaze",
+      "startled blush",
+      "art studio",
+      "golden sunset",
+      "wooden desk",
+      "sketchbook paper",
+      "brush jar",
+      "crumpled paper",
+      "wooden easel",
+      "tall window",
+      "dust motes",
+      "amber backlight",
+      "long shadows",
+      "warm palette",
+      "three-quarter shot",
+      "shallow depth of field",
+      "lively expression",
+      "cozy clutter",
+      "indoor scene",
+      "afternoon glow",
+      "candid moment",
+      "crisp highlights",
+      "painterly depth",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Caught from an over-the-shoulder angle in a golden sunset art room, Eriri whips around from her easel with a drawing pencil between her teeth, her golden twintails catching the light against a furious tsundere blush.",
+    "animaCaption": "She leans forward over a cluttered wooden art desk in a sunset-drenched studio, curving both arms protectively around a sketchbook page. A yellow graphite pencil rests lightly between her teeth as she jerks her head off-camera toward the room entrance in flustered surprise. Golden rays pour through tall studio windows, igniting floating dust motes, brush jars, and crumpled paper balls. A wooden easel stands softly blurred in the warm amber background beside long diagonal floor shadows. This three-quarter framing highlights her vivid expression and cozy creative workspace.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -54,6 +67,41 @@
       "over_the_shoulder",
       "looking_back",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "cluttered wooden drawing desk with fresh sketch sheet",
+        "bbox": [
+          0.58,
+          0.04,
+          0.99,
+          0.94
+        ]
+      },
+      {
+        "caption": "glass jars filled with paintbrushes and pencils",
+        "bbox": [
+          0.42,
+          0.72,
+          0.68,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall sunset-lit studio window casting amber beams",
+        "bbox": [
+          0.02,
+          0.02,
+          0.56,
+          0.3
+        ]
+      }
     ]
   }
 }

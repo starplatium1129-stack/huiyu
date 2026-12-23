@@ -1,39 +1,93 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_classroom_guidance_pat",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2113,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "sunohara_shun_classroom_guidance_pat",
     "characterId": "sunohara_shun",
     "outfitId": "plum_garden_qipao_robe",
-    "title": "春原瞬 · 教室课后的温柔摸头指引",
+    "title": "春原瞬 · 教室课后的温柔指引",
     "category": "训导日常",
     "description": "梅花园空无一人的明亮教室，黄昏斜阳洒在整齐的课桌上。瞬教官立于老师桌旁，丰腴修长的身段在斜光下轮廓迷人。看到疲惫揉捏眉心的老师，她心疼地俯下身子，伸出柔弱无骨的温热玉手轻抚老师头顶，绿色眼眸满溢着让人卸下所有重担的宠溺关怀。",
-    "recommendedSize": "832x1216",
-    "location": "warm sunlit classroom after hours beside desk",
-    "action": "看到疲惫揉捏眉心的老师，她心疼地俯下身子，伸出柔弱无骨的温热玉手轻抚老师头顶",
+    "recommendedSize": "1536x960",
+    "location": "夕阳温暖的课后教室木质课桌旁",
+    "action": "坐靠在讲台侧边课桌木椅上，身体温柔前倾，轻声微笑并将摊开的教案与粉笔摆向桌面一侧，目光柔和落在晚霞窗台",
     "timeOfDay": "sunset",
     "lighting": "warm golden sunset brilliance streaming through classroom windows",
-    "camera": "cowboy_shot",
+    "camera": "gentle golden-hour three-quarter framing across sunlit classroom rows",
     "mood": "温存与治愈",
-    "promptProse": "Leaning over the desk in an empty sunset classroom, Sunohara Shun reaches out with a tender maternal hand to stroke hair, her green eyes shining with pure affectionate comfort.",
+    "promptProse": "She leans forward gently while seated beside a warm oak desk in a hushed school classroom flooded with golden sunset light. One hand rests softly atop an open stack of handwritten lesson notes, while her other hand eases a small wooden tray holding white chalk and a neat felt eraser closer across the grain. Her affectionate gaze drifts warmly toward the glowing west-facing windows, where long diagonal beams reveal floating chalk dust and calm amber warmth. Rows of empty student desks, green slate chalkboards, and potted windowsill herbs recede quietly into soft evening shadow across the polished floorboards. The generous negative space along the sunlit curtains captures a deeply soothing, attentive after-hours stillness.",
     "promptTokens": [
-      "classroom",
-      "desk",
-      "reaching out",
-      "loving smile",
-      "blush",
-      "warm lighting",
-      "sunset",
-      "cowboy shot"
+      "school classroom",
+      "wooden oak desk",
+      "sunset golden hour",
+      "seated leaning pose",
+      "lesson notes",
+      "chalk tray",
+      "felt eraser",
+      "billowing curtains",
+      "diagonal sunbeams",
+      "floating chalk dust",
+      "warm tender smile",
+      "sideways gaze",
+      "green chalkboard",
+      "empty student desks",
+      "polished floorboards",
+      "potted windowsill plant",
+      "west-facing windows",
+      "amber rim light",
+      "after-hours quiet",
+      "soft shadows",
+      "peaceful atmosphere",
+      "gentle depth blur",
+      "warm wood grain",
+      "calm interior",
+      "natural light gradient",
+      "three-quarter framing",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shun reaching out tenderly with an affectionate maternal gaze in the classroom.",
+    "animaCaption": "In a quiet classroom after hours, she sits perched near a sunlit oak desk and leans slightly forward with gentle grace. Her hands lightly guide open lesson sheets and a wooden chalk tray across the smooth desktop, framed by glowing sunset shafts. She smiles tenderly while gazing softly toward the bright windowpanes lined with translucent billowing curtains. Empty wooden desks, a dusty green chalkboard, and glowing dust motes stretch calmly behind her into cool amber shade. Warm rim light and soft horizontal balance evoke peaceful devotion and unhurried afternoon warmth.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.9,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "open lesson notes and wooden chalk tray on oak desk",
+        "bbox": [
+          0.58,
+          0.36,
+          0.78,
+          0.66
+        ]
+      },
+      {
+        "caption": "tall sunlit classroom windows with white curtains",
+        "bbox": [
+          0.04,
+          0.68,
+          0.72,
+          0.97
+        ]
+      },
+      {
+        "caption": "green slate chalkboard along the quiet wall",
+        "bbox": [
+          0.09,
+          0.04,
+          0.56,
+          0.34
+        ]
+      }
+    ]
   }
 }

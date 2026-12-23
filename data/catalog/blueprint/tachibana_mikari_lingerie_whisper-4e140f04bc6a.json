@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3352,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "tachibana_mikari_lingerie_whisper",
     "characterId": "tachibana_mikari",
-    "title": "橘美花莉 · 同人展后的青梅心事",
+    "title": "橘美花莉 · 漫展落幕后的静夜心事",
     "category": "私密内衣",
-    "action": "坐在酒店大床中央，双腿微屈，双手拉扯着睡裙边缘，金发扎成双马尾，咬着嘴唇眼眶微红地注视着奥村，神情既委屈又满是不甘认输的深情。",
-    "location": "东京漫展附近商务酒店客房，行李箱敞开在一旁露出各色cos道具",
+    "action": "屈膝坐在整洁床铺中央，双手轻拢于身前，微红眼眶望向敞开的行李箱与窗外都市夜灯",
+    "location": "东京漫展附近柔和灯光的商务酒店客房",
     "timeOfDay": "漫展狂欢落幕后的深夜",
     "lighting": "客房床头壁灯投下暖白色的聚光，勾勒出娇小紧致的身材轮廓与金发的亮泽",
-    "camera": "from above, front view, close-up",
+    "camera": "wide candid hotel bedroom view framing the bed, open suitcase, and night window",
     "mood": "默默守护十年的青梅竹马的心痛与执着，从容少女私下彻底袒露的脆弱真情",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "东京漫展附近商务酒店客房，行李箱敞开在一旁露出各色cos道具。坐在酒店大床中央，双腿微屈，双手拉扯着睡裙边缘，金发扎成双马尾，咬着嘴唇眼眶微红地注视着奥村，神情既委屈又满是不甘认输的深情。 她微微抬眸轻语——“十年前……我就一直看着你。为什么奥村的眼睛里，永远只看得见二次元的莉莉艾露，却看不见近在咫尺的我呢？！”",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,23 +38,37 @@
       "front_view"
     ],
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "biting lip",
-      "teary eyes",
-      "heavy blush",
-      "looking up",
-      "hotel room",
+      "hotel bedroom",
+      "white cushioned bed",
+      "midnight city view",
+      "seated pose",
+      "tucked knees",
+      "folded hands",
+      "vulnerable expression",
+      "off-camera gaze",
       "open suitcase",
-      "bedside lamp",
-      "warm lighting",
-      "night",
-      "from above",
-      "close-up"
+      "craft props",
+      "blackout curtains",
+      "warm bedside lamp",
+      "patterned wallpaper",
+      "distant skyscrapers",
+      "neon spillover",
+      "wide room framing",
+      "soft shadows",
+      "amber tungsten",
+      "cool window night",
+      "shallow depth of field",
+      "emotional stillness",
+      "photo background",
+      "natural lighting",
+      "candid mood",
+      "detailed bedding",
+      "cozy interior",
+      "late evening"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed slightly from above in a warm hotel bedroom after a convention with an open suitcase of props nearby, Mikari sits with legs tucked beneath her, biting her lip and looking up with hurt, earnest longing.",
-    "animaCaption": "Sitting at the center of the hotel bed beside her open cosplay suitcase, she tugs nervously at the ruffled hem of her cherry-blossom pink sheer lace bralette and tap shorts, biting her lower lip with tear-bright eyes and stubborn blush.",
+    "promptProse": "Inside a compact urban hotel room late after a busy festival day, warm bedside lights soften the quiet stillness of patterned wallpaper and crisp white sheets. She sits centered on the plush mattress with legs tucked slightly aside, resting both hands quietly together near her lap as thoughtful vulnerability touches her face. Her gaze drifts sideways past the foot of the bed toward a half-open hard-shell suitcase crowded with neat craft props and paper notebooks. Through the partially parted blackout curtains, distant glowing Tokyo towers shimmer faintly against a deep midnight sky. Soft amber room shadows mingle with cool city neon spillover, capturing bittersweet late-night quiet.",
+    "animaCaption": "Warm bedside lighting softens a tidy urban hotel room long after a bustling convention evening. She sits thoughtfully on the white cushioned bed with knees folded gently, hands resting lightly together in quiet reflection. Her slightly misty eyes look away toward an open rolling suitcase filled with colorful craft props on the carpet below. Parted dark curtains frame sparkling midnight city towers along the distant windowpane behind her. Soft tungsten shadows, warm neutral tones, and realistic room clutter create an intimate emotional atmosphere.",
     "nsfwTokens": [
       "pink lingerie",
       "lace bra",
@@ -65,6 +79,41 @@
       "bare thighs"
     ],
     "nsfwProse": "She wears a cherry-blossom pink sheer double-lace bralette set trimmed with layered flutter ruffles and matching low-rise ruffled tap shorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open rolling suitcase filled with neat craft props",
+        "bbox": [
+          0.58,
+          0.04,
+          0.96,
+          0.36
+        ]
+      },
+      {
+        "caption": "plush white hotel bed with rumpled soft pillows",
+        "bbox": [
+          0.46,
+          0.24,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "parted hotel window revealing glowing midnight skyline",
+        "bbox": [
+          0.04,
+          0.62,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

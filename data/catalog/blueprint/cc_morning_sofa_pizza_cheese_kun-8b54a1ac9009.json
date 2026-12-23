@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cc_morning_sofa_pizza_cheese_kun",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1308,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "抱着奶酪君玩偶蜷在沙发上，张口接受视角的披萨投喂，眼神慵懒满足",
-    "camera": "cozy first-person slightly high three-quarter sofa angle with viewer hand offering morning pizza slice toward hugging Cheese-kun, cowboy shot",
+    "action": "抱着圆滚滚的奶酪君玩偶蜷坐于柔软沙发上，微微偏头望着洒满阳光的茶几披萨盒，神情慵懒满足",
+    "camera": "wide bright living room angle capturing the sunny balcony window and cozy sofa",
     "category": "晨间女友",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -18,30 +18,41 @@
     "description": "清晨温暖的客厅里，阳光透过窗帘在地毯上映出斑驳光斑。C.C.穿着宽大的米白色大号粗线毛衣蜷缩在布艺沙发角落，怀里紧紧抱着黄色的奶酪君玩偶，露出修长白皙的光洁双腿。茶几上放着刚送来的外卖披萨，她微启樱唇咬住你递过来的拉丝热披萨，金色眼眸含着一丝慵懒惬意——「嗯……还是刚烤出来的芝士最好吃。喂，下一片也要你喂我才行。」",
     "id": "cc_morning_sofa_pizza_cheese_kun",
     "lighting": "柔和金黄的室内晨光与窗帘光晕",
-    "location": "温馨阳光明媚的公寓客厅布艺沙发角",
+    "location": "阳光明媚的温馨公寓客厅布艺沙发角",
     "mood": "慵懒甜美",
     "negativeTokens": [],
     "outfitId": "casual_oversized_sweater",
-    "promptProse": "Seen from a cozy first-person slightly high three-quarter perspective beside the morning sofa, C.C. curls up hugging her yellow Cheese-kun plushie in an oversized sweater leaning toward a pizza slice held in by the offscreen viewer’s hand.",
+    "promptProse": "Inside a sunlit apartment living room on a lazy crisp morning, bright rays stream past sheer white curtains across a soft textured fabric sofa. She curls comfortably into the plush corner cushions, hugging a round yellow plush mascot closely while resting her cheek gently against its soft top. Her sleepy relaxed eyes drift fondly toward an open cardboard pizza box resting beside a ceramic mug on the low oak coffee table. Potted trailing plants, framed minimalist prints, and warm hardwood floorboards give the airy room cheerful lived-in comfort. Bright natural daylight fills every crease with golden morning warmth and carefree domestic ease.",
     "promptTokens": [
-      "sofa",
-      "cheese-kun",
-      "pizza",
-      "eating",
-      "morning",
-      "holding plushie",
-      "viewer hand",
-      "pizza slice",
-      "delivery box",
-      "window light",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "foreshortening",
-      "cowboy shot",
-      "depth of field"
+      "apartment living room",
+      "fabric corner sofa",
+      "morning sunlight",
+      "sheer curtains",
+      "curled seated pose",
+      "round yellow plush",
+      "sleepy expression",
+      "off-camera gaze",
+      "open pizza box",
+      "oak coffee table",
+      "ceramic mug",
+      "potted houseplants",
+      "hardwood floor",
+      "throw pillows",
+      "framed wall prints",
+      "wide bright framing",
+      "golden morning",
+      "lazy weekend",
+      "soft shadows",
+      "shallow depth of field",
+      "lived-in comfort",
+      "photo background",
+      "detailed fabrics",
+      "warm pastel tones",
+      "natural lighting",
+      "domestic ease",
+      "cheerful mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "living_room",
       "sofa",
@@ -60,8 +71,43 @@
       "depth_of_field"
     ],
     "timeOfDay": "清晨",
-    "title": "C.C. · 居家沙发的披萨投喂早晨",
+    "title": "C.C. · 晨间沙发的懒洋洋时光",
     "compositionIntent": "single",
-    "animaCaption": "Curled on the sofa hugging her yellow Cheese-kun plushie, she leans lazily toward a warm pizza slice offered by a hand at the frame edge. Soft morning window light brightens her off-shoulder knit sweater."
+    "animaCaption": "Morning sunlight pours warmly through sheer curtains onto a cozy corner sofa in a cheerful apartment living room. She sits curled comfortably in the cushions hugging a round yellow plush toy tightly against her chin. Looking sleepily sideways toward an open pizza box on the wooden coffee table, she wears a softly content expression. Potted houseplants, pale wood flooring, and soft throw pillows complete the bright everyday setting. Crisp high-key morning rays, gentle shadows, and warm pastel textures create a relaxed slice-of-life mood.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "round yellow plush mascot hugged on the sofa corner",
+        "bbox": [
+          0.4,
+          0.36,
+          0.68,
+          0.56
+        ]
+      },
+      {
+        "caption": "open cardboard pizza box on low oak coffee table",
+        "bbox": [
+          0.64,
+          0.54,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "sheer white balcony curtains glowing with morning sun",
+        "bbox": [
+          0.02,
+          0.02,
+          0.56,
+          0.34
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_sfw_b7_01",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1623,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "kuonji_alice_sfw_b7_01",
     "title": "久远寺有珠 · 洋馆客厅的炉火",
@@ -12,11 +12,11 @@
     "characterId": "kuonji_alice",
     "outfitId": "sfw_house",
     "description": "久远寺宅的客厅，她坐在高背扶手椅上读一本旧书，壁炉的火光在黑色洋装上跳动；红茶的热气与古董家具之间，她是这座屋子唯一的主人。",
-    "location": "久远寺宅壁炉客厅",
-    "action": "久远寺宅的客厅，她坐在高背扶手椅上读一本旧书，壁炉的火光在黑色洋装上跳动",
+    "location": "古典洋馆壁炉客厅",
+    "action": "优雅坐在高背扶手椅中手捧旧书静读，炉火微光在书页与墙面跳跃",
     "timeOfDay": "日间",
-    "lighting": "warm flickering fireplace light mingling with soft dusk manor interior shadows",
-    "camera": "medium shot",
+    "lighting": "洋馆阁楼高窗透入的晨曦光束与微尘浮动",
+    "camera": "refined angled parlor view balancing hearth glow and high-backed chair，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "manor",
@@ -30,28 +30,39 @@
       "firelight",
       "medium_shot"
     ],
-    "promptProse": "Framed in a quiet three-quarter medium shot inside the antique living room of the Kuonji manor, Alice sits poised in a high-backed armchair reading an old leather-bound book while delicate steam rises from her black tea on the side table. Warm flickering firelight from the hearth dances across the open pages and dark fabric folds against hushed antique shadows.",
+    "promptProse": "Inside the hushed parlor of an old Western-style manor during daytime, she sits composed deep within a tall tufted armchair positioned beside a carved stone fireplace. Her slender fingers steady an antique clothbound volume while her quiet, absorbed eyes stay lowered on the yellowed pages. Warm flickering flames inside the iron grate cast dancing amber reflections across dark wainscoting, brass fire tools, and a neatly set porcelain teacup on a low side table. Heavy velvet drapery softly filters pale overcast daylight through mullioned bay windows across the background wall. Rich contrast between glowing hearth embers and cool slate shadows imbues the manor room with timeless aristocratic calm.",
     "promptTokens": [
-      "gothic manor living room",
-      "fireplace",
-      "crackling fire",
-      "high-backed armchair",
-      "sitting",
-      "holding old book",
-      "reading",
-      "steaming teacup on side table",
-      "antique furniture",
-      "looking down",
-      "calm serene expression",
-      "warm firelight",
-      "soft dancing shadows",
-      "cozy antique atmosphere",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "classic manor parlor",
+      "carved stone fireplace",
+      "tall high-backed armchair",
+      "seated poised pose",
+      "reading antique book",
+      "yellowed book pages",
+      "absorbed lowered gaze",
+      "off-camera gaze",
+      "crackling hearth flames",
+      "iron fireplace grate",
+      "brass fire tools",
+      "porcelain teacup",
+      "low wooden side table",
+      "dark wood wainscoting",
+      "heavy velvet drapery",
+      "mullioned bay window",
+      "cool overcast daylight",
+      "dancing amber light",
+      "rich shadow contrast",
+      "refined angled view",
+      "timeless aristocratic calm",
+      "quiet gothic elegance",
+      "tactile stone texture",
+      "warm ember glow",
+      "vintage parlor decor",
+      "polished parquet edge",
+      "serene stillness",
+      "solo composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,6 +71,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "In a quiet three-quarter medium shot in the antique manor living room, she sits in a high-backed armchair reading an old book beside steaming tea as warm fireplace light dances across the pages."
+    "animaCaption": "In a quiet classic manor parlor, she sits poised in a tall high-backed armchair beside a crackling carved stone fireplace reading an antique book. Her calm gaze remains absorbed in the yellowed pages while warm firelight glints gently across her hands. Iron hearth grates, brass fireplace tools, and a dainty teacup on a side table glow warmly in amber tones. Tall draped windows admit cool soft overcast daylight across dark wood paneling. The balanced interplay of hearth warmth and stately shadows creates timeless gothic serenity.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "stone fireplace hearth",
+        "bbox": [
+          0.22,
+          0.64,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "antique open book",
+        "bbox": [
+          0.48,
+          0.34,
+          0.64,
+          0.52
+        ]
+      },
+      {
+        "caption": "porcelain teacup table",
+        "bbox": [
+          0.62,
+          0.56,
+          0.88,
+          0.72
+        ]
+      }
+    ]
   }
 }

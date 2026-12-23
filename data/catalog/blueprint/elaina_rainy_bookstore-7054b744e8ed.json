@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_rainy_bookstore",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 385,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "elaina_rainy_bookstore",
     "title": "伊雷娜 · 雨天书店",
@@ -12,10 +12,10 @@
     "characterId": "elaina",
     "description": "雨水在旧书店玻璃上汇成细流，伊雷娜披着短款深蓝防水斗篷，里面是象牙白毛衣与深灰百褶裙，仍戴着金扣黑魔女帽。她坐在窗边矮椅上，左手托住摊开的魔法书，右手翻页；合拢的雨伞斜靠在椅脚，窗台放着陶杯与干燥的书页书签。身后齐腰书柜通向窄过道，窗外可见滴水遮篷下的湿石街。左侧阴天窗光柔和地照亮书页与银发，右后方原有店灯给木书脊添上暖色，椅腿和伞尖在地板留下接触阴影——「既然一时走不了，就在这里读一会儿书吧。这样的旅途插曲也不错呢。」",
     "location": "旧书店临窗矮椅，后方矮书柜通向窄过道，窗外为雨中石街",
-    "action": "左手托着摊开的魔法书，右手翻页；合拢雨伞靠在椅脚，双手不持伞。",
+    "action": "安静坐在临窗矮椅上，左手托着摊开的厚重典籍，右手轻翻书页；合拢雨伞斜靠椅脚，专注阅读。",
     "timeOfDay": "雨天",
     "lighting": "overcast window light from the left with warm bookstore lamps behind to the right",
-    "camera": "medium shot, eye level, book, resting umbrella, wet window and bookcase visible",
+    "camera": "cozy horizontal framing beside rain-streaked glass looking back toward warm wooden book aisles",
     "mood": "安静惬意",
     "sceneTags": [
       "rainy_bookstore",
@@ -32,32 +32,78 @@
       "warm_interior_lamps",
       "medium_shot"
     ],
-    "promptProse": "She supports the open spellbook in her left hand and turns a page with the right; the closed umbrella leans against her chair and a cup rests on the sill. Waist-high bookcases lead into a narrow aisle behind her, while the wet stone street is visible beyond the rain-streaked window. Cool window light from the left meets warm shop lamps behind her to the right, with contact shadows under the chair legs and umbrella tip.",
+    "promptProse": "She sits comfortably on a low cushioned wooden chair directly beside a rain-streaked shop window inside an inviting old bookstore on a gloomy day. Her left palm steadies a thick open tome across her lap while her right fingers delicately turn a crisp yellowing page. Absorbed entirely in reading, her serene downward gaze remains fixed off-camera across the fine inked diagrams and notes. A neatly closed umbrella leans quietly against the curved wooden chair leg beside low bookshelves leading into a warm narrow aisle. Cool silver rain light glides down glistening glass beads outdoors, harmonizing gently with warm golden ceiling lamps indoors.",
     "promptTokens": [
-      "sitting",
-      "reading",
-      "book",
-      "closed umbrella against chair",
-      "window",
-      "rain",
-      "bookstore",
-      "medium shot",
-      "turning page",
-      "spellbook",
-      "cup",
-      "bookshelves",
-      "wet street",
-      "cool window light",
-      "warm lamps"
+      "cozy antique bookstore",
+      "rainy day atmosphere",
+      "seated on low wooden chair",
+      "holding open thick tome",
+      "turning yellowed page",
+      "absorbed downward gaze",
+      "off-camera gaze",
+      "folded umbrella by chair",
+      "rain-streaked window pane",
+      "glistening glass raindrops",
+      "wet cobblestone street outside",
+      "low timber bookcases",
+      "narrow warm book aisle",
+      "hanging warm reading lamps",
+      "cool silver rain light",
+      "warm amber indoor glow",
+      "aged bookbindings",
+      "quiet literary shelter",
+      "peaceful overcast mood",
+      "horizontal window framing",
+      "shallow depth of field",
+      "tactile wood and paper",
+      "warm cool contrast",
+      "serene reading pause",
+      "gentle indoor shadows",
+      "classic cozy charm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "rainy_window",
     "animaStyleHint": "rainy_window",
     "outfitId": "sfw_rainy_bookshop_cape",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her left hand supports the spellbook while the right turns a page."
+    "animaCaption": "She rests seated on a low wooden chair next to a misty rain-streaked window inside a quiet antique bookstore. Balancing a large open book in her left hand, she gracefully flips a soft paper page with her right fingers. Her tranquil eyes stay completely absorbed downward on the pages while a folded umbrella leans against her chair leg. Low timber bookcases line a snug aisle behind her, glowing softly under hanging warm reading lamps. Grey wet cobblestones gleam faintly beyond the dripping window glass, pairing crisp rain with cozy indoor warmth.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "rain-streaked shop window",
+        "bbox": [
+          0.04,
+          0.04,
+          0.78,
+          0.34
+        ]
+      },
+      {
+        "caption": "folded umbrella beside chair",
+        "bbox": [
+          0.56,
+          0.62,
+          0.94,
+          0.76
+        ]
+      },
+      {
+        "caption": "warm wooden book aisle",
+        "bbox": [
+          0.08,
+          0.68,
+          0.92,
+          0.96
+        ]
+      }
+    ]
   }
 }

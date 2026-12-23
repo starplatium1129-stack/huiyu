@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "charlotte_morning_bed_shy_cuddle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2183,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "charlotte_morning_bed_shy_cuddle",
     "characterId": "charlotte_dunois",
     "outfitId": "silk_peach_camisole",
-    "title": "夏洛特 · 晨曦床单的娇羞初醒",
+    "title": "夏洛特 · 晨曦枕边的娇羞初醒",
     "category": "私密温存",
     "description": "清晨的柔和光线穿过白色纱帘照在凌乱的被褥上。夏洛特侧躺在枕头边，娇小的身躯裹在宽大的纯白羽绒被中，只露出圆润白皙的香肩与粉嫩的锁骨。浅金色发丝散乱在枕套上，她拉起被角遮住半张通红的脸颊，碧蓝眼眸清澈微漾，轻声吐露着清晨的动人问候。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit bedroom with rumpled white linen sheets",
-    "action": "侧躺在枕头边，娇小的身躯裹在宽大的纯白羽绒被中",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒落的纯白亚麻床铺",
+    "action": "侧卧在蓬松枕头与白色羽绒被中半睁双眼，轻抓被角望向晨光窗帘",
     "timeOfDay": "morning",
     "lighting": "soft diffused morning sunbeam casting delicate highlights on white linen",
-    "camera": "high angle, from above, intimate medium shot",
+    "camera": "soft mattress-level angle framing backlit sheer curtains and linen folds",
     "mood": "温存与动情",
-    "promptProse": "Captured from an intimate high angle above a sunlit morning bed, Charlotte Dunois lies curled on her side tucked beneath a fluffy white duvet in her delicate peach silk camisole trimmed with French lace. Peeking shyly up over the crumpled sheets with bare shoulders and a rosy blush in her warm orange eyes, she basks in gentle morning sunbeams.",
+    "promptProse": "Inside a sun-drenched bedroom in early morning, she reclines sideways along a soft pillow tucked neatly beneath rumpled clouds of crisp white linen bedding. Her cheeks carry a faint warm sleep flush as her half-lidded eyes blink softly toward glowing sheer curtains instead of turning toward the lens. Delicate lace shadows from the window lattice drift smoothly across plump pillowcases, pale oak headboard paneling, and soft layered blanket folds. On the slender nightstand beside the bed sit a cooling porcelain teacup and small frosted glass bud vase holding a single white stem. Bright diffused dawn wraps every crease of fabric in featherlight warmth, sealing the peaceful waking moment in gentle tenderness.",
     "promptTokens": [
-      "lying",
-      "on side",
-      "on bed",
-      "peeking",
-      "under covers",
-      "pillow",
-      "heavy blush",
-      "shy",
-      "looking up",
-      "white duvet",
-      "bedroom",
-      "morning sunbeams",
-      "high angle",
-      "from above",
-      "medium shot"
+      "sun-drenched bedroom",
+      "early morning light",
+      "white linen bedding",
+      "rumpled duvet folds",
+      "reclining sideways",
+      "soft plump pillow",
+      "sleepy half-lidded eyes",
+      "faint warm cheek flush",
+      "off-camera window gaze",
+      "backlit sheer curtains",
+      "window lattice shadows",
+      "pale oak headboard",
+      "slender wooden nightstand",
+      "porcelain teacup",
+      "glass bud vase",
+      "single white flower",
+      "mattress-level angle",
+      "featherlight dawn glow",
+      "tender waking calm",
+      "bright diffused bounce",
+      "soft fabric texture",
+      "airy pastel highlights",
+      "quiet cozy stillness",
+      "unhurried morning",
+      "minimalist clean decor",
+      "gentle shadow gradient",
+      "delicate peaceful mood",
+      "solo composition",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a soft high angle as she lies on her side beneath a fluffy white duvet with her lace-trimmed peach silk camisole slipping off her bare shoulders, Charlotte peeks shyly upward over the sheets in bright flustered embarrassment. Diffused morning sunbeams warm the rumpled pillows.",
+    "animaCaption": "Early morning sun washes through a bright bedroom where she reclines comfortably on a plush pillow tucked within soft white linen bedding. Her sleepy eyes blink softly toward the backlit sheer curtains while her fingers gather lightly near the rumpled blanket edge. Gentle window lattice shadows ripple smoothly over bright mattress folds and a pale oak headboard. A small ceramic cup and glass bud vase rest quietly on the wooden nightstand nearby. Featherlight dawn brightness bathes the intimate corner in peaceful, tender waking warmth.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -63,6 +77,41 @@
       "high_angle",
       "from_above",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.26,
+      0.28,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "white linen duvet",
+        "bbox": [
+          0.48,
+          0.1,
+          0.96,
+          0.9
+        ]
+      },
+      {
+        "caption": "backlit sheer curtains",
+        "bbox": [
+          0.06,
+          0.68,
+          0.62,
+          0.98
+        ]
+      },
+      {
+        "caption": "wooden nightstand",
+        "bbox": [
+          0.46,
+          0.04,
+          0.82,
+          0.26
+        ]
+      }
     ]
   }
 }

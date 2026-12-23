@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_elaina_ballroom_star_chart",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3917,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_elaina_ballroom_star_chart",
     "characterId": "elaina",
@@ -12,26 +12,42 @@
     "title": "伊雷娜 · 赴宴前发现一颗新星",
     "category": "奇幻",
     "description": "伊雷娜从宴会厅退到阳台，把一张星图摊上石栏。宽腰带的金扣映着门里的烛光，魔女帽檐遮住半边脸。她用掌心压住被风掀起的纸角，伸出另一只手比对新发现的星点。",
-    "location": "山城宴会厅阳台",
-    "action": "用一只手压住摊开的星图，另一只手沿编号寻找对应的星点。",
+    "location": "夜间俯瞰星海与灯火的山城宴会厅石雕阳台",
+    "action": "优雅倚靠在阳台石砌栏杆上，一手压住摊开的羊皮纸星图，另一手沿着编号轻轻指向夜空对应的星点",
     "timeOfDay": "夜间",
     "lighting": "warm candlelight and starlight",
-    "camera": "full body",
+    "camera": "sweeping three-quarter balcony view connecting the spread parchment star chart with the glittering night sky and distant valley",
     "mood": "好奇",
     "promptTokens": [
-      "balcony",
-      "railing",
-      "map",
-      "paper",
-      "holding",
-      "pointing",
-      "starry sky",
-      "night",
-      "full body",
-      "candlelight"
+      "hilltop stone balcony",
+      "night starry sky",
+      "leaning on balustrade",
+      "parchment star chart",
+      "hand anchoring map",
+      "pointing to stars",
+      "delighted off-camera gaze",
+      "subtle discovery smile",
+      "carved stone railing",
+      "arched ballroom doors",
+      "warm golden spill light",
+      "deep velvet indigo",
+      "bright crisp constellations",
+      "twinkling valley lights",
+      "cool night breeze",
+      "wide three-quarter angle",
+      "enchanting fantasy night",
+      "rolled map edges",
+      "textured limestone grain",
+      "silver starlight gleam",
+      "magical serene mood",
+      "dramatic warm-cool contrast",
+      "open mountain horizon",
+      "quiet observation moment",
+      "soft bokeh lantern glow",
+      "astronomical chart detail"
     ],
-    "promptProse": "She steps out of the ballroom and spreads a star chart on the stone balcony rail. One hand pins its corner against the wind; the other traces a marked star beside the wavering candlelight.",
-    "animaCaption": "She compares a mark on the chart with a star above the railing.",
+    "promptProse": "She leans gracefully against the carved stone balustrade of a high hilltop ballroom balcony overlooking a valley scattered with warm town lights. One palm presses gently flat to keep a rolled parchment star chart spread wide against the cool night breeze, while her other hand lifts a slender fingertip toward a bright pinpoint constellation overhead. Her curious, delighted eyes trace the midnight canopy off-camera, lifted by a subtle smile of quiet discovery. Warm golden light spills softly through tall arched ballroom doors behind her, gilding the stone railing and ancient chart edges. Deep velvet twilight skies burst softly with crisp silver stars across the open mountain horizon.",
+    "animaCaption": "Along a carved stone balcony high above a nighttime mountain town, she leans lightly beside an open parchment star chart spread across the wide rail ledge. One hand anchors the curled parchment edge firmly while her other arm angles upward to locate a newly spotted star among constellations. Her delighted, curious gaze remains lifted toward the shimmering sky off-frame with a quiet smile. Warm amber chandelier glow spills gently from tall arched ballroom doors behind her across textured limestone. Deep starry indigo heavens and twinkling distant valley lights surround the enchanting nocturnal balcony.",
     "sceneTags": [
       "balcony",
       "railing",
@@ -51,6 +67,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.92,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "spread parchment star chart resting flat on the stone balustrade",
+        "bbox": [
+          0.54,
+          0.34,
+          0.78,
+          0.76
+        ]
+      },
+      {
+        "caption": "tall arched ballroom doors spilling warm golden chandelier light",
+        "bbox": [
+          0.06,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "distant valley town lights sparkling beneath starry indigo sky",
+        "bbox": [
+          0.04,
+          0.62,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

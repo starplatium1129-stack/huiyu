@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_poolside_water",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1014,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "坐在泳池边双腿浸入水中，晶莹水珠挂在皮肤",
-    "camera": "serene slightly high three-quarter full-body poolside angle looking down at shimmering water caustics and rippling bare feet",
+    "action": "安静坐在泳池边缘的防滑瓷砖上，双手轻撑身侧地面，双脚浸在微凉碧蓝池水中轻轻泛起涟漪，神色恬静淡然",
+    "camera": "wide crisp poolside reflection shot angled across sparkling turquoise water lanes toward tall sunlit clerestory windows",
     "category": "现代日常",
     "characterId": "ayanami_rei",
     "coverageTags": [
@@ -16,28 +16,42 @@
     "description": "午后静谧的室内游泳池，清澈碧蓝的池水泛着潋滟的水波纹。绫波丽穿着纯白连体泳装坐在泳池边缘，双足轻垂入水激起细小的水花，晶莹的水珠沿着她如羊脂玉般白皙的锁骨与修长双腿缓缓滑落——「水很凉……但浸入水中的感觉，就像回到了最初的母体一样宁静。」",
     "id": "ayanami_rei_poolside_water",
     "lighting": "池水折射的波光水影与明亮天窗漫射光",
-    "location": "学校室内游泳池畔",
+    "location": "午后光线通透的学校室内游泳池瓷砖池畔",
     "mood": "清冷纯净",
     "negativeTokens": [],
     "outfitId": "white_one_piece_swimsuit",
-    "promptProse": "Viewed from a serene slightly high three-quarter full-body perspective beside the tranquil indoor pool, Rei sits at the tiled edge stirring soft ripples with her feet while afternoon skylight and water caustics dance across her wet skin and white swimsuit.",
+    "promptProse": "She sits quietly along the tiled edge of an indoor swimming pool during a serene sunlit afternoon. Both palms brace lightly beside her hips on the pale ceramic coping while her ankles dip gently into the clear turquoise water, creating soft concentric ripples. Droplets glisten subtly against her arms as she tilts her head slightly away, watching the shimmering caustic patterns dance across the bottom tiles. Floating lane dividers, stainless steel pool ladders, tiled walls, and high frosted windows enclose the calm aquatic hall. Bright afternoon sunbeams slice downward into the pool, painting luminous aqua reflections across her profile and the echoing ceiling.",
     "promptTokens": [
-      "indoor pool",
-      "sitting",
-      "poolside",
+      "1girl",
+      "solo",
+      "seated on poolside",
+      "hands on ledge",
       "feet in water",
+      "water ripples",
+      "water droplets",
+      "looking away",
+      "calm expression",
+      "serene mood",
       "afternoon",
-      "full body",
-      "ripples",
-      "wet skin",
-      "caustics",
-      "skylight light",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "indoor pool",
+      "turquoise water",
+      "ceramic tiles",
+      "lane dividers",
+      "metal pool ladder",
+      "high windows",
+      "caustic reflections",
+      "sunbeams",
+      "aqua bounce light",
+      "clean aesthetic",
+      "blue and white palette",
+      "quiet solitude",
+      "wide shot",
+      "leading lines",
+      "crisp reflections",
+      "soft shadows",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "swimming_pool",
       "indoor_pool",
@@ -53,7 +67,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "午后",
-    "title": "绫波丽 · 蔚蓝水波与纯白泳装",
-    "animaCaption": "Viewed from a serene slightly high three-quarter full-body angle along the tiled indoor pool edge, Rei sits in her pure-white swimsuit stirring delicate ripples with her feet beneath dancing skylight caustics."
+    "title": "绫波丽 · 室内泳池畔的蔚蓝水波",
+    "animaCaption": "Inside a quiet indoor swimming pool hall in the afternoon, she sits peacefully on the tiled poolside edge with her ankles dipped into the cool water. Her hands rest lightly beside her on the ceramic ledge as fine water droplets shimmer in the sunlight. She looks serenely away toward the dancing turquoise ripples radiating across the empty lanes. Bright floating lane lines, chrome pool ladders, and tall sunlit windows define the clean tiled space. Glowing aqua light bounces upward from the rippling surface onto her calm, quiet profile.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear turquoise pool water with ripples and caustics",
+        "bbox": [
+          0.56,
+          0,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "caption": "stainless steel pool ladder and lane divider",
+        "bbox": [
+          0.36,
+          0.68,
+          0.72,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall sunlit indoor pool windows",
+        "bbox": [
+          0.02,
+          0.04,
+          0.42,
+          0.74
+        ]
+      }
+    ]
   }
 }

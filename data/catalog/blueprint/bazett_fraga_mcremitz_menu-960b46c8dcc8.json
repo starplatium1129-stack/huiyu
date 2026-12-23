@@ -1,41 +1,95 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_menu",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2404,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_menu",
     "characterId": "bazett_fraga_mcremitz",
     "outfitId": "casual_coat",
-    "title": "巴泽特·弗拉加·马克雷米兹 · 菜单上的选择",
+    "title": "巴泽特·弗拉加·马克雷米兹 · 小餐馆的晚间点单",
     "category": "日常",
-    "description": "餐馆里，她认真读着菜单，指尖停在一道菜名旁，迟迟没有叫服务员。",
-    "location": "small restaurant table",
-    "action": "餐馆里，她认真读着菜单，指尖停在一道菜名旁，迟迟没有叫服务员",
+    "description": "傍晚暖灯初亮的小餐馆里，她坐在靠墙木桌旁，双手扶着印满菜名的菜单，指尖久久停在一道菜旁，神情认真而略显犹豫。",
+    "location": "暖灯柔黄、木桌温馨的街边小餐馆",
+    "action": "坐姿端正地倚着靠墙木椅，双手摊开菜单纸页，食指轻点其中一行文字认真斟酌。",
     "timeOfDay": "evening",
-    "lighting": "warm restaurant lighting",
-    "camera": "medium shot",
-    "mood": "犹豫",
-    "promptProse": "Seated in a wood-paneled restaurant booth, Bazett holds an open leather menu, resting her finger beside a listed dish with a serious, thoughtful expression. A soft hanging pendant light warms the checkered tablecloth and silverware on the table.",
+    "lighting": "头顶玻璃吊灯散发暖琥珀光，与窗外深蓝暮色交错，桌面瓷器泛出柔和反光",
+    "camera": "斜前方桌面低位取景，把展开的菜单与水杯置于前景，烘托安静日常的反差感",
+    "mood": "认真、略显可爱、烟火气十足的傍晚",
+    "promptProse": "Seated upright on a wooden chair beside a small wall table inside the cozy evening diner, she directs her focused off-camera gaze downward toward an open printed menu while tapping one fingertip thoughtfully beside a single dish line. Resting across the narrow wood grain sit a frosted water glass, a ceramic napkin dispenser, and a small cork coaster beside a pair of packaged utensils. Tiny pepper shakers, a creased laminated specials card, and a stray menu corner curl add everyday dining clutter. Soft plaster walls hung with chalkboard daily notes line the left side, an arched dusk window glows deep blue on the right, and warm counter booths recede dimly into the background. Golden pendant light balances twilight coolness as subtle steam drifts from a distant kitchen pass inside a low table-side diagonal candid shot.",
     "promptTokens": [
-      "sitting",
-      "restaurant booth",
-      "holding menu",
-      "reading menu",
-      "checkered tablecloth",
-      "pendant light",
-      "warm interior lighting",
-      "serious expression",
-      "medium shot"
+      "seated",
+      "wooden chair",
+      "small restaurant",
+      "photo background",
+      "looking down",
+      "off-camera gaze",
+      "open menu",
+      "finger paused",
+      "water glass",
+      "napkin dispenser",
+      "cork coaster",
+      "pepper shakers",
+      "specials card",
+      "chalkboard wall",
+      "arched window",
+      "evening dusk",
+      "warm pendant light",
+      "amber glow",
+      "cool blue window",
+      "cozy diner",
+      "thoughtful mood",
+      "slice of life",
+      "low angle",
+      "table-side framing",
+      "candid shot",
+      "shallow depth of field",
+      "cinematic warmth",
+      "quiet"
     ],
-    "animaCaption": "Seated inside a wood-paneled restaurant booth, she holds open a leather menu with one finger resting thoughtfully beside an entry. A low pendant lamp casts warm light over the checkered tablecloth, silverware, and her serious expression.",
+    "animaCaption": "Seated upright at a small wooden diner table, she studies an open menu closely with one finger paused thoughtfully beside a dish line. A frosted water glass, ceramic napkin holder, and cork coaster share the narrow surface. Small pepper shakers, a specials card, and paper-wrapped utensils add authentic tabletop clutter. A chalkboard hangs along the left wall, an arched dusk window glows blue right, and quiet booths fade behind. Warm amber pendant light meets cool evening dusk in a low table-side diagonal candid view.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a chalk menu board mounted on the plaster wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "an arched restaurant window showing deep blue dusk",
+        "bbox": [
+          0.08,
+          0.7,
+          0.62,
+          0.98
+        ]
+      },
+      {
+        "caption": "a frosted water glass and napkin dispenser on the table",
+        "bbox": [
+          0.6,
+          0.64,
+          0.88,
+          0.88
+        ]
+      }
+    ]
   }
 }

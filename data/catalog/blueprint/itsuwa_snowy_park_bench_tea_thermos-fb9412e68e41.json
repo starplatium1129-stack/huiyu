@@ -1,42 +1,56 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_snowy_park_bench_tea_thermos",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2294,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "itsuwa_snowy_park_bench_tea_thermos",
     "characterId": "itsuwa",
     "outfitId": "camel_park_coat_muffler",
-    "title": "五和 · 雪景公园长椅的保温壶倒茶",
+    "title": "五和 · 雪景长椅的保温壶热茶",
     "category": "假日出行",
     "description": "冬日落雪的公园长椅上，五和小心翼翼地从保温壶中倒出一杯热腾腾的焙茶。双手捧着茶杯递给你，在升腾的白气中缩了缩脖子，露出温柔至极的恬静微笑。",
-    "recommendedSize": "832x1216",
-    "location": "quiet park bench surrounded by snow-covered pine trees",
-    "action": "从保温壶倒出热焙茶，双手捧着茶杯递出，在白气中害羞缩了缩脖子",
+    "recommendedSize": "1536x960",
+    "location": "雪松环绕的安静冬日公园长椅",
+    "action": "坐于落雪长椅上倾斜不锈钢保温壶倒出热焙茶，双手捧起冒白气的茶杯，在温暖水汽中害羞轻缩脖子微笑",
     "timeOfDay": "afternoon",
     "lighting": "crisp winter daylight reflecting on white snow",
-    "camera": "three-quarter side bench angle across snowy park with steaming tea cup in foreground, cowboy shot",
+    "camera": "wide cozy winter park framing surrounded by snow-laden pine trees and soft light",
     "mood": "宁静与田园",
-    "promptProse": "Framed from an intimate three-quarter side angle along the snow-dusted park bench, Itsuwa holds out a steaming cup of hot tea with both hands beside her thermos, smiling sweetly with warm winter daylight illuminating the rising vapor.",
+    "promptProse": "Inside a hushed park clearing ringed by tall snow-laden pine trees on a crisp afternoon, soft silver daylight illuminates untouched white powder across the lawn. She rests seated neatly on a dark wooden bench brushed lightly with snow, tilting a sleek metallic thermos to pour amber roasted tea into a small cup. Plumes of bright fragrant steam curl upward before her cheeks as she shyly tucks her chin down with a gentle grateful smile. An open canvas picnic pouch, scattered pine cones, and a quiet paved trail curve away into bright wintry stillness behind her. Cool slate shadows contrast harmoniously with the glowing golden tea vapor for quiet seasonal warmth.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "snowy park",
-      "park bench",
-      "winter daylight",
-      "thermos flask",
-      "offering steaming tea cup with both hands",
-      "sweet smile",
-      "soft blush",
-      "from side",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "snowy pine park",
+      "wooden bench",
+      "winter afternoon",
+      "seated pose",
+      "steel thermos",
+      "pouring hot tea",
+      "amber roasted tea",
+      "rising steam",
+      "shy smile",
+      "downward gaze",
+      "snow-laden pines",
+      "untouched powder",
+      "canvas pouch",
+      "paved park trail",
+      "silver daylight",
+      "wide winter framing",
+      "cool slate shadow",
+      "warm steam accent",
+      "peaceful stillness",
+      "shallow depth of field",
+      "photo background",
+      "detailed wood grain",
+      "natural lighting",
+      "tender comfort",
+      "seasonal mood",
+      "crisp air",
+      "gentle warmth"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from an intimate three-quarter side angle along the snowy park bench, Itsuwa offers a steaming cup of hot tea with both hands in crisp winter light.",
+    "animaCaption": "Tall snow-heavy pine trees encircle a quiet wooden park bench during a crisp winter afternoon. She sits politely beside a sleek steel thermos, pouring steaming amber roasted tea into a warm cup held delicately in both hands. Bright white wisps of vapor drift past her shyly smiling face as she glances gently down at the steaming drink. Soft powdery snow mounds, distant dark evergreens, and quiet winding paths fill the calm seasonal backdrop. Crisp cool daylight paired with warm tea steam evokes tender, peaceful winter comfort.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -53,6 +67,41 @@
       "from_side",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "stainless steel thermos pouring steaming amber tea",
+        "bbox": [
+          0.44,
+          0.38,
+          0.66,
+          0.58
+        ]
+      },
+      {
+        "caption": "tall evergreen pine trees heavy with fresh white snow",
+        "bbox": [
+          0.02,
+          0.04,
+          0.56,
+          0.36
+        ]
+      },
+      {
+        "caption": "snow-dusted wooden bench stretching across quiet clearing",
+        "bbox": [
+          0.58,
+          0.06,
+          0.96,
+          0.94
+        ]
+      }
     ]
   }
 }

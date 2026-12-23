@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "elaina_r18_hot_spring",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 387,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "elaina_r18_hot_spring",
-    "title": "伊雷娜 · 露天温泉",
+    "title": "伊雷娜 · 黄昏山间露天温泉",
     "category": "成人",
     "characterId": "elaina",
-    "description": "群山环抱的隐秘露天温泉中，滚烫的泉水泛着乳白色的矿物光泽。伊蕾娜将湿漉漉的银发挽在胸前，白皙娇嫩的雪肤在泉水浸润下娇艳欲滴，她回过头冲你抛了个媚眼——「温泉的风景很棒吧？不过比起周围的山景……还是眼前的灰之魔女更加秀色可餐对不对？」",
-    "location": "温泉旅馆露天风吕",
-    "action": "泡在露天温泉中",
+    "description": "黄昏晚霞染红远山天际，山腰露天石砌温泉水汽蒸腾，岸边木桶与石灯笼静谧相伴。",
+    "location": "黄昏晚霞映照的温泉旅馆露天风吕。",
+    "action": "安静坐浸在温热露天温泉浅处，双肘轻搭光滑石沿，微偏脸颊眺望山谷外渐次亮起的晚霞余晖。",
     "timeOfDay": "黄昏",
-    "lighting": "soft steam and warm lantern light",
-    "camera": "intimate medium shot, waterline view",
-    "mood": "惬意娇羞",
+    "lighting": "天边橘紫暮色洒向热雾缭绕的池面，石灯笼微弱暖光点亮近处湿石。",
+    "camera": "低机位斜侧构图，近处湿润青石与水雾轻虚，远山晚霞层叠展开。",
+    "mood": "悠闲、惬意、辽阔",
     "sceneTags": [
       "open-air_hot_spring",
       "rocks",
@@ -25,24 +25,37 @@
       "dusk",
       "intimate"
     ],
-    "promptProse": "Seen at water level, she gathers her wet hair over one shoulder and looks back with a playful wink from the stone-edged spring's milky mineral water. Warm lantern light meets the cool mountain dusk through rising steam, reflecting on her wet white camisole.",
+    "promptProse": "She rests peacefully inside an outdoor hot spring pool carved into natural rock, leaning both forearms lightly on a smooth stone ledge while gazing off-camera across glowing twilight valleys. A small hinoki bucket, a wooden tray holding a ceramic cup, and a carved stone lantern sit cleanly beside the rim. Scattered pine needles, damp moss patches, and glistening water beads enrich the dark rock edge. Weathered cedar privacy screens border the left foreground, while sweeping layered mountain ridges fade beneath amber and violet dusk clouds behind her on the right. Rich warm sunset reflections mingle smoothly with cool rising steam as pale mist drifts upward, photographed from a candid low angled perspective.",
     "promptTokens": [
-      "white camisole",
-      "wet clothes",
-      "see-through",
-      "hot spring",
-      "reclining",
-      "steam",
-      "dusk",
-      "gray piping",
-      "looking back",
-      "wink",
-      "hair gathering",
-      "water level view",
-      "lantern light"
+      "leaning on stone ledge",
+      "soaking in hot spring",
+      "off-camera gaze",
+      "looking at sunset",
+      "outdoor onsen",
+      "dusk mountains",
+      "hinoki bucket",
+      "wooden tray",
+      "ceramic cup",
+      "stone lantern",
+      "pine needles",
+      "damp moss",
+      "water beads",
+      "cedar privacy screen",
+      "layered mountain ridges",
+      "twilight clouds",
+      "rising steam",
+      "amber dusk light",
+      "violet sky",
+      "cool mist contrast",
+      "serene mood",
+      "travel stillness",
+      "low angle",
+      "candid framing",
+      "shallow depth of field",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -51,6 +64,41 @@
     "adultArtistHint": "@anmi",
     "outfitId": "white_travel_camisole",
     "sampleRating": "R15",
-    "animaCaption": "She gathers her wet hair over one shoulder above the milky spring."
+    "animaCaption": "She relaxes in a natural stone outdoor bath, resting her forearms on the wet rim while looking off-camera toward glowing mountain dusk. A hinoki bucket, a wooden tray with a ceramic cup, and a stone lantern sit nearby. Fallen pine needles and mossy damp cracks add authentic outdoor texture. Cedar screening lines the left side, while misty mountain ridges stretch under amber-violet evening clouds on the right. Warm dusk glow blends gently with cool white steam as delicate vapor floats upward, captured from a candid low angle.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved stone lantern glowing softly beside mossy rocks",
+        "bbox": [
+          0.24,
+          0.04,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "hinoki wooden bucket and small tray resting on stone rim",
+        "bbox": [
+          0.64,
+          0.68,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "distant mountain ridges beneath amber and violet dusk clouds",
+        "bbox": [
+          0.06,
+          0.56,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

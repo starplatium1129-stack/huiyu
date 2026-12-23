@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakura_r18_bedroom_soles_tights_peel",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 179,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "sakura_r18_bedroom_soles_tights_peel",
     "characterId": "matou_sakura",
@@ -20,18 +20,34 @@
       "tights",
       "window"
     ],
-    "promptProse": "Seen from a low three-quarter angle, Adult Sakura sits on the bed, rolling one leg of her tights toward her ankle with both hands; the other leg stays covered and one bare foot faces the camera. Cold moonlight and soft violet shadows fall across the bedding.",
+    "promptProse": "Pale silver moonlight pours through slid-open wooden shoji screens into a hushed traditional bedroom steeped in quiet nocturnal stillness. Seated gracefully sideways along the soft folded edge of dark indigo bedding, she lets one hand trail lightly across a luminous band of moonlight illuminating the woven tatami mat while her other palm supports her gentle posture behind. Her composed, wistful profile gazes quietly outward toward distant garden shadows bathed in cool night mist, completely off-camera. Crisp paper latticework and dark polished cedar columns frame the poetic interplay of tender warmth and deep shadow. Pale silver highlights and deep cedar shadows balance delicate longing with calm nocturnal poise.",
     "promptTokens": [
-      "bedroom",
-      "plum knit cardigan",
-      "black pantyhose",
-      "sitting",
-      "bed",
-      "moonlight",
-      "both hands on tights",
-      "one bare foot",
-      "rolled tights",
-      "from below"
+      "moonlit traditional bedroom",
+      "seated on folded bedding",
+      "open wooden shoji screens",
+      "silver moonlight beams",
+      "woven tatami floor mat",
+      "dark cedar pillars",
+      "misty night garden",
+      "trailing hand in moonlight",
+      "wistful side profile",
+      "off-camera serene gaze",
+      "indigo nocturnal shadows",
+      "paper lattice shadows",
+      "low-key poetic lighting",
+      "shallow depth of field",
+      "quiet solitary grace",
+      "rich dark wood grain",
+      "soft luminous contrast",
+      "peaceful night reflection",
+      "wooden veranda edge",
+      "gentle resting posture",
+      "muted silver and indigo",
+      "atmospheric quiet hush",
+      "low-key side framing",
+      "delicate moonlight sheen",
+      "serene private sanctuary",
+      "tender nocturnal calm"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -43,19 +59,54 @@
     ],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "卫宫家寝室月光下",
-    "action": "成年樱坐在床沿，开衫敞开，双手将一侧黑丝从大腿卷至脚踝，另一腿保持完整薄纱",
+    "location": "月光如水的日式卧房榻榻米与木窗畔",
+    "action": "侧坐在柔和被褥边缘，指尖轻抚窗台洒落的银白月辉，目光沉静望向庭院夜色",
     "timeOfDay": "月夜",
     "lighting": "cold silver moonlight, soft violet shadows, gentle window glow",
-    "camera": "medium shot, low three-quarter view, bent legs and both hands on the tights visible",
+    "camera": "poetic low-key bedroom framing splitting cool silver moonlight against warm interior timber shadows",
     "mood": "温柔幽深",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Both hands roll one leg of her tights toward the ankle while the other leg stays covered."
+    "animaCaption": "She sits quietly along the folded edge of soft bedding in a moonlit traditional bedroom, framed by dark cedar posts and open paper screens. One hand rests lightly near a bright band of silver moonlight spilled across the woven tatami floor. Her serene wistful profile stays turned outward toward misty garden shadows beyond the veranda. Rich cool indigo darkness contrasts poetically against pale luminous beams and soft bedding folds. The tranquil framing emphasizes quiet grace, solitude, and tender night reflection.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "moonlit tatami mat",
+        "bbox": [
+          0.66,
+          0.12,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "open shoji screen",
+        "bbox": [
+          0.06,
+          0.6,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "folded indigo bedding",
+        "bbox": [
+          0.48,
+          0.14,
+          0.88,
+          0.68
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_05",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 88,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "yatogami_tohka_sfw_b6_05",
     "title": "夜刀神十香 · 海边的黄豆粉冰饮",
@@ -12,11 +12,11 @@
     "characterId": "yatogami_tohka",
     "outfitId": "sfw_beach",
     "description": "十香穿着紫色系泳装，双手抱住比脸还大的黄豆粉冰饮，坐在栈桥边让脚尖拍打海水；一阵海风吹来，她的蝴蝶结和长发同时飞起，兴奋地望着远处的浪花。",
-    "location": "sunlit wooden pier at a quiet resort beach",
-    "action": "坐在栈桥边，双手抱住巨大冰饮，双脚轻拍海水，长发与蝴蝶结随海风扬起",
+    "location": "阳光和煦、海面波光粼粼的度假海滨木栈桥",
+    "action": "轻松坐在木栈桥边沿晃动双腿，双手紧紧抱着超大杯黄豆粉沙冰，长发随海风扬起神情满足雀跃。",
     "timeOfDay": "日间",
     "lighting": "bright noon light and blue water reflections",
-    "camera": "full body, side view",
+    "camera": "Bright sunlit side-angle wide shot stretching down weathered wooden pier planks toward turquoise rolling waves and sparkling summer horizon.",
     "mood": "发现人类假日的新鲜快乐",
     "sceneTags": [
       "swimsuit",
@@ -30,29 +30,43 @@
       "beaming",
       "noon"
     ],
-    "promptProse": "Seated on the pier edge at noon, Tohka holds a normal tall cup of iced soybean drink in both hands while her bare feet stir the sunlit shallows.",
+    "promptProse": "Seated happily along the sun-warmed edge of a weathered wooden resort pier jutting far over crystalline shallow water, she leans lightly forward while cradling a towering cup of roasted soybean shaved ice. Both hands wrap securely around the frosty clear tumbler mounded high with golden powder, caramel drizzle, and a tiny wooden spoon. A brisk ocean breeze lifts her flowing dark violet hair sideways as bright joyful eyes lock happily onto her towering summer treat. Tiny white seafoam ripples glint below her swaying perch where sunlight fractures across pale sandy shallows and drifting buoys. Crisp cerulean skies scattered with fluffy summer clouds brighten the cheerful seaside afternoon.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "barefoot",
-      "iced drink",
-      "tall cup",
-      "pier",
-      "full body",
-      "sitting",
-      "both hands",
-      "water splash",
-      "noon",
-      "sunlight",
-      "water reflection",
-      "side view"
+      "wooden resort pier",
+      "sunny daytime",
+      "seated on pier edge",
+      "hugging shaved ice",
+      "oversized ice cup",
+      "roasted soybean powder",
+      "caramel drizzle",
+      "wooden spoon",
+      "dark violet hair",
+      "windswept hair",
+      "joyful expression",
+      "downward gaze",
+      "clear turquoise water",
+      "sandy shallows",
+      "white seafoam",
+      "drifting buoys",
+      "cerulean sky",
+      "fluffy summer clouds",
+      "ocean breeze",
+      "warm sunlight",
+      "side-angle wide shot",
+      "weathered pier planks",
+      "vibrant summer palette",
+      "airy mood",
+      "shallow depth of field",
+      "crisp water sparkles",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [
       "giant cup",
       "oversized object",
       "huge drink"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -62,7 +76,42 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "Seated barefoot on the edge of the sunlit pier, Tohka holds a regular tall iced soybean drink in both hands while her toes dip into the sparkling water below.",
-    "compositionIntent": "single"
+    "animaCaption": "Seated joyfully along the edge of a sunlit wooden pier over clear turquoise resort water, she cradles an oversized cup of roasted soybean shaved ice with both hands. Golden powder and glossy syrup crown the frosty dessert beside a small wooden spoon. Her flowing dark violet hair whips playfully in the bright ocean breeze as eager sparkling eyes stay happily fixed on the treat. Pale sunlit shallows, gentle ripples, and drifting buoys stretch cleanly toward a vivid cerulean horizon. Side-angle wide framing radiates breezy summer delight.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "shaved ice cup",
+        "bbox": [
+          0.42,
+          0.38,
+          0.66,
+          0.56
+        ]
+      },
+      {
+        "caption": "wooden pier edge",
+        "bbox": [
+          0.66,
+          0.04,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "turquoise ocean horizon",
+        "bbox": [
+          0.08,
+          0.06,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

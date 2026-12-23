@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3179,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kitagawa_marin_swimsuit_allure",
     "characterId": "kitagawa_marin",
-    "title": "喜多川海梦 · 临海更衣木屋门前的试衣大展示",
+    "title": "喜多川海梦 · 临海木屋门前的盛夏笑颜",
     "category": "夏日海滩",
-    "action": "推开更衣室木门单脚探出，双手拉紧背后交叉系带，脸颊泛着兴奋的潮红，大方自信地向前展示完美试穿",
-    "location": "沙滩旁充满夏日气息的木质更衣冲淋木屋门口",
+    "action": "坐于阳光晒暖的木屋台阶上抬手推开木门，两颊微红朝明亮海浪灿笑挥手",
+    "location": "沙滩旁充满夏日气息的木质冲淋小屋门槛",
     "timeOfDay": "盛夏午后",
     "lighting": "艳阳穿过木屋屋檐的竹帘投下斜向金斑，照耀在黑色交叉绑带泳衣与白嫩细腻的肌肤上",
-    "camera": "medium full shot, dynamic slightly low-angle three-quarter view outside the beach hut",
+    "camera": "bright energetic low-angle three-quarter shot framed against the sunlit beach hut",
     "mood": "自信大方、狂热心动与毫不做作的纯粹辣妹魅力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "更衣室的木门咔哒一声推开。海梦一步跨到阳光下，身着那套由新菜量身挑选的黑色交叉绑带泳装，紧致的绑带衬托出完美的身材曲线。她两手叉在腰间微微前倾，金粉渐变的长发在微风中拂过锁骨，粉紫色的眼眸闪闪发亮——「当当当当——！怎么样，五条同学？！这套试穿的效果简直绝了对吧！绑带的角度和金属环全都没问题，超级显身材！快说，我是不是今天全沙滩最可爱、最迷人的女孩子？！」",
     "outfitId": "fitting_bikini_top",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -42,29 +42,74 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "blonde hair",
-      "pink tips",
-      "gradient hair",
-      "purple eyes",
-      "black criss-cross bikini",
-      "ring hardware",
-      "stepping out of beach changing hut",
-      "hands on hips",
-      "leaning forward",
-      "excited radiant smile",
-      "blush",
-      "bright afternoon sun",
-      "depth of field",
-      "cinematic lighting",
-      "medium full shot",
-      "slightly low angle",
-      "three-quarter view",
-      "dynamic angle"
+      "seated on doorstep",
+      "pushing wooden door",
+      "bright smile",
+      "warm blush",
+      "off-camera gaze",
+      "beach cabin",
+      "weathered planks",
+      "painted doorframe",
+      "golden sand",
+      "wooden bucket",
+      "coiled rope",
+      "seashells",
+      "turquoise surf",
+      "cobalt sky",
+      "summer clouds",
+      "beach parasols",
+      "crisp sunlight",
+      "energetic mood",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "vibrant palette",
+      "seaside breeze",
+      "clear focus",
+      "midsummer warmth",
+      "joyful expression",
+      "outdoor lighting",
+      "airy depth",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Shot from a vibrant slightly low three-quarter full-length perspective just outside a wooden beach changing hut, Kitagawa Marin steps forward proudly in her custom black criss-cross strappy bikini, hands planted on her hips as she leans slightly in with a dazzling, blushing gyaru smile under bright afternoon sun.",
-    "animaCaption": "Captured from a dynamic slightly low three-quarter angle outside the seaside wooden changing hut, Marin steps out proudly in her black criss-cross strappy bikini with ring hardware, leaning slightly forward with hands on hips. Bright afternoon sun catches her pink-tipped blonde hair and radiant, blushing gyaru smile.",
+    "promptProse": "Seated brightly atop the sun-warmed cedar doorstep of a rustic beachside timber cabin, she leans forward with one palm bracing open the weathered plank door. A lively flush warms her cheeks as her radiant, confident smile turns sideways off-camera toward sparkling surf rolling over golden sand. Stray seashells, a wooden bucket, and coils of faded rope sit naturally beside the painted turquoise doorframe catching crisp afternoon light. Bright cobalt sky and fluffy coastal clouds stretch cleanly beyond distant white parasols dotting the breezy shoreline. Vibrant seaside warmth fills the frame with effortless energy, sunshine, and summer excitement.",
+    "animaCaption": "She sits cheerily on the sunlit timber doorstep of a wooden beach cabin, pushing open the painted plank door with one hand. Flushed faintly with summer warmth, she turns sideways off-camera beaming a dazzling, lively smile toward the sparkling ocean shore. Golden sand collects beside weathered boards, a small wooden bucket, and coiled nautical rope resting near her knees. Brilliant blue midsummer skies and gentle turquoise waves glow vividly beyond bright coastal haze. This vibrant low-angle three-quarter framing radiates upbeat beachside charm and clear sunlight.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered timber beach cabin door pushed half open",
+        "bbox": [
+          0.02,
+          0.02,
+          0.88,
+          0.36
+        ]
+      },
+      {
+        "caption": "sunlit cedar doorstep lined with golden beach sand",
+        "bbox": [
+          0.62,
+          0.02,
+          0.99,
+          0.94
+        ]
+      },
+      {
+        "caption": "sparkling turquoise surf beneath bright cobalt sky",
+        "bbox": [
+          0.12,
+          0.66,
+          0.54,
+          0.98
+        ]
+      }
+    ]
   }
 }

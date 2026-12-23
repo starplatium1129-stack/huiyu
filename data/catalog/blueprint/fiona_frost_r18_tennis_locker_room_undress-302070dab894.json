@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_r18_tennis_locker_room_undress",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 825,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "fiona_frost_r18_tennis_locker_room_undress",
     "characterId": "fiona_frost",
-    "title": "菲奥娜 · 球馆更衣室汗湿半脱",
-    "description": "球赛终了后的空无一人的昏暗更衣室内，菲奥娜反锁门锁坐在换衣长凳上。被汗水完全浸透的白色无袖球衣半褪至胸口下方，湿透贴肤的布料勾勒出饱满挺翘的峰峦与艳粉的乳尖。超短运动百褶裙被随意堆叠推至腹部，修长双腿无防备地微分，隐秘的花瓣在微光下泛着晶莹的水露与体温，冷冽的深灰眼眸因难以平息的冲动而迷离失神。",
+    "title": "菲奥娜 · 深夜球馆长凳的赛后余温",
+    "description": "深夜闭馆后的网球场更衣间安静昏暗，她坐在长凳上放松歇息，单手轻搭球拍手柄，目光安静落在微凉的地面瓷砖上。",
     "outfitId": "tennis_sportswear",
     "category": "成人",
-    "location": "球馆昏暗更衣室",
-    "action": "坐在换衣长凳上半褪汗湿球衣，超短裙推至腰际，露出湿润花瓣与修长大腿",
+    "location": "深夜昏暗的网球馆更衣休息间",
+    "action": "坐在木质换衣长凳上放松双肩，一手轻搭网球拍手柄，垂眸注视脚边运动水壶。",
     "timeOfDay": "深夜",
-    "lighting": "更衣室壁灯的微弱琥珀色暖光",
-    "camera": "medium shot",
-    "mood": "湿热迷离",
+    "lighting": "走廊门缝与高处换气窗漏入清冷蓝白微光，与头顶低瓦数壁灯形成层次",
+    "camera": "略低斜侧构图，借金属储物柜排面制造深邃透视线",
+    "mood": "冷静克制、赛后疲惫、静谧孤寂",
     "sceneTags": [
       "adult_only",
       "locker_room",
@@ -30,30 +30,40 @@
       "night",
       "lamp"
     ],
-    "promptProse": "After the match, she pulls the tennis top below her chest while seated on the bench, her skirt lifted over parted thighs. Dim amber wall lamps light the locker room.",
+    "promptProse": "She sits quietly along a narrow slatted timber bench inside a dim locker corridor after hours, resting her wrists lightly across her knees while gazing down thoughtfully toward a scuffed tennis racket leaning against the seat. A brushed steel water bottle rests beside a half-open canvas equipment bag and a bright yellow tennis ball resting near the wooden seam. Chalky court dust smudges the concrete tiles, a crumpled score sheet curls beside the bag handle, and faint condensation rings mark the plank edge. A long row of slate-gray metal lockers recedes down the left wall with engraved number tags, while the right background opens toward frosted shower glass glowing faintly under pale overhead utility light. Cool fluorescent strips contrast with deep corridor shadows as faint draft hums past locker vents, captured from a candid low angled view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "white sleeveless tennis top",
-      "navy piping",
-      "shirt pull",
-      "topless",
-      "white pleated skirt",
-      "skirt lift",
-      "spread legs",
-      "sweat",
-      "sitting",
-      "bench",
-      "locker room",
-      "blush",
-      "warm lighting",
-      "wall lamp",
-      "medium shot"
+      "sitting on wooden bench",
+      "off-camera gaze",
+      "looking at tennis racket",
+      "scuffed tennis racket",
+      "dim locker room",
+      "steel water bottle",
+      "canvas equipment bag",
+      "yellow tennis ball",
+      "creased score sheet",
+      "court dust on tiles",
+      "condensation rings",
+      "slate-gray metal lockers",
+      "engraved number tags",
+      "frosted glass partition",
+      "concrete tiled floor",
+      "cool fluorescent light",
+      "deep corridor shadows",
+      "post-match stillness",
+      "calm restrained mood",
+      "late night quiet",
+      "low diagonal angle",
+      "leading lines lockers",
+      "candid side framing",
+      "shallow depth of field",
+      "photo background",
+      "cinematic cool palette",
+      "textured timber slats"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -61,6 +71,41 @@
     "coverageTags": [
       "intimate"
     ],
-    "animaCaption": "Seated on the bench, she holds the tennis top below her chest with the skirt gathered above her thighs."
+    "animaCaption": "She sits calmly on a wooden locker bench after hours, looking downward toward a scuffed tennis racket beside her seat. A steel water bottle, a half-open equipment bag, and a bright tennis ball rest along the slatted plank. Fine court dust marks the floor, a creased score sheet lies near the bag, and water rings dot the timber. Slate-gray metal lockers stretch down the left while frosted glass reflects pale overhead light on the right. Cool dim fluorescence balances deep shadows as air moves quietly through vents, shot from a candid low side angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "scuffed tennis racket leaning beside a yellow tennis ball on the wooden bench",
+        "bbox": [
+          0.54,
+          0.62,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "row of slate-gray metal lockers with engraved number tags receding left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "frosted glass door glowing faintly with overhead corridor light",
+        "bbox": [
+          0.12,
+          0.7,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

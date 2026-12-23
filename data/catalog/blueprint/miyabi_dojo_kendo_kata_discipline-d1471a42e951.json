@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "miyabi_dojo_kendo_kata_discipline",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1066,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "双手持木刀摆出中段持剑姿态，赤足站立，眼神如刀锋般锐利清澈",
-    "camera": "full body, low-angle three-quarter martial stance across the sunlit dojo floor",
+    "action": "端正跪坐在泛着晨光的桧木地板中央，双手沉稳按抚横放于膝前的木刀剑柄，微闭双目感受晨风与心神合一",
+    "camera": "symmetrical low-angle traditional interior framing bathed in crisp morning beams",
     "category": "武道修行",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -16,26 +16,42 @@
     "description": "庄严肃穆的家族剑道场内，清晨阳光透过排窗在地板上映出整齐的光栅。雅赤足踩在古旧平滑的桧木地板上，手持一柄深色木刀保持着笔直的中段构势。绷带紧密缠绕的双手沉稳有力，汗水顺着修长的玉颈滑落浸润练功服领口，纯净专注的武者风范令人屏息。",
     "id": "miyabi_dojo_kendo_kata_discipline",
     "lighting": "高排窗倾泻的清冽晨曦光柱与木地板镜面微光",
-    "location": "传统和风剑道场正殿",
+    "location": "清晨阳光通透的传统和风剑道场正殿",
     "mood": "刚毅专注",
     "negativeTokens": [],
     "outfitId": "dojo_training",
-    "promptProse": "Captured from a crisp low three-quarter full-body perspective across the sunlit dojo floorboards, barefoot Miyabi holds steady middle guard with her bokken gripped firmly in both wrapped hands, sharp bands of morning window light accentuating her focused posture.",
+    "promptProse": "Kneeling in immaculate formal seiza at the quiet center of a gleaming cypress dojo floor, she holds her spine arrow-straight inside the tranquil hush of early dawn. Both hands rest with disciplined stillness upon a smooth polished wooden practice sword laid neatly horizontally across her knees. Her eyes close lightly in deep meditative focus, a calm sharp composure gracing her pale profile as cool morning air drifts through wide open sliding doors. Framed calligraphy scrolls, wooden weapon racks, and neatly aligned beams stretch symmetrically into deep cedar shadows behind her. Crisp diagonal shafts of golden sunrise illuminate subtle dust motes over the mirror-like floor planks, embodying unwavering martial serenity.",
     "promptTokens": [
-      "bokken",
-      "sword stance",
-      "dojo",
-      "full body",
-      "barefoot",
-      "holding wooden sword",
-      "both hands",
-      "focused",
-      "morning light",
-      "low angle",
-      "three-quarter view",
-      "from below"
+      "solo",
+      "1girl",
+      "kneeling",
+      "seiza",
+      "straight posture",
+      "hands on bokken",
+      "wooden sword",
+      "eyes closed",
+      "meditation",
+      "serene focus",
+      "kendo dojo",
+      "cypress floor",
+      "polished wood",
+      "sliding doors",
+      "calligraphy scroll",
+      "timber pillars",
+      "weapon rack",
+      "garden view",
+      "morning sunlight",
+      "dawn",
+      "diagonal beams",
+      "dust motes",
+      "warm wood tones",
+      "crisp shadows",
+      "traditional hall",
+      "disciplined mood",
+      "martial serenity",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dojo",
       "kendo",
@@ -50,7 +66,42 @@
       "from_below"
     ],
     "timeOfDay": "清晨",
-    "title": "星见雅 · 剑道场上的修心挥斩",
-    "animaCaption": "Shot from a disciplined low three-quarter full-body angle across the polished dojo floor, barefoot Miyabi holds crisp middle guard with her wooden bokken, right hand near the guard and left at the pommel. Clean bands of morning light from high windows frame her focused stance."
+    "title": "星见雅 · 剑道场上的修心静坐",
+    "animaCaption": "She kneels in flawless disciplined seiza across the gleaming polished cypress floor of a traditional martial arts dojo at dawn. Her hands rest steadily upon a smooth wooden practice sword placed neatly horizontally before her knees. With eyes gently lowered in quiet meditation, her serene face captures sharp focus and deep inner stillness. Calligraphy wall scrolls, dark timber pillars, and open shoji doors opening onto morning greenery line the silent hall. Bright diagonal sunrise beams sweep across clean wood grain and floating dust motes.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a smooth polished wooden practice sword resting neatly before her knees",
+        "bbox": [
+          0.64,
+          0.28,
+          0.82,
+          0.72
+        ]
+      },
+      {
+        "caption": "open sliding timber doors revealing soft misty morning dojo greenery",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.32
+        ]
+      },
+      {
+        "caption": "a vertical calligraphy scroll hanging prominently on the dark cedar wall",
+        "bbox": [
+          0.06,
+          0.64,
+          0.56,
+          0.88
+        ]
+      }
+    ]
   }
 }

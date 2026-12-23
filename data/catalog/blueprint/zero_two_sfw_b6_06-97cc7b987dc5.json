@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "zero_two_sfw_b6_06",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1578,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "zero_two_sfw_b6_06",
-    "title": "02 · 樱树下的约定",
+    "title": "02 · 春日樱树下的静候",
     "category": "日常生活",
     "characterId": "zero_two",
     "outfitId": "sfw_seaside",
-    "description": "盛开的樱花树下，她仰起头让花瓣落在角与发箍上；伸出小指做约定手势，绿瞳里是跨越生死也要兑现的认真。",
-    "location": "春日樱树旁",
-    "action": "盛开的樱花树下，她仰起头让花瓣落在角与发箍上",
+    "description": "春日晴空下满树繁花随风摇曳，她轻倚在古老樱树粗壮的树干旁，仰起脸庞静静感受落樱拂过眼前。",
+    "location": "春日盛开的公园樱花树下",
+    "action": "斜倚在盛开的樱树粗壮树干上，微微仰面望向随风飘舞的淡粉花海，嘴角带着淡然温柔的笑意。",
     "timeOfDay": "日间",
-    "lighting": "afternoon_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "明媚柔和的春日阳光穿透层层粉白花瓣，在草地与树皮上铺洒出斑驳而浪漫的光影。",
+    "camera": "低机位斜侧仰拍，让铺满画面的樱花枝梢与湛蓝晴空成为宽阔背景。",
+    "mood": "柔美、自由、约定、春日微风",
     "sceneTags": [
       "cherry_blossoms",
       "petal",
@@ -31,19 +31,37 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Zero Two extends her little finger toward the viewer beneath the flowering cherry tree, her green eyes steady and serious. Afternoon light falls through the branches as a few petals settle on her horns and headband.",
+    "promptProse": "She leans lazily against the rough furrowed trunk of a towering blooming cherry tree, tilting her face gently upward with an off-camera gaze as pale pink petals drift softly past her shoulders. Mossy exposed tree roots, thick carpets of fallen blossoms, and a weathered wooden park bench edge appear across the foreground grass. Subtle springtime details include tiny yellow dandelions poking through clover, bright shafts of sun sparkling on fresh blades, and stray petals caught in quiet tufts of moss. To the left a winding gravel walkway curves beneath arching pink canopies, to the right sunny green lawns stretch toward distant park fencing, and wispy white clouds drift across a crisp blue sky in the background. Soft midday daylight filters warmly through dense blossom clusters as breezes scatter petals in diagonal arcs, framed from a candid low angle.",
     "promptTokens": [
-      "pinky promise",
-      "serious",
-      "cherry blossoms",
-      "petals",
-      "afternoon",
-      "outstretched hand",
-      "afternoon light",
-      "medium shot"
+      "leaning against tree",
+      "looking upward",
+      "off-camera gaze",
+      "spring cherry tree",
+      "pink cherry blossoms",
+      "rough furrowed bark",
+      "mossy tree roots",
+      "fallen flower carpet",
+      "wooden park bench",
+      "tiny dandelions",
+      "clover grass",
+      "gravel park path",
+      "sunny green lawn",
+      "wispy white clouds",
+      "crisp blue sky",
+      "drifting petals",
+      "dappled spring light",
+      "warm gentle breeze",
+      "diagonal petal motion",
+      "serene hopeful mood",
+      "soft romantic feel",
+      "candid low angle",
+      "wide upward framing",
+      "foreground petal bokeh",
+      "bright airy colors",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +71,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She extends her little finger toward the viewer as petals settle on her horns and headband."
+    "animaCaption": "She leans against the rough trunk of a blooming cherry tree, tilting upward as pale pink petals drift softly past. Mossy roots, fallen blossoms, and a wooden bench edge frame the foreground. Tiny dandelions, bright sunbeams, and petals tucked in moss dot the grass. A gravel path curves left beneath pink canopies, sunny lawns spread right, and white clouds float in blue sky behind. Warm daylight filters through dense blossoms amid drifting petals in a candid low angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.88,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "rough furrowed trunk and mossy roots of the cherry tree on the left",
+        "bbox": [
+          0.06,
+          0.04,
+          0.9,
+          0.34
+        ]
+      },
+      {
+        "caption": "thick carpet of fallen pink blossoms across the lower lawn",
+        "bbox": [
+          0.7,
+          0.14,
+          0.96,
+          0.82
+        ]
+      },
+      {
+        "caption": "arching canopy of blooming pink cherry branches overhead right",
+        "bbox": [
+          0.04,
+          0.6,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

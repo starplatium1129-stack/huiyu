@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "chitanda_nsfw_kimono_obi_malfunction",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1493,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "chitanda_nsfw_kimono_obi_malfunction",
-    "title": "千反田爱瑠 · 和服腰带松脱的更衣室事故",
+    "title": "千反田爱瑠 · 祭典归来的和室夜灯",
     "category": "更衣事故",
     "characterId": "chitanda_eru",
     "description": "祭典结束后的更衣时刻，华丽的振袖腰带发生严重错位卡死。爱瑠双手背在身后吃力地拉扯，过紧的勒束让饱满的胸脯几乎呼之欲出，和服下摆掀起露出白皙大腿根部——「呜……越拉越紧了……好难受……再这样下去衣服要坏掉了啦……」",
-    "location": "千反田宅更衣室·祭典归来",
-    "action": "身体前倾靠近矮桌，双手伸向背后拉扯腰带并回眸，和服半落胸口深陷勒肉，紫瞳含泪娇喘",
+    "location": "铺满榻榻米与木格障子门的古典宅邸静谧和室",
+    "action": "跪坐在低矮木质矮桌旁微微前倾，侧过脸颊望向纸灯笼柔和微光，紫眸带着祭典余韵的清澈与羞赧。",
     "timeOfDay": "深夜",
     "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "wide shot, from the side",
+    "camera": "Low serene three-quarter framing across tatami mats and polished low cedar table, warm paper-lantern glow backlighting translucent shoji screens.",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "indoors",
@@ -24,31 +24,40 @@
       "warm_lighting",
       "wide_shot"
     ],
-    "promptProse": "She leans toward the cedar table while reaching behind with both hands to free the caught obi. Warm dressing-room light falls across the loosened kimono and the tatami below.",
+    "promptProse": "Kneeling gracefully across smooth woven tatami mats beside a dark lacquered low table inside a tranquil traditional Japanese room late after a summer festival, she leans gently forward with one palm steadying calmly against the warm wood surface. Her glossy jet-black hair cascades neatly down over her shoulder as soft paper-lantern light ignites delicate violet highlights inside her wide shy gaze tilted slightly toward the quiet shoji sliding door. A translucent glowing garden paper lantern and small folded fan rest quietly beside two porcelain tea bowls along the polished tabletop. Faint moonlight outlines shadowed bamboo silhouettes right outside the glowing paper lattice. Quiet nocturnal stillness preserves nostalgic evening grace across the softly lit room.",
     "nsfwProse": "",
     "promptTokens": [
-      "wide shot",
-      "indoors",
-      "bedroom",
-      "night",
-      "warm lighting",
-      "dressing room",
-      "purple furisode",
-      "gold obi",
-      "caught clothes",
-      "sideboob",
-      "bare back",
-      "open kimono",
-      "bent over",
-      "looking back",
-      "crane print",
-      "hands behind back",
-      "teary eyes",
-      "tatami",
-      "side view"
+      "traditional japanese room",
+      "tatami mats",
+      "nighttime",
+      "kneeling pose",
+      "leaning forward",
+      "hand on low table",
+      "dark lacquered table",
+      "jet-black hair",
+      "violet eyes",
+      "shy side gaze",
+      "off-camera gaze",
+      "gentle expression",
+      "paper lantern glow",
+      "folded bamboo fan",
+      "porcelain tea cups",
+      "shoji sliding doors",
+      "bamboo silhouettes",
+      "cool moonlight outside",
+      "warm amber interior",
+      "nostalgic calm",
+      "low three-quarter",
+      "shallow depth of field",
+      "polished wood reflections",
+      "quiet atmosphere",
+      "after festival mood",
+      "soft shadows",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -59,6 +68,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Both hands reach behind to free the caught obi beside the cedar table."
+    "animaCaption": "Kneeling calmly on woven tatami mats beside a dark lacquered low table after a quiet summer festival, she leans gently forward resting one hand on the wood. Glossy dark hair falls smoothly across her shoulder as warm paper-lantern glow softens her gentle blushing profile and wide violet eyes directed toward the doorway. A small festival lantern, folded bamboo fan, and ceramic tea cups rest quietly along the polished tabletop. Moonlit bamboo silhouettes pattern softly behind translucent shoji sliding doors. Low three-quarter framing conveys nostalgic serene grace.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "low lacquered table",
+        "bbox": [
+          0.62,
+          0.08,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "paper lantern",
+        "bbox": [
+          0.28,
+          0.72,
+          0.62,
+          0.9
+        ]
+      },
+      {
+        "caption": "shoji sliding door",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.42
+        ]
+      }
+    ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_aozaki_aoko_loungewear_attic_stretch",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19017,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pc_aozaki_aoko_loungewear_attic_stretch",
     "characterId": "aozaki_aoko",
     "outfitId": "silver_lace_lingerie",
-    "title": "苍崎青子 · 练功后阳台的清爽晚风",
+    "title": "苍崎青子 · 傍晚阳台的清爽晚风",
     "description": "刚在木地板上结束一轮魔术体术热身，青子把毛巾搭在肩头，赤足推开洋馆二楼的窄阳台门透气。微汗沾湿了她额角的碎发，藏青工字背心利落地勾出紧实腰线，她一手叉腰、一手轻晃着冰矿泉水瓶，神态洒脱又充满锐气。",
     "location": "久远寺洋馆二楼面向树林的窄木阳台",
-    "action": "肩搭白毛巾一手叉腰，另一手提着矿泉水瓶吹风休息",
+    "action": "微倚在木质栏杆上单手轻握凉水瓶吹着晚风，神情舒展地望向远处暮色林海",
     "timeOfDay": "傍晚余晖",
     "lighting": "斜照树梢的温暖橙红余晖打亮微汗肌肤",
-    "camera": "斜侧微仰中景（medium shot, three-quarter view, slightly low angle），洋馆木栏与暮色林梢在侧后方展开",
+    "camera": "wide side-angle framing along the narrow western-style balcony railing, sunset amber light gilding the dark forest canopy below",
     "mood": "爽朗、飒爽、舒畅放松",
     "category": "居家日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "balcony",
       "towel_around_neck",
@@ -36,25 +36,78 @@
     ],
     "promptTokens": [
       "wooden balcony",
-      "towel on shoulder",
-      "holding water bottle",
-      "hand on hip",
-      "light sweat",
-      "confident smile",
       "sunset",
-      "warm light",
-      "medium shot",
-      "outdoors",
-      "three-quarter view",
-      "slightly low angle"
+      "leaning on railing",
+      "water bottle",
+      "condensation droplets",
+      "forest canopy",
+      "hilltop mansion",
+      "painted shutters",
+      "climbing ivy",
+      "potted geranium",
+      "amber dusk",
+      "coral clouds",
+      "golden rays",
+      "evening breeze",
+      "relaxed profile",
+      "off-camera gaze",
+      "refreshed mood",
+      "side-angle",
+      "wide shot",
+      "depth of field",
+      "rustic wood",
+      "warm backlight",
+      "quiet porch",
+      "western architecture",
+      "open sky",
+      "natural light",
+      "summer evening",
+      "peaceful pause",
+      "photo background",
+      "anime illustration"
     ],
-    "promptProse": "Framed from a slightly low three-quarter perspective along the wooden Kuonji mansion balcony with twilight treetops stretching behind the railing, Aozaki Aoko pauses after training with a towel over one shoulder, hand on her hip, and a chilled bottle in hand as warm sunset air lifts her bangs.",
-    "animaCaption": "Captured from a slightly low three-quarter angle along the narrow wooden Kuonji mansion balcony at sunset, Aoko drapes a white towel across one shoulder, rests a hand on her hip, and holds a chilled water bottle after training. Warm dusk light highlights the sheen of sweat on her collarbone and her breezy, confident smile.",
+    "promptProse": "Out on the narrow wooden second-floor balcony of a quiet hilltop mansion at sunset, she leans casually sideways against the weathered railing. One hand rests lazily on the warm timber rail while the other holds a cool condensation-beaded water bottle near her waist. Her refreshed gaze drifts across the rolling treetops bathed in deep apricot dusk light as a crisp evening breeze stirs the leaves below. Aged painted shutters, climbing ivy stems, and a small potted geranium line the rustic exterior wall behind her. Long golden-orange rays sweep across the quiet porch, capturing an effortless post-training pause filled with calm summer air.",
+    "animaCaption": "She leans comfortably against the sturdy wooden railing of a hillside mansion balcony overlooking dense forest trees at sunset. Holding a chilled plastic water bottle loosely in one hand, she turns her relaxed profile toward the glowing amber horizon. Evening wind ripples through the leafy canopy below while warm coral clouds drift across the fading western sky. Vintage painted window frames and creeping green vines texture the quiet mansion facade behind her shoulder. The tranquil dusk scene glows with refreshing warmth and open-air freedom.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden railing",
+        "bbox": [
+          0.52,
+          0.02,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "water bottle",
+        "bbox": [
+          0.46,
+          0.44,
+          0.64,
+          0.54
+        ]
+      },
+      {
+        "caption": "forest canopy",
+        "bbox": [
+          0.1,
+          0.54,
+          0.56,
+          0.98
+        ]
+      }
     ]
   }
 }

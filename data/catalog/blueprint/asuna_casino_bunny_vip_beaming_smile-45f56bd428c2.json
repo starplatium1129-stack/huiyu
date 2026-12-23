@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "asuna_casino_bunny_vip_beaming_smile",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 938,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "手端银质鸡尾酒托盘侧身展露完美曲线，灿烂招手甜笑，头顶兔耳发箍与金发流转",
-    "camera": "full-body shot, three-quarter view",
+    "action": "优雅倚靠在抛光大理石吧台边，一手托着银质鸡尾酒托盘，另一手轻抬向侧方致意，唇边洋溢明媚笑意",
+    "camera": "slightly low three-quarter perspective framing the curved marble bar and towering chandelier reflections",
     "category": "破圈名流",
     "characterId": "ichinose_asuna",
     "coverageTags": [
@@ -16,25 +16,41 @@
     "description": "停泊在公海之上的黄金豪华赌船 VIP 厅内，巨型水晶吊灯洒下耀眼的金辉。明日奈身穿贴身反光的黑色高叉兔女郎连体衣，胸口深V大敞露出惊人丰满的雪白深沟。她头戴修长的黑兔耳发箍，及踝灿金长发如瀑流转。她一只玉手端着鸡尾酒托盘，侧身向主人灿烂甜笑招手——「主人主人~！今晚的 VIP 轮盘赌局马上就要开始了哦！明日奈的直觉今晚可是无敌的呢~」",
     "id": "asuna_casino_bunny_vip_beaming_smile",
     "lighting": "水晶吊灯极尽奢华的璀璨暖金高光与吧台霓虹流光",
-    "location": "豪华游轮赌场 VIP 吧台大厅",
+    "location": "夜间灯火璀璨的豪华游轮 VIP 大理石吧台大厅",
     "mood": "璀璨开朗",
     "negativeTokens": [],
     "outfitId": "bunny_suit",
-    "promptProse": "She balances the cocktail tray in one hand and waves the viewer toward the roulette tables with the other. Her bright smile and long golden hair catch the crystal chandeliers above the casino floor.",
+    "promptProse": "She leans gracefully against the curved marble ledge of an opulent cruise-ship lounge bar bathed in warm champagne chandelier light. One hand balances a polished silver serving tray carrying two chilled crystal coupes with citrus garnishes, while her other hand lifts softly in a welcoming gesture toward the side booth. Her gaze drifts warmly off-camera across the shimmering ballroom, framed by a radiant, upbeat smile that mirrors the sparkling glasswork. Tiered crystal chandeliers cast golden pools over brass rails, velvet barstools, and neatly illuminated bottle shelves. Deep midnight ocean reflections faintly shimmer through the tall arched lounge windows in the background.",
     "promptTokens": [
-      "casino",
-      "cruise ship",
-      "tray",
-      "cocktail",
-      "waving",
-      "smile",
-      "chandelier",
-      "full body",
-      "holding tray",
-      "chandelier lighting",
-      "roulette table"
+      "photo background",
+      "luxury cruise lounge",
+      "vip marble bar",
+      "leaning on counter",
+      "silver serving tray",
+      "chilled crystal coupes",
+      "citrus garnish",
+      "welcoming hand gesture",
+      "off-camera gaze",
+      "beaming warm smile",
+      "crystal chandeliers",
+      "champagne gold lighting",
+      "brass bar rail",
+      "illuminated bottle shelves",
+      "arched lounge windows",
+      "midnight ocean reflection",
+      "velvet barstools",
+      "polished stone floor",
+      "three-quarter perspective",
+      "warm specular highlights",
+      "upscale night interior",
+      "bokeh light orbs",
+      "curved marble ledge",
+      "refined atmosphere",
+      "rich contrast lighting",
+      "festive evening mood",
+      "gleaming glassware"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "casino",
       "bunny_suit",
@@ -46,7 +62,42 @@
       "beaming_smile"
     ],
     "timeOfDay": "夜晚",
-    "title": "一之濑明日奈 · 极奢赌场的兔女郎迎宾",
-    "animaCaption": "She balances the cocktail tray in one hand and waves the viewer toward the tables with the other."
+    "title": "一之濑明日奈 · 豪华游轮酒廊的星光迎宾",
+    "animaCaption": "Inside a glittering luxury ship lounge at night, she perches lightly against the edge of a polished marble bar beneath cascading crystal chandeliers. She balances a bright silver tray holding chilled cocktail coupes with one hand and gestures warmly toward an open table off-frame. Her joyful expression and beaming smile face slightly away from the foreground toward the lively hall lights. Rows of amber-lit glass bottles, gleaming brass rail trim, and dark curved booths frame the upscale room. Rich golden chandelier reflections mingle with cool midnight shadows across the reflective stone floor.",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.94,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished silver tray holding two chilled crystal coupes",
+        "bbox": [
+          0.4,
+          0.56,
+          0.58,
+          0.8
+        ]
+      },
+      {
+        "caption": "curved marble bar counter with gleaming brass rail",
+        "bbox": [
+          0.6,
+          0.05,
+          0.98,
+          0.95
+        ]
+      },
+      {
+        "caption": "tiered crystal chandelier casting golden light overhead",
+        "bbox": [
+          0.02,
+          0.18,
+          0.24,
+          0.82
+        ]
+      }
+    ]
   }
 }

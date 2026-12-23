@@ -1,55 +1,105 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_photo_print",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3072,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T19:13:53.626625+00:00",
   "data": {
     "id": "mon3tr_arknights_photo_print",
     "characterId": "mon3tr_arknights",
     "outfitId": "photo_cardigan",
-    "title": "Mon3tr · 第一张合照",
+    "title": "Mon3tr · 活动室桌边的第一张合照",
     "category": "泰拉日常",
-    "description": "照片刚打印出来，她捏着边缘看了很久，问你应该放进相册还是贴在墙上。",
-    "location": "活动室",
-    "action": "拿着新打印的合照",
+    "description": "白日柔和的活动室里，她靠坐在长桌边缘低头端详手中刚打印出的合照，纸角仍带着打印机余温。",
+    "location": "采光通透的活动室工作桌旁",
+    "action": "前倾坐在木质折叠椅上，双手轻轻捏着刚吐出的相纸边缘，垂眼专注欣赏画面。",
     "timeOfDay": "白日",
-    "lighting": "明亮室内光",
-    "camera": "中近景，照片位于前景",
-    "mood": "欣喜",
+    "lighting": "百叶窗筛入明亮的午后自然光，在桌面形成清晰光带，与室内的暖色木调形成对照",
+    "camera": "斜上方侧拍取景，前景虚化桌角茶杯与文具盒，凸显手中相纸与桌面层次，宽画幅",
+    "mood": "清新、温暖、带着微小的纪念感",
     "sceneTags": [
-      "sitting on floor",
+      "standing",
       "holding photograph",
       "activity room",
       "bright light",
       "medium close-up"
     ],
-    "promptProse": "Sitting on the floor of Dr. Kal'tsit's study beside a low table, Mon3tr carefully holds a freshly printed polaroid photograph between her fingers, looking down with quiet curiosity under the warm amber glow of a desk lamp.",
-    "animaCaption": "Sitting on the floor beside a low table, she pinches the edges of a freshly printed group photo in the foreground with a quiet, pleased smile. Warm indoor lamplight softens the calm room around her.",
+    "promptProse": "Leaning forward on a wooden folding chair beside the activity room table, she focuses her eyes intently downward on a freshly printed group photograph held gently by its white borders. On the worn desk surface lie a compact thermal photo printer, a half-full stack of glossy paper, and a ceramic mug tinted with tea stains. Scattered paper clips, a capped gel pen, and two sticky notes curled at the corners clutter the blotter around her elbows. On the left a metal shelf holds labeled binder boxes and potted succulents, tall slatted blinds cover the right wall, and a cork bulletin board filled with pinned memos spans the background. Crisp daylight streams through the blinds against soft indoor shadows while faint dust motes drift across a slightly elevated diagonal candid frame.",
+    "animaCaption": "Sitting forward on a wooden folding chair at a worktable, she gazes down at a freshly printed photograph held gently by its corners. A compact photo printer, a stack of glossy paper, and a ceramic mug occupy the foreground surface. Scattered paper clips, a gel pen, and curled sticky notes litter the blotter. Labeled shelves stand left, slatted blinds filter daylight on the right, and a cork bulletin board anchors the background. Bright window light meets soft room shadows as fine dust drifts through a slightly elevated diagonal candid angle.",
     "promptTokens": [
-      "sitting on floor",
-      "holding photo",
-      "photograph",
-      "low table",
-      "indoors",
-      "gentle smile",
+      "sitting",
+      "leaning forward",
+      "wooden folding chair",
       "looking down",
-      "cat ears",
-      "lamplight",
-      "warm lighting",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "off-camera gaze",
+      "printed photograph",
+      "photo printer",
+      "glossy paper stack",
+      "ceramic mug",
+      "paper clips",
+      "gel pen",
+      "sticky notes",
+      "activity room",
+      "desk clutter",
+      "slatted blinds",
+      "cork bulletin board",
+      "potted succulents",
+      "binder boxes",
+      "daylight beams",
+      "floating dust motes",
+      "warm wood tones",
+      "soft shadows",
+      "slightly elevated angle",
+      "diagonal composition",
+      "candid framing",
+      "shallow depth of field",
+      "nostalgic mood",
+      "slice of life",
+      "quiet atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a compact thermal photo printer with paper tray",
+        "bbox": [
+          0.46,
+          0.06,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "a cork bulletin board with pinned memos",
+        "bbox": [
+          0.1,
+          0.6,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "a ceramic mug resting on the wooden desk",
+        "bbox": [
+          0.64,
+          0.66,
+          0.88,
+          0.84
+        ]
+      }
+    ]
   }
 }

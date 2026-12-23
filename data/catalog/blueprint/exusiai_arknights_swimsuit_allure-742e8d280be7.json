@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3232,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "exusiai_arknights_swimsuit_allure",
     "characterId": "exusiai_arknights",
-    "title": "能天使 · 浮桥跳水跳板前的起飞预备",
+    "title": "能天使 · 浮桥跳水台的起飞预备",
     "category": "夏日海滩",
-    "action": "单脚踩在浮动跳水板的最前沿，双手握拳举在腰侧做出起飞滑翔姿态，头顶光环明亮欢快地转动",
-    "location": "海滨水上乐园延伸至深水区的浮力跳水台",
+    "action": "微屈双膝蹲踞在浮动跳水板前沿做起跃预备，双手轻握收在腰侧，头顶光环明亮生辉，笑意灿烂望向远方碧海",
+    "location": "海滨水上乐园延伸至深蓝水面的浮动跳水台前沿",
     "timeOfDay": "上午十点",
     "lighting": "纯净明澈的热带上午艳阳，海面泛起跃动的银光，头顶天使光环在空气中折射出金色暖芒",
-    "camera": "exhilarating low-angle tilted three-quarter full-body shot looking up at diving board edge against blazing blue morning sky",
+    "camera": "energetic low water-level perspective angled along the bright diving platform edge toward sunlit coastal swells",
     "mood": "热情奔放、元气满载与充满派对精神的绝对快乐",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海面浮动跳台在浪尖上一颠一颤。能天使踩在跳板的最边缘，橘色短发迎着海风飞扬，小巧的天使翅膀欢快地振动着。她低头看着深不见底的湛蓝海水，不仅毫无惧色，反而兴奋地回过头冲你竖起大拇指，大声倒数——「哟！领航员！看到那片超漂亮的深蓝海浪了吗？我要用转体三周半加双枪姿势扎进去！准备好照相机，三、二、一——Rock 'n' Roll！」",
     "outfitId": "sankta_crimson_mesh_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -44,27 +44,72 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "short orange hair",
-      "angel halo",
-      "angel wings",
-      "red athletic bikini",
-      "white mesh crop top",
-      "standing on edge of diving board",
+      "crouching",
       "ready to jump",
-      "bright morning sky",
-      "beaming energetic smile",
-      "depth of field",
-      "cinematic lighting",
-      "from below",
+      "fists at waist",
+      "glowing halo",
+      "bright smile",
+      "wind-blown hair",
+      "looking at sea",
+      "morning",
+      "summer day",
+      "floating platform",
+      "diving board",
+      "non-slip deck",
+      "orange buoy",
+      "pontoon ropes",
+      "turquoise water",
+      "ocean swells",
+      "water sparkles",
+      "clear blue sky",
+      "bright sunlight",
+      "crisp shadows",
+      "energetic pose",
       "low angle",
-      "dutch angle",
-      "three-quarter view",
-      "full body"
+      "wide shot",
+      "vibrant palette",
+      "joyful mood",
+      "high contrast"
     ],
     "negativeTokens": [],
-    "promptProse": "Shot from an exhilarating low-angle, gently tilted perspective looking up at the seaside diving board against open blue sky, Exusiai poises thrillingly on the very edge in her crimson athletic bikini and white mesh crop top with halo blazing bright.",
-    "animaCaption": "Shot from an exhilarating low-angle tilted perspective looking up past the seaside diving board into bright morning sky, Exusiai balances on the tip in her crimson bikini and white mesh crop top flashing a dazzling grin under her glowing halo.",
+    "promptProse": "She crouches athletically near the sunlit front edge of a floating diving platform extending over bright deep coastal water at mid-morning. Her knees bend springily forward with both hands loosely clenched at her waist, poised playfully as if ready to launch into a sunlit dive. A luminous bright ring glows cleanly above her hair while she gazes far out over the sparkling blue cove with an exuberant, cheerful grin. Textured non-slip boarding, floating safety buoys, rope railings, and sunlit splashes across the bobbing pontoon anchor the vivid scene. Crisp late-morning sunlight sparkles across the turquoise waves and paints crisp blue shadows across the weathered deck.",
+    "animaCaption": "On a bright late morning atop a floating diving platform, she crouches playfully near the water's edge poised for a cheerful leap. Both hands gather loosely near her waist as a bright luminous halo gleams clearly above her tousled short hair. Looking outward across the sparkling blue bay, she beams with energetic summer excitement. Non-slip deck strips, orange floating buoys, and taut pontoon ropes line the sun-drenched platform. Clear turquoise swells glint brilliantly beneath the crisp open sky and bright morning sun.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating diving platform deck edge",
+        "bbox": [
+          0.64,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "orange safety buoy and pontoon ropes",
+        "bbox": [
+          0.46,
+          0.72,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "sparkling turquoise coastal bay",
+        "bbox": [
+          0.06,
+          0,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

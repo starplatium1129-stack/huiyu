@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_comms",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2442,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "arihara_nanami_comms",
     "characterId": "arihara_nanami",
@@ -12,31 +12,47 @@
     "title": "在原七海 · 耳机里的回音",
     "category": "任务支援",
     "description": "联络短暂中断后，七海停在走廊里检查耳机。听到信号重新接通，她才放下另一只手中的记录本。",
-    "location": "building corridor",
-    "action": "听到信号重新接通，她才放下另一只手中的记录本",
+    "location": "深夜灯光微亮的办公楼安静走廊",
+    "action": "斜靠在走廊墙边的窗台矮棱上，一手轻触耳际通讯耳机倾听重新接通的信号，另一手缓缓放下记录本，目光沉静地望向走廊深处",
     "timeOfDay": "night",
     "lighting": "corridor light",
-    "camera": "slightly low three-quarter corridor side angle with receding fluorescent reflections and tense shadows, cowboy shot",
+    "camera": "quiet linear perspective framing down a dimly lit nocturnal office corridor",
     "mood": "警觉",
-    "promptProse": "Framed from a taut slightly low three-quarter side perspective stretching down a dimly lit modern corridor at night, Nanami halts to steady her flickering earpiece while holding a leather notebook tightly against her side amidst crisp architectural shadows.",
+    "promptProse": "Along a hushed concrete office corridor late at night, she leans calmly against the low sill of a tall stairwell window, resting most of her weight comfortably on one hip. Her left fingertips steady lightly near her ear as faint static clears into a crisp returning signal, while her right hand lowers an open spiral notepad toward her knee in quiet relief. Her serene gaze traces thoughtfully down the long fluorescent-lit hallway instead of turning toward the stairwell doors. Muted cool shadows pool between numbered doors, emergency exit signage casting a soft emerald tint across the polished linoleum floor. Subtle blue moonlight slipping past the blinds balances sterile overhead illumination, capturing focused nocturnal teamwork.",
     "promptTokens": [
-      "dim modern building corridor",
-      "halting beside sleek wall",
-      "holding leather notebook",
-      "steadying communication earpiece",
-      "ceiling fluorescent strips",
-      "crisp architectural shadows",
-      "tense alert expression",
+      "solo",
+      "1girl",
+      "leaning",
+      "window sill",
+      "listening",
+      "hand near ear",
+      "holding notepad",
+      "looking away",
+      "relieved expression",
+      "calm mood",
+      "office corridor",
+      "hallway",
+      "concrete wall",
+      "closed doors",
+      "linoleum floor",
+      "exit sign",
+      "stairwell window",
+      "venetian blinds",
+      "spiral notebook",
+      "pen",
       "night",
-      "from side",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "fluorescent light",
+      "green tint",
+      "cool shadows",
+      "minimalist interior",
+      "quiet atmosphere",
+      "linear perspective",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Framed from a taut slightly low three-quarter side angle down the dim corridor, she pauses beside the sleek wall steadying her earpiece with a leather notebook gripped at her side.",
+    "animaCaption": "She leans calmly against the window sill of a quiet concrete hallway late at night, pausing as a communication link reconnects. One hand lifts lightly near her ear while the other lowers a small open notepad with visible quiet relief. Her eyes rest steadily down the empty corridor lined with closed doors and subtle green exit light. Cool nocturnal reflections streak across the polished linoleum floor beneath soft humming overhead fixtures. Restrained blue-gray shadows and clean fluorescent highlights build a composed, focused evening mood.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -51,6 +67,41 @@
       "from_side",
       "slightly_low_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "a small open spiral notepad lowered steadily in her hand",
+        "bbox": [
+          0.56,
+          0.46,
+          0.78,
+          0.64
+        ]
+      },
+      {
+        "caption": "a glowing emerald exit sign above closed hallway doors",
+        "bbox": [
+          0.08,
+          0.62,
+          0.3,
+          0.82
+        ]
+      },
+      {
+        "caption": "a dimly lit stairwell window with venetian blinds casting cool blue shadows",
+        "bbox": [
+          0.1,
+          0.04,
+          0.74,
+          0.3
+        ]
+      }
     ]
   }
 }

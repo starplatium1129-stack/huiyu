@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "elaina_rooftop_garden",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 386,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "elaina_rooftop_garden",
-    "title": "伊雷娜 · 屋顶花园",
+    "title": "伊雷娜 · 屋顶花园的清晨小憩",
     "category": "现代日常",
     "characterId": "elaina",
-    "description": "晴朗的早晨，旅馆屋顶的花园开满鲜花，微风带着花香掠过城市天际线。伊蕾娜穿着柔和色调的便服，坐在扫帚上休息，回望你时露出轻轻扬起的自信笑意——「这样的好天气，当然也要留一点时间欣赏风景呀。」",
-    "location": "城市屋顶花园",
-    "action": "坐在扫帚上小憩，回望屋顶花园与城市风景",
+    "description": "晨光清朗的城市屋顶花园里，她安静坐在木质扫帚柄上停歇，回望盛开的盆栽花坛与远方城市轮廓。",
+    "location": "铺满绿植与花箱的城市屋顶花园",
+    "action": "横坐在低悬停靠于矮墙旁的旧木扫帚上，双手轻扶长柄，偏头望向阳光洒满的花圃与远处楼群",
     "timeOfDay": "清晨",
-    "lighting": "明媚晨光",
-    "camera": "medium shot",
-    "mood": "悠然自在",
+    "lighting": "清爽金色晨光斜洒在城市天际线与露水未干的叶片上",
+    "camera": "略低斜角远景构图，展现开阔天空与屋顶层次",
+    "mood": "自在轻盈、清新明朗",
     "sceneTags": [
       "rooftop_garden",
       "potted_plants",
@@ -27,29 +27,78 @@
       "skyline",
       "outdoors"
     ],
-    "promptProse": "Seated on her broom just above the rooftop flowers, she pauses to look back with a confident little smile. Clear morning light opens across the garden and city skyline.",
+    "promptProse": "She perches comfortably sideways on a sturdy weathered wooden broom resting atop a low concrete garden parapet, steadying the handle with one hand while glancing off-camera across blooming rooftop flowerbeds. A cluster of terracotta planters, a small copper watering can, and a cobbled stone path anchor the foreground. Everyday garden details include scattered fallen petals, damp soil smudges along the rim, and a coiled rubber hose tucked neatly behind a wooden crate. To the left rise sunlit pastel geraniums in raised cedar boxes, to the right stretches a tall wrought-iron trellis draped in climbing ivy, and behind her spreads the pale misty cityscape beneath bright morning clouds. Warm golden sunrise rays clash cleanly with cool slate roof shadows as a gentle breeze stirs flowering stems, framed from a candid low wide diagonal angle.",
     "promptTokens": [
-      "rooftop",
-      "garden",
-      "flowers",
-      "cityscape",
-      "sitting",
-      "broom",
-      "looking back",
-      "confident smile",
-      "breeze",
-      "morning",
-      "morning light",
-      "soft sunlight",
-      "three-quarter view",
-      "medium shot"
+      "perching on broom",
+      "leaning by parapet",
+      "off-camera gaze",
+      "looking at garden",
+      "rooftop garden",
+      "concrete parapet",
+      "wooden broomstick",
+      "terracotta planters",
+      "copper watering can",
+      "cobbled path",
+      "fallen petals",
+      "coiled garden hose",
+      "cedar flower boxes",
+      "pastel geraniums",
+      "wrought-iron trellis",
+      "climbing ivy",
+      "misty cityscape",
+      "morning clouds",
+      "golden sunrise light",
+      "cool roof shadows",
+      "gentle breeze motion",
+      "airy atmosphere",
+      "carefree mood",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "magical slice of life"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Perched lightly on her broomstick just above blooming rooftop garden beds, she turns back with a confident, unhurried smile. Crisp morning sunlight opens across the colorful flowers and distant city skyline."
+    "animaCaption": "She perches sideways on a wooden broom resting atop a concrete garden parapet, steadying the handle while looking off-camera across blooming flowerbeds. Terracotta planters, a copper watering can, and a cobbled path anchor the foreground. Fallen petals, damp soil smudges, and a coiled hose add rustic clutter. Cedar boxes of pastel flowers rise left, an ivy trellis stands right, and a misty cityscape spreads behind. Golden sunrise meets cool shadows as morning breeze stirs blossoms, captured from a low wide angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "terracotta planters and copper watering can",
+        "bbox": [
+          0.58,
+          0.62,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "wrought-iron trellis draped in climbing ivy",
+        "bbox": [
+          0.06,
+          0.7,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "misty morning cityscape and sky left",
+        "bbox": [
+          0.1,
+          0.03,
+          0.56,
+          0.3
+        ]
+      }
+    ]
   }
 }

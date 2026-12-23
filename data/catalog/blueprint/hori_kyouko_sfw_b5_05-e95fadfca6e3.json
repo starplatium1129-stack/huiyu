@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_sfw_b5_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1556,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "hori_kyouko_sfw_b5_05",
-    "title": "堀京子 · 把晴天夹上晾衣绳",
+    "title": "堀京子 · 阳台上夹起晴天的午后",
     "category": "日常生活",
     "characterId": "hori_kyouko",
     "outfitId": "sfw_refined_daily",
-    "description": "晨光里的阳台上，京子穿薄荷条纹衫和深蓝背带裤，把衣篮放在脚边，夹好最后一条毛巾。风突然把毛巾翻过来，她歪头看着自己的劳动成果，笑着重新按住一角。",
-    "location": "家中阳台",
-    "action": "夹住被风翻起的毛巾角，歪头轻笑。",
+    "description": "明朗通透的早晨阳台上，洁白床单在风里鼓成饱满弧度，她蹲在洗衣篮旁笑着把被风吹掀的布角稳稳夹在晾衣绳上。",
+    "location": "明媚清晨居家阳台晾衣处",
+    "action": "轻松蹲踞在阳台晒满暖阳的塑料洗衣篮旁，双手抬起木夹稳稳夹住被清风吹翻的洁白床单边缘，歪头笑看晃动的阳光透影。",
     "timeOfDay": "morning",
-    "lighting": "soft morning daylight",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常、细腻表情",
+    "lighting": "清亮早晨阳光穿过半透洁白床单形成柔和漫射光幕，蓝天与邻近绿树映出爽朗鲜活感。",
+    "camera": "略低斜侧角度，借飘扬白布与夹子前景营造日剧般清澈治愈的早晨气息。",
+    "mood": "晴朗爽快、生活治愈、微风拂面、清新元气",
     "sceneTags": [
       "balcony",
       "hanging_laundry",
@@ -29,21 +29,39 @@
       "morning",
       "medium_shot"
     ],
-    "promptProse": "With the laundry basket resting at her feet, she holds the wind-lifted towel corner with one hand and clips it to the line with the other. Morning light brightens the cloth and her smile.",
+    "promptProse": "She crouches cheerfully beside a woven laundry basket on a sunlit apartment balcony in the morning, stretching upward with both hands to pin a flapping white linen corner onto a clothesline with a wooden peg, her playful smile watching the billowing fabric. Along the concrete rail stand two ceramic pots of blooming daisies and a blue caddy packed with colorful clothespins. Clutter grounds the terrace, including a crooked metal hanger hooked by the rail, damp droplets sparkling on terracotta tiles, and a folded step stool against the wall. Open glass doors reveal dim living room shadows on the left, sunlit rooftops gleam past green treetops on the right, and azure sky fills the background. Morning daylight glows through billowing white sheets against cool concrete shadows, from a candid low angle.",
     "promptTokens": [
-      "laundry basket",
-      "holding towel",
-      "clothespin",
-      "balcony",
-      "morning",
-      "medium shot",
-      "hanging laundry",
-      "wind",
-      "laughing",
-      "daylight"
+      "sunny apartment balcony",
+      "crouching by laundry basket",
+      "off-camera gaze",
+      "smiling at blowing sheet",
+      "pinning white linen sheet",
+      "wooden clothespin peg",
+      "taut balcony clothesline",
+      "woven plastic basket",
+      "potted blooming daisies",
+      "clothespin plastic caddy",
+      "crooked metal hanger",
+      "damp terracotta droplets",
+      "folded step stool",
+      "stucco balcony wall",
+      "open glass sliding doors",
+      "dim living room interior",
+      "sunlit neighboring rooftops",
+      "green treetops",
+      "crisp azure morning sky",
+      "billowing white sheets",
+      "translucent sunlight glow",
+      "cool blue concrete shadows",
+      "warm cool contrast",
+      "fresh breezy mood",
+      "candid low angle",
+      "three-quarter view",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +71,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand holds the lifted towel corner while the other clips it to the line."
+    "animaCaption": "She crouches beside a laundry basket on a bright apartment balcony, reaching up to pin a flapping white linen corner onto a clothesline with a wooden peg and smiling playfully in the breeze. The rail holds potted daisies and a clothespin caddy. Clutter includes a crooked hanger, damp floor droplets, and a folded step stool. Open balcony doors show dim rooms left, sunny rooftops sit right, and clear blue sky fills the background. Morning light glows through billowing sheets against cool concrete shadows in a candid low angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "billowing white linen sheets pinned to clothesline",
+        "bbox": [
+          0.06,
+          0.16,
+          0.56,
+          0.92
+        ]
+      },
+      {
+        "caption": "laundry basket and caddy with clothespins",
+        "bbox": [
+          0.6,
+          0.62,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "potted daisies along sunlit concrete rail",
+        "bbox": [
+          0.46,
+          0.02,
+          0.86,
+          0.28
+        ]
+      }
+    ]
   }
 }

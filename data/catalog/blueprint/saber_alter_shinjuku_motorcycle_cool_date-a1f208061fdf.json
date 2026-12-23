@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_shinjuku_motorcycle_cool_date",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 222,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "saber_alter_shinjuku_motorcycle_cool_date",
     "title": "黑呆 · 新宿街头的机车酷感倚待",
     "category": "街头约会",
     "characterId": "artoria_pendragon_alter",
     "description": "深夜霓虹闪烁的新宿十字街角，一辆纯黑哑光重型机车停在路旁。黑呆身着紧身黑色机车皮夹克与牛仔热裤，黑丝包裹的修长美腿搭在机车脚踏板上，一手搭在车把手，一手取下头盔抱在腰际。金色发髻在霓虹灯下泛着微光，她抬起暗金眼眸看着匆匆赶来的你，嘴角勾起一抹酷炫又宠溺的弧度——「慢死了。如果再晚一分钟，我就自己开车去兜风了。上车，抓紧我的腰。」",
-    "location": "流光溢彩、机车轰鸣的新宿繁华街角红绿灯旁",
-    "action": "一手扶停稳机车的车把，另一手托头盔在腰侧，一脚靠脚踏板等待同行者",
+    "location": "流光溢彩、霓虹倒映的新宿繁华街角人行道旁",
+    "action": "从容倚靠在停稳的黑色重型机车座垫上，单手轻握宽阔车把，另一手自然搭在油箱边缘，冷峻侧眸望向十字路口红绿灯光",
     "timeOfDay": "深夜",
     "lighting": "新宿繁华街头霓虹光晕与机车大灯",
-    "camera": "sleek low-angle three-quarter full-body night street shot beside black motorcycle under Shinjuku neon and headlamp glow",
+    "camera": "sleek nocturnal street-level framing angled past glistening wet asphalt and glowing neon crosswalk reflections",
     "mood": "帅气御姐",
     "sceneTags": [
       "shinjuku_street",
@@ -32,35 +32,80 @@
       "three_quarter_view",
       "full_body"
     ],
-    "promptProse": "Shot from a sleek low-angle three-quarter full-body perspective along a neon-lit Shinjuku street at night, Saber Alter leans coolly beside her parked black motorcycle with one hand on the handlebar, helmet at her hip, and boot resting on the footpeg.",
+    "promptProse": "She rests poised astride the dark leather seat of a parked heavy cruiser motorcycle beside a bustling neon-lit street corner late at night. One hand grips the wide brushed handlebar casually while her other hand settles comfortably against the curved glossy fuel tank. With cool composure and slightly narrowed golden eyes, she looks sideways across the shimmering crosswalk toward the changing traffic signals. Towering glowing billboards, glass storefront awnings, wet asphalt streaked with red and cyan reflections, and blurred distant pedestrians frame the electric city. Vibrant magenta and electric blue neon gleams sharply along the polished chrome exhaust and casts dramatic urban rim light across her hair.",
     "promptTokens": [
-      "leather jacket",
-      "motorcycle",
-      "sitting on motorcycle",
-      "shinjuku",
-      "night city",
-      "neon lights",
-      "streetlamp",
-      "asphalt",
+      "1girl",
+      "solo",
+      "seated on motorcycle",
+      "hand on handlebar",
+      "hand on tank",
       "cool expression",
-      "windblown hair",
-      "rim light",
+      "profile view",
+      "looking sideways",
+      "night",
+      "urban street corner",
+      "heavy motorcycle",
+      "chrome exhaust",
+      "glossy fuel tank",
+      "neon billboards",
+      "traffic lights",
+      "crosswalk",
+      "wet asphalt",
+      "neon reflections",
+      "storefront awnings",
       "city bokeh",
-      "headlight glow",
-      "from below",
-      "low angle",
-      "three-quarter view",
-      "full body",
-      "depth of field"
+      "magenta glow",
+      "electric blue light",
+      "rim light",
+      "deep shadows",
+      "moody atmosphere",
+      "street framing",
+      "stylish composure",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual_shinjuku_jacket_shorts",
     "coverageTags": [
       "date",
       "cool",
       "motorcycle"
     ],
-    "animaCaption": "Shot from a sleek low-angle three-quarter full-body night perspective on a Shinjuku curb, neon lights and headlamps glint off her black leather jacket and parked motorcycle as she waits with helmet at hip."
+    "animaCaption": "On a glittering neon-lit street corner late at night, she sits poised atop a sleek parked black motorcycle with one hand gripping the handlebar. Her opposite hand rests naturally along the polished fuel tank as she glances sideways toward glowing intersection lights. Cool, unhurried composure marks her profile beneath towering illuminated billboards and wet urban haze. Rain-slicked asphalt mirrors streaks of red tail lights, electric blue signage, and warm storefront glow. Sharp neon rim highlights trace the chrome exhaust pipes and dark curves of the heavy bike.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "parked black heavy motorcycle with chrome exhaust",
+        "bbox": [
+          0.42,
+          0.16,
+          0.96,
+          0.86
+        ]
+      },
+      {
+        "caption": "glowing neon billboards and traffic light",
+        "bbox": [
+          0.02,
+          0.04,
+          0.44,
+          0.96
+        ]
+      },
+      {
+        "caption": "wet asphalt crosswalk reflecting colorful neon",
+        "bbox": [
+          0.76,
+          0,
+          0.98,
+          0.98
+        ]
+      }
+    ]
   }
 }

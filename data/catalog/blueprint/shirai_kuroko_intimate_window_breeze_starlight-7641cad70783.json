@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_intimate_window_breeze_starlight",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2038,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "characterId": "shirai_kuroko",
     "outfitId": "cafe_checks",
@@ -12,38 +12,82 @@
     "title": "白井黑子 · 落地窗晚风里的星夜独倚",
     "category": "私密温存",
     "description": "高层公寓的落地窗前，学园都市璀璨的霓虹地平线在脚下铺展。黑子赤着双足静静伫立在随风翻卷的轻纱窗帘边，身穿轻柔贴身的海军蓝吊带裙。她微微侧身倚着明净的玻璃窗，纤细指尖轻搭在微露的香肩上，夜风撩动茶发双马尾，神情慵懒中带着几分诱人的深情，静静凝望窗外的星夜霓虹。",
-    "recommendedSize": "832x1216",
-    "location": "high-rise apartment floor-to-ceiling window",
-    "action": "她微微侧身倚着明净的玻璃窗，纤细指尖轻搭在微露的香肩上，夜风撩动茶发双马尾",
+    "recommendedSize": "1536x960",
+    "location": "高层公寓明净璀璨的落地窗畔",
+    "action": "微侧身倚坐在窗边矮榻上，指尖轻搭窗台微凉玻璃，静静俯瞰脚下星河般流动的城市灯海",
     "timeOfDay": "night",
     "lighting": "dazzling panoramic city lights reflecting on glass",
-    "camera": "medium_shot",
+    "camera": "dramatic high-rise night framing spanning floor-to-ceiling glass against sparkling metropolitan city bokeh",
     "mood": "温存与柔媚",
-    "promptProse": "Standing barefoot alone before panoramic high-rise windows overlooking the Academy City skyline at night, Shirai Kuroko leans gently against the glass in her navy slip dress. The evening wind billows sheer white curtains as she rests one hand on her bare shoulder, gazing out with alluring grace.",
+    "promptProse": "High above a glittering night skyline inside a sleek minimalist apartment, cool evening breeze drifts faintly past an open narrow vent alongside towering floor-to-ceiling glass panes. Seated sideways along a padded low window bench, she leans her shoulder lightly against the cool dark pane while slender fingertips rest delicately on the polished aluminum rail. Her quiet wistful gaze sweeps outward over endless glittering streams of urban streetlamps and pale starlight above, remaining wholly off-camera. Cool blue city reflections shimmer softly across the polished interior floor and tranquil silhouettes. Expansive urban light and tranquil interior shadows suspend the night high above the sleeping city.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twintails",
-      "slip dress",
-      "bare shoulders",
-      "collarbone",
-      "barefoot",
-      "window",
-      "leaning on window",
-      "hand on shoulder",
-      "city lights",
-      "curtains",
-      "wind",
-      "night",
-      "romantic",
-      "alluring",
-      "medium shot"
+      "photo background",
+      "high-rise floor-to-ceiling glass",
+      "seated on window bench",
+      "leaning on cool window",
+      "glittering night city skyline",
+      "panoramic urban bokeh",
+      "faint starry night sky",
+      "cool evening breeze",
+      "aluminum window mullion",
+      "sleek minimalist apartment",
+      "outward wistful gaze",
+      "indigo city reflections",
+      "polished dark interior floor",
+      "shallow depth of field",
+      "realistic modern skyline",
+      "dramatic night altitude",
+      "amber streetlamp streams",
+      "soft blue rim light",
+      "serene nocturnal solitude",
+      "wide panoramic framing",
+      "delicate resting fingers",
+      "calm poised silhouette",
+      "tranquil metropolitan view",
+      "vast sparkling horizon",
+      "poetic evening mood",
+      "crisp glass sheen"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shirai Kuroko standing barefoot by the panoramic city-view window at night in her slip dress, wind billowing the curtains.",
+    "animaCaption": "She sits sideways along a sleek low bench beside tall floor-to-ceiling windows high above a sparkling night city. Resting one hand lightly against the cool glass pane, she leans calmly into the panoramic twilight view. Countless amber streetlamps, illuminated towers, and faint stars weave dazzling bokeh far beyond the transparent barrier. Soft cool indigo reflections wash gently across the quiet minimalist apartment interior behind her. Poetic stillness and vast sparkling altitude create serene urban romance.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "floor-to-ceiling window",
+        "bbox": [
+          0.04,
+          0.06,
+          0.78,
+          0.94
+        ]
+      },
+      {
+        "caption": "sparkling city skyline",
+        "bbox": [
+          0.16,
+          0.56,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "low window bench",
+        "bbox": [
+          0.68,
+          0.1,
+          0.96,
+          0.9
+        ]
+      }
+    ]
   }
 }

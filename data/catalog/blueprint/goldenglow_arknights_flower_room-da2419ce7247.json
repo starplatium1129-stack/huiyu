@@ -1,41 +1,56 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_flower_room",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 597,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "提着水壶，弯腰浇花",
-    "camera": "medium shot",
+    "action": "蹲在花房低矮木架旁倾倒铜嘴水壶，目光温柔注视盆栽叶片滚落的水珠。",
+    "camera": "平视微俯斜角，前景点缀虚化的蕨类枝叶营造温室层次",
     "category": "泰拉日常",
     "characterId": "goldenglow_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "开满温室花卉的罗德岛生态种植舱内，苏茜提着小喷壶弯下腰，温柔地给一盆盆盛开的金盏花浇水。几缕跳跃的微弱静电火花在她的指尖与花瓣间闪烁——「源石技艺带来的静电虽然偶尔会惹小麻烦……但用来刺激植物生长，花朵开得比平时更加鲜艳了呢。」",
+    "description": "清晨阳光透过玻璃花房穹顶洒下清亮光斑，她蹲在木质花架旁握着长嘴水壶细心浇水，目光专注落在沾满水珠的绿叶上。",
     "id": "goldenglow_arknights_flower_room",
-    "lighting": "greenhouse morning light",
-    "location": "罗德岛花房",
-    "mood": "清新柔和",
+    "lighting": "清透的清晨阳光穿透玻璃顶棚洒下柔和光柱，在叶脉与水雾间折射微光",
+    "location": "罗德岛玻璃花房清晨",
+    "mood": "清新明亮、宁静治愈、生机盎然",
     "negativeTokens": [],
     "outfitId": "greenhouse_tea",
-    "promptProse": "Bending toward the marigolds, she tips the watering can toward their soil while faint static jumps between her free fingertips and a petal; greenhouse morning light shines through the leaves.",
+    "promptProse": "She crouches lightly on a narrow stone walkway beside a tiered cedar plant rack, holding a slender copper watering can tilted carefully as her eyes watch sparkling droplets bead across broad emerald leaves. Terracotta pots filled with white daisies and rosemary cluster closely along the wooden slats next to a small hand trowel and a rolled canvas mat. Damp dark soil crumbs spot the shelf edge, faint mist clings to the lower windowpanes, and tiny yellow blossom petals scatter across the mossy pavers. Climbing ivy vines and hanging baskets drape softly along the left glass frame, while sunlit misted skylights on the right open toward pale morning clouds and distant white steel trusses. Crisp morning beams pierce humid greenhouse air against soft leafy shade as water droplets glisten mid-fall, framed from a candid diagonal angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "watering can",
-      "marigold",
-      "greenhouse",
-      "electricity",
-      "morning",
-      "medium shot",
-      "bending forward",
-      "watering flowers",
-      "holding watering can",
-      "sunlight"
+      "crouching beside plant rack",
+      "off-camera gaze",
+      "looking at watered leaves",
+      "copper watering can",
+      "tiered cedar shelving",
+      "terracotta flower pots",
+      "blooming white daisies",
+      "potted green rosemary",
+      "small metal hand trowel",
+      "rolled canvas mat",
+      "damp soil crumbs",
+      "scattered yellow petals",
+      "mossy stone pavers",
+      "hanging ivy baskets",
+      "misted glass skylights",
+      "white steel trusses",
+      "pale morning clouds",
+      "bright morning sunlight",
+      "humid glowing air",
+      "falling water droplets",
+      "fresh botanical mood",
+      "peaceful morning care",
+      "candid diagonal angle",
+      "soft foliage foreground",
+      "shallow depth of field",
+      "cinematic daylight",
+      "rich verdant palette"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "greenhouse",
       "flowers",
@@ -44,7 +59,42 @@
       "plants"
     ],
     "timeOfDay": "清晨",
-    "title": "澄闪 · 花房",
-    "animaCaption": "She waters the marigold soil while faint static jumps from her free fingertips toward a petal."
+    "title": "澄闪 · 花房晨露",
+    "animaCaption": "She crouches beside a tiered cedar plant rack, tilting a slender copper watering can while watching droplets land on green leaves. Terracotta pots of daisies and rosemary sit beside a small hand trowel and a rolled gardening mat. Damp soil specks mark the slats, gentle mist fogs lower glass panes, and tiny petals dot the stone path. Hanging ivy fills the left glass frame while bright skylights and white trusses glow overhead on the right. Fresh morning shafts cut soft green shadows as glistening drops fall slowly, captured from a candid side angle.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender copper watering can pouring sparkling drops into terracotta pots",
+        "bbox": [
+          0.46,
+          0.56,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "hanging ivy baskets framing the left misted glass wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.52,
+          0.26
+        ]
+      },
+      {
+        "caption": "bright sunlit glasshouse skylight overhead with steel trusses",
+        "bbox": [
+          0.04,
+          0.52,
+          0.3,
+          0.96
+        ]
+      }
+    ]
   }
 }

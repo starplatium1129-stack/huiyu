@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3430,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "amau_ako_swimsuit_allure",
     "characterId": "amau_ako",
@@ -14,21 +14,21 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "obsidian_strappy_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "天雨亚子 · 巡视间隙的海滨栈道背风处",
-    "action": "一只手整理被海风吹散的鬓角发丝，微侧身子避开灼热直射阳光，眼中带着少许劳累后的松弛与依赖",
-    "location": "度假胜地防波堤木栈道转角避风处",
+    "title": "天雨亚子 · 海滨栈道避风处的微风",
+    "action": "微侧身子倚靠在避风的防波堤木栈道栏杆上，一手轻抚耳畔被晚风拂动的发丝，视线温和地望向远处泛金的波涛。",
+    "location": "度假海滨防波堤木栈道避风转角",
     "timeOfDay": "傍晚",
-    "lighting": "落日余晖在海面铺上一层浓郁的橘金色晚霞，柔和夕阳给发丝轮廓镀上温润金边",
-    "camera": "medium shot, slightly low angle, warm sunset backlight",
-    "mood": "尽职尽责中的片刻卸防、隐秘温柔与内心情愫",
-    "description": "防波堤转角处海风稍稍平息，远处风纪委员会的巡逻哨音逐渐散去。亚子扶着栈道木栏杆，将微乱的深蓝发丝挽至耳后，轻声呼出一口气。看到你递上来的温热红茶，她眼眸微敛，嘴角泛起不易察觉的弧度——「……真是的，老师总能精准在巡逻日志签完后出现。既然是老师的命令，那接下来的半小时，我就稍微……把职责交给副官，只陪你一个人好了。」",
+    "lighting": "傍晚斜照暖阳柔和洒下，海面反光与栈道木柱阴影形成惬意对比。",
+    "camera": "沿木栈道透视微斜构图，前景栏杆与海风微雾增加真实临场感。",
+    "mood": "松弛、安静、带着一丝难得卸下疲惫后的依赖与温柔。",
+    "description": "傍晚微凉的防波堤木栈道转角处，她安静倚靠在木柱边整理被海风吹乱的发丝，眉宇间透出忙里偷闲的松弛。",
     "sceneTags": [
       "wooden_boardwalk",
       "sunset",
@@ -40,23 +40,72 @@
       "gentle_smile"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "blue hair",
-      "halo",
-      "black bikini",
-      "strappy bikini",
-      "sheer shawl",
-      "tucking hair behind ear",
-      "wooden pier",
-      "sunset sky",
-      "warm golden hour",
-      "soft smile",
-      "gentle expression",
-      "depth of field",
-      "cinematic lighting"
+      "coastal boardwalk",
+      "late afternoon",
+      "photo background",
+      "wooden railing",
+      "leaning pose",
+      "off-camera gaze",
+      "looking at tide",
+      "smoothing hair",
+      "timber piling",
+      "clipboard",
+      "iced tea cup",
+      "folding fan",
+      "mooring rope",
+      "low bollard",
+      "breakwater stones",
+      "emerald shallows",
+      "distant cafe lights",
+      "coastal hills",
+      "peach clouds",
+      "honey sunlight",
+      "cool wood shadows",
+      "sea breeze",
+      "sand grains",
+      "relaxed fatigue",
+      "candid angled framing",
+      "perspective lines",
+      "natural clutter",
+      "gentle warmth",
+      "evening coast"
     ],
-    "promptProse": "Amau Ako tucks a strand of hair behind her ear on a wooden boardwalk at sunset in her black strappy bikini, looking up at the viewer with tired but genuinely affectionate eyes.",
-    "animaCaption": "Golden sunset hour softens the seaside breeze as she takes a quiet, unguarded breath away from her duties."
+    "promptProse": "She leans against a sturdy timber piling at a sheltered bend of a coastal wooden boardwalk late in the afternoon, raising one hand to wind-tousled hair beside her cheek while gazing off-camera across the glowing tide. Resting on the wide flat rail next to her are a clipped wooden clipboard, a chilled paper cup of iced tea, and a folding fan. seaside details scatter along the planks, including scattered sand grains swept into cracks, coiled mooring rope around a low bollard, rust flecks on iron bolts, and salt haze softening the rails. Left, sun-warmed breakwater stones tumble toward emerald shallows, right, weathered boardwalk planks curve toward café lights, and behind, hazy coastal hills rest under peach clouds. Warm honeyed sunlight contrasts delicately with indigo plank shadows as sea breeze sweeps past, in a candid angled perspective.",
+    "animaCaption": "She leans against a timber piling on a sheltered coastal boardwalk late in the afternoon, smoothing wind-tousled hair while gazing off-camera at the glowing tide. A clipboard, iced tea cup, and folding fan rest on the flat rail. Sand grains in plank cracks, coiled mooring rope, and rust flecks ground the scene. Breakwater stones border emerald water on the left, boardwalk planks curve toward lights on the right, and coastal hills soften behind her. Honey sunlight meets indigo shadows in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden clipboard and chilled iced tea cup on flat rail",
+        "bbox": [
+          0.56,
+          0.68,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "coiled mooring rope wrapped around weathered dock bollard",
+        "bbox": [
+          0.7,
+          0.06,
+          0.94,
+          0.28
+        ]
+      },
+      {
+        "caption": "sun-warmed breakwater stones beside emerald coastal water",
+        "bbox": [
+          0.18,
+          0.04,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

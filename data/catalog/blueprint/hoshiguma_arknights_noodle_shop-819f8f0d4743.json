@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_noodle_shop",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2986,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "hoshiguma_arknights_noodle_shop",
     "characterId": "hoshiguma_arknights",
     "outfitId": "noodle_denim",
-    "title": "星熊 · 街角面馆",
+    "title": "星熊 · 正午街角热气面馆",
     "category": "泰拉日常",
-    "description": "面刚端上来，她便把调料推到桌子中央。看你犹豫要不要加辣，星熊笑着说可以先尝一口。",
-    "location": "龙门面馆",
-    "action": "拿筷子搅拌面条",
+    "description": "中午街角老字号面馆烟火气十足，木桌油亮温热，瓷碗里正冒出滚烫鲜香的白雾。",
+    "location": "正午热闹的街角木质面馆。",
+    "action": "微弯着肩坐在矮木凳上，手持竹筷稳稳挑起热腾腾的面条，低头看着碗里翻腾的葱花与汤色。",
     "timeOfDay": "中午",
-    "lighting": "店内暖光",
-    "camera": "中景，面碗与桌面同框",
-    "mood": "爽朗",
+    "lighting": "半敞卷帘门外涌入明亮午间阳光，照亮室内腾起的水汽与木质墙面。",
+    "camera": "斜俯视近景抓拍，竹筷与瓷碗占据近处重心，店内招牌与食客座椅虚化在后。",
+    "mood": "朴实、酣畅、烟火气",
     "sceneTags": [
       "sitting",
       "holding chopsticks",
@@ -26,26 +26,80 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Inside a bustling neighborhood restaurant, Hoshiguma stirs a steaming bowl of noodles at a wooden table. The warm, inviting light from above illuminates the bowl and seasoning containers, while the blurred background shows the busy shop atmosphere, creating a candid, lively scene.",
-    "animaCaption": "Seated at a wooden table in a lively neighborhood shop, she lifts her chopsticks to stir a steaming bowl of noodles. Warm overhead lamplight catches the rising vapor and seasoning jars in the cozy room.",
+    "promptProse": "She hunches comfortably on a worn wooden stool at a corner noodle counter, swirling long noodles with bamboo chopsticks while looking off-camera down into the steaming bowl. A thick ceramic ramen bowl, a white porcelain soup spoon, and a chilled bottle of barley tea anchor the foreground. Small glass jars of chili oil, vinegar, and scattered wooden toothpick holders crowd the table edge. Hanging handwritten menu plaques cover the aged wall on the left, while the open shopfront on the right reveals bright midday pavement and passing shadows. Crisp daylight pours through the doorway into warm kitchen haze as delicate steam rises upward, captured from a candid angled camera.",
+    "animaCaption": "She sits on a worn wooden stool at a narrow counter, lifting steaming noodles with bamboo chopsticks as she watches her bowl off-camera. A heavy ceramic bowl, a porcelain spoon, and a cold tea bottle sit before her. Jars of chili oil, dark vinegar, and a toothpick holder add lively shop clutter. Handwritten menu boards hang along the left wall, while the bright doorway on the right opens onto a sunny street. Warm kitchen light meets sharp midday sun while savory steam curls higher, shot from a candid diagonal angle.",
     "promptTokens": [
-      "sitting",
+      "sitting on wooden stool",
       "holding chopsticks",
-      "bowl of noodles",
-      "restaurant table",
-      "warm light",
-      "medium shot",
-      "bustling restaurant",
-      "steaming food",
-      "candid moment"
+      "stirring noodles",
+      "off-camera gaze",
+      "looking at bowl",
+      "corner noodle shop",
+      "midday lunch",
+      "wooden counter",
+      "ceramic noodle bowl",
+      "porcelain spoon",
+      "barley tea bottle",
+      "chili oil jar",
+      "vinegar bottle",
+      "toothpick holder",
+      "menu plaques",
+      "aged wood wall",
+      "open shopfront",
+      "sunny street",
+      "rising steam",
+      "kitchen haze",
+      "warm interior",
+      "bright daylight",
+      "everyday clutter",
+      "candid angle",
+      "diagonal framing",
+      "shallow depth of field",
+      "cozy mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming ceramic noodle bowl with porcelain spoon",
+        "bbox": [
+          0.6,
+          0.16,
+          0.9,
+          0.56
+        ]
+      },
+      {
+        "caption": "handwritten wooden menu plaques mounted on aged wall",
+        "bbox": [
+          0.1,
+          0.04,
+          0.52,
+          0.26
+        ]
+      },
+      {
+        "caption": "glass condiment jars of chili oil and vinegar",
+        "bbox": [
+          0.64,
+          0.7,
+          0.88,
+          0.92
+        ]
+      }
+    ]
   }
 }

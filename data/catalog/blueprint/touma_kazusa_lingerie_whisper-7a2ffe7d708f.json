@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3491,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "touma_kazusa_lingerie_whisper",
     "characterId": "touma_kazusa",
-    "title": "冬马和纱 · 黑白琴键旁的宿命决堤",
+    "title": "冬马和纱 · 雪夜练习室的琴键沉思",
     "category": "私密内衣",
-    "action": "坐在斯坦威三角钢琴前，一手搭在黑白琴键上压出一串凌乱低音，一手抵着额头，黑发凌乱散在苍白修长的肩颈间，转头用饱含爱恨泪光的深眸看向春希。",
-    "location": "隔音音乐练习室，落地窗外是深夜纷纷扬扬的大雪，钢琴漆面泛着冷光",
+    "action": "斜坐在皮质琴凳上，一手轻搭黑白琴键低音区，一手轻扶额头，侧首望向落地窗外飘落的雪花。",
+    "location": "窗外大雪纷飞、漆光泛冷的深夜音乐练习室",
     "timeOfDay": "雪夜孤单练琴时刻",
-    "lighting": "练习室内孤立的一盏吊灯自上方打下冷白顶光，照亮了钢琴琴键与脸颊滑落的晶莹泪珠",
-    "camera": "three quarter view, medium shot",
-    "mood": "高傲天才钢琴家的防线溃散，痛彻心扉的爱恋与宿命纠缠",
+    "lighting": "落地窗外冷蓝雪光映亮黑色钢琴漆面，与乐谱架上柔暖小灯形成鲜明冷暖对照",
+    "camera": "钢琴侧后方斜向低机位取景，借黑白琴键作前景引导线，突出孤寂深沉的音乐氛围",
+    "mood": "深沉、孤独、雪夜练琴时难以言说的情感张力",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "隔音音乐练习室，落地窗外是深夜纷纷扬扬的大雪，钢琴漆面泛着冷光。坐在斯坦威三角钢琴前，一手搭在黑白琴键上压出一串凌乱低音，一手抵着额头，黑发凌乱散在苍白修长的肩颈间，转头用饱含爱恨泪光的深眸看向春希。 她微微抬眸轻语——“为什么还要来找我……？！明明只要你放手，我就能一个人在音乐里烂掉……笨蛋，为什么就是不肯放过我！”",
+    "description": "深夜大雪纷飞的隔音音乐练习室里，她坐在漆面泛冷光的三角钢琴前，一手轻压黑白琴键，一手微抵额角，目光落向窗外无声大雪。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,23 +38,39 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "sitting",
+      "seated",
+      "piano bench",
       "grand piano",
-      "hand on piano",
-      "hand on forehead",
-      "tears",
-      "looking back",
       "music room",
-      "window",
-      "snowing",
-      "night",
-      "cool lighting",
-      "three quarter view",
-      "medium shot"
+      "photo background",
+      "looking away",
+      "off-camera gaze",
+      "black and white keys",
+      "hand on forehead",
+      "sheet music",
+      "metronome",
+      "ceramic mug",
+      "pencil smudges",
+      "eraser",
+      "dark lacquer",
+      "acoustic panels",
+      "tall glass window",
+      "falling snow",
+      "snowlit trees",
+      "cool blue snowlight",
+      "warm sheet lamp",
+      "high contrast",
+      "solitary mood",
+      "emotional tension",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic night"
     ],
     "negativeTokens": [],
-    "promptProse": "In a soundproof music practice room washed in cold light from heavy night snowfall beyond the glass, Kazusa sits at the Steinway grand piano pressing down a scattered chord while looking back with glistening tears and raw vulnerability.",
-    "animaCaption": "Seated at the glossy black grand piano beside a tall window where midnight snow falls, she presses one hand onto discordant keys and shields her forehead with the other, turning tear-bright eyes in a heavy liquid-black silk slip gown parted high along her thigh.",
+    "promptProse": "Seated slumped slightly forward on a padded piano bench before a gleaming grand piano, she turns her distant off-camera gaze out toward thick snowflakes tumbling past tall glass panes while pressing one hand heavily against deep bass keys and resting the other lightly against her forehead. Resting across the broad music desk sit creased sheets of hand-annotated musical scores, a slim mechanical metronome stopped quietly, and a plain ceramic mug turned cold. Faint pencil smudges along page margins, a stray eraser resting by the fallboard, and tiny dust specks across dark lacquer heighten stark emotional realism. Glossy piano curves dominate the left foreground, towering sound-insulated wood panels line the right wall, and falling midnight snow illuminates dim courtyard trees outside the background. Cool bluish snowfall light collides vividly with amber sheet-lamp glow as fine flakes drift silently past a low diagonal candid frame.",
+    "animaCaption": "Seated forward on a padded bench at a grand piano, she looks away toward thick falling snow beyond tall glass panes while pressing one hand on low bass keys and resting the other lightly on her forehead. Annotated music sheets, a quiet metronome, and a cold ceramic mug sit on the music rack. Pencil smudges, a small eraser, and faint dust mark the dark lacquer. Glossy piano curves anchor the left, wood acoustic panels line the right, and dark snowlit trees fade behind. Cool snow blue collides sharply with warm lamp amber in a low diagonal candid view.",
     "nsfwTokens": [
       "black dress",
       "silk slip",
@@ -64,6 +80,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a minimalist inky-black heavy liquid-silk slip gown with ultra-thin straps and a fluid bias-cut thigh-high slit draping beside the piano bench.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "gleaming black grand piano keys and curved lacquer body",
+        "bbox": [
+          0.54,
+          0.02,
+          0.94,
+          0.44
+        ]
+      },
+      {
+        "caption": "tall glass windows showing thick falling midnight snow",
+        "bbox": [
+          0.04,
+          0.66,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "annotated sheet music illuminated by a small warm lamp",
+        "bbox": [
+          0.22,
+          0.14,
+          0.56,
+          0.4
+        ]
+      }
+    ]
   }
 }

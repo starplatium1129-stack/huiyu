@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_schedule_book",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3108,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "swire_arknights_schedule_book",
     "characterId": "swire_arknights",
     "outfitId": "jade_tailoring",
-    "title": "诗怀雅 · 日程本",
+    "title": "诗怀雅 · 晨间办公桌与日程本",
     "category": "泰拉日常",
     "description": "她把临时改动记进日程本，合上之前又确认了一遍晚餐的时间。",
-    "location": "办公桌",
-    "action": "整理今日行程",
+    "location": "上午阳光明媚的高层办公室实木办公桌前",
+    "action": "端坐在宽大的皮质办公椅上，一手轻按翻开的厚实皮面日程本，一手执钢笔在页边仔细批注，目光专注审视纸面行程",
     "timeOfDay": "上午",
     "lighting": "窗边日光",
-    "camera": "中近景，日程本与笔清晰",
+    "camera": "elevated three-quarter desk-level framing overlooking sunlit office papers",
     "mood": "认真",
     "sceneTags": [
       "sitting",
@@ -26,33 +26,80 @@
       "window light",
       "medium close-up"
     ],
-    "promptProse": "Seated at a polished mahogany executive desk overlooking Lungmen's towering cityscape, Swire reviews appointments in an embossed leather-bound planner using a solid gold fountain pen. A crystal paperweight and leather blotter gleam under warm afternoon window light.",
-    "animaCaption": "At her mahogany executive desk with a gold fountain pen poised over an open leather planner, she notes a dinner change and looks up with sharp confidence. Bright morning sunlight streams across the skyline window.",
+    "promptProse": "Seated gracefully behind a sprawling polished mahogany desk in a bright high-rise office, she leans slightly forward to organize her morning itinerary. Her left hand anchors the crisp cream pages of a thick leather-bound planner flat against the blotter, while her right hand guides an engraved fountain pen along the neatly ruled schedule columns. Her expression is crisp, poised, and quietly confident, eyes fixed intently on the handwritten entries and color-coded paper tabs. A steaming porcelain teapot, neatly aligned legal folders, and an ornate brass desk lamp share the sunlit workspace beside expansive glass walls revealing a misty futuristic skyline. Bright mid-morning daylight washes cleanly across the ordered desk, reflecting refined efficiency and warm executive calm.",
+    "animaCaption": "She sits upright behind a spacious dark wood desk in a sunlit high-rise office overlooking a distant cityscape. One hand keeps a thick leather-bound schedule book flat while the other writes neat notes with a fine fountain pen. Her focus stays calmly fixed on the ruled itinerary pages, her composed expression showing poised determination. Stacked folders, a glowing brass desk lamp, and a warm porcelain cup sit neatly along the polished desktop. Clean morning light streams through tall windows, casting soft crisp shadows over the organized workspace.",
     "promptTokens": [
-      "1girl",
       "solo",
-      "sitting at desk",
-      "executive office",
-      "open planner",
-      "holding fountain pen",
+      "1girl",
+      "seated",
+      "office chair",
+      "leaning forward",
+      "writing",
+      "holding pen",
+      "looking down",
+      "focused expression",
+      "composed",
       "mahogany desk",
-      "looking up",
-      "confident expression",
-      "office window",
+      "open planner",
+      "schedule book",
+      "fountain pen",
+      "paper tabs",
+      "stacked folders",
+      "porcelain teacup",
+      "brass lamp",
+      "desk blotter",
+      "glass wall",
       "city skyline",
-      "morning",
-      "sunlight",
-      "window light",
-      "upper body",
-      "three-quarter view"
+      "high-rise office",
+      "morning sunlight",
+      "bright interior",
+      "clean shadows",
+      "refined mood",
+      "sharp focus",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "an open thick leather-bound planner with neatly ruled morning schedule pages",
+        "bbox": [
+          0.6,
+          0.34,
+          0.9,
+          0.68
+        ]
+      },
+      {
+        "caption": "a brass desk lamp and stacked folders arranged beside a porcelain cup",
+        "bbox": [
+          0.36,
+          0.04,
+          0.86,
+          0.32
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling office windows overlooking a hazy sunlit skyline",
+        "bbox": [
+          0.04,
+          0.64,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

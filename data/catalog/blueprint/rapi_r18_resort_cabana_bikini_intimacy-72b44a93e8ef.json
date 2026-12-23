@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "rapi_r18_resort_cabana_bikini_intimacy",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1918,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "rapi_r18_resort_cabana_bikini_intimacy",
     "characterId": "rapi_nikke",
-    "title": "拉毗 · 海滨木屋绯红比基尼的微汗相拥",
+    "title": "拉毗 · 海滨木屋的黄昏暖风",
     "description": "热浪未歇的海滨度假木屋内部，拉毗身着绯红比基尼半跪在柔软的毛毯上。系带在动作中微微松脱，汗水顺着饱满的锁骨滑入深邃事业线，她将脸埋在你的颈侧，深情而依恋地环抱着你的后颈，在微凉海风中交付所有防线。",
     "category": "成人",
-    "location": "海滨私密木屋铺满白毯的榻上",
-    "action": "半跪拥抱，头埋颈侧，绯红泳装微敞，身躯泛汗紧紧相依",
+    "location": "铺满白毯的海滨木屋观景软榻上",
+    "action": "半跪倚在柔软白毯靠垫间轻抱抱枕，侧脸贴近暖光木格窗，安静眺望海面缓缓落下的余晖",
     "mood": "深情献身",
     "lighting": "海风掀开白纱帘涌入的黄昏金色余晖",
     "timeOfDay": "黄昏",
-    "camera": "cowboy shot, intimate slightly high-angle three-quarter view inside the sunlit beach cabana",
+    "camera": "Wide sunset-lit resort cabana interior angled toward open ocean deck",
     "outfitId": "crimson_resort_bikini",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cabana",
       "bikini",
@@ -33,24 +33,38 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "wooden cabana",
-      "crimson resort bikini",
-      "halterneck straps loose",
-      "kneeling on blanket",
-      "embracing viewer",
-      "head on viewer's shoulder",
-      "bare back",
-      "sweat on skin",
-      "deep cleavage",
-      "flushed ear and neck",
-      "cowboy shot",
-      "breezy curtains",
-      "golden sunset lighting",
-      "slightly high angle",
-      "three-quarter view"
+      "1girl",
+      "solo",
+      "kneeling",
+      "leaning",
+      "holding cushion",
+      "looking outside",
+      "off-camera gaze",
+      "serene expression",
+      "seaside cabana",
+      "wooden shutters",
+      "white linen",
+      "layered cushions",
+      "sheer curtains",
+      "ocean horizon",
+      "sunset",
+      "golden hour",
+      "rattan table",
+      "glass tumblers",
+      "small candle",
+      "warm breeze",
+      "amber light",
+      "lavender twilight",
+      "bleached wood",
+      "coastal view",
+      "soft shadows",
+      "intimate mood",
+      "shallow depth of field",
+      "horizontal framing",
+      "calm atmosphere"
     ],
-    "promptProse": "Seen from an intimate slightly high three-quarter perspective inside the wooden beach cabana, Rapi kneels on a white blanket with her crimson bikini ties loosened in the tropical warmth, wrapping her arms around the viewer as golden sunset light sweeps past billowing linen curtains.",
-    "animaCaption": "Framed from a close slightly high three-quarter angle inside the breezy seaside bungalow, Rapi kneels on a white blanket in her loosened crimson halterneck bikini revealing deep cleavage and sweat-glistening skin. Golden sunset light streams through billowing curtains as she presses her flushed cheek against the viewer's shoulder in a tight embrace.",
+    "promptProse": "Inside a quiet seaside timber cabana at dusk, she kneels sideways against layered white linen cushions, holding a soft woven bolster gently against her chest. With her cheek resting lightly near her forearm, she gazes peacefully outward toward the molten gold horizon shimmering between open wooden shutters. Sheer pale curtains billow slowly inward on the warm salt breeze, casting soft undulating shadows across the bleached floor planks and low rattan table. Two chilled glass tumblers with citrus slices sit untouched on the wooden tray beside folded coastal magazines and a small ceramic candle holder. Deep amber sunset melts seamlessly into dusty lavender twilight over the calm waves, wrapping the private shelter in gentle warmth.",
+    "animaCaption": "She kneels comfortably among plush white cushions inside an open seaside wooden cabana during golden sunset. Leaning lightly against a soft woven bolster, she turns her serene gaze outward toward the glowing ocean horizon framed by louvered timber shutters. Breezy translucent curtains drift gently inward, throwing moving light patterns over bleached floor planks and a low rattan coffee table. Chilled tumblers with citrus slices and a tiny glowing candle rest quietly across the corner tray. Warm amber dusk fades into pale lavender along the calm shoreline, evoking unhurried intimacy and coastal peace.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -58,6 +72,50 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "low rattan table with chilled glass tumblers",
+        "bbox": [
+          0.64,
+          0.64,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "open timber shutters facing golden sunset sea",
+        "bbox": [
+          0.04,
+          0.04,
+          0.66,
+          0.34
+        ]
+      },
+      {
+        "caption": "layered white linen cushions and woven bolster",
+        "bbox": [
+          0.5,
+          0.14,
+          0.96,
+          0.68
+        ]
+      },
+      {
+        "caption": "billowing sheer curtain beside open doorway",
+        "bbox": [
+          0.02,
+          0.72,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

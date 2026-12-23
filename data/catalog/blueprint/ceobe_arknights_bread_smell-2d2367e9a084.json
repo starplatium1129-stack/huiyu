@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_bread_smell",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3056,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ceobe_arknights_bread_smell",
     "characterId": "ceobe_arknights",
@@ -12,11 +12,11 @@
     "title": "刻俄柏 · 面包香味",
     "category": "泰拉日常",
     "description": "面包刚出炉，她隔着纸袋闻了闻，忍住先咬一口的念头，跑去找朋友一起分享。",
-    "location": "面包店门口",
-    "action": "捧着刚买的面包",
+    "location": "清晨面包店门口",
+    "action": "坐在木质长椅上双手捧起刚出炉的面包轻嗅香气，神情满是纯粹满足与雀跃",
     "timeOfDay": "清晨",
     "lighting": "店窗晨光",
-    "camera": "中景，面包与纸袋同框",
+    "camera": "bright morning three-quarter framing beside the timber bakery bench, fresh golden sunlight catching drifting steam",
     "mood": "开心",
     "sceneTags": [
       "standing",
@@ -26,30 +26,79 @@
       "morning light",
       "medium shot"
     ],
-    "promptProse": "Standing excitedly outside an inviting brick-facade bakery in the golden morning light, Perro girl Ceobe hugs a brown paper bag overflowing with hot, golden-brown baguettes. Delicious steam curls from the bread, while her canine ears twitch with delight against the background of a sunlit cobblestone shopping alley decorated with flower boxes and a chalkboard cafe menu.",
-    "animaCaption": "Outside a sunlit cobblestone bakery storefront, she hugs a brown paper bag of steaming fresh bread close to her chest with an excited, open-mouthed grin. Golden morning light catches the rising steam and her perked ears.",
+    "promptProse": "Crisp early-morning sunlight washes a narrow stone street lined with shuttered storefronts and blooming window boxes. Seated eagerly on a sturdy oak bench just outside a small neighborhood bakery door, she cradles a warm paper-wrapped loaf right beneath her chin using both hands. Her eyes squeeze happily shut as she inhales the rich toasty aroma curling upward in faint sunlit wisps of steam. A small woven basket, a wooden signboard painted with wheat sheaves, and cool damp flagstones frame the foreground edges. Fresh blue morning sky gleams over tiled roofs behind her, radiating uncomplicated joy and waking-town energy.",
+    "animaCaption": "She sits joyfully on a slatted wooden bench right outside a sunlit neighborhood bakery during crisp morning hours. Both hands lift a freshly baked golden loaf wrapped in crisp brown paper close beneath her nose. She closes her eyes happily with a bright, delighted grin, soaking in the warm wheat aroma rising in delicate sunlit steam. A rustic chalk signboard, terracotta flower pots, and damp cobblestones anchor the foreground with quiet charm. Clear golden sunrise rays glance off tiled awnings, filling the morning street with inviting warmth.",
     "promptTokens": [
-      "running",
-      "holding paper bag",
-      "bread",
-      "steam rising",
-      "dog ears",
-      "excited expression",
-      "open mouth",
       "bakery storefront",
-      "flower boxes",
-      "chalkboard menu",
-      "cobblestone street",
       "morning sunlight",
-      "medium shot"
+      "wooden bench",
+      "seated eagerly",
+      "holding fresh bread",
+      "brown paper wrap",
+      "rising steam wisps",
+      "happy closed eyes",
+      "delighted grin",
+      "terracotta flower pots",
+      "chalk signboard",
+      "damp cobblestones",
+      "tiled roof eaves",
+      "crisp morning sky",
+      "warm golden rays",
+      "off-camera gaze",
+      "rustic bakery town",
+      "inviting atmosphere",
+      "three-quarter angle",
+      "soft bounce light",
+      "clean composition",
+      "tactile stone texture",
+      "cheerful mood",
+      "fantasy town morning",
+      "anime illustration",
+      "crisp linework",
+      "vibrant warm palette"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "freshly baked bread",
+        "bbox": [
+          0.36,
+          0.4,
+          0.56,
+          0.6
+        ]
+      },
+      {
+        "caption": "wooden bench",
+        "bbox": [
+          0.58,
+          0.12,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "bakery signboard",
+        "bbox": [
+          0.28,
+          0.72,
+          0.68,
+          0.92
+        ]
+      }
+    ]
   }
 }

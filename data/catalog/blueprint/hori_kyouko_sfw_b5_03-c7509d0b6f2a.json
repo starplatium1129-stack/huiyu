@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_sfw_b5_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1555,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "hori_kyouko_sfw_b5_03",
     "title": "堀京子 · 厨房尝味的侧脸",
     "category": "日常生活",
     "characterId": "hori_kyouko",
     "outfitId": "sfw_home",
-    "description": "居家灶台边，她扎着头发、穿围裙，用勺子尝了一口炖菜后微微皱眉，转身调整火候；窗外的天色是傍晚的橘色，整个画面是踏实的生活温度。",
-    "location": "家中厨房灶台",
-    "action": "束发系围裙尝一勺炖菜，皱眉思考后调整火候。",
+    "description": "傍晚的家中厨房热气腾腾，她倚靠在灶台边缘轻舀一勺炖菜吹凉尝味，微微皱眉思考着火候与调味。",
+    "location": "傍晚暖光下的家中厨房灶台",
+    "action": "倚靠在厨房灶台边微倾上身，一手持木勺吹凉炖菜汤汁，目光专注落在锅口升腾的热气上。",
     "timeOfDay": "傍晚",
-    "lighting": "sunset",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常、细腻表情",
+    "lighting": "油烟机暖黄射灯直照锅面与蒸汽，与窗外渐暗的蓝紫暮色自然交融",
+    "camera": "平视微斜侧角，借前景调料瓶虚化勾勒居家生活感",
+    "mood": "烟火温情、专注认真、日常惬意",
     "sceneTags": [
       "kitchen",
       "stove",
@@ -33,22 +33,38 @@
       "sunset",
       "three-quarter_view"
     ],
-    "promptProse": "Holding the tasting spoon near her mouth, she frowns thoughtfully and reaches with her free hand to turn the stove control; orange evening light warms the steam above the pot.",
+    "promptProse": "She leans slightly against the stainless edge of a warm kitchen stove counter, blowing softly across a wooden tasting spoon held near her lips while her narrowed gaze studies the simmering stew pot. A heavy enameled casserole pot bubbles beside a small ceramic spoon rest and a tidy wooden cutting board topped with halved onions. Fine oil droplets speckle the tiled backsplash, a crumpled spice packet rests beside a glass oil cruet, and pale steam curls thickly against the range hood lamp. Hanging metal ladles and tiled shelving fill the left wall, while the right background opens onto a dim twilight kitchen window glowing softly above a porcelain dish drying rack. Warm tungsten hood light cuts brightly through rising steam against cool dusk shadows as broth ripples gently, framed from a candid diagonal side angle.",
     "promptTokens": [
-      "cooking",
-      "spoon",
-      "stew",
-      "kitchen",
-      "sunset",
-      "medium shot",
-      "hair up",
-      "tasting",
-      "frown",
-      "steam",
-      "stove"
+      "leaning against stove counter",
+      "off-camera gaze",
+      "looking at simmering pot",
+      "wooden tasting spoon",
+      "bubbling enameled pot",
+      "ceramic spoon rest",
+      "halved onions board",
+      "tiled kitchen backsplash",
+      "glass oil cruet",
+      "spice packet corner",
+      "hanging metal ladles",
+      "porcelain dish rack",
+      "dim twilight window",
+      "warm range hood lamp",
+      "rising cooking steam",
+      "cool dusk shadows",
+      "glossy tile highlights",
+      "focused domestic mood",
+      "cozy home cooking",
+      "candid diagonal angle",
+      "soft foreground spice jars",
+      "shallow depth of field",
+      "photo background",
+      "natural kitchen clutter",
+      "warm evening ambiance",
+      "inviting lived-in space",
+      "gentle motion steam"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +74,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She holds the tasting spoon near her mouth and reaches for the stove control."
+    "animaCaption": "She leans against the stove counter, carefully testing a wooden tasting spoon while watching a simmering pot of stew. An enameled casserole bubbles beside a ceramic spoon rest and a cutting board holding freshly sliced onions. Oil specks dot the backsplash tiles, a spice packet lies near a glass bottle, and steam curls upward smoothly. Hanging metal ladles frame the left wall while a dim twilight window glows above a dish rack on the right. Warm range hood light pierces pale steam against cool evening shade, captured from a candid side angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "bubbling enameled stew pot releasing curls of warm white steam",
+        "bbox": [
+          0.54,
+          0.56,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "hanging metal ladles against the pale tiled kitchen wall",
+        "bbox": [
+          0.1,
+          0.04,
+          0.52,
+          0.26
+        ]
+      },
+      {
+        "caption": "dim twilight kitchen window above a tidy porcelain dish rack",
+        "bbox": [
+          0.16,
+          0.72,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

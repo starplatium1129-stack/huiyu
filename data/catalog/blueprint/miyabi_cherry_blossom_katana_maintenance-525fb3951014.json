@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "miyabi_cherry_blossom_katana_maintenance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1070,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "双手捧着大拉面碗，腮帮仍鼓着，抬眼看向刚坐到身旁的人，双耳竖起",
-    "camera": "medium shot, angled across-counter three-quarter view, slightly low angle at the night ramen stall",
+    "action": "坐在木质吧台前双手端起粗陶大碗，腮帮微鼓，垂眼盯着碗里腾起的热气与面条。",
+    "camera": "斜角侧前方中近视角，捕捉热气袅袅与木质吧台纵深",
     "category": "街头日常",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
       "daily"
     ],
-    "description": "深夜拉面摊前，雅穿着巫女服坐在高脚凳上，双手捧着青花大碗。她含着刚吃下的食物抬头，发现你坐到了旁边，双耳一下竖起，脸颊泛红；暖黄吊灯照着碗沿和升起的骨汤热气。",
+    "description": "夜晚的老街巷角拉面摊前，她坐在高脚圆凳上双手捧着冒热气的拉面碗，鼓着腮帮满足地品尝骨汤。",
     "id": "miyabi_cherry_blossom_katana_maintenance",
-    "lighting": "拉面摊暖黄吊灯洒在浓郁骨汤热气、青花大碗与白皙腮帮上的治愈烟火气光影",
-    "location": "老街暖光拉面摊木质吧台前",
-    "mood": "可爱治愈",
+    "lighting": "摊位内暖黄纸灯笼映亮桌面与水汽，巷尾泛着潮湿的夜色微蓝",
+    "location": "老街暖光拉面摊的木质吧台前",
+    "mood": "烟火气、治愈、深夜觅食的惬意",
     "negativeTokens": [],
     "outfitId": "traditional_miko",
-    "promptProse": "Seen from an angled slightly low three-quarter perspective along the wooden ramen stall counter at night, Miyabi lifts a large steaming bowl with both hands and freezes mid-bite with puffed cheeks and blushing, perked-up fox ears beneath the warm lantern.",
+    "promptProse": "She perches on a round wooden stool at a street-side ramen stall counter, cupping a large ceramic bowl with her gaze lowered toward the steaming broth and noodles, cheeks puffed. A bamboo chopstick holder, a small glass jar of chili oil, and a folded paper napkin sit directly beside the chipped stoneware bowl along the glossy wood grain. Moisture rings, sesame seeds, a ladle, and a damp cloth clutter the counter edge. On the left hang red paper lanterns beneath a dark woven eaves curtain, on the right empty stools line the narrow alley wall, and in the background dim glowing street signs reflect off damp asphalt. Warm golden stall illumination cuts sharply against deep indigo night shadows as translucent steam curls upward, photographed from a candid angled perspective with shallow depth of field.",
     "promptTokens": [
-      "ramen",
-      "bowl",
-      "eating",
-      "food stall",
-      "night",
-      "holding bowl",
-      "both hands",
+      "perching on stool",
+      "holding ramen bowl",
       "puffed cheeks",
-      "raised ears",
-      "blush",
-      "steam",
-      "warm lighting",
-      "medium shot",
-      "three-quarter view",
-      "slightly low angle"
+      "looking down",
+      "off-camera gaze",
+      "wooden ramen counter",
+      "steaming ceramic bowl",
+      "rising steam",
+      "chopstick holder",
+      "chili oil jar",
+      "paper napkin",
+      "condensation rings",
+      "wooden ladle",
+      "condiment tray",
+      "damp cloth",
+      "red paper lanterns",
+      "night alley",
+      "empty wooden stools",
+      "wet asphalt reflection",
+      "distant street signs",
+      "warm lantern glow",
+      "cool indigo night",
+      "deep shadow contrast",
+      "candid angled framing",
+      "shallow depth of field",
+      "cozy street food mood",
+      "slice of life",
+      "cinematic night",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "ramen_shop",
       "food_stand",
@@ -55,7 +69,42 @@
       "angled_composition"
     ],
     "timeOfDay": "夜晚",
-    "title": "星见雅 · 巷角拉面摊吸溜骨汤的腮帮鼓鼓",
-    "animaCaption": "Captured from an angled slightly low three-quarter perspective beside the warm night ramen counter, Miyabi cradles a steaming ramen bowl in both hands and glances over with cheeks still puffed full. Her fox ears pop straight upright above rising broth steam under the glowing stall lamp."
+    "title": "星见雅 · 巷角拉面摊的深夜暖汤",
+    "animaCaption": "She sits on a wooden stool at a night ramen counter, lifting a steaming ceramic bowl in both hands while looking down at the broth with puffed cheeks. A chopstick holder, chili oil jar, and paper napkin sit beside the bowl on the worn wood counter. Condensation rings, stray sesame seeds, a wooden ladle, and a damp cloth clutter the counter edge. Hanging paper lanterns frame the left side, empty stools run along the right wall, and glowing alley signs recede into the damp background. Warm lantern light contrasts with deep blue night shadows and rising steam from a candid angled view.",
+    "mossCharacterBox": [
+      0.15,
+      0.25,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming ceramic ramen bowl held near the front of the worn wooden counter",
+        "bbox": [
+          0.56,
+          0.34,
+          0.8,
+          0.6
+        ]
+      },
+      {
+        "caption": "glowing red paper lanterns hanging beneath the stall eaves on the left",
+        "bbox": [
+          0.06,
+          0.04,
+          0.48,
+          0.24
+        ]
+      },
+      {
+        "caption": "bamboo chopstick holder and condiment jars lined up on the right side of the counter",
+        "bbox": [
+          0.58,
+          0.66,
+          0.88,
+          0.92
+        ]
+      }
+    ]
   }
 }

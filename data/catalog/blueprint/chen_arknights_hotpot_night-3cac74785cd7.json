@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_hotpot_night",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 539,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:12:34.754508900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "举筷捞起热汤里的菜",
-    "camera": "three quarter view, medium shot",
+    "action": "坐在靠窗的红色圆凳上微微前倾，握紧竹筷从滚沸的红汤铜锅中稳稳夹起鲜嫩青菜，神情松弛专注。",
+    "camera": "Diagonal waist-up framing across the bubbling copper pot, glowing street lanterns framed softly behind the steam-clouded diner window.",
     "category": "泰拉日常",
     "characterId": "chen_arknights",
     "coverageTags": [
@@ -16,27 +16,42 @@
     "description": "热气腾腾的九宫格牛油火锅桌前，陈熟练地用筷子捞起烫得刚刚好的脆毛肚放进你的香油碟里。她擦了擦鼻尖被辣出的细汗，笑着调侃——「这可是特辣的龙门老火锅！博士，要是吃不了辣可千万别硬撑，我特意给你点了冰豆奶。」",
     "id": "chen_arknights_hotpot_night",
     "lighting": "桌灯把铜锅和深青花衫照暖，蒸汽在后排木隔扇前透亮",
-    "location": "龙门街边小馆",
+    "location": "深夜烟火气氤氲的龙门街边小馆木桌",
     "mood": "难得的放松",
     "negativeTokens": [],
     "outfitId": "street_gourmet_casual",
-    "promptProse": "Across the table in a narrow Lungmen hotpot shop, Ch’en lowers a curled piece of honeycomb tripe toward the guest's shallow oil dish with a single pair of dark chopsticks. Her other hand holds a cold glass of soy milk, with droplets beading beneath her fingers. The open teal camp shirt has small red leaf motifs and a soft white ribbed layer beneath. A divided copper pot fills the near corner of the table. Warm light catches the steam, and the wooden dividers and other empty tables run into the far side of the restaurant.",
+    "promptProse": "Seated forward on a worn diner stool in a bustling night-side eatery, she leans toward the center of a scarred wooden table where a divided copper hotpot bubbles furiously. Holding bamboo chopsticks with steady practiced precision, she lifts crisp leafy greens dripping with aromatic crimson broth through dense ribbons of fragrant steam. Her dark dragon horns catch faint golden reflections from overhanging paper lanterns while her gaze remains fixed on the simmering pot. Surrounding ceramic dishes hold thinly sliced mushrooms, tofu cubes, dipping sauces, and tall tumblers of chilled tea sparkling under warm tungsten bulbs. Outside the fogged storefront glass, streaks of neon signage glow softly along the humid city lane.",
     "promptTokens": [
-      "sitting",
-      "hotpot",
-      "holding chopsticks",
-      "bowl",
-      "drinking glass",
-      "condensation",
-      "restaurant",
-      "table",
-      "lantern",
-      "steam",
-      "smile",
-      "three quarter view",
-      "medium shot"
+      "street eatery",
+      "nighttime",
+      "seated pose",
+      "leaning forward",
+      "divided hotpot",
+      "bubbling broth",
+      "rising steam",
+      "bamboo chopsticks",
+      "dragon horns",
+      "downward gaze",
+      "focused expression",
+      "wooden table",
+      "ceramic plates",
+      "sliced mushrooms",
+      "tofu cubes",
+      "dipping sauce",
+      "iced tea glass",
+      "paper lanterns",
+      "warm tungsten light",
+      "fogged window",
+      "neon street lights",
+      "cozy atmosphere",
+      "diagonal waist-up",
+      "rich steam diffusion",
+      "amber highlights",
+      "culinary scene",
+      "shallow depth of field",
+      "anime illustration"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "restaurant",
       "hotpot",
@@ -48,6 +63,41 @@
     ],
     "timeOfDay": "夜晚",
     "title": "陈 · 火锅小聚",
-    "animaCaption": "Her right hand holds a single pair of chopsticks with a curled piece of tripe just above the viewer's dipping dish. Her left hand stays wrapped around a cold glass as steam rises from the divided pot."
+    "animaCaption": "Seated forward at a scarred wooden table inside a lively late-night eatery, she leans over a bubbling divided copper hotpot. Using bamboo chopsticks, she lifts fresh greens from the steaming crimson broth as warm mist swirls upward. Her dragon horns gleam softly under hanging paper lanterns while her gaze stays focused downward on the simmering pot. Small ceramic plates of mushrooms, tofu, sauces, and chilled tea tumblers crowd the table. Neon lights blur behind fogged window glass in diagonal waist-up framing.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "copper hotpot",
+        "bbox": [
+          0.56,
+          0.34,
+          0.88,
+          0.72
+        ]
+      },
+      {
+        "caption": "ceramic side dishes",
+        "bbox": [
+          0.64,
+          0.08,
+          0.86,
+          0.32
+        ]
+      },
+      {
+        "caption": "hanging paper lantern",
+        "bbox": [
+          0.06,
+          0.76,
+          0.34,
+          0.94
+        ]
+      }
+    ]
   }
 }

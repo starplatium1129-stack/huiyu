@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mudrock_arknights_apple_for_clay_friend",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3933,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "pc_mudrock_arknights_apple_for_clay_friend",
     "characterId": "mudrock_arknights",
@@ -13,27 +13,41 @@
     "category": "泰拉日常",
     "description": "长桌边，泥岩把削好的苹果片往小泥偶旁边推了一点，好像真在给它留午茶。水洗炭灰连帽衫落在手腕上，金属绳头碰响杯碟。桌边的泥偶还没干，她挪苹果时特意没有蹭到它。",
     "location": "罗德岛公共休息长桌",
-    "action": "把手里削好的苹果片递到刚做好的一排小泥偶旁边。",
+    "action": "坐在长桌旁低头把削好的苹果片轻轻递到一排小泥偶旁边，神情柔和宁静",
     "timeOfDay": "下午",
     "lighting": "soft window light",
-    "camera": "cowboy shot, from side",
+    "camera": "slightly high three-quarter framing, soft afternoon light",
     "mood": "温和",
     "promptTokens": [
-      "table",
-      "sitting",
-      "apple",
-      "plate",
-      "hoodie",
-      "window",
-      "looking down",
-      "indoors",
-      "day",
-      "sunlight",
-      "cowboy shot",
-      "from side"
+      "communal wooden table",
+      "handmade clay figurines",
+      "sliced apple",
+      "white ceramic plate",
+      "apple peel curls",
+      "seated pose",
+      "leaning forward",
+      "downward gaze",
+      "gentle smile",
+      "sunlit lounge",
+      "afternoon sunlight",
+      "frosted glass wall",
+      "brushed concrete floor",
+      "potted indoor plant",
+      "quiet atmosphere",
+      "warm daylight",
+      "clay smudges",
+      "metal chair frame",
+      "wood grain texture",
+      "minimalist interior",
+      "three quarter framing",
+      "elevated angle",
+      "soft shadows",
+      "tactile craft",
+      "peaceful moment",
+      "shallow depth"
     ],
-    "promptProse": "At the lounge table she slides a slice of red apple beside a row of freshly shaped clay figures. She leaves the slice by the smallest figure without disturbing the soft clay.",
-    "animaCaption": "She leaves the apple beside the smallest figure without touching the wet clay.",
+    "promptProse": "Seated comfortably at a wide pale-timber communal table in a sunlit lounge, she leans forward with steady, gentle posture. Her fingers carefully set a freshly sliced crescent of crisp red apple beside a row of tiny handmade clay figurines lined up across the wood. Looking down toward her small sculpted companions, she wears a quiet, tender smile softening her features. Pale afternoon sunlight slants across the brushed concrete floor and metal table legs, highlighting a paring knife, white ceramic plate, and tiny damp smudges of earth. Potted indoor greenery and frosted hallway glass softly blur behind the peaceful workspace.",
+    "animaCaption": "She sits at a pale wooden communal table in a calm sunlit lounge, leaning forward to place a sliced apple crescent beside a row of small handmade clay figurines. Her eyes remain lowered in quiet focus on the tiny sculptures, softened by a tender, peaceful smile. Slanted afternoon light from nearby frosted glass highlights fine wood grain, a white ceramic plate, red apple peel curls, and small smudges of clay. Minimal metal chairs and potted indoor plants form a clean, uncluttered background across the room. The elevated three-quarter framing preserves both her gentle gesture and the full row of clay figures.",
     "sceneTags": [
       "table",
       "sitting",
@@ -55,6 +69,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.14,
+      0.2,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "row of tiny handmade clay figurines on wooden table",
+        "bbox": [
+          0.54,
+          0.54,
+          0.72,
+          0.84
+        ]
+      },
+      {
+        "caption": "white ceramic plate with sliced apple and peel",
+        "bbox": [
+          0.6,
+          0.34,
+          0.78,
+          0.54
+        ]
+      },
+      {
+        "caption": "wide pale-timber communal table surface",
+        "bbox": [
+          0.52,
+          0.02,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

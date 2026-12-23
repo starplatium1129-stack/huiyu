@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_sfw_b9_02",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1728,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "dorothy_nikke_sfw_b9_02",
-    "title": "桃乐丝 · 休息室里的旧书签",
+    "title": "桃乐丝 · 午后休息室的旧书签",
     "category": "日常生活",
     "characterId": "dorothy_nikke",
     "outfitId": "sfw_refined_daily",
-    "description": "桃乐丝穿烟粉开衫坐在休息室沙发边，从书中取出一枚微旧的金属书签。她用软布慢慢擦亮边缘，紫眸认真停在磨损的小角上，平日周到的迎宾笑容换成安静的沉思。",
-    "location": "休息室沙发旁",
-    "action": "用软布擦亮旧书签，凝视磨损的一角。",
+    "description": "优雅安静的午后休息室内，她斜坐在米色软绒沙发角落，用软布轻拭泛着微光的金属旧书签。",
+    "location": "采光柔和的典雅休息室沙发旁",
+    "action": "端正又松弛地斜坐在软绒沙发上，双手拿着浅色软布细心擦亮磨损的旧书签，垂眸注视细节",
     "timeOfDay": "afternoon",
-    "lighting": "soft side-window light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "午后斜阳穿过拱形玻璃窗洒落在茶几瓷器与绒面靠垫上",
+    "camera": "优雅斜侧构图，保留宽阔柔和的背景虚化",
+    "mood": "高贵从容、淡淡追忆",
     "sceneTags": [
       "lounge",
       "sofa",
@@ -29,20 +29,39 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "She holds the worn metal bookmark in one hand and polishes its edge with the cloth in the other. Side-window light catches the scuffed corner beside the open book.",
+    "promptProse": "She sits gracefully angled on a plush cream lounge sofa, gently polishing a tarnished brass bookmark with a soft lint-free cloth while lowering her gaze off-camera onto its worn corner. An ornate gilt-trimmed coffee table, a delicate bone-china teacup resting on a saucer, and an open antique poetry volume anchor the foreground. Subtle details include a small tin of polishing balm, a folded paper note tucked inside the pages, and a few dried camellia petals resting beside the vase. To the left rise tall arched glass windows overlooking manicured sunlit hedges, to the right stands a pale fluted marble pillar, and behind her fades a chandelier-lit drawing room. Warm golden afternoon light contrasts cleanly with soft cool marble shadows as fine dust drifts gently in the sunbeam, framed from a candid angled three-quarter view.",
     "promptTokens": [
-      "lounge",
-      "metal bookmark",
-      "cloth",
-      "sitting",
-      "holding bookmark",
-      "polishing",
-      "open book",
-      "window light",
-      "medium shot"
+      "sitting angled on sofa",
+      "polishing bookmark",
+      "off-camera gaze",
+      "looking down at hands",
+      "elegant lounge room",
+      "plush cream sofa",
+      "brass bookmark",
+      "soft polishing cloth",
+      "gilt coffee table",
+      "bone-china teacup",
+      "antique poetry book",
+      "dried camellia petals",
+      "balm tin",
+      "folded paper note",
+      "arched glass windows",
+      "sunlit hedges",
+      "fluted marble pillar",
+      "distant chandelier",
+      "golden afternoon light",
+      "cool marble shadows",
+      "floating dust",
+      "nostalgic serenity",
+      "refined grace",
+      "three-quarter angle",
+      "candid framing",
+      "depth of field",
+      "soft bokeh",
+      "classical interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -50,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand holds the worn bookmark while the other polishes its edge with the cloth."
+    "animaCaption": "She sits angled on a plush cream sofa, polishing a tarnished brass bookmark with a soft cloth while looking down off-camera at its worn edge. A gilt coffee table, bone-china teacup, and open poetry book anchor the foreground. Polishing balm, a folded paper note, and dried camellia petals add subtle detail. Arched windows overlooking hedges rise left, a marble pillar stands right, and a drawing room blurs behind. Golden afternoon rays meet cool marble shadows as dust floats, shot from a three-quarter candid angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "bone-china teacup and open book on gilt table",
+        "bbox": [
+          0.6,
+          0.56,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall arched windows overlooking sunlit hedges",
+        "bbox": [
+          0.06,
+          0.03,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "fluted marble pillar on the right",
+        "bbox": [
+          0.08,
+          0.72,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

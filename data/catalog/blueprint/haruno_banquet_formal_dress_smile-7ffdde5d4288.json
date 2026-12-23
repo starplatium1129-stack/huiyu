@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "haruno_banquet_formal_dress_smile",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 371,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "haruno_banquet_formal_dress_smile",
-    "title": "雪之下阳乃 · 晚宴幕间的独处",
+    "title": "雪之下阳乃 · 晚宴幕间的壁龛独处",
     "category": "专属羁绊",
     "characterId": "yukinoshita_haruno",
     "outfitId": "sfw_refined_daily",
-    "description": "晚宴厅外的安静壁龛，阳乃穿墨蓝缎面西装和象牙色高领衬衫，侧坐在绒椅扶手边。她摘下一枚耳夹放进掌心，望着镜面之外的走廊，营业式笑容终于松下来；暖灯只照亮她与手中小小的银色光点。",
-    "location": "晚宴厅外壁龛",
-    "action": "摘下耳夹放在掌心，坐着望向安静走廊。",
+    "description": "喧嚣晚宴厅外的石质壁龛显得格外安静，她悠然坐在软垫长凳上，放松双肩望向长廊尽头的柔和灯影。",
+    "location": "晚宴厅外侧的欧式壁龛与安静长廊",
+    "action": "斜坐在晚宴厅外壁龛的绒面长凳上，一手轻搭在膝侧桌面，微微侧头望向幽静的长廊灯光。",
     "timeOfDay": "night",
-    "lighting": "warm wall lamp",
-    "camera": "medium shot",
-    "mood": "名媛伪装、戴着面具起舞",
+    "lighting": "廊道尽头的水晶壁灯与微凉月色交汇，在石雕壁龛边缘投下柔和而雅致的阴影。",
+    "camera": "略带远景呼吸感的斜侧构图，拱形石框作为自然前景引导视线。",
+    "mood": "从容、疏离、微醺、幕间静夜",
     "sceneTags": [
       "sitting",
       "armchair",
@@ -31,23 +31,34 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Seated at the velvet chair's edge, Haruno holds the removed clip-on earring in her palm and looks along the quiet corridor, her social smile easing into fatigue. The wall lamp picks out the small silver glint.",
+    "promptProse": "She sits back comfortably on a velvet-cushioned stone bench tucked inside an arched hallway alcove, resting one hand lightly on her lap while turning her gaze down the quiet corridor outside the banquet hall. A slender champagne flute, a folded cream program card, and a tiny porcelain dish sit on a narrow marble side ledge in the foreground. Subtle evening details include a half-empty carafe of sparkling water, faint candlelight reflections on the wall, and a stray fallen white petal on the tile. To the left carved stone pillars frame the dimmer recess, to the right tall arched doorways leak distant golden hall light, and checkered marble flooring extends into the shadowy background. Cool moonlight mingles with warm distant chandeliers as sheer hallway drapery sways faintly, captured from a candid angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "fully clothed",
-      "blue satin tuxedo",
-      "ivory silk blouse",
-      "earring",
-      "sitting",
-      "alcove",
-      "lamp",
-      "medium shot",
-      "holding earring",
-      "tired",
-      "looking away",
-      "night",
-      "wall lamp"
+      "sitting on bench",
+      "relaxed posture",
+      "off-camera gaze",
+      "looking down corridor",
+      "arched stone alcove",
+      "quiet banquet hallway",
+      "velvet cushion",
+      "champagne flute",
+      "program card",
+      "porcelain dish",
+      "marble side ledge",
+      "sparkling water carafe",
+      "fallen white petal",
+      "carved stone pillars",
+      "checkered marble floor",
+      "distant golden glow",
+      "cool moonlight",
+      "warm chandelier spill",
+      "swaying drapery",
+      "serene solitude",
+      "refined evening mood",
+      "calm expression",
+      "candid angled framing",
+      "architectural depth",
+      "soft bokeh",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
@@ -59,7 +70,7 @@
       "mirror",
       "guests"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -69,7 +80,42 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Fully clothed in her midnight-blue satin tuxedo jacket over an ivory silk blouse, Haruno sits in the quiet alcove holding her removed earring in her palm beneath the wall lamp.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits on a velvet bench inside an arched alcove, gazing calmly down the quiet corridor outside a banquet hall. A champagne flute, cream program card, and small porcelain dish sit on a marble ledge. A water carafe, flickering reflections, and a fallen white petal scatter nearby. Carved pillars frame the left recess, golden hall doorways glow on the right, and checkered marble stretches behind. Cool moonlight blends with warm distant light in a candid angled view.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.88,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "narrow marble side ledge with champagne flute and program card",
+        "bbox": [
+          0.58,
+          0.14,
+          0.9,
+          0.42
+        ]
+      },
+      {
+        "caption": "carved stone arch and pillar framing the alcove left side",
+        "bbox": [
+          0.06,
+          0.03,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "golden-lit arched doorway and checkered marble hallway on the right",
+        "bbox": [
+          0.12,
+          0.7,
+          0.84,
+          0.96
+        ]
+      }
+    ]
   }
 }

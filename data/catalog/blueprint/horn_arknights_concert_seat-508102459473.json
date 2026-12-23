@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_concert_seat",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3002,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "horn_arknights_concert_seat",
     "characterId": "horn_arknights",
@@ -12,11 +12,11 @@
     "title": "号角 · 演出开始前",
     "category": "泰拉日常",
     "description": "大厅灯光渐暗，她合上节目单，确认手机已经静音。音乐响起前，她朝你点了点头。",
-    "location": "音乐厅",
-    "action": "坐在座位上看节目单",
+    "location": "灯光柔和的音乐厅坐席区",
+    "action": "安静坐在音乐厅软椅座位上，低头仔细翻阅手中的演出节目单",
     "timeOfDay": "夜晚",
     "lighting": "柔和厅灯",
-    "camera": "中景，节目单和座椅同框",
+    "camera": "wide sweeping diagonal view along the curved row of velvet auditorium seats, glowing golden chandelier bokeh glittering high above",
     "mood": "期待",
     "sceneTags": [
       "sitting",
@@ -25,26 +25,81 @@
       "soft lighting",
       "medium shot"
     ],
-    "promptProse": "Sitting in the plush crimson velvet orchestra seats of an opulent symphony hall before the overture, Horn studies an embossed gold-trimmed musical program under the warm illumination of a soaring crystal chandelier. Surrounding tier balconies, gilded moldings, and the low hum of gathering concertgoers frame her composed, serene profile.",
-    "animaCaption": "Seated in a crimson velvet orchestra chair before the performance begins, she reads a gold-trimmed concert program held open in her lap. Warm light from a soaring crystal chandelier highlights the gilded balconies around her.",
+    "promptProse": "Inside a grand tiered concert hall moments before the performance begins, she sits upright and composed in a plush crimson velvet seat. Both hands hold open a crisp folded concert program booklet resting softly above her lap while her calm gaze reads through the evening repertoire. Warm golden sconce light ripples across carved balcony railings and curving rows of cushioned seats trailing softly toward the illuminated wooden stage. Tall brass balustrade fixtures and faint murmuring silhouettes blur gently in the distant orchestra tiers behind her. Anticipation hangs warmly in the spacious hall, framing a poised, unhurried pause amid classical splendor.",
+    "animaCaption": "Seated gracefully in a plush red velvet chair inside an ornate concert auditorium, she quietly studies an open paper program booklet. Her composed eyes stay lowered across the printed notes as warm golden chandelier light bathes the polished armrests and her profile. Sweeping curved rows of empty and occupied auditorium seats descend smoothly toward the glowing orchestral stage edge. Gilded balcony trims and rich acoustic wood paneling shimmer softly across the lofty hall background. The refined evening atmosphere feels hushed, dignified, and full of calm anticipation.",
     "promptTokens": [
-      "sitting",
-      "symphony hall orchestra seat",
-      "crimson velvet chair",
-      "gold-trimmed concert program",
-      "crystal chandelier glow",
-      "gilded tier balconies",
-      "ornate architecture",
-      "evening formal atmosphere",
-      "medium shot"
+      "concert hall",
+      "evening",
+      "seated in velvet",
+      "crimson auditorium seat",
+      "program booklet",
+      "reading program",
+      "wooden armrests",
+      "gilded balconies",
+      "brass railings",
+      "warm chandelier light",
+      "acoustic wood panels",
+      "tiered seating",
+      "distant stage",
+      "soft bokeh",
+      "composed posture",
+      "downward gaze",
+      "calm expression",
+      "diagonal wide shot",
+      "grand architecture",
+      "golden glow",
+      "deep shadows",
+      "refined mood",
+      "classical elegance",
+      "quiet anticipation",
+      "rich textures",
+      "ambient lighting",
+      "depth of field",
+      "formal interior",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "concert program",
+        "bbox": [
+          0.54,
+          0.38,
+          0.72,
+          0.58
+        ]
+      },
+      {
+        "caption": "velvet auditorium seat",
+        "bbox": [
+          0.24,
+          0.14,
+          0.94,
+          0.72
+        ]
+      },
+      {
+        "caption": "gilded balcony",
+        "bbox": [
+          0.04,
+          0.64,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

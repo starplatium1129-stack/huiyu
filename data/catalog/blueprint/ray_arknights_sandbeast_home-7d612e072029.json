@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_sandbeast_home",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2906,
   "createdAt": "2026-11-04T04:21:58.632181200+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "ray_arknights_sandbeast_home",
     "characterId": "ray_arknights",
@@ -12,11 +12,11 @@
     "title": "莱伊 · 沙箱的新角落",
     "category": "泰拉日常",
     "description": "她把几块小石头挪到沙箱另一边，留出一条干净的通道。沙地兽从沙里探出头，莱伊便停手等它自己过来。",
-    "location": "宿舍",
-    "action": "整理沙地兽沙箱中的小石头",
+    "location": "温暖明亮的宿舍房间角落",
+    "action": "跪坐在地毯上俯身细心整理沙地兽沙箱中的平滑小石头",
     "timeOfDay": "上午",
     "lighting": "宿舍窗光",
-    "camera": "中景，沙箱与人物同框",
+    "camera": "low-angle wide room composition beside the shallow wooden sandbox, gentle morning beams falling warmly across fine pale desert sand and rounded pebbles",
     "mood": "专注",
     "sceneTags": [
       "kneeling",
@@ -27,21 +27,42 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Kneeling beside a large wooden terrarium in her cozy living quarters, Ray meticulously arranges smooth river pebbles and dry twigs inside a clean sand enclosure for her pet sandbeast. Warm desk lamp light illuminates the powdery golden sand, fresh succulent treats, and the content little critter nuzzling her hand.",
-    "animaCaption": "Kneeling beside the wooden sand terrarium, she arranges smooth river pebbles in the powdery golden sand while her pet sandbeast nuzzles her hand. Soft warm desk lamplight wraps her cozy quarters in gentle calm.",
+    "promptProse": "In a bright quiet corner of a cozy dormitory room bathed in gentle morning sunlight, she kneels carefully beside a low handcrafted wooden sandbox filled with fine pale sand. Both hands reach down gently to arrange smooth rounded river pebbles and a tiny weathered piece of driftwood into a neat sheltered corner for her sandbeast. A soft, quiet attentiveness rests across her expression as her gaze stays fixed peacefully downward on the small textured habitat. A woven rug, small terracotta dish, and neatly stacked supply boxes line the timber floorboards right beside her. Warm diagonal sunbeams illuminate floating dust motes above the smooth sand ripples, creating a tender, earthy moment of everyday care.",
+    "animaCaption": "Kneeling comfortably on a soft woven rug in her sunlit dormitory corner, she carefully places smooth pale pebbles inside a shallow wooden sandbox. Her gentle focused gaze studies the miniature sandy nook, arranging small stones and dry twigs with patient affection. Bright morning sunlight slants warmly across sculpted sand ripples, a tiny ceramic water bowl, and neatly placed wooden tools nearby. Cozy dormitory shelving and simple potted desert succulents frame the quiet indoor background softly. The tranquil morning scene feels grounded, gentle, and lovingly tended.",
     "promptTokens": [
-      "wooden pet terrarium",
-      "kneeling beside sand enclosure",
-      "arranging river pebbles",
-      "pet sandbeast nuzzling hand",
-      "powdery golden sand",
-      "warm desk lamp light",
-      "cozy domestic living quarters",
-      "affectionate gentle care",
-      "medium shot"
+      "dormitory corner",
+      "morning",
+      "kneeling on rug",
+      "wooden sandbox",
+      "fine pale sand",
+      "smooth pebbles",
+      "arranging stones",
+      "driftwood piece",
+      "sand ripples",
+      "ceramic water bowl",
+      "woven rug",
+      "supply boxes",
+      "wooden shelves",
+      "desert succulents",
+      "sunbeams",
+      "floating dust",
+      "downward gaze",
+      "quiet attentiveness",
+      "gentle hands",
+      "low-angle",
+      "wide shot",
+      "earthy palette",
+      "soft shadows",
+      "everyday care",
+      "cozy room",
+      "natural light",
+      "depth of field",
+      "peaceful atmosphere",
+      "morning calm",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -50,6 +71,41 @@
     "compositionIntent": "single",
     "characterTokens": [
       "sandbeast (arknights)"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden sandbox",
+        "bbox": [
+          0.52,
+          0.36,
+          0.92,
+          0.9
+        ]
+      },
+      {
+        "caption": "smooth pebbles",
+        "bbox": [
+          0.62,
+          0.5,
+          0.78,
+          0.72
+        ]
+      },
+      {
+        "caption": "potted succulents",
+        "bbox": [
+          0.14,
+          0.04,
+          0.48,
+          0.24
+        ]
+      }
     ]
   }
 }

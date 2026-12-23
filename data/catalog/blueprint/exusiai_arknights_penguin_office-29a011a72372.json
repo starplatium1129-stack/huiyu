@@ -1,43 +1,52 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_penguin_office",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 626,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "把脚翘在桌上，比了个耶",
-    "camera": "playful slightly low tilted three-quarter full-body office angle looking past parcel-cluttered desk and raised boots, dutch angle",
+    "action": "往后仰靠在办公转椅上把双脚轻松搭上桌面，单手比出俏皮手势望向窗外都市霓虹灿笑",
+    "camera": "Dynamic tilted-horizon interior shot framing lively cluttered office shelves, warm desk lamps, and bright city skyline.",
     "category": "泰拉都市",
     "characterId": "exusiai_arknights",
     "description": "龙门企鹅物流杂乱却充满活力的安全屋里，能天使大咧咧地把双腿翘在办公桌上，手里拿着吃了一半的苹果派，冲着镜头比出一个大大的剪刀手，头顶金色的萨科塔光环闪闪发亮——「哟！老板！今天企鹅物流的特快派送任务又提前搞定啦！待会儿要不要一起去吃特大号苹果派庆祝一下？」",
     "id": "exusiai_arknights_penguin_office",
     "lighting": "bright office light",
-    "location": "企鹅物流办公室",
+    "location": "堆满快递纸箱与霓虹招牌的企鹅物流都市办公室",
     "mood": "元气乐天",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Shot from a playful slightly low, gently tilted three-quarter full-body perspective beside the parcel-strewn Penguin Logistics desk, Exusiai kicks her legs up holding a half-eaten pie in one hand and flashing a lively peace sign with the other in bright office daylight.",
+    "promptProse": "She leans far back in a padded swivel chair inside a lively, cluttered urban logistics office packed tightly with stacked parcel crates and humming desk monitors. Kicking her legs casually up onto the scratched wooden desk corner, she flashes a playful peace sign sideways toward the bright city window while beaming effortlessly. Crisp afternoon daylight mixes with cheerful glow from colorful neon wall decals, a hanging logistics corkboard, and a half-finished carton of chilled fruit juice nearby. Beyond the wide window blinds, dense mid-rise skyscrapers sparkle vividly under clear blue daytime skies. Energetic urban charm and carefree rebel warmth burst brightly from every messy corner.",
     "promptTokens": [
       "1girl",
       "solo",
-      "legs up",
-      "pie",
+      "leaning back",
+      "swivel chair",
+      "feet on desk",
       "peace sign",
-      "office",
-      "full body",
-      "reclining",
-      "holding food",
-      "desk",
-      "parcels",
-      "paperwork",
-      "bright lighting",
-      "slightly low angle",
-      "dutch angle",
-      "three-quarter view",
-      "depth of field"
+      "cheerful grin",
+      "looking at window",
+      "logistics office",
+      "parcel crates",
+      "desk monitors",
+      "corkboard",
+      "neon sign",
+      "wall stickers",
+      "juice carton",
+      "window blinds",
+      "city skyline",
+      "daytime",
+      "indoor",
+      "upbeat energy",
+      "cluttered desk",
+      "dynamic angle",
+      "vivid colors",
+      "modern urban",
+      "crisp daylight",
+      "carefree mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "office",
       "penguin_logistics",
@@ -51,6 +60,41 @@
     ],
     "timeOfDay": "白天",
     "title": "能天使 · 企鹅物流",
-    "animaCaption": "Shot from a playful slightly low tilted three-quarter full-body angle beside the cluttered Penguin Logistics desk, Exusiai lounges with boots propped up flashing a peace sign with one hand and half-eaten apple pie in the other."
+    "animaCaption": "Tipped comfortably back inside a bustling courier office overflowing with brown delivery boxes, she kicks her legs lazily up across the cluttered desk edge. Flashing a bright cheerful peace sign toward the open window side, she grins effortlessly amid ringing monitors, pinned route maps, and scattered shipping receipts. Crisp daylight pours past angled blinds to mix vibrantly with glowing neon signage and colorful wall stickers across concrete pillars. Gleaming city skyline towers rise cleanly outside beneath bright daytime clouds. Lively upbeat energy, energetic tilted framing, warm chaotic office charm, vivid modern colors.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "cluttered wooden office desk holding glowing monitors and crates",
+        "bbox": [
+          0.56,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "stacked brown delivery boxes beside a corkboard route map",
+        "bbox": [
+          0.1,
+          0.02,
+          0.62,
+          0.3
+        ]
+      },
+      {
+        "caption": "wide office window framing sparkling daytime city skyscrapers",
+        "bbox": [
+          0.04,
+          0.66,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

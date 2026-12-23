@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "jeanne_nsfw_bed_supine_devotion",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 239,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "jeanne_nsfw_bed_supine_devotion",
-    "title": "圣女贞德 · 纯白花嫁床褥与开档战袍柔情仰卧",
+    "title": "圣女贞德 · 锦缎华盖床榻的柔光静卧",
     "category": "成人私密",
     "characterId": "jeanne_d_arc",
     "description": "纯白婚纱半褪堆在腰际，头纱散乱铺展在床褥上。贞德身着纯白开档蕾丝内裤柔情仰卧，修长白皙的双腿曲起大开，毫无保留地展现着水光盈盈的粉嫩私密处。她双手轻捧着自己饱满微颤的雪白双乳，金发散乱如融化的金河，在烛光下双眸含泪泛着幸福微光，发出深情细碎的轻喘。",
-    "location": "新婚寝室锦缎大床",
-    "action": "婚纱半褪身着开档蕾丝仰卧大开双腿，双手捧胸轻揉乳晕，金发散铺枕席，含泪浅笑",
+    "location": "垂落轻柔纱幔、摇曳烛火的古典寝室锦缎大床",
+    "action": "安静仰卧在铺满白色花瓣的锦缎枕席间，一手轻按胸前心口，微仰下巴闭目噙着温柔含泪的浅笑",
     "timeOfDay": "深夜",
     "lighting": "床头烛光暖焰勾勒香汗与泪光的高光",
-    "camera": "full-body shot, first-person view, from above",
+    "camera": "graceful diagonal high-angle frame showcasing the draped canopy silk, scattered white petals, and glowing candelabra，宽画幅",
     "mood": "圣洁奉献、深情沉沦",
     "sceneTags": [
       "nsfw",
@@ -29,30 +29,38 @@
       "bare_breasts",
       "hand_on_breast"
     ],
-    "promptProse": "Jeanne lies on the bridal bed with her gown loosened at her waist and veil across the pillows. She cups her bare breasts with her legs parted, candlelight catching happy tears in her eyes.",
+    "promptProse": "She rests gently reclined across soft ivory damask pillows inside a hushed classic bedchamber framed by flowing canopy drapes. Scattered pale white petals rest lightly across the rippling silk sheets around her shoulders and curled fingertips. With one hand resting tenderly near her heart, she tilts her face subtly toward the warm flickering candlelight off-camera, holding a serene, glistening smile full of quiet devotion. Tall silver candelabra glow softly beside carved mahogany posts, painting rich amber highlights over textured embroidery and arched leaded windows. Cool silver moonlight drifts faintly through translucent curtains, softening the room into an intimate, timeless sanctuary.",
     "nsfwProse": "",
     "promptTokens": [
-      "square neckline",
-      "princess seams",
-      "1girl",
-      "solo",
-      "white wedding dress",
-      "bridal veil",
-      "partially clothed",
-      "white crotchless panties",
-      "bare breasts",
-      "hands on own breasts",
-      "spread legs",
-      "on back",
-      "bed",
-      "blush",
-      "candlelight",
-      "lying on back",
-      "veil on pillows",
-      "happy tears"
+      "classic canopy bedchamber",
+      "carved mahogany bedposts",
+      "reclining on pillows",
+      "ivory damask bedding",
+      "scattered white petals",
+      "translucent bed drapes",
+      "hand near heart",
+      "tender tearful smile",
+      "off-camera turned gaze",
+      "silver candelabra",
+      "warm flickering candlelight",
+      "arched leaded window",
+      "cool faint moonlight",
+      "textured silk sheets",
+      "amber shadow contrast",
+      "high diagonal angle",
+      "intimate serene mood",
+      "timeless romantic sanctuary",
+      "soft diffused highlights",
+      "rippling fabric folds",
+      "quiet night stillness",
+      "ornate carved headboard",
+      "pearlescent ivory tones",
+      "peaceful devotion",
+      "dreamy soft bokeh",
+      "gentle candle glow"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -62,6 +70,41 @@
       "h_cg",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her legs parted, the loosened gown stays at her waist while the veil lies across the pillows."
+    "animaCaption": "Within a serene classic canopy bedchamber illuminated by candlelight, she reclines peacefully against thick ivory damask pillows and rumpled silk bedding. Scattered white flower petals dot the pale sheets beside her relaxed hands, one resting softly near her heart. Her head turns gracefully toward the warm side glow with half-closed eyes and a tender, deeply moved smile. Flowing translucent drapes hang from tall carved wooden bedposts while arched stone windows admit faint midnight moonlight. Warm golden candelabra flames mingle gently with cool ivory shadows across the quiet devotional interior.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall silver candelabra with warm flickering flames",
+        "bbox": [
+          0.1,
+          0.74,
+          0.48,
+          0.94
+        ]
+      },
+      {
+        "caption": "ivory damask pillows and silk sheets scattered with white petals",
+        "bbox": [
+          0.38,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "flowing translucent canopy drape tied to a carved wooden bedpost",
+        "bbox": [
+          0.02,
+          0.02,
+          0.74,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "yuuka_r18_seminar_desk_after_hours",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 923,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "双手托腮支在办公桌前，千禧制服整洁得体，荧光计算器在案，蓝瞳含笑无奈温柔直视观众",
+    "action": "伏坐在堆满报表的办公桌前，双手轻托脸颊，桌上荧光计算器与账册整齐排开，温柔无奈地偏头望向身旁的台灯与账页",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "slightly low three-quarter deskside angle looking up as she leans forward from desk edge, cowboy shot",
+    "camera": "cozy desk-level three-quarter framing warmed by a glowing articulated lamp",
     "category": "成人",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "yuuka_r18_seminar_desk_after_hours",
     "kreaStyleHint": "",
     "lighting": "办公桌台灯柔和白光与深夜窗外深蓝夜色",
-    "location": "研讨会反锁的深夜办公室办公桌",
+    "location": "深夜灯火通明的研讨会安静办公桌前",
     "mood": "深夜相伴的默契依恋与知性娇嗔",
     "negativeTokens": [
       "from behind",
@@ -30,36 +30,39 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "millennium_uniform",
-    "promptProse": "Framed from a slightly low three-quarter angle beside the Seminar desk at night, Yuuka sits on the desk edge leaning slightly forward in her unbuttoned uniform revealing her collarbone, cleavage, and stockinged thighs under soft desk lamplight.",
+    "promptProse": "Seated late at night behind a wide seminar office desk littered with neat stacks of financial ledgers, she rests both elbows comfortably along the dark blotter and cradles her cheeks softly in her palms. Directly before her sit a faintly glowing digital calculator, crisp receipt slips, and a half-empty mug of lukewarm coffee ringed by pencil shavings. Her head tilts playfully aside toward the warm yellow desk lamp, holding an exasperated yet deeply affectionate smile shaped by long quiet hours together. Tall dark windows behind the filing cabinets reflect muted city lights under a deep navy sky while the rest of the office recedes into hushed shadows. Golden task lighting binds the workspace into an intimate, calm haven of quiet late-night diligence.",
     "promptTokens": [
-      "eye contact",
-      "dark blue hair",
-      "twintails",
-      "Millennium uniform",
-      "unbuttoned jacket",
-      "open blouse",
-      "delicate collarbone",
-      "cleavage",
-      "pencil skirt",
-      "black thighhighs",
-      "bare thighs",
-      "absolute territory",
-      "sitting on office desk edge",
-      "leaning forward",
-      "hands on desk",
-      "financial documents",
-      "calculator",
+      "solo",
+      "1girl",
+      "seated",
+      "leaning on desk",
+      "chin rest",
+      "hands on cheeks",
+      "looking aside",
+      "gentle smile",
+      "affectionate expression",
+      "soft blush",
+      "office desk",
+      "paper stacks",
+      "ledger sheets",
+      "digital calculator",
+      "ceramic mug",
       "desk lamp",
-      "night window",
-      "playful fond smile",
-      "blush",
-      "cowboy shot",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "pencils",
+      "filing cabinets",
+      "dark window",
+      "city lights",
+      "night",
+      "late hours",
+      "warm task light",
+      "deep shadows",
+      "amber glow",
+      "cozy atmosphere",
+      "intimate mood",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "office",
@@ -76,6 +79,41 @@
     ],
     "timeOfDay": "深夜",
     "title": "早濑优香 · 研讨会深夜办公桌的温柔督促",
-    "animaCaption": "Framed from a slightly low three-quarter angle beside her Seminar desk, she leans forward in her unbuttoned uniform revealing her collarbone and cleavage amid ledgers."
+    "animaCaption": "She rests her elbows comfortably on a busy office desk late at night, cradling both cheeks lightly in her hands. Neat stacks of printed ledgers, a glowing calculator, and a ceramic coffee mug spread cleanly before her under a warm desk lamp. Her affectionate, slightly weary smile turns gently toward the open ledger columns rather than the darkened office doorway. Dark glass windows reveal soft distant city bokeh behind orderly filing cabinets and rolling chairs. Focused golden lamplight creates a cozy, intimate atmosphere filled with quiet late-night devotion.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing digital calculator resting atop organized financial ledger sheets",
+        "bbox": [
+          0.64,
+          0.26,
+          0.92,
+          0.68
+        ]
+      },
+      {
+        "caption": "an articulated metal desk lamp radiating warm amber light",
+        "bbox": [
+          0.1,
+          0.04,
+          0.68,
+          0.3
+        ]
+      },
+      {
+        "caption": "dark office windows reflecting soft distant night city lights",
+        "bbox": [
+          0.06,
+          0.64,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

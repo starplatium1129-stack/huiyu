@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_r18_b6_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1605,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "fubuki_one_punch_r18_b6_03",
-    "title": "吹雪 · 晚宴修身绿礼服后背拉链崩坏的更衣事故",
+    "title": "吹雪 · 晚宴更衣间的冷静回眸",
     "category": "更衣事故",
     "characterId": "fubuki_one_punch",
-    "description": "为了撑起B级第一位的门面挑选了极度修身的深绿丝绒鱼尾礼服，却因臀部曲线过于丰腴导致背部拉链整条崩开。吹雪双手撑在梳妆台上，身体前倾塌腰，礼服从背后彻底大敞露出光滑丰满的美背，前胸布料被挤压得几乎把整对雪乳挤出衣领。她高贵冷艳的脸庞满是羞耻红晕，回头咬牙低吼——「要是敢泄漏半句……吹雪组绝对不会放过你！」",
-    "location": "英雄赞助晚宴更衣间·夜",
-    "action": "双手撑梳妆台前倾回眸礼服崩裂露玉背，巨乳溢出衣领，咬唇羞怒低吼",
+    "description": "夜间华贵的赞助晚宴更衣间内，她轻扶在铺满灯珠的大理石梳妆台前微侧身子，目光冷艳地落在镜面角落的请柬上。",
+    "location": "夜间奢华明亮的晚宴独立更衣间",
+    "action": "略微倾身倚靠在明亮的梳妆台边缘，指尖轻按温凉的大理石台面，微偏头望向镜台旁摊开的晚宴请柬与高脚香槟杯。",
     "timeOfDay": "night",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "intimate horizontal medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "环镜暖白灯泡营造出精致立体光影，深翡翠墙面泛着低调幽暗光泽。",
+    "camera": "略偏侧的斜角镜像构图，借由镜中倒影与前景香槟杯拉出电影质感。",
+    "mood": "冷艳、微恼、带着名流后台特有的华丽与静谧。",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,27 +30,40 @@
       "torn_clothes",
       "open_back"
     ],
-    "promptProse": "With the gown's rear zipper split open, she braces both hands on the vanity and looks back toward the viewer; the warm dressing-room light catches the exposed back and her embarrassed scowl.",
+    "promptProse": "She leans against the edge of a broad marble vanity inside a luxurious banquet dressing room at night, resting both hands firmly on the cool stone ledge while glancing off-camera toward an embossed invitation card with a sannoyed composed expression. Across the gleaming surface rest a flute of sparkling champagne, a crystal perfume decanter, and an open mirror catching bright bulb reflections. backstage clutter fills the frame, including two stray hairpins on a velvet tray, a damp tissue corner, golden dust in the light cone, and a tilted velvet cushion beside the stool. Left, deep emerald-painted panels sink into muted shadow, right, tall framed mirrors multiply glowing vanity lamps, and behind, a heavy closed oak door seals out the distant hall. Crisp warm fixture light balances cool slate reflections cleanly, in a candid angled side perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dark green velvet mermaid dress",
-      "torn clothes",
-      "open back",
-      "wardrobe malfunction",
-      "bent over",
-      "looking back",
-      "blush",
-      "vanity",
       "dressing room",
-      "medium shot",
-      "hands on vanity",
-      "embarrassed",
-      "scowl",
-      "warm lighting"
+      "night",
+      "photo background",
+      "marble vanity",
+      "leaning pose",
+      "off-camera gaze",
+      "composed glare",
+      "hands on desk",
+      "champagne flute",
+      "crystal decanter",
+      "compact mirror",
+      "embossed invitation",
+      "velvet tray",
+      "hairpins",
+      "framed mirrors",
+      "glowing vanity bulbs",
+      "emerald wall panels",
+      "oak door",
+      "luxurious calm",
+      "warm fixture light",
+      "cool slate reflections",
+      "dust particles",
+      "candid angled framing",
+      "side view",
+      "backstage mood",
+      "natural clutter",
+      "refined texture",
+      "depth of field",
+      "dramatic contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -63,6 +76,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Both hands brace on the vanity as she looks back over the gown's split rear zipper."
+    "animaCaption": "She leans against a broad marble vanity in a quiet banquet dressing room at night, hands braced on the stone while glancing off-camera toward an embossed invitation. A champagne flute, crystal decanter, and open compact sit on the desk. Stray hairpins, a velvet tray, and a tilted stool cushion add backstage detail. Emerald wall panels darken the left, glowing framed mirrors line the right, and a closed oak door fades behind her. Warm vanity light meets cool reflections in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall framed mirror lined with warm glowing vanity bulbs",
+        "bbox": [
+          0.09,
+          0.66,
+          0.7,
+          0.96
+        ]
+      },
+      {
+        "caption": "slender champagne flute and crystal decanter on marble",
+        "bbox": [
+          0.56,
+          0.68,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "embossed invitation card and velvet tray on counter edge",
+        "bbox": [
+          0.68,
+          0.08,
+          0.9,
+          0.3
+        ]
+      }
+    ]
   }
 }

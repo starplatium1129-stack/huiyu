@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_r18_rooftop_cooldown",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2829,
   "createdAt": "2026-10-31T04:39:58.773044+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "zeta_shadow_r18_rooftop_cooldown",
     "characterId": "zeta_shadow",
     "outfitId": "slime_bodysuit",
-    "title": "泽塔 · 屋顶任务后的乘凉",
+    "title": "泽塔 · 夏夜屋顶边缘的晚风乘凉",
     "category": "谍报秘辛",
-    "description": "盛夏任务归来，泽塔蹲在据点屋顶的阴影里，把史莱姆战服褪到腰间乘凉。金色的猫耳懒洋洋地垂着，长尾绕住脚踝——只有确认四下无人时，金豹才肯露出这样毫无防备的样子。",
-    "recommendedSize": "1152x1536",
-    "location": "阴影庭园据点屋顶·夏夜",
-    "action": "蹲在屋顶阴影里，战服半褪至腰间，猫耳垂落，尾巴绕住脚踝",
+    "description": "夏夜凉风习习的石质屋顶边缘，她蹲坐在通风矮墙阴影里，望向远方霓虹点缀的静寂城区灯火。",
+    "recommendedSize": "1536x960",
+    "location": "夏夜据点石质屋顶女儿墙阴影",
+    "action": "安静地蹲坐在屋顶矮墙内侧阴影中，双臂交叠轻搭石沿，微仰头享受拂面而来的清爽夜风",
     "timeOfDay": "夏夜",
-    "lighting": "summer night moonlight and distant town lights",
-    "camera": "medium shot, low angle",
-    "mood": "夏夜慵懒",
+    "lighting": "清冷银色月辉勾勒出屋顶轮廓与金属栏杆，远处城市灯火染红低垂夜云",
+    "camera": "低角度斜向远景构图，突出夏夜开阔与隐秘感",
+    "mood": "慵懒惬意、神秘静寂",
     "sceneTags": [
       "rooftop",
       "summer_night",
@@ -27,17 +27,36 @@
       "tail",
       "moonlight"
     ],
-    "promptProse": "Back from a summer mission, adult Zeta crouches in the rooftop shade with her slime bodysuit slipped down to her waist, golden cat ears drooping in the heat.",
+    "promptProse": "She crouches effortlessly atop a cool shadowed concrete ledge along a quiet rooftop parapet, folding her arms over the stone coping while gazing off-camera across the sleeping city skyline. The weathered stone railing, a humming steel ventilation unit, and a small glass water bottle resting beside her anchor the foreground. Small rooftop details include scattered windblown leaves, faint puddle rings drying near a floor drain, and coiled utility conduit running along the ledge. To the left drop shadowed terracotta gables toward narrow alleyways, to the right rise dark water towers against the starry sky, and behind her yawns the dimly lit roof access hatch. Cool silver moonlight cuts sharply against distant amber streetlamp haze as gentle summer gusts stir dry leaves, framed from a candid low diagonal wide angle.",
     "promptTokens": [
-      "rooftop",
-      "night",
-      "black bodysuit",
-      "pulled down bodysuit",
-      "topless",
-      "cat ears",
-      "cat tail",
-      "crouching",
-      "moonlight"
+      "crouching on ledge",
+      "arms on stone coping",
+      "off-camera gaze",
+      "looking at skyline",
+      "rooftop at night",
+      "stone parapet",
+      "steel ventilation unit",
+      "glass water bottle",
+      "windblown leaves",
+      "utility conduit",
+      "drying puddle",
+      "terracotta gables",
+      "water towers",
+      "roof access hatch",
+      "starry night sky",
+      "distant city lights",
+      "silver moonlight",
+      "amber streetlamp haze",
+      "summer breeze",
+      "cool shadows",
+      "quiet solitude",
+      "mysterious calm",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "cinematic night",
+      "atmospheric perspective"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -50,6 +69,41 @@
       "bodysuit pull"
     ],
     "nsfwProse": "",
-    "animaCaption": "Only the moon sees Zeta like this — guard down, ears down, cooling off above the sleeping town."
+    "animaCaption": "She crouches quietly on a shadowed rooftop parapet ledge, folding her arms along the stone coping while gazing off-camera across the night skyline. The weathered railing, steel ventilation unit, and small glass bottle anchor the foreground. Windblown leaves, drying puddles, and utility conduit add texture. Terracotta gables fall away left, water towers silhouette right, and a roof hatch sits behind. Silver moonlight contrasts with distant amber city haze as summer breeze moves leaves, shot from a low diagonal wide angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "steel ventilation unit on roof deck",
+        "bbox": [
+          0.46,
+          0.03,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "distant night skyline and city glow",
+        "bbox": [
+          0.16,
+          0.64,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "weathered stone parapet ledge",
+        "bbox": [
+          0.64,
+          0.52,
+          0.94,
+          0.94
+        ]
+      }
+    ]
   }
 }

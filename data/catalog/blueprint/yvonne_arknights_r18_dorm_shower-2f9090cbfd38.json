@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_r18_dorm_shower",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 743,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "浴室浴缸泡沫中撩水眨眼",
+    "action": "舒适地斜倚在盛满绵密彩虹泡沫的温水浴缸中，指尖轻拂水面挑起晶莹气泡并偏头眨眼微笑",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "cowboy shot",
+    "camera": "elevated angled framing, bright prism morning light",
     "category": "成人",
     "characterId": "yvonne_arknights",
     "coverageTags": [],
@@ -23,22 +23,36 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_bath_wrap",
-    "promptProse": "Yvonne raises a small splash from the bubble bath and gives the viewer a playful wink. Foam rests around the white wrap and her tail while morning light passes through the blinds.",
+    "promptProse": "Relaxing comfortably inside a gleaming white ceramic soaking tub filled generously with thick iridescent soap foam, she rests her back casually against the curved porcelain rim. One hand skims across the warm rippling water, lifting a cluster of translucent bubbles that catch tiny rainbow highlights in the morning air. Turning her face sideways toward the sunlit frosted window, she offers a bright playful wink softened by curling wisps of warm steam. Crisp daylight floods across pale pastel tiles, a wooden bath caddy holding botanical bottles, and a small hanging eucalyptus sprig. Soft lens bloom and airy reflections turn the private bath into a serene, luminous sanctuary.",
     "promptTokens": [
-      "adult",
-      "wet white wrap",
-      "see-through clothes",
-      "sunglasses",
-      "bubble bath",
-      "wink",
-      "sunlight",
-      "cowboy shot",
-      "splashing",
-      "water droplets",
-      "window blinds",
-      "morning light"
+      "sunlit bathroom",
+      "white soaking tub",
+      "iridescent soap bubbles",
+      "thick bath foam",
+      "reclining pose",
+      "playful wink",
+      "sideways gaze",
+      "rising steam",
+      "frosted morning window",
+      "rainbow prism light",
+      "pastel ceramic tiles",
+      "wooden bath caddy",
+      "botanical glass bottles",
+      "eucalyptus sprig",
+      "luminous daylight",
+      "airy atmosphere",
+      "water ripples",
+      "soft bloom",
+      "clean minimalist",
+      "morning freshness",
+      "elevated framing",
+      "shallow depth",
+      "warm water glow",
+      "glossy porcelain",
+      "serene sanctuary",
+      "soft reflections"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -52,7 +66,42 @@
       "daylight"
     ],
     "timeOfDay": "清晨",
-    "title": "伊冯 · 晨间浴缸彩虹泡泡",
-    "animaCaption": "She lifts a small splash from the bubbles as foam rests around her wrap and tail."
+    "title": "伊冯 · 晨光浴缸的彩虹泡泡",
+    "animaCaption": "She reclines inside a deep white soaking tub brimming with fluffy iridescent bubbles in a sunlit morning bathroom. Skimming one hand through the foam, she lifts delicate glowing bubbles toward a frosted window while offering a playful sideways wink. Bright morning rays catch curling wisps of steam, casting faint rainbow prisms across glossy ceramic wall tiles and frosted glass. A wooden bath caddy with frosted amber bottles rests cleanly across the far end of the tub. The elevated angled framing feels airy, clean, and serenely luminous.",
+    "mossCharacterBox": [
+      0.2,
+      0.22,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep white soaking tub filled with iridescent bubbles",
+        "bbox": [
+          0.38,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "wooden bath caddy holding frosted amber bottles",
+        "bbox": [
+          0.42,
+          0.64,
+          0.62,
+          0.94
+        ]
+      },
+      {
+        "caption": "sunlit frosted bathroom window with drifting steam",
+        "bbox": [
+          0,
+          0.06,
+          0.44,
+          0.5
+        ]
+      }
+    ]
   }
 }

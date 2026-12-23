@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3418,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "faln_touden_swimsuit_allure",
     "characterId": "faln_touden",
     "title": "法琳 · 潮间带大锅海鲜汤烹饪初尝",
     "category": "夏日海滩",
-    "action": "双手握着大木勺搅拌支在礁石滩简易篝火上的大铁锅，尝了一小口鲜热的清汤，满足地眯起双眼",
+    "action": "蹲坐在礁石旁双手握住大木勺搅拌篝火上的大铁锅，微眯双眼满足地轻嗅并品尝鲜热清汤",
     "location": "海蚀崖壁下背风的卵石滩与野炊营地",
     "timeOfDay": "黄昏",
     "lighting": "金红色的落日余晖与篝火跳跃的橙黄色火光在肌肤上融汇，带来无比踏实温暖的烟火气",
-    "camera": "slightly low angle, three-quarter view, medium shot",
+    "camera": "warm low-angle sunset framing across the crackling pebble-beach campfire, sea cliffs rising dramatically into amber dusk",
     "mood": "温润敦厚、满足踏实与充满治愈力的烟火温情",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "礁石缝里捡来的大青口贝与海藻在铁锅里咕嘟咕嘟翻滚。法琳系着亚麻围裙，金发随意挽在脑后，用大木勺舀起一勺滚烫鲜美的海鲜汤，吹了吹白气尝了一小口，原本就圆润柔和的眼眸笑成了两弯月牙。她迫不及待地把勺子递向你——「好鲜！完全没有苦味，海带的甜味全煮进汤里了！莱欧斯他们还在前面抓海蟹，你先趁热喝一口暖暖身子吧！」",
     "outfitId": "gold_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -38,27 +38,73 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short blonde hair",
-      "yellow eyes",
-      "gold monokini",
-      "tied apron",
-      "tasting soup from wooden spoon",
-      "cooking pot over beach campfire",
-      "warm firelight",
-      "sunset glow",
-      "cozy joyful expression",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field",
-      "cinematic lighting"
+      "sheltered pebble beach",
+      "sea cliffs backdrop",
+      "sunset dusk sky",
+      "stone ring campfire",
+      "crackling driftwood",
+      "cast iron cauldron",
+      "simmering seafood broth",
+      "wooden ladle",
+      "rising fragrant steam",
+      "crouching pose",
+      "contented smile",
+      "closed eyes",
+      "enamel bowls",
+      "stacked firewood",
+      "gentle ocean waves",
+      "amber firelight",
+      "violet twilight surf",
+      "low angle framing",
+      "warm cool contrast",
+      "tactile stones",
+      "cozy camp atmosphere",
+      "seaside cove",
+      "fantasy adventure camp",
+      "anime illustration",
+      "painterly lighting",
+      "rich ember glow",
+      "peaceful mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a warm slightly low three-quarter angle beside a crackling coastal bonfire against a golden dusk sky, Falin Touden leans happily near a bubbling iron pot in her gold retro monokini and tied linen apron. Campfire embers rise around her as she tastes a steaming wooden spoonful of seafood stew with a blissfully wholesome smile.",
-    "animaCaption": "Framed from a cozy slightly low three-quarter angle beside a pebble-beach bonfire at sunset, Falin tastes a steaming spoonful of coastal seafood stew from an iron pot in her golden retro swimsuit and linen apron with a joyful smile.",
+    "promptProse": "Rich amber sunset bathes a sheltered pebble cove framed by weathered sea cliffs and gentle rolling tidewater. Crouching steadily beside a ring of smooth beach stones supporting a crackling driftwood fire, she grips a long carved wooden ladle with both hands to stir a broad cast-iron cauldron brimming with savory broth and red shells. Her eyes close peacefully with a contented smile as she blows gently across a spoonful rising with fragrant sunlit steam. Neat piles of stacked firewood, enamel bowls, and woven baskets rest within easy reach on the warm damp shingle. Soft violet waves lap rhythmically behind her, harmonizing glowing campfire embers with tranquil coastal dusk.",
+    "animaCaption": "She crouches warmly beside a stone-ringed driftwood campfire on a secluded rocky beach at sunset. Both hands hold a sturdy carved wooden ladle dipped into a wide iron cauldron simmering with rich coastal soup. Her eyes crinkle peacefully shut in a satisfied smile as aromatic steam drifts smoothly upward across her cheeks. Scattered shells, stacked firewood, and simple enamel bowls rest neatly along smooth rounded pebbles around the glowing embers. Towering sea cliffs and soft orange surf glow quietly in the dusk distance, framing an intimate seaside camp meal.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "cast iron cauldron",
+        "bbox": [
+          0.46,
+          0.44,
+          0.82,
+          0.78
+        ]
+      },
+      {
+        "caption": "wooden ladle",
+        "bbox": [
+          0.34,
+          0.36,
+          0.62,
+          0.6
+        ]
+      },
+      {
+        "caption": "driftwood campfire",
+        "bbox": [
+          0.7,
+          0.46,
+          0.9,
+          0.78
+        ]
+      }
+    ]
   }
 }

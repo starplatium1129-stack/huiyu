@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_r18_study_ink_marks",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1770,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "si_arknights_r18_study_ink_marks",
     "characterId": "si_arknights",
-    "title": "祀 · 深夜案前宣纸玉体染墨",
+    "title": "祀 · 深夜书斋的宣纸墨香",
     "category": "成人",
-    "action": "双臂微撑案头跪坐泛泪娇喘",
-    "location": "深夜案头书斋",
+    "action": "跪坐于铺开宣纸的矮几前，双臂轻撑桌沿微微俯身，望着墨迹未干的宣纸轻声喘息凝思",
+    "location": "烛火微摇的深夜案头书斋",
     "timeOfDay": "深夜",
     "lighting": "案头昏黄台灯聚焦与深邃幽暗阴影",
-    "camera": "cowboy shot",
+    "camera": "wide moody low angle along the lacquered calligraphy desk in candlelight",
     "mood": "羞耻沉沦",
     "adult": true,
     "sampleRating": "R15",
     "description": "万籁俱寂的深夜书斋，厚重的紫檀大案上铺开素白长卷。祀褪尽罗衣赤足跪坐于案头，雪白如玉的肌肤上不经意擦过几道淋漓淡墨，与雪肤形成跌宕起伏的对比。她双臂微撑案面，龙尾随着细促的喘息在案头游曳打翻了砚台，羞耻与快慰在美眸中交织泛泪——「别……别在案上……笔墨都弄脏了……」",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [],
     "sceneTags": [
       "study",
@@ -33,29 +33,75 @@
       "curved_back"
     ],
     "promptTokens": [
-      "adult",
-      "cowboy shot",
-      "completely nude",
-      "on desk",
-      "kneeling",
-      "arms supporting",
-      "blush",
-      "ink marks on skin",
-      "messy desk",
-      "arching back",
-      "breasts",
-      "nipples",
-      "slender waist",
-      "tears in eyes",
-      "panting",
-      "dim desk lamp"
+      "midnight study",
+      "lacquered low desk",
+      "rice paper",
+      "wet ink strokes",
+      "kneeling pose",
+      "woven floor cushion",
+      "leaning forearms",
+      "downward gaze",
+      "emotional expression",
+      "flickering candlelight",
+      "stone inkslab",
+      "bamboo brushes",
+      "shoji screen",
+      "incense smoke",
+      "amber wax glow",
+      "indigo shadows",
+      "low wide angle",
+      "traditional architecture",
+      "poetic stillness",
+      "dramatic contrast",
+      "detailed wood grain",
+      "quiet tension",
+      "soft rim light",
+      "shallow depth of field",
+      "cinematic mood",
+      "serene darkness",
+      "fine textures"
     ],
     "negativeTokens": [],
-    "promptProse": "Kneeling completely bare atop the wooden desk amid scattered scrolls, faint streaks of dark ink contrast against Si's pale skin as she arches her back with glistening eyes and flushed cheeks under the warm desk lamp.",
-    "animaCaption": "She kneels bare upon the writing desk under the warm lamp, faint ink traces marking her trembling curves.",
+    "promptProse": "Inside a silent traditional study deep at night, flickering candle flames cast warm golden light across sheets of creamy rice paper on a low lacquered desk. She kneels gracefully on a woven floor cushion before the table, bracing her slender forearms delicately along the smooth dark wood edge as she leans closer. Her eyes linger intently downward on fresh swirling ink strokes glistening across the damp paper, her brows slightly knitted in emotional concentration. A carved stone inkslab, resting bamboo brushes, and tall slatted paper screens recede softly into indigo shadows behind her. Warm amber wax glow and subtle curling incense smoke impart deep poetic tension to the secluded midnight study.",
+    "animaCaption": "Warm candlelight flickers softly across a quiet midnight study filled with dark wood and delicate rice paper. She kneels calmly on a floor cushion, leaning gently with forearms resting near the rim of a low lacquered calligraphy desk. Looking down at wet glistening brushstrokes across the pale paper, her face catches quiet emotional warmth in the candle glow. An inkstone, bamboo brush rest, and translucent shoji screens recede into deep twilight shadows behind her. Rich amber highlights, curling faint incense, and serene brushwork detail define the atmospheric nocturnal chamber.",
     "nsfwTokens": [
       "pussy"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "spread creamy rice paper with wet glistening ink strokes",
+        "bbox": [
+          0.58,
+          0.24,
+          0.88,
+          0.72
+        ]
+      },
+      {
+        "caption": "carved stone inkslab and resting bamboo calligraphy brushes",
+        "bbox": [
+          0.5,
+          0.68,
+          0.78,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall flickering brass candle illuminating dark shoji screen",
+        "bbox": [
+          0.18,
+          0.08,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

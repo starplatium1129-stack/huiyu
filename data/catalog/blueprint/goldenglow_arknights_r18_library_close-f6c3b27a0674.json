@@ -1,54 +1,61 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_r18_library_close",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 602,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "坐在图书室窗边长椅上，将书放在膝上，开衫与衬衫衣襟松开。",
+    "action": "安静地侧坐在图书室高窗旁的软垫长椅上，膝上放着摊开的厚重典籍，一手轻搭窗台望向夜空中稀疏的星光。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "微斜侧景纵深构图，前景高书架剪影自然烘托静谧氛围。",
     "category": "成人",
     "characterId": "goldenglow_arknights",
-    "description": "深夜图书室的窗边长椅上，苏茜穿浅粉开衫、白衬衫与深灰裙，衣襟松开。她把书放在膝上，细微静电拂动粉发。",
+    "description": "深夜无人的舰船图书室窗边长椅上，她抱着膝上摊开的书卷微微倚窗，微光台灯在玻璃上映出温暖的倒影。",
     "id": "goldenglow_arknights_r18_library_close",
     "kreaStyleHint": "",
-    "lighting": "single warm lamp",
-    "location": "罗德岛图书室窗边长椅",
-    "mood": "静谧私语",
+    "lighting": "暖黄阅览壁灯与高窗透入的微凉月色交融，形成安宁柔和的明暗过渡。",
+    "location": "夜间静谧的舰船图书室窗边长椅",
+    "mood": "柔和、安谧、带着独处夜读时的松弛与淡淡暖意。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "library_cardigan_skirt",
-    "promptProse": "She holds a book on the window bench while her other hand moves beneath her skirt, faint static lifting her hair. A single warm lamp lights the bench in the nighttime library.",
+    "promptProse": "She sits comfortably tucked onto a padded window bench inside a silent steel-framed library late at night, resting an open hardcover book lightly across her lap while leaning one elbow on the cool sill and gazing off-camera toward faint night clouds. Arranged beside her on the wooden ledge sit a small shaded reading lamp, a steaming ceramic mug of herbal tea, and a slender brass bookmark. Quiet late-hour clutter lingers nearby, including two neatly stacked volumes, faint dust motes gliding through lamp light, soft creases along the seat cushion, and tiny condensation droplets near the window seam. To the left towering illuminated bookshelves recede down an empty aisle, to the right tall reinforced glass frames deep indigo sky, and in the background dim ceiling pendants glow steadily. Warm amber sconce illumination balances crisp blue-gray night shadows, captured from a candid angled perspective.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "open cardigan",
-      "open blouse",
-      "topless",
-      "stockings",
-      "sitting",
-      "book",
-      "hand between legs",
-      "library",
-      "window",
+      "scifi library",
       "night",
-      "pink cardigan",
-      "white blouse",
-      "charcoal skirt",
-      "gold buttons",
-      "book on lap",
-      "electricity",
-      "static hair",
-      "lamplight",
-      "medium shot"
+      "window bench",
+      "seated pose",
+      "off-camera gaze",
+      "looking at night sky",
+      "open hardcover",
+      "elbow on sill",
+      "reading lamp",
+      "herbal tea mug",
+      "steam rising",
+      "brass bookmark",
+      "stacked volumes",
+      "reinforced glass",
+      "indigo sky",
+      "tall bookshelves",
+      "empty aisle",
+      "ceiling pendants",
+      "dust motes",
+      "padded cushion",
+      "warm amber light",
+      "blue-gray shadows",
+      "quiet solitude",
+      "gentle calm",
+      "candid angled framing",
+      "foreground shelf blur",
+      "minimal clutter",
+      "serene night",
+      "cozy glow"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "library",
@@ -58,7 +65,42 @@
       "lamp"
     ],
     "timeOfDay": "夜晚",
-    "title": "澄闪 · 图书室夜读",
-    "animaCaption": "The book rests on her lap while her free hand remains beneath her skirt."
+    "title": "澄闪 · 图书室夜读的安静微风",
+    "animaCaption": "She sits tucked on a padded window bench in a quiet library at night, holding an open hardcover on her lap while gazing off-camera at night clouds. A small shaded reading lamp, herbal tea mug, and brass bookmark sit beside her. Stacked volumes, drifting dust, and soft cushion creases add warmth. Tall illuminated shelves recede on the left, reinforced glass shows indigo sky on the right, and dim pendants glow behind her. Amber lamp light meets blue-gray shadows in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "small shaded reading lamp beside steaming ceramic tea mug",
+        "bbox": [
+          0.46,
+          0.68,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall reinforced window framing quiet indigo night sky",
+        "bbox": [
+          0.09,
+          0.7,
+          0.48,
+          0.96
+        ]
+      },
+      {
+        "caption": "towering wooden bookshelves receding into soft shadow",
+        "bbox": [
+          0.09,
+          0.04,
+          0.74,
+          0.26
+        ]
+      }
+    ]
   }
 }

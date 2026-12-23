@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "megumi_shopping_weekend_dress",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1439,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "megumi_shopping_weekend_dress",
-    "title": "加藤惠 · 周末服装店的认真挑选",
+    "title": "加藤惠 · 周末商场橱窗前的认真挑选",
     "category": "街头约会",
     "characterId": "katou_megumi",
     "outfitId": "casual_ponytail_summer",
-    "description": "在琳琅满目的衣架前，惠手里拿着两件不同风格的夏日连衣裙在身前比划。低头认真看着吊牌与面料搭配，没有摆拍的做作，尽显普通女高纯真自然的生活审美。",
-    "location": "商场精品女装店",
-    "action": "身前比划连衣裙认真低头比对，马尾微晃，眼神专注沉吟",
+    "description": "周末午后灯光明亮的精品女装店通道里，她轻倚在原木展示桌旁低头查看手中的价格标签与面料说明卡，神情沉静专注。",
+    "location": "周末午后明亮整洁的现代商场精品陈列店",
+    "action": "轻靠原木展示台侧边，低头仔细翻看挂牌上的尺寸说明卡片与搭配手册",
     "timeOfDay": "周末午后",
-    "lighting": "精品店暖色射灯与镜面柔和反光",
-    "camera": "medium shot",
-    "mood": "日常约会、认真生活",
+    "lighting": "顶部暖白轨道射灯与宽大临街落地窗日光交织出柔和通透氛围",
+    "camera": "斜侧角走廊纵深抓拍，前景展示花瓶与手提纸袋虚化",
+    "mood": "淡然细腻、日常闲适",
     "sceneTags": [
       "shopping",
       "clothing_store",
@@ -28,21 +28,41 @@
       "serious",
       "cute"
     ],
-    "promptProse": "She holds up a summer dress on each hanger, comparing them against her outfit with her gaze lowered to the fabrics. Warm boutique spotlights fall on the dresses, softened by reflections from the fitting-room mirrors.",
+    "promptProse": "Leaning one palm gently against the smooth pale oak display table, she tilts her head slightly downward and reads a small printed care card held delicately between her fingers. A sleek brass tabletop sign, a folded paper shopping bag, and a neat wooden tray displaying minimal ceramic jewelry dishes sit nearby on the bright counter. Subtle boutique details include small potted eucalyptus stems, neat stacks of folded lookbooks, and clear acrylic price stands along the shelf edge. To the left, tall storefront glass reveals soft sunlit pedestrian arcades outside, while warm minimalist wall racks and a framed oval wall mirror anchor the right background. Even gallery-like daylight blends smoothly with warm overhead track spots in a candid angled shot.",
     "promptTokens": [
-      "holding clothes",
-      "holding dresses",
-      "boutique",
-      "long hair",
-      "ponytail",
-      "holding hangers",
-      "comparing dresses",
-      "looking down",
-      "spotlight",
-      "mirror reflections"
+      "bright modern boutique",
+      "photo background",
+      "leaning on oak display table",
+      "off-camera gaze",
+      "reading small printed card",
+      "pale oak display counter",
+      "brass tabletop sign",
+      "folded paper shopping bag",
+      "ceramic display dishes",
+      "potted eucalyptus stems",
+      "stacked lookbooks",
+      "clear acrylic stands",
+      "wide storefront glass",
+      "sunlit mall corridor",
+      "minimalist wall racks",
+      "framed oval mirror",
+      "warm overhead track lights",
+      "soft natural daylight",
+      "clean airy palette",
+      "subtle glass reflections",
+      "calm thoughtful mood",
+      "relaxed weekend shopping",
+      "candid angled framing",
+      "shallow depth of field",
+      "refined modern interior",
+      "neutral wood and plaster",
+      "crisp retail lighting",
+      "effortless serenity",
+      "indoors",
+      "afternoon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +71,41 @@
       "daily",
       "date"
     ],
-    "animaCaption": "She holds one summer dress in each hand above the reflected boutique light."
+    "animaCaption": "She leans casually against a pale oak display table inside the bright boutique, looking down calmly at a small printed card held in her fingers. A brass sign holder, folded paper shopping bag, and ceramic dish tray rest smoothly across the counter. Potted eucalyptus stems, lookbook stacks, and clear acrylic stands add crisp retail clutter. Wide storefront glass opens onto a sunlit mall corridor on the left while warm minimalist wall shelves and an oval mirror frame the right background. Soft natural daylight mixes cleanly with warm track lighting in a candid angled frame.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale oak display table with brass sign, paper bag, and ceramic dishes",
+        "bbox": [
+          0.56,
+          0.56,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "potted eucalyptus stems and stacked lookbooks on minimalist shelf",
+        "bbox": [
+          0.08,
+          0.68,
+          0.44,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall glass storefront window looking out onto sunlit mall walkway",
+        "bbox": [
+          0.06,
+          0.03,
+          0.72,
+          0.26
+        ]
+      }
+    ]
   }
 }

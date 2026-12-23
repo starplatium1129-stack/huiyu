@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1535,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_03",
-    "title": "宝多六花 · 天台午餐的耳机分享",
+    "title": "宝多六花 · 天台长椅的午休耳塞",
     "category": "日常生活",
     "characterId": "takarada_rikka",
     "outfitId": "sfw_uniform",
-    "description": "学校天台，她把一侧耳机递出去，自己戴另一侧，两人份的音乐与一份便利店面包；她看着远处不说话，但递耳机这个动作本身就是她的亲近方式。",
-    "location": "学校天台长椅",
-    "action": "把一侧耳塞递向画外，自己戴着另一侧看远处屋顶。",
+    "description": "晴朗午休的学校天台长椅上，她斜倚着靠背轻递出一侧白色耳塞，眼神却望向远方错落的城镇屋顶。",
+    "location": "日间晴朗的学校天台木质长椅",
+    "action": "松弛地斜坐在天台木质长椅上，一手自然垂搭在椅沿轻轻递出一枚耳塞，偏头望向铁丝网外的远处屋顶",
     "timeOfDay": "日间",
-    "lighting": "soft daylight",
-    "camera": "medium shot",
-    "mood": "自然日常、细腻表情",
+    "lighting": "通透温暖的日间阳光穿过金属铁丝网，在水泥地面投下清爽网格影",
+    "camera": "略低斜侧宽幅构图，收入开阔云空与城镇远景",
+    "mood": "惬意轻松、青春微风",
     "sceneTags": [
       "takarada_rikka",
       "rooftop",
@@ -36,25 +36,39 @@
       "sunlight",
       "medium_shot"
     ],
-    "promptProse": "Seated on the rooftop bench with one earbud in, she offers the other to her offscreen companion while watching distant rooftops; shared bread rests beside her in soft daylight.",
+    "promptProse": "She lounges comfortably sideways on a weathered wooden rooftop bench during lunch break, extending a single white earbud loosely off-camera toward the empty seat beside her while turning her gaze across distant city rooftops. The slatted wooden bench, a rectangular canvas lunch tote, and a chilled carton of tea anchor the foreground. Casual midday clutter includes a crumpled sandwich wrapper resting neatly beside the box, thin coiled earbud wires dipping past her knee, and faint fallen leaves trapped along the concrete base. On the left rise tall chain-link safety fences casting crisp geometric shadows, on the right gleams the pale painted stairwell shed, and behind her stretches a sunny skyline beneath drifting fair-weather clouds. Bright crisp sunlight contrasts with cool chain-link shadows as a gentle rooftop breeze stirs stray dry leaves, framed from a candid low diagonal wide angle.",
     "promptTokens": [
-      "sitting",
-      "on bench",
-      "earphones",
-      "offering",
-      "bread",
-      "looking afar",
-      "gentle expression",
+      "lounging on bench",
+      "holding white earbud",
+      "off-camera gaze",
+      "looking at rooftops",
       "school rooftop",
+      "wooden park bench",
+      "canvas lunch tote",
+      "chilled tea carton",
+      "sandwich wrapper",
+      "coiled earbud wire",
+      "dry fallen leaves",
       "chain-link fence",
-      "outdoors",
-      "daylight",
-      "soft lighting",
-      "medium shot",
-      "three-quarter view"
+      "geometric grid shadows",
+      "painted stairwell shed",
+      "distant town rooftops",
+      "fair-weather clouds",
+      "clear blue sky",
+      "bright daytime sun",
+      "cool concrete shadows",
+      "rooftop breeze",
+      "relaxed youth mood",
+      "quiet lunch break",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "natural daylight",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -63,6 +77,41 @@
       "daily"
     ],
     "compositionIntent": "single",
-    "animaCaption": "On the school rooftop bench with one earbud in, she silently holds out the second earbud toward you while gazing over distant roofs. Soft daylight falls across the shared bread beside her."
+    "animaCaption": "She lounges sideways on a wooden rooftop bench, extending one white earbud loosely off-camera while gazing across distant town rooftops. The slatted bench, canvas lunch tote, and chilled tea carton anchor the foreground. A crumpled wrapper, coiled white wire, and dry leaves add authentic clutter. Tall chain-link fences cast crisp shadows left, a stairwell shed sits right, and fair-weather clouds float above the skyline behind. Bright sunlight meets cool grid shadows as breeze stirs leaves, framed from a low wide angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall chain-link fence casting grid shadows",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "canvas lunch tote and chilled tea carton",
+        "bbox": [
+          0.6,
+          0.64,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "distant town rooftops beneath blue sky",
+        "bbox": [
+          0.12,
+          0.66,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

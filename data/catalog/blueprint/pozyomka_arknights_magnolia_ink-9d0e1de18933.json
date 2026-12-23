@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_magnolia_ink",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2930,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pozyomka_arknights_magnolia_ink",
     "characterId": "pozyomka_arknights",
@@ -12,11 +12,11 @@
     "title": "鸿雪 · 窗前的玉兰",
     "category": "泰拉日常",
     "description": "玉兰枝影落在纸窗上。她试着用毛笔记下眼前的景色，写到一半停笔，重新斟酌一个词。",
-    "location": "书室",
-    "action": "以毛笔记录窗外的玉兰",
+    "location": "上午清朗微风拂过的古典书室窗畔",
+    "action": "端坐在红木书案前，执起细毫毛笔在宣纸上临摹窗外盛放的洁白玉兰",
     "timeOfDay": "上午",
     "lighting": "纸窗柔光",
-    "camera": "中景，笔墨与窗外花枝同框",
+    "camera": "poetic study-window framing pairing fresh inked parchment with blooming white magnolia branches just outside",
     "mood": "闲适",
     "sceneTags": [
       "sitting",
@@ -27,27 +27,78 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Beside an open lattice window framing blooming white magnolia branches in the spring breeze, Pozyomka sits at a dark rosewood scholar's desk, holding a fine calligraphy brush above an ink-grinding stone. Morning sunbeams illuminate ink-washed parchment, fallen magnolia petals on the desk, and her calm, reflective expression.",
-    "animaCaption": "At a dark rosewood desk beside an open lattice window, she holds a calligraphy brush poised above the inkstone while admiring blooming white magnolias outside. Morning sunbeams warm the paper and fallen petals.",
+    "promptProse": "Crisp morning daylight pours through a carved circular moon window into a serene scholarly study overlooking white magnolia blossoms swaying outside. Seated gracefully behind a dark polished writing desk, she holds a slender bamboo calligraphy brush delicately over pale rice paper already showing soft gray ink washes of petals. Her calm attentive eyes travel quietly between the dark inkstone and the blooming boughs beyond the sill, never glancing toward the frame. Carved timber latticework, stacked scroll tubes, and a pale celadon brush washer craft timeless tranquil elegance. Balanced dark ink washes and sunlit spring blossoms honor the serene craft of a classical morning.",
+    "animaCaption": "She sits gracefully at a dark wooden writing desk beside an open circular study window overlooking blooming white magnolia branches. With poised delicate fingers, she sweeps a bamboo ink brush across textured rice paper to capture the fresh spring blossoms. Soft morning daylight highlights the glossy dark inkstone, celadon ceramic dish, and fine brush strokes. Her peaceful gaze shifts gently between her paper and the sunlit garden boughs. Crisp ivory petals and rich dark timber compose timeless scholarly stillness.",
     "promptTokens": [
-      "sitting",
-      "holding calligraphy brush",
-      "lattice window",
-      "blooming white magnolia branches",
-      "ink-grinding stone",
-      "dark rosewood desk",
-      "morning sunbeams",
-      "fallen magnolia petals",
-      "paper and ink",
-      "medium shot"
+      "classical scholar study",
+      "seated at writing desk",
+      "bamboo calligraphy brush",
+      "textured rice paper scroll",
+      "white magnolia blossoms",
+      "circular moon window",
+      "dark carved inkstone",
+      "celadon brush washer",
+      "stacked paper scrolls",
+      "morning clear daylight",
+      "graceful focused gaze",
+      "soft gray ink washes",
+      "dark polished rosewood",
+      "shallow depth of field",
+      "peaceful artistic calm",
+      "spring breeze branches",
+      "ivory and ink palette",
+      "refined study interior",
+      "window-desk side framing",
+      "delicate poised fingers",
+      "subtle leafy shadows",
+      "quiet morning solitude",
+      "fine paper fiber detail",
+      "timeless scholarly grace",
+      "airy sunlit elegance",
+      "serene botanical study"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rice paper scroll",
+        "bbox": [
+          0.56,
+          0.3,
+          0.86,
+          0.66
+        ]
+      },
+      {
+        "caption": "white magnolia branch",
+        "bbox": [
+          0.08,
+          0.62,
+          0.52,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark inkstone dish",
+        "bbox": [
+          0.56,
+          0.14,
+          0.72,
+          0.28
+        ]
+      }
+    ]
   }
 }

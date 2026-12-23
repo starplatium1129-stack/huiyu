@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_garden_sketch",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2894,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "nymph_arknights_garden_sketch",
     "characterId": "nymph_arknights",
@@ -12,11 +12,11 @@
     "title": "妮芙 · 花园速写",
     "category": "泰拉日常",
     "description": "她在画本上描出花瓣的轮廓，发现少画了一片，又把铅笔停在纸上慢慢补好。",
-    "location": "花园长椅",
-    "action": "坐在长椅上画花",
+    "location": "午后花香萦绕的花园木质长椅",
+    "action": "坐于树荫下的木质长椅上，膝头摊开素描本，执铅笔轻柔描绘不远处盛开的绚丽花丛",
     "timeOfDay": "午后",
     "lighting": "树荫下散射光",
-    "camera": "中景，画本与花丛同框",
+    "camera": "wide dappled sunlit garden shot framing the wooden bench, open sketchbook, and blooming flower bed",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -27,26 +27,80 @@
       "dappled light",
       "medium shot"
     ],
-    "promptProse": "Sitting cross-legged on a weathered stone garden bench beneath an arbor of pink climbing roses, Nymph scribbles a whimsical crayon sketch of butterflies into a spiral notebook. Fallen petals scatter across her lap and the flagstones, while warm afternoon sunlight and flitting garden bees add lively outdoor charm to her creative nook.",
-    "animaCaption": "Sitting cross-legged on the weathered stone bench beneath a climbing pink rose arbor, she leans over a spiral notebook to draw butterflies in crayon. Fallen petals rest across her lap in the warm afternoon sunlight.",
+    "promptProse": "She sits relaxed beneath shifting leafy shade on a weathered wooden garden bench during a warm breezy afternoon. Resting an open spiral sketchbook steadily across her knees, she guides a sharpened graphite pencil gently over delicate emerging outlines of nearby garden blossoms. Clusters of soft lavender, bright marigolds, and climbing garden roses spill cheerfully along the gravel path right beside her bench. Sunbeams filter lazily through overhanging oak branches, dotting her pages and mossy stone borders with trembling golden speckles. Her smiling eyes dart smoothly downward between fresh flowers and paper, glowing with serene creative joy.",
+    "animaCaption": "Seated comfortably on a rustic wooden bench under dappled tree shade in a sunny garden afternoon, she leans gently over a spiral sketchbook. Her hand guides a fine graphite pencil carefully across textured paper, capturing fresh outlines of blooming flowers nearby. Colorful lavender beds and trailing roses line the sunlit gravel path beside the bench frame. Warm fluttering patches of light brighten her calm downward gaze and delicate pencil lines. The wide outdoor framing radiates tranquil creativity, floral warmth, and gentle springtime ease.",
     "promptTokens": [
-      "stone garden bench",
-      "sitting cross-legged",
-      "drawing in spiral notebook",
-      "crayons and sketches",
-      "pink climbing rose arbor",
-      "fallen petals on lap",
-      "warm afternoon sunlight",
-      "whimsical creative mood",
-      "medium shot"
+      "sunny garden",
+      "afternoon shade",
+      "weathered wooden bench",
+      "seated pose",
+      "open spiral sketchbook",
+      "graphite pencil",
+      "drawing flowers",
+      "blooming lavender bed",
+      "climbing garden roses",
+      "gravel path",
+      "oak tree canopy",
+      "dappled sunlight",
+      "golden speckles",
+      "downward smiling gaze",
+      "creative joy",
+      "textured drawing paper",
+      "floral warmth",
+      "wide garden framing",
+      "shallow depth of field",
+      "peaceful outdoors",
+      "breezy atmosphere",
+      "rich natural greens",
+      "soft petal accents",
+      "calm focus",
+      "mossy border",
+      "springtime ease",
+      "warm natural light",
+      "serene afternoon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open sketchbook",
+        "bbox": [
+          0.54,
+          0.34,
+          0.78,
+          0.62
+        ]
+      },
+      {
+        "caption": "blooming flower bed",
+        "bbox": [
+          0.36,
+          0.66,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "wooden garden bench",
+        "bbox": [
+          0.56,
+          0.08,
+          0.9,
+          0.66
+        ]
+      }
+    ]
   }
 }

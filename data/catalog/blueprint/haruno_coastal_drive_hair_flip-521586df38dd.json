@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "haruno_coastal_drive_hair_flip",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 373,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "haruno_coastal_drive_hair_flip",
-    "title": "雪之下阳乃 · 海滨停车点的短暂停留",
+    "title": "雪之下阳乃 · 海滨观景点的短暂停留",
     "category": "街头约会",
     "characterId": "yukinoshita_haruno",
     "outfitId": "sfw_coastal_linen",
-    "description": "海边观景停车点，阳乃穿扣好的象牙色亚麻衬衫与驼色阔腿裤，侧坐在停稳的敞篷车驾驶座。她把墨镜推到发顶，单手拢住被风吹乱的黑发，望向海面的神情比宴会时放松得多。",
-    "location": "海滨观景停车点",
-    "action": "在停稳的敞篷车里推起墨镜，拢好被海风吹乱的发丝。",
+    "description": "阳光灿烂的海岸公路观景台边，停稳的敞篷车迎着海风，她坐在驾驶座旁轻推墨镜拢好被吹乱的发丝，目光淡然望向辽阔太平洋。",
+    "location": "海岸公路海滨观景停车点",
+    "action": "从容倚靠在停稳的敞篷车浅色皮座上，一手轻搭方向盘上沿，另一手轻推架在鼻梁的墨镜并拢好被海风拂乱的碎发，淡笑望向远处闪耀的海平面。",
     "timeOfDay": "afternoon",
-    "lighting": "reflected late-afternoon light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "肆意洒脱、危险狂放",
+    "lighting": "通透午后海岸阳光倾泻在车漆与真皮座椅上，远方海面反射出细碎耀眼的白金波光。",
+    "camera": "略低斜侧角度，借车门后视镜反光与开阔海岸线拉出明快自由的公路感。",
+    "mood": "明快自由、成熟从容、海风公路、午后惬意",
     "sceneTags": [
       "parked_convertible",
       "driver_seat",
@@ -29,24 +29,41 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Seated sideways in the parked convertible's driver's seat with her sunglasses on her head, Haruno gathers a loose strand of hair. Reflected afternoon light reaches her face through the open door toward the shoreline.",
+    "promptProse": "She leans back in the tan leather seat of a parked convertible at a coastal overlook, resting one forearm casually across the steering wheel while pushing tinted sunglasses up to sweep wind-tossed hair aside, her composed gaze scanning the blue ocean beyond. On the dashboard rest a paper cup of iced coffee, a folded coastal highway map, and a brass keychain dangling from the ignition. Clutter softens the cabin, including a spare hairband around the gear shift, faint sea sand on the mat, and paper toll receipts tucked inside the tray. Curved guardrails overlook white foaming waves on the left, windswept cliffside grasses frame an asphalt turnout on the right, and pale clouds drift over the turquoise horizon behind her. Bright coastal sunlight glints off chrome against cool cabin shadows, from a candid low angle.",
     "promptTokens": [
-      "sunglasses on head",
-      "convertible",
-      "coast",
-      "wind",
-      "afternoon",
-      "medium shot",
-      "sitting sideways",
-      "hand in hair",
-      "parked car",
-      "ocean",
-      "reflected light"
+      "coastal scenic overlook",
+      "parked open-top convertible",
+      "tan leather car seat",
+      "resting arm on wheel",
+      "off-camera gaze",
+      "pushing up sunglasses",
+      "sweeping wind-tossed hair",
+      "looking at ocean horizon",
+      "iced coffee paper cup",
+      "folded highway map",
+      "brass ignition keychain",
+      "gear shift hairband",
+      "faint sea sand specks",
+      "console toll receipts",
+      "curved coastal guardrail",
+      "foaming ocean waves",
+      "windswept cliffside grasses",
+      "asphalt turnout",
+      "pale afternoon clouds",
+      "turquoise sea horizon",
+      "bright coastal sunlight",
+      "chrome trim reflections",
+      "cool cabin shadows",
+      "brisk ocean wind",
+      "free composed mood",
+      "candid low angle",
+      "mirror framing",
+      "photo background"
     ],
     "negativeTokens": [
       "driving"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +73,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She gathers a loose strand of hair in the parked convertible, its door open toward the coast."
+    "animaCaption": "She leans back in the tan leather seat of a parked convertible at a coastal overlook, resting one arm on the steering wheel while pushing up sunglasses and sweeping wind-tossed hair aside toward the ocean view. The dashboard holds iced coffee, a coastal map, and a brass keychain. Clutter includes a hairband on the gear shift, faint sea sand, and toll receipts. Guardrails overlook crashing waves left, cliffside grasses sit right, and pale clouds drift over the turquoise horizon. Bright sunlight glints off chrome against cool cabin shadows in a candid low angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "steering wheel dashboard with iced coffee and map",
+        "bbox": [
+          0.54,
+          0.56,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "coastal guardrail overlooking foaming ocean waves",
+        "bbox": [
+          0.16,
+          0.02,
+          0.66,
+          0.3
+        ]
+      },
+      {
+        "caption": "turquoise sea horizon with pale clouds",
+        "bbox": [
+          0.04,
+          0.22,
+          0.38,
+          0.96
+        ]
+      }
+    ]
   }
 }

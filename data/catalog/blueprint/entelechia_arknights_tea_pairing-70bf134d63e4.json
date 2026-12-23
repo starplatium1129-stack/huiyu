@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_tea_pairing",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3019,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "entelechia_arknights_tea_pairing",
     "characterId": "entelechia_arknights",
@@ -12,11 +12,11 @@
     "title": "隐德来希 · 茶与点心",
     "category": "泰拉日常",
     "description": "她把两碟点心各推近一些，建议你先尝清淡的，再选喜欢的那一种。",
-    "location": "茶室",
-    "action": "比较两碟点心",
+    "location": "午后斜阳映照的雅致茶室木桌前",
+    "action": "静坐于茶室矮桌前微微前倾，目光轻柔对比面前两碟精致茶点与热气袅袅的茶杯",
     "timeOfDay": "下午",
     "lighting": "暖色室内光",
-    "camera": "中景，茶杯与点心同框",
+    "camera": "wide three-quarter tabletop shot angled across the tea service toward sheer sunlit shoji screens",
     "mood": "轻松",
     "sceneTags": [
       "sitting",
@@ -26,29 +26,80 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Seated at an intimate, lacquered tea salon table, Entelechia considers two delicate porcelain plates of artisan fruit tarts and macarons, resting beside a steaming pot of Earl Grey tea. Soft daylight streams through leaded stained-glass windows, casting vibrant pastel hues across the white linen tablecloth, silverware, and her calm, discerning expression.",
-    "animaCaption": "Seated at a linen-draped tea salon table beside a steaming porcelain teapot, she compares delicate plates of fruit tarts and macarons with a calm, discerning gaze. Pastel light from stained glass patterns the silverware.",
+    "promptProse": "She sits composed on a pale woven floor cushion before a low polished tea table inside an airy, sunlit tea room in the afternoon. Tilting her head gently in thoughtful evaluation, she compares two delicate ceramic dishes holding intricately shaped pastries arranged side by side. A small glazed teapot and porcelain teacup exhale lazy wisps of warm steam right beside her resting fingertips. Filtered golden sunlight streams across pale plaster walls and woven tatami mats through translucent sliding lattice screens. Her calm downward gaze rests intently on the paired sweets, conveying refined taste and quiet afternoon poise.",
+    "animaCaption": "Seated gracefully beside a low wooden table inside a tranquil afternoon tea room, she leans slightly forward over a refined tea set. Two handmade porcelain dishes displaying distinct artisanal pastries rest side by side next to a steaming glazed teapot. With fingertips resting lightly near the rim, she studies both confections with calm, discerning curiosity. Soft window light glows across clean lattice screens and warm straw flooring behind her. The wide tabletop composition captures delicate ceramic glazes, rising steam, and quiet elegance.",
     "promptTokens": [
-      "sitting",
-      "tea salon table",
-      "white linen tablecloth",
-      "fruit tart",
-      "macaron",
-      "steaming porcelain teapot",
-      "silverware",
-      "leaded stained-glass window",
-      "pastel light patterns",
-      "discerning calm expression",
-      "afternoon elegance",
-      "medium shot"
+      "tea room",
+      "afternoon sunlight",
+      "low wooden table",
+      "seated on cushion",
+      "two pastry plates",
+      "artisan sweets",
+      "glazed ceramic teapot",
+      "porcelain teacup",
+      "rising steam",
+      "lattice shoji screen",
+      "woven tatami floor",
+      "pale plaster wall",
+      "downward gaze",
+      "thoughtful evaluation",
+      "refined poise",
+      "resting fingertips",
+      "delicate ceramics",
+      "warm golden light",
+      "wide three-quarter shot",
+      "tabletop framing",
+      "shallow depth of field",
+      "peaceful atmosphere",
+      "muted earth tones",
+      "soft shadows",
+      "quiet elegance",
+      "warm wood grain",
+      "balanced composition",
+      "calm afternoon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "pastry dishes",
+        "bbox": [
+          0.64,
+          0.28,
+          0.88,
+          0.6
+        ]
+      },
+      {
+        "caption": "ceramic teapot",
+        "bbox": [
+          0.54,
+          0.64,
+          0.82,
+          0.84
+        ]
+      },
+      {
+        "caption": "lattice screen",
+        "bbox": [
+          0.08,
+          0.04,
+          0.56,
+          0.3
+        ]
+      }
+    ]
   }
 }

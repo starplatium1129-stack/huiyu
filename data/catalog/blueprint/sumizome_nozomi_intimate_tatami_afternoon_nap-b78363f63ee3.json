@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_intimate_tatami_afternoon_nap",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2009,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "characterId": "sumizome_nozomi",
     "outfitId": "market_casual",
@@ -12,34 +12,83 @@
     "title": "墨染希 · 和室榻榻米的午后微醺",
     "category": "私密温存",
     "description": "夏日午后的神社厢房里，庭院风铃叮当作响。希蜷缩在蔺草清香的榻榻米上，薄薄的棉被搭在腰际。微风拂过她柔顺的短发，当感觉到身旁有人躺下时，她迷迷糊糊地伸出双臂环抱住对方的手臂，嘴角扬起甜甜的梦呓。",
-    "recommendedSize": "832x1216",
-    "location": "breezy traditional tatami room",
-    "action": "微风拂过她柔顺的短发，当感觉到身旁有人躺下时，她迷迷糊糊地伸出双臂环抱住对方的手臂",
+    "recommendedSize": "1536x960",
+    "location": "清风轻拂的传统和室榻榻米房间",
+    "action": "侧卧在铺开的凉席靠枕上迷迷糊糊微合双眼，微风轻拂短发，指尖搭向身旁折叠薄被",
     "timeOfDay": "day",
     "lighting": "dappled garden sunlight filtering through paper shoji",
-    "camera": "medium_shot",
+    "camera": "wide serene low-angle shot across sunlit tatami mats toward open shoji doors and green garden eaves",
     "mood": "宁静祥和",
-    "promptProse": "Napping peacefully on a woven tatami mat in the breezy shrine room, Sumizome Nozomi hugs the viewer's arm like a plush cushion in her sleep. The sound of a wind chime echoes as soft green garden shadows ripple across her innocent sleeping face. Only the viewer's arm enters the frame.",
+    "promptProse": "She reclines drowsily on her side across a cool woven mat and plush floor pillow inside a breezy traditional tatami room during mid-afternoon. Wide sliding shoji doors stand open toward a sunlit wooden veranda where lush maple leaves sway softly above moss-covered garden stones. A gentle summer breeze sweeps warm scent and drifting light across her softly stirred hair while her relaxed fingertips curl lightly against a folded summer blanket. Her half-closed eyes stay softly downward toward the dappled gold shadows rippling across the straw weave. The tranquil room floats in sleepy harmony, cicada-warm air, and effortless domestic tenderness.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "brown hair",
-      "lying",
-      "tatami",
-      "japanese room",
-      "sleeping",
-      "hugging arm",
-      "wind chime",
-      "breeze",
-      "summer",
-      "sunlight",
-      "peaceful",
-      "medium shot"
+      "traditional tatami room",
+      "afternoon nap",
+      "reclining on side",
+      "plush floor pillow",
+      "folded summer blanket",
+      "open shoji doors",
+      "wooden veranda",
+      "green garden leaves",
+      "mossy stones",
+      "summer breeze",
+      "dappled sunlight",
+      "soft shadows",
+      "half-closed eyes",
+      "downward sleepy gaze",
+      "relaxed fingertips",
+      "woven straw mats",
+      "warm natural light",
+      "airy openness",
+      "tranquil mood",
+      "wide low-angle shot",
+      "shallow depth of field",
+      "peaceful stillness",
+      "soft green reflection",
+      "timeless charm",
+      "breezy interior",
+      "tender atmosphere",
+      "golden afternoon",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nozomi sleeps on the tatami while hugging the viewer's arm; only the arm enters the frame.",
+    "animaCaption": "Resting lazily on her side on a soft floor cushion inside a sunlit traditional tatami room, she drifts peacefully between waking and sleep. Open sliding doors reveal a shaded wooden veranda and breezy green garden foliage swaying gently in warm afternoon light. Light summer wind stirs soft hair strands near her cheek as her fingertips rest lightly on a pale folded blanket. Dappled golden shadows play quietly across the woven mats around her relaxed posture. The wide horizontal shot evokes sleepy warmth, gentle breeze, and timeless afternoon calm.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.28,
+      0.24,
+      0.84,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "floor pillow",
+        "bbox": [
+          0.56,
+          0.14,
+          0.84,
+          0.42
+        ]
+      },
+      {
+        "caption": "folded blanket",
+        "bbox": [
+          0.62,
+          0.56,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "open shoji veranda",
+        "bbox": [
+          0.06,
+          0.04,
+          0.46,
+          0.96
+        ]
+      }
+    ]
   }
 }

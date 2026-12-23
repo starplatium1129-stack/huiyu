@@ -1,43 +1,56 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_club_table",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2411,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "shiiba_tsumugi_club_table",
     "characterId": "shiiba_tsumugi",
     "outfitId": "dark_jacket",
-    "title": "椎叶紬 · 桌上的约定",
+    "title": "椎叶紬 · 活动室桌上的约定便签",
     "category": "伙伴相处",
     "description": "大家商量完事情先离开了，紬留下来把写好的约定压在桌角。她又添了一笔，免得有人忘记集合时间。",
-    "location": "club room",
-    "action": "她又添了一笔，免得有人忘记集合时间",
+    "location": "午后阳光柔和的社团活动室长桌旁",
+    "action": "趴坐在活动室木桌前轻握记号笔，在便签纸上认真添写集合时间，唇角带着浅浅笑意",
     "timeOfDay": "afternoon",
     "lighting": "window light",
-    "camera": "slightly high three-quarter side angle over sunlit clubroom table as she writes a note, cowboy shot",
+    "camera": "wide warm interior angle across the cluttered wooden club table toward the bright window，宽画幅",
     "mood": "认真",
-    "promptProse": "Viewed from a warm slightly high three-quarter perspective across the quiet club room table, Tsumugi leans forward with pencil in hand to jot one last reminder for her friends as soft window daylight brightens the tabletop.",
+    "promptProse": "Inside a cozy after-school club room, warm slanted afternoon sunlight glides across a well-worn wooden worktable dotted with sticky notes and open notebooks. She leans seated over the smooth tabletop, carefully bracing her forearm beside a ruled memo pad as she writes one final reminder note with a dark felt pen. Her gaze stays quietly lowered over the neat handwriting, softened by a pleased little smile at keeping the meeting schedule clear. Ceramic mugs, stacked manga volumes, and a bright classroom window with gently drifting curtains frame the lived-in room. Golden daylight fills the scene with nostalgic warmth, natural grain, and unhurried camaraderie.",
     "promptTokens": [
-      "quiet school clubroom",
-      "wooden table",
-      "leaning slightly forward",
-      "writing with pencil",
-      "steadying paper",
-      "club stationery",
-      "afternoon window daylight",
-      "gentle thoughtful smile",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "looking down",
-      "cowboy shot",
-      "depth of field"
+      "club room",
+      "wooden worktable",
+      "afternoon sunlight",
+      "leaning pose",
+      "seated pose",
+      "sticky note",
+      "memo pad",
+      "felt pen",
+      "downward gaze",
+      "gentle smile",
+      "open notebook",
+      "ceramic mugs",
+      "stacked books",
+      "sheer curtains",
+      "bright window",
+      "warm wood grain",
+      "wide interior angle",
+      "cozy clutter",
+      "nostalgic daylight",
+      "soft shadows",
+      "shallow depth of field",
+      "slice-of-life mood",
+      "photo background",
+      "detailed stationery",
+      "calm atmosphere",
+      "natural lighting",
+      "warm tones"
     ],
-    "animaCaption": "Viewed from a warm slightly high three-quarter angle over the sunlit clubroom table, she steadies a sheet of paper and jots down a parting meeting reminder in pencil.",
+    "animaCaption": "Sunlit curtains frame a cozy club room filled with warm afternoon rays across a wooden table. She leans thoughtfully over the tabletop, gripping a marker to jot down one extra line onto a bright sticky note memo pad. Her eyes focus calmly downward on the page with a gentle satisfied smile. Stacked reference books, ceramic teacups, and colorful stationery clutter the desk surface naturally around her elbows. Soft window backlight, warm wood tones, and crisp realistic textures establish a peaceful slice-of-life mood.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -53,6 +66,41 @@
       "from_above",
       "slightly_high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open memo pad with bright sticky notes and felt pen",
+        "bbox": [
+          0.58,
+          0.34,
+          0.86,
+          0.68
+        ]
+      },
+      {
+        "caption": "stacked reference books and ceramic mug on table",
+        "bbox": [
+          0.46,
+          0.04,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "sunlit club room window framed by fluttering curtains",
+        "bbox": [
+          0.02,
+          0.64,
+          0.56,
+          0.96
+        ]
+      }
     ]
   }
 }

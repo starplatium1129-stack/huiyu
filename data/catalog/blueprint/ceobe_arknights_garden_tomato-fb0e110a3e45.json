@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_garden_tomato",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3062,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "ceobe_arknights_garden_tomato",
     "characterId": "ceobe_arknights",
@@ -12,14 +12,14 @@
     "title": "刻俄柏 · 番茄熟了",
     "category": "泰拉日常",
     "description": "她发现一颗番茄变红，连忙叫来照料菜园的朋友，确认可以采摘后才把它放进篮子。",
-    "location": "花园",
-    "action": "观察成熟的番茄",
+    "location": "上午阳光明朗的庭院菜圃木架旁",
+    "action": "蹲在铺满暖土的菜圃小径旁，双手微托靠近藤蔓仔细观察一颗饱满红亮的大番茄",
     "timeOfDay": "上午",
     "lighting": "花园日光",
-    "camera": "中景，番茄架和篮子同框",
+    "camera": "wide crisp morning-garden angle low beside wooden tomato trellises, bright red clusters, and sunlit leafy rows，宽画幅",
     "mood": "惊喜",
     "sceneTags": [
-      "kneeling",
+      "standing",
       "looking at tomato",
       "tomato plant",
       "basket",
@@ -27,28 +27,81 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Kneeling on rich soil beside wooden trellis stakes in a lush community garden, Ceobe gently cups a shiny, deep red tomato still on the vine, her canine tail wagging with pride. Golden afternoon sunlight illuminates dewdrops on broad green tomato leaves, yellow blossoms, and a woven harvest basket resting on the earthy path beside her.",
-    "animaCaption": "Kneeling on garden soil beside trellised vines and a woven harvest basket, she gently cups a glossy ripe red tomato with a proud smile. Golden afternoon sun catches dewdrops on the lush leaves around her.",
+    "promptProse": "Crouched happily beside wooden garden trellises warmed by crisp morning sunlight, she leans close to inspect a plump crimson tomato hanging richly from lush leafy vines. Her eager fingertips hover gently beneath the glossy skin without bruising it, while her sparkling gaze studies every sunlit curve with genuine wonder. Crisp dew droplets cling softly along fuzzy green stems, dark soil furrows, and a rustic woven harvest basket waiting nearby along the stone border. Low timber garden beds, humming pollinators blurred in golden light, and white courtyard walls frame the thriving morning patch. Vibrant garden reds and fresh chlorophyll greens lend the sunlit morning check pure, joyful abundance.",
+    "animaCaption": "Crouching along a sunny garden path beside tall wooden trellises, she leans close to examine a glossy ripe crimson tomato growing amid thick green leaves. Both hands frame the plump fruit delicately while her bright, curious gaze smiles with happy anticipation. Fresh morning sunlight sparks crisp highlights on dewy foliage, dark tilled soil, and a small woven basket resting calmly nearby. Bright courtyard walls and lush vegetable rows stretch warmly into the clear daylight background. Crisp natural hues and lively sunlit texture convey wholesome outdoor harvest joy.",
     "promptTokens": [
-      "kneeling in garden",
-      "cupping ripe red tomato",
-      "tomato vine on trellis",
-      "tail wagging",
-      "proud joyful expression",
-      "dewdrops on leaves",
-      "woven harvest basket",
-      "golden afternoon sun",
-      "lush green garden",
-      "soft daylight",
-      "medium shot"
+      "1girl",
+      "crouching",
+      "leaning forward",
+      "ripe tomato",
+      "crimson tomato",
+      "curious smile",
+      "looking at tomato",
+      "tomato vines",
+      "wooden trellis",
+      "lush leaves",
+      "dew droplets",
+      "woven basket",
+      "garden bed",
+      "dark soil",
+      "stone border",
+      "morning sunlight",
+      "courtyard wall",
+      "vibrant red",
+      "fresh green",
+      "bright daytime",
+      "wide angle",
+      "low angle",
+      "depth of field",
+      "high detail",
+      "wholesome mood",
+      "harvest joy",
+      "natural texture",
+      "soft shadows",
+      "sunny garden"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "ripe tomato",
+        "bbox": [
+          0.42,
+          0.52,
+          0.56,
+          0.66
+        ]
+      },
+      {
+        "caption": "tomato trellis",
+        "bbox": [
+          0.08,
+          0.46,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "woven basket",
+        "bbox": [
+          0.62,
+          0.1,
+          0.88,
+          0.32
+        ]
+      }
+    ]
   }
 }

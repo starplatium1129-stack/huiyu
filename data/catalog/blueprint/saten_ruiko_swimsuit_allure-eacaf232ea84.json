@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3416,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "saten_ruiko_swimsuit_allure",
     "characterId": "saten_ruiko",
-    "title": "佐天泪子 · 沙滩排球网前双手抱球跃跃欲试的活力大笑",
+    "title": "佐天泪子 · 沙滩排球网前的活力大笑",
     "category": "夏日海滩",
-    "action": "单脚踩在松软的金黄沙滩上，两手抱在一颗红白蓝相间的沙滩排球旁，擦去额头晶莹汗珠，大笑着向前招手",
-    "location": "学园都市人工海滨度假区热闹非凡的沙滩排球场",
+    "action": "屈膝半跪于松软金黄沙滩上抱起排球，抬手轻拭额角汗珠朝球网方向灿烂大笑",
+    "location": "阳光炽热的学园都市人工海滨沙滩排球场",
     "timeOfDay": "上午阳光",
     "lighting": "盛夏海滨明快透亮的大晴天，万里无云，强烈的日光在健康紧致的少女雪肤与排球上洒满金色活力",
-    "camera": "medium full shot, low angle, wide energetic framing, youthful dynamic anime style",
+    "camera": "bright dynamic low-angle three-quarter shot beneath the sunlit volleyball net",
     "mood": "充满生机、豪爽元气与无所畏惧的青春活力",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海风带起细碎的金色砂砾。佐天泪子一身亮黄色扶桑花比基尼，长黑发上别着的纯白花朵在夏风里格外鲜活。她单手抱住沙滩排球，另一手抬起抹掉额角的汗珠，朝着场边遮阳伞下的初春和御坂学姐大声欢呼——「初春！御坂学姐！快来快来，接下来的双人排球赛就要开始了！输的人要请大家吃超大份宇治金时刨冰哦！本大爷可是绝对不会手下留情的！」",
     "outfitId": "hibiscus_yellow_bandeau",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -42,25 +42,74 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "long black hair",
-      "white flower hair clip",
-      "brown eyes",
-      "yellow hibiscus bikini",
-      "holding beach volleyball against hip",
-      "wiping sweat from forehead",
-      "wide joyful laugh",
-      "sandy beach volleyball court",
-      "bright blue summer sky",
-      "dynamic active posture",
-      "depth of field",
-      "sunlight",
-      "poolside",
-      "water reflection"
+      "kneeling on sand",
+      "holding volleyball",
+      "wiping brow",
+      "laughing smile",
+      "off-camera gaze",
+      "beach volleyball",
+      "golden sand",
+      "volleyball net",
+      "blue banners",
+      "morning sunshine",
+      "turquoise waves",
+      "cumulus clouds",
+      "resort shoreline",
+      "sea breeze",
+      "energetic pose",
+      "high-key light",
+      "crisp shadows",
+      "summer sweat",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "vibrant palette",
+      "breezy atmosphere",
+      "athletic cheer",
+      "joyful energy",
+      "bright sky",
+      "outdoor sports",
+      "clear focus",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Saten Ruiko stands energetically on a golden sand volleyball court in her bright yellow hibiscus-print bikini, clutching a beach volleyball with an open, spirited laugh under clear morning skies. Dazzling midsummer sunlight sparkles across the school pool surface, throwing lively turquoise caustic reflections across her cheerful summer pose.",
-    "animaCaption": "Endless azure summer skies and salty sea spray ignite the Level 0 maiden's unstoppable, vibrant enthusiasm. Dazzling midsummer sunlight sparkles across the school pool surface, throwing lively turquoise caustic reflections across her cheerful summer pose.",
+    "promptProse": "Kneeling energetically on warm golden sand beside a taut beach volleyball net, she hugs a vibrant red, white, and blue ball snugly against her side. The back of her free hand sweeps lightly across her brow to wipe away a glistening bead of summer sweat while laughter brightens her whole face. Her cheerful gaze flashes sideways off-camera across the sunlit court where bright blue banners flutter crisply in the salty coastal breeze. Sparkling turquoise resort waves, whitewashed boardwalk rails, and soaring cumulus clouds stretch vividly across the distant horizon. High-key midday sunlight infuses the energetic scene with pure summer exuberance and breezy camaraderie.",
+    "animaCaption": "She kneels brightly on soft golden beach sand right beside a taut white volleyball net under brilliant morning sunshine. Cradling a classic red, white, and blue volleyball securely with one arm, she brushes sweat playfully from her forehead with the other. A dazzling, hearty laugh turns her gaze sideways off-camera toward the bustling court fluttering with bright blue flags. Shimmering turquoise waves and puffy white clouds glow vibrantly across the energetic resort shoreline behind her. A dynamic low-angle three-quarter view radiates unstoppable summer cheer and crisp daylight.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "vibrant red white and blue beach volleyball held firmly",
+        "bbox": [
+          0.46,
+          0.44,
+          0.72,
+          0.66
+        ]
+      },
+      {
+        "caption": "taut white beach volleyball net spanning golden sand",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "sparkling turquoise waves and fluttering blue resort banners",
+        "bbox": [
+          0.34,
+          0.72,
+          0.66,
+          0.98
+        ]
+      }
+    ]
   }
 }

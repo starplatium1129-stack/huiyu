@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_dorm_morning_casual_domestic",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1354,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "倚着窗台单手捧红茶，宽松白衬衫下裸露小腿，睡眼惺忪地微笑",
+    "action": "轻倚着宽厚木质窗台坐在高脚凳上，双手稳稳捧住热茶杯，目光放松地望向窗外晨光。",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "medium shot, backlit window glow, cozy morning atmosphere, eye level",
+    "camera": "窗侧斜前方中景外拉，借前景微晃的窗帘边缘虚化构图，呈现清新晨起感",
     "category": "居家日常",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -17,28 +17,46 @@
       "girlfriend",
       "morning"
     ],
-    "description": "晨光透过白纱帘洒进简洁的军官宿舍。蕾娜穿着一袭过肘的宽松白衬衫（那分明是你落在她那里的），裸露的小腿在晨光里泛着柔光。她单手捧着冒热气的红茶倚在窗台，另一只手还攥着没有梳拢的银白长发，睡眼惺忪地朝你弯起眼睛——卸下军衔的清晨，柔软得不像那位鲜血女王。",
+    "description": "清晨宁静的宿舍房间里，她慵懒倚靠在敞开的木窗台边，双手捧着冒热气的白瓷红茶杯，带着刚醒的柔和笑意望向窗外晴空。",
     "id": "lena_dorm_morning_casual_domestic",
     "kreaStyleHint": "anime_slice_of_life",
-    "lighting": "白纱帘过滤的柔和晨光，逆光勾勒银发与白衬衫轮廓",
-    "location": "军官宿舍窗台边",
-    "mood": "慵懒治愈、人妻感满溢",
+    "lighting": "清澈晨光斜射进窗口，照亮茶杯蒸气与窗台木纹，室内阴影柔和通透",
+    "location": "采光通透、摆设简朴的清晨宿舍窗台边",
+    "mood": "柔暖、放松、刚苏醒时的清澈宁静",
     "negativeTokens": [],
     "outfitId": "sfw_morning_white_shirt",
-    "promptProse": "In the viewer's oversized white shirt, Lena leans against the dorm windowsill with warm tea in one hand and loose hair gathered in the other. She smiles sleepily toward them as morning light filters through the white curtain.",
+    "promptProse": "Leaning comfortably back against the sun-warmed sill of a tall dormitory window while seated lightly on a low wooden stool, she turns her drowsy smiling gaze off-camera toward pale morning clouds drifting past outside while cupping a steaming porcelain teacup between both hands. Resting beside her elbow on the painted ledge sit a tiny tin tea caddy, a folded newspaper corner, and a small glass jar holding fresh spring buds. Faint damp mug rings, a stray sugar cube wrapper, and a slightly tilted pencil round out casual domestic clutter. Pale sheer curtains drift inward along the left frame, a tidy wooden writing desk sits dimly on the right, and low courtyard treetops glow gold across the bright outside background. Warm golden dawn light cuts through cool slate indoor shadows as fine tea steam curls upward inside a diagonal candid shot.",
     "promptTokens": [
-      "tea",
-      "leaning",
-      "window",
-      "morning",
-      "holding cup",
-      "holding hair",
-      "sleepy smile",
-      "curtains",
-      "backlighting",
-      "medium shot"
+      "seated",
+      "leaning on windowsill",
+      "dorm room",
+      "photo background",
+      "looking away",
+      "off-camera gaze",
+      "steaming teacup",
+      "porcelain cup",
+      "tea caddy",
+      "folded newspaper",
+      "glass bud jar",
+      "mug rings",
+      "sugar wrapper",
+      "sheer curtains",
+      "wooden desk",
+      "courtyard treetops",
+      "morning sunlight",
+      "cool indoor shadows",
+      "rising steam",
+      "drowsy smile",
+      "peaceful morning",
+      "relaxed mood",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic daylight",
+      "fresh air",
+      "serene"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "bedroom",
@@ -51,7 +69,42 @@
       "daily"
     ],
     "timeOfDay": "清晨",
-    "title": "芙拉蒂蕾娜 · 军官宿舍的晨光白衬衫",
-    "animaCaption": "One hand holds warm tea while the other gathers her loose hair beside the windowsill."
+    "title": "芙拉蒂蕾娜 · 清晨宿舍窗台的红茶微光",
+    "animaCaption": "Seated lightly on a stool leaning against a sunlit dorm window sill, she looks drowsily out toward bright morning sky while cradling a steaming porcelain teacup. A small tea caddy, folded newspaper, and tiny bud jar sit on the painted ledge. Faint mug rings, a wrapper corner, and a pencil add cozy morning clutter. Sheer curtains sway left, a wooden desk stands right, and sunlit treetops gleam outside behind. Warm morning sun contrasts cool room shadows as steam curls upward in a diagonal candid frame.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent sheer curtains fluttering beside a tall window",
+        "bbox": [
+          0.02,
+          0.02,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "a steaming porcelain teacup and small tin caddy on sill",
+        "bbox": [
+          0.54,
+          0.44,
+          0.82,
+          0.68
+        ]
+      },
+      {
+        "caption": "a tidy wooden writing desk in soft indoor shadow",
+        "bbox": [
+          0.46,
+          0.72,
+          0.88,
+          0.98
+        ]
+      }
+    ]
   }
 }

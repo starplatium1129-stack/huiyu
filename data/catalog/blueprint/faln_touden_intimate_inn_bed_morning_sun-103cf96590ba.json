@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_intimate_inn_bed_morning_sun",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2046,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "characterId": "faln_touden",
     "outfitId": "inn_soft_nightgown",
@@ -12,36 +12,47 @@
     "title": "法琳 · 冒险者旅店的初醒呢喃",
     "category": "私密温存",
     "description": "小镇冒险者旅店的二楼木屋里，晨光透过厚麻窗帘柔和地漫入。法琳刚从睡梦中醒来，身上穿着宽松软绵的居家睡衣。她侧卧在羽毛被褥中，金发蓬松地散在枕头两旁，半睁着惺忪的金瞳，下意识地朝身旁的身影缩了缩，发出含糊可爱的轻软呢喃。",
-    "recommendedSize": "832x1216",
-    "location": "rustic adventurer inn bedroom",
-    "action": "刚从睡梦中醒来，侧卧在被褥中揉揉眼睛，蓬松金发散落枕旁",
+    "recommendedSize": "1536x960",
+    "location": "晨光洒满的朴实木屋冒险者旅店客房",
+    "action": "侧卧于蓬松白被间轻揉微醒睡眼，金发散落枕畔望向窗棂倾洒的晨光",
     "timeOfDay": "morning",
     "lighting": "gentle morning sunlight through linen curtains",
-    "camera": "high angle, from above, close-up",
+    "camera": "soft warm eye-level three-quarter shot framed across the sunlit inn pillow",
     "mood": "温存与明媚",
-    "promptProse": "Captured from a gentle high-angle close-up above a rustic wooden inn bed, Falin Touden stirs awake beneath a thick quilt in her soft cream nightgown. Her tousled pale blonde hair fans over the pillow as she blinks upward with sleepy, affectionate golden eyes in soft morning sunlight.",
+    "promptProse": "Waking gently inside a rustic wooden inn room, she lies curled sideways deep within a fluffy quilt beside a plump cream pillow. One hand rises lazily to rub the corner of her drowsy eye while loose strands of warm hair spill softly across the woven linen. Bright morning sunlight slips past open timber shutters, lighting dancing dust specks and casting golden stripes across the log walls. A crude wooden bedside stool holds an earthenware water mug and folded leather map resting peacefully in the corner. Soft cream highlights and honeyed timber shadows create an inviting, sleepy sense of morning calm.",
     "promptTokens": [
       "1girl",
       "solo",
-      "messy hair",
-      "nightgown",
-      "lying",
-      "bed",
-      "pillow",
-      "quilt",
-      "inn",
-      "morning sun",
-      "drowsy",
-      "sleepy",
-      "sweet",
-      "sunlight",
-      "soft lighting",
-      "high angle",
-      "from above",
-      "close-up"
+      "lying on side",
+      "rubbing eye",
+      "sleepy expression",
+      "off-camera gaze",
+      "waking up",
+      "rustic inn",
+      "morning sunlight",
+      "fluffy quilt",
+      "linen pillow",
+      "open shutters",
+      "timber wall",
+      "dust motes",
+      "wooden stool",
+      "earthenware mug",
+      "folded map",
+      "warm honey light",
+      "golden stripes",
+      "soft shadows",
+      "cozy bedroom",
+      "three-quarter shot",
+      "shallow depth of field",
+      "peaceful morning",
+      "warm palette",
+      "inviting mood",
+      "natural grain",
+      "calm atmosphere",
+      "fantasy slice of life"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a tender high-angle close-up over a rustic inn bed, Falin peeks drowsily from beneath the quilt in her soft nightgown, her messy ash-blonde hair fanning across the pillow in warm morning daylight.",
+    "animaCaption": "She rests sideways beneath a fluffy cream quilt inside a cozy rustic inn bedroom bathed in fresh morning sun. Still half asleep, she raises one hand to rub her eye lightly while soft hair fans carelessly across the linen pillow. Warm golden sunbeams pour through open wooden window shutters, glowing softly against rough timber walls and plank floors. A small earthenware mug sits peacefully atop a weathered bedside stool beside the rumpled bed edge. This gentle three-quarter perspective radiates unhurried comfort and bright morning warmth.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -54,6 +65,41 @@
       "high_angle",
       "from_above",
       "close_up"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.22,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "fluffy cream quilt and rumpled linen pillow",
+        "bbox": [
+          0.46,
+          0.02,
+          0.99,
+          0.96
+        ]
+      },
+      {
+        "caption": "earthenware water mug on weathered wooden stool",
+        "bbox": [
+          0.44,
+          0.72,
+          0.76,
+          0.94
+        ]
+      },
+      {
+        "caption": "open timber window shutters glowing with morning sun",
+        "bbox": [
+          0.02,
+          0.02,
+          0.48,
+          0.34
+        ]
+      }
     ]
   }
 }

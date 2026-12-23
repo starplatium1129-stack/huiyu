@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_flower_bouquet",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 447,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "emilia_rezero_flower_bouquet",
-    "title": "爱蜜莉雅 · 超市花束",
+    "title": "爱蜜莉雅 · 超市花区的洁白花束",
     "category": "现代日常",
     "characterId": "emilia_rezero",
-    "description": "现代花卉市场明亮的摊位前，爱蜜莉雅怀抱着一大束盛开的纯白百合，将脸颊轻轻贴在花瓣上，银发在阳光下泛着珍珠般的光泽——「好香啊……买回去插在房间的瓶子里，每天早上醒来看到它，心情一定会变得超级棒吧！」",
-    "location": "超市花区",
-    "action": "捧着一束白色鲜花",
+    "description": "明亮的日间超市花区内，她蹲在金属花桶旁轻捧一束刚选好的白色鲜花，低头嗅着淡雅花香。",
+    "location": "现代超市明亮的鲜花选购区",
+    "action": "屈膝蹲在层叠的花架旁，双手捧着牛皮纸包裹的白色花束，目光温柔垂落在沾着水珠的花瓣上。",
     "timeOfDay": "白天",
-    "lighting": "明亮灯光",
-    "camera": "fresh slightly low three-quarter flower-aisle angle framing cradled white lilies pressed gently beside her smiling cheek, medium shot",
-    "mood": "纯真温柔",
+    "lighting": "顶部柔和白光与侧窗自然光叠加，花瓣表面泛出清透的乳白光泽，叶面水珠清晰可见。",
+    "camera": "斜侧微俯自然抓拍，花桶与各色绿植形成丰富的色彩前景。",
+    "mood": "纯净、欣喜、柔和、日常微光",
     "sceneTags": [
       "supermarket",
       "flower_section",
@@ -28,30 +28,76 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Framed from a fresh slightly low three-quarter perspective along the sunlit morning flower section, Emilia holds a fresh bouquet of white lilies in both hands bringing the petals close to her cheek with a luminous smile.",
+    "promptProse": "She crouches lightly beside tiered flower buckets along a market aisle, cradling a kraft-wrapped bouquet of white blossoms in both hands while gazing down at the damp petals. Galvanized metal pails filled with eucalyptus stems, baby's breath, and soft pink tulips frame the foreground. Everyday market clutter includes clipped price tags, a misting spray bottle, and stray green leaves scattered on the tiled floor. On the left extend chilled floral display cases, on the right runs a sunlit produce aisle with wooden crates, and glowing overhead signage fades into the background. Bright daytime skylight blends with soft overhead fixtures as water droplets glint on the leaves, captured from a candid angled crouch.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bouquet",
-      "white lily",
-      "flower shop",
-      "smile",
-      "morning",
-      "medium shot",
+      "crouching by flowers",
       "holding bouquet",
-      "both hands",
-      "petals at cheek",
-      "shop light",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "off-camera gaze",
+      "looking down at petals",
+      "supermarket flower section",
+      "white flower bouquet",
+      "kraft paper wrap",
+      "galvanized metal buckets",
+      "eucalyptus stems",
+      "pink tulips",
+      "misting spray bottle",
+      "price tags",
+      "fallen leaves",
+      "tiled floor",
+      "display cases",
+      "wooden produce crates",
+      "daytime market lighting",
+      "soft white glow",
+      "water droplets",
+      "fresh botanical colors",
+      "gentle joyful mood",
+      "candid angled framing",
+      "shallow depth of field",
+      "natural lifestyle scene",
+      "bright airy interior",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from a fresh slightly low three-quarter angle in the bright morning flower aisle, Emilia cradles a bouquet of white lilies in both hands touching petals softly to her smiling cheek."
+    "animaCaption": "She crouches lightly beside tiered flower buckets, holding a kraft-wrapped white bouquet while looking down at the fresh damp petals. Metal pails of eucalyptus, baby's breath, and soft pink tulips fill the foreground aisle. Price tags, a misting spray bottle, and fallen green leaves dot the tiled floor. Chilled floral cases sit on the left, wooden produce crates line the right, and bright overhead signage fades behind. Soft natural daylight glints on damp leaves in a candid angled shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.35,
+      0.9,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered galvanized metal buckets filled with fresh flowers and greenery",
+        "bbox": [
+          0.46,
+          0.08,
+          0.92,
+          0.42
+        ]
+      },
+      {
+        "caption": "kraft-wrapped white flower bouquet held in the foreground",
+        "bbox": [
+          0.44,
+          0.44,
+          0.72,
+          0.68
+        ]
+      },
+      {
+        "caption": "sunlit wooden produce crates along the right aisle",
+        "bbox": [
+          0.2,
+          0.72,
+          0.8,
+          0.96
+        ]
+      }
+    ]
   }
 }

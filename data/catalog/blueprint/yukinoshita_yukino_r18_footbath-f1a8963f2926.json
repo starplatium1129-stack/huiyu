@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_r18_footbath",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 347,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "yukinoshita_yukino_r18_footbath",
-    "title": "雪之下雪乃 · 足浴时分",
+    "title": "雪之下雪乃 · 庭院木廊的足浴时分",
     "category": "成人",
     "characterId": "yukinoshita_yukino",
     "description": "月色清幽的庭院木廊下，雪乃坐在廊沿将黑丝褪至纤细的脚踝处，一双雪白小巧的玉足浸入温热的足汤中。水珠打湿了她的脚背，她红着脸将脸偏向一侧——「脚底……好热。为什么你总喜欢盯着别人的脚看？真是改不掉的恶趣味……」",
-    "location": "雪之下家庭院木廊",
-    "action": "泡脚时黑丝褪至脚踝",
+    "location": "夜晚灯光温暖的传统宅邸庭院木廊",
+    "action": "安静坐在木廊边缘，双手轻撑身侧光滑木板，微微前倾注视着面前桧木盆里热气袅袅的温水与漂浮的枫叶",
     "timeOfDay": "夜晚",
     "lighting": "moonlight along the veranda with a warm light beside the footbath",
-    "camera": "full body, seated pose and both feet in the footbath visible",
+    "camera": "quiet side-angled framing along the warm lantern-lit wooden veranda",
     "mood": "冰融的慵懒",
     "sceneTags": [
       "veranda",
@@ -25,24 +25,42 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Adult Yukino sits on the wooden veranda with both feet immersed in the warm footbath and her lowered stockings gathered at her ankles. She turns her flushed face aside beneath the moonlight and the small warm lamp.",
+    "promptProse": "Seated gracefully along the polished edge of a traditional wooden veranda at night, she rests her palms lightly on the warm cedar planks beside her hips. Directly below her sits a round hinoki wood basin filled with steaming clear water and two resting crimson maple leaves illuminated by soft amber porch light. She inclines her head slightly downward, watching delicate curls of steam drift quietly out toward the shadowed bamboo garden instead of the bright hallway behind her. Sliding paper shoji doors radiate mellow golden illumination onto stepping stones, mossy lanterns, and slender maple branches rustling gently in the cool evening breeze. The tranquil blend of warm wood tones, rising mist, and crisp dark foliage evokes peaceful solitude at the close of day.",
     "promptTokens": [
-      "adult",
-      "indigo yukata",
-      "rolled stockings",
-      "sitting",
-      "foot bath",
+      "solo",
+      "1girl",
+      "seated",
       "veranda",
-      "moonlight",
-      "feet in water",
-      "lowered stockings",
-      "looking away",
-      "lamp"
+      "engawa",
+      "hands on wood",
+      "looking down",
+      "calm expression",
+      "serene mood",
+      "relaxed pose",
+      "hinoki basin",
+      "wooden tub",
+      "steaming water",
+      "rising steam",
+      "maple leaves",
+      "shoji doors",
+      "warm interior glow",
+      "garden lantern",
+      "stepping stones",
+      "bamboo",
+      "mossy garden",
+      "night",
+      "cool breeze",
+      "amber lighting",
+      "deep shadows",
+      "tranquil atmosphere",
+      "traditional home",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "school uniform"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -54,6 +72,41 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Her lowered stockings gather at her ankles beside the footbath."
+    "animaCaption": "She sits composed along the smooth edge of a cedar veranda overlooking a tranquil Japanese garden at night. Hands resting lightly beside her, she watches gentle curls of warm steam curl upward from a round wooden footbath basin below. Two fallen red maple leaves float softly across the warm rippling water lit by nearby sliding shoji doors. Stone garden lanterns, dark moss, and swaying bamboo recede quietly into the cool nocturnal courtyard. Warm indoor amber glow contrasts gracefully with deep twilight greenery, completing the restful moment.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a round hinoki wood basin brimming with steaming water and maple leaves",
+        "bbox": [
+          0.64,
+          0.28,
+          0.96,
+          0.66
+        ]
+      },
+      {
+        "caption": "glowing paper shoji sliding doors casting warm amber light on the veranda",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.3
+        ]
+      },
+      {
+        "caption": "a shadowed stone lantern and bamboo leaves in the dark courtyard garden",
+        "bbox": [
+          0.12,
+          0.68,
+          0.72,
+          0.98
+        ]
+      }
+    ]
   }
 }

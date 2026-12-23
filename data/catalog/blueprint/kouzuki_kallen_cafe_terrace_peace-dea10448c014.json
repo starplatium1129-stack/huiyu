@@ -1,41 +1,94 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_cafe_terrace_peace",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1988,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "kouzuki_kallen_cafe_terrace_peace",
     "characterId": "kouzuki_kallen",
     "title": "红月卡莲 · 露天咖啡厅的战后晴空",
     "outfitId": "independent_investigator_jacket",
     "category": "日常闲暇",
-    "description": "阳光明媚的步行街露天咖啡座前，卡莲脱下皮夹克搭在椅背，双手捧着冰饮仰望晴空白云，享受着得来不易的和平时光。",
-    "recommendedSize": "832x1216",
-    "location": "outdoor cafe patio",
-    "action": "阳光明媚的步行街露天咖啡座前，卡莲脱下皮夹克搭在椅背，双手捧着冰饮仰望晴空白云",
+    "description": "阳光明媚的步行街露天咖啡座旁，她倚坐在铸铁椅背里双手捧着冰饮杯，舒展眉眼仰望澄澈晴空的白云。",
+    "recommendedSize": "1536x960",
+    "location": "阳光充沛的步行街露天咖啡座",
+    "action": "松弛地倚坐在露天咖啡桌旁的椅子上，双手捧起挂满水珠的冰饮玻璃杯，轻仰头望向明朗天空与飘浮白云",
     "timeOfDay": "day",
-    "lighting": "bright clean midday sunlight filtering through cafe canopy",
-    "camera": "medium_shot",
-    "mood": "宁静与治愈",
-    "promptProse": "At an open-air cafe under a white parasol on a clear afternoon, Kallen Kouzuki smiles softly as she looks up toward the tranquil blue sky holding an iced drink.",
+    "lighting": "清爽通透的午后阳光打亮街道石砖与玻璃桌面，遮阳篷落下洁净阴影",
+    "camera": "略低斜仰构图，将明亮蔚蓝天空与街道建筑一同收入画面",
+    "mood": "释然舒展、明媚平和",
+    "promptProse": "She leans back relaxed in a curved dark bistro chair at a sunlit outdoor cafe patio, cradling a tall beaded glass of iced fruit tea with both hands while gazing upward off-camera at drifting white clouds across a clear sky. The round marble-top table, a bright glass carafe, and a tiny ceramic saucer anchor the foreground. Everyday cafe details include faint condensation rings on the stone surface, a neatly folded paper napkin weighted by a spoon, and a vibrant flowerpot sitting near the curb. To the left rise sunlit limestone European facades, to the right stretches a wide pedestrian promenade dotted with green plane trees, and behind her flaps a crisp cream canvas awning. Radiant daylight contrasts cleanly with cool awning shadows as soft afternoon wind stirs leaves overhead, framed from a candid low diagonal angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "outdoor cafe",
-      "table",
-      "drink",
-      "sunlight",
-      "sky",
-      "peaceful",
-      "medium shot"
+      "leaning back seated",
+      "holding iced drink",
+      "off-camera gaze",
+      "looking up at sky",
+      "outdoor cafe patio",
+      "curved bistro chair",
+      "marble-top table",
+      "iced fruit tea",
+      "glass carafe",
+      "ceramic saucer",
+      "condensation rings",
+      "folded napkin",
+      "flowerpot by curb",
+      "limestone facades",
+      "pedestrian promenade",
+      "green plane trees",
+      "cream canvas awning",
+      "clear blue sky",
+      "drifting white clouds",
+      "radiant afternoon sun",
+      "cool awning shade",
+      "gentle wind motion",
+      "peaceful relief",
+      "low diagonal angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Kallen enjoying a peaceful sunny afternoon at an outdoor cafe.",
+    "animaCaption": "She leans back in a bistro chair on a sunlit cafe patio, cradling a beaded glass of iced tea while gazing off-camera at drifting white clouds. The marble-top table, glass carafe, and ceramic saucer anchor the foreground. Condensation rings, a folded napkin under a spoon, and a flowerpot add realistic detail. Sunlit limestone facades rise left, a tree-lined promenade extends right, and a cream awning hangs behind. Radiant daylight meets cool awning shadows as leaves stir overhead, shot from a low diagonal angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall beaded glass of iced tea on marble table",
+        "bbox": [
+          0.58,
+          0.56,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "sunlit limestone facade and cream awning",
+        "bbox": [
+          0.06,
+          0.03,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "green plane trees along pedestrian promenade",
+        "bbox": [
+          0.1,
+          0.7,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

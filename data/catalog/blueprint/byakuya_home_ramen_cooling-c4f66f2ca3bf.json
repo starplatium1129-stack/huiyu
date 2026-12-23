@@ -1,38 +1,56 @@
 {
   "kind": "blueprint",
   "id": "byakuya_home_ramen_cooling",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 834,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "characterId": "mimori_byakuya",
     "outfitId": "tattered_oversized_jersey",
     "id": "byakuya_home_ramen_cooling",
-    "title": "白夜 · 小屋里的热拉面",
+    "title": "白夜 · 小屋餐桌的热拉面",
     "category": "现代日常",
-    "location": "小公寓的餐桌旁",
+    "location": "温馨小公寓木餐桌旁",
     "timeOfDay": "夜晚",
-    "mood": "放松满足",
-    "description": "忙完一天的白夜换上宽松的旧运动外套和运动短裤，坐在小公寓的餐桌旁吃晚饭。她一手扶着拉面碗，另一手用筷子夹起面条，小心吹散热气，眼前这顿便宜却热乎的晚餐让她安心下来——「趁热吃吧，今天的汤还挺好喝的。」",
-    "action": "坐在餐桌前，一手扶碗，另一手用筷子夹起面条并轻轻吹凉",
-    "promptProse": "Seated across the dining table, she steadies the ramen bowl with one hand, lifting noodles with chopsticks in the other and blowing away steam. Pendant light warms the bowl against the narrow kitchen.",
+    "mood": "烟火治愈、深夜暖意、简单满足、居家日常",
+    "description": "深夜温暖的小公寓里，热气顺着拉面碗口缓缓升腾，她坐在餐桌旁一手稳住碗沿，一手挑起面条轻轻吹凉。",
+    "action": "坐在温馨小餐桌旁的木椅上微微前倾，左手轻扶厚实的陶土拉面碗沿，右手用竹筷挑起沾着汤汁的面条，低头轻吹散去热气。",
+    "promptProse": "She leans forward at a dining table in a cozy apartment, steadying a thick earthenware bowl with one hand while lifting steaming noodles with bamboo chopsticks in the other, her eyes focused on the rising wisps of broth as she blows them cool. The table displays a soup spoon resting on a blue paper napkin, a small glass dish of chopped scallions, and a chilled barley tea tumbler. Clutter sits at the edges, including a shaker of chili oil, a folded mail envelope pinned beneath a keychain, and a coiled desk timer. On the left a kitchenette counter holds a gleaming kettle beneath tiled walls, while on the right a curtained apartment window reflects warm interior light against the city, and shelving anchors the background. Golden pendant light glows through delicate curling steam against cool indigo window shadows, from a candid elevated angle.",
     "promptTokens": [
-      "apartment",
-      "ramen",
-      "chopsticks",
-      "blowing",
-      "evening",
-      "medium shot",
-      "sitting",
-      "holding bowl",
-      "lifting noodles",
-      "steam",
-      "pendant lamp"
+      "cozy apartment dining table",
+      "sitting on wooden chair",
+      "leaning forward",
+      "off-camera gaze",
+      "blowing noodles cool",
+      "earthenware ramen bowl",
+      "bamboo chopsticks",
+      "rising broth steam",
+      "ceramic soup spoon",
+      "chopped scallions dish",
+      "barley tea tumbler",
+      "chili oil bottle",
+      "folded envelope",
+      "metal keychain",
+      "kitchenette counter",
+      "gleaming kettle",
+      "tiled backsplash",
+      "curtained night window",
+      "wooden shelving background",
+      "warm pendant lamp",
+      "cool indigo night shadows",
+      "warm cool contrast",
+      "late night comfort",
+      "homely healing mood",
+      "candid angled framing",
+      "slightly elevated view",
+      "shallow depth of field",
+      "photo background",
+      "cinematic warm lighting"
     ],
-    "camera": "medium shot across the dining table, face, bowl and hands in frame",
-    "lighting": "小厨房吊灯照亮面碗热气的暖光",
-    "recommendedSize": "1152x1536",
+    "camera": "略高斜侧角度，聚焦腾腾热气、碗盏细节与她专注放松的神情。",
+    "lighting": "头顶低垂的暖黄布罩吊灯将桌面与上升的白雾照得柔和温暖，厨房角落隐入安静暗影。",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -53,6 +71,41 @@
       "medium_shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "One hand steadies the bowl while chopsticks lift the noodles in the other."
+    "animaCaption": "She leans over a compact wooden dining table in a cozy night apartment, steadying a ceramic bowl and lifting steaming noodles with bamboo chopsticks while gently blowing them cool. Beside the bowl sit a soup spoon, chopped scallions, and chilled barley tea. Clutter includes chili oil, a folded envelope under a keychain, and a small timer. A kitchenette counter with a kettle stands left, a curtained dark window sits right, and shelving anchors the background. Warm pendant light illuminates curling steam against cool shadows in a candid angled shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming ceramic ramen bowl and chopsticks",
+        "bbox": [
+          0.54,
+          0.34,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "kitchenette counter with kettle and tiles",
+        "bbox": [
+          0.14,
+          0.02,
+          0.66,
+          0.3
+        ]
+      },
+      {
+        "caption": "curtained apartment window at night",
+        "bbox": [
+          0.08,
+          0.72,
+          0.62,
+          0.97
+        ]
+      }
+    ]
   }
 }

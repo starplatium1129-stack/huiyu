@@ -1,44 +1,96 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_intimate_lap_pillow_gaming",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2000,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "characterId": "inaba_meguru",
     "outfitId": "home_checks",
     "id": "inaba_meguru_intimate_lap_pillow_gaming",
-    "title": "因幡巡 · 存档点旁的膝枕浅眠",
+    "title": "因幡巡 · 存档点旁的安心浅眠",
     "category": "私密温存",
     "description": "通宵双人通关游戏后，晨光悄悄漫入客厅。手柄被随手搁在绒毯上，困极了的巡揉着眼角，毫不客气地把头枕在恋人的膝盖上。微卷的橙发散落在深色长裤上，嘴角还挂着通关后的得意呢喃，随后便发出均匀安心的浅浅鼻息。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit living room carpet",
-    "action": "微卷的橙发散落在深色长裤上，嘴角还挂着通关后的得意呢喃，随后便发出均匀安心的浅浅鼻息",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒满的客厅地毯",
+    "action": "侧卧在柔软地毯与靠垫上安心浅眠，唇角挂着通关后的得意微笑",
     "timeOfDay": "morning",
     "lighting": "soft early morning sunlight spilling across floor",
-    "camera": "medium_shot",
+    "camera": "gentle high-angle wide shot looking across the sunlit living room rug, warm morning window beams sweeping across the scattered game controllers",
     "mood": "温存与宁静",
-    "promptProse": "Resting her head comfortably on the viewer's lap after an all-night gaming session, Inaba Meguru falls asleep on the living room rug. Soft morning sunlight illuminates her messy orange hair and cozy loungewear as she holds the viewer's fingers peacefully. Only the viewer's lap and hand are visible.",
+    "promptProse": "Basking in bright morning sunlight across a cozy living room carpet, she curls up asleep with her cheek nestled deeply into a plump patterned cushion. Her breathing looks soft and steady, with a faint triumphant smile curving her lips after clearing a long late-night level. Two wireless game controllers, a small ceramic snack bowl, and a glowing paused screen sit lazily scattered across the low wooden table beside her. Golden rays spill through tall sheer curtains, illuminating floating dust motes and warm stripes along the plush woven rug. Everything in the sunlit room rests in peaceful weekend quiet, radiating effortless warmth and contentment.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lap pillow",
-      "sleeping",
-      "holding hands",
-      "carpet",
-      "living room",
-      "game controller",
-      "morning sun",
-      "sunbeam",
-      "warm lighting",
-      "peaceful",
-      "medium shot"
+      "sunlit living room",
+      "morning light",
+      "sleeping curled",
+      "plush cushion",
+      "woven carpet",
+      "game controllers",
+      "low wooden table",
+      "ceramic mug",
+      "potted succulent",
+      "sheer curtains",
+      "balcony doors",
+      "sunbeams",
+      "floating dust",
+      "closed eyes",
+      "content smile",
+      "relaxed posture",
+      "weekend morning",
+      "warm wood floor",
+      "cozy clutter",
+      "high-angle",
+      "wide shot",
+      "soft focus",
+      "bright palette",
+      "golden shadows",
+      "peaceful atmosphere",
+      "homey interior",
+      "natural daylight",
+      "calm solitude",
+      "photo background",
+      "anime illustration"
     ],
     "negativeTokens": [],
-    "animaCaption": "She rests on the viewer's lap and holds their hand; only the lap and hand enter the frame.",
+    "animaCaption": "She naps peacefully curled sideways on a soft living room rug bathed in warm morning sunbeams, her head resting comfortably on a plush throw pillow. Eyes gently closed, she wears a satisfied little smile as though dreaming of a victory screen. A forgotten wireless controller sits near her relaxed fingertips alongside a tidy low table holding a half-empty mug and potted succulent. Long shafts of bright daylight pour through the balcony doors, warming the pale wooden floorboards and textured rug. The tranquil weekend morning feels bright, affectionate, and deeply relaxing.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.28,
+      0.22,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "game controller",
+        "bbox": [
+          0.68,
+          0.56,
+          0.84,
+          0.74
+        ]
+      },
+      {
+        "caption": "plush throw pillow",
+        "bbox": [
+          0.3,
+          0.16,
+          0.64,
+          0.42
+        ]
+      },
+      {
+        "caption": "low wooden table",
+        "bbox": [
+          0.18,
+          0.66,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

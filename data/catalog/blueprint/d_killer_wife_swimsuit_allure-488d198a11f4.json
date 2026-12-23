@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_killer_wife_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3451,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "d_killer_wife_swimsuit_allure",
     "characterId": "d_killer_wife",
@@ -14,19 +14,19 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "honeymoon_pearl_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "D：杀手妻子 · 私人海景露台上的伪装蜜月耳语",
-    "action": "手持透明香槟杯倚靠在大理石露台栏杆上，海风吹起白蕾丝晨袍，侧头贴近轻声低语汇报战况",
-    "location": "悬崖顶端奢华五星度假套房的私密海景大露台",
+    "title": "D：杀手妻子 · 悬崖海景露台的黄昏耳语",
+    "action": "斜倚于悬崖露台洁白大理石栏杆旁，一手轻握透明高脚香槟杯，微侧过头凝视海平线燃烧般的橙红晚霞，神情冷静神秘",
+    "location": "悬崖顶端奢华度假套房的私密大理石海景大露台",
     "timeOfDay": "日落傍晚",
     "lighting": "融金落日将整片天空染成粉红与深金，斜阳把白色缎面泳衣照耀得光芒流转、华美无双",
-    "camera": "cowboy shot, slightly low angle, glamorous cinematic romance, soft wind motion",
+    "camera": "cinematic wide twilight balcony shot framing burning ocean sunset and sleek marble balustrade",
     "mood": "危险致命、假戏真做的甜蜜依恋与深层占有欲",
     "description": "落日将无边海面熔铸成深红色。D端着微泡香槟，蕾丝晨袍在海风中如飞羽般舒展，缎面泳装贴着毫无破绽的惊艳弧线。她倾过身子，近到温热的气息几乎拂在你的耳廓，红眸深处藏着冷酷与只为你融化的蜜意——「目标已经进入视野，不过今晚……暗杀行动推迟到半夜。现在的我是你的新婚妻子，亲爱的。在落日沉没前，专心看着我一个人就足够了。」",
     "sceneTags": [
@@ -40,22 +40,70 @@
       "long_hair"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long dark hair",
-      "red eyes",
-      "white satin monokini",
-      "sheer lace robe",
-      "holding champagne glass",
-      "luxury balcony railing",
-      "sunset ocean horizon",
-      "leaning in close",
-      "intimate whisper",
-      "glamorous lighting",
-      "depth of field",
-      "cinematic lighting"
+      "cliffside luxury terrace",
+      "marble balustrade",
+      "leaning sideways",
+      "crystal champagne flute",
+      "ocean sunset",
+      "crimson twilight clouds",
+      "molten amber horizon",
+      "violet evening sky",
+      "calm poised expression",
+      "sideways profile gaze",
+      "silhouette palm trees",
+      "recessed terrace lamps",
+      "outdoor lounge chairs",
+      "glassy ocean swells",
+      "warm dusk glow",
+      "cinematic wide angle",
+      "polished stone railing",
+      "enigmatic calm",
+      "refined elegance",
+      "golden reflection",
+      "breezy coastal height",
+      "soft shadow falloff",
+      "dramatic sky gradient",
+      "peaceful sunset",
+      "open veranda view",
+      "luminous rim light",
+      "photo background"
     ],
-    "promptProse": "D: Killer Wife leans against a marble terrace railing against a lavish sunset in her pearl-white satin monokini and sheer lace robe, holding champagne while whispering intimately close to the viewer.",
-    "animaCaption": "Rich sunset scarlet paints the ocean as her delicate lace robe flutters around a lethal, tender embrace."
+    "promptProse": "She leans coolly sideways against a wide polished marble balustrade lining a private cliffside luxury terrace perched high above calm twilight ocean swells. One slender hand holds a sparkling crystal champagne flute lightly near the stone edge, pale golden liquid catching deep copper rays from the sinking sun. Turning her calm composed face sideways toward the blazing horizon, she radiates understated poise, quiet vigilance, and serene sunset mystery. Dramatic clouds glowing crimson, violet, and molten amber stretch broadly across the glassy bay beneath lush silhouette palms and warm recessed terrace lamps. Generous open dusk framing balances refined architectural elegance with cinematic evening calm.",
+    "animaCaption": "At sunset atop a cliffside luxury resort terrace, she leans effortlessly sideways along a cool pale marble railing overlooking vast quiet sea. Cradling a gleaming crystal champagne glass delicately in one hand, she watches shimmering twilight light dance across the golden surface. Her poised profile turns smoothly toward glowing tangerine and violet skies, carrying subtle enigmatic calm and refined warmth. Dark swaying palm silhouettes, plush outdoor lounge chairs, and soft recessed amber fixtures line the wide stone veranda. Cinematic horizontal framing contrasts dramatic blazing dusk skies against serene marble stillness.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal champagne flute resting near marble ledge",
+        "bbox": [
+          0.46,
+          0.6,
+          0.66,
+          0.72
+        ]
+      },
+      {
+        "caption": "wide polished white marble terrace balustrade",
+        "bbox": [
+          0.58,
+          0.04,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "blazing crimson and amber sunset clouds over calm sea",
+        "bbox": [
+          0.03,
+          0.04,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3116,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "pramanix_arknights_swimsuit_allure",
     "characterId": "pramanix_arknights",
     "title": "初雪 · 浪涌浅滩旁捧起冰镇圣果的纯真浅笑",
     "category": "夏日海滩",
-    "action": "双手捧着一颗破开的青椰冰饮，侧身坐在平滑的白沙滩上，巨大蓬松的雪豹尾巴环在膝前防沙，娇羞仰望",
-    "location": "远离严寒与神圣神殿的南方热带海岛私密白沙浅滩",
+    "action": "侧身安静坐在微凉的白沙滩上，双手稳稳捧起一颗冰镇青椰，垂眸露出羞涩又安心的浅笑",
+    "location": "晴朗上午的热带白沙浅滩，碧蓝海水轻拍平滑海岸线",
     "timeOfDay": "晴朗上午",
     "lighting": "上午纯澈透亮的阳光穿透椰林枝叶，在银白长发与毛茸茸的雪豹长尾上泛起银粉般的晶莹高光",
-    "camera": "high angle, medium shot",
+    "camera": "wide coastal sunlight framing low across the sparkling wet sand, capturing gentle turquoise waves and palm silhouettes",
     "mood": "卸下圣女重担的少女天真、纯净羞怯与难得的自由安宁",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "终于不用终日端坐在冰冷的神殿圣座之上。初雪将厚重祭袍换成轻灵飘逸的雪白泳裙，蓬松丰满的雪豹大尾巴环绕在身前，小心翼翼地护着自己不沾沙粒。她双手捧着插着吸管的冰镇青椰递到你面前，雪白双耳微微耷拉着羞红了耳尖——「在谢拉格……从不曾见过这样广阔温热的大海。初雪……暂时不是耶拉冈德的巫女，只是恩雅。这个甜甜的椰子，先请博士尝第一口吧。」",
     "outfitId": "kjerag_frostbell_swimdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,24 +39,39 @@
       "tropical_beach"
     ],
     "promptTokens": [
-      "sitting",
-      "on sand",
-      "holding coconut",
-      "straw",
-      "curled tail",
-      "shy smile",
-      "blush",
-      "looking up",
-      "white sand",
       "tropical beach",
-      "palm shadow",
-      "morning sunlight",
-      "high angle",
-      "medium shot"
+      "white sand shore",
+      "turquoise shallow water",
+      "gentle sea waves",
+      "green coconut drink",
+      "condensation droplets",
+      "palm fronds",
+      "bright morning sun",
+      "clear blue sky",
+      "drifting clouds",
+      "seafoam ripples",
+      "scattered seashells",
+      "seated sideways",
+      "holding coconut",
+      "gentle shy smile",
+      "in-scene gaze",
+      "ocean breeze",
+      "crisp sunlight",
+      "water reflections",
+      "coastal horizon",
+      "serene atmosphere",
+      "warm daylight",
+      "soft shadows",
+      "wide coastal framing",
+      "natural clarity",
+      "detailed shoreline",
+      "peaceful mood",
+      "airy composition",
+      "1girl"
     ],
     "negativeTokens": [],
-    "promptProse": "Pramanix sits sideways on powdery white sand at a quiet tropical cove, wearing a snow-white and pale cyan swimdress with delicate frostwork lace, soft neckline fur trim, and small silver waist bells. Her plush snow leopard tail curls neatly around her legs as she holds out a fresh coconut with a straw and looks up with a shy, sunlit smile.",
-    "animaCaption": "Seated sideways on clean white sand with her fluffy tail curled protectively around her knees, she offers a chilled green coconut with both hands and looks up with a shy blush in her white-and-cyan swimdress. Clear morning sunlight filters through palm fronds over the quiet cove.",
+    "promptProse": "Along a secluded tropical shoreline bathed in clear morning sunshine, translucent turquoise ripples curl softly across smooth pale sand. She sits sideways near the water's edge with her legs tucked calmly to one side, cradling a chilled green coconut gently between both hands. Tiny droplets of condensation sparkle along the fresh shell while bright sea breeze brushes softly across her serene expression. Curving palm fronds sway against drifting summer clouds in the distance, scattering delicate dappled shadows beside smooth seashells and foamy surf. The low wide framing captures open horizon warmth, crystalline water clarity, and gentle unguarded tranquility.",
+    "animaCaption": "She sits sideways on smooth white sand along a quiet tropical beach glowing in bright morning sunlight. Holding a chilled green coconut carefully with both hands, she tilts her head slightly with a soft shy smile toward the sunlit drink. Clear turquoise waves wash gently near the shoreline while palm fronds arch gracefully across the pale blue horizon. Crisp sunlight dances across seafoam ripples, tiny water droplets, and scattered bleached shells resting beside her. The wide coastal composition balances airy ocean brightness with serene, intimate summertime calm.",
     "nsfwTokens": [
       "white swimdress",
       "light blue trim",
@@ -66,6 +81,41 @@
       "silver bells",
       "barefoot"
     ],
-    "nsfwProse": "She wears a snow-white and pale icy-cyan swimdress with soft white fur trim along the sweetheart neckline, frost-pattern lace, and tiny silver bells at the waist."
+    "nsfwProse": "She wears a snow-white and pale icy-cyan swimdress with soft white fur trim along the sweetheart neckline, frost-pattern lace, and tiny silver bells at the waist.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "green coconut",
+        "bbox": [
+          0.46,
+          0.44,
+          0.62,
+          0.58
+        ]
+      },
+      {
+        "caption": "shoreline waves",
+        "bbox": [
+          0.58,
+          0.02,
+          0.94,
+          0.98
+        ]
+      },
+      {
+        "caption": "palm fronds",
+        "bbox": [
+          0.02,
+          0.66,
+          0.38,
+          0.98
+        ]
+      }
+    ]
   }
 }

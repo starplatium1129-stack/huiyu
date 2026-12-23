@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3329,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "hori_kyouko_swimsuit_allure",
     "characterId": "hori_kyouko",
-    "title": "堀京子 · 海边露营帐篷前的烧烤串调味",
+    "title": "堀京子 · 海边露营帐篷前的烧烤调味",
     "category": "夏日海滩",
-    "action": "一只手端着烤肉铁签，另一只手拿着盐罐认真撒盐，长发在脑后随意挽成丸子头，脸颊被炭火与阳光烘得微红",
+    "action": "蹲在露营炭火烤架旁，一手稳握烤肉铁签，另一手轻摇玻璃盐罐认真撒盐。",
     "location": "临海防风松林边铺着卵石的家庭露营营地",
     "timeOfDay": "傍晚",
-    "lighting": "落日将松林缝隙与海面染上橙红微光，炭火烤架上升腾的烟雾与温暖火光给侧脸抹上温馨家常的暖意",
-    "camera": "medium shot, eye level, natural domestic slice-of-life realism, sweet summer intimacy",
-    "mood": "家庭式的踏实温馨、爽朗干练中掩藏的少女羞怯",
+    "lighting": "落日余晖穿透松枝与烤架升腾的橙红炭火辉光交相映照",
+    "camera": "微低斜侧构图，借烤架轻烟与远方海岸线拉开空间层次",
+    "mood": "自在欢快、烟火海韵、温暖黄昏",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海边的露营烧烤架炭火正旺，肉串滋滋地冒着诱人的油花。京子随手把长发在脑后挽成一个利落的发髻，身上套着一条牛仔短裤，正全神贯注地往铁签上撒海盐。察觉到你在旁边盯着自己光洁的后背和锁骨看，她耳朵尖瞬间通红，挥了挥手里的烤肉夹虚张声势——「看、看什么看啦！宫村，快把洗好的青椒拿过来！要是敢嫌弃我调味太咸，今天晚上就不准你吃烤棉花糖了！」",
+    "description": "傍晚的临海防风松林卵石营地里，她蹲在低矮炭火烤架旁专注撒盐调味，脸颊映着炭火与晚霞的暖红微光。",
     "outfitId": "white_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,23 +37,73 @@
       "warm_domesticity"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hair bun",
-      "white bikini",
-      "denim shorts",
-      "seasoning bbq skewers",
-      "beach campsite grill",
-      "cozy sunset glow",
-      "heavy blush",
-      "toned tummy",
-      "depth of field",
-      "cinematic lighting"
+      "crouching beside grill",
+      "off-camera gaze",
+      "looking at barbecue skewer",
+      "low charcoal grill",
+      "metal barbecue skewer",
+      "glass salt shaker",
+      "folding aluminum table",
+      "sliced bell peppers bowl",
+      "warm camp lantern",
+      "wooden grill tongs",
+      "cream canvas tent",
+      "pale gravel pebbles",
+      "scattered pine needles",
+      "coastal pine trees",
+      "gleaming dusk bay",
+      "dark rocky headlands",
+      "orange sunset clouds",
+      "glowing charcoal embers",
+      "curling grill smoke",
+      "cool twilight shadows",
+      "lively camping mood",
+      "warm seaside dusk",
+      "low diagonal angle",
+      "candid camp framing",
+      "shallow depth of field",
+      "photo background",
+      "natural outdoor textures"
     ],
     "negativeTokens": [],
-    "promptProse": "Hori Kyouko seasons sizzling skewers at a seaside campsite grill in her crisp white halter bikini and denim shorts, blushing flusteredly as she turns around under the warm evening glow.",
-    "animaCaption": "Drifting charcoal smoke and golden dusk mingle around the campsite as she lovingly tends to the seaside barbecue.",
+    "promptProse": "She crouches on a flat woven camp mat beside a charcoal grill, holding a metal skewer steady in one hand while her eyes focus on fine sea salt falling from a glass shaker in the other. A folding aluminum table rests nearby with a tin bowl of sliced bell peppers, a lantern turned low, and a thermos flask resting beside wooden tongs. Dark pine needles scatter across the pale gravel stones, white ash drifts near the grill grate, and creased paper napkins curl beside a tin plate. A cream canvas camping tent anchors the left edge beneath swaying coastal pines, while the right background reveals a gleaming dusk bay framed by dark rocky headlands and drifting orange clouds. Glowing charcoal warmth illuminates faint rising smoke against cool twilight blue shadows as breeze moves pine branches, framed from a candid low diagonal angle.",
+    "animaCaption": "She crouches on a camp mat beside a low charcoal grill, gazing down intently while shaking sea salt over a metal skewer. A folding camp table holds a bowl of sliced peppers, a warm lantern, a thermos, and wooden tongs. Pine needles dot the pale gravel, light ash gathers near the grate, and napkins curl beside a tin plate. A canvas tent sits under coastal pines on the left while a glowing dusk bay opens to the right. Amber charcoal light cuts through curling grill smoke against cool twilight shade, shot from a candid low side angle.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "low charcoal barbecue grill releasing warm curling smoke over embers",
+        "bbox": [
+          0.58,
+          0.56,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "cream canvas camping tent pitched beneath dark coastal pines",
+        "bbox": [
+          0.16,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "folding aluminum camp table holding vegetables and a glowing lantern",
+        "bbox": [
+          0.46,
+          0.7,
+          0.74,
+          0.94
+        ]
+      }
+    ]
   }
 }

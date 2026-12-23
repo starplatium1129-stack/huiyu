@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lucy_r18_highrise_window_doggystyle_thrust",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1108,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "坐在窗前深潜服侧拉链拉开半露香肩大胸，脊柱接口泛光，单手探入紧身衣深抚，紫眸含泪娇喘",
+    "action": "安静侧坐在全景落地窗前的深色软榻上，双手轻抱双膝，紫眸微微泛光，静静俯瞰窗外绵延无际的霓虹都市夜景。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "rear three quarter view, medium shot",
+    "camera": "tall vertical architectural framing capturing the soaring glass skyline wall and glowing nocturnal metropolis",
     "category": "深层欢愉",
     "characterId": "lucy_cyberpunk",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "lucy_r18_highrise_window_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "窗外夜之城全景霓虹广告牌与闪烁全息投影形成的未来赛博奢华冷光",
-    "location": "夜之城高层全景落地窗前软榻上",
+    "location": "高层公寓全景落地窗前的低矮软榻",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her fitted white netrunner bodysuit is unzipped down the side to expose one bare shoulder, her glowing spinal ports, and side cleavage, while her hand reaches inside the high-cut leg to masturbate.",
@@ -34,23 +34,36 @@
       "masturbation"
     ],
     "outfitId": "netrunner_suit",
-    "promptProse": "Seated on a low window ledge overlooking Night City's rain-streaked neon skyline, Lucy draws one bent leg up along the sill with her white high-cut netrunner bodysuit unzipped along one side to bare her shoulder, cleavage, and softly glowing spinal ports. Bracing one palm against the rain-beaded panoramic glass for leverage, she slips her other hand beneath the high-cut bodysuit to masturbate, turning her flushed, tear-bright face in profile. Colorful holographic neon reflects off the wet window and her dark thighhighs.",
+    "promptProse": "She sits quietly sideways on a low dark-cushioned lounge ledge framed directly against soaring panoramic glass windows of a penthouse apartment deep at night. Her arms draw softly around her bent knees while cool magenta and cyan city glow catches subtle highlights along her delicate profile. With quiet pensive longing, her glistening violet eyes gaze far off-camera across the endless canyon of glowing skyscrapers and distant elevated rail lines. Sleek minimal steel window mullions, low glass side table, and dim apartment shadows carve clean dramatic geometry inside the tall vertical space. Neon billboards shimmer hazily through faint high-altitude mist, pairing futuristic urban scale with fragile solitary serenity.",
     "promptTokens": [
-      "sitting",
-      "leg up",
-      "hand on glass",
-      "glowing",
-      "teary eyes",
-      "heavy blush",
-      "window",
-      "rain",
-      "neon lights",
-      "cityscape",
-      "night",
-      "rear three quarter view",
-      "medium shot"
+      "highrise panoramic penthouse",
+      "tall vertical glass skyline",
+      "neon cyberpunk city night",
+      "seated on dark window ledge",
+      "hugging knees softly",
+      "pensive violet eyes",
+      "off-camera gaze",
+      "gazing at neon skyline",
+      "cyan magenta city glow",
+      "floor-to-ceiling windows",
+      "sleek steel window mullions",
+      "endless glowing skyscrapers",
+      "distant elevated rail lights",
+      "hazy midnight city mist",
+      "muted interior darkness",
+      "glass reflections on silhouette",
+      "fragile solitary serenity",
+      "vertical architectural framing",
+      "expansive urban scale",
+      "dramatic futuristic contrast",
+      "shallow depth of field",
+      "tactile dark cushions",
+      "vibrant distant neon bokeh",
+      "quiet contemplative mood",
+      "sleek modern lines",
+      "ethereal night atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cyberpunk_city",
@@ -67,8 +80,34 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "露西 · 全景落地窗前深潜服侧拉链半开露脊柱接口与霓虹深抚",
-    "animaCaption": "Seated by the rainy highrise window with one knee propped on the sill and her white bodysuit unzipped to bare her shoulder and glowing spinal ports, Lucy braces one hand on the glass while masturbating beneath the suit. Night City neon shimmers across her tearful, flushed profile.",
-    "compositionIntent": "single"
+    "title": "露西 · 霓虹高窗前的深夜独坐",
+    "animaCaption": "She rests seated on a slim dark cushion directly beneath towering floor-to-ceiling panoramic windows high above a neon city at night. Hugging her knees softly close, she leans her quiet silhouette against the smooth cool glass edge bathed in vivid reflections. Her dreamy violet eyes look thoughtfully off-camera across sprawling glowing towers vanishing into smoky midnight mist. Sharp dark steel window beams rise vertically across the tall composition, framing endless layers of distant cyan and amber lights. Muted interior darkness amplifies the dazzling futuristic skyline, expressing hushed solitude high above the restless world.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.56,
+      0.24,
+      0.9,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall panoramic neon windows",
+        "bbox": [
+          0.02,
+          0.04,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "low dark cushioned ledge",
+        "bbox": [
+          0.76,
+          0.06,
+          0.98,
+          0.94
+        ]
+      }
+    ]
   }
 }

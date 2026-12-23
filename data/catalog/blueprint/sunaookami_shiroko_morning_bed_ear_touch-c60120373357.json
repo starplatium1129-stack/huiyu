@@ -1,47 +1,58 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_morning_bed_ear_touch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2678,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "sunaookami_shiroko_morning_bed_ear_touch",
     "characterId": "sunaookami_shiroko",
     "outfitId": "cotton_camisole_loungewear",
-    "title": "砂狼白子 · 晨曦软被中的狼耳微颤",
+    "title": "砂狼白子 · 晨曦微光的静谧靠坐",
     "category": "私密温存",
-    "description": "晨光穿透旧窗帘洒在阿拜多斯的宿舍单人床上。白子侧卧在纯白被褥间，修长白皙的双腿微微蜷缩在薄被里。当被温热的指尖轻抚过头顶敏锐的狼耳尖端时，少女的双颊骤然泛起一层可爱的绯红，狼耳因敏感而软软地伏下，眼眸泛着迷蒙水汽，展露出平素难得一见的温驯与依赖。",
-    "recommendedSize": "832x1216",
-    "location": "sun-dappled cozy bedroom in early morning silence",
-    "action": "当被温热的指尖轻抚过头顶敏锐的狼耳尖端时，少女的双颊骤然泛起一层可爱的绯红",
+    "description": "清晨阳光透过薄纱窗帘洒满安静的卧室，她半靠在松软的枕头间，偏头望向窗边摇曳的树影，双颊泛起微暖红晕。",
+    "recommendedSize": "1536x960",
+    "location": "晨光斑驳、安静柔和的居家卧室",
+    "action": "懒洋洋地倚靠在堆叠的软枕上，微微侧头闭目轻嗅晨风气息，指尖轻搭在枕畔。",
     "timeOfDay": "morning",
-    "lighting": "warm gentle morning sunbeams reflecting off white bedsheets",
-    "camera": "intimate overhead bedside angle through morning sunbeams, flattened wolf ears looking up, medium shot",
-    "mood": "温存与动情",
-    "promptProse": "Captured from an intimate overhead high-angle perspective through warm morning sunbeams, Shiroko lies curled on the rumpled sheets in a light cotton camisole, wolf ears flattening shyly as her crystal blue eyes gaze up with unguarded affection.",
+    "lighting": "破晓斜阳穿过薄纱在被面投下细腻光斑，整体色调温软清透",
+    "camera": "床侧低视角斜拍，利用前景白帘虚化边角，捕捉安静柔美的晨间神态",
+    "mood": "温柔、静谧、充满清晨依恋感",
+    "promptProse": "Resting semi-reclined against a mound of rumpled pale pillows along the headboard, she tilts her head sideways away from the camera toward shifting leaf shadows on the wall while brushing her fingertips lightly near her own temple. Beside her sit a warm ceramic mug on a cork coaster, a small analog alarm clock tilted slightly askew, and a folded linen handkerchief on the nightstand. Loose paper tissues, a charging cable trailing across the ledge, and a tiny potted succulent soften the bedside clutter. Sheer morning curtains glow brightly along the left window, framed wooden shelving anchors the right wall, and a muted wardrobe recess fades gently into the background. Delicate sunbeams slice through cool dawn shadows as translucent curtain fabric sways subtly in a low bedside diagonal candid frame.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "light cotton camisole",
-      "bare shoulders",
-      "collarbone",
-      "lying curled on bed",
-      "rumpled sheets",
-      "flattened wolf ears",
-      "morning sunbeam",
-      "warm light",
-      "shy blush",
-      "from above",
-      "overhead",
-      "high angle",
-      "looking up",
-      "medium shot",
-      "depth of field"
+      "reclining",
+      "resting on pillows",
+      "bedroom morning",
+      "photo background",
+      "looking away",
+      "off-camera gaze",
+      "soft blush",
+      "dappled sunlight",
+      "sheer curtains",
+      "wooden nightstand",
+      "analog alarm clock",
+      "ceramic mug",
+      "cork coaster",
+      "charging cable",
+      "potted succulent",
+      "linen cloth",
+      "leaf shadows",
+      "dawn light",
+      "cool shadows",
+      "warm highlights",
+      "swaying fabric",
+      "peaceful atmosphere",
+      "gentle mood",
+      "low angle",
+      "diagonal framing",
+      "candid composition",
+      "shallow depth of field",
+      "cinematic softness",
+      "intimate warmth"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from an intimate overhead morning angle through golden sunbeams, Shiroko curls on the sheets with flattened wolf ears and blushing cheeks gazing up shyly.",
+    "animaCaption": "Reclining softly against piled pale pillows, she turns her gaze away toward dappled leaf shadows along the bedroom wall while her fingertips rest lightly near her temple. A ceramic mug, tilted analog clock, and folded linen cloth rest on the wooden nightstand. A trailing charging cable, paper tissues, and a tiny succulent provide subtle bedside clutter. Bright sheer curtains frame the left window, wooden shelves line the right, and a soft doorway blurs behind. Warm dawn rays contrast cool shadows as the curtains sway gently in a low bedside candid shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -59,6 +70,41 @@
       "overhead",
       "looking_up",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent sheer curtains glowing in morning light",
+        "bbox": [
+          0.04,
+          0.02,
+          0.86,
+          0.24
+        ]
+      },
+      {
+        "caption": "a wooden nightstand with an analog alarm clock and mug",
+        "bbox": [
+          0.54,
+          0.7,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "dappled sunlight and leaf shadows on the bedroom wall",
+        "bbox": [
+          0.08,
+          0.6,
+          0.44,
+          0.96
+        ]
+      }
     ]
   }
 }

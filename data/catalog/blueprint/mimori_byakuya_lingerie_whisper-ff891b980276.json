@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "mimori_byakuya_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3264,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-20T09:56:49.046962+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "mimori_byakuya_lingerie_whisper",
     "characterId": "mimori_byakuya",
-    "title": "深森白夜 · 草莓糖霜与正义的破绽",
+    "title": "深森白夜 · 深夜厨房的温热牛奶",
     "category": "私密内衣",
-    "action": "坐在高脚凳上赤脚晃荡，手捧着马克杯小口啜饮热牛奶，粉色短发微翘，看到推门而入的恶之参谋时，眼神忽地闪闪发亮，唇边还沾着一抹白奶沫。",
-    "location": "狭小单身公寓的开放式厨房吧台前，暖黄色吊灯投下温馨小圆光斑",
+    "action": "坐在高脚木凳上双手捧着温热马克杯小口啜饮，短发微翘，唇角带一抹奶沫欣喜望向门口方向",
+    "location": "暖黄吊灯照耀的开放式厨房吧台前",
     "timeOfDay": "夜晚巡逻归来的私密时光",
     "lighting": "吧台上方悬挂的一盏复古小吊灯，散发浓郁甜润的暖黄色光晕",
-    "camera": "full body, eye level, 平视全身构图，同时呈现吧台前捧杯的奶沫唇瓣与高脚凳下轻晃的赤足",
+    "camera": "Intimate warm kitchen counter view lit by low overhead pendant lamp",
     "mood": "魔法少女与恶之参谋的荒诞甜蜜日常，纯真无邪又直球心动",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "狭小单身公寓的开放式厨房吧台前，暖黄色吊灯投下温馨小圆光斑。坐在高脚凳上赤脚晃荡，手捧着马克杯小口啜饮热牛奶，粉色短发微翘，看到推门而入的恶之参谋时，眼神忽地闪闪发亮，唇边还沾着一抹白奶沫。 她微微抬眸轻语——“恶之参谋先生……！快看，这是我今天新买的睡衣哦，上面印着小草莓呢，是不是很适合变身后的我？”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,27 +38,84 @@
       "eye_level"
     ],
     "promptTokens": [
-      "full body",
-      "eye level",
-      "kitchen",
-      "counter",
-      "night",
-      "warm lighting",
-      "sitting",
+      "1girl",
+      "solo",
+      "perched",
       "bar stool",
-      "smile",
-      "bare feet",
-      "mug",
+      "holding mug",
+      "drinking milk",
+      "bright smile",
+      "looking aside",
+      "off-camera gaze",
+      "short pink hair",
+      "kitchen counter",
+      "ceramic mug",
+      "strawberry pastry",
       "pendant lamp",
-      "powder pink cotton nightshirt",
-      "dotted sheer tulle overlay",
-      "wooden strawberry buttons",
-      "indoors"
+      "warm halo light",
+      "spice jars",
+      "tiled backsplash",
+      "apartment kitchen",
+      "night",
+      "cozy atmosphere",
+      "amber glow",
+      "dark shadows",
+      "shallow depth of field",
+      "horizontal framing",
+      "photo background",
+      "intimate mood",
+      "domestic warmth",
+      "crisp detail",
+      "relaxed pose"
     ],
     "negativeTokens": [],
-    "promptProse": "Mimori Byakuya sits on kitchen bar stool dangling bare feet, wearing a powder pink cotton nightshirt. Holding mug of warm milk with tiny milk mustache on lip, short pink hair with cute cowlick, bright wide sparkling eyes amidst tiny cozy apartment kitchen, warm pendant lamp.",
-    "animaCaption": "Seated on a kitchen bar stool with both bare feet dangling below, she holds a mug of warm milk with a tiny milk mustache on her lip and looks brightly toward the viewer under a warm pendant lamp.",
+    "promptProse": "Inside a cozy open apartment kitchen late at night, she perches cheerfully on a high wooden bar stool beneath a low hanging amber pendant lamp. Cradling a chunky ceramic mug of warm milk gently in both hands, she lifts her eyes brightly toward the darkened hallway doorway with a hint of milk foam at her lip. The glowing yellow pool of overhead light illuminates a clean ceramic dish holding strawberry biscuits, brushed steel sink taps, and neatly lined spice jars. Quiet shadows wrap softly around the tiled backsplash and dark refrigerator edge just outside the warm circular beam. Simple domestic warmth fills the late-night room, capturing an innocent, sparkling moment of comfort after a long evening.",
+    "animaCaption": "She sits perched happily on a tall wooden bar stool at a compact apartment kitchen counter late at night. Holding a warm ceramic mug of milk with both hands near her smiling lips, she glances brightly sideways toward the quiet hallway doorway. A single low pendant lamp casts a cozy round halo of golden light over a small plate of strawberry pastries and tidy spice jars. Soft kitchen tiles, brushed metal fixtures, and gentle cupboard shadows frame the peaceful narrow room around her. Rich amber contrast wraps the late-night snack pause in heartwarming, effortless intimacy.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "low hanging warm amber pendant lamp",
+        "bbox": [
+          0.02,
+          0.36,
+          0.26,
+          0.62
+        ]
+      },
+      {
+        "caption": "compact kitchen counter with pastry plate",
+        "bbox": [
+          0.58,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "chunky ceramic mug held in both hands",
+        "bbox": [
+          0.42,
+          0.44,
+          0.58,
+          0.56
+        ]
+      },
+      {
+        "caption": "tidy spice jars along tiled backsplash",
+        "bbox": [
+          0.36,
+          0.72,
+          0.6,
+          0.94
+        ]
+      }
+    ]
   }
 }

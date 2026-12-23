@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "anis_r18_shower_steam_wall_press_passion",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1902,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "anis_r18_shower_steam_wall_press_passion",
     "characterId": "anis_nikke",
-    "title": "阿尼斯 · 沐浴温汤热气升腾的贴壁深情凝视",
+    "title": "阿尼斯 · 沐浴温汤热气升腾的静谧凝望",
     "description": "结束了一整天繁忙事务后的私密淋浴室，温热的水蒸气弥漫整个空间。阿尼斯背靠着湿漉漉的磨砂瓷砖，水珠顺着饱满优美的胴体滑落，她一手撑在墙面，喘息着迎上靠近的你，眼神从疲惫化作滚烫的渴望。",
     "category": "成人",
-    "location": "前哨基地指挥官套房独立淋浴室",
-    "action": "背靠湿润瓷砖墙面，水流冲刷身躯，手抵墙壁深情凝视",
+    "location": "前哨基地套房独立淋浴室",
+    "action": "倚坐于温润瓷砖台阶上，背靠雾气蒙蒙的墙面，仰首微闭眼眸感受水流与热气拂面",
     "mood": "热气蒸腾",
     "lighting": "淋浴间柔和顶灯与透过水雾的朦胧折射",
     "timeOfDay": "夜晚",
-    "camera": "slightly low angle, three-quarter view, cowboy shot",
+    "camera": "wide moody glass-and-tile shower composition capturing thick illuminated steam plumes and gleaming water droplets",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "shower",
       "steam",
@@ -32,27 +32,38 @@
       "cowboy_shot"
     ],
     "promptTokens": [
-      "shower room",
-      "tiled wall",
-      "steam",
-      "nude",
-      "wet skin",
-      "water droplets dripping",
-      "leaning against wall",
-      "hand on wall",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "flushed face",
-      "parted lips",
-      "heavy breathing",
-      "soft diffused lighting",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot"
+      "1girl",
+      "solo",
+      "modern shower room",
+      "tiled bench",
+      "leaning on wall",
+      "hand on tile",
+      "eyes half-closed",
+      "peaceful relief",
+      "looking up",
+      "thick steam",
+      "falling droplets",
+      "frosted glass",
+      "slate wall tiles",
+      "steel fixtures",
+      "wet floor reflections",
+      "recessed spotlight",
+      "amber rays",
+      "charcoal shadows",
+      "curling vapor",
+      "minimalist bath",
+      "wide shot",
+      "moody lighting",
+      "soothing calm",
+      "intimate warmth",
+      "crisp moisture",
+      "atmospheric haze",
+      "night sanctuary",
+      "soft bokeh",
+      "quiet respite"
     ],
-    "promptProse": "Captured from a heated slightly low three-quarter angle through swirling shower steam, unclothed Anis braces one palm against the glistening wet tiles as warm water cascades over her bare shoulders and full curves. Diffused bathroom light highlights her flushed skin and breathless, half-parted lips.",
-    "animaCaption": "Framed from a steamy slightly low three-quarter angle inside a softly lit tiled shower, completely nude Anis leans back against the wet wall with one hand braced on the tiles, water rivulets gleaming over her flushed breasts and parted lips.",
+    "promptProse": "She rests leaning smoothly back against a cool frosted ceramic wall inside a modern private shower room veiled in billowing warm steam. Seated calmly on a tiled corner bench, she raises one hand lightly along the wet masonry while her head tilts back softly into rising warmth. Her peaceful eyes drift half-closed toward recessed golden ceiling beams filtering dramatically through glistening falling water droplets and curling mist. Dark slate wall slabs, frosted glass partitions, and brushed steel fixtures glow with soft amber reflections shimmering across wet floor tiles. The generous horizontal composition balances tactile steamy realism with quiet soothing intimacy and calm post-duty decompression.",
+    "animaCaption": "She sits quietly back against a damp slate-tiled wall inside a dimly lit modern shower chamber filled with luminous swirling steam. One palm presses softly against the misty stone while her relaxed face tilts upward slightly, eyes half-closed in serene warm relief. Overhead spotlights slice softly through shimmering falling droplets and thick drifting vapor clouds along frosted glass panels. Sleek metallic fixtures and pooled floor reflections glint with understated amber warmth against cool charcoal shadows. Framed widely inside the enclosed space, the atmospheric scene radiates quiet stillness, heavy moisture texture, and peaceful calm.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -63,6 +74,41 @@
       "nipples",
       "pussy"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wet slate ceramic shower wall gleaming behind dense luminous steam clouds",
+        "bbox": [
+          0.02,
+          0.04,
+          0.72,
+          0.44
+        ]
+      },
+      {
+        "caption": "frosted glass shower partition catching warm amber overhead light streaks",
+        "bbox": [
+          0.04,
+          0.64,
+          0.84,
+          0.98
+        ]
+      },
+      {
+        "caption": "smooth tiled corner bench glistening with fresh pools of water droplets",
+        "bbox": [
+          0.64,
+          0.14,
+          0.96,
+          0.74
+        ]
+      }
+    ]
   }
 }

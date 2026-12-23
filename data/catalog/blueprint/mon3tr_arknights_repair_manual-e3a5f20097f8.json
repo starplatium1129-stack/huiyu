@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_repair_manual",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3068,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "mon3tr_arknights_repair_manual",
     "characterId": "mon3tr_arknights",
@@ -12,11 +12,11 @@
     "title": "Mon3tr · 说明书的折角",
     "category": "泰拉日常",
     "description": "说明书的折角标着需要检查的一页。她按顺序核对零件，最后把工具放回原处。",
-    "location": "工程室",
-    "action": "翻看设备说明书",
+    "location": "明亮整洁的舰载工程检修室",
+    "action": "坐在高脚检修凳上微微俯身，双手捧起摊开的厚重工程说明书仔细翻页，目光专注停留在折角图解处。",
     "timeOfDay": "下午",
     "lighting": "工作台灯光",
-    "camera": "中近景，说明书与工具同框",
+    "camera": "angled industrial workshop framing past mounted calipers and steel tool racks",
     "mood": "专注",
     "sceneTags": [
       "sitting",
@@ -26,32 +26,77 @@
       "task lighting",
       "medium close-up"
     ],
-    "promptProse": "Sitting hunched over a cluttered engineering workbench covered in multimeter probes, soldering irons, and disassembled drone circuits, Mon3tr reads a dog-eared equipment schematic manual under a bright magnifying work lamp. The metallic workshop glow and racks of spare components highlight her focused analytical gaze.",
-    "animaCaption": "Hunched over the cluttered engineering workbench among soldering tools and circuit parts, she studies a dog-eared repair manual with calm precision. A bright workbench lamp casts focused light across the open pages.",
+    "promptProse": "She sits forward on a steel workshop stool beside a clean engineering bench, both hands steadying a thick spiral-bound technical manual with folded corner tabs. Her eyes trace carefully down detailed mechanical diagrams drawn across the matte paper pages, eyebrows knitted in calm curiosity. Crisp overhead LED work strips cast cool neutral illumination across brushed aluminum cabinetry, organized screw trays, and glowing status monitors mounted along the rear bulkhead. A brass caliper, insulated wrench, and diagnostic cable curl neatly across the green cutting mat nearby. Clean slate grays, crisp whites, and subtle teal indicators establish a precise, quiet workshop rhythm.",
+    "animaCaption": "She sits forward on a workshop stool at a steel engineering bench, holding open a thick tabbed technical manual. Her calm gaze stays locked downward on mechanical diagrams printed across the weathered pages. Cool overhead work lights gleam off brushed aluminum cabinets, tool racks, and faint teal diagnostic screens behind her. A caliper, wrench, and coiled cable sit neatly on the green cutting mat in the foreground. Slate gray industrial surfaces and precise shadows evoke quiet engineering focus.",
     "promptTokens": [
-      "sitting",
-      "reading",
-      "open book",
-      "manual",
-      "workbench",
-      "tools",
-      "workshop",
-      "focused",
-      "cat ears",
-      "afternoon",
-      "lamplight",
-      "warm lighting",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot"
+      "engineering workshop",
+      "steel workbench",
+      "workshop stool",
+      "seated pose",
+      "technical manual",
+      "open pages",
+      "folded tab",
+      "lowered gaze",
+      "focused expression",
+      "green cutting mat",
+      "caliper",
+      "wrench",
+      "coiled cable",
+      "aluminum cabinets",
+      "tool rack",
+      "status monitors",
+      "led strip light",
+      "cool lighting",
+      "slate gray",
+      "teal accents",
+      "angled framing",
+      "clean industrial",
+      "quiet precision",
+      "sharp details",
+      "sci-fi workshop"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "technical manual",
+        "bbox": [
+          0.54,
+          0.42,
+          0.78,
+          0.66
+        ]
+      },
+      {
+        "caption": "status monitors",
+        "bbox": [
+          0.14,
+          0.68,
+          0.44,
+          0.94
+        ]
+      },
+      {
+        "caption": "tool rack",
+        "bbox": [
+          0.16,
+          0.06,
+          0.58,
+          0.28
+        ]
+      }
+    ]
   }
 }

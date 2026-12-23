@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "fern_r18_inn_bed_spread_pout",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 120,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "fern_r18_inn_bed_spread_pout",
     "characterId": "fern_frieren",
-    "title": "菲伦 · 旅馆床榻·气鼓鼓的丰满娇羞",
-    "description": "旅店房间温暖的木床上，菲伦侧卧在被单间，丰满傲人的胸脯将单薄的睡裙撑得呼之欲出。她鼓起双颊气鼓鼓地嘟着嘴，耳根却红透了——「芙莉莲大人又不知道跑去哪里买奇怪的魔法书了……您为什么也一直盯着我看？真是个不知羞耻的人……」",
+    "title": "菲伦 · 旅馆清晨的微愠凝望",
+    "description": "清晨凉爽的古典旅馆房间内，她半靠在松软的床头白色软垫上抱臂别过脸，眉眼带着轻微气鼓鼓的娇憨神色望向窗外晨光。",
     "outfitId": "inn_morning_nightgown",
     "sceneTags": [
       "bedroom",
@@ -21,26 +21,38 @@
       "blushing",
       "morning_light"
     ],
-    "promptProse": "Reclining against the pillows, she folds her arms beneath her chest and turns aside with puffed cheeks, one knee raised beneath the blanket; morning light through the curtain reaches her purple nightgown and flushed profile.",
+    "promptProse": "Leaning comfortably back against plump white headboard pillows, she folds her arms loosely and turns her face sideways with a subtle pout directed toward the sunlit timber window frame. A small carved nightstand beside the mattress supports a ceramic mug of lukewarm herbal tea, a pocket watch resting open, and a neatly folded linen handkerchief. Nearby clutter includes a small leather travel satchel, a dried lavender sprig in a plain glass bottle, and a tin of mint lozenges. To the left, morning sun pours cleanly past parted beige curtains onto wide plank flooring, while dark wood wall paneling and a framed landscape painting recede gently on the right background. Cool dawn freshness softens into warm bed highlights as dust drifts softly in a candid angled shot.",
     "promptTokens": [
-      "white piping",
-      "1girl",
-      "solo",
-      "adult",
-      "purple cotton nightgown",
-      "open clothes",
-      "topless",
-      "reclining",
-      "crossed arms",
-      "knee up",
-      "pout",
-      "blush",
-      "bed",
-      "dawn",
-      "pillows",
-      "puffed cheeks",
-      "looking away",
-      "window light"
+      "rustic morning inn room",
+      "leaning on bed pillows",
+      "off-camera gaze",
+      "subtle pout sideways",
+      "arms folded loosely",
+      "plump white cushions",
+      "carved wooden nightstand",
+      "ceramic herbal tea mug",
+      "open pocket watch",
+      "folded linen handkerchief",
+      "leather travel satchel",
+      "glass bottle lavender",
+      "mint lozenge tin",
+      "wide timber floorboards",
+      "parted beige curtains",
+      "wooden window frame",
+      "dark wood paneling",
+      "framed landscape painting",
+      "crisp morning sunlight",
+      "soft cool shadows",
+      "warm sheet highlights",
+      "floating dust motes",
+      "candid angled framing",
+      "shallow depth of field",
+      "quaint travelers mood",
+      "charming annoyed calm",
+      "cozy rustic textures",
+      "airy morning atmosphere",
+      "naturalistic detail",
+      "morning"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -49,16 +61,51 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "旅馆清晨房间",
-    "action": "半靠在床头白色软垫上，单薄的晨间睡裙微敞展现傲人丰满身材，双手抱胸气鼓鼓地别过头，脸颊泛红",
+    "location": "铺有柔软白床褥与木质家具的清晨古典旅馆房间",
+    "action": "半靠床头白色软垫双手抱胸，偏头微蹙眉梢望向洒进晨光的木质窗棂",
     "timeOfDay": "清晨",
-    "lighting": "薄纱窗帘透进清澈明亮的清晨晨曦，白皙肌肤泛着柔和光泽",
-    "camera": "medium shot, bed sheets, voluptuous silhouette, soft morning glow",
-    "mood": "傲娇可爱与私密",
-    "recommendedSize": "1152x1536",
+    "lighting": "清爽明亮的清晨日光穿过薄纱窗帘，柔和铺满白色床单与木壁",
+    "camera": "斜侧角平视抓拍，前景木质床头柜茶杯与花瓶微微虚化",
+    "mood": "娇憨微愠、清新静谧",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "",
     "animaStyleHint": "bed, nightgown, cleavage, voluptuous, pouting, blushing, soft lighting",
     "sampleRating": "R15",
-    "animaCaption": "She turns aside with her arms folded beneath her chest."
+    "animaCaption": "She leans against plump white bed pillows, crossing her arms lightly while turning away with a faint pout toward the sunlit wooden window. On the carved nightstand sit a ceramic tea mug, an open pocket watch, and a folded linen handkerchief. A leather travel satchel, small glass vase of lavender, and tin of lozenges add quiet inn detail. Crisp morning sun streams between beige curtains on the left while timber paneling and a small painting line the right wall. Fresh dawn light blends gently with warm mattress shadows in a candid angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved wooden nightstand holding ceramic mug, open pocket watch, and handkerchief",
+        "bbox": [
+          0.5,
+          0.68,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "leather travel satchel and plain glass bottle with dried lavender sprigs",
+        "bbox": [
+          0.64,
+          0.06,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "parted beige curtains framing bright morning sunlight through wooden window",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.26
+        ]
+      }
+    ]
   }
 }

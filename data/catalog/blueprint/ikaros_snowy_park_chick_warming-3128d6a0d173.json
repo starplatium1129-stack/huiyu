@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ikaros_snowy_park_chick_warming",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1214,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "双手捧着小黄鸡哈气取暖，巨大白羽翼向前环抱护风，长发落雪，神态极度温柔",
-    "camera": "tender slightly high three-quarter close-up looking down at cupped hands, shivering chick, and sheltering white wings",
+    "action": "安静坐于铺满新雪的木长椅上，双手轻捧一只毛茸茸的小黄鸡哈气取暖，巨大白羽翼温柔向前环抱挡风",
+    "camera": "wide gentle winter park shot framed by soft falling snow and frosted evergreen branches",
     "category": "雪野纯善",
     "characterId": "ikaros",
     "coverageTags": [
@@ -20,25 +20,37 @@
     "mood": "纯真圣洁",
     "negativeTokens": [],
     "outfitId": "angeloid_dress",
-    "promptProse": "Seen from a tender slightly high three-quarter close-up on the snowy park bench, Ikaros bows gently over her cupped hands breathing warmth onto a shivering chick as her curved white feathered wings shield it from winter wind.",
+    "promptProse": "Inside a silent public park blanketed in fresh morning snow, delicate white flakes drift gently across frosted pine boughs and quiet footpaths. She sits still on a weathered wooden park bench, cupping a tiny fluffy yellow chick tenderly in both palms while lifting it close for soft warmth. Her vast snow-white feathered wings curve gracefully forward around both shoulders like a gentle shelter against the brisk winter breeze. Looking quietly down at the tiny blinking bird, her serene face softens with deep protective affection. Pale morning daylight glints along individual snowflakes and soft feather edges, wrapping the chilly park in radiant tenderness.",
     "promptTokens": [
+      "snowy park",
+      "wooden bench",
+      "morning snow",
+      "seated pose",
       "cupped hands",
-      "chick",
-      "wings",
-      "breath",
-      "snow",
-      "bench",
-      "winter",
-      "close-up",
-      "looking down",
-      "overcast",
-      "soft lighting",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "depth of field"
+      "tiny yellow chick",
+      "white feathered wings",
+      "sheltering wings",
+      "downward gaze",
+      "tender expression",
+      "falling snowflakes",
+      "frosted pine trees",
+      "thick snow blanket",
+      "quiet footpath",
+      "pale morning sky",
+      "wide winter framing",
+      "gentle warmth",
+      "protective mood",
+      "detailed feathers",
+      "soft bokeh snow",
+      "shallow depth of field",
+      "crisp daylight",
+      "cool white palette",
+      "warm yellow accent",
+      "serene stillness",
+      "poetic beauty",
+      "soft shadows"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "snow",
       "park",
@@ -58,6 +70,41 @@
     "title": "伊卡洛斯 · 冬雪公园的暖心护雏",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Seen from a tender slightly high three-quarter close-up in falling winter snow, Ikaros bows over her cupped hands breathing warm mist over a tiny chick while curving her white wings as shelter."
+    "animaCaption": "Fresh snow blankets a quiet park bench surrounded by softly falling flakes and frosted evergreen trees. She sits gently leaning forward, cradling a tiny fluffy yellow chick lovingly in her cupped hands to shield it from the cold. Large white feathered wings arch softly inward around her frame, forming a peaceful windbreak dusted lightly with snow. Her downward gaze holds pure gentle warmth and quiet devotion beneath the pale crisp morning sky. Delicate feather textures, bright winter daylight, and soft snowy bokeh craft an intensely tender scene.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiny fluffy yellow chick nestled gently inside cupped palms",
+        "bbox": [
+          0.46,
+          0.44,
+          0.58,
+          0.56
+        ]
+      },
+      {
+        "caption": "weathered wooden park bench piled with fresh morning snow",
+        "bbox": [
+          0.6,
+          0.06,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "frosted evergreen pine branches beneath drifting flakes",
+        "bbox": [
+          0.02,
+          0.02,
+          0.44,
+          0.28
+        ]
+      }
+    ]
   }
 }

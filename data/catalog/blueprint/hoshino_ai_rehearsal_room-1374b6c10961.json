@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_rehearsal_room",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 949,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
-    "action": "镜前反复彩排",
-    "camera": "three-quarter rear view, mirror reflection, full body",
+    "action": "屈膝坐在整面落地练舞镜前的木地板上，一手轻撑地板微微侧首，望着镜中折射的明亮顶灯露出闪耀笑颜",
+    "camera": "wide studio angle across the polished hardwood floor and expansive wall mirror",
     "category": "音乐日常",
     "characterId": "hoshino_ai",
     "coverageTags": [
@@ -16,24 +16,41 @@
     "description": "彩排室的落地镜前，星野爱一遍遍校准舞步与微笑的弧度，紫色侧发垂落，镜中的偶像连呼吸都掐着节拍——「舞台上的每一秒，都是这样练出来的哦。」",
     "id": "hoshino_ai_rehearsal_room",
     "lighting": "窗光与镜面反光",
-    "location": "偶像彩排室",
+    "location": "铺设浅色木地板的明亮偶像彩排室",
     "mood": "专注自律",
     "negativeTokens": [],
     "outfitId": "rehearsal_casual",
-    "promptProse": "Captured from a clean three-quarter rear full-body angle across a bright dance rehearsal studio, Hoshino Ai holds her choreography stance facing the full-length wall mirror, checking her foot placement and gleaming practiced smile in the reflected daylight.",
+    "promptProse": "Inside a spacious bright rehearsal studio during daytime, crisp overhead panels illuminate long walls of seamless floor-to-ceiling practice mirrors. She rests seated lightly on the gleaming honey-oak dance floor with one palm braced comfortably behind her, turning sideways to gaze toward her distant reflection. A sparkling, confident smile lights her face while bright recessed ceiling lamps shimmer across the smooth glass behind her. A black portable Bluetooth speaker, coiled mic cables, and neatly placed bottled water sit near the far stainless ballet barre. Clean sunlit energy and airy geometric reflections infuse the practice hall with vibrant starlike warmth.",
     "promptTokens": [
-      "dancing",
-      "mirror",
-      "reflection",
-      "rehearsal",
-      "dance studio",
-      "window light",
-      "practiced smile",
-      "from behind",
-      "three-quarter rear view",
-      "full body"
+      "rehearsal studio",
+      "wall-to-wall mirror",
+      "polished oak floor",
+      "seated pose",
+      "hand on floor",
+      "sparkling smile",
+      "off-camera gaze",
+      "bright overhead lights",
+      "ballet barre",
+      "portable speaker",
+      "water bottle",
+      "mirror reflections",
+      "daytime brightness",
+      "wide studio framing",
+      "airy open space",
+      "clean geometry",
+      "warm oak tones",
+      "crisp shadows",
+      "shallow depth of field",
+      "lively energy",
+      "photo background",
+      "detailed reflections",
+      "natural clarity",
+      "vibrant mood",
+      "neat studio",
+      "starlike warmth",
+      "modern interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rehearsal",
       "mirror",
@@ -45,10 +62,45 @@
       "full_body"
     ],
     "timeOfDay": "白天",
-    "title": "星野爱 · 彩排室镜前",
+    "title": "星野爱 · 彩排室镜前的星光时刻",
     "allowRepeatedSubject": true,
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a three-quarter rear full-body angle in a sunlit dance studio, Ai holds a crisp rehearsal step before the wall-length mirror, checking her footwork and practiced idol smile in the reflection."
+    "animaCaption": "Bright overhead lights reflect sharply across tall wall-to-wall mirrors inside a spotless dance rehearsal studio. She sits cheerfully on the polished oak floor, bracing one palm gently behind her as she turns sideways toward the mirror. A dazzling, radiant smile illuminates her expression in the crisp clear studio daylight. A sleek ballet barre, water bottle, and compact portable speaker rest neatly along the far baseboard. Crisp wooden reflections, airy open space, and lively brightness capture authentic rehearsal-room magic.",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall seamless practice mirror reflecting studio lights",
+        "bbox": [
+          0.02,
+          0.04,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "caption": "stainless steel ballet barre mounted along right wall",
+        "bbox": [
+          0.42,
+          0.62,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "compact black speaker and water bottle on oak floor",
+        "bbox": [
+          0.64,
+          0.7,
+          0.88,
+          0.92
+        ]
+      }
+    ]
   }
 }

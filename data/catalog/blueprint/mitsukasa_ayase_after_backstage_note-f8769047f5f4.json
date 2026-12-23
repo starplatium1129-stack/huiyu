@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_backstage_note",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2501,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_backstage_note",
     "characterId": "mitsukasa_ayase",
     "outfitId": "red_performance",
-    "title": "三司绫濑 · 留在花束里的字条",
+    "title": "三司绫濑 · 后台花束里的字条",
     "category": "恋爱后日谈",
-    "description": "绫濑在后台读到你放进花束的字条，先把纸折好，才忍不住笑了一声。她把字条收进口袋，准备出去找你。",
-    "location": "backstage dressing table",
-    "action": "她把字条收进口袋，准备出去找你",
+    "description": "傍晚的剧场后台化妆台前，她坐在软垫方凳上，低头端详夹在鲜花束中的折纸字条，周遭散发着演出落幕后的安静余温。",
+    "location": "剧场后台靠墙的木质化妆台与镜前角落",
+    "action": "坐在化妆台前的圆凳上微微前倾，指尖轻托展开的纸条，视线垂落在字迹上浅浅微笑。",
     "timeOfDay": "evening",
-    "lighting": "warm dressing room light",
-    "camera": "warm over-the-shoulder three-quarter vanity angle catching her tender smile and mirror reflection, medium shot",
-    "mood": "温柔",
-    "promptProse": "Viewed from a tender over-the-shoulder three-quarter angle beside the dimly lit backstage vanity table, Ayase gently reads and folds a small handwritten note pulled from a vibrant bouquet as warm vanity bulbs cast a soft halo across her mirror reflection.",
+    "lighting": "暖色镜前灯泡照亮桌面与花瓣，门缝外走廊洒入淡淡冷蓝暮光",
+    "camera": "微低角度斜侧近景，浅景深带出镜框与花束层次",
+    "mood": "柔和、雀跃、落幕后的私密余韵",
+    "promptProse": "She sits on a cushioned stool beside a backstage vanity table, leaning slightly with her gaze on a folded paper note between her fingers. A wrapped bouquet of fresh white lilies and pink carnations sits on the wooden counter alongside an illuminated mirror rimmed with warm bulbs and a porcelain mug of cooling tea. Hairbrushes, crumpled tissues, small scissors, and a coiled cord clutter the ledge beside an open drawer. On the left stands a dark canvas curtain parting slightly toward a dim hallway, on the right a painted folding screen hides extra stage props, and in the background warm corridor lights blur beyond an ajar doorway. Warm amber vanity glow contrasts sharply with cool evening shadows across the scuffed floorboards as dust motes drift slowly upward, captured from a candid angled three-quarter view with shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "holding letter",
-      "folding paper",
-      "flower bouquet",
-      "dressing room",
-      "vanity table",
-      "mirror",
-      "reflection",
+      "sitting on stool",
+      "leaning forward",
+      "looking down",
+      "holding paper note",
+      "off-camera gaze",
       "gentle smile",
-      "evening",
-      "warm lighting",
-      "lamplight",
-      "over-the-shoulder",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "backstage dressing room",
+      "wooden vanity table",
+      "bulb-lit mirror",
+      "fresh flower bouquet",
+      "white lilies",
+      "pink carnations",
+      "ceramic teacup",
+      "hairbrushes",
+      "crumpled tissues",
+      "small scissors",
+      "coiled power cord",
+      "open drawer",
+      "heavy canvas curtain",
+      "folding screen",
+      "ajar doorway",
+      "evening dusk",
+      "warm amber lighting",
+      "cool shadow contrast",
+      "dust motes",
+      "candid angled framing",
+      "shallow depth of field",
+      "cinematic indoor",
+      "intimate quiet mood",
+      "photo background"
     ],
-    "animaCaption": "Framed over her shoulder beside the lit vanity bulbs, she folds a handwritten note from the backstage bouquet with a quiet, tender smile. Warm dressing-room light softens her reflection in the mirror.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She sits on a cushioned backstage stool, leaning slightly over a wooden vanity table with her gaze lowered toward a folded paper note held lightly in her hands. A fresh bouquet of lilies and carnations, a bulb-lit vanity mirror, and a ceramic teacup anchor the tabletop. Hairbrushes, crumpled tissues, small scissors, and a coiled cord lie scattered beside an open drawer. A heavy stage curtain borders the left, a folding screen stands on the right, and a softly lit hallway recedes through the ajar background door. Warm amber mirror light contrasts with cool dusk shadows and drifting dust motes from a candid angled viewpoint.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -55,6 +69,41 @@
       "over_the_shoulder",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "fresh flower bouquet of white lilies and pink carnations resting on the wooden table",
+        "bbox": [
+          0.54,
+          0.56,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "bulb-lit vanity mirror mounted along the left side of the backstage counter",
+        "bbox": [
+          0.08,
+          0.04,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "ceramic teacup beside scattered hairbrushes and small scissors on the ledge",
+        "bbox": [
+          0.66,
+          0.06,
+          0.9,
+          0.3
+        ]
+      }
     ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_r18_canopy_night",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 81,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "tokisaki_kurumi_r18_canopy_night",
-    "title": "时崎狂三 · 钟表陈列室·满月银辉与黑丝绒项圈",
+    "title": "时崎狂三 · 钟表陈列室与满月银辉",
     "category": "私密写真",
     "characterId": "tokisaki_kurumi",
     "description": "深夜静谧的哥特式古董钟表陈列室深处，无数座巨大的红木落地摆钟与黄铜齿轮在暗影中悄无声息地规律咬合。冰冷纯净的银色满月月光穿透挑高的哥特尖顶彩绘玻璃倾泻而下，在黑白大理石地面上拉出长长的冷色投影。狂三完全褪下了那件层层叠叠的黑红神威灵装，无瑕如冷玉的雪白身躯毫无保留地沐浴在皎洁月华之中。她全身不着寸缕，唯独修长白皙的颈间紧紧扣着那条精致的黑丝绒蝴蝶结项圈。她慵懒地斜倚在一座古董巨钟的雕花钟柜边缘，单腿屈膝踩在石阶上，修长的指尖轻轻抵在丰润娇艳的下唇上。左眼中金色的古代时钟符文在月色下逆时针幽幽流转，右侧赤瞳流转着魅惑与危险的波光，嘴角勾勒出一抹难以捉摸的从容浅笑——「滴答、滴答……今晚的时间，可是全属于你我的私密剧目呢。」",
-    "location": "哥特古董钟表陈列室，巨大摆钟与尖顶花窗前",
-    "action": "赤裸斜倚古董机械钟柜，单腿曲起踩在石阶，单指轻抵下唇，异色双瞳在满月银光中魅惑微笑",
+    "location": "哥特古董钟表陈列室的巨型摆钟与尖顶花窗前",
+    "action": "斜倚在古董机械钟柜边缘，单腿曲起轻踏石阶，单指轻抵下唇望向高窗满月微笑",
     "timeOfDay": "深夜",
     "lighting": "哥特古董钟表陈列室巨大花窗银色月华与壁炉柔光",
-    "camera": "full body, low angle, side view",
+    "camera": "Vertical architectural composition capturing the towering stained-glass lancet window and tall grandfather clock beside her.",
     "mood": "哥特魅惑、优雅病娇、宿命感性张力",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -43,23 +43,73 @@
       "detailed_background",
       "intimate"
     ],
-    "promptProse": "Kurumi reclines nude against the clock casing with one foot on the step and a finger at her lips beneath silver window light. The clock's faint amber glow catches its gears against long cold shadows on the black-and-white marble floor.",
+    "promptProse": "She leans effortlessly against the carved oak casing of a towering antique grandfather clock inside a vaulted Gothic timepiece gallery. One leg bends comfortably to rest on the low stone plinth while a single fingertip touches her lower lip as she glances up toward the luminous full moon. Silver moonlight streams through a tall pointed stained-glass window, casting intricate geometric shadows across polished parquet flooring and brass pendulums. Clusters of vintage pocket watches and gear-filled glass cabinets fade softly into deep indigo recesses along the far wall. A faint enigmatic smile curves her lips inside the hushed cathedral-like silence of drifting dust motes.",
     "promptTokens": [
-      "on bed",
-      "canopy bed",
-      "lingerie",
-      "black choker",
-      "stained glass window",
-      "bright moonlight",
-      "antique grandfather clocks",
-      "warm fireplace",
-      "heavy blush",
-      "seductive gaze",
-      "soft shadows"
+      "1girl",
+      "solo",
+      "leaning",
+      "grandfather clock",
+      "stone plinth",
+      "finger to lip",
+      "enigmatic smile",
+      "looking up",
+      "full moon",
+      "gothic gallery",
+      "lancet window",
+      "stained glass",
+      "silver moonlight",
+      "brass gears",
+      "pendulum",
+      "display cabinets",
+      "dust motes",
+      "indigo shadows",
+      "vertical framing",
+      "tall architecture",
+      "indoor",
+      "midnight",
+      "chiaroscuro",
+      "mysterious mood",
+      "romantic atmosphere",
+      "antique wood"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Silver full moonlight filtering through gothic arched windows sparkles against Kurumi's black lace and seductive smile."
+    "animaCaption": "Inside a soaring Gothic clock gallery bathed in moonlight, she reclines gracefully beside an antique carved pendulum clock. One fingertip lightly graces her lower lip as she tilts her gaze upward toward the glowing full moon framed by a lancet window. Pale silver beams pierce the stained glass, outlining spinning brass gears and casting delicate lattice shadows across stone steps. Tall dark display shelves lined with dusty timepieces recede into deep midnight blue shadows. Vertical architectural framing, mysterious romantic mood, shimmering dust motes, rich chiaroscuro lighting, elegant timeless atmosphere.",
+    "mossCharacterBox": [
+      0.34,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall pointed Gothic stained-glass window framing the full moon",
+        "bbox": [
+          0.02,
+          0.24,
+          0.42,
+          0.82
+        ]
+      },
+      {
+        "caption": "carved antique grandfather clock with brass pendulum",
+        "bbox": [
+          0.24,
+          0.62,
+          0.9,
+          0.96
+        ]
+      },
+      {
+        "caption": "worn stone steps crossing the moonlit floor",
+        "bbox": [
+          0.76,
+          0.04,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

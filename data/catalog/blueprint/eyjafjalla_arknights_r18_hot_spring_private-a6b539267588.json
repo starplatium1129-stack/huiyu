@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_r18_hot_spring_private",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 554,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:41:25.094970500+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
-    "action": "趴在池边，湿发贴着肩颈",
+    "action": "伏靠在温热的玄武岩池沿上，潮湿的发梢贴着肩颈，侧脸微偏凝望漂浮在热气中的红枫叶。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from side, medium shot",
+    "camera": "Low-angle three-quarter framing skimming across the steaming mineral surface, shallow depth of field framing her resting silhouette against wet volcanic rock and warm lantern glow.",
     "category": "成人",
     "characterId": "eyjafjalla_arknights",
     "description": "私人风吕热气蒸腾的石砌池边，艾雅法拉整个人趴在光滑的池石上，湿漉漉的卷发紧贴着纤弱白皙的肩颈，羊耳因水温而泛着红晕。她微红着脸回头看你——「前辈……水温好舒服。能麻烦前辈帮我把背上够不到的地方轻轻揉一揉吗？」",
     "id": "eyjafjalla_arknights_r18_hot_spring_private",
     "kreaStyleHint": "",
     "lighting": "斜入的冷月光照亮水汽和贴肩湿发，木篱边的矮灯在水面落下一小块暖光",
-    "location": "泰拉温泉",
+    "location": "被山岩与竹篱环绕的露天私汤石池",
     "mood": "温润可人",
     "negativeTokens": [
       "nude"
@@ -32,24 +32,38 @@
       "wet skin"
     ],
     "outfitId": "white_bath_wrap",
-    "promptProse": "At a secluded spring in Terra at night, Eyjafjalla rests both forearms on the uneven slate at the edge of the pool. She glances over her shoulder, wet curls clinging to her neck and the white bath wrap touching the water. Use a horizontal side view at the height of the stone rim so the wet rock, her elbows and the pool line meet in the same plane. Moonlight picks out the steam above the darker water. A small amber lantern near the cedar privacy screen casts a broken reflection across the pool.",
+    "promptProse": "Resting her forearms across the smooth heated basalt rim of a secluded outdoor hot spring, she lets her chin settle lightly near her wrists while damp hair strands cling gently along her neck and shoulder. Thick ribbons of mineral steam curl upward from turquoise-tinted thermal water dotted with fallen crimson maple leaves and smooth river pebbles. She turns her gaze slightly sideways across the misty pool toward the warm flickering light of a carved stone lantern nestled beside weathered bamboo fencing. Beyond the dark cedar eaves, cool indigo mountain air meets the humid warmth rising from the submerged rocky steps. Soft amber reflections ripple across her cheekbones and the glossy stone ledge, creating a quiet, intimate late-night sanctuary steeped in mist and natural warmth.",
     "promptTokens": [
-      "leaning forward",
-      "looking back",
-      "blush",
-      "wet hair",
-      "onsen",
-      "rock",
-      "water",
-      "ripples",
-      "steam",
-      "wooden fence",
-      "lantern",
-      "moonlight",
-      "from side",
-      "medium shot"
+      "outdoor hot spring",
+      "nighttime",
+      "basalt pool edge",
+      "rising steam",
+      "maple leaves",
+      "stone lantern",
+      "bamboo fence",
+      "resting pose",
+      "leaning on rim",
+      "damp hair",
+      "side gaze",
+      "off-camera gaze",
+      "mineral water",
+      "wet rocks",
+      "warm amber glow",
+      "cool indigo shadows",
+      "cedar eaves",
+      "mountain air",
+      "shallow depth of field",
+      "low-angle three-quarter",
+      "water reflections",
+      "misty atmosphere",
+      "intimate mood",
+      "soft rim light",
+      "river pebbles",
+      "submerged steps",
+      "tranquil sanctuary",
+      "anime illustration"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "hot_spring",
@@ -59,8 +73,43 @@
       "wet_hair"
     ],
     "timeOfDay": "夜晚",
-    "title": "艾雅法拉 · 私汤",
-    "animaCaption": "Resting both forearms on the rough stone rim of the private hot spring, she glances back over her wet bare shoulder with a warm blush as damp curls cling to her neck. Her wet white bath wrap dips into the steaming water where moonlight and a small lantern reflect.",
-    "compositionIntent": "single"
+    "title": "艾雅法拉 · 私汤静夜",
+    "animaCaption": "Resting on the heated basalt rim of a secluded outdoor hot spring at night, she settles her chin near her wrists as damp hair clings to her neck. Thick steam drifts across mineral water scattered with floating red maple leaves and dark river stones. She gazes sideways toward a glowing carved stone lantern beside weathered bamboo fencing beneath dark cedar eaves. Cool night air meets rising thermal mist around the submerged rocky steps. Warm amber ripples illuminate her profile and the glistening stone ledge in low-angle three-quarter framing.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "stone lantern",
+        "bbox": [
+          0.18,
+          0.72,
+          0.56,
+          0.9
+        ]
+      },
+      {
+        "caption": "floating maple leaves",
+        "bbox": [
+          0.66,
+          0.12,
+          0.88,
+          0.55
+        ]
+      },
+      {
+        "caption": "bamboo fence",
+        "bbox": [
+          0.08,
+          0.02,
+          0.36,
+          0.98
+        ]
+      }
+    ]
   }
 }

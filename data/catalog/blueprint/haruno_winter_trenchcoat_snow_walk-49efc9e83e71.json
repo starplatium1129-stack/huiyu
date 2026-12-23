@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "haruno_winter_trenchcoat_snow_walk",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 372,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "haruno_winter_trenchcoat_snow_walk",
-    "title": "雪之下阳乃 · 冬日长风衣手插口袋的雪街漫步",
+    "title": "雪之下阳乃 · 初雪街灯的回眸白雾",
     "category": "街头约会",
     "characterId": "yukinoshita_haruno",
     "outfitId": "sfw_winter_trenchcoat_boots",
     "description": "初雪落下的街头。阳乃双手插在风衣口袋里漫步在雪地中，黑色高跟长靴在积雪上踩出深深浅浅的痕迹。雪花落在她微卷的黑发与纤长睫毛上，她侧过身回头，红唇呼出白色的雾气，眼神既有大人的成熟又有一丝纯真恶作剧。",
-    "location": "积雪灯光下的冬日步行街",
-    "action": "双手插风衣口袋漫步雪街，回眸呼出白雾，高跟长靴踩雪",
+    "location": "冬夜初雪纷飞、街灯昏黄温暖的都市步行街",
+    "action": "优雅倚靠在覆雪的铸铁路灯杆旁，轻轻呼出一缕清晰白雾，微侧首回眸带着从容玩味的浅笑望向街灯远处",
     "timeOfDay": "冬夜初雪",
     "lighting": "冬日节日彩灯与雪地洁白反光交织",
-    "camera": "full body, eye level",
+    "camera": "cinematic night street three-quarter angle down the snow-dusted promenade lined with glowing golden shopfronts",
     "mood": "冬日浪漫、捉摸不透的温柔",
     "sceneTags": [
       "winter",
@@ -30,22 +30,38 @@
       "breath",
       "city_street"
     ],
-    "promptProse": "Hands in her coat pockets, Haruno turns back with a playful smile as her boot tracks trail along the snowy avenue. Festive lights warm the falling snow above the cool reflected light at her feet.",
+    "promptProse": "She leans gracefully against a snow-dusted cast-iron streetlamp along a shimmering city shopping walkway during the first gentle snowfall of winter night. With relaxed poised shoulders and hands resting easily near her side, she turns calmly over one shoulder toward warm blurred shopfront lights down the avenue. A delicate curl of warm white breath drifts upward from her parted lips into the crisp dark air, accompanied by a knowing, playful smile turned off-camera. Soft drifting snowflakes glow golden as they cross bright streetlamp halos and amber storefront windows. Thin fresh snow glistens along wet brick paving stones, echoing deep winter elegance and cosmopolitan calm.",
     "promptTokens": [
-      "hands in pockets",
-      "looking back",
-      "smile",
-      "snow",
-      "footprints",
-      "christmas lights",
-      "walking",
-      "breath",
-      "falling snow",
-      "reflected light",
-      "full body"
+      "photo background",
+      "snowy winter night street",
+      "urban pedestrian avenue",
+      "leaning on streetlamp",
+      "cast-iron lamp post",
+      "exhaling white breath",
+      "turning over shoulder",
+      "knowing playful smile",
+      "off-camera avenue gaze",
+      "glowing falling snowflakes",
+      "golden lamp halos",
+      "amber shopfront bokeh",
+      "wet brick paving",
+      "fresh powdery snow",
+      "cool indigo night",
+      "cinematic three-quarter view",
+      "shallow depth of field",
+      "cosmopolitan winter mood",
+      "crisp frosty air",
+      "warm-cool light contrast",
+      "shimmering night reflections",
+      "soft drifting snow",
+      "refined poised stillness",
+      "evening city lights",
+      "peaceful snowfall calm",
+      "delicate vapor curl",
+      "vivid night bokeh"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +72,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her boot tracks trail along the avenue as she turns back with both hands in her coat pockets."
+    "animaCaption": "Along a glowing urban promenade during an evening snowfall, she leans casually beside a dark cast-iron streetlamp dusted with fresh powder. Turning gracefully sideways toward glowing distant shops, she exhales a soft wisp of pale mist into the frosty night air. Her poised, playful half-smile gazes serenely off-frame down the softly lit pedestrian boulevard. Falling snowflakes illuminate vividly against warm golden streetlamp halos and muted cool indigo winter shadows. Reflective damp paving stones lined with light snow scatter soft amber bokeh across the quiet winter street.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.92,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall snow-dusted cast-iron streetlamp casting a warm golden halo",
+        "bbox": [
+          0.02,
+          0.08,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "softly blurred golden shopfront windows glowing across snowy sidewalk",
+        "bbox": [
+          0.22,
+          0.62,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "wet brick pedestrian paving lightly covered in glistening fresh snow",
+        "bbox": [
+          0.74,
+          0.04,
+          0.99,
+          0.96
+        ]
+      }
+    ]
   }
 }

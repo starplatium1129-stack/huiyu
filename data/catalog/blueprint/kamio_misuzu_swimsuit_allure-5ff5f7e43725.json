@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kamio_misuzu_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3485,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kamio_misuzu_swimsuit_allure",
     "characterId": "kamio_misuzu",
-    "title": "神尾观铃 · 沿海旧堤道上的恐龙果汁干杯",
+    "title": "神尾观铃 · 沿海旧堤道的果汁干杯",
     "category": "夏日海滩",
-    "action": "双手举着装有特浓浓稠蜜桃果汁的玻璃瓶向天空欢呼「嘎喔」，双足踩在平缓海堤的水泥台上，金发随海风翻卷",
-    "location": "临近铁道海滨旧公路旁的矮石海堤与金黄色草丛",
+    "action": "屈膝坐在海堤平缓暖热的灰色水泥墩上，双手欢快高举冰镇蜜桃果汁玻璃瓶朝向万里晴空欢呼，长发随海风肆意翻卷",
+    "location": "临近海滨旧公路旁的矮石海堤与金黄草坡",
     "timeOfDay": "盛夏正午",
     "lighting": "耀眼纯净、充满怀旧昭和风情的强烈盛夏阳光，将海天之间染成如梦似幻的蔚蓝与纯白",
-    "camera": "medium full shot, low angle, nostalgic emotional cinema, sun-drenched horizon",
+    "camera": "nostalgic wide midsummer horizon shot beneath towering cumulonimbus clouds",
     "mood": "纯净无暇、令人心碎的治愈与永不褪色的千之夏回忆",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海风吹过堤坝边摇曳的芦苇，远处铁道传来清脆的电车铃声。观铃举着手里的冰镇恐龙果汁，踩在水泥海堤上迎风张开双臂，金色的双马尾在刺眼的热带阳光下飞扬如羽翼。她回过头，蓝宝石般的纯真双眸盛满了阳光的笑意，用力发出可爱的叫声——「嘎喔（Gao）——！夏天的大海真的好大好蓝啊！喝了甜甜的恐龙果汁，今天无论走多远都不会哭鼻子了！来，一起向着海平线干杯吧！」",
     "outfitId": "azure_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,23 +37,73 @@
       "nostalgia"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twintails",
-      "sky blue ruffled bikini",
-      "holding peach juice bottle high",
-      "standing on seaside sea wall",
-      "arms spread in joy",
-      "ocean breeze",
-      "nostalgic bright summer day",
-      "poignant sweet smile",
-      "depth of field",
-      "cinematic lighting"
+      "concrete seawall",
+      "coastal summer road",
+      "perched cheerfully",
+      "glass peach juice bottle",
+      "raised hands cheer",
+      "towering cumulus clouds",
+      "midsummer noon",
+      "golden wild grass",
+      "deep cerulean sky",
+      "sparkling ocean",
+      "coastal guardrails",
+      "weathered utility poles",
+      "jubilant upward smile",
+      "breezy hair movement",
+      "condensation sparkles",
+      "nostalgic atmosphere",
+      "bright daylight haze",
+      "carefree youth",
+      "wide scenic framing",
+      "sun-warmed concrete",
+      "salty sea breeze",
+      "vivid summer contrast",
+      "open sky expanse",
+      "clean horizon",
+      "quiet seaside charm",
+      "crisp sunlight",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Kamio Misuzu stands joyously atop a concrete seaside seawall in her sky-blue ruffled bikini, raising a peach juice bottle to the azure horizon with golden twintails flying in the ocean wind.",
-    "animaCaption": "Timeless summer sunshine washes over the coastal railway embankment as she welcomes the boundless blue sky.",
+    "promptProse": "She sits cheerfully perched on top of a sun-warmed low concrete seawall bordered by tall golden summer grass along a quiet nostalgic seaside road at noon. Both hands lift a chilled glass bottle filled with thick amber peach juice joyously high against the blazing bright sky, condensation sparkling softly against crisp daylight. Her hair streams wildly sideways in the salty midday breeze as her bright jubilant smile turns skyward toward towering sculptural cumulonimbus clouds expanding across deep cerulean heavens. Glittering silver-blue ocean stretches quietly behind faded coastal guardrails, weathered railway poles, and humming distant cicada warmth. Nostalgic wide coastal composition radiates heartfelt youth, vivid heat haze, and bright bittersweet midsummer clarity.",
+    "animaCaption": "Under brilliant midsummer noon sun, she sits happily perched along a pale concrete seawall beside swaying golden coastal grass. Raising a chilled glass bottle of rich peach juice playfully toward the wide blue sky, she grins brightly while sea wind sweeps strands of hair smoothly across her cheek. Colossal white cumulonimbus clouds soar dramatically above shimmering deep turquoise sea stretching endlessly behind old metal guardrails. Weathered utility poles and quiet coastal asphalt capture classic sunlit summer nostalgia without crowd or noise. Expansive airy framing celebrates pure carefree warmth and crisp seaside stillness.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.31,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "chilled glass bottle of golden peach juice held skyward",
+        "bbox": [
+          0.08,
+          0.42,
+          0.28,
+          0.56
+        ]
+      },
+      {
+        "caption": "low sun-warmed concrete seawall and golden summer grass",
+        "bbox": [
+          0.68,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "towering sculptural white cumulonimbus clouds over sea",
+        "bbox": [
+          0.02,
+          0.04,
+          0.46,
+          0.96
+        ]
+      }
+    ]
   }
 }

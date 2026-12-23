@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3224,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_swimsuit_allure",
     "characterId": "illyasviel_von_einzbern",
-    "title": "伊莉雅 · 白沙海滩上的沙雕巨型城堡竣工",
+    "title": "伊莉雅 · 白沙海湾的沙雕城堡",
     "category": "夏日海滩",
-    "action": "跪坐在堆砌得如雪国城堡般壮丽的精致沙雕前，两手沾着湿润白沙，仰起挂着晶亮汗珠的小脸灿烂炫耀",
-    "location": "细腻如雪的白色珊瑚沙滩与平静无波的内湾浅水边",
+    "action": "屈膝跪坐在刚刚堆砌完成的巨型沙雕城堡旁，一手轻扶城墙边缘，带着明朗笑容侧望阳光下的尖塔与海湾。",
+    "location": "细腻洁白的珊瑚沙滩与平静浅水湾边",
     "timeOfDay": "下午三点",
-    "lighting": "纯净明亮的热带下午光线，照透雪白长发与白沙城堡，红宝石双眸折射出剔透的光彩",
-    "camera": "from below, medium shot",
-    "mood": "纯真天真、欢快雀跃与城堡千金的骄傲满足",
+    "lighting": "明媚的午后海滨阳光从斜上方倾泻，白沙与清澈碧蓝浅浪反射出耀眼而柔和的高光。",
+    "camera": "低机位斜侧广角抓拍，将精致沙雕城堡、碧蓝内湾与晴朗云海完整纳入画面。",
+    "mood": "明快、灿烂、成就感、盛夏海风",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "白沙滩上矗立着一座精雕细琢的缩小版爱因兹贝伦城堡，贝壳和海星成了城墙上的装饰。伊莉雅跪坐在沙滩上，鼻尖上蹭了点白沙，两只小手自豪地按在城门两边，银色长发如丝绸般散在白紫相间的泳裙周围。她仰起红宝石般明丽的双眸，冲着大步走来的你发出清脆如银铃般的笑声——「大哥哥，快看快看！伊莉雅亲手建造的海滩城堡完成啦！大门留得特别宽，今晚大哥哥当骑士，伊莉雅就是城堡里的海之女王哦！」",
+    "description": "午后三点晴朗的白色珊瑚沙滩上，她欢喜地跪坐在精致的巨型沙雕城堡旁，双手沾着湿润白沙，侧头欣赏自己的作品。",
     "outfitId": "snow_crystal_swimdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,24 +37,36 @@
       "sparkling_smile"
     ],
     "promptTokens": [
-      "kneeling",
-      "sandcastle",
-      "seashell",
-      "starfish",
-      "sandy hands",
-      "happy",
-      "smile",
-      "looking up",
-      "beach",
-      "white sand",
-      "afternoon",
-      "sunlight",
-      "from below",
-      "medium shot"
+      "kneeling on sand",
+      "beside sandcastle",
+      "off-camera gaze",
+      "admiring sandcastle",
+      "white coral beach",
+      "elaborate sandcastle",
+      "sand-dusted hands",
+      "plastic beach bucket",
+      "wooden spatula",
+      "spiral seashells",
+      "bleached driftwood",
+      "damp handprints",
+      "turquoise shallow water",
+      "gentle tide foam",
+      "striped beach umbrella",
+      "rocky headlands",
+      "cumulus clouds",
+      "bright afternoon sun",
+      "sparkling water ripples",
+      "sea breeze",
+      "cheerful bright mood",
+      "summer vacation feel",
+      "candid low angle",
+      "wide coastal framing",
+      "crisp sunlit shadows",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from sand level on a sunlit white coral beach, Illya kneels beside a detailed miniature sandcastle decorated with shells and starfish, resting her sandy hands beside its gate and smiling up in bright summer pride.",
-    "animaCaption": "Kneeling proudly on the bright white coral beach beside an ornate seashell-decorated sandcastle with sand dusting her hands and nose, she wears a white-and-violet ruffled swimdress with a sheer lilac chiffon capelet and beams up happily in the afternoon sun.",
+    "promptProse": "She kneels cheerfully on fine white coral sand beside an elaborate multi-tiered sandcastle, resting her sand-dusted palms gently near the outer moat while turning her bright gaze toward the sunlit spires. A small plastic bucket, a wooden carving spatula, and tiny spiral seashells rest along the foreground beach. Lively coastal details include damp handprints pressed into the sand, glistening tide foam creeping near the castle base, and scattered bits of bleached driftwood. To the left translucent turquoise shallows lap calmly, to the right a striped beach umbrella casts crisp shade, and distant rocky headlands meet puffy cumulus clouds in the background. Radiant afternoon sun sparkles across gentle ripples as sea breeze lifts fine sand grains, framed from a candid low beach angle.",
+    "animaCaption": "She kneels cheerfully on white coral sand beside a detailed sandcastle, sand-dusted hands near the moat while smiling at the sunlit spires. A small plastic bucket, wooden spatula, and spiral seashells dot the foreground. Damp handprints, gentle white foam, and bleached driftwood scatter across the sand. Turquoise shallows lap on the left, a striped beach umbrella shades the right, and coastal headlands sit beneath clouds behind. Bright afternoon sun sparkles on calm ripples in a candid low angle.",
     "nsfwTokens": [
       "white swimsuit",
       "swimdress",
@@ -64,6 +76,41 @@
       "sheer capelet"
     ],
     "nsfwProse": "She wears a snow-white and royal-violet ruffled swimdress accented with snowflake embroidery, ribbon bows, and a breezy sheer lilac chiffon beach capelet.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.48,
+      0.89,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "elaborate multi-tiered white sandcastle on the left foreground",
+        "bbox": [
+          0.34,
+          0.08,
+          0.9,
+          0.46
+        ]
+      },
+      {
+        "caption": "plastic bucket, wooden spatula, and seashells scattered on sand",
+        "bbox": [
+          0.68,
+          0.42,
+          0.94,
+          0.68
+        ]
+      },
+      {
+        "caption": "striped beach umbrella casting crisp shade along the right edge",
+        "bbox": [
+          0.1,
+          0.74,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

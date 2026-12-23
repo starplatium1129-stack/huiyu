@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_skyscraper_sniper_overlook",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2100,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "kakudate_karin_skyscraper_sniper_overlook",
     "characterId": "kakudate_karin",
@@ -12,34 +12,85 @@
     "title": "角楯花凛 · 摩天钟楼上的精准架枪",
     "category": "战术特勤",
     "description": "基沃托斯百米摩天钟楼顶端的狭窄平台，凌冽的高空夜风呼啸而过。花凛单膝跪地，将沉重威严的反器材狙击步枪架在围墙边缘。深小麦色的修长双腿与高叉女仆装在冷冽月光下线条凌厉，熔金色的眼眸透过瞄准镜锁死千里之外的目标，冷艳沉静。",
-    "recommendedSize": "1216x832",
-    "location": "narrow platform on top of high clock tower",
-    "action": "深小麦色的修长双腿与高叉女仆装在冷冽月光下线条凌厉",
+    "recommendedSize": "1024x1536",
+    "location": "高耸摩天钟楼顶端狭长的冷冽黑石观景平台",
+    "action": "稳稳跪踞在狭窄钟楼边缘的黑石平台上，肩抵重型狙击步枪精准瞄准夜色都市，冷冽月光勾勒凌厉身姿。",
     "timeOfDay": "night",
     "lighting": "dramatic cold moonlight and sweeping searchlight beams across clouds",
-    "camera": "cowboy_shot",
+    "camera": "Dramatic vertical high-contrast framing peering sharply past her crouched sniper perch toward sprawling glittering skyscraper grids far below.",
     "mood": "并肩默契",
-    "promptProse": "Perched atop a skyscraper roof at night, Kakudate Karin aims a heavy sniper rifle with one knee down, her long black hair whipped by wind under dramatic city searchlights.",
+    "promptProse": "Crouching firmly low atop a dizzyingly narrow stone ledge projecting from the summit of a towering nocturnal clock tower, she rests a heavy matte-black anti-materiel sniper rifle securely along a folded bipod. Her sleek warm-toned forearm stabilizes the barrel calmly as one focused golden eye squints intently through the glowing optic scope aimed far downward over sleeping city canyons. Sharp silver moonlight cuts vividly along her high ponytail, dark sweeping hairline, and athletic curved silhouette suspended high above drifting urban clouds. Far below the dizzying clock face, endless grids of emerald, amber, and sapphire skyline lights glitter across vast nocturnal depth. Cold wind brushes the narrow stone parapet, heightening the silent poise of her elevated watch.",
     "promptTokens": [
-      "kneeling",
-      "holding sniper rifle",
-      "sniper rifle",
-      "parapet",
-      "clock tower",
-      "city skyline",
-      "night",
-      "moonlight",
-      "searchlight",
-      "soft shadows",
-      "cowboy shot"
+      "skyscraper clock tower",
+      "midnight",
+      "narrow stone ledge",
+      "crouching pose",
+      "heavy sniper rifle",
+      "bipod mount",
+      "aiming off-camera",
+      "focused golden eye",
+      "dark ponytail",
+      "warm skin tone",
+      "crisp moonlight",
+      "sharp rim light",
+      "high altitude",
+      "city skyline below",
+      "amber window grids",
+      "cyan neon lights",
+      "drifting mist",
+      "midnight blue sky",
+      "vertical framing",
+      "dramatic perspective",
+      "dizzying height",
+      "athletic poise",
+      "tactical discipline",
+      "deep shadows",
+      "sharp focus",
+      "nocturnal overlook",
+      "anime illustration"
     ],
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "animaCaption": "She braces the rifle on the parapet as a searchlight illuminates her face, dark skin and golden eyes.",
+    "animaCaption": "Crouching solidly atop a narrow stone platform crowning a towering skyscraper clock tower at night, she braces a heavy matte-black sniper rifle firmly on its bipod. Focused golden eyes peer keenly through the telescopic optic scope aimed downward across vast sleeping city avenues. Crisp silver moonlight outlines her poised athletic silhouette and flowing dark ponytail against deep midnight blue air. Distant sprawling grids of glowing amber and cyan skyscraper windows shimmer far beneath swirling high-altitude mist. Vertical dramatic framing heightens exhilarating altitude and razor-sharp discipline.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.34,
+      0.26,
+      0.9,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy sniper rifle",
+        "bbox": [
+          0.5,
+          0.36,
+          0.76,
+          0.94
+        ]
+      },
+      {
+        "caption": "clock tower face",
+        "bbox": [
+          0.04,
+          0.12,
+          0.3,
+          0.88
+        ]
+      },
+      {
+        "caption": "glittering skyline below",
+        "bbox": [
+          0.7,
+          0.04,
+          0.96,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3174,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "misaka_mikoto_swimsuit_allure",
     "characterId": "misaka_mikoto",
-    "title": "御坂美琴 · 跳水跳台边缘转动泳镜的自信蓄势",
+    "title": "御坂美琴 · 跳台边缘的晴空蓄势",
     "category": "夏日海滩",
-    "action": "单手插腰站在高处十米跳水跳台前端，另一手将额前的防雾泳镜推至棕色短发上方，俯瞰碧蓝泳池自信挑眉",
+    "action": "单膝跪坐在十米跳水台边缘扶着栏杆，低头俯瞰下方碧蓝泳池水面，眉眼飞扬自信",
     "location": "常盘台学园现代化半露天奥林匹克跳水场馆",
     "timeOfDay": "初夏正午",
     "lighting": "顶空耀眼夏阳穿透玻璃穹顶钢架，在水面泛起耀眼反光，微弱电火花在短发与指尖隐约流窜",
-    "camera": "cowboy shot, heroic low-angle three-quarter view looking up at the high diving board",
+    "camera": "High-angle dramatic architectural shot emphasizing dizzying height over the sparkling turquoise pool lanes below.",
     "mood": "神采飞扬、元气飒爽与竞技求胜的朝气",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "湛蓝的深水池在跳台下澄澈如洗。美琴踩在跳板前端，竞技泳衣将少女紧致匀称的身材勾勒得英姿飒爽，手腕上的蛙太腕表格外显眼。她推起泳镜，棕色发梢微跃着极淡的电弧，迎着烈阳向下方挥手——「喂！在下面看清楚了！本王牌的跳水姿态可是一流的，等会儿要是溅你一身水，可别找我抱怨啊！」",
     "outfitId": "navy_racerback_swimsuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -44,28 +44,70 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "short brown hair",
-      "hair clip",
-      "navy competition swimsuit",
-      "yellow stripes",
-      "pushing goggles onto head",
-      "hand on hip",
-      "standing on diving board",
-      "olympic swimming pool",
-      "bright summer noon",
-      "confident smile",
-      "athletic",
-      "depth of field",
-      "cinematic lighting",
-      "cowboy shot",
-      "low angle",
-      "from below",
-      "three-quarter view"
+      "kneeling",
+      "diving platform",
+      "steel railing",
+      "leaning forward",
+      "confident smirk",
+      "looking down",
+      "aquatic stadium",
+      "turquoise pool",
+      "pool lanes",
+      "water ripples",
+      "skylight arches",
+      "spectator seating",
+      "summer sunlight",
+      "high angle",
+      "blue sky",
+      "crisp shadows",
+      "modern architecture",
+      "outdoor",
+      "bright lighting",
+      "athletic mood",
+      "geometric lines",
+      "cyan palette",
+      "dizzying height",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a crisp low three-quarter angle looking up toward the high diving board of an Olympic pool pavilion, Misaka Mikoto stands poised in her navy and yellow striped racerback swimsuit, sliding goggles onto her head with a confident, energetic grin.",
-    "animaCaption": "Shot from an energetic low three-quarter angle looking upward at the edge of the high diving board under bright midday sun, Mikoto stands with one hand on her hip in a sporty navy-and-yellow racerback swimsuit pushing swimming goggles up into her short brown hair. Sparkling pavilion light frames her bold, athletic grin.",
+    "promptProse": "She kneels confidently near the textured forward edge of a towering ten-meter diving platform inside a bright open-air aquatic stadium. One hand grips the cool stainless-steel safety rail while she leans slightly forward, peering down across gleaming ripples stretching over turquoise lane markers far below. Bright early-summer sunlight pours through the soaring steel skylight arches, casting crisp geometric reflections onto the glossy water surface. Empty terraced spectator seating rises quietly along the far sunlit wall beneath drifting wisps of white cloud. The soaring perspective crackles with athletic confidence, crisp architectural geometry, and exhilarating summer height.",
+    "animaCaption": "Atop a towering ten-meter diving platform overlooking a sunlit aquatic arena, she kneels poised near the textured edge with one hand resting lightly on the steel rail. Gazing downward with a bold, confident smirk, she surveys crisp sparkling ripples dancing across bright turquoise swimming lanes below. High overhead, soaring glass skylights flood the modern stadium with clean summer brilliance and geometric shadows. Tiered concrete seating fades cleanly into the sunlit background under open patches of blue sky. Exhilarating high-angle framing, crisp cyan and white palette, athletic energy, bright modern architecture.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.8,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "sparkling turquoise swimming pool lanes far below",
+        "bbox": [
+          0.58,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "stainless steel safety rail edging the diving platform",
+        "bbox": [
+          0.34,
+          0.02,
+          0.68,
+          0.34
+        ]
+      },
+      {
+        "caption": "soaring glass and steel skylight roof arches overhead",
+        "bbox": [
+          0.02,
+          0.44,
+          0.3,
+          0.96
+        ]
+      }
+    ]
   }
 }

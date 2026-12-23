@@ -1,39 +1,57 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_dorm_pc",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 734,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
-    "action": "电竞椅里打游戏",
-    "camera": "medium shot",
+    "action": "微仰靠在宽大电竞椅背里，一手搭在机械键盘上轻敲按键，另一手轻握鼠标，视线专注锁定发光显示器",
+    "camera": "越过椅背一侧的斜角近景，营造沉浸深夜游戏氛围",
     "category": "末世科幻",
     "characterId": "yvonne_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "基地宿舍的深夜，伊冯窝在电竞椅里打联机游戏，时尚休闲装被空调吹得懒洋洋，屏幕光把她的侧脸照成一片蓝粉——「这把打完绝对上分……什么？维修报告？明天再说！」",
+    "description": "静谧的科幻基地宿舍内，她陷在人体工学电竞椅中单手握鼠标操作，专注凝视泛着冷光的双联曲面屏。",
     "id": "yvonne_arknights_dorm_pc",
-    "lighting": "屏幕光与夜灯",
-    "location": "基地宿舍",
-    "mood": "慵懒沉迷",
+    "lighting": "双屏蓝紫色界面光映亮桌面与侧脸，房间角落由低饱和琥珀灯带补光",
+    "location": "基地宿舍暗调电脑桌前",
+    "mood": "专注惬意、科幻静谧",
     "negativeTokens": [],
     "outfitId": "sfw_coral_game_cardigan",
-    "promptProse": "Curled into the gaming chair, she works the keyboard with one hand and the mouse with the other, blue-pink screen light across her intent face and painted fingertips.",
+    "promptProse": "She settles deep into a contoured dark ergonomic chair at a futuristic dorm desk, resting one hand on a glowing mechanical keyboard and guiding a wireless mouse while focusing off-camera on dual curved monitors. The glowing ultrawide displays, a compact desk microphone on a boom arm, and a sleek docking station anchor the foreground. Everyday gamer clutter includes an empty aluminum energy drink can, a coiled headset cable, and small sticky notes adhered to the metal frame. To the left stands a narrow steel locker adorned with geometric decals, to the right stretches a tall reinforced cabin window framing distant orbital lights, and behind her rests a neatly tucked bunk bed. Cool cyan-violet screen radiance contrasts with warm under-desk LED strip glow as reflections flicker across the acrylic surface, framed from a candid over-the-chair diagonal angle.",
     "promptTokens": [
-      "gaming chair",
-      "computer",
-      "midnight",
-      "medium shot",
-      "curled up",
-      "hand on keyboard",
-      "hand on mouse",
-      "focused",
-      "blue light",
-      "pink light"
+      "leaning in gaming chair",
+      "hands on keyboard",
+      "off-camera gaze",
+      "focusing on monitors",
+      "sci-fi dorm room",
+      "dual curved monitors",
+      "mechanical keyboard",
+      "wireless mouse",
+      "boom arm microphone",
+      "docking station",
+      "energy drink can",
+      "coiled cable",
+      "sticky notes",
+      "steel locker",
+      "cabin window",
+      "bunk bed",
+      "cyan-violet screen glow",
+      "warm led strip",
+      "high contrast night",
+      "acrylic reflections",
+      "focused mood",
+      "cozy cyberpunk vibe",
+      "late night gaming",
+      "over-the-chair angle",
+      "diagonal framing",
+      "depth of field",
+      "candid composition",
+      "ambient dark lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dormitory",
       "gaming",
@@ -44,9 +62,44 @@
       "night"
     ],
     "timeOfDay": "夜晚",
-    "title": "伊冯 · 宿舍打机",
+    "title": "伊冯 · 基地宿舍的深夜屏幕光",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand works the keyboard while the other controls the mouse from her curled position in the chair."
+    "animaCaption": "She settles into a dark ergonomic chair at a dorm desk, hands on a glowing keyboard and mouse while focusing off-camera on dual curved monitors. The ultrawide displays, boom microphone, and docking station anchor the foreground. An empty drink can, coiled cable, and sticky notes add clutter. A steel locker sits left, a cabin window reveals distant lights right, and a bunk bed blurs behind. Cyan-violet screen light clashes with warm LED glow, shot from a candid over-the-chair angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "dual curved glowing monitors on desk",
+        "bbox": [
+          0.18,
+          0.6,
+          0.66,
+          0.96
+        ]
+      },
+      {
+        "caption": "steel locker with geometric decals",
+        "bbox": [
+          0.1,
+          0.03,
+          0.8,
+          0.24
+        ]
+      },
+      {
+        "caption": "keyboard, mouse, and boom mic setup",
+        "bbox": [
+          0.62,
+          0.48,
+          0.92,
+          0.88
+        ]
+      }
+    ]
   }
 }

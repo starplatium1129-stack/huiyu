@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_sfw_b9_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1687,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_sfw_b9_03",
-    "title": "艾尔菲利亚 · 高塔里的绒线手套",
+    "title": "艾尔菲利亚 · 高塔窗边的晨光出神",
     "category": "日常生活",
     "characterId": "elfaria_alvis_serfort",
     "outfitId": "sfw_refined_daily",
-    "description": "高塔窗边，艾尔菲利亚穿冰蓝高领针织长裙，将一副新织的白手套摆在膝上。她戴好一只后屈伸手指检查尺寸，望着另一只空手套轻轻出神，窗外雪光柔和地落在脸上。",
-    "location": "高塔窗边软椅",
-    "action": "戴好一只手套屈伸手指，看着膝上另一只短暂出神。",
+    "description": "静谧古老的高塔窗边软椅上，她微微蜷坐低头望着窗台上结霜的玻璃水杯，神情柔和安静。",
+    "location": "高塔窗边铺着软垫的雕花木椅",
+    "action": "安静地斜坐在高塔窗边的绒面软椅里，一手轻托窗棂，一手搭在扶手上，目光柔和地望向窗外云海",
     "timeOfDay": "morning",
-    "lighting": "soft reflected snowlight",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "清亮晨光透过高耸彩色拱窗洒下，空气中浮现细小冰晶般的光斑",
+    "camera": "斜侧微仰构图，突出高塔石柱与云海的崇高宁静",
+    "mood": "安静悠远、空灵柔和",
     "sceneTags": [
       "tower_window",
       "sitting",
@@ -28,21 +28,39 @@
       "snowlight",
       "medium_shot"
     ],
-    "promptProse": "She flexes her fingers inside one newly knitted white glove while the other glove rests unworn on her lap. Reflected snowlight reaches her quiet face beside the tower window.",
+    "promptProse": "She sits softly angled in a plush velvet armchair tucked beneath a tall stone tower window, resting one cheek lightly near her palm while gazing off-camera across drifting morning clouds outside. A curved wooden sill, an ornate brass telescope resting sideways, and a small crystal paperweight anchor the foreground. Small quiet clutter includes an unrolled parchment scroll, a feather quill beside a dried inkwell, and a stray pale blue flower petal resting on the armrest. On the left tower massive arched limestone ribs lined with frost, on the right hangs a tall woven tapestry veiled in shadow, and behind her recede quiet shelves of thick leather grimoires. Cool icy blue daylight clashes warmly with soft golden dawn rays catching faint frost on the glass as dust sparkles slowly, framed from a candid low three-quarter angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "single white knitted glove",
-      "sitting",
-      "window",
-      "snow",
-      "medium shot",
-      "looking down",
-      "hand on lap",
-      "reflected light"
+      "sitting in armchair",
+      "resting chin lightly",
+      "off-camera gaze",
+      "looking out window",
+      "tall stone tower",
+      "velvet armchair",
+      "arched limestone window",
+      "drifting clouds",
+      "brass telescope",
+      "crystal paperweight",
+      "parchment scroll",
+      "feather quill",
+      "dried inkwell",
+      "pale blue petal",
+      "woven tapestry",
+      "leather grimoires",
+      "frosted window panes",
+      "icy blue daylight",
+      "golden dawn rays",
+      "sparkling dust",
+      "quiet solitude",
+      "ethereal mood",
+      "low three-quarter angle",
+      "wide environmental framing",
+      "candid composition",
+      "depth of field",
+      "fantasy architecture",
+      "soft glow"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -50,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She flexes one gloved hand while the unworn glove rests on her lap."
+    "animaCaption": "She sits angled in a velvet armchair beside a tall stone tower window, gazing off-camera across drifting morning clouds. A curved wooden sill, brass telescope, and crystal paperweight anchor the foreground. An unrolled parchment, feather quill, dried inkwell, and pale petal add quiet detail. Frosted limestone arches rise left, a shadowed tapestry hangs right, and grimoire shelves recede behind. Cool blue daylight meets warm dawn rays catching window frost as dust drifts, shot from a low three-quarter angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall frosted arched limestone tower window",
+        "bbox": [
+          0.06,
+          0.03,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "brass telescope and parchment on wooden sill",
+        "bbox": [
+          0.56,
+          0.62,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "shadowed shelves of thick leather grimoires",
+        "bbox": [
+          0.1,
+          0.7,
+          0.6,
+          0.96
+        ]
+      }
+    ]
   }
 }

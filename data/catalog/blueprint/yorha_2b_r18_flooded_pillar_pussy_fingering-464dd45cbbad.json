@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_r18_flooded_pillar_pussy_fingering",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1122,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yorha_2b_r18_flooded_pillar_pussy_fingering",
-    "title": "2B · 露背黑裙靠柱私密自抚情愫",
+    "title": "2B · 水没都市断柱的黄昏静伫",
     "category": "私密探索",
     "characterId": "yorha_2b",
     "outfitId": "evening_gown",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "水没都市残存的高耸大理石断柱背光阴影下，海浪在脚下轻轻回响。2B 身穿露背黑色晚礼服，裙摆被轻提至大腿上方。她单臂环抱轻托着自己沉甸甸的玉乳，另一只戴着黑色丝绸长手套的指尖轻柔探入湿润花径。白皙细指在花褶间缓缓摸索，唇瓣微张溢出轻柔微喘——「哈啊……这种数据异常……即使执行全量自检……也无法消除……」",
-    "location": "水没都市断柱背风隐蔽处",
-    "action": "背靠大理石柱提裙轻抚自身，单手揉乳，黑丝手套手指深入私处自我探索，微喘低语",
+    "description": "黄昏余晖染红的水没都市废墟间，她背靠布满青苔的断裂大理石巨柱安静歇坐，低头凝望被晚风轻扰的浅水波光与浮叶。",
+    "location": "黄昏积水映天、断柱林立的水没都市废墟",
+    "action": "背靠断裂大理石巨柱屈膝坐于高出浅水的石台边缘，指尖轻点水面倒影静望远方废墟",
     "timeOfDay": "黄昏",
-    "lighting": "夕阳斜晖打在海面折射的粼粼金光与柱体阴影深处的私密",
-    "camera": "medium shot, focus on flushed expression, mole under mouth, and lifted gown",
-    "mood": "极乐沉沦",
+    "lighting": "血金暮日斜照水没废墟与湿润石面，深邃阴影藏于断柱背风处",
+    "camera": "微低斜侧角广景深抓拍，前景积水倒影与漂浮芦苇虚化",
+    "mood": "苍凉孤寂、史诗静美",
     "sceneTags": [
       "masturbation",
       "fingering",
@@ -31,33 +31,82 @@
       "mole_under_mouth",
       "heavy_blush"
     ],
-    "promptProse": "2B leans against the marble pillar, one hand against her chest and the other beneath the gown gathered over her bent thigh. She remains in the pillar's shade as sunset glitters across the surrounding water.",
+    "promptProse": "Resting her back steadily against a weathered broken marble column rising above shallow flooded ruins, she sits atop a dry stone ledge and watches quiet golden ripples drift across the mirror-like water. Long slender blades of flooded grass sway gently beside fallen architectural carvings and dark mossy rubble half submerged near her feet. Scattered drifting leaves, faint oil-slick rainbow swirls, and crumbling white plaster flakes collect calmly along the calm stone edge. To the left, sinking crimson sunlight blazes across endless submerged towers and broken overpass spans, while towering shadowed concrete ruins retreat silently into dusk haze on the right background. Fiery evening backlight clashes cleanly with cool slate water shadows in a candid low-angle shot.",
     "promptTokens": [
-      "backless dress",
-      "black opera gloves",
-      "black velvet gown",
-      "open clothes",
-      "gloved hands",
-      "bent knee",
-      "lifted skirt",
-      "female masturbation",
-      "pillar",
-      "flooded ruins",
-      "white petals",
-      "leaning",
-      "hand on chest",
-      "bent thigh",
-      "shade",
-      "sunset reflections"
+      "flooded ruined city",
+      "leaning back against pillar",
+      "off-camera gaze",
+      "watching water ripples",
+      "broken marble column",
+      "dry mossy stone ledge",
+      "mirror-like flood water",
+      "swaying tall grass",
+      "fallen carved masonry",
+      "half-submerged rubble",
+      "drifting fallen leaves",
+      "submerged distant towers",
+      "broken concrete overpass",
+      "towering shadowed ruins",
+      "crimson sunset sky",
+      "dusk atmospheric haze",
+      "fiery evening backlight",
+      "cool slate water shadows",
+      "shimmering reflections",
+      "melancholic epic mood",
+      "quiet post-apocalyptic calm",
+      "candid low angle",
+      "shallow depth of field",
+      "weathered stone textures",
+      "cinematic wide composition",
+      "gentle breeze motion",
+      "poetic solitude",
+      "high contrast twilight",
+      "outdoors",
+      "evening"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand rests at her chest while the other stays beneath the gathered gown."
+    "animaCaption": "She rests her back against a weathered marble pillar above shallow flooded ruins, sitting on a dry ledge while gazing out over calm rippling sunset water. Swaying flooded grass borders fallen carved masonry and mossy concrete rubble beside the edge. Floating leaves and crumbled plaster specks drift lightly across the glistening water surface. Crimson dusk glows brightly behind submerged distant skyscrapers on the left while dark concrete arches recede into haze on the right. Warm sunset backlight contrasts sharply with cool slate water reflections in a candid low angled frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered broken marble column covered faintly in moss behind stone ledge",
+        "bbox": [
+          0.06,
+          0.04,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "mirror-like floodwater reflecting crimson dusk sky around fallen masonry",
+        "bbox": [
+          0.58,
+          0.56,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "submerged distant skyscraper ruins silhouetted in hazy evening glow",
+        "bbox": [
+          0.08,
+          0.62,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

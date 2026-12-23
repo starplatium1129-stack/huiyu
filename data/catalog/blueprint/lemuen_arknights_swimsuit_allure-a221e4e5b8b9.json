@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3183,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "lemuen_arknights_swimsuit_allure",
     "characterId": "lemuen_arknights",
     "title": "蕾缪安 · 无障碍海滨木栈道上的海风沐浴",
     "category": "夏日海滩",
-    "action": "优雅端坐在特制的海滩轮椅上，双手交叠放在膝头的白亚麻毛毯上，微仰起脸庞享受温暖日光与海浪白噪音",
-    "location": "延伸至平缓白沙海滩上的平整木质无障碍观景引道",
+    "action": "优雅端坐在海滩轮椅上，双手交叠轻置于膝旁亚麻薄毯，微仰脸庞沐浴午后海风与阳光",
+    "location": "延伸至平缓白沙海滩的平整木质无障碍观景引道",
     "timeOfDay": "午后阳光",
     "lighting": "温润明亮的热带下午光线，穿过头顶天使光环在纯白连体泳装与膝头毛毯上勾勒出柔和圣洁的金边",
-    "camera": "slightly low angle, three-quarter view, medium shot",
+    "camera": "wide coastal horizon shot along the wooden boardwalk toward sparkling turquoise surf",
     "mood": "恬淡安详、温柔通透与经历风霜后的绝对释怀",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "木质栈道平缓地穿过沙丘，直达浪花轻抚的岸边。蕾缪安靠在轮椅软垫上，洁白的羽翼随着海风轻轻舒展，微仰着脸让温暖的日光洒在白皙无暇的面容上。听到推着轮椅的你的停步声，她回过头，蓝眸清澈如洗，嘴角浮现出如微风般舒适的从容浅笑——「好舒服的海风……连呼吸里都是阳光和海盐的甘甜呢。不用担心我，只要像这样和你一起停在浪花边，就已经是我梦见过无数次的盛夏了。」",
     "outfitId": "laterano_white_gold_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,28 +39,74 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long pink hair",
-      "angel halo",
-      "translucent light wings",
-      "white monokini",
-      "gold trim",
-      "sitting in seaside wheelchair",
-      "wooden boardwalk",
-      "warm afternoon sunshine",
-      "peaceful radiant smile",
-      "gentle coastal breeze",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field",
-      "cinematic lighting"
+      "coastal boardwalk",
+      "wooden walkway",
+      "white sand beach",
+      "afternoon sunlight",
+      "coastal wheelchair",
+      "seated gracefully",
+      "folded hands",
+      "woven linen blanket",
+      "sea breeze",
+      "head tilted upward",
+      "peaceful expression",
+      "cedar railing",
+      "turquoise waves",
+      "ocean surf",
+      "curving shoreline",
+      "cumulus clouds",
+      "bright blue sky",
+      "wide horizon shot",
+      "golden sun glow",
+      "airy openness",
+      "tranquil seaside",
+      "weathered planks",
+      "sparkling water",
+      "soft coastal haze",
+      "warm backlight",
+      "gentle shadows",
+      "serene freedom",
+      "crisp daylight"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from an airy slightly low three-quarter angle along a coastal wooden boardwalk overlooking bright afternoon waves, Lemuen rests serenely in her seaside wheelchair in a pristine white-and-gold monokini. Warm sunshine catches her flowing pink hair, luminous Sankta halo, and delicate light wings as she smiles peacefully into the breeze.",
-    "animaCaption": "Shot from a breezy slightly low three-quarter angle along a sunlit seaside wooden boardwalk, Lemuen relaxes in her beach wheelchair wearing a white-and-gold monokini, her long pink hair, halo, and translucent wings glowing warmly in the afternoon sea breeze.",
+    "promptProse": "She sits gracefully in a sleek coastal wheelchair positioned along a wide accessible wooden boardwalk overlooking gentle white-sand dunes. Her hands rest folded peacefully atop a pale woven linen blanket draped across her lap while salty afternoon sea breeze stirs soft stray strands of hair. Tilting her face gently upward toward the bright sky, she closes her eyes slightly to savor warm sunlight and rhythmic ocean surf. Beyond the weathered cedar railing, clear turquoise waves break into soft lace across the broad curving shoreline beneath scattered cumulus clouds. The airy seaside scene glows with tranquil freedom, radiant golden warmth, and serene coastal openness.",
+    "animaCaption": "Seated comfortably in a specialized coastal wheelchair on a flat wooden boardwalk, she pauses along the sunlit shoreline in the afternoon. Her hands fold lightly across a soft cream linen throw while gentle ocean wind sweeps along the timber planks. With chin tilted gently skyward and eyes half-closed, she breathes in the warm sea breeze and distant surf. Pale sand dunes and sparkling turquoise waves stretch cleanly toward a bright cloud-dotted horizon. The wide seaside composition evokes sunlit peace, open air, and quiet coastal serenity.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "coastal wheelchair",
+        "bbox": [
+          0.48,
+          0.2,
+          0.92,
+          0.64
+        ]
+      },
+      {
+        "caption": "wooden railing",
+        "bbox": [
+          0.46,
+          0.04,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "turquoise ocean",
+        "bbox": [
+          0.28,
+          0.56,
+          0.52,
+          0.98
+        ]
+      }
+    ]
   }
 }

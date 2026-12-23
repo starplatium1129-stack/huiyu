@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3379,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "kita_ikuyo_swimsuit_allure",
     "characterId": "kita_ikuyo",
-    "title": "喜多郁代 · 浪花飞溅瞬间的吉他手海边抓拍",
+    "title": "喜多郁代 · 浪花飞溅的海边元气抓拍",
     "category": "夏日海滩",
-    "action": "迎着扑来的海浪单脚跳跃踢起大片水珠，双手比出充满元气的剪刀手，红色长发飞扬，笑容璀璨夺目",
-    "location": "阳光炽热、人群喧嚣的度假海滩浪花涌动边缘",
+    "action": "屈膝蹲坐在晶莹翻滚的白色浪花浅滩里，一只手轻拍飞溅起透明水花的水面，另一只手高高比出元气剪刀手灿烂大笑",
+    "location": "阳光炽热热闹的度假海滩浅浪涌动边缘",
     "timeOfDay": "正午盛阳",
     "lighting": "无懈可击、极高饱和度的正午艳阳，将飞溅的每一颗水滴都打磨成璀璨钻石，整个人如同自带圣光",
-    "camera": "exuberant low-angle tilted three-quarter full-body surf snapshot catching mid-air jump and sparkling sunlit spray",
+    "camera": "dynamic low bright splash-level coastal shot glittering in peak midday sun",
     "mood": "现充光环全开、元气爆棚与让人睁不开眼的绝顶灿烂",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "海边的浪花像开啤酒一样轰然翻涌。喜多踩着浪尖高高跃起，红色的荷叶边比基尼在水光里明媚得像一朵盛开的太阳花。她单脚落地踢碎浪沫，两手在脸颊旁比起可爱的剪刀手，自带的强大现充光芒几乎要把海浪都照亮了——「一、二、茄子！波奇酱，快看镜头！抓拍到了超级棒的合影哦！今天我们要把沙滩排球、冲浪、还有海边烧烤全部玩一遍！青春就是要毫无保留地大闹一场才行！」",
     "outfitId": "kita_sunflower_ruffle_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -42,28 +42,73 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "yellow-green eyes",
-      "crimson red ruffled bikini",
-      "jumping playfully in ocean surf",
-      "flashing peace signs",
-      "splashing water drops",
-      "dazzling bright smile",
-      "sparkling sunshine",
-      "lively beach background",
-      "depth of field",
-      "cinematic lighting",
-      "from below",
-      "low angle",
-      "dutch angle",
-      "three-quarter view",
-      "full body"
+      "sunny resort beach",
+      "crouching in surf",
+      "splashing water droplets",
+      "peace sign gesture",
+      "midday blazing sun",
+      "foaming turquoise waves",
+      "vibrant joyful laugh",
+      "sideways horizon gaze",
+      "glistening water spray",
+      "bright blue sky",
+      "colorful beach umbrellas",
+      "surfboards on sand",
+      "wet sparkling sand",
+      "frozen motion arcs",
+      "energetic vitality",
+      "low splash-level angle",
+      "azure ocean swells",
+      "summer brightness",
+      "playful energy",
+      "crisp shutter detail",
+      "luminous highlights",
+      "carefree holiday mood",
+      "open sunlit horizon",
+      "pastel distant tents",
+      "radiant atmosphere",
+      "dynamic framing",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Frozen from an exuberant low-angle, dynamically tilted seaside snapshot, Kita Ikuyo jumps playfully above crashing shallow surf in her crimson ruffled bikini flashing double peace signs with a radiant sunlit smile.",
-    "animaCaption": "Frozen from an exuberant low-angle tilted surf snapshot as sparkling seawater explodes into sunlit droplets, Kita leaps mid-air in her crimson ruffled bikini flashing double peace signs with a dazzling beach smile.",
+    "promptProse": "She crouches playfully low amidst sparkling frothy ocean surf rolling rapidly across bright sun-baked resort sand under dazzling midday light. One hand slaps happily downward across a translucent incoming crest, exploding hundreds of razor-sharp glistening water droplets upward against the crisp blue sky. Her opposite hand raises an energetic cheerful peace sign high near her shoulder as radiant exuberant laughter lights her profile turned brightly toward the sunlit waves. Colorful distant beach umbrellas, lively pastel surfboards propped along dry sand, and layered azure swells frame an upbeat carefree coastal afternoon. Crisp shutter clarity freezes sparkling splash arcs, bright lens glow, and infectious summer vitality.",
+    "animaCaption": "At a lively sunlit resort beach during bright noon, she crouches energetically right where foaming turquoise waves splash across gleaming sand. Slapping one hand lightly into rushing surf to launch glittering arcs of crystal water droplets, she beams brightly and flashes a joyful peace sign toward open sky. Her vibrant red hair catches blazing sunlit highlights against sparkling flying spray and clear deep blue ocean horizons. Distant colorful umbrellas and soft sunlit clouds line the cheerful bustling coastline behind her. Dynamic low framing bursts with playful energy, sparkling motion, and radiant seaside happiness.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "exploding glittering arcs of splashed seawater droplets",
+        "bbox": [
+          0.16,
+          0.14,
+          0.68,
+          0.44
+        ]
+      },
+      {
+        "caption": "foaming turquoise ocean surf rushing across bright sand",
+        "bbox": [
+          0.68,
+          0.04,
+          0.98,
+          0.96
+        ]
+      },
+      {
+        "caption": "distant colorful beach umbrellas along sunlit shore",
+        "bbox": [
+          0.28,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

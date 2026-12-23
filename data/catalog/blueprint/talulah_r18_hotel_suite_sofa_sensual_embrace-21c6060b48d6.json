@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "talulah_r18_hotel_suite_sofa_sensual_embrace",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1934,
   "createdAt": "2026-10-25T03:46:32.566833200+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "talulah_r18_hotel_suite_sofa_sensual_embrace",
     "characterId": "talulah_arknights",
-    "title": "塔露拉 · 顶层套房沙发晨光微曦的深情依偎",
+    "title": "塔露拉 · 顶层套房沙发晨光微曦的静谧依偎",
     "description": "假日景观套房静谧舒适的客厅大沙发上，塔露拉身着一袭深红丝绒晚礼裙半倚在软垫间。礼裙侧边拉链滑开半截，香肩与锁骨白皙微粉，她双手搭在靠近身旁的你胸膛前，头顶龙角因微热泛起红晕，龙尾轻轻搭在你的腿侧，眼神迷离喘息着迎向你的怀抱。",
     "category": "成人",
     "location": "景观套房舒适起居室的大型布艺沙发",
-    "action": "半倚沙发软枕，礼裙滑落露肩，双手轻抚对方胸口，龙尾依偎相缠",
+    "action": "半倚于沙发软枕间，手臂轻环靠枕，侧眸凝望窗外渐亮的晨曦天际线",
     "mood": "深情沉溺",
     "lighting": "落地轻纱窗外透射进来的温润初升晨曦",
     "timeOfDay": "早晨",
-    "camera": "intimate first-person high-angle three-quarter view looking down across sunlit sofa cushions as she gazes up breathlessly, cowboy shot",
+    "camera": "wide horizontal morning lounge shot along the plush sofa toward floor-to-ceiling panoramic city windows",
     "outfitId": "draco_regal_gown",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "hotel_suite",
       "sofa",
@@ -38,32 +38,38 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "luxury living room",
-      "fabric sofa",
-      "cushions",
-      "draco regal gown",
-      "velvet gown slipping off shoulder",
-      "bare collarbone",
-      "bare shoulders",
-      "leaning back against cushions",
-      "hands resting on viewer's chest",
-      "dragon horns flushed crimson",
-      "dragon tail curled close",
-      "heavy blush across nose",
-      "parted trembling lips",
-      "glassy golden eyes",
-      "cowboy shot",
-      "soft morning sunlight through curtains",
-      "warm romantic mood",
-      "pov",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "looking up",
-      "depth of field"
+      "1girl",
+      "solo",
+      "penthouse lounge",
+      "upholstered sofa",
+      "reclining",
+      "hugging pillow",
+      "tail resting",
+      "peaceful expression",
+      "looking out window",
+      "floor-to-ceiling window",
+      "dawn sunrise",
+      "golden sunbeams",
+      "morning mist",
+      "city skyline",
+      "walnut coffee table",
+      "ceramic mugs",
+      "cream cushions",
+      "woven rug",
+      "dust motes",
+      "honey highlights",
+      "cool dawn shadows",
+      "wide horizontal",
+      "cinematic light",
+      "quiet intimacy",
+      "high-rise interior",
+      "soft focus background",
+      "calm morning",
+      "warm tones",
+      "gentle atmosphere"
     ],
-    "promptProse": "Seen from an intimate first-person high-angle three-quarter perspective over the plush suite sofa, Talulah leans back as her crimson velvet gown slips off one bare shoulder, resting her hands on her partner’s chest and gazing upward breathlessly in soft morning curtain light.",
-    "animaCaption": "Seen from an intimate first-person high-angle three-quarter view over the sunlit suite sofa, Talulah leans back into the cushions with her velvet gown slipping off one bare shoulder, resting her hands on your chest and gazing up through glassy golden eyes with crimson-flushed cheeks.",
+    "promptProse": "She reclines softly against stacked cream cushions on a deep upholstered sofa inside a quiet high-rise lounge as early dawn breaks. Her arms fold gently around a plush throw pillow tucked against her side, posture serene and unguarded while her long tail curls neatly across the sofa edge. Turning her head slightly toward the glass wall, she gazes peacefully out at pale amber sunrise rays gilding low morning mist across distant rooftops. On the low walnut coffee table before her sit two porcelain mugs, a folded newspaper, and delicate dust motes dancing in long diagonal sunbeams. The expansive wide framing blends cool dawn shadows with soft honey light, capturing a tender pause before the day begins.",
+    "animaCaption": "She rests semi-reclined against plush cream cushions on an expansive suite sofa, cradling a soft throw pillow quietly in her arms. Her calm gaze turns sideways toward floor-to-ceiling windows as soft golden sunrise breaks through wispy morning clouds. Long diagonal sunbeams stretch across the woven rug and low walnut coffee table bearing warm ceramic mugs. Soft interior shadows retreat toward pale plaster walls, leaving warm highlights gliding along her peaceful profile and curving tail. Composed from a wide horizontal vantage, the tranquil morning lounge scene balances panoramic city distance with quiet domestic warmth.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -71,6 +77,41 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@yoneyama_mai",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.2,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep cream upholstered suite sofa stacked with plush morning cushions",
+        "bbox": [
+          0.36,
+          0.04,
+          0.94,
+          0.82
+        ]
+      },
+      {
+        "caption": "low walnut coffee table holding warm ceramic mugs in diagonal sunbeams",
+        "bbox": [
+          0.66,
+          0.56,
+          0.96,
+          0.96
+        ]
+      },
+      {
+        "caption": "panoramic floor-to-ceiling window glowing with pale golden sunrise mist",
+        "bbox": [
+          0.02,
+          0.42,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

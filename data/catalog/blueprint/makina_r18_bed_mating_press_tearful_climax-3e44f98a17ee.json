@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "makina_r18_bed_mating_press_tearful_climax",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1798,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-20T17:25:47.195552800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "makina_r18_bed_mating_press_tearful_climax",
-    "title": "入巢莳菜 · 军毯软床交叠折腿的极致潮吹",
+    "title": "入巢莳菜 · 深夜卧房的幽微暖光",
     "characterId": "irisu_makina",
     "outfitId": "nsfw_nude",
     "adult": true,
     "category": "私密温存",
     "description": "幽暗静谧的卧室内，墨绿色的军用厚毛毯散乱铺展。完全赤裸的莳菜被雄二将双腿高高抬起、向内折压在大腿根部紧贴着小巧的胸口（折叠对折位）。娇小纤细的身躯被雄二沉重的身躯完全笼罩，雪白平坦的腹部随着粗大肉棒的狂猛捣弄而剧烈起伏凸起轮廓。浅棕双马尾被泪水与汗水沾湿散乱铺在枕上。娇嫩幼小的粉色花核被撞得红肿发烫，内壁贪婪地死死咬住肉棒疯狂吸吮。在极致快感的剧烈冲击下，莳菜眼角滚落快感过载的泪水，娇嫩的小穴深处骤然剧烈痉挛，大股滚烫透明的爱液如喷泉般潮吹失禁而出，溅湿了两人紧密交叠的腹部与床毯。",
-    "location": "昏暗静谧、散发着雄性荷尔蒙与幽微檀香的私密卧房",
-    "action": "纤细白嫩的双腿被高高对折压紧向胸口，娇小身躯承受强有力的深顶，在快感痉挛中紧咬唇角泪流满面",
+    "location": "昏暗静谧散发幽微木香的私密卧房",
+    "action": "安静蜷卧在松软深色被褥间，双手轻攥软枕边角，微阖双眸望向摇曳着暖黄微光的床头小灯，神情安静而温柔",
     "timeOfDay": "深夜",
     "lighting": "幽微冷月光透过窗隙在两人交合的肌肤上流淌出如玉的光泽与戏剧性阴影",
-    "camera": "close-up, upper body, three-quarter view",
+    "camera": "soft intimate low bedside angle across folded linen sheets and warm lamp glow",
     "mood": "极乐失控",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "sensual",
       "character_featured"
@@ -45,27 +45,35 @@
       "from_above"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dark bedroom",
-      "green wool blanket",
-      "lying",
-      "on back",
-      "pillow",
-      "nude",
-      "petite frame",
-      "small breasts",
-      "sweaty skin",
-      "heavy blush",
-      "tears",
-      "light brown twintails",
-      "red-violet eyes",
-      "moonlight",
-      "three-quarter view",
-      "upper body",
-      "close-up"
+      "quiet bedroom",
+      "rumpled linen bedding",
+      "reclining on side",
+      "plump cotton pillow",
+      "bedside table lamp",
+      "warm amber glow",
+      "incense dish",
+      "thin rising smoke",
+      "late night stillness",
+      "soft shadows",
+      "drawn heavy curtains",
+      "textured plaster wall",
+      "calm expression",
+      "sideways gaze",
+      "timber bedside table",
+      "soft fabric folds",
+      "intimate sanctuary",
+      "low bedside angle",
+      "subtle rim light",
+      "muted warm palette",
+      "peaceful mood",
+      "soft bokeh background",
+      "gentle contrast",
+      "cozy resting nook",
+      "tactile linen texture",
+      "warm cedar tones",
+      "photo background"
     ],
-    "promptProse": "Seen closely in cool moonlight across the dark wool blanket and soft pillow, Makina lies on her back with tousled light brown twintails, deeply flushed cheeks, and tear-bright red-violet eyes.",
+    "promptProse": "She reclines softly on her side across plush rumpled linen bedding inside a quiet, dimly lit bedroom late at night. Her hands rest lightly curled around the soft corner of a plump cotton pillow, breathing calm stillness into the hushed room scented faintly by cedarwood. A small ceramic incense dish releases one whisper-thin wisp of pale smoke near the low timber bedside table, curling lazily past a glowing shaded lamp. Her gaze drifts thoughtfully toward warm amber shadows pooling softly across textured plaster walls and dark drawn window drapes. The low intimate framing prioritizes soft tactile fabric folds, delicate warm-cool shadow transitions, and peaceful sheltered quietude.",
     "negativeTokens": [
       "1boy",
       "lower body",
@@ -78,7 +86,42 @@
       "parted lips"
     ],
     "nsfwProse": "Framed cleanly from the chest up on the wool blanket under soft moonlight.",
-    "animaCaption": "Framed closely across the moonlit wool blanket and pillow, nude Makina lies on her back with damp light brown twintails fanned out, red-violet eyes glistening with tears and a deep blush.",
-    "compositionIntent": "single"
+    "animaCaption": "Deep into a quiet night, she curls softly reclined atop layered rumpled bedsheets inside a warm dimly lit bedroom. Both hands gather lightly against a soft down pillow while her calm half-lidded eyes rest on the gentle amber halo of a bedside lamp. A slim trail of fragrant smoke drifts upward from a tiny ceramic incense holder resting beside a wooden tray. Heavy drawn curtains and textured muted plaster walls deepen the peaceful shadows enveloping the low resting nook. Soft intimate framing celebrates quiet warmth, delicate linen creases, and serene late-night sanctuary.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.27,
+      0.25,
+      0.85,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "layered rumpled linen sheets and plump cotton pillow",
+        "bbox": [
+          0.46,
+          0.04,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "glowing shaded amber bedside lamp on timber table",
+        "bbox": [
+          0.14,
+          0.71,
+          0.56,
+          0.93
+        ]
+      },
+      {
+        "caption": "small ceramic incense dish with delicate smoke trail",
+        "bbox": [
+          0.42,
+          0.66,
+          0.56,
+          0.76
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_train_window",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3022,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
   "data": {
     "id": "entelechia_arknights_train_window",
     "characterId": "entelechia_arknights",
@@ -12,11 +12,11 @@
     "title": "隐德来希 · 列车窗景",
     "category": "泰拉日常",
     "description": "列车驶过一片低矮屋顶。她放下手里的杂志，指给你看远处的钟楼。",
-    "location": "列车车厢",
-    "action": "坐在窗边看风景",
+    "location": "晨光轻洒的安静列车车厢窗边",
+    "action": "坐于靠窗座椅上单手轻支下颌，偏首静望宽阔车窗外缓缓后退的晴朗原野与流云",
     "timeOfDay": "上午",
     "lighting": "窗外日光",
-    "camera": "中景，窗框与座椅同框",
+    "camera": "wide morning train interior shot angled along the padded window seat toward rolling sunlit hills",
     "mood": "宁静",
     "sceneTags": [
       "sitting",
@@ -25,28 +25,80 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Resting comfortably in the plush velvet seat of a vintage passenger train compartment, Entelechia sets aside a glossy literature magazine to gaze out the wide picture window. Rolling emerald hills, distant terracotta rooftops, and a towering clocktower sweep past under bright afternoon sunlight, casting kinetic, rhythmic shadows across the mahogany compartment walls.",
-    "animaCaption": "Seated comfortably in a plush velvet train compartment with a glossy magazine set on the table, she looks quietly out the wide picture window. Bright afternoon sunlight casts shifting shadows as emerald hills sweep past.",
+    "promptProse": "She sits peacefully inside a quiet morning train compartment nestled beside a broad clear window sweeping past sunlit rolling countryside. Resting her cheek delicately against one propped knuckle near the timber sill, she watches green meadows, distant utility poles, and drifting pale clouds glide smoothly backward. Crisp slanting morning daylight streams across empty upholstered bench seats, polished brass handrail loops, and clean wooden floor slats. A small bound travel notebook lies closed right beside her quiet hand on the sunlit tray table. Her serene outward gaze captures gentle wanderlust, unhurried transit, and radiant morning freshness.",
+    "animaCaption": "Seated comfortably by a broad sunlit window inside a tranquil morning train carriage, she props her cheek lightly on her hand. Rolling green hills, farmsteads, and soft morning clouds drift swiftly past the spotless pane outside. Slanted beams of golden daylight illuminate polished wooden slats, empty padded seats, and a closed notebook resting near her elbow. With calm thoughtful eyes angled sideways toward the bright horizon, she enjoys the quiet journey. The wide carriage framing evokes breezy freedom, nostalgic travel calm, and bright open air.",
     "promptTokens": [
-      "sitting",
-      "vintage train compartment",
-      "plush velvet seat",
-      "wide picture window",
-      "glossy magazine on table",
-      "rolling emerald hills",
-      "terracotta rooftops and clocktower",
-      "afternoon sunlight",
-      "rhythmic shadows",
-      "contemplative travel mood",
-      "medium shot"
+      "train carriage",
+      "morning sunlight",
+      "window seat",
+      "seated pose",
+      "cheek propped on hand",
+      "broad train window",
+      "rolling green hills",
+      "drifting clouds",
+      "moving countryside",
+      "closed travel notebook",
+      "wooden tray table",
+      "upholstered seats",
+      "brass handrail",
+      "slanted sunbeams",
+      "outward sideways gaze",
+      "serene wanderlust",
+      "quiet journey",
+      "bright airy daylight",
+      "wide carriage shot",
+      "shallow depth of field",
+      "clean crisp shadows",
+      "nostalgic transit",
+      "warm wood tones",
+      "fresh atmosphere",
+      "peaceful travel",
+      "gentle motion hint",
+      "golden morning",
+      "open horizon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "train window",
+        "bbox": [
+          0.08,
+          0.44,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "travel notebook",
+        "bbox": [
+          0.68,
+          0.56,
+          0.84,
+          0.78
+        ]
+      },
+      {
+        "caption": "empty padded seats",
+        "bbox": [
+          0.42,
+          0.04,
+          0.86,
+          0.26
+        ]
+      }
+    ]
   }
 }

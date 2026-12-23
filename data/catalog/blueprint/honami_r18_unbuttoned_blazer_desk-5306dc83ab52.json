@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "honami_r18_unbuttoned_blazer_desk",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1892,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "honami_r18_unbuttoned_blazer_desk",
     "characterId": "ichinose_honami",
-    "title": "一之濑帆波 · 课后教室桌前的炽热依恋",
+    "title": "一之濑帆波 · 课后教室桌前的黄昏依恋",
     "category": "私密情欲",
     "outfitId": "an_advanced_high_uniform",
     "adult": true,
@@ -16,28 +16,42 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "黄昏无人的空荡教室内，制服西装外套纽扣全解，白衬衫前襟散乱敞开，雪白深邃的丰满乳沟在夕阳下起伏。帆波主动靠坐在你的课桌边沿，丰润的大腿紧贴着你的双膝，双手环住你的脖颈耳语求欢——「教室的门已经反锁了……现在的我，只做你一个人的帆波……」",
-    "action": "坐在课桌边沿，制服敞开袒露丰满胸脯，环住脖颈贴耳娇喘",
-    "location": "黄昏反锁的安静教室内",
+    "action": "坐在木质课桌边沿，双臂环抱膝前微微前倾，柔声轻笑着望向窗外晚霞",
+    "location": "黄昏安静的教室靠窗课桌前",
     "timeOfDay": "黄昏",
     "mood": "炽热依恋",
     "lighting": "穿透教室窗帘的金红色浓郁落日余晖",
-    "camera": "cowboy shot, slightly low-angle three-quarter view beside the sunset-lit classroom desk",
+    "camera": "wide golden-hour classroom framing across rows of empty wooden desks looking toward fiery sunset windows",
     "promptTokens": [
-      "adult",
-      "school uniform",
-      "open shirt",
-      "cleavage",
-      "bare breasts",
-      "sitting on desk",
-      "arms around neck",
-      "blush",
-      "sunset",
-      "intimate",
-      "cowboy shot",
-      "heavy blush",
-      "window light",
-      "three-quarter view",
-      "slightly low angle"
+      "1girl",
+      "solo",
+      "empty classroom",
+      "wooden desk",
+      "perched on desk",
+      "hands on edge",
+      "leaning forward",
+      "gentle smile",
+      "looking out window",
+      "golden hour",
+      "sunset windows",
+      "sheer curtains",
+      "swaying trees",
+      "apricot clouds",
+      "diagonal shadows",
+      "empty desk rows",
+      "chalkboard",
+      "wall clock",
+      "waxed floor",
+      "stacked notebooks",
+      "wide shot",
+      "after-school calm",
+      "nostalgic mood",
+      "warm orange light",
+      "soft breeze",
+      "slice of life",
+      "honey highlights",
+      "depth perspective",
+      "photo background"
     ],
     "sceneTags": [
       "classroom",
@@ -52,12 +66,47 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "Seen from an ardent slightly low three-quarter perspective beside the sunset-drenched classroom desk, adult Honami sits along the edge with her school uniform blouse opened wide over her flushed, ample bust, twining both arms around her companion's neck in warm golden window light.",
+    "promptProse": "She sits lightly atop the edge of a polished wooden student desk beside wide-open classroom windows as rich golden sunset spills indoors. Her hands rest neatly braced against the desktop edges while she leans slightly forward, relaxed posture softened by quiet after-school stillness. A warm affectionate smile crosses her cheeks as her gaze drifts gently sideways toward amber clouds and swaying schoolyard trees outside. Long parallel shadows stretch diagonally from empty desk rows across waxed floors toward the dusty green chalkboard and wall clock. The generous horizontal composition bathes crisp everyday school textures in honey dusk rays, evoking tender unhurried youth.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Framed from a breathless slightly low three-quarter angle beside the amber sunset classroom desk, adult Honami perches on the desktop with her school blazer and white blouse unbuttoned wide over her ample bare breasts and deep cleavage. Heavily blushed, she wraps both arms lovingly around her companion's neck."
+    "animaCaption": "She perches gracefully on the edge of a window-side wooden desk inside an empty classroom washed in warm sunset orange. Steadying both palms softly against the desk edge, she leans gently forward with a tender, radiant smile facing the bright evening breeze. Her eyes linger fondly toward swaying courtyard trees and glowing apricot clouds drifting past sheer curtains. Rows of quiet desks, stacked notebooks, and chalk trays cast long crisp diagonal shadows along the polished floorboards. Shot widely across the sunlit room, the nostalgic slice-of-life scene glows with golden-hour warmth and calm affection.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished wooden student desk edge illuminated by warm sunset rays",
+        "bbox": [
+          0.56,
+          0.14,
+          0.94,
+          0.72
+        ]
+      },
+      {
+        "caption": "wide classroom window with billowing sheer curtains and amber clouds",
+        "bbox": [
+          0.02,
+          0.56,
+          0.64,
+          0.98
+        ]
+      },
+      {
+        "caption": "rows of empty wooden desks stretching into long dusk floor shadows",
+        "bbox": [
+          0.58,
+          0.02,
+          0.96,
+          0.42
+        ]
+      }
+    ]
   }
 }

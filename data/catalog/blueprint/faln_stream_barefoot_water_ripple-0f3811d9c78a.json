@@ -1,48 +1,58 @@
 {
   "kind": "blueprint",
   "id": "faln_stream_barefoot_water_ripple",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2631,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "faln_stream_barefoot_water_ripple",
     "characterId": "faln_touden",
     "outfitId": "stream_barefoot_robe",
-    "title": "法琳 · 清泉微漾的涉水回眸",
+    "title": "法琳 · 荧光苔泉边的涉水回眸",
     "category": "私享时刻",
     "description": "地下城幽静绿洲中的清澈溪流，微光从高处岩洞缝隙洒在波光粼粼的水面上。法琳提起略显宽松的棉麻浅色长袍裙摆，露出白皙光洁的足踝轻轻探入清凉泉水中。她微笑着转头看向岸边，金黄色的柔顺短发在水光反射下泛着柔和光晕，神情恬静而纯美。",
-    "recommendedSize": "832x1216",
-    "location": "crystal underground cavern stream surrounded by glowing moss",
-    "action": "提起宽松长袍裙摆将光洁双足浸入清泉，笑着转头望向岸边同行之人",
+    "recommendedSize": "1536x960",
+    "location": "发光苔藓环绕的晶莹地下溶洞清泉",
+    "action": "屈膝蹲坐于浅泉平石边，指尖轻拨微光水波侧首展露清朗浅笑",
     "timeOfDay": "afternoon",
     "lighting": "dappled sunbeams piercing cavern ceiling mixed with glowing aquatic plants",
-    "camera": "slightly high angle, three-quarter view, looking back, full body",
+    "camera": "enchanted low-angle three-quarter shot skimming across the glowing cavern stream",
     "mood": "宁静与田园",
-    "promptProse": "Captured from a slightly high three-quarter full-body angle above a crystal-clear subterranean stream, Falin Touden lifts the hem of her simple linen robe as water ripples around her bare ankles. A shaft of sunlight illuminates the shimmering water reflections as she turns back with a serene smile.",
+    "promptProse": "Crouching smoothly on a flat mossy ledge beside a crystalline underground stream, she dips her fingertips gently into the cool flowing water. Expanding concentric ripples scatter soft aqua reflections across smooth river pebbles visible beneath the glass-clear surface. She turns her head over one shoulder with a bright, unhurried smile directed off-camera toward the dry cavern bank. Dense carpets of softly glowing turquoise and mint moss cling to towering limestone arches and damp stalactites rising behind her. Cool bioluminescence fills the quiet subterranean air with wonder, freshness, and gentle serenity.",
     "promptTokens": [
       "1girl",
       "solo",
-      "short hair",
-      "yellow eyes",
-      "robe",
-      "linen clothes",
-      "barefoot",
-      "lifting skirt",
-      "wading",
-      "stream",
-      "water",
-      "cavern",
-      "sunbeam",
-      "water reflection",
-      "gentle smile",
-      "slightly high angle",
-      "three-quarter view",
-      "looking back",
-      "full body"
+      "crouching",
+      "touching water",
+      "water ripples",
+      "off-camera gaze",
+      "bright smile",
+      "underground cavern",
+      "crystal stream",
+      "glowing moss",
+      "bioluminescent light",
+      "aqua reflections",
+      "river pebbles",
+      "flat stone ledge",
+      "limestone arch",
+      "stalactites",
+      "emerald shadows",
+      "cool palette",
+      "enchanted atmosphere",
+      "clear water",
+      "low-angle three-quarter shot",
+      "shallow depth of field",
+      "peaceful wonder",
+      "fantasy nature",
+      "soft glow",
+      "damp rock texture",
+      "tranquil flow",
+      "serene mood",
+      "balanced depth"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seen from a slightly high three-quarter angle above a crystal cavern stream, Falin lifts the hem of her linen robe to wade barefoot through sunlit ripples and turns back with a peaceful golden-eyed smile.",
+    "animaCaption": "She crouches on a smooth moss-lined stone shelf beside a crystal-clear subterranean cavern stream glowing softly with bioluminescent moss. Her fingertips trail across the glassy water surface, stirring gentle silver ripples over submerged river pebbles. Turning sideways off-camera, she offers a warm, cheerful smile illuminated by turquoise light reflected upward from the brook. Damp limestone arches and trailing mineral formations fade softly into cool emerald cavern shadows. A low-angle three-quarter view captures serene wonder and luminous natural beauty.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -57,6 +67,41 @@
       "slightly_high_angle",
       "looking_back",
       "full_body"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal-clear stream with expanding water ripples",
+        "bbox": [
+          0.6,
+          0.02,
+          0.99,
+          0.98
+        ]
+      },
+      {
+        "caption": "glowing turquoise moss covering limestone cavern bank",
+        "bbox": [
+          0.26,
+          0.68,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "damp arched cavern stalactites overhead",
+        "bbox": [
+          0,
+          0.04,
+          0.34,
+          0.62
+        ]
+      }
     ]
   }
 }

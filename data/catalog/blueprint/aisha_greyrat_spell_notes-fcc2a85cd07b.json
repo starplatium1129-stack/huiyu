@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_spell_notes",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 485,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:30:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "aisha_greyrat_spell_notes",
-    "title": "爱夏·页边的术式修订",
+    "title": "爱夏 · 页边的术式修订",
     "outfitId": "study_attire",
-    "action": "左手食指对照书中图形，右手在笔记页边补上一笔",
-    "location": "宅邸藏书室",
+    "action": "伏坐在木桌前左手食指对照书中图形，右手在笔记页边补上一笔",
+    "location": "古典宅邸藏书室木桌",
     "timeOfDay": "午后",
     "lighting": "柔和的斜射日光",
     "mood": "机敏好学",
-    "camera": "medium shot, three-quarter view",
+    "camera": "angled desk view capturing open grimoire, inkwell, and tall shelves，宽画幅",
     "category": "奇幻",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "magic",
       "study",
@@ -25,31 +25,77 @@
       "fantasy"
     ],
     "description": "爱夏侧坐在藏书室长桌旁，左手食指按着参考书中的术式图，右手在旁边的笔记页上补画一条连线。她微微前倾，视线落在笔尖；高领衬衫和绿色马甲清晰可辨。斜射午后日光横过两本打开的书，墨水瓶放在远离袖口的桌角，背景仅保留拱窗和书脊。",
-    "promptProse": "Framed in a three-quarter medium shot beside a long library table, Aisha sits leaning slightly forward with her left index finger tracing a spell diagram in an open reference book while her right hand annotates the adjacent notebook with a quill. Slanted afternoon sunlight from the arched window crosses both open pages and catches the glass inkwell against quiet bookshelves.",
+    "promptProse": "Inside a warm sunlit manor library in the afternoon, she sits leaned intently over a broad oak study table comparing two open volumes laid side by side. Her left index finger traces a crisp geometric spell circle printed in the thick reference book while her right hand deftly adds a neat ink correction along the margin of her personal notebook. Glass inkwells, coiled parchment scrolls, brass dividers, and a spare quill rest orderly beside her arm. Soft daylight sweeps diagonally through tall arched windows, illuminating rows of aged bound spines rising along carved mahogany shelving. Bright dust motes float calmly in the warm air, showcasing sharp focused intelligence inside an inviting fantasy study.",
     "promptTokens": [
-      "sitting",
-      "leaning forward",
-      "wooden table",
-      "open book",
-      "notebook",
-      "holding quill",
-      "writing",
-      "looking down",
-      "focused expression",
-      "inkwell",
-      "library",
-      "bookshelves",
-      "arched window",
-      "slanted afternoon sunlight",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "manor library study",
+      "afternoon sunlit window",
+      "broad oak study table",
+      "seated leaning forward",
+      "tracing geometric diagram",
+      "adding ink margin note",
+      "open reference grimoire",
+      "personal notebook",
+      "focused lowered gaze",
+      "off-camera downward gaze",
+      "glass inkwells",
+      "brass dividers",
+      "spare quill pen",
+      "rolled parchment scrolls",
+      "towering mahogany shelves",
+      "aged leather spines",
+      "high arched windows",
+      "diagonal sunbeams",
+      "floating dust motes",
+      "angled desk view",
+      "fantasy scholarly mood",
+      "sharp neat concentration",
+      "warm amber bounce",
+      "tactile parchment texture",
+      "orderly study props",
+      "soft shadow gradient",
+      "cozy academic charm",
+      "solo composition"
     ],
     "adult": false,
     "characterId": "aisha_greyrat",
     "negativeTokens": [
       "readable notes"
     ],
-    "animaCaption": "In a three-quarter medium shot at a library table, she leans forward tracing an open book diagram with her left hand while writing notes with a quill in slanted afternoon window light."
+    "animaCaption": "At a wide wooden desk inside a sunlit manor library, she leans forward intently with two open books spread neatly before her. Her left fingertip follows a printed geometric diagram while her right hand adds a fine ink mark along the notebook margin. Small glass inkwells, brass measuring dividers, and rolled parchment notes sit neatly beside her elbows. Diagonal afternoon sunlight filters through high arched windows onto towering shelves of aged books. Warm amber illumination and fine parchment textures evoke focused, lively scholarly dedication.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open reference grimoire",
+        "bbox": [
+          0.58,
+          0.32,
+          0.86,
+          0.58
+        ]
+      },
+      {
+        "caption": "personal ink notebook",
+        "bbox": [
+          0.6,
+          0.56,
+          0.88,
+          0.8
+        ]
+      },
+      {
+        "caption": "glass inkwell and quill",
+        "bbox": [
+          0.44,
+          0.72,
+          0.62,
+          0.86
+        ]
+      }
+    ]
   }
 }

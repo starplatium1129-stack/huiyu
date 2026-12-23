@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_r18_wuhwang_hotspring_intercourse",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 29,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "hu_tao_r18_wuhwang_hotspring_intercourse",
     "title": "胡桃 · 秘境温泉落月幽光",
@@ -12,10 +12,10 @@
     "characterId": "hu_tao",
     "description": "夜色苍茫，无妄坡秘境温泉水汽升腾。胡桃惬意地靠在温润平整的岩台边，白皙纤细的身姿裹着一条洁白柔软的纯棉浴巾。双马尾发梢沾着晶莹的水汽，一只幽蓝闪烁的蝶火莲灯悬浮在她指尖上方，将微澜水面照映出梦幻的幽蓝与暖光。她歪头露出招牌式的坏笑，梅花明眸在月色下宛如宝石生辉。",
     "location": "无妄坡隐秘地热温泉池",
-    "action": "倚靠天然温泉岩壁，单手托起幽蓝蝶火莲花灯，水波轻拂肩颈，笑盈盈凝视观众",
+    "action": "倚靠天然温泉岩壁，单手托起幽蓝蝶火莲花灯，水波轻漾，俏皮微笑望向飘浮的水灯",
     "timeOfDay": "夜晚",
     "lighting": "幽蓝蝶火微光、浮水烛光与月色柔光",
-    "camera": "high poolside angle, from above, looking up through steam, upper body, depth of field",
+    "camera": "wide nocturnal hot-spring landscape framing mossy volcanic rocks, luminous rising steam, and floating lotus lanterns",
     "mood": "神秘秘境温泉里的灵动与超脱风趣",
     "sceneTags": [
       "hot_spring",
@@ -29,40 +29,44 @@
       "looking_up",
       "depth_of_field"
     ],
-    "promptProse": "Captured from a misty poolside high angle as she looks up from the hot spring rocks, Hu Tao’s wet crimson wrap clings to her skin to reveal her delicate collarbone, cleavage, and water-beaded shoulders while moonlight and spirit wisps shimmer across the water.",
+    "promptProse": "She rests comfortably against a smooth warm ledge of volcanic stone inside a secluded mountain hot spring veiled in silvery night mist. One hand cradles a delicate glowing blue lotus lantern shaped like drifting butterflies just above the rippling mineral water. Her playful grin softens under the eerie azure glow as her bright gaze follows tiny drifting embers floating across the steamy pool surface. Ancient mossy boulders, bamboo pipes pouring steaming spring water, and flowering night shrubs frame the water against a luminous full moon. The expansive wide framing merges glowing cool cyan firelight with swirling pale vapor, creating a poetic nocturnal fantasy sanctuary.",
     "promptTokens": [
-      "looking directly at viewer",
-      "eye contact",
-      "brown twintails",
-      "crimson bath wrap",
-      "wet wrap",
-      "wet skin",
-      "water droplets",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
-      "sitting on hot spring rocks",
-      "submerged legs",
-      "steam",
-      "ghost spirits",
-      "misty forest",
-      "full moon",
-      "moonlight reflection",
-      "blush",
-      "upper body",
-      "from above",
-      "high angle",
-      "looking up",
-      "depth of field"
+      "1girl",
+      "solo",
+      "hot spring",
+      "volcanic rock ledge",
+      "leaning on rock",
+      "holding lotus lantern",
+      "blue butterfly fire",
+      "playful smile",
+      "looking at lantern",
+      "glowing ripples",
+      "rising steam",
+      "geothermal mist",
+      "mossy boulders",
+      "bamboo spout",
+      "crescent moon",
+      "night mountains",
+      "cyan glow",
+      "silver mist",
+      "floating embers",
+      "dark mineral water",
+      "wide shot",
+      "water level",
+      "mystical fantasy",
+      "nocturnal serenity",
+      "rich reflections",
+      "atmospheric depth",
+      "cool warm contrast",
+      "poetic night",
+      "quiet sanctuary"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -74,6 +78,41 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Captured from a misty poolside high angle looking down as she glances up, her wet crimson wrap clings to her collarbone and cleavage in the moonlight."
+    "animaCaption": "She leans leisurely against wet mossy rock ledges along the rim of a quiet geothermal pool beneath misty mountain peaks. Raising one open palm above the rippling water, she balances a softly glowing azure lotus lantern casting butterfly-shaped sparks upward. Smiling playfully, she watches luminous ripples bounce gently across pale vapor curling over the warm dark spring. Carved bamboo spouts, jagged mossy boulders, and silver-rimmed autumn leaves circle the water beneath a radiant crescent moon. Composed widely at water level, the mystical fantasy scene harmonizes cool cyan lantern light with tranquil nocturnal steam.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing azure lotus lantern emitting tiny drifting blue sparks over water",
+        "bbox": [
+          0.38,
+          0.48,
+          0.56,
+          0.62
+        ]
+      },
+      {
+        "caption": "mossy volcanic boulders lining the misty edge of the geothermal pool",
+        "bbox": [
+          0.46,
+          0.02,
+          0.94,
+          0.44
+        ]
+      },
+      {
+        "caption": "carved bamboo water spout pouring steaming mineral water into the spring",
+        "bbox": [
+          0.36,
+          0.72,
+          0.74,
+          0.96
+        ]
+      }
+    ]
   }
 }

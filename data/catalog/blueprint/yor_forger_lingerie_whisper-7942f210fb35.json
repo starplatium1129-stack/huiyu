@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "yor_forger_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3259,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
   "data": {
     "id": "yor_forger_lingerie_whisper",
     "characterId": "yor_forger",
-    "title": "约尔·福杰 · 荆棘利刃收刀后的主妇温存",
+    "title": "约尔·福杰 · 深夜梳妆台的静谧微光",
     "category": "私密内衣",
-    "action": "端坐在梳妆台前，刚刚摘下荆棘圆环头饰，修长指尖轻轻抚平红色针织睡衣的领口，黑发披散在肩后，转头看到劳埃德进门，立刻通红着脸局促地微笑。",
-    "location": "福杰家主卧双人床畔，梳妆台上放着针线盒与切好的苹果盘",
+    "action": "安静端坐在木质梳妆台前的软垫圆凳上，纤细指尖轻轻抚过梳理整齐的长发梢，眼神柔和微垂停留在镜旁精致的木质针线盒与苹果盘上。",
+    "location": "深夜灯光柔和的温馨卧室梳妆台旁",
     "timeOfDay": "深夜暗杀任务执行完毕、卸妆沐浴之后",
-    "lighting": "梳妆台暖黄镜前灯将深红衣物与雪白肌肤烘托得极为柔和，褪去了所有暗杀的血腥",
-    "camera": "medium shot, eye level",
-    "mood": "致命杀手荆棘公主与温柔人妻母亲的绝妙反差，既危险妖娆又纯洁害羞",
+    "lighting": "梳妆镜两侧暖黄灯珠发出温和光晕，窗外深沉蓝夜与室内温润木色相融",
+    "camera": "斜侧微俯近景抓拍，以切好的苹果盘与镜面反射营造纵深",
+    "mood": "温婉安宁、卸下日常疲惫后的温柔从容",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "福杰家主卧双人床畔，梳妆台上放着针线盒与切好的苹果盘。端坐在梳妆台前，刚刚摘下荆棘圆环头饰，修长指尖轻轻抚平红色针织睡衣的领口，黑发披散在肩后，转头看到劳埃德进门，立刻通红着脸局促地微笑。 她微微抬眸轻语——“劳埃德先生……您今天也辛苦了！那个……晚餐的苹果我已经削好了……我这身衣服，没有很奇怪吧？”",
+    "description": "深夜安静温馨的卧室内，暖黄梳妆灯映照着整洁台面，她端坐在软垫圆凳上轻轻整理散落发丝，目光温柔落在身旁切好的红苹果盘上。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,23 +40,37 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "vanity",
-      "mirror",
-      "hair down",
-      "sliced apples",
-      "sewing kit",
-      "gentle smile",
-      "blush",
-      "looking back",
-      "bedroom",
-      "warm lighting",
-      "night",
-      "medium shot"
+      "sitting on vanity stool",
+      "smoothing dark hair",
+      "looking down at table",
+      "off-camera gaze",
+      "polished dressing table",
+      "carved oval mirror",
+      "plate of sliced apples",
+      "wooden sewing box",
+      "glass water carafe",
+      "water tumbler",
+      "pearl-topped hairbrush",
+      "spool of red thread",
+      "tiny sewing scissors",
+      "folded linen napkin",
+      "bedroom window curtains",
+      "neatly made bed",
+      "plush pillows",
+      "warm golden vanity light",
+      "cool midnight twilight",
+      "warm cool contrast",
+      "soft mirror reflection",
+      "candid angled shot",
+      "slight high angle",
+      "shallow depth of field",
+      "gentle serene mood",
+      "peaceful late night",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "In the warm lamp-lit master bedroom beside her vanity mirror, a neat sewing kit, and a plate of freshly cut apples, Yor turns from the stool with her thorn headband set aside and offers a flustered, tender housewife's smile.",
-    "animaCaption": "Seated on the wooden vanity stool beside a sewing kit and a plate of freshly sliced apples with her unbound hair draped behind her shoulders, she turns with a shy domestic blush smoothing the neckline of her scarlet ribbed-knit backless halter slip gown.",
+    "promptProse": "She sits gracefully on a cushioned vanity stool before a polished wooden dressing table, smoothing loose strands of dark hair gently behind her ear while gazing down at a neatly arranged plate of sliced red apples. Nearby rest a vintage carved oval mirror softly reflecting warm bulbs, a tidy wooden sewing box left slightly ajar, and a small glass carafe of cool water beside its tumbler. Small details include a pearl-topped hairbrush, a coiled spool of crimson thread resting near tiny scissors, and a folded linen napkin placed beneath the fruit fork. To the left, tall window curtains hold back the quiet midnight neighborhood; to the right, the corner of a neatly made bed with plush pillows recedes into deep shadow. Golden vanity lamplight meets cool blue twilight outside across polished wood surfaces as quiet calm fills the room, in a candid angled side shot.",
+    "animaCaption": "She sits gracefully on a vanity stool before a polished wooden dressing table, smoothing dark hair softly while looking calmly down at a plate of sliced red apples. A carved oval mirror, an open wooden sewing box, and a glass water carafe rest on the surface. A hairbrush, a spool of red thread with tiny scissors, and a linen napkin add gentle lived-in detail. Window curtains block midnight quiet on the left, while a neatly made bed recedes rightward. Warm golden vanity light contrasts cool blue twilight in a candid angled view.",
     "nsfwTokens": [
       "red nightgown",
       "knit dress",
@@ -67,6 +81,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a body-skimming scarlet soft-knit halter slip gown trimmed with subtle black floral lace and criss-cross open-back straps across her bare shoulders and back.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved oval dressing mirror glowing with warm vanity lights",
+        "bbox": [
+          0.08,
+          0.58,
+          0.56,
+          0.9
+        ]
+      },
+      {
+        "caption": "plate of sliced red apples and linen napkin on the table",
+        "bbox": [
+          0.6,
+          0.58,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "open wooden sewing box with thread spool near the left edge",
+        "bbox": [
+          0.56,
+          0.08,
+          0.82,
+          0.28
+        ]
+      }
+    ]
   }
 }

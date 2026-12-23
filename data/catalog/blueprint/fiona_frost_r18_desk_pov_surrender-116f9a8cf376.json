@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_r18_desk_pov_surrender",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 827,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T20:00:46.484062700+00:00",
   "data": {
     "id": "fiona_frost_r18_desk_pov_surrender",
     "characterId": "fiona_frost",
-    "title": "菲奥娜 · 绝密案头主观视角全卸防",
+    "title": "菲奥娜 · 深夜档案室案头的独处",
     "description": "在反锁的绝密档案室内，第一人称主观视角（POV）居高临下地审视着完全奉献自我的顶尖女特工。菲奥娜全裸仰卧在坚实的深色办公长桌上，修长有力的健美双腿大大敞开呈顺从的M字曲膝姿态，毫无保留地将最娇嫩湿润的花径暴露在视线中央。饱满坚挺的胸脯随剧烈喘息上下起伏，面对心上人的注视，冷峻的扑克脸彻底融化为羞耻至极却甘愿沉沦的深情潮红。",
     "outfitId": "nsfw_nude",
     "category": "成人",
-    "location": "绝密机要档案室办公大桌",
-    "action": "第一人称视角全裸仰卧在深色长桌上，修长双腿大开成M姿态顺从展露私处",
+    "location": "绝密机要档案室厚重深色红木办公桌旁",
+    "action": "静静坐靠在宽大深色办公桌边缘，一手轻扶摊开的绝密文件夹边缘，微垂眼帘凝视台灯暖黄光晕下飘浮微尘，神情罕见柔和",
     "timeOfDay": "深夜",
     "lighting": "绿罩银行家台灯投射的浓郁暖金光束",
-    "camera": "full-body shot, first-person view, from above",
+    "camera": "atmospheric moody side-angle office shot contrasting dark mahogany wood against warm banker lamp，宽画幅",
     "mood": "完全顺从与爱意奉献",
     "sceneTags": [
       "adult_only",
@@ -32,23 +32,35 @@
       "night",
       "lamp"
     ],
-    "promptProse": "She lies across the mahogany office desk, looking up at the viewer with parted legs while dossiers frame her shoulders. A green-shaded banker's lamp casts a warm golden beam across the desk.",
+    "promptProse": "She rests seated sideways along the polished edge of a massive dark mahogany executive desk inside a hushed classified archive office deep after midnight. One hand rests softly atop an open cream paper dossier folder spread neatly across dark leather desk blotting, while calm tired poise softens her crisp features. Lowering her composed gaze thoughtfully toward tiny golden motes drifting lazily through the warm green-shaded banker lamp halo, she savors one rare unguarded breath of quiet solitude. Floor-to-ceiling oak bookshelves packed neatly with stamped binders, dark brass filing pulls, and heavy drawn velvet curtains surround the dimly lit sanctuary. Dramatic warm-cool contrast lends refined nocturnal intrigue, calm poise, and understated intimate stillness.",
     "promptTokens": [
-      "nude",
-      "on back",
-      "m legs",
-      "looking up",
-      "blush",
-      "desk",
-      "documents",
-      "desk lamp",
-      "pov",
-      "from above",
-      "full body",
-      "papers around shoulders",
-      "mahogany desk",
-      "banker's lamp",
-      "warm lighting"
+      "classified archive office",
+      "dark mahogany desk",
+      "seated on desk edge",
+      "open paper dossier",
+      "green banker lamp",
+      "warm amber halo",
+      "floating dust motes",
+      "leather desk blotter",
+      "floor-to-ceiling bookshelves",
+      "stamped archive binders",
+      "brass filing pulls",
+      "heavy velvet curtains",
+      "midnight solitude",
+      "unguarded calm",
+      "downward thoughtful gaze",
+      "softened poised features",
+      "noir lighting contrast",
+      "deep rich shadows",
+      "refined intrigue",
+      "quiet sanctuary",
+      "polished wood grain",
+      "side-angle framing",
+      "muted warm palette",
+      "subtle rim light",
+      "understated elegance",
+      "peaceful pause",
+      "photo background"
     ],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -56,7 +68,7 @@
       "pussy"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "",
@@ -64,6 +76,41 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "From above, she lies on her back across the desk, dossiers framing her shoulders as she looks up toward the viewer."
+    "animaCaption": "Late at night inside a quiet classified archive room, she sits gracefully perched on the corner of a heavy dark mahogany desk. Resting one slender hand gently beside an open stack of neatly clipped paper files, she pauses calmly beneath the amber glow of a green-shaded brass lamp. Her composed eyes drop gently toward quiet ink pages and glowing dust particles rather than scanning outward, revealing rare peaceful relaxation. Tall shadows stretch over dense rows of archive shelving, metal filing drawers, and heavy dark window drapes. Moody horizontal framing pairs crisp noir lighting with restrained understated elegance.",
+    "mossCharacterBox": [
+      0.21,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "open cream dossier folder on dark leather desk blotter",
+        "bbox": [
+          0.58,
+          0.36,
+          0.78,
+          0.62
+        ]
+      },
+      {
+        "caption": "green-shaded brass banker lamp glowing warmly in darkness",
+        "bbox": [
+          0.24,
+          0.7,
+          0.56,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall dark oak bookshelves filled with archive binders",
+        "bbox": [
+          0.04,
+          0.04,
+          0.66,
+          0.32
+        ]
+      }
+    ]
   }
 }

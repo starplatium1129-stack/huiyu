@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_morning_dining_soup_tsundere",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 210,
   "createdAt": null,
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "caren_morning_dining_soup_tsundere",
     "title": "卡莲 · 晨间餐桌的毒舌与暖汤",
@@ -12,10 +12,10 @@
     "characterId": "caren_hortensia",
     "description": "阳光洒在教会餐厅质朴的木餐桌上。卡莲身着宽大的冬日红色牛角扣大衣，双手端着一碗冒着热气的浓汤递到你面前。毛线帽稳稳戴在头上，她微微昂起精致小巧的下巴，用平淡无波却字字见血的毒舌调侃你，嘴角却有一丝温柔笑意——「听说无能的懒汉通常会睡到日上三竿呢。不过看在你还活着的份上，这碗汤就大发慈悲赏给你了。」",
     "location": "质朴明亮的教会餐厅长木餐桌前",
-    "action": "双手将热汤碗递到桌前，帽子保持原位，微微昂起下巴",
+    "action": "端坐长木餐桌高背椅上，双手将冒着热气的白瓷汤碗稳稳推向前方桌心，微昂下巴目光斜睨窗外晨光",
     "timeOfDay": "清晨",
     "lighting": "晨光穿透高耸拱形窗洒在木质桌面上",
-    "camera": "cowboy shot, eye level, domestic tsundere view",
+    "camera": "clean eye-level table-side composition bathed in crisp morning shafts",
     "mood": "毒舌温存",
     "sceneTags": [
       "church_dining_room",
@@ -29,29 +29,81 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "She offers the steaming bowl toward the viewer, both hands supporting its base above the dining table. Light from the arched window falls across the soup and her raised chin.",
+    "promptProse": "She sits upright in a straight-backed timber chair at a long rustic dining table inside a bright stone abbey hall at dawn. Both hands slide a steaming white porcelain bowl of golden broth gently toward the center of the worn oak planks, delicate curls of vapor rising upward into clear morning rays. Her chin lifts with composed aloof poise while her sideways glance drifts coolly past the bowl toward the arched garden windows beyond. A small metal spoon, folded linen napkin, and stoneware water pitcher rest neatly across the dark timber grain beneath pale cream plaster walls. Generous clean daylight spills across the simple breakfast table, balancing crisp morning stillness with subtle dry charm.",
     "promptTokens": [
-      "dining room",
-      "soup",
-      "offering",
-      "morning",
-      "holding bowl",
-      "both hands",
-      "steam",
+      "rustic dining hall",
+      "long oak table",
+      "wooden chair",
+      "seated upright",
+      "white porcelain bowl",
+      "steaming golden soup",
+      "morning sunlight",
+      "arched windows",
+      "stoneware pitcher",
+      "metal spoon",
+      "linen napkin",
+      "aloof composure",
       "raised chin",
-      "window light",
-      "cowboy shot"
+      "sideways gaze",
+      "rising vapor",
+      "plaster walls",
+      "clean daylight",
+      "wood grain texture",
+      "quiet morning",
+      "abbey interior",
+      "diagonal sunbeam",
+      "simple breakfast",
+      "cool poise",
+      "empty benches",
+      "natural shadows",
+      "crisp atmosphere",
+      "table-side framing"
     ],
     "negativeTokens": [
       "hat adjustment"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "crimson_knit_homewear",
     "coverageTags": [
       "daily",
       "sweet",
       "tsundere"
     ],
-    "animaCaption": "Both hands support the steaming soup bowl as she offers it above the dining table."
+    "animaCaption": "Inside a sunlit abbey dining room early in the morning, she sits neatly at a long wooden table pushing forward a steaming white bowl of hot soup. Her hands hold the porcelain rim with practiced composure while faint fragrant wisps swirl upward through clean diagonal sunlight. Tilting her chin lightly upward, she casts a cool sidelong gaze toward the tall arched window rather than smiling outright. Simple utensils, a stoneware pitcher, and empty wooden benches frame the quiet rustic interior. Crisp bright daylight and clean tabletop textures give the ordinary breakfast understated elegance.",
+    "mossCharacterBox": [
+      0.2,
+      0.33,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming white porcelain soup bowl with spoon",
+        "bbox": [
+          0.6,
+          0.4,
+          0.76,
+          0.6
+        ]
+      },
+      {
+        "caption": "stoneware water pitcher on rustic oak table",
+        "bbox": [
+          0.51,
+          0.69,
+          0.73,
+          0.85
+        ]
+      },
+      {
+        "caption": "tall arched abbey window framing crisp dawn light",
+        "bbox": [
+          0.05,
+          0.04,
+          0.62,
+          0.3
+        ]
+      }
+    ]
   }
 }

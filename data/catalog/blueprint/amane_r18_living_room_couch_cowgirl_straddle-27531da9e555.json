@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "amane_r18_living_room_couch_cowgirl_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1188,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
   "data": {
     "id": "amane_r18_living_room_couch_cowgirl_straddle",
-    "title": "周防天音 · 沙发跨坐主动骑乘与豪乳轻摇",
+    "title": "周防天音 · 沙发夜色间的慵懒倚靠",
     "category": "深层欢愉",
     "characterId": "suou_amane",
     "outfitId": "pink_apron",
@@ -15,11 +15,11 @@
       "cowgirl"
     ],
     "description": "夜晚的客厅里，成年天音穿着松开的围裙衣装跨坐沙发扶手，一手扶靠背，桌上放着机车钥匙；落地灯照暖沙发。",
-    "location": "客厅宽大布艺沙发中央骑乘姿态",
-    "action": "跨坐沙发扶手，一手握靠背，另一手放在腿间。",
+    "location": "昏暖客厅宽大布艺沙发中央",
+    "action": "斜倚于布艺沙发靠背与扶手间，一手轻搭靠背软枕，另一手支着下颌微笑望向窗外夜景",
     "timeOfDay": "夜间",
     "lighting": "客厅暖黄色落地灯打在泛红雪肌与起伏丰满双峰上的温润反光",
-    "camera": "from below, cowboy shot",
+    "camera": "wide relaxed living-room frame capturing the plush fabric sofa, soft table lamp glow, and dark city reflections",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -30,24 +30,40 @@
       "bouncing_breasts",
       "heavy_blush"
     ],
-    "promptProse": "Seen from a slightly low angle in a dim nighttime living room, Amane sits astride the broad sofa armrest gripping the backrest for balance, motorcycle keys resting on the side table nearby. Warm light from the standing floor lamp washes across the couch.",
+    "promptProse": "She leans comfortably sideways across the deep cushions of a wide fabric sofa inside a tranquil evening apartment, curving one arm smoothly along the backrest edge. Her opposite palm rests softly under her chin as she relaxes into the cushions, gazing peacefully across the dimly lit room toward city lights beyond the window. A slender ceramic floor lamp tucked behind the armrest spills a warm halo across textured upholstery, knit throws, and pale wooden flooring. On the adjacent side table sit an open paperback book and a half-empty glass catching gentle orange reflections. The generous horizontal composition balances domestic comfort with intimate evening quiet, grounded in rich fabric textures and soft low-key shadows.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "living room",
-      "sofa",
-      "straddling",
-      "hand on sofa",
-      "keys",
-      "table",
-      "heavy blush",
-      "parted lips",
-      "sweat",
-      "floor lamp",
-      "warm lighting",
-      "from below",
-      "cowboy shot"
+      "fabric sofa",
+      "lounging",
+      "leaning on backrest",
+      "chin on hand",
+      "relaxed smile",
+      "looking away",
+      "table lamp",
+      "warm halo",
+      "sheer curtains",
+      "city night lights",
+      "open paperback",
+      "drinking glass",
+      "side table",
+      "wood flooring",
+      "textured upholstery",
+      "knit throw",
+      "amber lamplight",
+      "navy shadows",
+      "wide shot",
+      "couch level",
+      "intimate calm",
+      "evening quiet",
+      "soft bokeh",
+      "domestic comfort",
+      "low-key lighting",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -63,7 +79,42 @@
       "masturbation"
     ],
     "nsfwProse": "Her pastel-pink frilled apron hangs loose and open with nothing beneath it, leaving her breasts and hips bare as her free hand works between her thighs.",
-    "animaCaption": "Straddling the living-room sofa arm in only a loosened pastel-pink frilled apron slipped off her chest, she grips the backrest with one hand and slips the other between her thighs under the warm floor lamp.",
-    "compositionIntent": "single"
+    "animaCaption": "She lounges leisurely sideways against the corner cushions of a roomy fabric sofa in a quiet, warmly lit living room. One arm drapes naturally across the plush backrest while her other hand cups her cheek in serene evening repose. Her soft gaze drifts toward glowing distant apartment windows beyond sheer indoor curtains. A warm table lamp illuminates the textured weave of the sofa, an open novel, and a quiet drinking glass resting nearby. Framed widely at couch height, the cozy nocturnal scene weaves amber lamplight through soft navy window shadows.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide plush fabric living-room sofa lined with soft corner cushions",
+        "bbox": [
+          0.38,
+          0.04,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "warm ceramic table lamp casting golden light across a small side table",
+        "bbox": [
+          0.16,
+          0.72,
+          0.54,
+          0.94
+        ]
+      },
+      {
+        "caption": "sheer evening window curtains diffusing soft blue city lights outside",
+        "bbox": [
+          0.02,
+          0.02,
+          0.5,
+          0.34
+        ]
+      }
+    ]
   }
 }

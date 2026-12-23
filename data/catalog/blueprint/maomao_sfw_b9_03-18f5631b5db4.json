@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1707,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T19:35:31.221421200+00:00",
   "data": {
     "id": "maomao_sfw_b9_03",
-    "title": "猫猫 · 后宫庭院的採集",
+    "title": "猫猫 · 后宫庭院的采集",
     "category": "日常生活",
     "characterId": "maomao",
     "outfitId": "sfw_pharmacy",
     "description": "清晨宫苑，猫猫蹲在小径边，用放大镜观察带露水的植物，再把素描卡放在旁边做记录。长裙下摆靠着草叶，她找到关注细节后露出满足的浅笑。",
-    "location": "清晨宫苑草木间",
-    "action": "清晨宫苑，猫猫蹲在小径边，用放大镜观察带露水的植物，再把素描卡放在旁边做记录",
+    "location": "清晨薄雾未散的古风宫苑草木小径边",
+    "action": "蹲在铺满露水草叶的小径旁，手持放大镜仔细观察植物叶片并在素描卡上记录细节",
     "timeOfDay": "清晨",
     "lighting": "morning_light",
-    "camera": "slightly high medium shot along dewy morning palace garden path",
+    "camera": "wide low garden-level framing showing dewy botanical leaves, crouched silhouette, and distant misty palace pavilion roofs，宽画幅",
     "mood": "自然日常",
     "sceneTags": [
       "garden",
@@ -30,27 +30,40 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "Captured from a slightly high medium angle beside a quiet palace garden path in early morning, Maomao crouches down holding a magnifying glass over a dew-beaded leaf with a small satisfied smile, her sketch card resting on the dry path edge beside her. Crisp morning sunlight glints through the lens and dew droplets.",
+    "promptProse": "Along a quiet stone garden path dusted with fresh morning mist, she crouches low beside thriving wild herbs glistening heavily with crisp silver dew. Raising a brass-rimmed magnifying glass close to a serrated leaf, she leans forward intently while keeping blank sketch cards and a slender charcoal pencil arranged neatly on a flat stone beside her. Soft pearl-gold dawn breaks through bamboo groves and distant curved pavilion eaves, sparking tiny prism highlights across hanging water droplets. A woven bamboo gathering basket rests steadily behind her heel near mossy garden boulders and damp fallen petals. Crisp botanical clarity and hushed early-morning freshness turn the scholarly field check into a lively, evocative historical scene.",
     "promptTokens": [
-      "palace garden",
-      "garden path",
+      "1girl",
       "crouching",
-      "holding magnifying glass",
-      "observing plant",
-      "dew drops",
-      "green leaves",
-      "sketch card on ground",
+      "leaning forward",
+      "magnifying glass",
+      "inspecting plant",
+      "focused expression",
       "looking down",
-      "satisfied slight smile",
-      "early morning",
-      "fresh morning sunlight",
-      "sparkling dew",
-      "medium shot",
-      "slightly high angle",
-      "depth of field"
+      "dewy leaves",
+      "wild herbs",
+      "sketch cards",
+      "bamboo basket",
+      "stone path",
+      "mossy boulders",
+      "morning mist",
+      "bamboo grove",
+      "curved pavilion roof",
+      "pearl dawn light",
+      "silver dew",
+      "water droplets",
+      "historical garden",
+      "botanical detail",
+      "wide angle",
+      "low angle",
+      "depth of field",
+      "high detail",
+      "fresh atmosphere",
+      "green palette",
+      "soft rim light",
+      "calm morning"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "From a slightly high medium angle in a morning palace garden, she crouches holding a magnifying glass over a dewy leaf with a small satisfied smile beside her sketch card in crisp morning light."
+    "animaCaption": "Crouching carefully along a mossy palace garden path at dawn, she leans close to inspect dewy green herbs through a brass-rimmed magnifying glass. Her sharp, absorbed gaze studies the tiny veins on a leaf while blank sketch cards and a dark brush rest neatly upon a smooth rock beside her. Early pearl-toned sunlight filters through slender bamboo stalks and faint morning mist clinging around distant tiled eaves. A woven bamboo basket sits calmly on the gravel path behind her beside damp clover. Delicate dew highlights and lush botanical detail capture a crisp, inquisitive morning study.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "magnifying glass",
+        "bbox": [
+          0.44,
+          0.44,
+          0.58,
+          0.56
+        ]
+      },
+      {
+        "caption": "dewy herbs",
+        "bbox": [
+          0.54,
+          0.5,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "bamboo basket",
+        "bbox": [
+          0.58,
+          0.1,
+          0.86,
+          0.3
+        ]
+      }
+    ]
   }
 }
