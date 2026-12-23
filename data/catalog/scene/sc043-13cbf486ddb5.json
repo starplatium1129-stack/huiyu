@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc043",
-  "revision": 5,
+  "revision": 8,
   "sortOrder": 64,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc043",
     "title": "夏夜泳池池畔的碧蓝水光",
@@ -23,12 +23,12 @@
     "lighting": "泳池水下青蓝反射光与露台暖壁灯",
     "camera": "贴池沿略俯视斜角中景",
     "emotion": "慵懒撩人",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "adult, 1girl, solo, shiki_natsume, natsume_r18, matte black criss-cross wrap bikini, side-tie bottoms, sheer white linen cover-up shirt draped off wet shoulders, wet black hair slicked back from collarbone, water droplets glistening on cleavage and flat midriff, arms resting on tiled pool edge leaning toward viewer, teasing half-lidded golden gaze, slight blush, glowing turquoise underwater pool lights casting caustics upward onto skin, dark night resort terrace, warm distant deck lantern, from above, dutch angle, medium shot",
+    "prompt": "1girl, solo, matte black criss-cross wrap bikini, side-tie bottoms, sheer white linen cover-up shirt draped off wet shoulders, wet black hair slicked back from collarbone, water droplets glistening on cleavage and flat midriff, arms resting on tiled pool edge leaning toward viewer, teasing half-lidded golden gaze, slight blush, glowing turquoise underwater pool lights casting caustics upward onto skin, dark night resort terrace, warm distant deck lantern, from above, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Resting her forearms along the wet pool tiles with a sheer white linen cover-up slipping off her glistening shoulders over her black wrap bikini, she gazes up through half-lidded golden eyes. Glowing turquoise underwater lights send shimmering ripples across her wet skin and collarbone.",
-    "promptProse": "Captured from a slightly elevated angle at the rim of an illuminated villa swimming pool at night, Shiki Natsume leans her damp arms onto the cool porcelain edge wearing a sleek matte-black criss-cross bikini with a sheer white linen beach shirt slipped lazily off her shoulders. Droplets sparkle along her wet collarbone, midriff, and slicked-back black hair as glowing turquoise pool lights project dancing water caustics upward onto her face and chin, balanced by a warm golden lantern flickering across the shadowed resort deck.",
+    "promptProse": "Captured from a slightly elevated angle at the rim of an illuminated villa swimming pool at night, Shiki Natsume leans her damp arms onto the cool porcelain edge wearing a sleek matte-black criss-cross bikini with a sheer white linen beach shirt slipped lazily off her shoulders. Droplets sparkle along her wet collarbone, midriff, and slicked-back black hair as glowing turquoise pool lights project dancing water caustics upward onto her face and chin, balanced by a warm golden lantern flickering across the shadowed resort deck. Luminous turquoise underwater pool ripples glow up from the lower left while warm villa terrace lanterns and dark palm silhouettes on the right balance nocturnal warmth against cool cerulean water caustics.",
     "story": "夜风吹过寂静的别墅露台，只有水下池灯把池面照成一片流动的碧蓝。夏目双臂交叠撑在微凉瓷砖边，水珠沿着湿润锁骨滑进黑色绑带间，她微抬眼眸带着几分促狭看你——「站在岸上光看多没意思，不敢下来吗？」",
     "tags": [
       "criss_cross_bikini",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing turquoise underwater pool ripples casting shimmering caustics below left",
+        "bbox": [
+          0.66,
+          0.02,
+          0.98,
+          0.21
+        ]
+      },
+      {
+        "caption": "warm villa terrace lantern glowing beside dark palm fronds on upper right",
+        "bbox": [
+          0.04,
+          0.79,
+          0.5,
+          0.98
+        ]
+      },
+      {
+        "caption": "wet pale travertine pool coping and folded white towel on lower right",
+        "bbox": [
+          0.7,
+          0.79,
+          0.97,
+          0.98
+        ]
+      }
     ]
   }
 }

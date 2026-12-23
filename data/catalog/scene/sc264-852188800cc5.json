@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc264",
-  "revision": 7,
+  "revision": 10,
   "sortOrder": 30,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc264",
     "title": "夕照图书室里的失控一刻",
@@ -23,12 +23,12 @@
     "lighting": "窄过道夕阳暖金强轮廓光",
     "camera": "书架通道斜向半身近景横幅",
     "emotion": "羞耻慌乱",
-    "recommendedSize": "1344×768",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "adult, 1girl, solo, ayachi_nene, nene_r18, nene_school_uniform, navy blazer, yellow bowtie, grey plaid pleated miniskirt, skirt lift, pink bow panties, pantyshot, black thighhighs, zettai ryouiki, leaning back against wooden bookshelf, teary eyes, heavy blush, sweat on face, parted lips, embarrassed, narrow library aisle, tall bookshelves framing sides, golden hour sunlight, warm sunset rim light, dutch angle, medium close-up",
+    "prompt": "1girl, solo, nene_school_uniform, navy blazer, yellow bowtie, grey plaid pleated miniskirt, skirt lift, pink bow panties, pantyshot, black thighhighs, zettai ryouiki, leaning back against wooden bookshelf, teary eyes, heavy blush, sweat on face, parted lips, embarrassed, narrow library aisle, tall bookshelves framing sides, golden hour sunlight, warm sunset rim light, dutch angle, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Pressed back against the bookshelves in the narrow library aisle, she grips the lifted hem of her plaid skirt with tearful, crimson-flushed embarrassment and parted lips. Low golden-hour sunlight pours down the passage and ignites a bright rim along her hair.",
-    "promptProse": "Framed at a tense tilted angle down a cramped wooden library aisle, Ayachi Nene leans breathlessly back against a towering bookshelf in her Himematsu navy blazer and black thighhighs. Caught mid-episode by the viewer, her trembling fingers hold the edge of her grey plaid pleated miniskirt lifted to reveal pale pink bow-trimmed panties while beads of sweat glisten on her heavily flushed cheeks and tears gather in her wide purple eyes. Late golden-hour sunlight floods down the narrow corridor from behind the stacks, casting vivid warm rim light along her silver hair and blazer.",
+    "promptProse": "Framed at a tense tilted angle down a cramped wooden library aisle, Ayachi Nene leans breathlessly back against a towering bookshelf in her Himematsu navy blazer and black thighhighs. Caught mid-episode by the viewer, her trembling fingers hold the edge of her grey plaid pleated miniskirt lifted to reveal pale pink bow-trimmed panties while beads of sweat glisten on her heavily flushed cheeks and tears gather in her wide purple eyes. Late golden-hour sunlight floods down the narrow corridor from behind the stacks, casting vivid warm rim light along her silver hair and blazer. A tall shadowed oak bookshelf narrows the left foreground while fiery orange sunset rays pour down the right library aisle, contrasting warm amber highlights with deep slate book-stack shadows.",
     "story": "黄昏的图书室只剩书页和呼吸声。因魔石代价发作而躲在窄书架间的宁宁无处可逃，被夕阳照透的眼角沁出泪光，抓着格裙边缘的手指都在轻颤——「不、不要看……请把眼睛闭上，求你了……」",
     "tags": [
       "nene_school_uniform",
@@ -41,6 +41,32 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.28,
+      0.94,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "narrow oak library bookshelf edge packed with shadowed volumes on left foreground",
+        "bbox": [
+          0.04,
+          0.02,
+          0.95,
+          0.26
+        ]
+      },
+      {
+        "caption": "tall sunlit library window pouring fiery orange sunset beams along right aisle",
+        "bbox": [
+          0.04,
+          0.74,
+          0.82,
+          0.98
+        ]
+      }
     ]
   }
 }

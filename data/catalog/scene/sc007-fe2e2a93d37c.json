@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc007",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 5,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc007",
     "title": "雨声里的透明伞与回答",
@@ -23,12 +23,12 @@
     "lighting": "冷蓝雨幕与街铺暖灯反射光",
     "camera": "透明伞沿前景近景平视",
     "emotion": "坚定温柔",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, translucent frosted raincoat, pale pink knit vest, white collared blouse, grey pleated mini skirt, holding clear umbrella, rain droplets on umbrella, reaching out, touching viewer hand, wet hair strands, blush, gentle determined expression, looking at viewer, rainy evening street, wet stone pavement, warm storefront reflections, cool blue ambient rain, umbrella edge foreground, medium shot",
+    "prompt": "1girl, solo, ayachi_nene, translucent frosted raincoat, pale pink knit vest, white collared blouse, grey pleated mini skirt, holding clear umbrella, rain droplets on umbrella, reaching out, touching viewer hand, wet hair strands, blush, gentle determined expression, looking at viewer, rainy evening street, wet stone pavement, warm storefront reflections, cool blue ambient rain, umbrella edge foreground, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Tilting her rain-beaded clear umbrella over your shoulder while wearing a frosted translucent raincoat, she reaches out to catch your sleeve with quiet resolve. Cool blue rainlight frames her face as warm shopfront reflections shimmer on the wet pavement behind her.",
-    "promptProse": "Composed from beneath the beaded edge of a shared transparent vinyl umbrella, Ayachi Nene stands close on a glistening rainy street at dusk. She wears a semi-transparent frosted raincoat over a pale pink knit vest, crisp white blouse, and grey pleated skirt; one hand holds the umbrella shaft tilted toward the viewer while her other hand gently clasps the viewer's wrist. Raindrops streak down the curved plastic canopy in the upper foreground, while cool blue evening rain contrasts with soft amber storefront lights reflected in puddles across the wet asphalt behind her.",
+    "promptProse": "Composed from beneath the beaded edge of a shared transparent vinyl umbrella, Ayachi Nene stands close on a glistening rainy street at dusk. She wears a semi-transparent frosted raincoat over a pale pink knit vest, crisp white blouse, and grey pleated skirt; one hand holds the umbrella shaft tilted toward the viewer while her other hand gently clasps the viewer's wrist. Raindrops streak down the curved plastic canopy in the upper foreground, while cool blue evening rain contrasts with soft amber storefront lights reflected in puddles across the wet asphalt behind her. The rain-beaded rim of the clear umbrella frames the upper-left foreground while wet stone pavement below and glowing shopfront windows on the right shimmer with warm amber reflections against cool blue evening rain.",
     "story": "雨点密密麻麻敲打在透明伞面上。宁宁把伞悄悄朝你这边倾斜了一大半，任由磨砂雨衣的肩头被水汽打湿，却认真地牵住你的手腕——「不管以后会遇到什么麻烦，我都不会再一个人逃走了。这次，换我站在你身边。」",
     "tags": [
       "clear_umbrella",
@@ -42,6 +42,41 @@
     "usage": [
       "核心CG",
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "foreground rain-beaded translucent vinyl umbrella rim curving at top left",
+        "bbox": [
+          0.02,
+          0.02,
+          0.34,
+          0.28
+        ]
+      },
+      {
+        "caption": "wet cobblestone evening alley shimmering with amber storefront reflections",
+        "bbox": [
+          0.58,
+          0.02,
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "caption": "glowing warm shopfront windows and rain-streaked signage in the right distance",
+        "bbox": [
+          0.16,
+          0.73,
+          0.88,
+          0.98
+        ]
+      }
     ]
   }
 }

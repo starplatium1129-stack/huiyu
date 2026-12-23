@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc005",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 40,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc005",
     "title": "夏祭烟花下的藏青浴衣回眸",
@@ -23,12 +23,12 @@
     "lighting": "高空金色烟花逆光与纸灯笼暖光",
     "camera": "低机位仰拍七分身回眸",
     "emotion": "克制心动",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, dark navy goldfish print yukata, crimson brocade obi, red hairpin, hair up in loose bun with long strands, holding candied apple, looking back over shoulder, subtle blush, gentle rare smile, golden eyes reflecting fireworks, shrine stone steps, bursting gold and red fireworks in night sky, warm lantern glow, backlit dark hair, from below, cowboy shot",
+    "prompt": "1girl, solo, shiki_natsume, dark navy goldfish print yukata, crimson brocade obi, red hairpin, hair up in loose bun with long strands, holding candied apple, looking back over shoulder, subtle blush, gentle rare smile, golden eyes reflecting fireworks, shrine stone steps, bursting gold and red fireworks in night sky, warm lantern glow, backlit dark hair, from below, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Pausing on the shrine stone steps in a dark navy goldfish yukata with a crimson brocade obi, she turns back over her shoulder holding a glossy candied apple as fireworks bloom behind her. Golden sparks rim her pinned dark hair and warm her normally composed cheek.",
-    "promptProse": "Captured from a low angle ascending the stone shrine steps during a summer night festival, Shiki Natsume wears a deep navy yukata patterned with subtle crimson goldfish, cinched with a rich red brocade obi and accented by a red kanzashi hairpin. Turning halfway back toward the viewer with a glazed candied apple held loosely in one hand, she reveals a faint, unguarded blush and rare soft smile while golden fireworks burst overhead in the indigo sky, rimming her black hair and gleaming warmly in her amber eyes.",
+    "promptProse": "Captured from a low angle ascending the stone shrine steps during a summer night festival, Shiki Natsume wears a deep navy yukata patterned with subtle crimson goldfish, cinched with a rich red brocade obi and accented by a red kanzashi hairpin. Turning halfway back toward the viewer with a glazed candied apple held loosely in one hand, she reveals a faint, unguarded blush and rare soft smile while golden fireworks burst overhead in the indigo sky, rimming her black hair and gleaming warmly in her amber eyes. Warm festival lanterns and weathered stone shrine steps anchor the lower-left foreground while gold and crimson fireworks bloom across the deep indigo upper sky, casting warm sparks against cool midnight foliage with cinematic depth of field.",
     "story": "夜空忽然炸开一大朵金色花火，把石阶上的人影照得忽明忽暗。走在前面的夏目听见烟火声回过身，手里的苹果糖折射出暖光，嘴角挂着难得藏不住的浅笑——「光顾着看天上干什么？走散了我可不会回去找你。」",
     "tags": [
       "yukata",
@@ -42,6 +42,41 @@
     "usage": [
       "核心CG",
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "bursting golden and crimson fireworks blooming across the indigo night sky",
+        "bbox": [
+          0.02,
+          0.03,
+          0.18,
+          0.97
+        ]
+      },
+      {
+        "caption": "warm glowing festival paper lantern beside weathered shrine stone steps",
+        "bbox": [
+          0.66,
+          0.02,
+          0.97,
+          0.21
+        ]
+      },
+      {
+        "caption": "mossy stone balustrade and shadowy cedar foliage along the right stair edge",
+        "bbox": [
+          0.66,
+          0.79,
+          0.97,
+          0.98
+        ]
+      }
     ]
   }
 }

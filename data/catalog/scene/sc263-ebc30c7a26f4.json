@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc263",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 29,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc263",
     "title": "星海中的魔女枪口",
@@ -23,12 +23,12 @@
     "lighting": "星海蓝紫魔法阵强轮廓光",
     "camera": "大透视极限前缩持枪横幅",
     "emotion": "决绝凌厉",
-    "recommendedSize": "1344×768",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, nene_witch_canonical, witch hat, pink striped hat ribbon, black cape, vivid pink lining, criss-cross halter crop top, strap between breasts, striped bow, bare midriff, cleavage, sideboob, underboob, no bra, detached sleeves, black wrist cuffs with pink stripes, outstretched arm, holding oversized silver revolver, aiming at viewer, extreme foreshortening, floating silver hair, determined fierce expression, looking at viewer, deep purple starfield, glowing blue magic circles, floating luminous particles, vivid cyan rim light, dynamic angle",
     "negative": "generic witch dress, plain black dress, full-length gown",
     "animaCaption": "Standing on the left of the frame, she extends an oversized silver revolver straight toward the right foreground in dramatic foreshortening. Vivid cyan rim light from floating magic circles outlines her swirling cape and silver hair against the deep purple starfield.",
-    "promptProse": "Rendered in a dramatic wide visual-novel event composition with extreme perspective foreshortening, Ayachi Nene stands poised on the left wearing her canonical witch outfit—striped-ribbon pointed hat, billowing pink-lined black cape, criss-cross halter crop top, and pink-striped wrist cuffs. She extends one arm straight toward the right foreground, aiming an ornate oversized silver revolver directly at the camera with fierce determination as her silver hair floats weightlessly. Behind her stretches a vast indigo-purple starfield laced with rotating cyan magic circles and drifting luminous particles that carve sharp electric rim light around her silhouette.",
+    "promptProse": "Rendered in a dramatic wide visual-novel event composition with extreme perspective foreshortening, Ayachi Nene stands poised on the left wearing her canonical witch outfit—striped-ribbon pointed hat, billowing pink-lined black cape, criss-cross halter crop top, and pink-striped wrist cuffs. She extends one arm straight toward the right foreground, aiming an ornate oversized silver revolver directly at the camera with fierce determination as her silver hair floats weightlessly. Behind her stretches a vast indigo-purple starfield laced with rotating cyan magic circles and drifting luminous particles that carve sharp electric rim light around her silhouette. A rotating cyan arcane circle blazes on the upper left while a deep violet starfield and drifting luminous particles sweep across the right expanse, emphasizing dramatic foreshortened depth.",
     "story": "星海与旋转的青蓝色魔法阵在脚下铺展。披风翻飞的宁宁抬臂将沉重的银色左轮直指前方，平日的羞怯全然褪去，紫眸里烧着守护珍视之人的决绝锋芒。",
     "tags": [
       "nene_witch_canonical",
@@ -41,6 +41,32 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.26,
+      0.94,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "rotating luminous cyan and violet arcane magic circle glowing on upper left",
+        "bbox": [
+          0.04,
+          0.02,
+          0.5,
+          0.25
+        ]
+      },
+      {
+        "caption": "deep indigo starfield nebula and drifting golden light particles on right",
+        "bbox": [
+          0.04,
+          0.75,
+          0.88,
+          0.98
+        ]
+      }
     ]
   }
 }

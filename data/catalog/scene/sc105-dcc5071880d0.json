@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc105",
-  "revision": 10,
+  "revision": 13,
   "sortOrder": 28,
   "createdAt": null,
-  "updatedAt": "2026-11-27T18:19:53.154699200+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc105",
     "title": "反锁社办的烛光魔女",
@@ -23,12 +23,12 @@
     "lighting": "摇曳桌面暖烛光与深暗社办阴影",
     "camera": "第一人称低角仰视近景",
     "emotion": "动情依恋",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "adult, 1girl, solo, ayachi_nene, nene_witch_canonical, nene_r18, witch hat, pink striped hat ribbon, black cape with vivid pink lining, criss-cross halter crop top, strap between breasts, striped bow, bare midriff, cleavage, sideboob, underboob, no bra, loosened costume straps, black pleated miniskirt, asymmetrical legwear, striped thighhighs, sitting on dark clubroom sofa leaning forward closely toward viewer, both hands resting lightly on her thighs, heavy blush, teary violet eyes, parted lips, flickering desktop candlelight, warm amber rim light, dark shadowed occult clubroom, from slightly below, medium close-up",
+    "prompt": "1girl, solo, nene_witch_canonical, witch hat, pink striped hat ribbon, black cape with vivid pink lining, criss-cross halter crop top, strap between breasts, striped bow, bare midriff, cleavage, sideboob, underboob, no bra, loosened costume straps, black pleated miniskirt, asymmetrical legwear, striped thighhighs, sitting on dark clubroom sofa leaning forward closely toward viewer, both hands resting lightly on her thighs, heavy blush, teary violet eyes, parted lips, flickering desktop candlelight, warm amber rim light, dark shadowed occult clubroom, from slightly below, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "generic witch dress, plain black dress, full-length gown, extra arms, viewer hands, pov hands",
     "animaCaption": "Leaning closely forward from the dark clubroom sofa with her witch costume straps loosened and both hands resting lightly on her thighs, she gazes directly at you with flushed, teary violet eyes. Flickering candlelight on the side table paints warm amber highlights across her vivid pink cape lining and bare collarbone.",
-    "promptProse": "Viewed from a slightly low close angle in a locked occult clubroom at night, Ayachi Nene sits on the edge of the worn dark sofa leaning intimately forward toward the viewer. She wears her canonical witch outfit—pointed hat with pink-striped ribbon, pink-lined black cape, criss-cross halter crop top with loosened straps, black pleated miniskirt, and asymmetrical striped thighhighs—resting both hands lightly on her own knees while her cheeks burn crimson and tears shimmer in her purple eyes beneath unsteady warm candlelight.",
+    "promptProse": "Viewed from a slightly low close angle in a locked occult clubroom at night, Ayachi Nene sits on the edge of the worn dark sofa leaning intimately forward toward the viewer. She wears her canonical witch outfit—pointed hat with pink-striped ribbon, pink-lined black cape, criss-cross halter crop top with loosened straps, black pleated miniskirt, and asymmetrical striped thighhighs—resting both hands lightly on her own knees while her cheeks burn crimson and tears shimmer in her purple eyes beneath unsteady warm candlelight. Flickering ivory pillar candles warm the wooden table in the lower-left foreground while tall shadowed grimoire shelves on the right recede into cool indigo moonlight through the clubroom window.",
     "story": "社办门落锁后，只剩书桌上几支摇曳的暖色蜡烛。穿着魔女服的宁宁跨坐到你膝上，发烫的指尖轻轻抵住你的胸口，雾蒙蒙的紫眸里满是克制不住的依恋——「不用再忍耐了……既然是你帮我守住的秘密，今晚也全部交给你好不好？」",
     "tags": [
       "nene_witch_canonical",
@@ -42,6 +42,41 @@
     "usage": [
       "核心CG",
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "flickering ivory pillar candles and antique brass candlestick on left wooden table",
+        "bbox": [
+          0.54,
+          0.02,
+          0.96,
+          0.27
+        ]
+      },
+      {
+        "caption": "tall occult clubroom bookshelves lined with leather grimoires in deep indigo shade",
+        "bbox": [
+          0.06,
+          0.72,
+          0.86,
+          0.98
+        ]
+      },
+      {
+        "caption": "moonlit clubroom window mullions casting cool blue rim glow from upper left",
+        "bbox": [
+          0.04,
+          0.02,
+          0.44,
+          0.26
+        ]
+      }
     ]
   }
 }

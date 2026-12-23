@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc274",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 57,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc274",
     "title": "枕边醒来的安静目光",
@@ -23,12 +23,12 @@
     "lighting": "清晨窗缝漫射淡金晨光",
     "camera": "枕边贴近斜向面部特写横幅",
     "emotion": "静谧依恋",
-    "recommendedSize": "1344×768",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, natsume_sleepwear, loose pale blue sleep shirt, lying on side in bed, head resting on white pillow, long black hair spread across pillowcase, hand tucked loosely under cheek, calm affectionate golden eyes looking at viewer, faint morning blush, white sheets, gentle early morning window light across face and pillow, dutch angle, close-up",
+    "prompt": "1girl, solo, shiki_natsume, natsume_sleepwear, loose pale blue sleep shirt, lying on side in bed, head resting on white pillow, long black hair spread across pillowcase, hand tucked loosely under cheek, calm affectionate golden eyes looking at viewer, faint morning blush, white sheets, gentle early morning window light across face and pillow, dutch angle, close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Resting her cheek lightly against her fingers on the white pillow in her pale-blue sleep shirt, she greets you waking up with a calm, deeply fond gaze. Gentle early morning light softens her spread black hair and highlights the mole beneath her golden eye.",
-    "promptProse": "Framed in an ultra-intimate tilted pillow-level close-up at daybreak, Shiki Natsume lies on her side facing the viewer across crisp white linens in her canonical pale-blue sleep shirt. Long strands of silky black hair fan loosely over the pillow while she rests her cheek lightly near her fingertips, watching you wake with unguarded warmth and a whisper of morning color in her face as pale dawn light drifts gently across the sheets.",
+    "promptProse": "Framed in an ultra-intimate tilted pillow-level close-up at daybreak, Shiki Natsume lies on her side facing the viewer across crisp white linens in her canonical pale-blue sleep shirt. Long strands of silky black hair fan loosely over the pillow while she rests her cheek lightly near her fingertips, watching you wake with unguarded warmth and a whisper of morning color in her face as pale dawn light drifts gently across the sheets. Crisp white cotton pillow folds fill the lower-left foreground while soft pale-gold morning window light washes across the right edge in intimate macro-like shallow depth of field.",
     "story": "醒来睁眼的第一刻，就撞进夏目安静注视着你的琥珀色眸子。她侧枕在纯白枕头上没有移开视线，清晨微凉的空气里，声音比平日柔软了不止一分——「……早安。难得看你睡得这么沉，就没叫你。」",
     "tags": [
       "natsume_sleepwear",
@@ -41,6 +41,32 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.26,
+      0.94,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "crisp white cotton pillow folds and sunlit morning bedsheet edge on left",
+        "bbox": [
+          0.52,
+          0.02,
+          0.97,
+          0.25
+        ]
+      },
+      {
+        "caption": "soft morning window glare diffusing pale golden light across the right pillow",
+        "bbox": [
+          0.06,
+          0.75,
+          0.72,
+          0.98
+        ]
+      }
     ]
   }
 }

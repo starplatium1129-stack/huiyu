@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc041",
-  "revision": 12,
+  "revision": 15,
   "sortOrder": 62,
   "createdAt": null,
-  "updatedAt": "2026-11-27T18:23:21.070268500+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc041",
     "title": "暴雨高架桥后座的紧急包扎",
@@ -23,12 +23,12 @@
     "lighting": "车窗雨痕红蓝尾灯与微弱顶灯",
     "camera": "狭窄车厢贴身主观近景",
     "emotion": "焦急克制",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "adult, 1girl, solo, shiki_natsume, natsume_r18, fitted matte black cropped leather jacket half-unzipped, black low-cut turtleneck showing collarbone and hint of cleavage, fingerless leather gloves, rain-damp black hair strands on cheek, sitting angled in dark leather car backseat, both hands cleanly unrolling white medical gauze bandage on lap, intense worried golden eyes looking sideways at viewer, flushed cheeks, dark leather sedan interior, rain-streaked car side window with cool blue city night lights outside, warm dim car dome light, full bleed composition, medium close-up",
+    "prompt": "1girl, solo, fitted matte black cropped leather jacket half-unzipped, black low-cut turtleneck showing collarbone and hint of cleavage, fingerless leather gloves, rain-damp black hair strands on cheek, sitting angled in dark leather car backseat, both hands cleanly unrolling white medical gauze bandage on lap, intense worried golden eyes looking sideways at viewer, flushed cheeks, dark leather sedan interior, rain-streaked car side window with cool blue city night lights outside, warm dim car dome light, full bleed composition, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "letterboxed, white border, black border, pillarboxed, frame, car exterior",
     "animaCaption": "Seated angled in the rain-pounded sedan backseat in her half-unzipped matte black leather jacket, she unrolls a clean white gauze bandage across her lap while glancing sideways at you in disguised worry. Cool blue rainy city lights through the side window contrast with the warm car dome lamp.",
-    "promptProse": "Shot as a tight full-bleed close-up inside the dim leather backseat of a black sedan parked during a downpour, Shiki Natsume sits angled toward the viewer in a fitted cropped black leather jacket worn half-unzipped over a sleek dark top and fingerless gloves. Rain-damp black locks cling to her flushed cheek as her gloved hands unroll a clean white medical bandage on her lap, her golden eyes locked sideways onto you beneath a warm overhead dome lamp and cool blue rain streaks on the side glass.",
+    "promptProse": "Shot as a tight full-bleed close-up inside the dim leather backseat of a black sedan parked during a downpour, Shiki Natsume sits angled toward the viewer in a fitted cropped black leather jacket worn half-unzipped over a sleek dark top and fingerless gloves. Rain-damp black locks cling to her flushed cheek as her gloved hands unroll a clean white medical bandage on her lap, her golden eyes locked sideways onto you beneath a warm overhead dome lamp and cool blue rain streaks on the side glass. An open tactical first-aid kit rests on the dark leather seat at lower left while rain-streaked sedan glass on the right streaks with cool blue and crimson highway lights against warm interior dome light.",
     "story": "暴雨把整扇车窗敲得一片模糊，高架桥外的红蓝尾灯在车厢里明灭不定。夏目半拉开皮衣拉链倾身靠过来，露指手套利落地替你勒紧渗血的绷带，声音又冷又急——「再敢替我挡刀，下次我直接把你拷在安全屋里。」",
     "tags": [
       "leather_jacket",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "rain-streaked sedan side window blurred with red and cyan overpass traffic lights",
+        "bbox": [
+          0.04,
+          0.72,
+          0.66,
+          0.98
+        ]
+      },
+      {
+        "caption": "open compact first-aid kit and white gauze roll on dark leather seat at lower left",
+        "bbox": [
+          0.64,
+          0.02,
+          0.96,
+          0.27
+        ]
+      },
+      {
+        "caption": "dim amber dome light glowing above shadowed car headliner on upper left",
+        "bbox": [
+          0.02,
+          0.02,
+          0.32,
+          0.26
+        ]
+      }
     ]
   }
 }

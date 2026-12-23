@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc038",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 48,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc038",
     "title": "安全屋百叶窗后的熄灯暗号",
@@ -23,12 +23,12 @@
     "lighting": "百叶窗缝冷蓝霓虹条纹与终端微绿光",
     "camera": "加密终端前景斜角近中景",
     "emotion": "冷静警觉",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, matte black high-collar double-breasted belted cropped trench coat, metallic cufflinks, leather thigh holster, over-knee black boots, half-crouching beside metallic venetian blinds, two fingers parting blind slats to peer outside, other hand raised in hush gesture toward viewer, sharp alert golden eyes, dark safehouse interior, tactical map and glowing green encrypted terminal foreground, crisp cyan and neon red rainlight stripes across face and coat, dutch angle, medium shot",
+    "prompt": "1girl, solo, shiki_natsume, matte black high-collar double-breasted belted cropped trench coat, metallic cufflinks, leather thigh holster, over-knee black boots, half-crouching beside metallic venetian blinds, two fingers parting blind slats to peer outside, other hand raised in hush gesture toward viewer, sharp alert golden eyes, dark safehouse interior, tactical map and glowing green encrypted terminal foreground, crisp cyan and neon red rainlight stripes across face and coat, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Parting two slats of the metal venetian blinds to watch the rain-slicked street below, she holds one hand back in a calm hush gesture toward you. Sharp stripes of cyan neon light from outside slice across her matte-black trench coat while the encrypted desk terminal casts a faint green glint onto her cheek.",
-    "promptProse": "Shot at a taut cinematic diagonal past an open encrypted laptop and tactical map in the dark foreground, Shiki Natsume crouches alertly beside a shuttered safehouse window wearing a sleek matte-black high-collar belted trench coat with brushed metal cufflinks and a strapped thigh holster. Using two fingers to pry open a narrow slit in the metal venetian blinds, she checks the rainy street below while signaling silence back toward the viewer with her free hand. Razor-sharp bars of cyan and red neon rainlight slice across her black hair and coat, contrasting with the faint emerald standby glow of the desk monitor.",
+    "promptProse": "Shot at a taut cinematic diagonal past an open encrypted laptop and tactical map in the dark foreground, Shiki Natsume crouches alertly beside a shuttered safehouse window wearing a sleek matte-black high-collar belted trench coat with brushed metal cufflinks and a strapped thigh holster. Using two fingers to pry open a narrow slit in the metal venetian blinds, she checks the rainy street below while signaling silence back toward the viewer with her free hand. Razor-sharp bars of cyan and red neon rainlight slice across her black hair and coat, contrasting with the faint emerald standby glow of the desk monitor. An encrypted laptop terminal casts a cool cyan glow from the lower-left desk while slatted venetian blinds on the right slice neon street glare across the darkened safehouse in crisp shallow depth of field.",
     "story": "楼下雨街闪过两道可疑车灯。夏目迅速熄灭台灯，半蹲在百叶窗边用两指轻轻拨开一条窄缝窥视街角，反手稳稳按住你的手腕示意噤声，终端机微弱的绿光映亮她冷静得近乎锋利的金瞳——「巡逻车刚拐过去。别动，等三分钟再转移。」",
     "tags": [
       "black_trench_coat",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing encrypted laptop terminal casting cool cyan readout light at lower left",
+        "bbox": [
+          0.62,
+          0.02,
+          0.96,
+          0.27
+        ]
+      },
+      {
+        "caption": "slatted dark metal venetian blinds sliced by cold rainy city neon on right",
+        "bbox": [
+          0.04,
+          0.72,
+          0.84,
+          0.98
+        ]
+      },
+      {
+        "caption": "shadowed tactical wall map and pinned surveillance photos on upper left",
+        "bbox": [
+          0.04,
+          0.02,
+          0.48,
+          0.26
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc047",
-  "revision": 11,
+  "revision": 14,
   "sortOrder": 72,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
   "data": {
     "id": "sc047",
     "title": "安全屋暗室审讯椅的反客为主",
@@ -23,12 +23,12 @@
     "lighting": "单一金属台灯强聚光与四周浓黑暗部",
     "camera": "低机位主观仰视七分身",
     "emotion": "强势沉溺",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, unbuttoned charcoal tailored waistcoat and wine-red silk shirt pushed wide open off shoulders, bare breasts, nipples, loosened dark necktie dangling between breasts, black pencil skirt hiked up to waist, no panties, pussy, black garter belt, black thighhighs, straddling wooden chair facing viewer, leaning forward gripping chair backrest, flushed cheeks, dominant sensual half-smile, golden eyes locked onto viewer, dark concrete safehouse room, single bare metal desk lamp casting stark warm spotlight, deep chiaroscuro shadows, pov, from below, cowboy shot",
+    "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, unbuttoned charcoal tailored waistcoat and wine-red silk shirt pushed wide open off shoulders, bare breasts, nipples, loosened dark necktie dangling between breasts, black pencil skirt hiked up to waist, no panties, pussy, black garter belt, black thighhighs, straddling wooden chair facing viewer, leaning forward gripping chair backrest, flushed cheeks, dominant sensual half-smile, golden eyes locked onto viewer, dark concrete safehouse room, single bare metal desk lamp casting stark warm spotlight, deep chiaroscuro shadows, pov, from below, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Straddling the dark wooden chair with her waistcoat and wine silk shirt pushed off her bare breasts and her loosened necktie resting between them, she grips the backrest and looks down at you with a flushed, commanding smile. A lone metal desk lamp carves dramatic warm highlights out of the pitch-dark safehouse.",
-    "promptProse": "Shot from a low first-person vantage inside a stark concrete safehouse lit by one harsh gooseneck desk lamp, Shiki Natsume straddles a wooden chair facing the viewer with commanding composure. Her charcoal waistcoat and wine-red silk shirt hang pushed wide off her shoulders to leave her bare breasts exposed with her loosened dark tie resting softly between them, while her black pencil skirt is gathered high at her waist above a black garter belt and thighhighs, leaving her bottomless. Gripping the top rail of the chair, she leans forward with flushed cheeks and a slow, knowing smile.",
+    "promptProse": "Shot from a low first-person vantage inside a stark concrete safehouse lit by one harsh gooseneck desk lamp, Shiki Natsume straddles a wooden chair facing the viewer with commanding composure. Her charcoal waistcoat and wine-red silk shirt hang pushed wide off her shoulders to leave her bare breasts exposed with her loosened dark tie resting softly between them, while her black pencil skirt is gathered high at her waist above a black garter belt and thighhighs, leaving her bottomless. Gripping the top rail of the chair, she leans forward with flushed cheeks and a slow, knowing smile. A single overhead cage lamp carves a dramatic warm spotlight down through the darkened concrete chamber while cool slate shadows swallow the right wall and scuffed steel table edge at lower left.",
     "story": "暗室里只有一盏金属台灯打下明暗分明的聚光。夏目把西装马甲与酒红衬衫顺势褪至臂弯，任松散的暗纹领带垂落胸前，俯身撑在椅背上带着几分强势的微红笑意望下来——「现在，轮到我来审问你了。」",
     "tags": [
       "waistcoat",
@@ -42,6 +42,32 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.08,
+      0.18,
+      0.94,
+      0.82
+    ],
+    "mossObjects": [
+      {
+        "caption": "single hanging industrial cage lamp casting harsh warm overhead cone at top left",
+        "bbox": [
+          0.04,
+          0.01,
+          0.36,
+          0.17
+        ]
+      },
+      {
+        "caption": "weathered concrete interrogation room wall with cool blue shadow vignette on right",
+        "bbox": [
+          0.08,
+          0.83,
+          0.86,
+          0.99
+        ]
+      }
     ]
   }
 }

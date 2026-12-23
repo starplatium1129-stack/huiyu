@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc025",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 11,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc025",
     "title": "鲸鲨掠过头顶的蓝海隧道",
@@ -23,12 +23,12 @@
     "lighting": "流动水波焦散蓝光",
     "camera": "低机位广角全身仰拍",
     "emotion": "惊喜灿烂",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, pale yellow linen sundress, white crochet bolero, white ankle socks, cream flat shoes, one hand against curved glass, turning back, laughing, sparkling eyes, underwater aquarium tunnel, giant whale shark overhead, schools of silver fish, glowing blue water, caustic light patterns on dress and floor, wide angle, from below, full body",
+    "prompt": "1girl, solo, ayachi_nene, pale yellow linen sundress, white crochet bolero, white ankle socks, cream flat shoes, one hand against curved glass, turning back, laughing, sparkling eyes, underwater aquarium tunnel, giant whale shark overhead, schools of silver fish, glowing blue water, caustic light patterns on dress and floor, wide angle, from below, full body, photo background, shallow depth of field, blurred background",
     "negative": "fish outside tank",
     "animaCaption": "With one palm pressed lightly against the curved acrylic wall as a massive whale shark glides overhead, she spins back toward you laughing in pure wonder. Shimmering aqua water caustics ripple across her pale yellow sundress and the dark walkway.",
-    "promptProse": "Captured in a sweeping low-angle wide shot inside a curved underwater aquarium tunnel, Ayachi Nene wears a breezy pale-yellow linen sundress paired with a lacy white crochet bolero and cream flats. Resting one hand on the glowing acrylic tunnel wall while a colossal whale shark and shimmering fish swim silently overhead, she pivots back toward the viewer with an open-hearted laugh. Rippling cyan water caustics dance across her skirt, hair, and the wet-looking polished floor, immersing the entire frame in luminous deep-ocean blues.",
+    "promptProse": "Captured in a sweeping low-angle wide shot inside a curved underwater aquarium tunnel, Ayachi Nene wears a breezy pale-yellow linen sundress paired with a lacy white crochet bolero and cream flats. Resting one hand on the glowing acrylic tunnel wall while a colossal whale shark and shimmering fish swim silently overhead, she pivots back toward the viewer with an open-hearted laugh. Rippling cyan water caustics dance across her skirt, hair, and the wet-looking polished floor, immersing the entire frame in luminous deep-ocean blues. A giant whale shark glides overhead across the curved deep-blue acrylic tunnel while shimmering fish schools line the left glass and brushed-steel handrails on the right catch glowing cyan water caustics.",
     "story": "巨大的鲸鲨拖着银色鱼群从玻璃穹顶缓缓游过，流动的水纹把整条隧道染成会呼吸的深蓝。宁宁一手轻贴在微凉的玻璃壁上，回过身朝你露出藏不住的孩子气笑容——「快看头顶！感觉我们像真的沉进海底一样！」",
     "tags": [
       "sundress",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.26,
+      0.95,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive spotted whale shark gliding overhead through curved deep-blue acrylic tunnel",
+        "bbox": [
+          0.02,
+          0.04,
+          0.21,
+          0.96
+        ]
+      },
+      {
+        "caption": "shimmering schools of silver reef fish and blue water caustics along left glass",
+        "bbox": [
+          0.24,
+          0.02,
+          0.78,
+          0.23
+        ]
+      },
+      {
+        "caption": "curved brushed-steel aquarium handrail reflecting cyan caustic ripples on right",
+        "bbox": [
+          0.52,
+          0.77,
+          0.96,
+          0.98
+        ]
+      }
     ]
   }
 }

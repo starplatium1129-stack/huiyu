@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc272",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 55,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc272",
     "title": "粉色针织衫下的小声提醒",
@@ -23,12 +23,12 @@
     "lighting": "半掩房门透入的柔和侧光",
     "camera": "略倾斜半身近景横幅",
     "emotion": "认真轻嘱",
-    "recommendedSize": "1344×768",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, dusty rose loose mohair knit sweater, dark grey shorts, standing beside stacked blue storage boxes, leaning slightly closer, one hand gesturing softly in quiet reminder, slight blush, earnest golden eyes looking at viewer, apartment storage nook, door light from side casting gentle highlights on knit texture and black hair, dutch angle, medium close-up",
+    "prompt": "1girl, solo, shiki_natsume, dusty rose loose mohair knit sweater, dark grey shorts, standing beside stacked blue storage boxes, leaning slightly closer, one hand gesturing softly in quiet reminder, slight blush, earnest golden eyes looking at viewer, apartment storage nook, door light from side casting gentle highlights on knit texture and black hair, dutch angle, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Standing beside the stacked blue storage bins in her soft pink knit sweater, she leans slightly closer with a hushed reminder and a faint tint of pink on her cheeks. Soft daylight from the ajar door highlights her knit sleeves and earnest amber eyes.",
-    "promptProse": "Shot in a gently tilted horizontal event-CG close-up beside stacked blue storage containers in a quiet apartment nook, Shiki Natsume wears a soft dusty-rose knit sweater and dark lounge shorts. Leaning slightly toward the viewer with one hand raised in a quiet, measured reminder, she keeps her composure even as a delicate blush warms her cheeks under soft directional daylight filtering in through the open doorway.",
+    "promptProse": "Shot in a gently tilted horizontal event-CG close-up beside stacked blue storage containers in a quiet apartment nook, Shiki Natsume wears a soft dusty-rose knit sweater and dark lounge shorts. Leaning slightly toward the viewer with one hand raised in a quiet, measured reminder, she keeps her composure even as a delicate blush warms her cheeks under soft directional daylight filtering in through the open doorway. Stacked blue storage bins crowd the cool shaded left foreground while an ajar wooden door on the right lets in a thin slice of warm apartment hallway light.",
     "story": "在堆满蓝色收纳箱的窄小储物间里，换上藕粉针织衫的夏目微微倾身，把声音压得很低地提醒你注意细节，面颊却悄悄沾了一点不自在的薄红。",
     "tags": [
       "mohair_sweater",
@@ -40,6 +40,32 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.28,
+      0.94,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "stacked translucent blue plastic storage bins lining the left utility shelf",
+        "bbox": [
+          0.1,
+          0.02,
+          0.92,
+          0.26
+        ]
+      },
+      {
+        "caption": "ajar wooden closet door spilling warm hallway light across the right wall",
+        "bbox": [
+          0.04,
+          0.74,
+          0.84,
+          0.98
+        ]
+      }
     ]
   }
 }

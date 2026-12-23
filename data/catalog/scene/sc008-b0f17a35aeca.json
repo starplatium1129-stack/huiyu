@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc008",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 6,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc008",
     "title": "银杏叶雨里的蹲身书签",
@@ -23,12 +23,12 @@
     "lighting": "通透秋阳侧逆金光",
     "camera": "贴地低机位广角仰拍",
     "emotion": "欣喜",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, oatmeal tweed cropped jacket, ruffled white blouse, burgundy high-waist pleated culottes, brown ankle boots, crouching, holding ginkgo leaf, offering leaf to viewer, bright smile, slight blush, falling yellow leaves, ginkgo trees, leaf carpet, foreground leaves, low angle, wide angle, golden autumn sunlight, crisp shadows",
+    "prompt": "1girl, solo, ayachi_nene, oatmeal tweed cropped jacket, ruffled white blouse, burgundy high-waist pleated culottes, brown ankle boots, crouching, holding ginkgo leaf, offering leaf to viewer, bright smile, slight blush, falling yellow leaves, ginkgo trees, leaf carpet, foreground leaves, low angle, wide angle, golden autumn sunlight, crisp shadows, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Crouching amid a carpet of golden ginkgo leaves in a tweed cropped jacket and burgundy culottes, she holds a pristine fan-shaped leaf up toward your lens with a delighted smile. Low autumn sunlight makes the drifting foliage glow like stained glass overhead.",
-    "promptProse": "Photographed from a low ground-level angle with bright yellow ginkgo leaves scattered across the immediate foreground, Ayachi Nene crouches gracefully on an autumn park promenade. She is dressed in an oatmeal-colored tweed cropped jacket over a ruffle-collared white blouse, high-waisted burgundy pleated culottes, and brown leather ankle boots. Holding an intact golden ginkgo leaf delicately between her thumb and forefinger toward the viewer, she beams warmly as fresh leaves drift past her silver hair under clear, slanting afternoon sunlight.",
+    "promptProse": "Photographed from a low ground-level angle with bright yellow ginkgo leaves scattered across the immediate foreground, Ayachi Nene crouches gracefully on an autumn park promenade. She is dressed in an oatmeal-colored tweed cropped jacket over a ruffle-collared white blouse, high-waisted burgundy pleated culottes, and brown leather ankle boots. Holding an intact golden ginkgo leaf delicately between her thumb and forefinger toward the viewer, she beams warmly as fresh leaves drift past her silver hair under clear, slanting afternoon sunlight. Fallen golden ginkgo leaves blanket the lower-left foreground while tall sunlit trunks and drifting yellow foliage recede along the right walkway, glowing warm gold against cool slate shadows in a low-angle candid wide shot.",
     "story": "秋风掠过整排银杏树，金色叶片像雨一样扑簌簌落满步道。宁宁在满地落叶里蹲下身，挑出一片形状最工整的叶子举到你眼前——「你看，这片一点缺口都没有！夹进你的课本里当书签吧。」",
     "tags": [
       "tweed_jacket",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "thick carpet of fallen golden ginkgo leaves across the lower foreground path",
+        "bbox": [
+          0.7,
+          0.02,
+          0.98,
+          0.27
+        ]
+      },
+      {
+        "caption": "sunlit autumn ginkgo tree trunks and drifting fan-shaped yellow leaves",
+        "bbox": [
+          0.04,
+          0.72,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "soft-focus golden foliage canopy glowing against crisp blue autumn sky",
+        "bbox": [
+          0.02,
+          0.02,
+          0.38,
+          0.26
+        ]
+      }
     ]
   }
 }

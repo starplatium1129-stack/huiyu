@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc215",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 16,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc215",
     "title": "月光书页里的小小勇气",
@@ -23,12 +23,12 @@
     "lighting": "右侧冷银月光与书页微弱紫芒",
     "camera": "深暗书架框景半身中景",
     "emotion": "坚定神秘",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, gothic black and deep purple layered lace dress, velvet choker, lace cuffs, sitting at antique desk, open grimoire, faint glowing violet runes on pages, hand on chest, looking up at viewer, calm courageous gaze, dark vintage library, tall arched window, silver moonlight beam from right, deep indigo shadows, glowing page light on face, medium shot",
+    "prompt": "1girl, solo, ayachi_nene, gothic black and deep purple layered lace dress, velvet choker, lace cuffs, sitting at antique desk, open grimoire, faint glowing violet runes on pages, hand on chest, looking up at viewer, calm courageous gaze, dark vintage library, tall arched window, silver moonlight beam from right, deep indigo shadows, glowing page light on face, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Seated before an open grimoire whose pages cast a faint violet glow onto her chin, she presses one hand over her velvet choker and meets your gaze with quiet courage. A single shaft of cool silver moonlight from the arched window cuts through the deep indigo shelves.",
-    "promptProse": "Enclosed by towering dark-wood bookcases in deep nocturnal shadow, Ayachi Nene sits at an antique reading table wearing a layered black-and-violet gothic lace dress with a velvet choker and ruffled lace cuffs. An open leather-bound grimoire rests before her, its parchment emitting a gentle lavender shimmer onto her fingers and lower face as she places one hand gently against her chest and looks up with steady purple eyes. A crisp diagonal beam of silver moonlight pours through a tall arched window on the right, highlighting her silver twin tails while leaving the rest of the archive in hushed midnight blue.",
+    "promptProse": "Enclosed by towering dark-wood bookcases in deep nocturnal shadow, Ayachi Nene sits at an antique reading table wearing a layered black-and-violet gothic lace dress with a velvet choker and ruffled lace cuffs. An open leather-bound grimoire rests before her, its parchment emitting a gentle lavender shimmer onto her fingers and lower face as she places one hand gently against her chest and looks up with steady purple eyes. A crisp diagonal beam of silver moonlight pours through a tall arched window on the right, highlighting her silver twin tails while leaving the rest of the archive in hushed midnight blue. Towering shadowed archive bookshelves frame the left foreground while a high arched window on the right pours a luminous silver moonbeam across antique parchment pages in crisp shallow depth of field.",
     "story": "高窗洒进来的冷银月光只照亮了书桌一角。宁宁把那本记录着契约秘密的旧笔记轻轻推向你，按在胸口的手指虽然微微发颤，眼神却比以往任何时候都笃定——「这一次，我想把全部真相都交给你来看。」",
     "tags": [
       "gothic_dress",
@@ -42,6 +42,41 @@
     "usage": [
       "核心CG",
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark towering antique bookshelves framing the left foreground in deep blue shade",
+        "bbox": [
+          0.04,
+          0.02,
+          0.94,
+          0.26
+        ]
+      },
+      {
+        "caption": "high arched archive window pouring a cool silver shaft of moonlight on right",
+        "bbox": [
+          0.04,
+          0.72,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "open leather-bound grimoire pages resting on carved reading table at lower right",
+        "bbox": [
+          0.74,
+          0.72,
+          0.97,
+          0.98
+        ]
+      }
     ]
   }
 }

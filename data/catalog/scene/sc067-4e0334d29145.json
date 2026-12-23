@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc067",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 50,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc067",
     "title": "约会试衣镜前的第三套选择",
@@ -23,12 +23,12 @@
     "lighting": "精品店轨道暖白灯光与镜面反射",
     "camera": "三面镜微斜全身立绘构图",
     "emotion": "克制期待",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, caramel cropped suede lapel jacket, cream pleated midi skirt, brown leather ankle boots, holding wooden clothes hanger with alternate coat, standing in boutique dressing area, glancing sideways at viewer awaiting approval, subtle blush, poised slight smile, three-panel dressing mirror, warm boutique track lighting, wooden clothing racks blurred behind, full body",
+    "prompt": "1girl, solo, shiki_natsume, caramel cropped suede lapel jacket, cream pleated midi skirt, brown leather ankle boots, holding wooden clothes hanger with alternate coat, standing in boutique dressing area, glancing sideways at viewer awaiting approval, subtle blush, poised slight smile, three-panel dressing mirror, warm boutique track lighting, wooden clothing racks blurred behind, full body, photo background, shallow depth of field, blurred background",
     "negative": "duplicate body",
     "animaCaption": "Modeling a caramel cropped suede jacket over a cream pleated skirt in the boutique dressing area, she holds another coat on a wooden hanger and shoots you a composed sidelong glance for your verdict. Warm shop track lighting highlights her smooth dark hair and the rich suede texture.",
-    "promptProse": "Framed in a clean vertical full-body view inside a sunlit autumn fashion boutique, Shiki Natsume tries on a tailored caramel suede cropped jacket paired with a flowing cream pleated midi skirt and brown leather ankle boots. Holding a second outfit draped over a wooden hanger in one hand, she turns slightly toward the viewer with a faint flush and an expectant look disguised as indifference, warmly lit by overhead gallery-style store spotlights beside a tall dressing mirror.",
+    "promptProse": "Framed in a clean vertical full-body view inside a sunlit autumn fashion boutique, Shiki Natsume tries on a tailored caramel suede cropped jacket paired with a flowing cream pleated midi skirt and brown leather ankle boots. Holding a second outfit draped over a wooden hanger in one hand, she turns slightly toward the viewer with a faint flush and an expectant look disguised as indifference, warmly lit by overhead gallery-style store spotlights beside a tall dressing mirror. A tall brass-framed tri-fold mirror angles down the left foreground while curated autumn coats and wool scarves hang along the softly blurred right boutique rack under warm spotlighting.",
     "story": "换完第三套秋装走出试衣间，夏目拎着另一件衣架在镜子前站定，表面镇定地抬眸看你，眼底却悄悄等着你的评价——「前两套你都说不错，太敷衍了。这次给个认真的答案，焦糖色这件怎么样？」",
     "tags": [
       "suede_jacket",
@@ -40,6 +40,32 @@
     "usage": [
       "核心CG",
       "立绘源"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.94,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brass-framed boutique tri-fold fitting mirror angling along the left edge",
+        "bbox": [
+          0.06,
+          0.02,
+          0.94,
+          0.22
+        ]
+      },
+      {
+        "caption": "wooden clothing rack hung with autumn knit coats and wool scarves on right",
+        "bbox": [
+          0.16,
+          0.78,
+          0.88,
+          0.98
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc013",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 42,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc013",
     "title": "樱花步道落进掌心的花瓣",
@@ -23,12 +23,12 @@
     "lighting": "清透春日散射光与花影斑驳",
     "camera": "树枝花簇前景斜角半身中景",
     "emotion": "毒舌含笑",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, misty blue striped french drawstring shirt dress, thin silver-rimmed glasses, woven tote bag on shoulder, holding out open palm catching cherry blossom petal, sidelong amused glance at viewer, faint teasing smirk, riverside cherry blossom walkway, blurred sakura branch foreground, drifting pink petals, clear spring afternoon light, dappled petal shadows, medium shot",
+    "prompt": "1girl, solo, shiki_natsume, misty blue striped french drawstring shirt dress, thin silver-rimmed glasses, woven tote bag on shoulder, holding out open palm catching cherry blossom petal, sidelong amused glance at viewer, faint teasing smirk, riverside cherry blossom walkway, blurred sakura branch foreground, drifting pink petals, clear spring afternoon light, dappled petal shadows, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Holding out one open palm to catch a drifting cherry petal while wearing a misty-blue striped shirt dress and thin silver glasses, she shoots you an amused sidelong glance. Blurred sakura branches frame the foreground as crisp spring sunlight scatters soft shadows across her dark hair.",
-    "promptProse": "Framed past an overhanging branch of pale cherry blossoms in the foreground, Shiki Natsume pauses along a breezy riverside promenade wearing a misty-blue striped drawstring shirt dress, delicate silver-rimmed glasses, and a woven canvas tote slung over one shoulder. She extends her palm to catch a single pink petal settling in the spring wind, glancing sideways at the viewer with a dry, quietly fond smirk while bright afternoon daylight filters through the blooming canopy.",
+    "promptProse": "Framed past an overhanging branch of pale cherry blossoms in the foreground, Shiki Natsume pauses along a breezy riverside promenade wearing a misty-blue striped drawstring shirt dress, delicate silver-rimmed glasses, and a woven canvas tote slung over one shoulder. She extends her palm to catch a single pink petal settling in the spring wind, glancing sideways at the viewer with a dry, quietly fond smirk while bright afternoon daylight filters through the blooming canopy. A softly blurred sakura branch frames the upper-left foreground while the riverside stone promenade and sunlit water shimmer along the right background, contrasting warm spring highlights with cool dappled petal shadows.",
     "story": "一阵春风吹过河堤，几片樱花刚好落进夏目摊开的掌心。她推了推银色细框眼镜，斜睨着站在原地发呆的你，嘴角勾起一点轻淡的弧度——「只是接住一片花瓣而已，至于盯成这样吗？走了，前面那家甜品店要排队了。」",
     "tags": [
       "shirt_dress",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "soft-blurred foreground sakura blossom branch jutting from upper-left frame",
+        "bbox": [
+          0.02,
+          0.02,
+          0.42,
+          0.27
+        ]
+      },
+      {
+        "caption": "brick riverside promenade railing and sunlit sparkling river water on the right",
+        "bbox": [
+          0.22,
+          0.72,
+          0.9,
+          0.98
+        ]
+      },
+      {
+        "caption": "drifting pink cherry petals scattered along the stone walkway edge",
+        "bbox": [
+          0.68,
+          0.02,
+          0.96,
+          0.26
+        ]
+      }
     ]
   }
 }

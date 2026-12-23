@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc046",
-  "revision": 5,
+  "revision": 8,
   "sortOrder": 67,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc046",
     "title": "雨夜木廊浴衣滑肩的梅酒余温",
@@ -23,12 +23,12 @@
     "lighting": "室内纸灯暖光与廊外雨幕青灰微光",
     "camera": "木廊低角贴身中景",
     "emotion": "慵懒依恋",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "adult, 1girl, solo, shiki_natsume, natsume_r18, dark navy goldfish yukata worn loosely, wide collar slipping off one bare shoulder revealing collarbone and cleavage, loose red obi, damp black hair falling down bare shoulder, bare legs extending from parted hem, barefoot, sitting sideways on wooden corridor floor leaning back on one hand, holding small ceramic sake cup in other hand, rosy tipsy flush, soft lingering gaze at viewer, misty autumn rain outside wooden railing, warm shoji paper lantern light from left, cool blue rain mist on right, medium shot",
+    "prompt": "1girl, solo, dark navy goldfish yukata worn loosely, wide collar slipping off one bare shoulder revealing collarbone and cleavage, loose red obi, damp black hair falling down bare shoulder, bare legs extending from parted hem, barefoot, sitting sideways on wooden corridor floor leaning back on one hand, holding small ceramic sake cup in other hand, rosy tipsy flush, soft lingering gaze at viewer, misty autumn rain outside wooden railing, warm shoji paper lantern light from left, cool blue rain mist on right, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Leaning back on one palm along the rainy inn veranda with her loose navy yukata slipping off one bare shoulder and parting over her legs, she holds a tiny porcelain cup and looks over with a warm tipsy blush. Soft paper-lantern light gilds her shoulder against the misty blue autumn rain outside.",
-    "promptProse": "Captured low along the warm wooden corridor of a quiet hot-spring inn while autumn rain falls softly outside the open railing, Shiki Natsume sits sideways leaning back on one hand in a loosely tied dark navy goldfish yukata. The wide kimono collar slides down to expose one bare shoulder and collarbone, and the lower folds part gently over her bare legs as she tilts a small ceramic cup of plum wine with a rosy flush and lingering amber eyes, split cleanly between golden shoji lantern light and the cool misty rain.",
+    "promptProse": "Captured low along the warm wooden corridor of a quiet hot-spring inn while autumn rain falls softly outside the open railing, Shiki Natsume sits sideways leaning back on one hand in a loosely tied dark navy goldfish yukata. The wide kimono collar slides down to expose one bare shoulder and collarbone, and the lower folds part gently over her bare legs as she tilts a small ceramic cup of plum wine with a rosy flush and lingering amber eyes, split cleanly between golden shoji lantern light and the cool misty rain. A lacquered tray with a plum-wine carafe anchors the lower-left foreground beside warm shoji screen light, while cool blue evening rain falls across the dark garden and stone lantern on the right.",
     "story": "檐外的秋雨把夜色洗得发凉，纸门透出的暖灯却把廊边照得发烫。微醺的夏目斜撑在木地板上，浴衣领口松松滑落一侧肩头，赤足悄悄碰了碰你的脚踝——「今晚的梅酒有点上头……别坐那么远，借我靠一下。」",
     "tags": [
       "yukata",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "lacquered wooden tray with plum wine carafe and ceramic cups in lower-left foreground",
+        "bbox": [
+          0.64,
+          0.02,
+          0.96,
+          0.27
+        ]
+      },
+      {
+        "caption": "rain-veiled dark Japanese garden and glowing stone lantern beyond wooden veranda",
+        "bbox": [
+          0.06,
+          0.72,
+          0.86,
+          0.98
+        ]
+      },
+      {
+        "caption": "warm shoji paper sliding screen glowing softly behind the left veranda pillar",
+        "bbox": [
+          0.04,
+          0.02,
+          0.52,
+          0.26
+        ]
+      }
     ]
   }
 }

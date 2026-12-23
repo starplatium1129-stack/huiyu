@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc284",
-  "revision": 7,
+  "revision": 10,
   "sortOrder": 69,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc284",
     "title": "红沙发边松开的背带裙",
@@ -23,12 +23,12 @@
     "lighting": "休息室暖黄壁灯侧照与柔和阴影",
     "camera": "斜角贴身俯仰近景横幅",
     "emotion": "羞怯动摇",
-    "recommendedSize": "1344×768",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "adult, 1girl, solo, shiki_natsume, natsume_r18, natsume_cafe_uniform, braided side ponytail with white rose and purple ribbon, open white shirt slipping off shoulders, lavender lace bra visible, dark brown suspender skirt with loosened straps, black thighhighs, kneeling on red sofa leaning forward, one hand braced on plush red cushion, raised hips, shy heavy blush, looking at viewer, warm indoor lamp lighting, soft dark background shadows, dutch angle, close-up",
+    "prompt": "1girl, solo, natsume_cafe_uniform, braided side ponytail with white rose and purple ribbon, open white shirt slipping off shoulders, lavender lace bra visible, dark brown suspender skirt with loosened straps, black thighhighs, kneeling on red sofa leaning forward, one hand braced on plush red cushion, raised hips, shy heavy blush, looking at viewer, warm indoor lamp lighting, soft dark background shadows, dutch angle, close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Kneeling forward on the deep red sofa with her unbuttoned white uniform shirt slipping off her shoulders over a lavender lace bra, she braces one hand on the cushion and meets your gaze in flustered shyness. Warm indoor lamp light catches her braided white-rose ornament and loosened brown suspender skirt.",
-    "promptProse": "Captured in a close tilted horizontal event-CG composition across a plush crimson sofa inside the closed café lounge, Shiki Natsume kneels forward with one hand pressed into the cushion. Her hair is gathered into a braided side ponytail pinned with a white rose and purple ribbon; her white uniform shirt hangs unbuttoned off her shoulders to expose a delicate lavender lace bra above her loosened brown suspender skirt and black thighhighs, her normally cool face deeply flushed beneath warm amber wall light.",
+    "promptProse": "Captured in a close tilted horizontal event-CG composition across a plush crimson sofa inside the closed café lounge, Shiki Natsume kneels forward with one hand pressed into the cushion. Her hair is gathered into a braided side ponytail pinned with a white rose and purple ribbon; her white uniform shirt hangs unbuttoned off her shoulders to expose a delicate lavender lace bra above her loosened brown suspender skirt and black thighhighs, her normally cool face deeply flushed beneath warm amber wall light. The tufted crimson leather sofa anchors the lower-left foreground while warm shaded wall lamplight and dark wooden paneling on the right frame the private cafe break room.",
     "story": "打烊后的休息室只亮着角落一盏暖灯。夏目单手撑在深红沙发靠垫上，白衬衫顺着肩头松散滑开，向来冷静的琥珀色眼睛此刻写满了难得的动摇与羞怯。",
     "tags": [
       "natsume_cafe_uniform",
@@ -41,6 +41,32 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.28,
+      0.94,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tufted crimson leather lounge sofa armrest anchoring the left foreground",
+        "bbox": [
+          0.52,
+          0.02,
+          0.97,
+          0.26
+        ]
+      },
+      {
+        "caption": "warm shaded cafe staff lounge wall lamp and dark wooden locker edge on right",
+        "bbox": [
+          0.06,
+          0.74,
+          0.8,
+          0.98
+        ]
+      }
     ]
   }
 }

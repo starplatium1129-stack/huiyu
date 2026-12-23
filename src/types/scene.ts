@@ -29,6 +29,10 @@ export interface Scene {
   location?: string; weather?: string; emotion?: string
   recommendedSize?: string; animaCaption?: string; promptProse?: string
   identityTokensOverride?: string[]; identityProseOverride?: string
+  /** 可选：MOSS 单人场景主角色归一化位置框 [y1, x1, y2, x2]（0..1），与 mossObjects 搭配使用。 */
+  mossCharacterBox?: NormalizedBox
+  /** 可选：MOSS 场景前景/中景/背景具象道具区域框（仅 MOSS 布局模式生效，Anima/Krea 自动忽略）。 */
+  mossObjects?: BlueprintMossObject[]
   usage?: string[]; [k: string]: unknown
 }
 

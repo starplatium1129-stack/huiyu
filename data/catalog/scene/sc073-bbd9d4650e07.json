@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc073",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 52,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc073",
     "title": "温泉旅馆缘侧的雪见晚茶",
@@ -23,12 +23,12 @@
     "lighting": "室内纸门透出暖黄灯光与雪院冷青微光",
     "camera": "廊柱前景侧面七分身构图",
     "emotion": "难得松弛",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, dark navy goldfish yukata, dark crimson haori jacket draped over shoulders, sitting on wooden engawa veranda, legs tucked neatly, holding steaming ceramic teacup in both hands, offering small wagashi plate beside her, peaceful relaxed half-smile, looking at viewer, falling snow over Japanese rock garden, warm amber light spilling from shoji sliding doors behind, cool blue snowy dusk outside, wooden pillar foreground, cowboy shot",
+    "prompt": "1girl, solo, shiki_natsume, dark navy goldfish yukata, dark crimson haori jacket draped over shoulders, sitting on wooden engawa veranda, legs tucked neatly, holding steaming ceramic teacup in both hands, offering small wagashi plate beside her, peaceful relaxed half-smile, looking at viewer, falling snow over Japanese rock garden, warm amber light spilling from shoji sliding doors behind, cool blue snowy dusk outside, wooden pillar foreground, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Seated along the wooden veranda with a crimson haori draped over her navy yukata, she cradles a steaming ceramic teacup and invites you to share the quiet snowfall. Warm amber light from the paper sliding doors meets the cool blue winter snow drifting over the rock garden.",
-    "promptProse": "Framed past a weathered timber veranda post in the foreground, Shiki Natsume sits gracefully along the wooden engawa of a traditional hot-spring inn wearing her dark navy yukata beneath a warm crimson haori jacket. Cradling a steaming stoneware teacup in both hands beside a small wooden tray of wagashi sweets, she turns toward the viewer with rare, unguarded serenity as quiet snowflakes drift over the indigo rock garden outside, contrasting with the golden warmth spilling from the paper shoji screens at her back.",
+    "promptProse": "Framed past a weathered timber veranda post in the foreground, Shiki Natsume sits gracefully along the wooden engawa of a traditional hot-spring inn wearing her dark navy yukata beneath a warm crimson haori jacket. Cradling a steaming stoneware teacup in both hands beside a small wooden tray of wagashi sweets, she turns toward the viewer with rare, unguarded serenity as quiet snowflakes drift over the indigo rock garden outside, contrasting with the golden warmth spilling from the paper shoji screens at her back. A warm cedar veranda pillar anchors the left foreground while a steaming ceramic teacup at lower right overlooks the snow-dusted dry landscape garden glowing softly in cool twilight.",
     "story": "细雪无声落进庭院的青松和石灯笼上。披着暗红羽织的夏目坐在木质缘侧，双手捧着冒热气的粗陶茶杯，难得没讲一句毒舌，只是轻轻拍了拍身旁的座垫——「茶刚沏好，外头冷，坐近一点看雪吧。」",
     "tags": [
       "yukata",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered cedar veranda pillar framing the left foreground in warm shoji glow",
+        "bbox": [
+          0.02,
+          0.02,
+          0.96,
+          0.25
+        ]
+      },
+      {
+        "caption": "snow-dusted dry landscape rock garden and pine boughs in cool twilight on right",
+        "bbox": [
+          0.08,
+          0.72,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "steaming ceramic matcha bowl and cast-iron teapot resting on wooden veranda edge",
+        "bbox": [
+          0.74,
+          0.72,
+          0.97,
+          0.98
+        ]
+      }
     ]
   }
 }

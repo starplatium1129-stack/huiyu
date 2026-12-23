@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc036",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 46,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc036",
     "title": "极简美术馆白墙前的策展停步",
@@ -23,12 +23,12 @@
     "lighting": "高顶轨道射灯冷暖平衡光束",
     "camera": "极简建筑留白全身广角构图",
     "emotion": "清冷知性",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, ivory fitted cashmere turtleneck sweater, black high-waist front-slit maxi skirt, thin leather belt, pointed black low-heel pumps, one hand in skirt pocket, holding exhibition pamphlet in other hand, turning head calmly toward viewer, subtle poised smile, minimalist modern art gallery, tall white walls, large abstract oil canvas, focused ceiling track spotlights, glossy concrete floor reflections, negative space, full body",
+    "prompt": "1girl, solo, shiki_natsume, ivory fitted cashmere turtleneck sweater, black high-waist front-slit maxi skirt, thin leather belt, pointed black low-heel pumps, one hand in skirt pocket, holding exhibition pamphlet in other hand, turning head calmly toward viewer, subtle poised smile, minimalist modern art gallery, tall white walls, large abstract oil canvas, focused ceiling track spotlights, glossy concrete floor reflections, negative space, full body, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Standing amid the serene negative space of a minimalist white gallery in an ivory cashmere turtleneck and black high-waist maxi skirt, she holds an exhibition pamphlet and turns calmly to share a dry remark. Overhead track spotlights cast crisp sculptural pools of light across the polished concrete floor.",
-    "promptProse": "Composed with generous architectural breathing room inside a quiet contemporary art museum, Shiki Natsume pauses before a monumental framed canvas wearing a sleek ivory cashmere turtleneck tucked into a high-waisted black slit maxi skirt with a thin leather belt and low pointed pumps. Resting one hand lightly at her pocket and holding a folded gallery brochure in the other, she turns her head toward the viewer with cool, composed poise as crisp ceiling spotlights illuminate the white walls and cast subtle reflections across the smooth grey concrete floor.",
+    "promptProse": "Composed with generous architectural breathing room inside a quiet contemporary art museum, Shiki Natsume pauses before a monumental framed canvas wearing a sleek ivory cashmere turtleneck tucked into a high-waisted black slit maxi skirt with a thin leather belt and low pointed pumps. Resting one hand lightly at her pocket and holding a folded gallery brochure in the other, she turns her head toward the viewer with cool, composed poise as crisp ceiling spotlights illuminate the white walls and cast subtle reflections across the smooth grey concrete floor. Crisp minimalist architecture frames the tall white gallery hall: a framed abstract work anchors the upper left while high skylight beams slice diagonally across the right wall and polished concrete floor.",
     "story": "空旷的美术馆展厅安静得能听见鞋跟轻叩地面的回声。穿着米白羊绒衫配黑色长裙的夏目停在大幅油画前，翻着导览册回头望你一眼，语气平淡却带着兴致——「这幅画的留白处理得不错……别光顾着点头，待会儿考你感想。」",
     "tags": [
       "cashmere_turtleneck",
@@ -40,6 +40,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.26,
+      0.94,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "minimalist framed abstract canvas mounted on tall matte-white gallery wall",
+        "bbox": [
+          0.04,
+          0.02,
+          0.48,
+          0.24
+        ]
+      },
+      {
+        "caption": "high architectural skylight casting crisp geometric sunbeams across right wall",
+        "bbox": [
+          0.03,
+          0.76,
+          0.5,
+          0.98
+        ]
+      },
+      {
+        "caption": "polished pale concrete gallery floor and low oak viewing bench on lower right",
+        "bbox": [
+          0.72,
+          0.76,
+          0.97,
+          0.98
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc045",
-  "revision": 14,
+  "revision": 17,
   "sortOrder": 66,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc045",
     "title": "复古包厢半滑旗袍的折扇轻挑",
@@ -23,12 +23,12 @@
     "lighting": "暗红复古壁灯暖光与丝绸反光",
     "camera": "卡座低机位斜角七分身",
     "emotion": "微醺戏谑",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "adult, 1girl, solo, shiki_natsume, natsume_r18, natsume_official_qipao, red gold floral brocade china dress, top frog buttons unfastened showing collarbone and cleavage, high side slit parted wide across crossed thighs, black thighhighs, red heels, double buns loosened slightly, reclining lazily on deep burgundy velvet booth, holding folded wooden fan lifting lightly toward viewer chin, flushed tipsy cheeks, half-lidded teasing amber eyes, half-full wine glass on low lacquered table foreground, crimson wall sconce glow, dutch angle, cowboy shot",
+    "prompt": "1girl, solo, natsume_official_qipao, red gold floral brocade china dress, top frog buttons unfastened showing collarbone and cleavage, high side slit parted wide across crossed thighs, black thighhighs, red heels, double buns loosened slightly, reclining lazily on deep burgundy velvet booth, holding folded wooden fan lifting lightly toward viewer chin, flushed tipsy cheeks, half-lidded teasing amber eyes, half-full wine glass on low lacquered table foreground, crimson wall sconce glow, dutch angle, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Reclining across the velvet booth with the top frog buttons of her red-and-gold qipao undone and the high slit falling open along her black thighhighs, she lifts a folded wooden fan gently toward your chin with a tipsy, teasing gaze. Warm crimson sconce light gleams on the silk brocade and the wine glass on the table between you.",
-    "promptProse": "Framed at a languid diagonal across a low lacquered table holding a half-finished wine glass, Shiki Natsume reclines against a plush burgundy velvet booth in her red-and-gold brocade qipao. The top two silk frog clasps are undone to bare her collarbone and gentle cleavage, and the high side slit parts widely as she crosses her black-stockinged legs; flushed warmly from a glass of plum wine, she extends a closed wooden folding fan lightly toward the viewer's chin with a mischievous glint in her amber eyes beneath dim red wall sconces.",
+    "promptProse": "Framed at a languid diagonal across a low lacquered table holding a half-finished wine glass, Shiki Natsume reclines against a plush burgundy velvet booth in her red-and-gold brocade qipao. The top two silk frog clasps are undone to bare her collarbone and gentle cleavage, and the high side slit parts widely as she crosses her black-stockinged legs; flushed warmly from a glass of plum wine, she extends a closed wooden folding fan lightly toward the viewer's chin with a mischievous glint in her amber eyes beneath dim red wall sconces. Heavy crimson velvet drapery frames the left foreground while a low lacquered table with an amber lantern at lower right and carved vintage screens behind create moody warm-shadow lounge depth.",
     "story": "半杯梅酒下肚，夏目平日的冷淡化成了难得一见的慵懒笑意。她斜倚在深红丝绒卡座上，松开旗袍领口两枚盘扣，举起合拢的木骨折扇轻轻抬起你的下巴——「怎么，换个地方坐近一点，前辈就紧张得不会说话了？」",
     "tags": [
       "natsume_official_qipao",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy crimson velvet booth curtain draped along the left foreground frame",
+        "bbox": [
+          0.02,
+          0.02,
+          0.94,
+          0.26
+        ]
+      },
+      {
+        "caption": "low lacquered cocktail table with amber glass lantern and lacquered tray on right",
+        "bbox": [
+          0.6,
+          0.72,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "carved dark wood vintage screen backlit by warm golden lounge sconces at upper right",
+        "bbox": [
+          0.06,
+          0.73,
+          0.52,
+          0.98
+        ]
+      }
     ]
   }
 }

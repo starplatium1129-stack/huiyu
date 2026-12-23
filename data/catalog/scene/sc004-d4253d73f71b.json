@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc004",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc004",
     "title": "高架书脊间的午后偶遇",
@@ -23,12 +23,12 @@
     "lighting": "高窗通透侧逆窗光",
     "camera": "书架缝隙前景窥视中景",
     "emotion": "惊喜",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, yellow bowtie, grey plaid skirt, tiptoeing, reaching up, hand on book spine, surprised, blush, looking at viewer, library, tall wooden bookshelves, bookshelf gap foreground, warm afternoon light, sunlit aisle, floating dust, medium shot",
+    "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, yellow bowtie, grey plaid skirt, tiptoeing, reaching up, hand on book spine, surprised, blush, looking at viewer, library, tall wooden bookshelves, bookshelf gap foreground, warm afternoon light, sunlit aisle, floating dust, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Caught on tiptoe while pulling a heavy volume from the upper shelf, she freezes with one hand on the book spine and glances through the narrow aisle gap in flustered surprise. Bright window light pours down the corridor between the tall oak bookcases.",
-    "promptProse": "Framed through the vertical slot between two dark oak bookshelves in the foreground, Ayachi Nene stands on tiptoe in a sunlit library aisle wearing her Himematsu navy blazer and grey plaid skirt. Her right hand stretches upward to slide a clothbound book off a high shelf while her left steadies two notebooks against her waist; startled by the viewer's approach, she turns her head with wide purple eyes and a sudden pink blush. Clear afternoon sunlight streams from a tall window at the end of the corridor, brightening the polished floor and outlining her silver hair against the shadowed stacks.",
+    "promptProse": "Framed through the vertical slot between two dark oak bookshelves in the foreground, Ayachi Nene stands on tiptoe in a sunlit library aisle wearing her Himematsu navy blazer and grey plaid skirt. Her right hand stretches upward to slide a clothbound book off a high shelf while her left steadies two notebooks against her waist; startled by the viewer's approach, she turns her head with wide purple eyes and a sudden pink blush. Clear afternoon sunlight streams from a tall window at the end of the corridor, brightening the polished floor and outlining her silver hair against the shadowed stacks. Tall oak bookshelves packed with clothbound spines frame both the left and right foreground edges like a natural corridor, channeling a warm beam of sunlit dust motes against cool shaded stacks receding down the library aisle.",
     "story": "图书室深处的木书架隔开了走廊喧闹。你绕过拐角，正好撞见踮着脚够顶层文献的宁宁；听见动静她指尖一顿，抱着书惊慌回头，眼底很快又化开轻柔笑意——「呀、吓我一跳……那个，能不能帮我把这本拿下来？」",
     "tags": [
       "nene_school_uniform",
@@ -41,6 +41,32 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.15,
+      0.25,
+      0.94,
+      0.75
+    ],
+    "mossObjects": [
+      {
+        "caption": "foreground tall oak library bookshelf edge lined with clothbound book spines",
+        "bbox": [
+          0.04,
+          0.02,
+          0.96,
+          0.22
+        ]
+      },
+      {
+        "caption": "opposite wooden bookshelf stacked with dense academic volumes in warm shade",
+        "bbox": [
+          0.04,
+          0.78,
+          0.96,
+          0.98
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc052",
-  "revision": 5,
+  "revision": 8,
   "sortOrder": 75,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
   "data": {
     "id": "sc052",
     "title": "酒廊丝绒卡座的暗红礼服高撩",
@@ -23,12 +23,12 @@
     "lighting": "暗红复古壁灯与水晶杯折射暖芒",
     "camera": "卡座正面斜角俯仰七分身",
     "emotion": "微醺沉沦",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, deep wine-red velvet evening gown unzipped and slipped down to waist, bare breasts, nipples, velvet dress slit hiked high exposing bare hips and pussy, no panties, long black velvet opera gloves, black thighhighs, pearl drop earrings, reclining back into tufted burgundy velvet booth, one gloved hand gripping velvet skirt hem while other rests near throat, flushed tipsy face, half-lidded heated amber eyes, crystal wine glass foreground, warm crimson sconce lighting, velvet sheen, dutch angle, cowboy shot",
+    "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, deep wine-red velvet evening gown unzipped and slipped down to waist, bare breasts, nipples, velvet dress slit hiked high exposing bare hips and pussy, no panties, long black velvet opera gloves, black thighhighs, pearl drop earrings, reclining back into tufted burgundy velvet booth, one gloved hand gripping velvet skirt hem while other rests near throat, flushed tipsy face, half-lidded heated amber eyes, crystal wine glass foreground, warm crimson sconce lighting, velvet sheen, dutch angle, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Sinking back into the tufted velvet booth with her wine-red gown slipped below her bare breasts and its high slit gathered up by one black-gloved hand, she holds your gaze with heated, tipsy amber eyes. Warm crimson sconce light glows across the velvet folds and pearl earrings.",
-    "promptProse": "Framed at a lush tilted angle past a crystal wine glass inside a curtained vintage lounge booth, Shiki Natsume sinks back against deep burgundy tufted velvet. Her wine-red velvet evening gown has slipped past her shoulders to bare her breasts while one black opera-gloved hand gathers the high slit high up her waist, exposing her bare lower body above black thighhighs. Flushed warmly with wine, she parts her lips beneath dim amber-red wall sconces that catch her pearl drop earrings and the plush velvet sheen.",
+    "promptProse": "Framed at a lush tilted angle past a crystal wine glass inside a curtained vintage lounge booth, Shiki Natsume sinks back against deep burgundy tufted velvet. Her wine-red velvet evening gown has slipped past her shoulders to bare her breasts while one black opera-gloved hand gathers the high slit high up her waist, exposing her bare lower body above black thighhighs. Flushed warmly with wine, she parts her lips beneath dim amber-red wall sconces that catch her pearl drop earrings and the plush velvet sheen. Tufted crimson velvet and a warm brass sconce frame the left alcove while a flickering votive candle and crystal coupe glass on the lower-right table cast intimate golden highlights against deep shadows.",
     "story": "丝绒厚帘拉合后隔绝了大厅的低语。暗红露背长裙滑落腰际，夏目戴着黑丝绒长手套指尖勾住高撩的裙摆，斜倚在深红卡座里气息微热，往日的冷静在暗红壁灯下彻底融化。",
     "tags": [
       "velvet_gown",
@@ -41,6 +41,32 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.08,
+      0.19,
+      0.94,
+      0.81
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep wine-red tufted velvet booth backrest and brass wall sconce on left",
+        "bbox": [
+          0.08,
+          0.01,
+          0.82,
+          0.17
+        ]
+      },
+      {
+        "caption": "dim marble cocktail table with crystal coupe glass and flickering votive candle",
+        "bbox": [
+          0.52,
+          0.83,
+          0.96,
+          0.99
+        ]
+      }
     ]
   }
 }

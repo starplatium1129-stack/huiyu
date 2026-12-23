@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc260",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 17,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc260",
     "title": "窗边交握双手的请求",
@@ -23,12 +23,12 @@
     "lighting": "明朗蓝天侧窗自然光",
     "camera": "窗边正面胸上横幅特写",
     "emotion": "恳切羞怯",
-    "recommendedSize": "1344×768",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, nene_sailor_uniform, grey sailor collar, white short-sleeve sailor shirt, gold ribbon bow, clasped hands at chest, leaning slightly forward, pleading eyes, slight blush, parted lips, looking at viewer, sunlit classroom, open window behind, blue sky, green trees outside, empty desks, clear daylight, front view, upper body, close-up",
+    "prompt": "1girl, solo, ayachi_nene, nene_sailor_uniform, grey sailor collar, white short-sleeve sailor shirt, gold ribbon bow, clasped hands at chest, leaning slightly forward, pleading eyes, slight blush, parted lips, looking at viewer, sunlit classroom, open window behind, blue sky, green trees outside, empty desks, clear daylight, front view, upper body, close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Clasping both hands tightly before her chest in her summer grey-collar sailor uniform, she leans slightly closer with earnest, pleading purple eyes. Crisp daylight from the classroom window behind her edges her silver hair against the summer sky and green trees.",
-    "promptProse": "Framed in an intimate horizontal chest-up close-up inspired by classic visual novel event CGs, Ayachi Nene faces the viewer beside a bright classroom window. Dressed in her Himematsu summer uniform with a crisp white short-sleeved shirt, grey sailor collar, and gold ribbon bow, she clasps both hands together near her chest and leans forward with wide, pleading violet eyes and a soft blush. Clear afternoon sunlight from the blue sky and green treetops outside softly illuminates the side of her face and brightens the edges of her silver hair and ahoge.",
+    "promptProse": "Framed in an intimate horizontal chest-up close-up inspired by classic visual novel event CGs, Ayachi Nene faces the viewer beside a bright classroom window. Dressed in her Himematsu summer uniform with a crisp white short-sleeved shirt, grey sailor collar, and gold ribbon bow, she clasps both hands together near her chest and leans forward with wide, pleading violet eyes and a soft blush. Clear afternoon sunlight from the blue sky and green treetops outside softly illuminates the side of her face and brightens the edges of her silver hair and ahoge. Empty wooden desks anchor the left foreground while an open summer classroom window on the right opens onto vivid blue sky and swaying green foliage, casting crisp daylight rim highlights.",
     "story": "窗外是耀眼的夏日蓝天和摇曳的绿荫。换上夏季水手服的宁宁在课桌旁双手交握在胸前，轻轻向前倾身，声音小得几乎融进蝉鸣里——「拜托你了……这件事，我真的只能找你商量。」",
     "tags": [
       "nene_sailor_uniform",
@@ -41,6 +41,32 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.28,
+      0.94,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "open sunlit classroom window framing bright summer sky and swaying green trees",
+        "bbox": [
+          0.04,
+          0.74,
+          0.76,
+          0.98
+        ]
+      },
+      {
+        "caption": "empty wooden school desk corner and sunlit chalk rail softly blurred on left",
+        "bbox": [
+          0.54,
+          0.02,
+          0.96,
+          0.26
+        ]
+      }
     ]
   }
 }

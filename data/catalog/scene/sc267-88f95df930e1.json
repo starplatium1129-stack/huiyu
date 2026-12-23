@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc267",
-  "revision": 7,
+  "revision": 10,
   "sortOrder": 39,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
   "data": {
     "id": "sc267",
     "title": "社办木桌的魔女回眸",
@@ -23,12 +23,12 @@
     "lighting": "社办台灯暖黄侧光与柔暗投影",
     "camera": "后视斜角仰拍横幅构图",
     "emotion": "羞耻动情",
-    "recommendedSize": "1344×768",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, nene_witch_canonical, witch hat, pink striped hat ribbon, criss-cross halter crop top, strap between breasts, striped bow, bare back, bare midriff, detached sleeves, black wrist cuffs with pink stripes, black pleated skirt lifted high, bottomless, no panties, raised ass, exposed pussy, asymmetrical striped thighhighs, standing on floor bending over wooden clubroom desk, upper body resting on desk, looking back over shoulder at viewer, heavy blush, parted lips, panting, warm desk lamp lighting, soft shadows, from behind, ass focus, medium shot",
+    "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, nene_witch_canonical, witch hat, pink striped hat ribbon, criss-cross halter crop top, strap between breasts, striped bow, bare back, bare midriff, detached sleeves, black wrist cuffs with pink stripes, black pleated skirt lifted high, bottomless, no panties, raised ass, exposed pussy, asymmetrical striped thighhighs, standing on floor bending over wooden clubroom desk, upper body resting on desk, looking back over shoulder at viewer, heavy blush, parted lips, panting, warm desk lamp lighting, soft shadows, from behind, ass focus, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "generic witch dress, plain black dress, full-length gown, kneeling on table, all fours on table, standing straight, lying on back",
     "animaCaption": "Standing on the floor and leaning her upper body across the wooden clubroom desk with her black skirt lifted high over her bare hips, she turns back over her shoulder with flushed cheeks and parted lips. Warm lamp light skims across her bare back and striped stockings.",
-    "promptProse": "Composed from behind at a dramatic horizontal event-CG angle inside the quiet evening clubroom, Ayachi Nene stands on the floor and bends her upper body forward onto the worn wooden desk. She wears her canonical witch hat, criss-cross halter top, pink-striped wrist cuffs, and asymmetrical striped thighhighs while her black pleated skirt is gathered high above her bare back and raised hips, leaving her bottomless. Turning her head back over one shoulder with flushed cheeks, misty violet eyes, and parted lips, she catches the soft warm glow of a nearby desk lamp.",
+    "promptProse": "Composed from behind at a dramatic horizontal event-CG angle inside the quiet evening clubroom, Ayachi Nene stands on the floor and bends her upper body forward onto the worn wooden desk. She wears her canonical witch hat, criss-cross halter top, pink-striped wrist cuffs, and asymmetrical striped thighhighs while her black pleated skirt is gathered high above her bare back and raised hips, leaving her bottomless. Turning her head back over one shoulder with flushed cheeks, misty violet eyes, and parted lips, she catches the soft warm glow of a nearby desk lamp. The oak clubroom table anchors the lower-left foreground while warm shaded pendant light and dark timber bookshelves on the right create intimate after-hours depth.",
     "story": "夜色里的社办只亮着角落一盏暖黄台灯。身着魔女服的宁宁双手伏在木桌边缘，掀起裙摆回头望向身后的你，呼吸急促得连话音都碎在唇边。",
     "tags": [
       "nene_witch_canonical",
@@ -41,6 +41,32 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.08,
+      0.19,
+      0.94,
+      0.81
+    ],
+    "mossObjects": [
+      {
+        "caption": "scratched oak clubroom wooden table surface with open antique notebook on left",
+        "bbox": [
+          0.48,
+          0.01,
+          0.94,
+          0.17
+        ]
+      },
+      {
+        "caption": "warm shaded pendant lamp and shadowed clubroom bookshelves receding on right",
+        "bbox": [
+          0.06,
+          0.83,
+          0.82,
+          0.99
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc009",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 7,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc009",
     "title": "画室午后的松节油与淡紫颜料",
@@ -23,12 +23,12 @@
     "lighting": "天窗斜射暖白自然光",
     "camera": "画架与调色板前景中景",
     "emotion": "俏皮害羞",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, cream chunky knit off-shoulder sweater, caramel corduroy pinafore dress, wool beret, paint smudge on cheek, holding paintbrush, palette, leaning beside wooden easel, head tilt, amused blush, looking at viewer, art studio, easel foreground, canvas, skylight sunlight, warm dust particles, medium shot",
+    "prompt": "1girl, solo, ayachi_nene, cream chunky knit off-shoulder sweater, caramel corduroy pinafore dress, wool beret, paint smudge on cheek, holding paintbrush, palette, leaning beside wooden easel, head tilt, amused blush, looking at viewer, art studio, easel foreground, canvas, skylight sunlight, warm dust particles, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Peeking past the edge of a wooden easel with a dab of lilac paint on her cheek, she holds a wet brush aloft and tilts her head in flustered amusement. Tall studio skylights cast crisp warm sunlight across her chunky cream knit sweater and caramel corduroy straps.",
-    "promptProse": "Framed past the blurred edge of a paint-stained wooden easel and canvas in the foreground, Ayachi Nene stands in a bright attic art studio wearing a cozy cream chunky-knit sweater layered under a caramel corduroy pinafore dress and a soft beret. Holding a wooden palette in one hand and a fine brush in the other, she leans slightly around the easel with an accidental streak of pale violet paint across one cheek, blushing when you point it out. Slanted natural light pours from high atelier skylights, catching dust motes, glass jars of brushes, and the textured ribs of her corduroy dress.",
+    "promptProse": "Framed past the blurred edge of a paint-stained wooden easel and canvas in the foreground, Ayachi Nene stands in a bright attic art studio wearing a cozy cream chunky-knit sweater layered under a caramel corduroy pinafore dress and a soft beret. Holding a wooden palette in one hand and a fine brush in the other, she leans slightly around the easel with an accidental streak of pale violet paint across one cheek, blushing when you point it out. Slanted natural light pours from high atelier skylights, catching dust motes, glass jars of brushes, and the textured ribs of her corduroy dress. The paint-flecked edge of a wooden easel anchors the lower-left foreground, paint jars and studio clutter sit softly blurred on the lower right, and tall studio skylights wash the attic room in warm sunlit contrast against cool shaded rafters.",
     "story": "顶楼画室飘着淡淡的松节油味。宁宁原本专心给背景调色，被你提醒脸颊蹭到了淡紫颜料，捏着画笔手足无措地侧过头，越想擦反而把鼻尖也抹了一点——「别、别光顾着笑啦，帮我递一下干净手帕嘛！」",
     "tags": [
       "knit_sweater",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.15,
+      0.24,
+      0.94,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "foreground wooden studio easel edge and stretched linen canvas corner",
+        "bbox": [
+          0.46,
+          0.02,
+          0.97,
+          0.22
+        ]
+      },
+      {
+        "caption": "oil paint tubes, glass turpentine jars, and wooden stool on the right",
+        "bbox": [
+          0.6,
+          0.78,
+          0.97,
+          0.98
+        ]
+      },
+      {
+        "caption": "tall angled studio skylight pouring crisp afternoon sunlight through dust motes",
+        "bbox": [
+          0.02,
+          0.74,
+          0.36,
+          0.98
+        ]
+      }
     ]
   }
 }

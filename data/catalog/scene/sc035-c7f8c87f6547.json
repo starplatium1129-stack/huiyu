@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc035",
-  "revision": 10,
+  "revision": 12,
   "sortOrder": 45,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc035",
     "title": "打烊烘豆吧台的虹吸壶手冲",
@@ -23,12 +23,12 @@
     "lighting": "吧台暖黄吊灯聚光与酒精灯火苗",
     "camera": "虹吸玻璃壶前景平视半身中景",
     "emotion": "专注沉静",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, black dress shirt with rolled-up sleeves, vintage dark brown canvas barista apron, leather wristwatch, stirring glass siphon coffee brewer with bamboo paddle, focused calm expression looking down at swirling coffee, glass siphon flask and glowing burner flame foreground, warm pendant lamp overhead, rising steam, dark polished wooden coffee counter, brass espresso tools behind, medium shot",
+    "prompt": "1girl, solo, shiki_natsume, black dress shirt, rolled-up sleeves, brown canvas apron, barista apron, leather wristwatch, holding bamboo paddle, stirring siphon coffee, looking down, focused expression, calm, glass siphon coffee brewer, glowing burner flame, rising steam, dark wooden counter, warm pendant lamp, brass espresso tools, dim cafe interior, medium shot, shallow depth of field, blurred background, photo background",
     "negative": "",
-    "animaCaption": "With the sleeves of her black shirt rolled neatly above her wrists under a dark canvas barista apron, she gently stirs the upper chamber of a glass siphon brewer in calm concentration. Warm pendant light and the tiny blue-amber burner flame glint off the glass, rising steam, and her focused golden eyes.",
-    "promptProse": "Framed across a gleaming glass vacuum siphon coffee brewer set in the near foreground on a dark wood counter, Shiki Natsume prepares a late-night brew after closing time. Wearing a crisp black shirt with rolled sleeves, a vintage brown canvas barista apron, and a thin leather watch, she holds a bamboo paddle to stir the dark swirling coffee in the upper glass cylinder, her amber eyes lowered in tranquil focus. A low warm pendant lamp and the glowing burner flame beneath the flask carve golden highlights through the rising steam against the shadowed shelves of Café Stella.",
+    "animaCaption": "With her black dress shirt sleeves rolled neatly above her wrists under a vintage dark brown canvas barista apron, she gently stirs the upper chamber of a glass siphon brewer with a bamboo paddle in tranquil focus. Warm pendant light and the glowing burner flame glint off the glass, rising steam, and her lowered golden eyes.",
+    "promptProse": "Framed across a gleaming glass vacuum siphon coffee brewer resting in the left foreground on a dark polished wood counter, Shiki Natsume prepares a quiet late-night pour after closing time. Wearing a crisp black dress shirt with rolled-up sleeves, a vintage dark brown canvas barista apron, and a thin leather wristwatch, she leans slightly forward holding a bamboo paddle to stir the dark swirling coffee in the upper glass chamber, her golden eyes lowered in calm concentration. Above center, a low warm brass pendant lamp bathes her shoulders in amber light against the cool shadowed depth of Café Stella; on the right background, shelves of dark glass jars and polished brass espresso tools soften into creamy blurred bokeh. A glowing glass siphon brewer over an amber spirit flame anchors the lower-left foreground while dark walnut shelves of roasted bean jars recede on the right under warm Edison bulbs and cool midnight window reflections.",
     "story": "打烊后的咖啡馆安静得能听见虹吸壶咕嘟冒泡的声音。挽起黑衬衫袖口的夏目神情专注地用竹棒轻搅上壶液面，暖黄吊灯在玻璃壁和蒸汽间折射出温柔光泽——「最后这一壶是给你留的，趁热喝，凉了会发酸。」",
     "tags": [
       "barista_apron",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing glass siphon coffee brewer over amber flame in the left foreground",
+        "bbox": [
+          0.46,
+          0.02,
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark walnut roastery shelves lined with glass bean jars and brass canisters",
+        "bbox": [
+          0.06,
+          0.72,
+          0.84,
+          0.98
+        ]
+      },
+      {
+        "caption": "warm vintage Edison pendant bulbs glowing softly above the left bar counter",
+        "bbox": [
+          0.02,
+          0.02,
+          0.34,
+          0.27
+        ]
+      }
     ]
   }
 }

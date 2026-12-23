@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc051",
-  "revision": 12,
+  "revision": 15,
   "sortOrder": 74,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
   "data": {
     "id": "sc051",
     "title": "打烊吧台大理石面的咖啡师围裙",
@@ -23,12 +23,12 @@
     "lighting": "单盏黄铜吊灯聚光与深暗吧台背景",
     "camera": "吧台正面平视中景",
     "emotion": "羞怯顺从",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, naked apron, dark brown canvas barista apron loosely draped with neck strap unhooked on one side, exposed bare breasts, nipples, bare shoulders, no underwear, pussy visible between parted thighs, black thighhighs, two red hairclips, sitting perched on polished marble coffee counter, hands resting back on cool marble, black shirt discarded on bar stool beside her, heavy crimson blush, shy averted-then-returning golden eyes, dark closed cafe, focused warm brass pendant lamp overhead, dramatic spotlight glow, medium shot",
+    "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, naked apron, dark brown canvas barista apron loosely draped with neck strap unhooked on one side, exposed bare breasts, nipples, bare shoulders, no underwear, pussy visible between parted thighs, black thighhighs, two red hairclips, sitting perched on polished marble coffee counter, hands resting back on cool marble, black shirt discarded on bar stool beside her, heavy crimson blush, shy averted-then-returning golden eyes, dark closed cafe, focused warm brass pendant lamp overhead, dramatic spotlight glow, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Seated atop the cool marble Café Stella counter wearing only her unfastened brown canvas barista apron and black thighhighs, she braces both hands behind her with a crimson blush. A single warm brass pendant lamp turns her silhouette into an intimate spotlight against the darkened shelves.",
-    "promptProse": "Composed straight-on across the quiet darkened room of Café Stella long after closing, Shiki Natsume sits perched atop the polished marble counter while her black shirt rests folded on a bar stool beside her. Wearing only her dark brown canvas barista apron with one shoulder strap unfastened so the heavy cloth slips aside across her bare breasts and parts naturally between her black-stockinged thighs, she leans back on her palms with deeply flushed cheeks under the focused golden cone of a single hanging brass lamp.",
+    "promptProse": "Composed straight-on across the quiet darkened room of Café Stella long after closing, Shiki Natsume sits perched atop the polished marble counter while her black shirt rests folded on a bar stool beside her. Wearing only her dark brown canvas barista apron with one shoulder strap unfastened so the heavy cloth slips aside across her bare breasts and parts naturally between her black-stockinged thighs, she leans back on her palms with deeply flushed cheeks under the focused golden cone of a single hanging brass lamp. The dark marble cafe counter anchors the lower-left foreground while the chrome espresso machine and stacked porcelain cups glint on the right under a warm under-shelf glow against cool dark glass.",
     "story": "咖啡馆彻底拉下卷帘门，只剩吧台上方一盏黄铜吊灯投下温暖光圈。脱去黑衬衫、只披着微松帆布围裙的夏目坐上微凉的大理石台面，双手撑在身侧耳根通红，却依然认真迎着你的目光。",
     "tags": [
       "naked_apron",
@@ -40,6 +40,32 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.08,
+      0.18,
+      0.94,
+      0.82
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished dark marble cafe bar counter with chrome espresso portafilter below left",
+        "bbox": [
+          0.5,
+          0.01,
+          0.94,
+          0.17
+        ]
+      },
+      {
+        "caption": "chrome espresso machine silhouette and stacked white porcelain cups on right",
+        "bbox": [
+          0.42,
+          0.83,
+          0.9,
+          0.99
+        ]
+      }
     ]
   }
 }

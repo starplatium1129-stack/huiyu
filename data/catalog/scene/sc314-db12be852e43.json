@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc314",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 93,
   "createdAt": "2026-12-20T06:40:00.000000000+00:00",
-  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc314",
     "title": "粉彩笔触 · 掌心星芒绘本海报",
@@ -23,7 +23,7 @@
     "lighting": "掌心发光星晶近距暖光与粉彩漫射天光",
     "camera": "半身居中绘本概念肖像与抽象笔触背景",
     "emotion": "温柔专注",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
     "prompt": "1girl, solo, ayachi_nene, white_hair, low_twintails, purple_eyes, ahoge, pink_hair_ribbons, white dress, black trim, hands up, holding glowing gem, glowing violet crystal, close to chest, blush, closed mouth, gentle expression, looking at viewer, sketchy painterly style, abstract background, pastel shapes, green and yellow brush strokes, dreamy whimsical atmosphere, colorful, medium shot",
     "negative": "photorealistic room, cluttered interior, harsh shadows, dark horror, watermark, text",
@@ -46,6 +46,32 @@
       "艺术海报",
       "壁纸级",
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "expressive pastel mint-green and butter-yellow painterly brush strokes on upper left",
+        "bbox": [
+          0.04,
+          0.02,
+          0.5,
+          0.21
+        ]
+      },
+      {
+        "caption": "dreamy blossom-pink abstract gouache shapes drifting along the right canvas margin",
+        "bbox": [
+          0.18,
+          0.79,
+          0.82,
+          0.98
+        ]
+      }
     ]
   }
 }

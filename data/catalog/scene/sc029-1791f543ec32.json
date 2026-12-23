@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc029",
-  "revision": 13,
+  "revision": 16,
   "sortOrder": 33,
   "createdAt": null,
-  "updatedAt": "2026-11-27T18:23:21.070268500+00:00",
+  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
   "data": {
     "id": "sc029",
     "title": "雾气盥洗镜前的贴镜回望",
@@ -23,12 +23,12 @@
     "lighting": "镜顶磨砂暖白灯与水珠高光",
     "camera": "后侧镜面双视七分身构图",
     "emotion": "羞耻迷离",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, nude, wet skin, glistening water droplets, pink hair ribbon remaining in damp silver hair, standing in warm tiled bathroom, hands resting lightly on ceramic wall tiles, arched bare back, ass, looking back over bare shoulder at viewer, heavy blush, parted lips, misty purple eyes, warm overhead bathroom light, rising bath steam, from behind, three quarter back view, cowboy shot",
+    "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, nude, wet skin, glistening water droplets, pink hair ribbon remaining in damp silver hair, standing in warm tiled bathroom, hands resting lightly on ceramic wall tiles, arched bare back, ass, looking back over bare shoulder at viewer, heavy blush, parted lips, misty purple eyes, warm overhead bathroom light, rising bath steam, from behind, three quarter back view, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "mirror, reflection, glass, pressed against glass, 2girls, multiple girls",
     "animaCaption": "Standing barefoot in the steamy tiled bathroom with both palms resting lightly against the warm ceramic wall, she looks back over her glistening wet shoulder with parted lips and a deep blush. Soft overhead bath light traces her arched bare back through curling steam.",
-    "promptProse": "Composed from a three-quarter rear angle inside a warm steam-filled tiled bathroom, Ayachi Nene stands completely nude save for a damp pink ribbon still threaded through her silver hair. Resting her palms lightly against the condensation-beaded ceramic wall tiles, she turns back over her bare shoulder toward the viewer with heavily flushed cheeks and misty purple eyes while fine droplets gleam along her curved spine beneath warm overhead light.",
+    "promptProse": "Composed from a three-quarter rear angle inside a warm steam-filled tiled bathroom, Ayachi Nene stands completely nude save for a damp pink ribbon still threaded through her silver hair. Resting her palms lightly against the condensation-beaded ceramic wall tiles, she turns back over her bare shoulder toward the viewer with heavily flushed cheeks and misty purple eyes while fine droplets gleam along her curved spine beneath warm overhead light. The steam-beaded vanity mirror frame anchors the left foreground while warm vanity sconces on the upper right and a folded towel on the porcelain counter below soften the misty cool-tiled bathroom depth.",
     "story": "温热的水汽把整面盥洗镜蒙上一层薄雾。宁宁赤身站在镜前，掌心撑着微凉镜面抹开一小片清晰的亮斑，透过镜子里朦胧的倒影与你四目相对，连肩胛骨都染上了一层浅粉。",
     "tags": [
       "nude",
@@ -41,6 +41,32 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.08,
+      0.18,
+      0.94,
+      0.82
+    ],
+    "mossObjects": [
+      {
+        "caption": "steam-fogged vanity mirror edge glistening with condensation droplets on left",
+        "bbox": [
+          0.06,
+          0.01,
+          0.82,
+          0.17
+        ]
+      },
+      {
+        "caption": "warm frosted vanity bulb sconce glowing softly through rising bath steam on right",
+        "bbox": [
+          0.06,
+          0.83,
+          0.82,
+          0.99
+        ]
+      }
     ]
   }
 }

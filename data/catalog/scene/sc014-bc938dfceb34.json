@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc014",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 9,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc014",
     "title": "夏祭灯影里的捞金鱼水袋",
@@ -23,12 +23,12 @@
     "lighting": "纸灯笼暖橙水光与池面折射",
     "camera": "低机位贴水面斜角近景",
     "emotion": "雀跃",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, cream wisteria print yukata, pale pink sheer obi sash, hair flower, crouching beside goldfish tank, holding plastic bag with goldfish, sparkling eyes, happy smile, water ripples, splashing water, wooden festival stall, glowing paper lanterns, lantern reflections on water, summer night festival, low angle, medium shot",
+    "prompt": "1girl, solo, ayachi_nene, cream wisteria print yukata, pale pink sheer obi sash, hair flower, crouching beside goldfish tank, holding plastic bag with goldfish, sparkling eyes, happy smile, water ripples, splashing water, wooden festival stall, glowing paper lanterns, lantern reflections on water, summer night festival, low angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Crouching beside the lantern-lit goldfish pool in her cream wisteria yukata, she lifts a clear water bag holding a bright red goldfish toward you with sparkling eyes. Warm orange lantern light ripples across the water surface and lights her smiling face from below.",
-    "promptProse": "Framed low just above the shimmering wooden basin of a summer festival goldfish stall, Ayachi Nene crouches in a cream yukata adorned with trailing purple wisteria blossoms and a soft pink sheer obi sash. Holding up a clear water-filled plastic bag with a tiny crimson goldfish darting inside, she beams brightly at the viewer while droplets still sparkle on her fingertips from the torn paper scoop. Rows of paper festival lanterns glow warm amber behind her, sending dancing golden caustic reflections upward across her chin, kimono sleeves, and the dark rippling water.",
+    "promptProse": "Framed low just above the shimmering wooden basin of a summer festival goldfish stall, Ayachi Nene crouches in a cream yukata adorned with trailing purple wisteria blossoms and a soft pink sheer obi sash. Holding up a clear water-filled plastic bag with a tiny crimson goldfish darting inside, she beams brightly at the viewer while droplets still sparkle on her fingertips from the torn paper scoop. Rows of paper festival lanterns glow warm amber behind her, sending dancing golden caustic reflections upward across her chin, kimono sleeves, and the dark rippling water. Glowing festival paper lanterns line the top of the frame while the rippling wooden goldfish tank reflects warm amber light along the lower edge against the deep indigo summer night crowd softly blurred behind.",
     "story": "捞金鱼的纸网刚破了一角，那尾小红金鱼就险险滑进了碗里。宁宁蹲在水池边把装好水的透明小袋子高高举到灯笼光下，眼睛亮得比远处烟火还耀眼——「捞到了！你看它游得多快，我们一起给它取个名字吧？」",
     "tags": [
       "yukata",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.19,
+      0.22,
+      0.93,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden festival goldfish tank rippling with warm lantern reflections below",
+        "bbox": [
+          0.76,
+          0.02,
+          0.98,
+          0.21
+        ]
+      },
+      {
+        "caption": "glowing red and cream festival paper lanterns strung overhead in dusk sky",
+        "bbox": [
+          0.02,
+          0.02,
+          0.17,
+          0.98
+        ]
+      },
+      {
+        "caption": "stacked paper poi scoops and wooden stall beam along the right edge",
+        "bbox": [
+          0.58,
+          0.79,
+          0.96,
+          0.98
+        ]
+      }
     ]
   }
 }

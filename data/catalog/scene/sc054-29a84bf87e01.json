@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc054",
-  "revision": 9,
+  "revision": 13,
   "sortOrder": 77,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
   "data": {
     "id": "sc054",
     "title": "顶层酒店雨夜落地窗的月光坦诚",
@@ -23,12 +23,12 @@
     "lighting": "窗外冷银城光强轮廓与床头暖灯柔拂",
     "camera": "全身斜角大景深雕塑光影构图",
     "emotion": "坦然深情",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, nude, two red hairclips, thin silver bracelet, discarded midnight-blue silk robe pooled on floor at feet, standing barefoot beside towering rain-streaked floor-to-ceiling window, turning gracefully three-quarter front toward viewer, bare breasts, nipples, navel, pussy, calm tender smile, subtle blush, glistening golden eyes, luxury high-rise hotel suite, blurred city lights and silver rain droplets outside glass, cool silver rim lighting tracing body silhouette, soft warm bedside lamp key light on face, full body",
+    "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, nude, two red hairclips, silver bracelet, standing barefoot, beside floor-to-ceiling window, three-quarter view, looking at viewer, bare breasts, nipples, navel, pussy, discarded midnight-blue silk robe, pooled at feet, calm tender smile, subtle blush, glistening golden eyes, luxury hotel suite, rain-streaked window, blurred city lights, night rain, silver rim lighting, warm bedside lamp light, full body, shallow depth of field, photo background, blurred background",
     "negative": "cropped feet, day",
-    "animaCaption": "Standing barefoot beside the rain-streaked floor-to-ceiling hotel window with her midnight-blue silk robe pooled at her feet, she turns toward you with a calm, deeply affectionate smile. Cool silver city rainlight sculpts her nude silhouette while a distant bedside lamp softly warms her face.",
-    "promptProse": "Composed in a sweeping vertical full-body frame inside a high-rise hotel suite at night, Shiki Natsume stands barefoot beside a towering floor-to-ceiling window dotted with glowing raindrops, her midnight-blue silk robe slipped into a soft pool around her ankles. Completely nude save for her twin red hairclips and a delicate silver bracelet, she turns three-quarters toward the viewer with rare, unhurried tenderness as cool silver skyline light traces a luminous rim down her silhouette and a warm bedside lamp gently lights her face.",
+    "animaCaption": "Standing barefoot beside the rain-streaked floor-to-ceiling hotel window with her midnight-blue silk robe pooled around her ankles, she turns three-quarters toward you with a calm, deeply affectionate smile. Cool silver city rainlight sculpts her nude silhouette while a warm bedside lamp softly illuminates her face.",
+    "promptProse": "Composed in a tall intimate full-body vertical frame inside a high-rise hotel suite at night, Shiki Natsume stands barefoot beside a towering floor-to-ceiling window streaked with glowing raindrops, her midnight-blue silk robe slipped into a soft pool around her ankles. Completely nude save for her twin red hairclips and a thin silver bracelet, she turns three-quarters toward the viewer with a calm, tender smile and glistening golden eyes. On the left, cool silver skyline light and blurred rainy city bokeh through the tall glass trace a luminous rim down her silhouette, while a warm amber bedside lamp from the right softly models her face and collarbone in shallow focus. Rain-beaded floor-to-ceiling penthouse glass opens onto a shimmering midnight skyline along the left while sheer drapery and soft amber hotel lamplight frame the right edge in sculptural rim contrast.",
     "story": "暗蓝真丝睡袍顺着脚踝滑落在地。三十层高空的雨夜灯火在落地窗外化成一片银蓝光海，夏目只留发间两枚红色发夹，转过身来坦然望进你眼底，神情平静而温柔——「既然决定把以后都交给你，就没有什么需要藏起来的了。」",
     "tags": [
       "nude",
@@ -40,6 +40,32 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.08,
+      0.18,
+      0.94,
+      0.82
+    ],
+    "mossObjects": [
+      {
+        "caption": "floor-to-ceiling rain-streaked penthouse glass overlooking glowing night skyline",
+        "bbox": [
+          0.06,
+          0.01,
+          0.86,
+          0.17
+        ]
+      },
+      {
+        "caption": "sheer silver-grey curtain panel and warm bedside lamp glow along right margin",
+        "bbox": [
+          0.06,
+          0.83,
+          0.86,
+          0.99
+        ]
+      }
     ]
   }
 }

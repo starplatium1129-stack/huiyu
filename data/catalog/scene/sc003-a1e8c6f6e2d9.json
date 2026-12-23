@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc003",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc003",
     "title": "只告诉你的天台秘密",
@@ -23,12 +23,12 @@
     "lighting": "低角暖金逆光与长影",
     "camera": "铁丝网前景过肩斜角中景",
     "emotion": "信任",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, yellow bowtie, grey plaid skirt, leaning against chain-link fence, hand on fence, windblown hair, looking at viewer, fond smile, slight blush, rooftop, wire fence foreground, orange sky, dramatic clouds, warm rim light, long shadows, dutch angle, medium shot",
+    "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, yellow bowtie, grey plaid skirt, leaning against chain-link fence, hand on fence, windblown hair, looking at viewer, fond smile, slight blush, rooftop, wire fence foreground, orange sky, dramatic clouds, warm rim light, long shadows, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Resting one shoulder against the rooftop fence while the evening wind lifts her hair across her cheek, she tilts her head close and smiles as if sharing a secret only you may hear. Warm orange sunset light carves bright gold along the wire mesh and her silver strands.",
-    "promptProse": "Shot at a slight diagonal angle with the metal diamonds of a rooftop chain-link fence framing the near edge, Ayachi Nene leans back against the railing in her navy blazer and yellow bowtie. One hand hooks lightly into the wire mesh while her other hand tucks windblown strands of silver hair behind her ear, her purple eyes fixed softly on the viewer with an unguarded smile. Beyond the fence, a vast autumn sunset burns amber and violet across drifting clouds, sending warm rim light along her profile and stretching long shadows across the weathered concrete floor.",
+    "promptProse": "Shot at a slight diagonal angle with the metal diamonds of a rooftop chain-link fence framing the near edge, Ayachi Nene leans back against the railing in her navy blazer and yellow bowtie. One hand hooks lightly into the wire mesh while her other hand tucks windblown strands of silver hair behind her ear, her purple eyes fixed softly on the viewer with an unguarded smile. Beyond the fence, a vast autumn sunset burns amber and violet across drifting clouds, sending warm rim light along her profile and stretching long shadows across the weathered concrete floor. A softly blurred chain-link rooftop fence cuts diagonally across the left foreground, catching fiery orange sunset highlights, while dramatic amber clouds and cool violet dusk shadows stretch across the right skyline in crisp shallow depth of field.",
     "story": "放学后的天台吹着微凉的晚风。宁宁背靠在被夕阳烤暖的铁丝网边，伸手按住吹乱的发梢，把那句藏了很久的心事轻声说出口——「其实啊，以前我总觉得保守秘密很孤单……现在却有点庆幸，撞破它的人是你。」",
     "tags": [
       "nene_school_uniform",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "foreground diagonal chain-link rooftop fence wire catching orange rim light",
+        "bbox": [
+          0.04,
+          0.02,
+          0.94,
+          0.25
+        ]
+      },
+      {
+        "caption": "dramatic sunset cloudbank glowing amber and violet over distant rooftops",
+        "bbox": [
+          0.04,
+          0.71,
+          0.58,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered concrete rooftop ledge and shadow-stretched asphalt",
+        "bbox": [
+          0.64,
+          0.71,
+          0.96,
+          0.98
+        ]
+      }
     ]
   }
 }

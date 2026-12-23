@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc069",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 51,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc069",
     "title": "雨夜共伞的半步距离",
@@ -23,12 +23,12 @@
     "lighting": "暖橙路灯与冷青霓虹湿地倒影",
     "camera": "黑伞伞沿前景肩并肩近中景",
     "emotion": "嘴硬贴近",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, tailored long black wool coat, amber plaid scarf, black leather gloves, standing close beneath shared black umbrella, shoulder nearly brushing viewer, gloved hand steadying umbrella handle, looking sideways with slight blush and dry expression, falling night rain, black umbrella canopy foreground, warm amber streetlamp glow, cool cyan neon puddle reflections on dark street, medium shot",
+    "prompt": "1girl, solo, shiki_natsume, tailored long black wool coat, amber plaid scarf, black leather gloves, standing close beneath shared black umbrella, shoulder nearly brushing viewer, gloved hand steadying umbrella handle, looking sideways with slight blush and dry expression, falling night rain, black umbrella canopy foreground, warm amber streetlamp glow, cool cyan neon puddle reflections on dark street, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Stepping half a pace closer beneath the shared black umbrella in her tailored black wool coat and amber scarf, she steadies the handle with a gloved hand while pretending not to notice how close your shoulders have drawn. Warm streetlamp gold and cyan neon rain reflections dance across the wet night street behind her.",
-    "promptProse": "Composed closely under the dark ribbed canopy of a shared black umbrella on a wintry rainy evening, Shiki Natsume walks half a step closer than necessary in a long tailored black wool coat, amber plaid scarf, and sleek leather gloves. Resting one gloved hand on the umbrella handle next to yours, she glances sideways with a deadpan look belied by the soft flush above her scarf while rain streaks through golden streetlamp beams and reflects cyan neon across the glistening dark pavement.",
+    "promptProse": "Composed closely under the dark ribbed canopy of a shared black umbrella on a wintry rainy evening, Shiki Natsume walks half a step closer than necessary in a long tailored black wool coat, amber plaid scarf, and sleek leather gloves. Resting one gloved hand on the umbrella handle next to yours, she glances sideways with a deadpan look belied by the soft flush above her scarf while rain streaks through golden streetlamp beams and reflects cyan neon across the glistening dark pavement. The rain-beaded black umbrella canopy arches across the top foreground while warm streetlamp reflections on the left and glowing wet sidewalks on the right dissolve into rich nocturnal rain bokeh.",
     "story": "冬夜的冷雨打在黑伞面上沙沙作响。夏目戴着皮手套握紧伞柄，嘴上还在嫌弃这把伞实在太小，肩膀却不知不觉往你这边多靠了半步——「肩膀湿了一半别怪我……往里站一点，笨蛋。」",
     "tags": [
       "black_coat",
@@ -40,6 +40,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "matte-black umbrella canopy edge glistening with raindrops across top frame",
+        "bbox": [
+          0.02,
+          0.02,
+          0.16,
+          0.98
+        ]
+      },
+      {
+        "caption": "rain-slicked midnight street reflecting amber streetlamps and cyan neon bokeh",
+        "bbox": [
+          0.24,
+          0.02,
+          0.86,
+          0.21
+        ]
+      },
+      {
+        "caption": "blurred glowing vending machine and wet crosswalk stripes along right sidewalk",
+        "bbox": [
+          0.3,
+          0.79,
+          0.92,
+          0.98
+        ]
+      }
     ]
   }
 }

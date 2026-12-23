@@ -165,10 +165,15 @@ export function buildStudioPromptPlan(options: StudioPromptOptions) {
     visualDescription, scene, sceneProse: options.backgroundProse,
   })
   if (engine === 'moss') {
-    if (character === 'triad' || options.referenceLayout) {
+    const singleSceneLayout = character !== 'triad' && !options.referenceLayout
+      && scene?.compositionIntent !== 'triptych'
+      && Boolean(scene?.mossCharacterBox || scene?.mossObjects?.length)
+    if (character === 'triad' || options.referenceLayout || singleSceneLayout) {
       plan.mossLayout = {
         ...(character === 'triad' ? { compositionIntent: scene?.compositionIntent || 'group', subjects: subject.subjects } : {}),
         ...(options.referenceLayout ? { referenceLayout: { layout: options.referenceLayout, boundSubject: true, explicitOutfit: Boolean(override) } } : {}),
+        ...(singleSceneLayout && scene?.mossCharacterBox ? { characterBox: scene.mossCharacterBox } : {}),
+        ...(singleSceneLayout && scene?.mossObjects?.length ? { objects: scene.mossObjects } : {}),
       }
     }
     const rendered = renderMossDrawingPrompt(plan, options.visualDescription || '', '')

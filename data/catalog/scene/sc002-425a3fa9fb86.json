@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc002",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc002",
     "title": "樱花坡道下的回眸约定",
@@ -23,12 +23,12 @@
     "lighting": "花影斑驳的春日逆光",
     "camera": "低机位仰拍七分身",
     "emotion": "心动",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, yellow bowtie, grey plaid pleated skirt, black thighhighs, leather loafers, holding school bag, looking back, outstretched hand, gentle smile, blush, floating hair, cherry blossoms, falling petals, foreground petals, stone slope, sunlit sky, dappled sunlight, backlit hair, from below, cowboy shot",
+    "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, yellow bowtie, grey plaid pleated skirt, black thighhighs, leather loafers, holding school bag, looking back, outstretched hand, gentle smile, blush, floating hair, cherry blossoms, falling petals, foreground petals, stone slope, sunlit sky, dappled sunlight, backlit hair, from below, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Pausing two steps ahead on the cherry-lined slope, she turns back with her school bag tucked behind her and extends one open hand toward you. Backlit spring sunlight turns the drifting petals and her fluttering silver hair translucent.",
-    "promptProse": "Framed from a slight low angle along a sun-drenched stone slope beneath arching cherry trees, Ayachi Nene pauses ahead and pivots back toward the viewer. Wearing her navy school blazer, yellow bowtie, grey plaid pleated skirt, and black thighhighs, she holds her leather school bag behind her hip with one hand while offering her other hand forward in an unhurried invitation. Soft pink petals drift across the near foreground and through her wind-lifted silver twin tails, with bright afternoon backlighting edging her blazer shoulders and casting dappled petal shadows across the steps.",
+    "promptProse": "Framed from a slight low angle along a sun-drenched stone slope beneath arching cherry trees, Ayachi Nene pauses ahead and pivots back toward the viewer. Wearing her navy school blazer, yellow bowtie, grey plaid pleated skirt, and black thighhighs, she holds her leather school bag behind her hip with one hand while offering her other hand forward in an unhurried invitation. Soft pink petals drift across the near foreground and through her wind-lifted silver twin tails, with bright afternoon backlighting edging her blazer shoulders and casting dappled petal shadows across the steps. Out-of-focus cherry petals drift across the lower-right foreground while backlit sakura branches arch across the upper sky, framing the sun-dappled stone campus slope receding into cool spring haze with crisp shallow depth of field.",
     "story": "春风卷起整条坡道的樱花瓣。走在前面的宁宁忽然停住脚步，背着书包回过身朝你伸出手，阳光把她微红的耳尖和银白发梢照得近乎透明——「说好了哦，明年樱花再开的时候，也要一起走这条路。」",
     "tags": [
       "nene_school_uniform",
@@ -42,6 +42,41 @@
     "usage": [
       "核心CG",
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.94,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "overhanging cherry blossom boughs heavy with backlit pink petals",
+        "bbox": [
+          0.02,
+          0.02,
+          0.18,
+          0.98
+        ]
+      },
+      {
+        "caption": "sun-dappled stone campus slope and low concrete retaining wall",
+        "bbox": [
+          0.74,
+          0.02,
+          0.98,
+          0.23
+        ]
+      },
+      {
+        "caption": "drifting foreground sakura petals soft-blurred in warm spring sunlight",
+        "bbox": [
+          0.72,
+          0.77,
+          0.97,
+          0.98
+        ]
+      }
     ]
   }
 }

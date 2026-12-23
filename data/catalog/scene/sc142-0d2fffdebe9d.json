@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc142",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 15,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc142",
     "title": "清晨厨房的悬浮平底锅事故",
@@ -23,12 +23,12 @@
     "lighting": "明亮晨窗斜射暖光与蒸汽光斑",
     "camera": "餐台前景平视动态中景",
     "emotion": "慌乱可爱",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, floral linen cross-back apron, ivory puff-sleeve cotton blouse, light grey midi skirt, floating frying pan, levitating egg, faint violet magic sparks, holding spatula, reaching up in panic, wide eyes, flustered blush, bright morning kitchen, breakfast counter foreground, rising steam, crisp morning window light, medium shot",
+    "prompt": "1girl, solo, ayachi_nene, floral linen cross-back apron, ivory puff-sleeve cotton blouse, light grey midi skirt, floating frying pan, levitating egg, faint violet magic sparks, holding spatula, reaching up in panic, wide eyes, flustered blush, bright morning kitchen, breakfast counter foreground, rising steam, crisp morning window light, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Freezing mid-reach with a wooden spatula as a frying pan and cracked egg hover above the stove in faint violet sparks, she glances sheepishly toward you in the doorway. Crisp morning sunlight streams through the kitchen window across the steam and her floral linen apron.",
-    "promptProse": "Framed across a tidy wooden breakfast counter in the foreground, Ayachi Nene is caught red-handed during a minor magic mishap in a sunlit morning kitchen. Wearing a floral linen cross-back apron over an ivory puff-sleeve cotton blouse and grey midi skirt, she reaches up with a spatula in wide-eyed panic as a cast-iron frying pan and a hovering fried egg float midair above the stove surrounded by faint violet sparkles. Bright early-morning sunlight slices diagonally through the window blinds, illuminating curls of kettle steam and turning her silver ahoge bright white.",
+    "promptProse": "Framed across a tidy wooden breakfast counter in the foreground, Ayachi Nene is caught red-handed during a minor magic mishap in a sunlit morning kitchen. Wearing a floral linen cross-back apron over an ivory puff-sleeve cotton blouse and grey midi skirt, she reaches up with a spatula in wide-eyed panic as a cast-iron frying pan and a hovering fried egg float midair above the stove surrounded by faint violet sparkles. Bright early-morning sunlight slices diagonally through the window blinds, illuminating curls of kettle steam and turning her silver ahoge bright white. A levitating frying pan trailing lilac sparks hovers in the upper left above a sunlit breakfast counter, while bright morning windows along the right kitchen backsplash illuminate the candid comic chaos.",
     "story": "推开厨房门时，一只平底锅正冒着淡紫色微光稳稳悬在燃气灶半空。宁宁举着木铲慌慌张张想把它按下来，见你已经看见全过程，整张脸瞬间红透——「不、不是偷懒！我只是想让煎蛋翻面漂亮一点……刚才那段请全部忘掉！」",
     "tags": [
       "apron",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "levitating cast-iron frying pan with shimmering purple magic sparks in upper left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.48,
+          0.27
+        ]
+      },
+      {
+        "caption": "sunlit wooden breakfast counter with ceramic plates and cracked eggshells below left",
+        "bbox": [
+          0.64,
+          0.02,
+          0.97,
+          0.27
+        ]
+      },
+      {
+        "caption": "bright apartment kitchen window pouring crisp morning sun across tiled backsplash",
+        "bbox": [
+          0.06,
+          0.72,
+          0.76,
+          0.98
+        ]
+      }
     ]
   }
 }

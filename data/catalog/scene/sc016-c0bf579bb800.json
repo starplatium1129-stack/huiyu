@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc016",
-  "revision": 12,
+  "revision": 15,
   "sortOrder": 20,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc016",
     "title": "雨夜古堡露台的隐秘换碟",
@@ -23,12 +23,12 @@
     "lighting": "宴会厅暖金门光与露台冷雨蓝光",
     "camera": "石柱前景斜角七分身",
     "emotion": "警觉挑逗",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "adult, 1girl, solo, ayachi_nene, nene_r18, smoky purple strapless satin evening gown, high side slit, silver choker necklace, long satin opera gloves, black garter strap on thigh, leaning against marble pillar, lifting dress slit slightly, slipping micro memory chip from thigh strap, glancing sideways at viewer, composed slight blush, stone balcony, rain outside, warm ballroom chandelier light from left, cool blue rainlight from right, pillar foreground, cowboy shot",
+    "prompt": "1girl, solo, smoky purple strapless satin evening gown, high side slit, silver choker necklace, long satin opera gloves, black garter strap on thigh, leaning against marble pillar, lifting dress slit slightly, slipping micro memory chip from thigh strap, glancing sideways at viewer, composed slight blush, stone balcony, rain outside, warm ballroom chandelier light from left, cool blue rainlight from right, pillar foreground, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Leaning against a marble colonnade between the glowing ballroom and the rainy balcony, she lifts the high slit of her smoky purple satin gown to slide a micro-chip from her thigh garter toward you. Warm chandelier gold and cool blue rainlight split cleanly across her bare shoulder and satin gloves.",
-    "promptProse": "Framed past the fluted edge of a wet marble pillar in the foreground, Ayachi Nene pauses in the shadowed veranda outside a glowing masquerade hall. She wears a sleek smoky-purple strapless satin evening gown with a daring side slit, a delicate silver choker, and elbow-length satin gloves; casually lifting the hem along her hip, she draws a tiny metallic data chip from a concealed black thigh strap and passes it discreetly toward the viewer with a poised, sidelong glance. Warm amber chandelier light spills from the tall glass doors on the left while cold blue rain streaks the night air on the right.",
+    "promptProse": "Framed past the fluted edge of a wet marble pillar in the foreground, Ayachi Nene pauses in the shadowed veranda outside a glowing masquerade hall. She wears a sleek smoky-purple strapless satin evening gown with a daring side slit, a delicate silver choker, and elbow-length satin gloves; casually lifting the hem along her hip, she draws a tiny metallic data chip from a concealed black thigh strap and passes it discreetly toward the viewer with a poised, sidelong glance. Warm amber chandelier light spills from the tall glass doors on the left while cold blue rain streaks the night air on the right. A rain-darkened limestone column anchors the left foreground in cool sapphire mist while warm amber chandelier light spills through the arched banquet doors on the right, carving crisp rim light under shallow depth of field.",
     "story": "宴会厅的弦乐被半掩的落地门隔在身后。换上烟紫露肩长裙的宁宁借着大理石柱遮挡视线，镇定地掀起高开叉裙摆，从大腿暗带里抽出一枚冰凉的加密晶片贴进你掌心——「东西到手了。别盯太久……再跳完最后一支舞我们就撤。」",
     "tags": [
       "evening_gown",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.23,
+      0.94,
+      0.77
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved wet limestone terrace column framing the left foreground in cool rain",
+        "bbox": [
+          0.04,
+          0.02,
+          0.94,
+          0.21
+        ]
+      },
+      {
+        "caption": "warm amber chandelier light spilling through arched banquet hall French doors",
+        "bbox": [
+          0.14,
+          0.79,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "rain-slicked stone balustrade glistening with blue night mist",
+        "bbox": [
+          0.74,
+          0.79,
+          0.97,
+          0.98
+        ]
+      }
     ]
   }
 }

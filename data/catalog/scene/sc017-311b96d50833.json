@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc017",
-  "revision": 5,
+  "revision": 8,
   "sortOrder": 21,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc017",
     "title": "安全屋熄灯后的枪械上膛",
@@ -23,12 +23,12 @@
     "lighting": "窗缝冷蓝街灯与金属冷高光",
     "camera": "木箱前景低机位斜角中景",
     "emotion": "紧张克制",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "adult, 1girl, solo, ayachi_nene, nene_r18, charcoal double-breasted belted trench coat, fitted burgundy turtleneck sweater, black mini skirt, leather thigh holster, black thighhighs, lace-up combat boots, half-kneeling behind wooden crate, racking silver handgun slide, coat parting over thigh, glancing back at viewer, tense blush, parted lips, dark safehouse, louvered blinds, narrow blue streetlamp beam, crate foreground, dutch angle, medium shot",
+    "prompt": "1girl, solo, charcoal double-breasted belted trench coat, fitted burgundy turtleneck sweater, black mini skirt, leather thigh holster, black thighhighs, lace-up combat boots, half-kneeling behind wooden crate, racking silver handgun slide, coat parting over thigh, glancing back at viewer, tense blush, parted lips, dark safehouse, louvered blinds, narrow blue streetlamp beam, crate foreground, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Half-kneeling behind a supply crate as her charcoal trench coat parts over her leather thigh holster, she racks the slide of a silver pistol and shoots a sharp glance back to keep you in cover. Thin slits of blue streetlamp light slice across the dark safehouse blinds and glint off the steel barrel.",
-    "promptProse": "Seen at an urgent tilted angle over the edge of a weathered wooden crate in a darkened safehouse, Ayachi Nene drops to one knee wearing a belted charcoal trench coat over a close-fitting burgundy turtleneck, short black skirt, black thighhighs, and a strapped leather thigh holster. Both hands work cleanly to rack the slide of a compact silver pistol while her coat falls open along her leg, her purple eyes flashing back over her shoulder with focused tension. Narrow slats of cold blue streetlamp light cut through the closed blinds, casting crisp stripes across her silver hair and the brushed metal of the slide.",
+    "promptProse": "Seen at an urgent tilted angle over the edge of a weathered wooden crate in a darkened safehouse, Ayachi Nene drops to one knee wearing a belted charcoal trench coat over a close-fitting burgundy turtleneck, short black skirt, black thighhighs, and a strapped leather thigh holster. Both hands work cleanly to rack the slide of a compact silver pistol while her coat falls open along her leg, her purple eyes flashing back over her shoulder with focused tension. Narrow slats of cold blue streetlamp light cut through the closed blinds, casting crisp stripes across her silver hair and the brushed metal of the slide. A weathered wooden tactical crate sits low in the left foreground while closed venetian blinds on the right slice cold cyan streetlamp bars across the safehouse wall, colliding with a faint red indicator glow in shallow depth of field.",
     "story": "楼道里忽然传来陌生皮鞋的轻响。宁宁一把把你拉进木箱死角，半跪下来干脆利落地推弹上膛，炭灰风衣滑开露出一截皮质腿套，回头时气息还带着紧绷的微热——「别出声，数到三如果他们破门，你先从后窗走。」",
     "tags": [
       "trench_coat",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered wooden ammo crate and brass shell casings in lower-left foreground",
+        "bbox": [
+          0.64,
+          0.02,
+          0.96,
+          0.27
+        ]
+      },
+      {
+        "caption": "slatted venetian blinds slicing cold cyan streetlight bars across the right wall",
+        "bbox": [
+          0.06,
+          0.72,
+          0.76,
+          0.98
+        ]
+      },
+      {
+        "caption": "dim crimson emergency indicator lamp glowing in the shadowed upper-left corner",
+        "bbox": [
+          0.04,
+          0.02,
+          0.36,
+          0.26
+        ]
+      }
     ]
   }
 }

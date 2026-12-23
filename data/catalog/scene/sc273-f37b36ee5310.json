@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc273",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 56,
   "createdAt": null,
-  "updatedAt": "2026-11-27T18:19:53.154699200+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc273",
     "title": "红金旗袍的木门前回眸",
@@ -23,12 +23,12 @@
     "lighting": "玄关壁灯暖金侧光与丝绸高光",
     "camera": "木门前略倾斜全身构图",
     "emotion": "克制微羞",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, natsume_official_qipao, red gold floral brocade china dress, long sleeves, high side slit, black thighhighs, double hair buns with red floral ornaments, standing before closed dark wooden apartment door, one hand resting gracefully on hip, glancing back over shoulder at viewer, poised slight blush, subtle restrained smile, warm hallway sconce lighting, sheen on red silk brocade, dutch angle, full body",
+    "prompt": "1girl, solo, shiki_natsume, natsume_official_qipao, red gold floral brocade china dress, long sleeves, high side slit, black thighhighs, double hair buns with red floral ornaments, standing before closed dark wooden apartment door, one hand resting gracefully on hip, glancing back over shoulder at viewer, poised slight blush, subtle restrained smile, warm hallway sconce lighting, sheen on red silk brocade, dutch angle, full body, photo background, shallow depth of field, blurred background",
     "negative": "rope, cord, string",
     "animaCaption": "Standing before the closed dark wooden door in her red-and-gold brocade qipao and twin floral hair buns with one hand poised lightly at her hip, she glances back over her shoulder with cool grace and a faint blush. Warm hallway sconce light glides across the silk brocade.",
-    "promptProse": "Composed in a subtly tilted vertical full-body shot before a closed dark timber apartment door, Shiki Natsume wears her canonical crimson-and-gold floral brocade qipao with fitted long sleeves, high side slit, black thighhighs, and twin hair buns pinned with red blossoms. Resting one hand lightly at her hip, she turns back over her shoulder toward the viewer with poised elegance and a quiet touch of shyness as warm hallway wall light catches the golden floral sheen.",
+    "promptProse": "Composed in a subtly tilted vertical full-body shot before a closed dark timber apartment door, Shiki Natsume wears her canonical crimson-and-gold floral brocade qipao with fitted long sleeves, high side slit, black thighhighs, and twin hair buns pinned with red blossoms. Resting one hand lightly at her hip, she turns back over her shoulder toward the viewer with poised elegance and a quiet touch of shyness as warm hallway wall light catches the golden floral sheen. A carved dark mahogany door borders the left foreground while a warm vintage wall sconce on the right illuminates the polished hardwood corridor with rich amber-and-shadow depth.",
     "story": "推门前最后一步，换上红金织锦旗袍的夏目扶着木门轻轻回眸。双丸子头上的红花衬着黑发与金瞳，她克制地收起笑意——「看够了就快走吧，预约的时间要到了。」",
     "tags": [
       "natsume_official_qipao",
@@ -42,6 +42,41 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.23,
+      0.94,
+      0.77
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved dark mahogany paneled door and brass handle framing the left side",
+        "bbox": [
+          0.06,
+          0.02,
+          0.94,
+          0.21
+        ]
+      },
+      {
+        "caption": "warm vintage wall sconce illuminating the shadowed timber corridor on right",
+        "bbox": [
+          0.06,
+          0.79,
+          0.54,
+          0.98
+        ]
+      },
+      {
+        "caption": "polished dark hardwood hallway floor reflecting warm amber glow at lower right",
+        "bbox": [
+          0.74,
+          0.79,
+          0.98,
+          0.98
+        ]
+      }
     ]
   }
 }

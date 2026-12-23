@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc275",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 58,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc275",
     "title": "咖啡馆木架前捧住的微光",
@@ -23,12 +23,12 @@
     "lighting": "橱窗夕阳余晖与架顶暖黄射灯",
     "camera": "木架前略倾斜半身中景",
     "emotion": "温柔认真",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, natsume_cafe_uniform, white collared shirt, purple ribbon, brown suspender skirt, hair flower, standing before wooden cup shelves, holding folded kraft pastry bag and porcelain cup gently in both hands, offering toward viewer, warm genuine smile, slight blush, cafe wooden shelves lined with coffee tins and cups, golden late-afternoon sunlight mixing with warm shelf lights, dutch angle, medium shot",
+    "prompt": "1girl, solo, shiki_natsume, natsume_cafe_uniform, white collared shirt, purple ribbon, brown suspender skirt, hair flower, standing before wooden cup shelves, holding folded kraft pastry bag and porcelain cup gently in both hands, offering toward viewer, warm genuine smile, slight blush, cafe wooden shelves lined with coffee tins and cups, golden late-afternoon sunlight mixing with warm shelf lights, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Standing before Café Stella's wooden cup shelves in her brown suspender uniform, she holds a folded kraft pastry pouch gently in both hands and offers it toward you with an unusually warm smile. Late-afternoon sunlight and warm shelf bulbs illuminate her dark hair and the fine china behind her.",
-    "promptProse": "Captured at a gentle diagonal before tall wooden display shelves lined with bone-china teacups and coffee canisters in Café Stella, Shiki Natsume wears her canonical white shirt, purple tie, and brown suspender skirt. Cradling a neatly folded kraft pastry pouch in both hands as she offers it toward the viewer, she softens into a sincere, sunlit smile while golden late-afternoon rays through the front glass blend with warm amber shelf lights.",
+    "promptProse": "Captured at a gentle diagonal before tall wooden display shelves lined with bone-china teacups and coffee canisters in Café Stella, Shiki Natsume wears her canonical white shirt, purple tie, and brown suspender skirt. Cradling a neatly folded kraft pastry pouch in both hands as she offers it toward the viewer, she softens into a sincere, sunlit smile while golden late-afternoon rays through the front glass blend with warm amber shelf lights. Rows of white porcelain cups on warm cedar shelving frame the left side while glass bean jars and soft amber under-cabinet glow on the right wrap the quiet cafe pantry in warm depth.",
     "story": "傍晚的柔光穿过橱窗落满木质杯架。夏目双手捧着刚装好点的牛皮纸袋递到你面前，神情少有地毫无防备——「刚出炉的司康，凉音姐说给你留了一份。别站在过道发呆，快收下吧。」",
     "tags": [
       "natsume_cafe_uniform",
@@ -42,6 +42,32 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm cedar cafe storage shelves lined with neatly stacked white porcelain cups",
+        "bbox": [
+          0.06,
+          0.02,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "glass coffee canister jars and warm under-cabinet sconce glow on right",
+        "bbox": [
+          0.08,
+          0.72,
+          0.84,
+          0.98
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc033",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 44,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc033",
     "title": "玄关门后藏不住的生日惊喜",
@@ -23,12 +23,12 @@
     "lighting": "蛋糕细烛火暖橙微光与玄关顶灯",
     "camera": "门框前景主观近中景",
     "emotion": "傲娇温柔",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, dusty rose loose mohair knit sweater, dark grey cotton shorts, over-knee home socks, standing inside half-open apartment doorway, holding small strawberry shortcake on porcelain plate with lit birthday candle, looking slightly away with crimson blush, quiet tender smile, wooden door frame foreground, warm candle glow lighting face and amber eyes, cozy dimmed hallway, pov, medium shot",
+    "prompt": "1girl, solo, shiki_natsume, dusty rose loose mohair knit sweater, dark grey cotton shorts, over-knee home socks, standing inside half-open apartment doorway, holding small strawberry shortcake on porcelain plate with lit birthday candle, looking slightly away with crimson blush, quiet tender smile, wooden door frame foreground, warm candle glow lighting face and amber eyes, cozy dimmed hallway, pov, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Standing just inside the half-open apartment doorway in a soft dusty-rose mohair sweater, she holds a strawberry shortcake with a single flickering birthday candle while looking half away in flustered sincerity. Warm candle glow illuminates her golden eyes and the mole beneath her eye.",
-    "promptProse": "Seen from the threshold through a half-opened wooden apartment door in the foreground, Shiki Natsume waits in the softly dimmed entryway dressed in a cozy dusty-rose mohair knit sweater, dark grey lounge shorts, and over-knee cotton socks. Cradling a porcelain saucer bearing a strawberry shortcake topped with one glowing birthday candle, she averts her gaze a fraction with flushed cheeks and a barely suppressed smile as the warm flame dances across her face and amber eyes.",
+    "promptProse": "Seen from the threshold through a half-opened wooden apartment door in the foreground, Shiki Natsume waits in the softly dimmed entryway dressed in a cozy dusty-rose mohair knit sweater, dark grey lounge shorts, and over-knee cotton socks. Cradling a porcelain saucer bearing a strawberry shortcake topped with one glowing birthday candle, she averts her gaze a fraction with flushed cheeks and a barely suppressed smile as the warm flame dances across her face and amber eyes. The ajar oak apartment door frames the left foreground while warm amber hallway light spills from the right interior over the coat rack and entryway step, creating a candid doorstep welcome.",
     "story": "刚拧开家门，屋里没开大灯，只有门后一点跳动的暖黄烛光。穿着柔软藕粉毛衣的夏目端着插了根小蜡烛的草莓蛋糕站在玄关，耳根通红却依然绷着声音——「快点许愿吹灭，奶油都要化了……生日快乐。」",
     "tags": [
       "mohair_sweater",
@@ -42,6 +42,41 @@
     "usage": [
       "核心CG",
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "ajar warm oak apartment doorway frame in the immediate left foreground",
+        "bbox": [
+          0.02,
+          0.02,
+          0.96,
+          0.2
+        ]
+      },
+      {
+        "caption": "cozy hallway coat rack and glowing warm amber entryway pendant light behind",
+        "bbox": [
+          0.06,
+          0.79,
+          0.62,
+          0.98
+        ]
+      },
+      {
+        "caption": "neatly paired indoor slippers beside the wooden entryway step at lower right",
+        "bbox": [
+          0.74,
+          0.79,
+          0.97,
+          0.98
+        ]
+      }
     ]
   }
 }

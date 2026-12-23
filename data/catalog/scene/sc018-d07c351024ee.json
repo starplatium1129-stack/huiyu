@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc018",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 43,
   "createdAt": null,
-  "updatedAt": "2026-11-27T18:19:53.154699200+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc018",
     "title": "便利店屋檐下的罐装热咖啡",
@@ -23,12 +23,12 @@
     "lighting": "便利店冷白荧光灯与雨夜路灯暖光",
     "camera": "屋檐平视贴近中景",
     "emotion": "面冷心热",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, dark olive cropped utility jacket, black ribbed tank top, high-waist straight blue jeans, standing under convenience store awning, offering warm canned coffee toward viewer, holding second coffee can in other hand, calm deadpan gaze with faint blush, raindrops falling off eaves foreground, softly blurred warm convenience store glass behind, cool overhead fluorescent light, wet asphalt reflections, medium shot",
+    "prompt": "1girl, solo, shiki_natsume, dark olive cropped utility jacket, black ribbed tank top, high-waist straight blue jeans, standing under convenience store awning, offering warm canned coffee toward viewer, holding second coffee can in other hand, calm deadpan gaze with faint blush, raindrops falling off eaves foreground, softly blurred warm convenience store glass behind, cool overhead fluorescent light, wet asphalt reflections, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "text, watermark, holding shoes",
     "animaCaption": "Sheltering under the dripping awning in her dark olive utility jacket, she extends a hot canned coffee toward you while cradling a second tin in her other hand. Overhead awning light outlines her dark hair against the glistening night street.",
-    "promptProse": "Framed beneath the dripping roof edge of a corner convenience store on a rainy night, Shiki Natsume stands casually in a dark olive cropped utility jacket over a black ribbed top and straight high-waisted jeans. Holding one steaming coffee tin in her left hand, she offers a second warm canned coffee toward the viewer with her signature calm gaze and a faint flush at her ears while cool overhead light and warm wet-street reflections shimmer behind her.",
+    "promptProse": "Framed beneath the dripping roof edge of a corner convenience store on a rainy night, Shiki Natsume stands casually in a dark olive cropped utility jacket over a black ribbed top and straight high-waisted jeans. Holding one steaming coffee tin in her left hand, she offers a second warm canned coffee toward the viewer with her signature calm gaze and a faint flush at her ears while cool overhead light and warm wet-street reflections shimmer behind her. The bright convenience store glass facade illuminates the left edge with cool white indoor light while dripping metal eaves overhead and amber-reflected wet asphalt on the lower right frame the rainy midnight street corner.",
     "story": "细雨把深夜的柏油路淋得发亮。夏目在便利店屋檐下停住脚步，面无表情地把刚买的热黑咖啡直接贴上你冰凉的手背——「手这么冰，明天感冒了谁替我搬咖啡豆？快拿着暖手。」",
     "tags": [
       "utility_jacket",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "rain-streaked convenience store glass storefront glowing crisp fluorescent white",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.21
+        ]
+      },
+      {
+        "caption": "wet asphalt curb reflecting warm amber streetlight and neon puddles",
+        "bbox": [
+          0.74,
+          0.79,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "caption": "metal storefront awning edge dripping steady night rain overhead",
+        "bbox": [
+          0.02,
+          0.72,
+          0.24,
+          0.98
+        ]
+      }
     ]
   }
 }

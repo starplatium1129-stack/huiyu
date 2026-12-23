@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc080",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 14,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc080",
     "title": "盛夏防波堤的按帽海风",
@@ -23,12 +23,12 @@
     "lighting": "明澈盛夏顶侧日光与海面反光",
     "camera": "动态斜角海平线七分身",
     "emotion": "明朗心动",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, pale yellow linen mini sundress, open sheer white beach shirt, wide-brim straw hat with ribbon, holding hat down, offering ramune bottle, windblown skirt and hair, laughing, squint smile, seaside breakwater, sparkling turquoise sea, white cumulus clouds, bright summer sunlight, ocean glare, dutch angle, cowboy shot",
+    "prompt": "1girl, solo, ayachi_nene, pale yellow linen mini sundress, open sheer white beach shirt, wide-brim straw hat with ribbon, holding hat down, offering ramune bottle, windblown skirt and hair, laughing, squint smile, seaside breakwater, sparkling turquoise sea, white cumulus clouds, bright summer sunlight, ocean glare, dutch angle, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Holding her wide straw hat against a sudden sea gust with one hand, she leans toward you on the breakwater and offers a chilled glass ramune bottle with the other. Crisp summer sunlight and turquoise sea glare brighten her fluttering white shirt and yellow linen dress.",
-    "promptProse": "Captured at a lively tilted angle along a sunlit concrete breakwater overlooking a glittering turquoise bay, Ayachi Nene wears a breezy pale-yellow linen sundress under an unbuttoned sheer white cover-up shirt and a ribboned wide-brim straw hat. A strong salt breeze whips her silver twin tails and white shirt tails sideways; she clamps one hand onto the crown of her hat while offering a beaded blue glass ramune bottle forward with a radiant, slightly squinting smile beneath towering white summer clouds and dazzling coastal sunlight.",
+    "promptProse": "Captured at a lively tilted angle along a sunlit concrete breakwater overlooking a glittering turquoise bay, Ayachi Nene wears a breezy pale-yellow linen sundress under an unbuttoned sheer white cover-up shirt and a ribboned wide-brim straw hat. A strong salt breeze whips her silver twin tails and white shirt tails sideways; she clamps one hand onto the crown of her hat while offering a beaded blue glass ramune bottle forward with a radiant, slightly squinting smile beneath towering white summer clouds and dazzling coastal sunlight. Sun-bleached breakwater concrete anchors the lower-left foreground while the sparkling cerulean sea and towering summer cumulus clouds open wide across the right horizon in bright natural sunlight.",
     "story": "海风忽然把草帽吹得晃了一下。宁宁连忙抬手按住帽檐，任凭白色防晒衫被风鼓起衣摆，笑着把还挂着水珠的弹珠汽水贴到你脸颊上——「冰不冰？刚从栈桥那头的小店买回来，快趁凉喝一口！」",
     "tags": [
       "straw_hat",
@@ -42,6 +42,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "sun-bleached white concrete breakwater wall and tetrapods along lower left",
+        "bbox": [
+          0.64,
+          0.02,
+          0.97,
+          0.27
+        ]
+      },
+      {
+        "caption": "sparkling deep-blue midsummer ocean horizon and towering cumulus clouds on right",
+        "bbox": [
+          0.04,
+          0.72,
+          0.74,
+          0.98
+        ]
+      },
+      {
+        "caption": "glinting stainless safety rail catching crisp afternoon sea glare on upper left",
+        "bbox": [
+          0.18,
+          0.02,
+          0.56,
+          0.25
+        ]
+      }
     ]
   }
 }

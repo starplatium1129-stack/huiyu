@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc286",
-  "revision": 11,
+  "revision": 14,
   "sortOrder": 71,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc286",
     "title": "暴雨玄关的透湿黑蕾丝衬衫",
@@ -23,12 +23,12 @@
     "lighting": "玄关暖灯与门外暴雨冷蓝逆光对撞",
     "camera": "玄关平视七分身主观中景",
     "emotion": "狼狈脸红",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "adult, 1girl, solo, shiki_natsume, natsume_r18, soaked white concealed-placket dress shirt with burgundy cuff piping, translucent wet shirt clinging tightly, black lace bra clearly visible through wet cloth, top buttons open slipping off shoulder, dark pleated skirt, dripping wet black hair, grabbing damp collar awkwardly, crimson blush, looking sideways at viewer, apartment entryway, rainstorm outside ajar door, puddles on wooden floor, warm overhead hallway bulb meeting cool blue storm backlight, pov, cowboy shot",
+    "prompt": "1girl, solo, soaked white concealed-placket dress shirt with burgundy cuff piping, translucent wet shirt clinging tightly, black lace bra clearly visible through wet cloth, top buttons open slipping off shoulder, dark pleated skirt, dripping wet black hair, grabbing damp collar awkwardly, crimson blush, looking sideways at viewer, apartment entryway, rainstorm outside ajar door, puddles on wooden floor, warm overhead hallway bulb meeting cool blue storm backlight, pov, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Drenched from the storm in her burgundy-piped white shirt now clinging translucent over her black lace bra, she tugs awkwardly at her slipping wet collar while avoiding your eyes in crimson embarrassment. Warm entryway light catches the droplets on her hair against the cool blue rain outside the door.",
-    "promptProse": "Captured from a close eye-level perspective just inside an apartment entryway during a heavy downpour, Shiki Natsume stands dripping wet in a tailored white concealed-placket shirt with burgundy cuff piping. Rainwater turns the fine cotton clinging and translucent over her black lace bra while the open collar slips off one shoulder; clutching the damp placket with one hand and brushing soaked black locks from her cheek, she hides a deep crimson blush beneath warm entryway light rimmed by cold blue storm glare from the ajar door.",
+    "promptProse": "Captured from a close eye-level perspective just inside an apartment entryway during a heavy downpour, Shiki Natsume stands dripping wet in a tailored white concealed-placket shirt with burgundy cuff piping. Rainwater turns the fine cotton clinging and translucent over her black lace bra while the open collar slips off one shoulder; clutching the damp placket with one hand and brushing soaked black locks from her cheek, she hides a deep crimson blush beneath warm entryway light rimmed by cold blue storm glare from the ajar door. The rain-slicked steel door borders the left edge with cool storm moisture while warm amber hallway light above the wooden shoe rack on the right glints off wet slate entryway tiles.",
     "story": "刚冲进玄关关上门，暴雨已经把白衬衫彻底淋透贴在身上，若隐若现透出内里的黑蕾丝。夏目胡乱攥紧微松的领口别过视线，向来从容的语调难得乱了拍子——「别愣着了……毛巾和干衣服先拿过来！」",
     "tags": [
       "wet_shirt",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "rain-streaked dark steel apartment door frame dripping water along left edge",
+        "bbox": [
+          0.04,
+          0.02,
+          0.94,
+          0.2
+        ]
+      },
+      {
+        "caption": "warm amber entryway wall lamp glowing above wooden shoe rack on right",
+        "bbox": [
+          0.04,
+          0.8,
+          0.64,
+          0.98
+        ]
+      },
+      {
+        "caption": "wet entryway slate tiles glistening with rainwater droplets at lower right",
+        "bbox": [
+          0.74,
+          0.8,
+          0.98,
+          0.98
+        ]
+      }
     ]
   }
 }

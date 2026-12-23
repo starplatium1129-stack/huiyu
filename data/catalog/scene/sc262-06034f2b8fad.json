@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc262",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 19,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc262",
     "title": "星灯舞台前的花束与礼盒",
@@ -23,12 +23,12 @@
     "lighting": "舞台金色点光源与暖边光",
     "camera": "低机位竖幅全身仰拍",
     "emotion": "羞怯欣喜",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, gold buttons, yellow bowtie, grey plaid pleated skirt, black thighhighs, brown loafers, standing, holding black gift box and pink white flower bouquet, gentle shy smile, slight blush, flowing silver hair, glowing stage lights, hanging star decorations, warm golden rim light, from below, full body",
+    "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, gold buttons, yellow bowtie, grey plaid pleated skirt, black thighhighs, brown loafers, candid natural pose, holding black gift box and pink white flower bouquet, gentle shy smile, slight blush, flowing silver hair, glowing stage lights, hanging star decorations, warm golden rim light, from below, full body, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Standing beneath glowing star decorations in her full Himematsu uniform, she cradles a sleek black gift box and a bouquet of pink and white flowers while smiling shyly down toward you. Warm stage bulbs rim her flowing silver hair and blazer shoulders.",
-    "promptProse": "Framed in a clean vertical full-body shot from a slight low angle, Ayachi Nene stands before an illuminated festival stage draped with glowing star ornaments and warm fairy bulbs. Dressed in her crisp navy Himematsu blazer with gold buttons, yellow bowtie, grey plaid pleated skirt, black thighhighs, and polished loafers, she cradles a matte-black gift box beside a lush bouquet of pink and white blooms against her waist, offering a radiant shy smile as golden stage light rims her wind-lifted silver hair.",
+    "promptProse": "Framed in a clean vertical full-body shot from a slight low angle, Ayachi Nene stands before an illuminated festival stage draped with glowing star ornaments and warm fairy bulbs. Dressed in her crisp navy Himematsu blazer with gold buttons, yellow bowtie, grey plaid pleated skirt, black thighhighs, and polished loafers, she cradles a matte-black gift box beside a lush bouquet of pink and white blooms against her waist, offering a radiant shy smile as golden stage light rims her wind-lifted silver hair. Star-shaped warm stage lights shimmer across the top of the frame while ribboned gift boxes at lower left and velvet stage curtains on the right glow warmly against the cool evening school-festival hall.",
     "story": "学园祭晚会的星形灯饰在身后一盏盏亮起。宁宁怀里抱着刚收到的粉白花束和黑色礼盒，在温暖的舞台灯光下朝你微微侧身笑起来，眼里的光芒比身后整片灯海还要清澈。",
     "tags": [
       "nene_school_uniform",
@@ -42,6 +42,41 @@
       "核心CG",
       "官方CG",
       "立绘源"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm star-shaped festival stage lights and glowing golden bokeh overhead",
+        "bbox": [
+          0.02,
+          0.02,
+          0.16,
+          0.98
+        ]
+      },
+      {
+        "caption": "wrapped pastel flower bouquet and ribboned gift boxes resting near stage edge",
+        "bbox": [
+          0.7,
+          0.02,
+          0.97,
+          0.21
+        ]
+      },
+      {
+        "caption": "velvet stage curtain fold catching warm amber spotlight along the right margin",
+        "bbox": [
+          0.18,
+          0.79,
+          0.92,
+          0.98
+        ]
+      }
     ]
   }
 }

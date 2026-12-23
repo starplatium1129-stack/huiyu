@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc050",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 49,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc050",
     "title": "电影散场前的暗场手心",
@@ -23,12 +23,12 @@
     "lighting": "银幕冷白微光侧照与影厅深暗红椅",
     "camera": "扶手与侧颜贴近斜角近景",
     "emotion": "隐秘心动",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, ivory fitted cashmere turtleneck sweater, black high-waist skirt, sitting in dark cinema velvet seat, eyes fixed toward off-screen movie screen, pinky finger quietly hooking viewer hand on shared armrest, subtle rose blush, calm profile, dimmed movie theater, rows of crimson plush seats, cool silver-blue projector beam and screen glow illuminating her face and hair, deep theater shadows, side angle, medium close-up",
+    "prompt": "1girl, solo, shiki_natsume, ivory fitted cashmere turtleneck sweater, black high-waist skirt, sitting in dark cinema velvet seat, eyes fixed toward off-screen movie screen, pinky finger quietly hooking viewer hand on shared armrest, subtle rose blush, calm profile, dimmed movie theater, rows of crimson plush seats, cool silver-blue projector beam and screen glow illuminating her face and hair, deep theater shadows, side angle, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Keeping her gaze coolly trained on the rolling end credits in the dark cinema, she quietly hooks her pinky around yours on the shared velvet armrest. Cool silver-blue screen light washes gently across her ivory turtleneck and softly flushed profile.",
-    "promptProse": "Captured closely from the adjoining crimson velvet seat inside a hushed movie theater during the end credits, Shiki Natsume wears her sleek ivory cashmere turtleneck and black skirt. She keeps her posture composed and her eyes pointed steadily toward the glowing screen ahead, yet lets her hand slide across the dark armrest until her pinky lightly links with the viewer's fingers. Cool blue-white light flickers softly from the screen across her cheek, lashes, and red hairclips while the empty rows behind fall into deep burgundy shadow.",
+    "promptProse": "Captured closely from the adjoining crimson velvet seat inside a hushed movie theater during the end credits, Shiki Natsume wears her sleek ivory cashmere turtleneck and black skirt. She keeps her posture composed and her eyes pointed steadily toward the glowing screen ahead, yet lets her hand slide across the dark armrest until her pinky lightly links with the viewer's fingers. Cool blue-white light flickers softly from the screen across her cheek, lashes, and red hairclips while the empty rows behind fall into deep burgundy shadow. Plush crimson velvet armrests anchor the lower-left foreground while cool silver light from the rolling end credits on the right meets warm amber aisle step lights in the quiet retro cinema.",
     "story": "影厅里的片尾字幕一行行往上滚动，前排观众陆续起身离场。夏目依然目不转睛地望着银幕，搭在绒面扶手上的指尖却悄悄挪过来勾住你的小指，声音轻得几乎盖过配乐——「别急着走……我想把主题曲听完。」",
     "tags": [
       "cashmere_turtleneck",
@@ -40,6 +40,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "plush crimson velvet cinema armrests and paper popcorn cup in lower-left foreground",
+        "bbox": [
+          0.64,
+          0.02,
+          0.96,
+          0.27
+        ]
+      },
+      {
+        "caption": "cool silver projector beam and soft-blurred end-credit screen glow on right",
+        "bbox": [
+          0.04,
+          0.72,
+          0.64,
+          0.98
+        ]
+      },
+      {
+        "caption": "dim amber aisle step lights glowing along empty vintage theater seat rows",
+        "bbox": [
+          0.68,
+          0.72,
+          0.96,
+          0.98
+        ]
+      }
     ]
   }
 }

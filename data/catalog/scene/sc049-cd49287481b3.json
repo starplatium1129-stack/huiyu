@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc049",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 12,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc049",
     "title": "石阶樱吹雪里的踮脚轻拉",
@@ -23,12 +23,12 @@
     "lighting": "柔和春日高空散射光",
     "camera": "略俯视石阶近景",
     "emotion": "羞怯依恋",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, dusty blue floral square-neck tea dress, puff sleeves, pearl pendant necklace, white mary janes, standing on stone steps, leaning up, tugging viewer sleeve, closed-mouth shy smile, blush, looking up at viewer, swirling cherry blossom petals, mossy stone stairs, spring wind, soft daylight, from above, medium shot",
+    "prompt": "1girl, solo, ayachi_nene, dusty blue floral square-neck tea dress, puff sleeves, pearl pendant necklace, white mary janes, standing on stone steps, leaning up, tugging viewer sleeve, closed-mouth shy smile, blush, looking up at viewer, swirling cherry blossom petals, mossy stone stairs, spring wind, soft daylight, from above, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Pausing one step below you on the mossy stone staircase, she lightly tugs the edge of your sleeve and looks up through swirling cherry blossoms with a shy blush. Gentle spring daylight softens the puff sleeves of her dusty blue tea dress.",
-    "promptProse": "Viewed from a slightly elevated angle looking down a weathered stone staircase carpeted with fallen blossoms, Ayachi Nene stands one step below the viewer in a dusty-blue floral French tea dress with square neckline, puff sleeves, and a delicate pearl pendant. Reaching up to timidly tug the cuff of the viewer's sleeve, she gazes upward with bright purple eyes and rose-tinted cheeks while a gust of spring wind sweeps pink cherry petals across the foreground and lifts the ends of her silver hair under soft, diffused afternoon light.",
+    "promptProse": "Viewed from a slightly elevated angle looking down a weathered stone staircase carpeted with fallen blossoms, Ayachi Nene stands one step below the viewer in a dusty-blue floral French tea dress with square neckline, puff sleeves, and a delicate pearl pendant. Reaching up to timidly tug the cuff of the viewer's sleeve, she gazes upward with bright purple eyes and rose-tinted cheeks while a gust of spring wind sweeps pink cherry petals across the foreground and lifts the ends of her silver hair under soft, diffused afternoon light. Petal-strewn mossy stone steps rise from the lower left while vermilion shrine rails and sunlit sakura boughs frame the upper right, filling the spring air with backlit drifting petals.",
     "story": "山脚的石阶被落花铺得松软。宁宁落后你一级台阶停住脚步，轻轻攥住你的衣袖一角仰起脸，樱花瓣正好擦过她的发带落向阶下——「走慢一点嘛……难得只有我们两个人，我想再多记住一会儿今天。」",
     "tags": [
       "tea_dress",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered mossy stone shrine stairs blanketed with fallen pink sakura petals",
+        "bbox": [
+          0.72,
+          0.02,
+          0.98,
+          0.21
+        ]
+      },
+      {
+        "caption": "vermilion shrine torii rail and sunlit blooming cherry boughs along upper right",
+        "bbox": [
+          0.02,
+          0.78,
+          0.56,
+          0.98
+        ]
+      },
+      {
+        "caption": "drifting backlit cherry blossom petals soft-blurred across upper-left spring sky",
+        "bbox": [
+          0.02,
+          0.02,
+          0.34,
+          0.21
+        ]
+      }
     ]
   }
 }

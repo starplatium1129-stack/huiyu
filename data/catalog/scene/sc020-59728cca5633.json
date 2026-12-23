@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc020",
-  "revision": 11,
+  "revision": 14,
   "sortOrder": 23,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc020",
     "title": "试衣间绿绒帘后的背后系扣",
@@ -23,12 +23,12 @@
     "lighting": "试衣镜侧暖白补光灯条",
     "camera": "半掀深绿绒布帘前景镜面构图",
     "emotion": "羞怯心跳",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "adult, 1girl, solo, ayachi_nene, nene_r18, lavender french lace bustier corset, sheer lilac chiffon cover-up slipping off shoulders, black garter straps, black thighhighs, standing in fitting room, holding back dark green velvet curtain, looking back over shoulder, bare back reflected in mirror, heavy blush, shy parted lips, vanity mirror, warm vertical mirror bulbs, curtain foreground, medium shot",
+    "prompt": "1girl, solo, lavender french lace bustier corset, sheer lilac chiffon cover-up slipping off shoulders, black garter straps, black thighhighs, standing in fitting room, holding back dark green velvet curtain, looking back over shoulder, bare back reflected in mirror, heavy blush, shy parted lips, vanity mirror, warm vertical mirror bulbs, curtain foreground, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "duplicate body, extra reflection",
     "animaCaption": "Peeking back past the parted dark-green velvet fitting curtain with her sheer lilac wrap slipping off one shoulder, she asks for help with the tiny rear clasps of her lavender lace corset. Warm vertical mirror lights softly illuminate her flushed cheeks and bare back in the glass.",
-    "promptProse": "Composed through the narrow gap of a heavy dark-green velvet fitting-room curtain pulled slightly open in the foreground, Ayachi Nene stands angled before a tall vanity mirror. She wears an intricate lavender French-lace bustier paired with black garter straps, black thighhighs, and a sheer chiffon wrap sliding loosely off her arms; turning back over her bare shoulder with deeply flushed cheeks and parted lips, she reaches behind her waist toward the unfastened rear hooks while the mirror softly reflects her posture under warm vertical dressing-room sconces.",
+    "promptProse": "Composed through the narrow gap of a heavy dark-green velvet fitting-room curtain pulled slightly open in the foreground, Ayachi Nene stands angled before a tall vanity mirror. She wears an intricate lavender French-lace bustier paired with black garter straps, black thighhighs, and a sheer chiffon wrap sliding loosely off her arms; turning back over her bare shoulder with deeply flushed cheeks and parted lips, she reaches behind her waist toward the unfastened rear hooks while the mirror softly reflects her posture under warm vertical dressing-room sconces. A heavy emerald velvet fitting-room curtain sweeps down the left foreground while the beveled tri-fold mirror frame on the right catches warm brass boutique lighting against soft shadowed drapery.",
     "story": "试衣间的深绿绒布帘被悄悄拉开一道窄缝。宁宁红着耳根背对三面镜回头看你，轻纱罩衫滑落臂弯，声音压得像羽毛一样轻——「这件后面的小扣子太细了，我怎么都够不到……就、就帮我扣一下，不许乱看哦。」",
     "tags": [
       "lace_corset",
@@ -41,6 +41,32 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.94,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy emerald green velvet fitting-room curtain parted along the left edge",
+        "bbox": [
+          0.02,
+          0.02,
+          0.97,
+          0.22
+        ]
+      },
+      {
+        "caption": "beveled boutique tri-fold mirror edge reflecting warm brass sconce glow",
+        "bbox": [
+          0.12,
+          0.78,
+          0.88,
+          0.98
+        ]
+      }
     ]
   }
 }

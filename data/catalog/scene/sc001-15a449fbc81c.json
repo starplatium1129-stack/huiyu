@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc001",
-  "revision": 12,
+  "revision": 14,
   "sortOrder": 0,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc001",
     "title": "放学后的窗边讲义",
@@ -23,12 +23,12 @@
     "lighting": "斜射橙金夕阳窗光",
     "camera": "桌椅纵深斜向半身中景",
     "emotion": "害羞",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, gold buttons, yellow bowtie, grey plaid pleated skirt, standing, holding papers, hugging papers to chest, adjusting hair ribbon, blush, shy smile, looking at viewer, empty classroom, wooden desks foreground, open window, fluttering curtain, sunset, golden hour, diagonal window light, dust motes, three quarter view, medium shot",
+    "prompt": "1girl, solo, ayachi_nene, nene_school_uniform, navy blazer, gold buttons, yellow bowtie, grey plaid pleated skirt, standing by window, hugging papers to chest, adjusting hair ribbon, blush, shy smile, looking at viewer, empty classroom, wooden desks foreground, open window, fluttering sheer curtain, sunset, golden hour, diagonal window light, cool chalkboard shadow, dust motes, three-quarter view, candid medium shot, shallow depth of field, blurred background, photo background",
     "negative": "",
-    "animaCaption": "Hugging a stack of lecture sheets against her blazer, she reaches up to straighten the pink ribbon on one low twin tail as you step through the door. Low sunset light slices across the empty desks and catches the dust motes and paper edges.",
-    "promptProse": "Seen diagonally down a row of empty wooden desks in a quiet after-school classroom, Ayachi Nene waits beside an open window with a sheer curtain lifting in the evening breeze. She wears her Himematsu navy blazer with gold buttons, yellow bowtie, and grey plaid skirt, pressing a neat stack of lecture sheets to her chest with one arm while her free fingers self-consciously adjust the pink ribbon on one silver-white low twin tail. Low golden-hour sunlight cuts across the room from the right, gilding her hair edge and scattering bright motes above the desk tops while leaving the chalkboard behind her in cool blue shadow.",
+    "animaCaption": "Hugging a neat stack of lecture sheets against her Himematsu blazer beside the open classroom window, she reaches up to straighten the pink ribbon on one silver twin tail with a shy blush as you enter. Low sunset light slices diagonally across the wooden desks, catching dust motes against cool chalkboard shadows in soft depth of field.",
+    "promptProse": "Framed diagonally down a row of empty wooden desks in a quiet after-school classroom, Ayachi Nene pauses beside an open right-hand window as a sheer white curtain lifts in the evening breeze. Wearing her navy Himematsu blazer with gold buttons, yellow bowtie, and grey plaid skirt, she presses a neat stack of lecture sheets to her chest with one arm while her free fingers self-consciously adjust the pink ribbon on one silver-white low twin tail, glancing toward the door with a shy smile. In the near foreground, sunlit wooden desktops hold a stray chalk box and neat handouts; on the right, tall windowpanes pour low golden-hour sunlight across her hair edge and floating dust motes; behind her on the left, the dark green chalkboard and stacked chairs recede into cool blue evening shadow with natural shallow depth of field. In the lower-left foreground, diagonal rows of wooden school desks lead into the frame; on the right, an open tall window with a billowing sheer curtain pours warm amber rays across the room while the green chalkboard along the left background rests in cool blue shadow under shallow depth of field.",
     "story": "夕阳把空教室染成柔和的橘金色。宁宁抱着替你整理好的讲义站在窗边，听见门响先慌张地装作理发带，等看清是你才把讲义递出来，紫眸里藏不住松了口气的亮光——「总算等到了……要是还不急着回去，陪我去趟社办好吗？」",
     "tags": [
       "nene_school_uniform",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.93,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "foreground wooden classroom desks and chair backs angled into the aisle",
+        "bbox": [
+          0.64,
+          0.02,
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "caption": "open classroom window with sheer white curtain lifting in golden sunset light",
+        "bbox": [
+          0.04,
+          0.71,
+          0.76,
+          0.98
+        ]
+      },
+      {
+        "caption": "shaded green chalkboard and wooden bulletin rail receding along the back wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.27
+        ]
+      }
     ]
   }
 }

@@ -26,6 +26,15 @@ function profileLora(value: unknown): value is CharacterLora {
     && optional(value.recommended_scene, strings)
 }
 
+const normalizedBox = (value: unknown): boolean =>
+  Array.isArray(value) && value.length === 4
+  && value.every(v => finite(v) && v >= 0 && v <= 1)
+  && (value[0] as number) < (value[2] as number)
+  && (value[1] as number) < (value[3] as number)
+const mossObjects = (value: unknown): boolean =>
+  Array.isArray(value) && value.length <= 8
+  && value.every(item => record(item) && text(item.caption) && item.caption.trim().length > 0 && normalizedBox(item.bbox))
+
 function scene(value: unknown): value is Scene {
   return record(value) && text(value.id) && text(value.title)
     && ['story', 'prompt', 'visualDescription', 'char', 'category', 'season', 'series', 'rating', 'lora',
@@ -33,6 +42,8 @@ function scene(value: unknown): value is Scene {
       'animaCaption', 'promptProse'].every(key => optional(value[key], text))
     && optional(value.tags, strings) && optional(value.usage, strings)
     && optional(value.mature, v => typeof v === 'boolean')
+    && optional(value.mossCharacterBox, v => v === null || normalizedBox(v))
+    && optional(value.mossObjects, v => v === null || mossObjects(v))
 }
 
 function character(value: unknown): value is PromptCharacter {

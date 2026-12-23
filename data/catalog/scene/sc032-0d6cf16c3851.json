@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc032",
-  "revision": 4,
+  "revision": 7,
   "sortOrder": 36,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
   "data": {
     "id": "sc032",
     "title": "夜间寝台列车的窗光私语",
@@ -23,12 +23,12 @@
     "lighting": "窗外流动橘黄城灯与包厢壁灯暖光",
     "camera": "包厢床沿斜角近中景",
     "emotion": "悸动沉醉",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, pearl white silk slip dress, straps slipped off arms, top pulled down baring breasts, nipples, silk hem hiked up to waist, no panties, pussy, delicate pearl anklet, barefoot, sitting against wood-paneled train window, knees drawn up and slightly parted, one hand bracing on window ledge, heavy blush, shy breathless look at viewer, sleeper train cabin, navy plush berth, streaked golden city lights blurring past window, warm brass sconce light, dutch angle, medium shot",
+    "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, pearl white silk slip dress, straps slipped off arms, top pulled down baring breasts, nipples, silk hem hiked up to waist, no panties, pussy, delicate pearl anklet, barefoot, sitting against wood-paneled train window, knees drawn up and slightly parted, one hand bracing on window ledge, heavy blush, shy breathless look at viewer, sleeper train cabin, navy plush berth, streaked golden city lights blurring past window, warm brass sconce light, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Leaning against the sleeper cabin window with her pearl-white silk slip slipped below her breasts and bunched high at her waist, she braces one hand on the wooden ledge as city lights streak past in the dark. A small brass sconce casts warm amber glow across her flushed skin and navy velvet berth.",
-    "promptProse": "Captured at a gentle diagonal inside the intimate wood-paneled compartment of a moving night sleeper train, Ayachi Nene leans back against the wide window frame on a navy plush berth. Her pearl-white silk slip dress has slipped off her shoulders to bare her breasts and gathered high around her waist, leaving her bare legs and a delicate pearl anklet visible as she draws her knees up slightly apart. Outside the glass, golden station and highway lights blur into soft luminous streaks while a single warm brass reading sconce bathes her flushed face and silk folds in amber light.",
+    "promptProse": "Captured at a gentle diagonal inside the intimate wood-paneled compartment of a moving night sleeper train, Ayachi Nene leans back against the wide window frame on a navy plush berth. Her pearl-white silk slip dress has slipped off her shoulders to bare her breasts and gathered high around her waist, leaving her bare legs and a delicate pearl anklet visible as she draws her knees up slightly apart. Outside the glass, golden station and highway lights blur into soft luminous streaks while a single warm brass reading sconce bathes her flushed face and silk folds in amber light. Warm brass bedside lamplight glows from the upper-left mahogany paneling across rumpled ivory sheets while streaking midnight city lights sweep past the sleeper-car window on the right in crisp shallow depth of field.",
     "story": "夜行列车平稳地穿过熟睡的城市，窗外流光一盏盏掠过木质包厢。真丝睡裙的肩带早已滑落臂弯，宁宁屈膝靠在微震的窗框边，在摇曳的黄铜壁灯下小声屏住呼吸——「车厢隔音很好……可是，还是好让人心跳加速。」",
     "tags": [
       "sleeper_train",
@@ -41,6 +41,32 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.08,
+      0.19,
+      0.94,
+      0.81
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark teak sleeper-cabin window streaking with passing blue night city lights",
+        "bbox": [
+          0.08,
+          0.83,
+          0.78,
+          0.99
+        ]
+      },
+      {
+        "caption": "warm brass bedside reading lamp mounted on mahogany paneling at upper left",
+        "bbox": [
+          0.06,
+          0.01,
+          0.44,
+          0.17
+        ]
+      }
     ]
   }
 }

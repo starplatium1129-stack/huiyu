@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc070",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 13,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc070",
     "title": "傍晚落地窗边的金色剪影",
@@ -23,12 +23,12 @@
     "lighting": "大片落地窗强烈逆光剪影",
     "camera": "低饱和暗部托亮剪影全景",
     "emotion": "安宁眷恋",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, pearl white silk slip dress, sheer ivory silk robe, barefoot, standing by floor-to-ceiling window, fingertips on glass, profile turning toward viewer, soft serene smile, silhouetted figure, strong backlighting, glowing sunset sky, city skyline outside, long floor reflection, dark quiet interior, wide shot",
+    "prompt": "1girl, solo, ayachi_nene, pearl white silk slip dress, sheer ivory silk robe, barefoot, standing by floor-to-ceiling window, fingertips on glass, profile turning toward viewer, soft serene smile, silhouetted figure, strong backlighting, glowing sunset sky, city skyline outside, long floor reflection, dark quiet interior, wide shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Framed in dark silhouette against a blazing golden floor-to-ceiling window, she rests her fingertips on the glass and turns her face softly back toward the dim room. Sunset glare rims her sheer silk robe and stretches her reflection across the dark wooden floor.",
-    "promptProse": "Shot wide from inside a quiet, shadowed apartment looking straight toward an expansive floor-to-ceiling window, Ayachi Nene stands barefoot in a pearl-white silk slip dress beneath a flowing sheer ivory robe. One hand rests lightly against the warm windowpane while she turns her profile toward the viewer with a tranquil smile; the intense golden-amber sunset outside turns her figure into a luminous rim-lit silhouette, making the sheer fabric edges glow while the darkened hardwood floor reflects the blazing city horizon.",
+    "promptProse": "Shot wide from inside a quiet, shadowed apartment looking straight toward an expansive floor-to-ceiling window, Ayachi Nene stands barefoot in a pearl-white silk slip dress beneath a flowing sheer ivory robe. One hand rests lightly against the warm windowpane while she turns her profile toward the viewer with a tranquil smile; the intense golden-amber sunset outside turns her figure into a luminous rim-lit silhouette, making the sheer fabric edges glow while the darkened hardwood floor reflects the blazing city horizon. Blazing golden-hour sky fills the tall apartment glass on the left while sheer translucent curtains along the right edge catch luminous amber rim light against cool shadowed interior floorboards.",
     "story": "傍晚的整面落地窗像烧起来一样金亮，屋里没开灯，安静得只听见空调微风。宁宁赤脚站在窗玻璃前转过侧脸，逆光把真丝晨袍的边缘勾出一圈暖金——「不用急着开灯，陪我再看五分钟日落好不好？」",
     "tags": [
       "silk_robe",
@@ -40,6 +40,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.94,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "floor-to-ceiling high-rise apartment glass blazing with golden-hour sunset sky",
+        "bbox": [
+          0.03,
+          0.02,
+          0.72,
+          0.22
+        ]
+      },
+      {
+        "caption": "sheer translucent floor curtain glowing amber along the right window frame",
+        "bbox": [
+          0.03,
+          0.78,
+          0.94,
+          0.98
+        ]
+      },
+      {
+        "caption": "dark minimalist apartment floor catching long warm sunset reflections below left",
+        "bbox": [
+          0.76,
+          0.02,
+          0.98,
+          0.22
+        ]
+      }
     ]
   }
 }

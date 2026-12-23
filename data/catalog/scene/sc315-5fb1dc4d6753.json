@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc315",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 94,
   "createdAt": "2026-12-20T06:40:00.000000000+00:00",
-  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc315",
     "title": "泼墨霓彩 · 溶羽和服概念海报",
@@ -23,7 +23,7 @@
     "lighting": "高对比朱金侧逆光与冷青补光",
     "camera": "侧面反弓肖像与前景泼墨飞溅虚化",
     "emotion": "冷艳撩人",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, black_hair, long_hair, yellow_eyes, mole_under_eye, two red hairclips, paint splatter, ink splash, blurry foreground, multicolored background, colorful, dissolving clothes, black and crimson kimono, arched back, hand on own chest, from side, looking at viewer, faint blush, cool seductive gaze, convenient censoring, high contrast, artistic poster",
     "negative": "realistic room, furniture, mundane street, watermark, text",
@@ -48,6 +48,32 @@
       "艺术海报",
       "壁纸级",
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "dynamic out-of-focus foreground sumi-ink and vermilion splashes sweeping left margin",
+        "bbox": [
+          0.54,
+          0.02,
+          0.96,
+          0.21
+        ]
+      },
+      {
+        "caption": "high-contrast teal and gold liquid pigment bursts streaking across upper-right void",
+        "bbox": [
+          0.04,
+          0.79,
+          0.62,
+          0.98
+        ]
+      }
     ]
   }
 }

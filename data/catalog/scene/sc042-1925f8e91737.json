@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc042",
-  "revision": 10,
+  "revision": 13,
   "sortOrder": 63,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc042",
     "title": "摩天楼机房幕墙的潜行拉链",
@@ -23,12 +23,12 @@
     "lighting": "机柜冷蓝指示灯与玻璃窗外城市霓虹",
     "camera": "金属机柜前景斜角七分身",
     "emotion": "冷艳专注",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "adult, 1girl, solo, shiki_natsume, natsume_r18, deep charcoal matte sleeveless high-neck tactical bodysuit, front zipper pulled down slightly showing cleavage, unbuckled shoulder harness strap slipping off arm, black tactical gloves, earpiece in ear, back pressed against glass curtain wall, one hand tapping earpiece while other eases chest zipper, sweat sheen on shoulder, cool sharp gaze at viewer, dark server room, glowing blue server LEDs foreground, sprawling neon metropolis far below window, dutch angle, cowboy shot",
+    "prompt": "1girl, solo, deep charcoal matte sleeveless high-neck tactical bodysuit, front zipper pulled down slightly showing cleavage, unbuckled shoulder harness strap slipping off arm, black tactical gloves, earpiece in ear, back pressed against glass curtain wall, one hand tapping earpiece while other eases chest zipper, sweat sheen on shoulder, cool sharp gaze at viewer, dark server room, glowing blue server LEDs foreground, sprawling neon metropolis far below window, dutch angle, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Pressed flat against the high-rise glass wall in a matte charcoal sleeveless tactical bodysuit with one harness strap unbuckled, she taps her earpiece while easing the front zipper for air. Cold blue server LEDs and the neon city grid far below sculpt crisp highlights along her damp shoulder.",
-    "promptProse": "Framed past blinking blue server racks in the shadowed foreground of a skyscraper data center, Shiki Natsume presses her back flush against a soaring floor-to-ceiling glass curtain wall overlooking a sprawling neon skyline. She wears a sleek matte-charcoal sleeveless tactical bodysuit with the chest zipper drawn down a few inches and one nylon harness buckle unfastened; one gloved hand touches her comms earpiece while the other cools her collar, droplets glistening on her bare arms beneath cool cyan server indicators and distant city lights.",
+    "promptProse": "Framed past blinking blue server racks in the shadowed foreground of a skyscraper data center, Shiki Natsume presses her back flush against a soaring floor-to-ceiling glass curtain wall overlooking a sprawling neon skyline. She wears a sleek matte-charcoal sleeveless tactical bodysuit with the chest zipper drawn down a few inches and one nylon harness buckle unfastened; one gloved hand touches her comms earpiece while the other cools her collar, droplets glistening on her bare arms beneath cool cyan server indicators and distant city lights. A matte-black server rack pulsing with cold cyan LEDs frames the left foreground while the towering glass curtain wall on the right reveals a rain-blurred midnight skyline of warm amber and sapphire city lights.",
     "story": "三十层高空的玻璃幕墙外是铺满夜色的霓虹城景，机房里只有服务器低沉的散热风声。夏目背贴玻璃松开一侧战术扣，指尖轻点耳麦同时拉低胸口拉链透了口气，冷眼瞥向你——「防火墙还有四十秒重置，别分神，把接口拔出来。」",
     "tags": [
       "tactical_bodysuit",
@@ -41,6 +41,32 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.23,
+      0.94,
+      0.77
+    ],
+    "mossObjects": [
+      {
+        "caption": "matte-black server rack cabinet blinking with cool cyan status LEDs on left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.94,
+          0.21
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling skyscraper curtain wall overlooking glowing rain-hazed city skyline",
+        "bbox": [
+          0.04,
+          0.79,
+          0.88,
+          0.98
+        ]
+      }
     ]
   }
 }

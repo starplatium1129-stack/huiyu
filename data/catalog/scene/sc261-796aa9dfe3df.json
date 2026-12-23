@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc261",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 18,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc261",
     "title": "粉色卧室里的蓝色睡衣",
@@ -23,12 +23,12 @@
     "lighting": "清透清晨斜窗柔光",
     "camera": "略俯视斜角半身近景横幅",
     "emotion": "慵懒害羞",
-    "recommendedSize": "1344×768",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, nene_blue_pajamas, sky blue button-up pajamas, cat animal print, pink collar trim, long sleeves, sitting on bed, legs tucked sideways, hair spread across shoulders, hands resting on pink quilt, slight blush, drowsy gentle gaze, looking up at viewer, pastel pink pillows, morning window light, dutch angle, from above, medium close-up",
+    "prompt": "1girl, solo, ayachi_nene, nene_blue_pajamas, sky blue button-up pajamas, cat animal print, pink collar trim, long sleeves, sitting on bed, legs tucked sideways, hair spread across shoulders, hands resting on pink quilt, slight blush, drowsy gentle gaze, looking up at viewer, pastel pink pillows, morning window light, dutch angle, from above, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Sitting on the pastel pink quilt in her sky-blue cat-print pajamas with her silver hair spilled loose across her shoulders, she looks up from a gentle tilt with sleepy shyness. Soft morning window light warms the pillows and highlights her pink-trimmed collar.",
-    "promptProse": "Captured from a slightly tilted overhead angle across a cozy pastel bedroom, Ayachi Nene sits curled on rumpled pink bedding just after waking. She wears her canonical sky-blue long-sleeved button-up pajamas printed with tiny cat motifs and edged with a soft pink collar, her long silver hair tumbling unfastened around her shoulders as her hands rest lightly on the quilt. Fresh morning sunlight enters diagonally from a nearby window, softly illuminating her sleepy blush, parted lips, and the plush pillows nestled behind her.",
+    "promptProse": "Captured from a slightly tilted overhead angle across a cozy pastel bedroom, Ayachi Nene sits curled on rumpled pink bedding just after waking. She wears her canonical sky-blue long-sleeved button-up pajamas printed with tiny cat motifs and edged with a soft pink collar, her long silver hair tumbling unfastened around her shoulders as her hands rest lightly on the quilt. Fresh morning sunlight enters diagonally from a nearby window, softly illuminating her sleepy blush, parted lips, and the plush pillows nestled behind her. Soft pastel bedding and a nightstand frame the left side while lace bedroom curtains on the right diffuse crisp warm morning sunlight across the cozy room in gentle shallow depth of field.",
     "story": "刚睡醒的卧室还带着暖烘烘的被窝气息。穿着天蓝小猫睡衣的宁宁坐在粉色被褥间，银白长发松松散在肩头，听见你叫她才带着一点睡意抬起眼睛——「早安……再让我靠着枕头缓一分钟嘛。」",
     "tags": [
       "nene_blue_pajamas",
@@ -41,6 +41,41 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.28,
+      0.94,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "soft pastel pink quilted duvet and lace-trimmed pillows across lower left",
+        "bbox": [
+          0.62,
+          0.02,
+          0.97,
+          0.26
+        ]
+      },
+      {
+        "caption": "sunlit lace bedroom curtains diffusing warm morning rays along the right wall",
+        "bbox": [
+          0.04,
+          0.74,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "wooden nightstand with alarm clock and pastel plushie softly blurred on upper left",
+        "bbox": [
+          0.08,
+          0.02,
+          0.5,
+          0.25
+        ]
+      }
     ]
   }
 }

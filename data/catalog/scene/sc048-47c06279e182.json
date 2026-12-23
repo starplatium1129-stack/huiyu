@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc048",
-  "revision": 12,
+  "revision": 15,
   "sortOrder": 73,
   "createdAt": null,
-  "updatedAt": "2026-11-27T18:19:53.154699200+00:00",
+  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
   "data": {
     "id": "sc048",
     "title": "暴雨地下车库后座的皮衣解缚",
@@ -23,12 +23,12 @@
     "lighting": "车顶暗暖阅读灯与窗外雨夜红蓝霓虹",
     "camera": "车门斜角贴身俯拍七分身",
     "emotion": "失控喘息",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, matte black cropped leather jacket fully unzipped and pushed open, bare breasts, nipples, flat belly, bottomless, no panties, pussy, leather thigh holster buckled over black thighhighs, reclining back across dark leather car backseat, knees bent and parted, one hand resting on leather seat cushion, other hand holding jacket lapel, heavy blush, parted lips, breathless misty golden eyes looking at viewer, warm interior dome light overhead, rain-beaded side window glowing with cyan and red garage neon, full bleed composition, dutch angle, medium shot",
+    "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, matte black cropped leather jacket fully unzipped and pushed open, bare breasts, nipples, flat belly, bottomless, no panties, pussy, leather thigh holster buckled over black thighhighs, reclining back across dark leather car backseat, knees bent and parted, one hand resting on leather seat cushion, other hand holding jacket lapel, heavy blush, parted lips, breathless misty golden eyes looking at viewer, warm interior dome light overhead, rain-beaded side window glowing with cyan and red garage neon, full bleed composition, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "letterboxed, black border, vignette, pillarboxed, frame",
     "animaCaption": "Reclining across the dark leather backseat with her cropped black leather jacket wide open over her bare chest and her leather thigh holster still buckled above her black stockings, she meets your eyes in breathless abandon. Warm overhead dome light and neon rain reflections fill the frame across the damp leather.",
-    "promptProse": "Composed as a tight full-bleed medium shot inside the leather backseat of a black sedan parked in a rainy underground garage, Shiki Natsume leans back against the dark upholstery after a narrow escape. Her matte-black cropped leather jacket hangs fully unzipped and open over her bare breasts and slender waist, while she is bottomless beneath it save for her black thighhighs and strapped leather thigh holster; with knees parted and one hand resting on the leather seat, she breathes softly beneath the warm interior dome lamp and neon-lit rain droplets on the glass.",
+    "promptProse": "Composed as a tight full-bleed medium shot inside the leather backseat of a black sedan parked in a rainy underground garage, Shiki Natsume leans back against the dark upholstery after a narrow escape. Her matte-black cropped leather jacket hangs fully unzipped and open over her bare breasts and slender waist, while she is bottomless beneath it save for her black thighhighs and strapped leather thigh holster; with knees parted and one hand resting on the leather seat, she breathes softly beneath the warm interior dome lamp and neon-lit rain droplets on the glass. The open rain-slicked sedan door frames the left foreground while neon-lit wet concrete pillars of the underground garage recede softly on the right in crisp magenta-cyan and warm cabin light contrast.",
     "story": "安全甩开追踪者驶进空旷的地下车库，发动机熄火后车厢瞬间安静得只听见雨声与喘息。敞开的黑皮衣下仍扣着冰凉的皮质枪套，夏目仰靠在真皮后座上呼吸凌乱，琥珀金瞳里翻涌着劫后余生的炽热。",
     "tags": [
       "leather_jacket",
@@ -41,6 +41,32 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.08,
+      0.19,
+      0.94,
+      0.81
+    ],
+    "mossObjects": [
+      {
+        "caption": "open black sedan rear door frame glistening with rain droplets on left foreground",
+        "bbox": [
+          0.18,
+          0.01,
+          0.94,
+          0.17
+        ]
+      },
+      {
+        "caption": "wet concrete underground garage columns reflecting magenta and cyan neon signs",
+        "bbox": [
+          0.08,
+          0.83,
+          0.88,
+          0.99
+        ]
+      }
     ]
   }
 }

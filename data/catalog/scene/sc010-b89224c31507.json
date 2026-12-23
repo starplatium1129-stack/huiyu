@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc010",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 8,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc010",
     "title": "大正海滨电车的旧书页",
@@ -23,12 +23,12 @@
     "lighting": "海面反光与车窗木格斜阳",
     "camera": "车厢座位侧对面斜角中景",
     "emotion": "沉静欣喜",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, taisho roman, lavender camellia print kimono top, deep purple hakama, ribbon hair ornament, lace-up brown boots, sitting by train window, open vintage book on lap, finger tapping glass, turning head, gentle smile, looking at viewer, vintage wooden tram interior, green velvet bench, sparkling ocean outside window, sunlit window mullions, warm wood reflections, medium shot",
+    "prompt": "1girl, solo, ayachi_nene, taisho roman, lavender camellia print kimono top, deep purple hakama, ribbon hair ornament, lace-up brown boots, sitting by train window, open vintage book on lap, finger tapping glass, turning head, gentle smile, looking at viewer, vintage wooden tram interior, green velvet bench, sparkling ocean outside window, sunlit window mullions, warm wood reflections, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Seated on the green velvet bench of a coastal wooden tram in a lavender camellia kimono and deep purple hakama, she rests an open book on her lap while tapping the window glass to show you the sparkling sea. Bright ocean reflections ripple across the lacquered wood and her silver hair.",
-    "promptProse": "Captured from the adjacent seat inside a classic wooden coastal tram, Ayachi Nene sits beside wide sunlit windows wearing a Taisho-era lavender kimono top patterned with delicate camellias, a pleated deep-purple hakama, and brown lace-up boots. An old thread-bound book lies open across her knees while she raises one hand to lightly tap the glass, turning toward the viewer with a serene smile as the sparkling blue ocean glides past outside. Sunbeams filtered through the wooden window mullions cast rhythmic bands of warm light and shimmering sea reflections over the green plush seat and her hair.",
+    "promptProse": "Captured from the adjacent seat inside a classic wooden coastal tram, Ayachi Nene sits beside wide sunlit windows wearing a Taisho-era lavender kimono top patterned with delicate camellias, a pleated deep-purple hakama, and brown lace-up boots. An old thread-bound book lies open across her knees while she raises one hand to lightly tap the glass, turning toward the viewer with a serene smile as the sparkling blue ocean glides past outside. Sunbeams filtered through the wooden window mullions cast rhythmic bands of warm light and shimmering sea reflections over the green plush seat and her hair. The plush green velvet seat and brass handrail anchor the lower-left foreground while wide mahogany-framed windows on the right open onto a sparkling coastal sea, balancing warm wood reflections against cool ocean glare.",
     "story": "老式木头电车咣当咣当地沿着海岸线晃动。换上复古袴装的宁宁膝上摊着刚从旧书街淘来的诗集，看见窗外豁然展开的碎金海面，轻轻叩响玻璃回头唤你——「快看外面！刚才那片海光，简直像把星星揉进水里了。」",
     "tags": [
       "hakama",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "lacquered mahogany tram window mullions overlooking sparkling blue ocean",
+        "bbox": [
+          0.05,
+          0.7,
+          0.7,
+          0.98
+        ]
+      },
+      {
+        "caption": "plush dark green velvet bench seat and brass handrail in the left foreground",
+        "bbox": [
+          0.58,
+          0.02,
+          0.96,
+          0.27
+        ]
+      },
+      {
+        "caption": "vintage wooden carriage ceiling straps and warm brass luggage rack",
+        "bbox": [
+          0.02,
+          0.02,
+          0.32,
+          0.27
+        ]
+      }
     ]
   }
 }

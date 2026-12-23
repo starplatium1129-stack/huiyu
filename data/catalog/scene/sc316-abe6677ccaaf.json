@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc316",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 95,
   "createdAt": "2026-12-20T06:40:00.000000000+00:00",
-  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc316",
     "title": "暗刷水彩 · 琥珀微光绘本海报",
@@ -23,7 +23,7 @@
     "lighting": "掌心琥珀光球暖光与通透水彩环境光",
     "camera": "半身绘本概念肖像与抽象水彩笔刷背景",
     "emotion": "静谧温柔",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
     "prompt": "1girl, solo, shiki_natsume, black_hair, long_hair, yellow_eyes, mole_under_eye, two red hairclips, white blouse, black ribbon trim, hands up, holding glowing gem, glowing amber orb, close to chest, closed mouth, gentle serene gaze, looking at viewer, sketchy painterly style, watercolor strokes, abstract green and amber background, soft pastel shapes, dreamy whimsical atmosphere, medium shot",
     "negative": "photorealistic room, cluttered interior, harsh fluorescent light, watermark, text",
@@ -46,6 +46,32 @@
       "艺术海报",
       "壁纸级",
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "layered sage-green and honey-gold watercolor wash strokes along upper-left canvas",
+        "bbox": [
+          0.04,
+          0.02,
+          0.54,
+          0.21
+        ]
+      },
+      {
+        "caption": "soft muted rose-pink pastel gouache shapes drifting down the right margin",
+        "bbox": [
+          0.16,
+          0.79,
+          0.84,
+          0.98
+        ]
+      }
     ]
   }
 }

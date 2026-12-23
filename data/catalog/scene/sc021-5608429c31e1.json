@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc021",
-  "revision": 9,
+  "revision": 12,
   "sortOrder": 24,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc021",
     "title": "雪夜竹影汤池的雾气靠肩",
@@ -23,12 +23,12 @@
     "lighting": "石灯笼暖橙低光与冷蓝雪夜雾气",
     "camera": "水面贴近斜角近景",
     "emotion": "温热松弛",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "adult, 1girl, solo, ayachi_nene, nene_r18, damp pale pink bath yukata slipping off shoulder, bare shoulders, collarbone, cleavage, hair pinned up loosely with pink ribbon, wet silver strands on neck, water droplets on skin, leaning on wet dark stone rim, reaching hand toward viewer cheek, warm rosy flush, steamy eyes, outdoor hot spring, rising thick steam, falling snow, bamboo fence, warm stone lantern light, cool snowy blue night, close-up",
+    "prompt": "1girl, solo, damp pale pink bath yukata slipping off shoulder, bare shoulders, collarbone, cleavage, hair pinned up loosely with pink ribbon, wet silver strands on neck, water droplets on skin, leaning on wet dark stone rim, reaching hand toward viewer cheek, warm rosy flush, steamy eyes, outdoor hot spring, rising thick steam, falling snow, bamboo fence, warm stone lantern light, cool snowy blue night, close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Resting her forearms on the wet dark stone rim as her damp pale-pink robe slips off one shoulder, she reaches through the curling steam to brush snow from your cheek. Warm orange lantern light gleams on the water droplets across her flushed collarbone while cold snowflakes drift down behind the bamboo.",
-    "promptProse": "Shot close across the steaming surface of a secluded stone hot spring at night, Ayachi Nene leans lightly against the damp mossy pool edge with her silver hair pinned up in a loose messy twist, stray damp locks clinging to her neck. A steam-softened pale-pink bath yukata drapes loosely across her chest and slips down one bare shoulder, glistening with fine water droplets. She raises one warm hand gently toward the viewer with a soft, flushed smile as amber light from a low stone lantern cuts through rising mist against snow-dusted bamboo in the crisp blue winter dark.",
+    "promptProse": "Shot close across the steaming surface of a secluded stone hot spring at night, Ayachi Nene leans lightly against the damp mossy pool edge with her silver hair pinned up in a loose messy twist, stray damp locks clinging to her neck. A steam-softened pale-pink bath yukata drapes loosely across her chest and slips down one bare shoulder, glistening with fine water droplets. She raises one warm hand gently toward the viewer with a soft, flushed smile as amber light from a low stone lantern cuts through rising mist against snow-dusted bamboo in the crisp blue winter dark. Steaming mineral water and frosted volcanic stones anchor the left foreground while snow-laden bamboo stalks and a warm glowing stone lantern on the right balance amber warmth against cool blue winter snowfall.",
     "story": "细雪落进冒着白雾的暖汤里瞬间化开。宁宁把发丝松松挽在脑后，靠在温热的青石池边，沾满水珠的指尖轻触你微凉的侧脸，呼出的热气混进漫天雾气里——「泡久了脸好烫……不过，你靠过来一点好像更暖和。」",
     "tags": [
       "onsen",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming dark stone hot-spring water rimmed with rising white mist below",
+        "bbox": [
+          0.68,
+          0.02,
+          0.98,
+          0.27
+        ]
+      },
+      {
+        "caption": "snow-laden green bamboo stalks leaning beside a warm stone garden lantern",
+        "bbox": [
+          0.04,
+          0.72,
+          0.88,
+          0.98
+        ]
+      },
+      {
+        "caption": "frosted volcanic rocks dusted with fresh snow along the upper-left pool bank",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.26
+        ]
+      }
     ]
   }
 }

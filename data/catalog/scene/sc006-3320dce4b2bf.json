@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc006",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 4,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc006",
     "title": "平安夜灯串下的手作礼盒",
@@ -23,12 +23,12 @@
     "lighting": "暖金圣诞灯串与冷白雪夜反差光",
     "camera": "近景平视前景灯斑构图",
     "emotion": "温馨",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, camel duffel coat, toggle buttons, red plaid cashmere scarf, white knit beret, white knit gloves, holding gift box, red ribbon, offering gift, shy smile, blush, frost breath, snowing, snowflakes in hair, night street, christmas tree, warm string lights, glowing bokeh foreground, cold night air, warm key light, medium close-up",
+    "prompt": "1girl, solo, ayachi_nene, camel duffel coat, toggle buttons, red plaid cashmere scarf, white knit beret, white knit gloves, holding gift box, red ribbon, offering gift, shy smile, blush, frost breath, snowing, snowflakes in hair, night street, christmas tree, warm string lights, glowing bokeh foreground, cold night air, warm key light, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Bundled in a camel duffel coat and red plaid scarf with snowflakes melting on her white beret, she holds a ribbon-tied handmade gift box forward in both gloved hands. Warm amber string lights glow across her cheeks against the crisp indigo snowfall.",
-    "promptProse": "Captured in a close evening portrait framed by softly blurred golden Christmas light bokeh in the foreground, Ayachi Nene stands beneath illuminated street trees as gentle snow falls. She wears a tailored camel wool duffel coat with horn toggles, a thick red plaid cashmere scarf tucked around her chin, a white knit beret, and white wool gloves, holding a small dark-wrapped gift box with a crisp red ribbon toward the viewer. Warm tungsten light from the festive street lamps kisses her flushed cheeks and silver twin tails, contrasting against the cool blue winter snow and faint white breath in the cold air.",
+    "promptProse": "Captured in a close evening portrait framed by softly blurred golden Christmas light bokeh in the foreground, Ayachi Nene stands beneath illuminated street trees as gentle snow falls. She wears a tailored camel wool duffel coat with horn toggles, a thick red plaid cashmere scarf tucked around her chin, a white knit beret, and white wool gloves, holding a small dark-wrapped gift box with a crisp red ribbon toward the viewer. Warm tungsten light from the festive street lamps kisses her flushed cheeks and silver twin tails, contrasting against the cool blue winter snow and faint white breath in the cold air. Out-of-focus amber string-light bokeh glows along the upper-left and right edges while crisp winter snowflakes drift through cool indigo night air, contrasting warmly against the snow-dusted streetlamp glow.",
     "story": "平安夜的细雪落在街树暖黄的灯串上。宁宁把藏在身后的小礼盒郑重递到你面前，毛线手套边缘还沾着刚化开的雪粒，连鼻尖都被寒风冻得微红——「虽然织得不算完美……圣诞快乐，希望这个冬天能替我暖着你。」",
     "tags": [
       "duffel_coat",
@@ -43,6 +43,41 @@
     "usage": [
       "核心CG",
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.15,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "softly blurred amber Christmas tree string lights and golden bokeh",
+        "bbox": [
+          0.03,
+          0.02,
+          0.42,
+          0.21
+        ]
+      },
+      {
+        "caption": "snow-dusted evergreen branches and glowing holiday shopfront lights",
+        "bbox": [
+          0.03,
+          0.79,
+          0.48,
+          0.98
+        ]
+      },
+      {
+        "caption": "drifting winter snowflakes over softly lit cobblestone street edge",
+        "bbox": [
+          0.74,
+          0.02,
+          0.97,
+          0.21
+        ]
+      }
     ]
   }
 }

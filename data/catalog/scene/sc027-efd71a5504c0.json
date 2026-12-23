@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc027",
-  "revision": 12,
+  "revision": 16,
   "sortOrder": 32,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
   "data": {
     "id": "sc027",
     "title": "安全屋壁炉地毯的卸装交托",
@@ -23,12 +23,12 @@
     "lighting": "低位壁炉橙红火光与窗外冷蓝夜色",
     "camera": "俯视斜角七分身亲密构图",
     "emotion": "卸防沉溺",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, discarded charcoal trench coat beside her, burgundy turtleneck sweater pulled up above bare breasts, nipples, bare belly, bottomless, no panties, pussy, leather thigh holster still strapped on bare thigh, black thighhighs, lying on wool rug, knees bent and parted, one hand reaching up to pull viewer closer, heavy blush, parted lips, glistening teary eyes, glowing fireplace light from side, warm orange skin highlights, cool blue shadows, dark safehouse, from above, dutch angle, cowboy shot",
+    "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, burgundy turtleneck sweater, sweater lift, bare breasts, nipples, bare belly, bottomless, no panties, pussy, leather thigh holster, black thighhighs, discarded charcoal trench coat, lying on wool rug, knees bent, legs parted, reaching towards viewer, heavy blush, parted lips, glistening teary eyes, looking at viewer, glowing fireplace light, warm orange highlights, cool blue shadows, dark safehouse, from above, dutch angle, cowboy shot, shallow depth of field, photo background, blurred background",
     "negative": "",
-    "animaCaption": "Reclining on the wool rug beside her discarded trench coat with her burgundy knit pushed above her bare breasts and her leather thigh holster still fastened above her black thighhighs, she reaches up to draw you down toward her. Low fireplace embers paint warm orange highlights across her flushed skin against the safehouse shadows.",
-    "promptProse": "Viewed from an intimate tilted overhead angle on a thick wool rug before a crackling stone hearth, Ayachi Nene lets her guard dissolve after a tense night mission. Her heavy charcoal trench coat lies tossed aside, her fitted burgundy turtleneck is bunched up above her bare breasts, and she is bottomless beneath it save for her black thighhighs and the leather pistol holster still buckled around one upper thigh. With knees drawn up and parted, she reaches one hand upward toward the viewer with heavily flushed cheeks and misty violet eyes while flickering amber firelight warms her curves against the cool blue dark of the safehouse.",
+    "animaCaption": "Reclining on the thick wool rug beside her discarded charcoal trench coat with her burgundy turtleneck bunched above her bare breasts and her leather thigh holster still buckled over black thighhighs, she parts her bent knees and reaches up toward you with heavily flushed cheeks and glistening violet eyes. Low fireplace embers cast warm orange highlights across her skin against the cool blue safehouse shadows.",
+    "promptProse": "Viewed from an intimate tilted overhead angle on a thick woven wool rug before a low crackling stone hearth, Ayachi Nene lets her guard dissolve after a tense night mission. Her heavy charcoal trench coat lies crumpled on the rug to the left, her fitted burgundy turtleneck sweater is pulled up above her bare breasts, and she is bottomless save for her black thighhighs and the leather pistol holster still strapped around one bare upper thigh. With knees bent and parted, she reaches one hand upward toward the viewer with heavily flushed cheeks, parted lips, and misty violet eyes while flickering amber firelight from the right warms her bare skin against the cool blue shadows of the dark safehouse in intimate shallow focus. Flickering orange hearth flames illuminate the left edge while a discarded trench coat rests on the plush wool rug at lower right, balancing warm firelight against cool slate rainlight from the upper-right window.",
     "story": "任务终于彻底收尾，厚重风衣滑落在地毯一侧。壁炉跳动的橙红火光映暖了宁宁泛红的锁骨与仍扣在黑丝上的皮质腿带，她仰面伸手轻轻勾住你的领口，声音沙哑又温柔——「危险已经过去了……现在，只看着我一个人好吗？」",
     "tags": [
       "spy_au",
@@ -41,6 +41,32 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.08,
+      0.19,
+      0.94,
+      0.81
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling stone fireplace hearth casting warm flickering orange firelight from left",
+        "bbox": [
+          0.1,
+          0.01,
+          0.76,
+          0.17
+        ]
+      },
+      {
+        "caption": "discarded charcoal trench coat draped across plush cream wool rug on lower right",
+        "bbox": [
+          0.56,
+          0.83,
+          0.96,
+          0.99
+        ]
+      }
     ]
   }
 }

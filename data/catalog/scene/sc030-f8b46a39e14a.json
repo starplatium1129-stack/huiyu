@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc030",
-  "revision": 5,
+  "revision": 8,
   "sortOrder": 34,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
   "data": {
     "id": "sc030",
     "title": "月夜古宅花窗的哥特解缚",
@@ -23,12 +23,12 @@
     "lighting": "彩窗冷银月光与床侧高脚烛台暖光",
     "camera": "黑纱床幔前景低机位仰拍",
     "emotion": "虔诚沉沦",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, unlaced gothic black purple dress pushed down to waist, velvet choker, black lace wrist cuffs, black lace thighhighs, bare breasts, nipples, skirt gathered open, no panties, pussy, kneeling on crimson velvet canopy bed, sheer black bed curtains foreground, one hand holding lace ribbon at throat, head tilted back slightly, heavy blush, dreamy teary gaze, stained glass window, silver moonlight shaft, warm tall candelabra glow, gothic bedroom, from below, medium full shot",
+    "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, unlaced gothic black purple dress pushed down to waist, velvet choker, black lace wrist cuffs, black lace thighhighs, bare breasts, nipples, skirt gathered open, no panties, pussy, kneeling on crimson velvet canopy bed, sheer black bed curtains foreground, one hand holding lace ribbon at throat, head tilted back slightly, heavy blush, dreamy teary gaze, stained glass window, silver moonlight shaft, warm tall candelabra glow, gothic bedroom, from below, medium full shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Kneeling amid crimson velvet sheets behind parted sheer black bed curtains, her unlaced gothic gown falls below her bare breasts while her velvet choker and lace thighhighs remain intact. Cool moonlight through the stained glass and warm candle flames weave across her flushed skin.",
-    "promptProse": "Framed through parted sheer black canopy curtains in the foreground, Ayachi Nene kneels upright on a crimson velvet four-poster bed inside a quiet gothic chamber. The front lacing of her black-and-purple gown is completely undone and slipped down around her waist, leaving her bare breasts exposed while her velvet choker, delicate lace cuffs, and black lace thighhighs stay fastened; the dark skirt parts across her lap as she rests one trembling hand near her throat. Cold silver moonlight pours from an arched stained-glass window to collide with warm golden glow from a bedside candelabra.",
+    "promptProse": "Framed through parted sheer black canopy curtains in the foreground, Ayachi Nene kneels upright on a crimson velvet four-poster bed inside a quiet gothic chamber. The front lacing of her black-and-purple gown is completely undone and slipped down around her waist, leaving her bare breasts exposed while her velvet choker, delicate lace cuffs, and black lace thighhighs stay fastened; the dark skirt parts across her lap as she rests one trembling hand near her throat. Cold silver moonlight pours from an arched stained-glass window to collide with warm golden glow from a bedside candelabra. Billowing sheer black canopy drapery frames the left foreground while a tall gothic stained-glass window on the upper right pours cool silver moonlight across the carved mahogany bedpost and velvet linens.",
     "story": "黑纱床幔在夜风里轻轻晃动，彩窗倾泻的冷月光与案头高脚烛火交错落在暗红绒被上。宁宁松开哥特礼裙胸前繁复的丝带，只留颈间那枚黑丝绒颈链，在光影明灭中轻声唤出你的名字。",
     "tags": [
       "gothic_dress",
@@ -41,6 +41,32 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.08,
+      0.18,
+      0.94,
+      0.82
+    ],
+    "mossObjects": [
+      {
+        "caption": "sheer black canopy bed drapery billowing softly along the left foreground",
+        "bbox": [
+          0.06,
+          0.01,
+          0.84,
+          0.17
+        ]
+      },
+      {
+        "caption": "tall gothic stained-glass lancet window pouring cool silver moonlight from upper right",
+        "bbox": [
+          0.06,
+          0.83,
+          0.62,
+          0.99
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc285",
-  "revision": 6,
+  "revision": 9,
   "sortOrder": 70,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc285",
     "title": "储物架间低角仰拍的女仆裙摆",
@@ -23,12 +23,12 @@
     "lighting": "储物室暖白顶灯与货架投影",
     "camera": "低机位斜角仰视横幅构图",
     "emotion": "戏谑挑逗",
-    "recommendedSize": "1344×768",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "adult, 1girl, solo, shiki_natsume, natsume_r18, natsume_maid_uniform, dark grey long-sleeve maid dress, white ruffled apron, maid headdress, skirt lift holding dress and apron up, yellow panties, white kneehigh socks, standing before metal storage shelves, looking down at viewer, teasing smile, blush, storage room stocked with coffee supplies, warm overhead interior light, soft shelf shadows, from below, dutch angle, medium shot",
+    "prompt": "1girl, solo, natsume_maid_uniform, dark grey long-sleeve maid dress, white ruffled apron, maid headdress, skirt lift holding dress and apron up, yellow panties, white kneehigh socks, standing before metal storage shelves, looking down at viewer, teasing smile, blush, storage room stocked with coffee supplies, warm overhead interior light, soft shelf shadows, from below, dutch angle, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "skirt down, high angle, extreme close-up",
     "animaCaption": "Standing before the stocked metal storage shelves in her classic long-sleeve maid uniform, she lifts her dark grey skirt and white apron while looking down at you with a teasing blush. Warm overhead storage-room light defines the frills of her apron and casts crisp shadows across the shelves.",
-    "promptProse": "Framed from a bold low tilted angle inside Café Stella's narrow supply room lined with metal shelving, Shiki Natsume wears her canonical long-sleeved dark grey maid dress, ruffled white apron, lace headdress, and white knee-high socks. Holding the hem of both skirt and apron lifted cleanly to show pale yellow panties beneath, she gazes down at the viewer with a sly, rosy-cheeked smirk under warm interior overhead light.",
+    "promptProse": "Framed from a bold low tilted angle inside Café Stella's narrow supply room lined with metal shelving, Shiki Natsume wears her canonical long-sleeved dark grey maid dress, ruffled white apron, lace headdress, and white knee-high socks. Holding the hem of both skirt and apron lifted cleanly to show pale yellow panties beneath, she gazes down at the viewer with a sly, rosy-cheeked smirk under warm interior overhead light. Tall chrome pantry shelves packed with coffee tins and syrup bottles frame both left and right edges, emphasizing the low-angle vertical aisle perspective under warm overhead stockroom light.",
     "story": "帮忙清点咖啡豆的储物室里安静得落针可闻。站在金属货架前的夏目唇角微勾，大方提起女仆裙与白围裙一角低头看你，语气带着标志性的促狭——「前辈刚才眼神一直在往哪瞟呢？现在给你看清楚。」",
     "tags": [
       "natsume_maid_uniform",
@@ -41,6 +41,32 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.94,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall chrome metal pantry shelving stacked with coffee boxes along left edge",
+        "bbox": [
+          0.04,
+          0.02,
+          0.94,
+          0.2
+        ]
+      },
+      {
+        "caption": "opposite stainless cafe storage rack stocked with white syrup bottles on right",
+        "bbox": [
+          0.04,
+          0.8,
+          0.94,
+          0.98
+        ]
+      }
     ]
   }
 }

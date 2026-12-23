@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc282",
-  "revision": 8,
+  "revision": 11,
   "sortOrder": 79,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
   "data": {
     "id": "sc282",
     "title": "黑蕾丝滑落后的暖烛静默",
@@ -23,12 +23,12 @@
     "lighting": "床头香薰蜡烛与黄铜壁灯暖琥珀光",
     "camera": "斜角俯拍近中景横幅",
     "emotion": "羞怯深情",
-    "recommendedSize": "1344×768",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, midnight-blue silk robe slipped off beside her, topless, bare breasts, nipples, black lace panties, black garter belt, garter straps, black lace thighhighs, lying on back across navy and gold embroidered bed linens, long black hair spread elegantly on pillows, hands folded lightly near upper chest, shy flustered amber eyes looking up at viewer, heavy blush, bedside nightstand with glowing scented candles, brass wall sconce casting warm amber key light across face and skin, soft warm rim light, dutch angle, from above, medium shot",
+    "prompt": "nsfw, explicit, adult, 1girl, solo, shiki_natsume, natsume_r18, midnight-blue silk robe slipped off beside her, topless, bare breasts, nipples, black lace panties, black garter belt, garter straps, black lace thighhighs, lying on back across navy and gold embroidered bed linens, long black hair spread elegantly on pillows, hands folded lightly near upper chest, shy flustered amber eyes looking up at viewer, heavy blush, bedside nightstand with glowing scented candles, brass wall sconce casting warm amber key light across face and skin, soft warm rim light, dutch angle, from above, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Lying back across navy-and-gold embroidered sheets with her long black hair spread over the pillows, her bare breasts and black lace garter stockings catch the flickering warmth of bedside candles. She folds her hands shyly near her collarbone and looks straight up at you with a deep blush.",
-    "promptProse": "Captured from a tilted overhead event-CG angle across a dimly lit bedroom, Shiki Natsume lies back on navy-and-gold embroidered linens with her midnight-blue silk robe slipped aside and her long black hair fanned elegantly across the pillows. Topless above delicate black lace panties, garter straps, and lace-topped black thighhighs, she folds her hands lightly near her chest and meets the viewer's eyes with shy, flushed sincerity while glowing bedside candles and a brass wall sconce bathe her skin in rich amber light.",
+    "promptProse": "Captured from a tilted overhead event-CG angle across a dimly lit bedroom, Shiki Natsume lies back on navy-and-gold embroidered linens with her midnight-blue silk robe slipped aside and her long black hair fanned elegantly across the pillows. Topless above delicate black lace panties, garter straps, and lace-topped black thighhighs, she folds her hands lightly near her chest and meets the viewer's eyes with shy, flushed sincerity while glowing bedside candles and a brass wall sconce bathe her skin in rich amber light. Deep navy gold-embroidered bed linens frame the lower left while a flickering glass aroma candle on the right nightstand bathes the dark master bedroom in warm golden candlelight against cool twilight shadows.",
     "story": "香薰蜡烛和黄铜壁灯把深蓝床榻染得柔和暖亮。滑落黑蕾丝与丝袍的夏目仰躺在绣金枕面上，长发散开，平日从不示弱的琥珀色眸子此刻只剩下毫无保留的羞怯与深情。",
     "tags": [
       "black_garter",
@@ -41,6 +41,32 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.08,
+      0.19,
+      0.94,
+      0.81
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep navy gold-embroidered silk bed linens draped across the lower-left foreground",
+        "bbox": [
+          0.52,
+          0.01,
+          0.96,
+          0.17
+        ]
+      },
+      {
+        "caption": "flickering amber glass aroma candle on dark mahogany nightstand on right",
+        "bbox": [
+          0.44,
+          0.83,
+          0.94,
+          0.99
+        ]
+      }
     ]
   }
 }

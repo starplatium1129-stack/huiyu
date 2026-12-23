@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc015",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 10,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc015",
     "title": "暗房红灯下的底片显影",
@@ -23,12 +23,12 @@
     "lighting": "单一暗房红光安全灯与胶片透光",
     "camera": "悬挂湿润胶片前景近景侧拍",
     "emotion": "专注锐利",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "1girl, solo, ayachi_nene, open white lab coat, dark grey tailored vest, black necktie, white dress shirt, rolled sleeves, thin gold-rimmed glasses, holding film negative with tweezers, inspecting film, focused serious expression, photo darkroom, hanging wet film strips foreground, chemical trays, red safelight, dramatic red rim lighting, deep shadows, side angle, medium close-up",
+    "prompt": "1girl, solo, ayachi_nene, open white lab coat, dark grey tailored vest, black necktie, white dress shirt, rolled sleeves, thin gold-rimmed glasses, holding film negative with tweezers, inspecting film, focused serious expression, photo darkroom, hanging wet film strips foreground, chemical trays, red safelight, dramatic red rim lighting, deep shadows, side angle, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Seen through a row of wet film negatives hanging in the foreground, she lifts a freshly developed strip with metal tweezers to study it behind thin gold-rimmed glasses. The lone crimson darkroom safelight carves sharp red highlights along her lab coat, vest, and focused gaze.",
-    "promptProse": "Composed through a line of damp photographic film strips clipped to a wire in the near foreground, Ayachi Nene works inside a cramped underground darkroom. Dressed in an unbuttoned white lab coat over a fitted charcoal waistcoat, rolled-sleeve dress shirt, black tie, and thin gold-rimmed glasses, she holds a translucent negative up with steel tweezers, squinting intently at the emerging evidence. A single overhead crimson safelight bathes the dark room in deep ruby highlights and stark black shadows, gleaming off the wet emulsion, glass developer trays, and the silver frames of her glasses.",
+    "promptProse": "Composed through a line of damp photographic film strips clipped to a wire in the near foreground, Ayachi Nene works inside a cramped underground darkroom. Dressed in an unbuttoned white lab coat over a fitted charcoal waistcoat, rolled-sleeve dress shirt, black tie, and thin gold-rimmed glasses, she holds a translucent negative up with steel tweezers, squinting intently at the emerging evidence. A single overhead crimson safelight bathes the dark room in deep ruby highlights and stark black shadows, gleaming off the wet emulsion, glass developer trays, and the silver frames of her glasses. Damp hanging film negatives cut softly out of focus across the left foreground, stainless developer trays glint along the lower-right counter, and a single crimson safelight carves warm ruby highlights out of deep cool charcoal shadows.",
     "story": "暗房里只剩一盏低悬的红光安全灯。平日总是温声细语的宁宁戴上细框眼镜，用金属镊子把刚显影的微缩底片举到灯前，神情冷静得判若两人——「门锁好了吗？第三格拍到交易名单了……我们只有二十分钟把备份送出去。」",
     "tags": [
       "lab_coat",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "hanging wet photographic film strips clipped to wire in the left foreground",
+        "bbox": [
+          0.04,
+          0.02,
+          0.84,
+          0.27
+        ]
+      },
+      {
+        "caption": "darkroom chemical developer trays and stainless steel tongs on lower-right counter",
+        "bbox": [
+          0.64,
+          0.72,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "crimson darkroom safelight lamp glowing softly against dark tiled back wall",
+        "bbox": [
+          0.04,
+          0.74,
+          0.4,
+          0.97
+        ]
+      }
     ]
   }
 }

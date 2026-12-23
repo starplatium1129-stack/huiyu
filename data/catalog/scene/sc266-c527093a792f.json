@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc266",
-  "revision": 7,
+  "revision": 10,
   "sortOrder": 38,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:32:40.685506600+00:00",
   "data": {
     "id": "sc266",
     "title": "金色软枕上的晨光告白",
@@ -23,12 +23,12 @@
     "lighting": "斜照清晨明澈窗光",
     "camera": "斜向俯视大透视近景横幅",
     "emotion": "羞怯告白",
-    "recommendedSize": "1344×768",
+    "recommendedSize": "1536×960",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, open white dress shirt slipping off shoulders, powder blue bra lifted above bare breasts, nipples, bare belly, lying on back, long silver hair fanned across golden yellow pillows, arms bent softly beside head, deep blush, parted lips, shy loving eyes looking up at viewer, bright morning bedroom, crisp morning sunlight across sheets, diagonal composition, from above, foreshortening, close-up",
+    "prompt": "nsfw, explicit, adult, 1girl, solo, ayachi_nene, nene_r18, open white dress shirt slipping off shoulders, powder blue bra lifted above bare breasts, nipples, bare belly, lying on back, long silver hair fanned across golden yellow pillows, arms bent softly beside head, deep blush, parted lips, shy loving eyes looking up at viewer, bright morning bedroom, crisp morning sunlight across sheets, diagonal composition, from above, foreshortening, close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Lying back with her silver hair fanned across golden-yellow pillows as her unbuttoned white shirt slips off her shoulders and her powder-blue bra rests lifted above her bare breasts, she looks straight up at you with a deep blush. Bright morning sunlight warms her bare skin and the rumpled sheets.",
-    "promptProse": "Framed in an intimate diagonal overhead close-up with gentle foreshortening, Ayachi Nene lies back across plush golden-yellow pillows with her long silver hair spread wide around her shoulders. Her unbuttoned white shirt slides loosely off her arms and her powder-blue bra is pushed upward to bare her breasts and soft abdomen; looking straight up toward the viewer with parted lips and a deep crimson blush, she catches the crisp golden sunlight streaming diagonally across the morning bed.",
+    "promptProse": "Framed in an intimate diagonal overhead close-up with gentle foreshortening, Ayachi Nene lies back across plush golden-yellow pillows with her long silver hair spread wide around her shoulders. Her unbuttoned white shirt slides loosely off her arms and her powder-blue bra is pushed upward to bare her breasts and soft abdomen; looking straight up toward the viewer with parted lips and a deep crimson blush, she catches the crisp golden sunlight streaming diagonally across the morning bed. Plush golden-ivory pillows anchor the lower-left foreground while sunlit sheer curtains on the right flood the quiet bedroom with warm morning light against soft cool linen shadows.",
     "story": "清晨阳光把金色软枕照得蓬松温暖。银白长发在枕面上散开，宁宁微微仰起脸迎着你的目光，连指尖都带着微颤的羞怯，轻声把藏在心底的喜欢再说了一遍。",
     "tags": [
       "bra_lift",
@@ -41,6 +41,32 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.08,
+      0.19,
+      0.94,
+      0.81
+    ],
+    "mossObjects": [
+      {
+        "caption": "plush golden-ivory satin pillows and rumpled white morning sheets on left",
+        "bbox": [
+          0.46,
+          0.01,
+          0.94,
+          0.17
+        ]
+      },
+      {
+        "caption": "sheer sunlit bedroom curtains glowing warm pale gold along the right window",
+        "bbox": [
+          0.06,
+          0.83,
+          0.86,
+          0.99
+        ]
+      }
     ]
   }
 }

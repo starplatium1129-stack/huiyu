@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc256",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 54,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc256",
     "title": "闭店吧台雨夜留给你的热可可",
@@ -23,12 +23,12 @@
     "lighting": "吧台低垂黄铜吊灯暖光与雨窗冷蓝光",
     "camera": "吧台侧面中景热饮前景构图",
     "emotion": "无声温柔",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, natsume_cafe_uniform, white collared long-sleeve shirt, purple ribbon tie, brown suspender skirt, hair flower, leaning forearms lightly on marble coffee counter, sliding steaming ceramic mug of hot cocoa with latte art toward viewer, quiet fond gaze, faint blush, closed cafe interior, steaming cocoa mug foreground, warm brass pendant lights, rain-streaked glass window with cool blue night street outside, medium shot",
+    "prompt": "1girl, solo, shiki_natsume, natsume_cafe_uniform, white collared long-sleeve shirt, purple ribbon tie, brown suspender skirt, hair flower, leaning forearms lightly on marble coffee counter, sliding steaming ceramic mug of hot cocoa with latte art toward viewer, quiet fond gaze, faint blush, closed cafe interior, steaming cocoa mug foreground, warm brass pendant lights, rain-streaked glass window with cool blue night street outside, medium shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Leaning lightly across the closed Café Stella marble counter in her signature brown suspender uniform, she slides a steaming mug of hot cocoa toward you with a quiet blush. Warm brass pendant bulbs glow across the rising steam while rain streams down the blue-lit front window behind her.",
-    "promptProse": "Framed across a steaming ceramic mug of hot cocoa in the foreground on the polished marble counter of Café Stella after hours, Shiki Natsume wears her canonical waitress uniform—crisp white shirt, purple ribbon tie, brown suspender skirt, and floral hair clip. Leaning slightly forward as she pushes the warm mug toward the viewer, she lets a quiet, unmistakable warmth soften her amber eyes beneath the intimate amber glow of hanging brass pendant lamps while cool blue rain runs down the dark streetfront windows.",
+    "promptProse": "Framed across a steaming ceramic mug of hot cocoa in the foreground on the polished marble counter of Café Stella after hours, Shiki Natsume wears her canonical waitress uniform—crisp white shirt, purple ribbon tie, brown suspender skirt, and floral hair clip. Leaning slightly forward as she pushes the warm mug toward the viewer, she lets a quiet, unmistakable warmth soften her amber eyes beneath the intimate amber glow of hanging brass pendant lamps while cool blue rain runs down the dark streetfront windows. A steaming ceramic mug of hot cocoa anchors the marble bar in the lower-left foreground while the rain-streaked cafe window and hanging CLOSED sign on the right contrast cool blue rain against warm pendant glow.",
     "story": "门上的营业牌翻到了闭店那一面，外头正下着秋雨。夏目什么也没问，只把一杯刚拉好花、热气腾腾的可可推到你面前，指尖在杯壁轻轻一敲——「淋成这样还跑过来，先把这杯喝完再说正事。」",
     "tags": [
       "natsume_cafe_uniform",
@@ -41,6 +41,41 @@
     "usage": [
       "核心CG",
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.93,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming white ceramic mug of hot cocoa with latte foam in lower-left foreground",
+        "bbox": [
+          0.62,
+          0.02,
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "caption": "rain-streaked cafe window showing hanging wooden CLOSED sign and night bokeh",
+        "bbox": [
+          0.06,
+          0.72,
+          0.76,
+          0.98
+        ]
+      },
+      {
+        "caption": "warm amber pendant lamp and polished marble counter edge along upper left",
+        "bbox": [
+          0.02,
+          0.02,
+          0.36,
+          0.27
+        ]
+      }
     ]
   }
 }

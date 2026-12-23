@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc037",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 47,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc037",
     "title": "海滨电车夕阳的耳塞分享",
@@ -23,12 +23,12 @@
     "lighting": "大片海面夕阳金光侧逆照射",
     "camera": "邻座侧近景窗框构图",
     "emotion": "安静依赖",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, misty blue striped french shirt dress, thin silver-rimmed glasses, wearing one wireless earbud, reaching hand to offer second earbud toward viewer, looking slightly out window with faint shy blush, commuter train seat, wide train window, blazing golden sunset over sparkling ocean outside, hanging hand straps, strong amber window backlighting, warm orange rim light on hair and cheek, medium close-up",
+    "prompt": "1girl, solo, shiki_natsume, misty blue striped french shirt dress, thin silver-rimmed glasses, wearing one wireless earbud, reaching hand to offer second earbud toward viewer, looking slightly out window with faint shy blush, commuter train seat, wide train window, blazing golden sunset over sparkling ocean outside, hanging hand straps, strong amber window backlighting, warm orange rim light on hair and cheek, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Reaching calmly toward you to offer the second earbud while looking out at the sunset sea, she hides a quiet blush behind her silver-rimmed glasses. Intense golden-hour glare from the coastal window rims her black hair and fills the empty commuter car with amber light.",
-    "promptProse": "Framed tightly from the adjacent bench inside a nearly empty coastal commuter train at sunset, Shiki Natsume sits beside the wide glass window in her misty-blue striped shirt dress and thin silver glasses. Wearing one white earbud herself, she casually extends the matching earbud toward the viewer while keeping her gaze angled toward the glittering orange ocean outside so you almost miss the warm pink tint on her cheek. Blazing golden sunset light floods across the train floor and rims her dark hair and dangling overhead straps.",
+    "promptProse": "Framed tightly from the adjacent bench inside a nearly empty coastal commuter train at sunset, Shiki Natsume sits beside the wide glass window in her misty-blue striped shirt dress and thin silver glasses. Wearing one white earbud herself, she casually extends the matching earbud toward the viewer while keeping her gaze angled toward the glittering orange ocean outside so you almost miss the warm pink tint on her cheek. Blazing golden sunset light floods across the train floor and rims her dark hair and dangling overhead straps. Brushed train poles and hanging straps frame the left foreground while the wide coastal window on the right pours blazing sunset gold over the elevated sea, contrasting warm rim light with cool interior shadows.",
     "story": "沿海电车穿过一片碎金般耀眼的晚霞。夏目自己戴上一只耳机，头也不回地把另一只轻轻递到你耳边，耳尖被夕阳照得微红——「曲子太吵的话可以摘掉。只是……这首歌很配今天的晚霞。」",
     "tags": [
       "shirt_dress",
@@ -40,6 +40,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.93,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide commuter train window framing blazing golden sunset over elevated coastal sea",
+        "bbox": [
+          0.04,
+          0.7,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "brushed aluminum train grab pole and sunlit vinyl seat edge on left foreground",
+        "bbox": [
+          0.54,
+          0.02,
+          0.96,
+          0.26
+        ]
+      },
+      {
+        "caption": "hanging white commuter hand straps silhouetted against warm amber cabin glare",
+        "bbox": [
+          0.02,
+          0.02,
+          0.34,
+          0.26
+        ]
+      }
     ]
   }
 }

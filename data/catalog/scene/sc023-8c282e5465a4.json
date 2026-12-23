@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc023",
-  "revision": 12,
+  "revision": 15,
   "sortOrder": 26,
   "createdAt": null,
-  "updatedAt": "2026-11-27T18:19:53.154699200+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc023",
     "title": "午后花房玻璃顶的失衡扶肩",
@@ -23,12 +23,12 @@
     "lighting": "玻璃穹顶穿透斑驳高光",
     "camera": "绣球花枝前景倾斜近景",
     "emotion": "悸动微慌",
-    "recommendedSize": "1216×832",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "adult, 1girl, solo, ayachi_nene, nene_r18, dusty blue floral square-neck tea dress, one puff sleeve slipped gently off bare shoulder, pearl necklace, cleavage, standing beside wooden greenhouse potting bench, one hand resting lightly on wooden bench, other hand cradling blooming white hydrangea stem, surprised shy blush, parted lips, looking at viewer, sunlit glass conservatory, lush white hydrangeas foreground, hanging ferns, dappled greenhouse sunlight, dutch angle, medium close-up",
+    "prompt": "1girl, solo, dusty blue floral square-neck tea dress, one puff sleeve slipped gently off bare shoulder, pearl necklace, cleavage, standing beside wooden greenhouse potting bench, one hand resting lightly on wooden bench, other hand cradling blooming white hydrangea stem, surprised shy blush, parted lips, looking at viewer, sunlit glass conservatory, lush white hydrangeas foreground, hanging ferns, dappled greenhouse sunlight, dutch angle, medium close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Resting one hand lightly on the wooden potting bench while cradling a white hydrangea stem with the other, she pauses with one puff sleeve slipped off her sun-warmed shoulder in flustered surprise. Dappled greenhouse sunlight filters through hanging ferns across her flushed cheeks.",
-    "promptProse": "Framed through lush white hydrangeas and hanging ferns inside a sunlit glass conservatory, Ayachi Nene pauses beside a weathered wooden potting bench in her dusty-blue floral square-neck tea dress and pearl pendant. One loose puff sleeve slides gently off her bare shoulder as she rests one palm on the warm wood and cradles a freshly cut white hydrangea stem in her other hand, turning toward the viewer with a rosy blush under dappled afternoon greenhouse light.",
+    "promptProse": "Framed through lush white hydrangeas and hanging ferns inside a sunlit glass conservatory, Ayachi Nene pauses beside a weathered wooden potting bench in her dusty-blue floral square-neck tea dress and pearl pendant. One loose puff sleeve slides gently off her bare shoulder as she rests one palm on the warm wood and cradles a freshly cut white hydrangea stem in her other hand, turning toward the viewer with a rosy blush under dappled afternoon greenhouse light. Soft-focus hydrangea blooms frame the upper-left foreground while sunlit glass conservatory mullions overhead and terracotta pots along the lower-right path fill the humid greenhouse with bright botanical depth.",
     "story": "玻璃花房里蒸腾着泥土和白绣球的甜香。宁宁踩着木凳修剪高枝，脚下一滑整个人向前倾来，慌乱中一手按稳你的肩膀，微松的泡泡袖顺势滑下香肩——「呀、抓稳了……好险，刚才心跳差点漏了一拍。」",
     "tags": [
       "tea_dress",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.94,
+      0.76
+    ],
+    "mossObjects": [
+      {
+        "caption": "soft-blurred foreground blue hydrangea clusters and trailing ivy vines",
+        "bbox": [
+          0.04,
+          0.02,
+          0.52,
+          0.22
+        ]
+      },
+      {
+        "caption": "arched glass conservatory roof mullions diffusing bright sunlit foliage",
+        "bbox": [
+          0.02,
+          0.76,
+          0.42,
+          0.98
+        ]
+      },
+      {
+        "caption": "terracotta flowerpots and brass watering can lining the lower-right stone path",
+        "bbox": [
+          0.68,
+          0.78,
+          0.97,
+          0.98
+        ]
+      }
     ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc039",
-  "revision": 5,
+  "revision": 8,
   "sortOrder": 60,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc039",
     "title": "爵士酒廊丝绒礼服的杯底密信",
@@ -23,12 +23,12 @@
     "lighting": "吧台琥珀酒液暖光与窗外冷蓝夜城",
     "camera": "威士忌杯前景背身回眸中景",
     "emotion": "危险魅惑",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "adult, 1girl, solo, shiki_natsume, natsume_r18, deep wine red backless velvet evening gown, high side slit, long black velvet opera gloves, pearl drop earrings, hair swept up loosely revealing bare back and nape, seated sideways on bar stool, gloved hand sliding folded micro-note beneath amber whiskey glass toward viewer, turning back over bare shoulder, cool alluring gaze, faint smirk, crystal whiskey glass foreground, dim vintage jazz lounge, warm amber bar backlight, cool blue city skyline windows, cowboy shot",
+    "prompt": "1girl, solo, deep wine red backless velvet evening gown, high side slit, long black velvet opera gloves, pearl drop earrings, hair swept up loosely revealing bare back and nape, seated sideways on bar stool, gloved hand sliding folded micro-note beneath amber whiskey glass toward viewer, turning back over bare shoulder, cool alluring gaze, faint smirk, crystal whiskey glass foreground, dim vintage jazz lounge, warm amber bar backlight, cool blue city skyline windows, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Seated sideways at the dim jazz bar in a deep wine-red backless velvet gown and black opera gloves, she slides a folded secret note beneath a crystal whiskey glass while glancing back over her bare shoulder. Warm amber bar glow outlines her velvet curve and pearl earrings against the blue night skyline.",
-    "promptProse": "Composed across a cut-crystal glass of amber whiskey in the near foreground inside an opulent dim jazz lounge, Shiki Natsume perches sideways on a high bar stool wearing a plunging backless wine-red velvet gown with a high slit, black velvet opera gloves, and pearl drop earrings. Her dark hair is loosely pinned to expose her slender bare back and nape as one gloved hand smoothly tucks a folded slip of paper beneath the coaster toward the viewer, her golden eyes flashing cool allure over her shoulder under warm amber bar shelves and blue midnight city windows.",
+    "promptProse": "Composed across a cut-crystal glass of amber whiskey in the near foreground inside an opulent dim jazz lounge, Shiki Natsume perches sideways on a high bar stool wearing a plunging backless wine-red velvet gown with a high slit, black velvet opera gloves, and pearl drop earrings. Her dark hair is loosely pinned to expose her slender bare back and nape as one gloved hand smoothly tucks a folded slip of paper beneath the coaster toward the viewer, her golden eyes flashing cool allure over her shoulder under warm amber bar shelves and blue midnight city windows. A cut-crystal whiskey glass and folded note rest on the polished bar counter at lower left while backlit mahogany liquor shelves glow in warm amber bokeh along the right background against cool smoky shadows.",
     "story": "萨克斯低音在半暗酒廊里缓缓流淌。换上暗红露背丝绒长裙的夏目背对吧台优雅回眸，戴着黑长手套的指尖不动声色将一张微缩纸条压在威士忌杯底推来——「目标刚进三号包厢。别盯着我后背看，收好情报去接应。」",
     "tags": [
       "backless_dress",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.23,
+      0.94,
+      0.77
+    ],
+    "mossObjects": [
+      {
+        "caption": "cut-crystal rocks glass with amber whiskey and folded paper note on bar counter",
+        "bbox": [
+          0.7,
+          0.02,
+          0.97,
+          0.22
+        ]
+      },
+      {
+        "caption": "backlit mahogany liquor shelves glowing warm amber in soft bokeh on right",
+        "bbox": [
+          0.06,
+          0.79,
+          0.74,
+          0.98
+        ]
+      },
+      {
+        "caption": "art-deco brass lounge lamp casting moody golden rim light from upper left",
+        "bbox": [
+          0.03,
+          0.02,
+          0.32,
+          0.21
+        ]
+      }
     ]
   }
 }

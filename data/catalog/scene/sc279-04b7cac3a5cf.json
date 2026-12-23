@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc279",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 59,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:05:41.405123600+00:00",
   "data": {
     "id": "sc279",
     "title": "木地板上压低的嘘声提醒",
@@ -23,12 +23,12 @@
     "lighting": "室内自然窗光均匀柔照",
     "camera": "正上方俯视面部特写横幅",
     "emotion": "害羞叮嘱",
-    "recommendedSize": "1344×768",
+    "recommendedSize": "1536×960",
     "lora": "shiki_natsume_v21_anima",
-    "prompt": "1girl, solo, shiki_natsume, side braid with white rose hair ornament and purple ribbon, crisp white shirt, lying on polished wooden floor beside orange cushion, index finger pressed lightly to lips in hush pose, other hand resting near ear, shy blush, golden eyes gazing straight up at viewer, bright natural indoor window light, from directly above, face close-up",
+    "prompt": "1girl, solo, shiki_natsume, side braid with white rose hair ornament and purple ribbon, crisp white shirt, lying on polished wooden floor beside orange cushion, index finger pressed lightly to lips in hush pose, other hand resting near ear, shy blush, golden eyes gazing straight up at viewer, bright natural indoor window light, from directly above, face close-up, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Lying on the warm wooden floor beside an orange floor cushion with a white rose woven into her side braid, she presses one slender finger gently against her lips and looks straight up at you with a shy blush. Clean indoor daylight brightens her crisp white shirt and golden eyes.",
-    "promptProse": "Framed directly from overhead in a tight horizontal close-up, Shiki Natsume lies on a sunlit hardwood floor beside a vivid orange cushion, her black hair styled in a delicate side braid adorned with a white rose and purple ribbon. Wearing a crisp white shirt, she lifts one index finger lightly to her lips in a hushed warning while her other hand rests near her ear, meeting the viewer's eyes with a quiet rosy flush under clean natural daylight.",
+    "promptProse": "Framed directly from overhead in a tight horizontal close-up, Shiki Natsume lies on a sunlit hardwood floor beside a vivid orange cushion, her black hair styled in a delicate side braid adorned with a white rose and purple ribbon. Wearing a crisp white shirt, she lifts one index finger lightly to her lips in a hushed warning while her other hand rests near her ear, meeting the viewer's eyes with a quiet rosy flush under clean natural daylight. Warm oak floorboards frame the left margin while a plush orange floor cushion anchors the lower right, catching soft overhead apartment window light in an intimate top-down close-up.",
     "story": "午后安静的房间里，侧编着白玫瑰发饰的夏目仰躺在微凉木地板上，竖起一根手指轻轻抵在唇边仰望你，眼底带着藏不住的窘迫与叮嘱——「嘘……声音太大了，会被隔壁听见的。」",
     "tags": [
       "side_braid",
@@ -41,6 +41,32 @@
     "usage": [
       "核心CG",
       "官方CG"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.26,
+      0.94,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm honey-toned oak floorboards and sunlit grain lines on left margin",
+        "bbox": [
+          0.08,
+          0.02,
+          0.92,
+          0.24
+        ]
+      },
+      {
+        "caption": "plush terracotta-orange floor cushion edge resting beside hardwood seam on right",
+        "bbox": [
+          0.46,
+          0.75,
+          0.96,
+          0.98
+        ]
+      }
     ]
   }
 }

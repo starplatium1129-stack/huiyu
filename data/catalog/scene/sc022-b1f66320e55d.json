@@ -1,10 +1,10 @@
 {
   "kind": "scene",
   "id": "sc022",
-  "revision": 5,
+  "revision": 8,
   "sortOrder": 25,
   "createdAt": null,
-  "updatedAt": "2026-11-27T17:55:43.001674100+00:00",
+  "updatedAt": "2026-12-23T14:17:59.336705900+00:00",
   "data": {
     "id": "sc022",
     "title": "暴雨玄关的湿透条纹衬衫",
@@ -23,12 +23,12 @@
     "lighting": "门缝暴雨冷蓝与玄关暖黄顶灯对撞",
     "camera": "玄关平视七分身主观中景",
     "emotion": "慌张害羞",
-    "recommendedSize": "832×1216",
+    "recommendedSize": "1024×1536",
     "lora": "ayachi_nene_v21_anima",
-    "prompt": "adult, 1girl, solo, ayachi_nene, nene_r18, oversized pale blue striped men's dress shirt, buttoned crookedly, soaked wet shirt clinging to body, translucent wet fabric, faint white lace bra visible, bare legs, barefoot on wet wooden floor, drenched hair dripping water, clutching shirt hem defensively, heavy blush, flustered eyes, narrow apartment entryway, closed door with wet umbrella, puddles on floor, warm overhead entryway bulb, cool blue storm light from frosted transom, cowboy shot",
+    "prompt": "1girl, solo, oversized pale blue striped men's dress shirt, buttoned crookedly, soaked wet shirt clinging to body, translucent wet fabric, faint white lace bra visible, bare legs, barefoot on wet wooden floor, drenched hair dripping water, clutching shirt hem defensively, heavy blush, flustered eyes, narrow apartment entryway, closed door with wet umbrella, puddles on floor, warm overhead entryway bulb, cool blue storm light from frosted transom, cowboy shot, photo background, shallow depth of field, blurred background",
     "negative": "",
     "animaCaption": "Standing barefoot on the rain-spotted entryway floor in a borrowed pale-blue striped shirt buttoned crookedly and soaked nearly translucent, she clutches the damp hem defensively in scarlet embarrassment. Warm hallway bulb light glistens off her dripping hair against the cool blue glare of the storm outside the frosted glass.",
-    "promptProse": "Captured from a close first-person vantage inside a cozy apartment entryway, Ayachi Nene has just ducked out of a summer downpour wearing your oversized pale-blue striped shirt buttoned slightly askew. Rainwater saturates her silver twin tails and makes the thin cotton cling and turn softly translucent over faint white lace beneath; standing barefoot beside a dripping umbrella on the dark wood floor, she hugs the shirt hem with one arm while trying to wring out a lock of hair, blushing furiously under the warm entryway bulb as cold blue storm light glows through the frosted door pane.",
+    "promptProse": "Captured from a close first-person vantage inside a cozy apartment entryway, Ayachi Nene has just ducked out of a summer downpour wearing your oversized pale-blue striped shirt buttoned slightly askew. Rainwater saturates her silver twin tails and makes the thin cotton cling and turn softly translucent over faint white lace beneath; standing barefoot beside a dripping umbrella on the dark wood floor, she hugs the shirt hem with one arm while trying to wring out a lock of hair, blushing furiously under the warm entryway bulb as cold blue storm light glows through the frosted door pane. The dark apartment door frame borders the left foreground with cool storm moisture while a dripping umbrella by the shoe cabinet on the lower right and warm amber hallway light overhead create intimate warm-cool contrast.",
     "story": "突如其来的暴雨把两个人都淋透了。宁宁胡乱套上你递来的条纹衬衫，扣子还扣错了一颗，湿润的棉布贴在身上微微透出轮廓；见你拿毛巾折返，她赤脚踩在水渍上慌忙捂住衣襟——「先、先把毛巾丢过来！不许一直盯着看！」",
     "tags": [
       "oversized_shirt",
@@ -41,6 +41,41 @@
     ],
     "usage": [
       "展示图"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.23,
+      0.94,
+      0.77
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark metal apartment security door frame glistening with rain streaks on left",
+        "bbox": [
+          0.04,
+          0.02,
+          0.94,
+          0.21
+        ]
+      },
+      {
+        "caption": "dripping closed umbrella leaning beside wooden entryway shoe cabinet",
+        "bbox": [
+          0.58,
+          0.79,
+          0.96,
+          0.98
+        ]
+      },
+      {
+        "caption": "warm amber hallway ceiling pendant light glowing softly from upper right",
+        "bbox": [
+          0.03,
+          0.78,
+          0.3,
+          0.98
+        ]
+      }
     ]
   }
 }
